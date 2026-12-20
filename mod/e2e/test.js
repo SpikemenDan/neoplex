@@ -1,5 +1,5 @@
-// Usage: node test.js <server-dir>  (server dir has NeoForge 21.1.268 installed, OPAC + plunderprotect in mods/)
-// End-to-end test: minimal NeoForge server (OPAC + plunderprotect, ledger economy) driven by two mineflayer bots.
+// Usage: node test.js <server-dir>  (server dir has NeoForge 21.1.268 installed, OPAC + neoplex-core in mods/)
+// End-to-end test: minimal NeoForge server (OPAC + neoplex-core, ledger economy) driven by two mineflayer bots.
 const { spawn } = require('child_process');
 const mineflayer = require('mineflayer');
 const dir = process.argv[2];
@@ -36,11 +36,11 @@ async function said(b, re, ms = 4000) {
 async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(b, re, ms); }
 
 (async () => {
-  const up = await waitLog(/Done \(/) && await waitLog(/Plunder & Protect rules loaded/, 20000);
+  const up = await waitLog(/Done \(/) && await waitLog(/Neoplex Core loaded/, 20000);
   check('server boots', up);
   if (!up) return finish();
   check('mod loaded with ledger', log.some(l => /Economy backend: ledger/.test(l)));
-  check('claim listener registered', log.some(l => /Registered claim action listener: plunderprotect:land/.test(l)));
+  check('claim listener registered', log.some(l => /Registered claim action listener: neoplexcore:land/.test(l)));
 
   let A, B;
   try { A = await mkBot('Alice'); B = await mkBot('Bob'); check('vanilla clients can join', true); }
@@ -159,9 +159,9 @@ async function finish() {
   cmd('stop');
   await sleep(8000);
   srv.kill();
-  const errs = log.filter(l => /ERROR|Exception/.test(l) && /plunderprotect/i.test(l));
+  const errs = log.filter(l => /ERROR|Exception/.test(l) && /neoplex/i.test(l));
   console.log(results.join('\n'));
-  console.log('--- plunderprotect errors in log:', errs.length); errs.slice(0, 10).forEach(e => console.log(e));
+  console.log('--- neoplexcore errors in log:', errs.length); errs.slice(0, 10).forEach(e => console.log(e));
   require('fs').writeFileSync('/tmp/bot/server.log', log.join('\n'));
   process.exit(0);
 }

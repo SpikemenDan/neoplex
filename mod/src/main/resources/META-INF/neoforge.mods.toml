@@ -5,9 +5,9 @@ license = "All Rights Reserved"
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
-displayName = "Plunder & Protect Rules"
+displayName = "Neoplex Core"
 description = '''Server-side rules for the Plunder & Protect server: Protected/Plunderer status, death penalties and debt, combat logging, safe zones, land pricing, warrants, the daily bounty and the government market.'''
-authors = "Plunder & Protect"
+authors = "Neoplex"
 # Server-side only: clients without this mod can join, and it does not affect the server list ping.
 displayTest = "IGNORE_SERVER_VERSION"
 

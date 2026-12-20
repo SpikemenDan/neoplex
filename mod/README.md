@@ -1,4 +1,4 @@
-# Plunder & Protect Rules (`plunderprotect`)
+# Neoplex Core (`neoplexcore`)
 
 Server-side NeoForge 1.21.1 mod that enforces the server's rules. Players never install it: a fix is one jar
 swap on the host and a restart. Design: [`../docs/custom-mod.md`](../docs/custom-mod.md).
@@ -13,8 +13,8 @@ Needs Java 21. Open Parties and Claims and Numismatics are compile-only dependen
 
 ## Install
 
-Copy `build/libs/plunderprotect-<version>.jar` into the server's `mods/` folder. Settings are created on first
-start in `world/serverconfig/plunderprotect-server.toml` and reload when the file is saved.
+Copy `build/libs/neoplex-core-<version>.jar` into the server's `mods/` folder. Settings are created on first
+start in `world/serverconfig/neoplexcore-server.toml` and reload when the file is saved.
 
 ## Commands
 
