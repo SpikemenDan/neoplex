@@ -153,12 +153,19 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   A.chatLog.length = 0;
   cmd('kill Alice');
   m = await said(A, /Death penalty/);
-  check('death into debt revokes protection', m && /now a Plunderer/.test(m), m);
+  check('death into debt starts a 24h countdown', m && /Pay off your debt within 24 hours/.test(m), m);
   await sleep(1000); A.respawn(); await sleep(2000);
   const em = A.inventory.items().filter(i => i.name === 'emerald').reduce((s, i) => s + i.count, 0);
   check('items kept for the death that caused it', em === 3, `emeralds=${em}`);
   m = await run(A, '/pp', /Alice:/);
-  check('status shows Plunderer', m && /Alice: Plunderer/.test(m), m);
+  check('status shows pending loss of protection', m && /Alice: Protected \(becoming Plunderer in 23h/.test(m), m);
+  m = await run(A, '/pp status protected', /debt|already|switch/i);
+  check('cannot cancel the countdown with /pp status', m && /over debt/.test(m), m);
+  A.chatLog.length = 0;
+  cmd('ppadmin pay Alice 1000'); // government pay goes to debt first
+  check('paying the debt keeps protection', !!(await said(A, /Debt paid\. You stay Protected/, 5000)), A.chatLog.join(' | '));
+  m = await run(A, '/pp', /Alice:/);
+  check('status back to plain Protected', m && /Alice: Protected\n/.test(m), m);
   cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   cmd('tp Alice 400 -60 400'); cmd('tp Bob 401 -60 400');
   cmd('effect give Bob minecraft:strength 120 20');

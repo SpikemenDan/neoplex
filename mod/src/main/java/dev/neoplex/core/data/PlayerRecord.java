@@ -9,6 +9,7 @@ public final class PlayerRecord {
     public Status status;
     public Status pendingStatus;      // null when no switch is queued
     public long switchAtMillis;       // wall-clock time the queued switch takes effect
+    public boolean debtRevocation;    // the queued switch to Plunderer is because of death debt (cancelled once it's paid)
     public long debt;                 // spurs owed to the government
     public long ledgerBalance;        // bank balance when the built-in ledger backend is used
     public ListTag keptInventory;     // Protected death: items held until respawn (null = none)
@@ -25,6 +26,7 @@ public final class PlayerRecord {
         if (pendingStatus != null) {
             t.putString("pending", pendingStatus.name());
             t.putLong("switchAt", switchAtMillis);
+            t.putBoolean("debtRevocation", debtRevocation);
         }
         t.putLong("debt", debt);
         t.putLong("ledger", ledgerBalance);
@@ -39,6 +41,7 @@ public final class PlayerRecord {
         if (t.contains("pending")) {
             r.pendingStatus = Status.parse(t.getString("pending"), null);
             r.switchAtMillis = t.getLong("switchAt");
+            r.debtRevocation = t.getBoolean("debtRevocation");
         }
         r.debt = t.getLong("debt");
         r.ledgerBalance = t.getLong("ledger");

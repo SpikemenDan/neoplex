@@ -40,6 +40,6 @@ Claiming itself still uses Open Parties and Claims (`/oclaims claim` or its map 
 
 * Unit tests: `./gradlew test` (penalty and land price maths).
 * Bot test: `e2e/test.js` starts a minimal server (NeoForge + Open Parties and Claims + this jar, ledger
-  economy) and drives two bot players through 35 checks: claims and refunds, safe-zone PvP, grace period,
+  economy) and drives two bot players through 38 checks: claims and refunds, safe-zone PvP, grace period,
   combat logging, status switching, Protected deaths, the bank menu, market, bounty and Nether warrants.
   `cd e2e && npm install && node test.js /path/to/test-server`.
