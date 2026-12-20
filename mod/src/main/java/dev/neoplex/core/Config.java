@@ -17,6 +17,13 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<String> ECONOMY_BACKEND;
     public static final ModConfigSpec.ConfigValue<String> CURRENCY_NAME;
 
+    // Bank and credit
+    public static final ModConfigSpec.LongValue CREDIT_LIMIT;
+    public static final ModConfigSpec.DoubleValue INTEREST_PERCENT_PER_DAY;
+    public static final ModConfigSpec.BooleanValue AUTO_REPAY_FROM_BANK;
+    public static final ModConfigSpec.IntValue TERMINAL_RANGE;
+    public static final ModConfigSpec.BooleanValue TERMINALS_GOVERNMENT_ONLY;
+
     // Status
     public static final ModConfigSpec.ConfigValue<String> DEFAULT_STATUS;
     public static final ModConfigSpec.IntValue SWITCH_DELAY_HOURS;
@@ -65,6 +72,17 @@ public final class Config {
                 .define("backend", "auto");
         CURRENCY_NAME = b.comment("Shown in chat after amounts. Placeholder until the currency is named.")
                 .define("currencyName", "spurs");
+        b.pop();
+
+        b.push("bank");
+        CREDIT_LIMIT = b.comment("How far into debt a Numismatics card or vendor purchase may go. Debt from death penalties counts against it. 0 = no credit.")
+                .defineInRange("creditLimit", 1024L, 0L, Integer.MAX_VALUE);
+        INTEREST_PERCENT_PER_DAY = b.comment("Interest added to debt once per real day (server time zone)").defineInRange("interestPercentPerDay", 1.0, 0.0, 100.0);
+        AUTO_REPAY_FROM_BANK = b.comment("Money in a player's bank pays off their debt automatically (checked every minute)").define("autoRepayFromBank", true);
+        TERMINAL_RANGE = b.comment("/bank can deposit or withdraw coins only within this many blocks of a Numismatics bank terminal. 0 = anywhere.")
+                .defineInRange("terminalRange", 8, 0, 64);
+        TERMINALS_GOVERNMENT_ONLY = b.comment("Only ops (permission level 2, e.g. a LuckPerms government group) can place bank terminals")
+                .define("terminalsGovernmentOnly", true);
         b.pop();
 
         b.push("status");

@@ -116,6 +116,22 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   await sleep(800); B.respawn(); await sleep(1500);
   cmd(`ppadmin debt Bob 0`);
 
+  // Bank menu (ledger backend here: no coin buttons, terminal range doesn't apply)
+  cmd('ppadmin debt Bob 100'); await sleep(500);
+  const bankBefore = +(((await run(B, '/pp', /Bank:/)) || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
+  const win = await new Promise(res => { B.once('windowOpen', res); B.chat('/bank'); setTimeout(() => res(null), 5000); });
+  check('/bank opens a menu', !!win, win && win.title);
+  if (win) {
+    const label = i => { const it = win.slots[i]; return it ? JSON.stringify(it.customName || it.nbt || it.components || it.name) : ''; };
+    check('menu shows debt', /Debt: 100/.test(label(3)), label(3));
+    check('menu shows credit left', /Credit left: 924/.test(label(5)), label(5));
+    await B.clickWindow(21, 0, 0); await sleep(1000);
+    check('display items cannot be taken', !B.inventory.items().some(i => i.name === 'emerald_block') && !(win.selectedItem), '');
+    B.closeWindow(win); await sleep(500);
+    m = await run(B, '/pp', /Bank:/);
+    check('pay-all button pays debt from bank', m && /Debt: 0/.test(m) && new RegExp('Bank: ' + (bankBefore - 100).toLocaleString('en-US')).test(m), m);
+  }
+
   // Market
   cmd('give Bob minecraft:iron_ingot 10'); await sleep(800);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);

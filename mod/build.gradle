@@ -34,6 +34,7 @@ dependencies {
     // Not bundled: Open Parties and Claims is required on the server, Numismatics is optional.
     compileOnly 'maven.modrinth:open-parties-and-claims:ZekDWLzZ'   // neoforge-1.21.1-0.34.1
     compileOnly 'maven.modrinth:numismatics:kVi3TESX'               // 1.1.0+neoforge-mc1.21.1
+    compileOnly 'maven.modrinth:create:UjX6dr61'                    // 6.0.10, only so Numismatics' coin class resolves
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

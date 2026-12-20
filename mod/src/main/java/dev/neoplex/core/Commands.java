@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.neoplex.core.bank.BankMenu;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.data.PlayerRecord;
 import dev.neoplex.core.data.Status;
@@ -53,6 +54,11 @@ public final class Commands {
                 .then(literal("debt").then(literal("pay")
                         .then(argument("amount", LongArgumentType.longArg(1)).executes(Commands::payDebt)))));
 
+        d.register(literal("bank").executes(c -> {
+            BankMenu.open(c.getSource().getPlayerOrException());
+            return 1;
+        }));
+
         d.register(literal("land").then(literal("price").executes(Commands::landPrice)));
 
         d.register(literal("bounty").executes(c -> {
@@ -85,6 +91,15 @@ public final class Commands {
                             c.getSource().sendSuccess(() -> Component.literal("Bounty cleared."), true);
                             return 1;
                         })))
+                .then(literal("selftest").then(literal("credit").executes(c -> {
+                    if (!net.neoforged.fml.ModList.get().isLoaded("numismatics")) {
+                        c.getSource().sendFailure(Component.literal("Numismatics isn't installed."));
+                        return 0;
+                    }
+                    var lines = dev.neoplex.core.bank.CreditSelfTest.run(c.getSource().getServer());
+                    lines.forEach(l -> c.getSource().sendSuccess(() -> Component.literal(l), false));
+                    return lines.stream().allMatch(l -> l.startsWith("PASS")) ? 1 : 0;
+                })))
                 .then(literal("info").then(argument("player", EntityArgument.player())
                         .executes(c -> info(c.getSource(), EntityArgument.getPlayer(c, "player"))))));
     }
