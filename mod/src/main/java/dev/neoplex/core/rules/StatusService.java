@@ -33,6 +33,9 @@ public final class StatusService {
         if (r.status == target && r.pendingStatus == null) {
             return Component.literal("You're already " + target.pretty() + ".");
         }
+        if (r.debtRevocation) {
+            return Component.literal("You're losing protection over debt. Pay it off to keep it.");
+        }
         if (r.status == target) { // switching back: just cancel the queued switch
             r.pendingStatus = null;
             data.setDirty();
@@ -60,11 +63,20 @@ public final class StatusService {
         long now = System.currentTimeMillis();
         for (Map.Entry<UUID, PlayerRecord> e : data.players.entrySet()) {
             PlayerRecord r = e.getValue();
+            if (r.debtRevocation && r.debt <= Config.DEBT_REVOKE_THRESHOLD.get()) { // paid in time
+                r.debtRevocation = false;
+                r.pendingStatus = null;
+                data.setDirty();
+                ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+                if (p != null) p.sendSystemMessage(Component.literal("Debt paid. You stay Protected."));
+                continue;
+            }
             if (r.pendingStatus == null || now < r.switchAtMillis) continue;
             // Never flip mid-fight; it lands as soon as the fight ends.
             if (CombatTracker.isTagged(e.getKey())) continue;
             r.status = r.pendingStatus;
             r.pendingStatus = null;
+            r.debtRevocation = false;
             data.setDirty();
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             if (p != null) p.sendSystemMessage(Component.literal("You are now " + r.status.pretty() + "."));
@@ -76,6 +88,7 @@ public final class StatusService {
         PlayerRecord r = data.player(id);
         r.status = s;
         r.pendingStatus = null;
+        r.debtRevocation = false;
         data.setDirty();
     }
 

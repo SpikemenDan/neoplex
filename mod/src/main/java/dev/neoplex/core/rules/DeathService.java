@@ -36,10 +36,23 @@ public final class DeathService {
         if (Config.PROTECTED_KEEP_XP.get()) {
             r.keptXp = player.totalExperience;
         }
-        data.setDirty();
-
         String msg = "Death penalty: " + Economies.fmt(penalty) + ".";
         if (c.toDebt() > 0) msg += " You couldn't cover " + Economies.fmt(c.toDebt()) + ", so it was added to your debt.";
+        if (c.toDebt() > 0 && Config.DEBT_REVOKES_PROTECTION.get() && r.debt > Config.DEBT_REVOKE_THRESHOLD.get()) {
+            int hours = Config.DEBT_GRACE_HOURS.get();
+            if (hours == 0) {
+                r.status = Status.PLUNDERER;
+                r.pendingStatus = null;
+                r.debtRevocation = false;
+                msg += " You can't afford protection, so you are now a Plunderer.";
+            } else if (!r.debtRevocation) {
+                r.pendingStatus = Status.PLUNDERER;
+                r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
+                r.debtRevocation = true;
+                msg += " Pay off your debt within " + hours + " hours or you become a Plunderer.";
+            }
+        }
+        data.setDirty();
         player.sendSystemMessage(Component.literal(msg));
     }
 
