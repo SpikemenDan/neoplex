@@ -1,0 +1,72 @@
+# Custom Mod: Architecture Plan
+
+The `plunderprotect` mod enforces the Plunder & Protect rules that no existing mod covers. Its code is in `mod/`.
+
+## Ground rules
+
+* **Server-side only.** It adds no items, blocks, packets, sounds or language files. Vanilla and modded clients
+  join without it (tested with vanilla bot clients), and a fix is one jar swap plus a restart. If a client part
+  is ever needed (coin textures, a HUD), it goes in a separate client mod shipped through an auto-updating pack.
+* **Builds on existing mods.** Open Parties and Claims (OPAC) handles the claims and parties, Numismatics
+  handles money, and Ragdoll Corpse handles corpses. This mod adds the rules around them.
+* **Every number is a config option.** Values that are still undecided ship as placeholders in
+  `world/serverconfig/plunderprotect-server.toml`. Money is counted in spurs, Numismatics' smallest coin.
+* **Chat text is plain English.** Clients don't have the mod's language files, so it can't use translation keys.
+
+## Modules
+
+| Package | Job |
+|---|---|
+| `economy` | The `Economy` interface: bank balance, carried coins, withdraw and deposit. `NumismaticsEconomy` uses Numismatics accounts and coin items. `LedgerEconomy` is a fallback with balances stored in the mod's own data. Switching to custom coins later means writing one new class. `Payments` holds the shared rules: charge from the bank first, then carried coins, with any shortfall becoming debt, and pay debt first. |
+| `data` | `PPData`, one saved-data file (`world/data/plunderprotect.dat`) holding player status, pending switches, debt, items kept from a Protected death, what was paid for each chunk, warrants and bounty state. |
+| `rules/StatusService` | Protected or Plunderer. Going Protected costs a fee, every switch takes 24 real hours, and nothing switches during a fight. |
+| `rules/CombatTracker` | Remembers PvP hits for 15 s. Used for combat logging, for blocking a switch mid-fight, and for kill credit. |
+| `rules/ZoneService` | Claimed chunks are safe zones and the rest is a plunder zone. Blocks PvP damage when either player is in a safe zone. Gives a 5 s grace period after stepping out, which ends early if you attack someone. Shows "Safe zone" or "Plunder zone" above the hotbar. |
+| `rules/DeathService` | Protected deaths: the penalty is a flat amount plus a percent of net worth, capped. It comes from the bank first, then carried coins, and any shortfall becomes debt. The inventory and XP are set aside before Ragdoll Corpse sees them, then given back on respawn. Plunderer deaths are left to Ragdoll Corpse, and their bank is never touched. |
+| `land` | An OPAC claim-action listener runs on every claim (map screen, commands and area claims). Before a claim, it refuses warrant dimensions without a warrant, stronghold chunks plus a buffer around them, seeded decoy chunks, and claims the player can't afford. All of these refusals use the same message. After a claim, it charges the price, records it and uses up a warrant chunk. When a chunk is unclaimed, it refunds the donation share. The price is the base price + a % per chunk already owned − a team discount, × a multiplier while unopened loot chests remain, + the warrant fee. |
+| `rules/BountyService` | One bounty a day on a random online player, with no repeats until everyone online has had one. The target's timer only runs while they're online. A non-teammate kill pays the killer, and surviving pays the target. |
+| `rules/MarketService` | The government buys items at prices set in the config. It never buys food. Income pays off debt first. |
+| `Commands`, `Events` | The player and admin commands, and the event hooks that connect it all. |
+
+## Decisions made in the skeleton (easy to change)
+
+* **New players start as Plunderers**, because Protected is the paid option.
+* **Penalty money vanishes**, and the government mints money for market sales and bounty rewards. There's no
+  treasury account yet.
+* **The bounty issuer is the government (automatic).** Admins can start one on a chosen player with
+  `/ppadmin bounty start <player>`.
+* **A Plunderer's carried coins drop with their items**, since they're physical Numismatics coins.
+* **Plots stay with their owner when they leave a team.** OPAC already stores claims per player, so this
+  needs no code.
+* **Warrants are granted by admins** (`/ppadmin warrant`). They're counted in chunks per dimension, and each
+  claim made under one also costs the warrant fee.
+
+## Placeholder defaults (decide later)
+
+| Setting | Default |
+|---|---|
+| Protection fee | 256 |
+| Death penalty | 64 + 5% of net worth, capped at 4,096 |
+| Land | 128 base, +5% per chunk owned, −2% per teammate (at most −30%), ×3 if loot remains, 50% refund |
+| Warrant fee | 1,024 per chunk |
+| Bounty | 60 online minutes; 512 for the kill, 256 for surviving |
+| Market | iron 4, gold 8, diamond 64, coal 1, brass 6, andesite alloy 1 |
+
+## Tested
+
+* 5 unit tests for the penalty and land price maths.
+* The full v0.1.14 server (80 jars plus this mod) boots cleanly. It picks the Numismatics backend and registers
+  with OPAC.
+* A bot test with two players passes all 27 checks on a minimal server (OPAC plus this mod, ledger economy):
+  claim pricing and refunds, safe-zone PvP, the grace period, combat logging, the fee and 24 h switch,
+  Protected deaths, the market, the bounty and Nether warrants.
+
+## Not yet tested or built
+
+* **Numismatics in game.** It needs Create on the client, so bots can't join. Test bank and carried-coin
+  penalties with a real player.
+* **Stronghold refusal.** Not tested on a real stronghold yet. The bot world was flat.
+* **Curios and Accessories slots** are not kept on a Protected death (the pack doesn't use them yet).
+* **Nothing tracks the time for a protection renewal yet.** The renewal period is still undecided.
+* **The court, fines and government roles** are still to design. Admin commands are op level 2, which LuckPerms
+  can grant to a "government" group.

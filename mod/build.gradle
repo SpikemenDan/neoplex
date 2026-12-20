@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = 'dev.plunderprotect'
+base { archivesName = 'plunderprotect' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Compile against the exact versions the server runs (pack v0.1.14), fetched from Modrinth.
+    // Not bundled: Open Parties and Claims is required on the server, Numismatics is optional.
+    compileOnly 'maven.modrinth:open-parties-and-claims:ZekDWLzZ'   // neoforge-1.21.1-0.34.1
+    compileOnly 'maven.modrinth:numismatics:kVi3TESX'               // 1.1.0+neoforge-mc1.21.1
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+tasks.withType(ProcessResources).configureEach {
+    def props = [mod_id: mod_id, mod_version: mod_version, neo_version: neo_version, minecraft_version: minecraft_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

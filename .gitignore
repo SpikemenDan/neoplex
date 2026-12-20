@@ -1,0 +1,15 @@
+# Gradle / IDE
+build/
+.gradle/
+run/
+runs/
+out/
+.idea/
+*.iml
+.vscode/
+# Node
+node_modules/
+# Test servers and packs (rebuildable, large)
+*.zip
+*.mrpack
+/test-server/

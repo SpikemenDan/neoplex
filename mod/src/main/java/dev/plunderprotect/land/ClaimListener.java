@@ -1,0 +1,99 @@
+package dev.plunderprotect.land;
+
+import dev.plunderprotect.Config;
+import dev.plunderprotect.data.PPData;
+import dev.plunderprotect.economy.Economies;
+import dev.plunderprotect.economy.Payments;
+import dev.plunderprotect.rules.LandMath;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import xaero.pac.common.claims.action.api.ClaimingAction;
+import xaero.pac.common.claims.player.api.IPlayerChunkClaimAPI;
+import xaero.pac.common.server.claims.action.listener.api.IClaimActionListenerAPI;
+import xaero.pac.common.server.claims.action.listener.override.api.ClaimActionPermissionOverride;
+import xaero.pac.common.server.claims.action.listener.override.api.ClaimActionPermissionOverrideType;
+import xaero.pac.common.server.claims.api.IServerClaimsManagerAPI;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Hooks every claim Open Parties and Claims is about to make (map screen, commands, area claims).
+ * Before: refuse hidden/warrant chunks and chunks the player can't afford. After: charge, record, refund on unclaim.
+ * Only players who are online are charged; server claims (government land) and admin tools pass through free.
+ */
+public final class ClaimListener implements IClaimActionListenerAPI {
+    /** Price quoted in the "before" step, charged in the "after" step (the owned-chunk count changes in between). */
+    private final Map<String, Long> quoted = new HashMap<>();
+
+    @Override
+    public String getName() {
+        return "plunderprotect:land";
+    }
+
+    @Override
+    public ClaimActionPermissionOverride overrideClaimingActionPermission(UUID playerId, ResourceLocation dim, int cx, int cz,
+            ClaimingAction action, IServerClaimsManagerAPI claims, ClaimActionPermissionOverride current, MinecraftServer server) {
+        if (action != ClaimingAction.CLAIM) return current;
+        ServerPlayer player = server.getPlayerList().getPlayer(playerId);
+        if (player == null) return current; // server claims, expired-claim cleanup, etc.
+        IPlayerChunkClaimAPI existing = claims.get(dim, cx, cz);
+        if (existing != null) return current; // re-claim or someone else's: OPAC decides
+
+        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));
+        if (level == null) return current;
+
+        LandRules.Verdict v = LandRules.check(server, playerId, level, cx, cz);
+        if (v != LandRules.Verdict.OK) {
+            return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
+                    Component.literal(Config.REFUSAL_MESSAGE.get()));
+        }
+        long price = LandRules.price(server, playerId, level, cx, cz);
+        if (!Payments.canAfford(server, player, price)) {
+            return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
+                    Component.literal("You can't afford this chunk: it costs " + Economies.fmt(price) + "."));
+        }
+        quoted.put(PPData.chunkKey(dim.toString(), cx, cz), price);
+        return current;
+    }
+
+    @Override
+    public void handleSuccessfulClaimingAction(UUID playerId, ResourceLocation dim, int cx, int cz,
+            ClaimingAction action, IServerClaimsManagerAPI claims, MinecraftServer server) {
+        String key = PPData.chunkKey(dim.toString(), cx, cz);
+        PPData data = PPData.get(server);
+        if (action == ClaimingAction.CLAIM) {
+            Long price = quoted.remove(key);
+            if (price == null) return;
+            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
+            // Area claims can quote several chunks before charging any; anything not covered becomes debt.
+            Payments.Charge c = Payments.chargeWithDebt(server, playerId, player, price);
+            data.landPaid.put(key, price);
+            if (LandRules.needsWarrant(dim.toString())) {
+                data.warrants.computeIfAbsent(playerId, k -> new HashMap<>()).merge(dim.toString(), -1, Integer::sum);
+            }
+            data.setDirty();
+            if (player != null) {
+                String msg = "Bought chunk " + cx + ", " + cz + " for " + Economies.fmt(price) + ".";
+                if (c.toDebt() > 0) msg += " " + Economies.fmt(c.toDebt()) + " was added to your debt.";
+                player.sendSystemMessage(Component.literal(msg));
+            }
+        } else if (action == ClaimingAction.UNCLAIM || action == ClaimingAction.UNCLAIM_UNANCHORED) {
+            Long paid = data.landPaid.remove(key);
+            if (paid == null) return;
+            long refund = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
+            Payments.pay(server, playerId, refund);
+            data.setDirty();
+            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
+            if (player != null && refund > 0) {
+                player.sendSystemMessage(Component.literal("Chunk returned to the government. Refund: " + Economies.fmt(refund) + "."));
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "plunderprotect-e2e",
+  "private": true,
+  "description": "Bot-player test for the Plunder & Protect rules mod",
+  "scripts": { "test": "node test.js" },
+  "dependencies": { "mineflayer": "^4.39.1" }
+}

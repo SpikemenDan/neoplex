@@ -1,0 +1,107 @@
+package dev.plunderprotect;
+
+import dev.plunderprotect.data.PPData;
+import dev.plunderprotect.rules.BountyService;
+import dev.plunderprotect.rules.CombatTracker;
+import dev.plunderprotect.rules.DeathService;
+import dev.plunderprotect.rules.StatusService;
+import dev.plunderprotect.rules.ZoneService;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.util.UUID;
+
+/** Game events wired to the rule services. Registered on the NeoForge bus. */
+public final class Events {
+
+    // ---- PvP: safe zones, grace period, combat tag ----
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onIncomingDamage(LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer victim)) return;
+        ServerPlayer attacker = CombatTracker.pvpAttacker(e.getSource(), victim);
+        if (attacker == null) return;
+        if (ZoneService.blocksPvp(victim, attacker)) e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onDamageDealt(LivingDamageEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer victim) || e.getNewDamage() <= 0) return;
+        ServerPlayer attacker = CombatTracker.pvpAttacker(e.getSource(), victim);
+        if (attacker != null) CombatTracker.recordHit(victim, attacker);
+    }
+
+    // ---- Death ----
+
+    /** HIGHEST so the Protected inventory is set aside before Ragdoll Corpse (HIGH) captures it. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onDeath(LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer player)) return;
+        var server = player.getServer();
+        UUID killer = e.getSource().getEntity() instanceof ServerPlayer k && k != player
+                ? k.getUUID() : CombatTracker.recentAttacker(player.getUUID());
+        DeathService.onDeath(player);
+        BountyService.onDeath(server, player, killer);
+        CombatTracker.clear(player.getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onXpDrop(LivingExperienceDropEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && DeathService.keepsXp(p)) e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && !e.isEndConquered()) DeathService.restore(p);
+    }
+
+    // ---- Login / logout ----
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        PPData d = PPData.get(p.getServer());
+        d.player(p.getUUID()).lastName = p.getGameProfile().getName();
+        d.setDirty();
+        if (p.isAlive()) DeathService.restore(p); // in case a respawn was missed (crash between death and respawn)
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
+            p.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.literal(p.getGameProfile().getName() + " logged out during a fight and died.").withStyle(ChatFormatting.RED), false);
+            p.kill(); // same death rules as any other death; leaves a corpse for Plunderers
+        }
+        CombatTracker.clear(p.getUUID());
+        ZoneService.forget(p.getUUID());
+    }
+
+    // ---- Ticks ----
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0) ZoneService.tick(p);
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post e) {
+        var server = e.getServer();
+        if (server.getTickCount() % 20 != 0) return;
+        StatusService.applyDue(server);
+        BountyService.tick(server);
+    }
+
+    private Events() {}
+}

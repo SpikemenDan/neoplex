@@ -1,0 +1,119 @@
+package dev.plunderprotect.economy;
+
+import dev.ithundxr.createnumismatics.Numismatics;
+import dev.ithundxr.createnumismatics.content.backend.BankAccount;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Uses Numismatics bank accounts and coin items. Only loaded when Numismatics is installed,
+ * so nothing else in the mod may import Numismatics classes.
+ * Bank balances are ints in Numismatics, so amounts are clamped to Integer.MAX_VALUE.
+ */
+public final class NumismaticsEconomy implements Economy {
+    /** Coin item -> value in spurs, highest first (so payments use big coins before small ones). */
+    private static final Map<String, Integer> COINS = new LinkedHashMap<>();
+    static {
+        COINS.put("numismatics:sun", 4096);
+        COINS.put("numismatics:crown", 512);
+        COINS.put("numismatics:cog", 64);
+        COINS.put("numismatics:sprocket", 16);
+        COINS.put("numismatics:bevel", 8);
+        COINS.put("numismatics:spur", 1);
+    }
+
+    @Override public String name() { return "numismatics"; }
+
+    private static BankAccount account(UUID player) {
+        return Numismatics.BANK.getOrCreateAccount(player, BankAccount.Type.PLAYER);
+    }
+
+    @Override
+    public long bank(UUID player) {
+        return account(player).getBalance();
+    }
+
+    @Override
+    public long withdrawBank(UUID player, long amount) {
+        BankAccount acc = account(player);
+        int taken = (int) Math.min(Math.max(0, amount), acc.getBalance());
+        if (taken > 0) {
+            acc.setBalance(acc.getBalance() - taken);
+            acc.markDirty();
+        }
+        return taken;
+    }
+
+    @Override
+    public void depositBank(UUID player, long amount) {
+        if (amount <= 0) return;
+        BankAccount acc = account(player);
+        acc.deposit((int) Math.min(amount, Integer.MAX_VALUE - (long) acc.getBalance()));
+        acc.markDirty();
+    }
+
+    private static int valueOf(ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        Integer v = COINS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        return v == null ? 0 : v;
+    }
+
+    @Override
+    public long carried(ServerPlayer player) {
+        long total = 0;
+        Inventory inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            total += (long) valueOf(s) * s.getCount();
+        }
+        return total;
+    }
+
+    @Override
+    public long takeCarried(ServerPlayer player, long amount) {
+        if (amount <= 0) return 0;
+        Inventory inv = player.getInventory();
+        long owed = amount;
+        long taken = 0;
+        // Pass 1: biggest coins that fit without overpaying.
+        for (Map.Entry<String, Integer> coin : COINS.entrySet()) {
+            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(coin.getKey()));
+            int value = coin.getValue();
+            for (int i = 0; i < inv.getContainerSize() && owed >= value; i++) {
+                ItemStack s = inv.getItem(i);
+                if (!s.is(item)) continue;
+                int n = (int) Math.min(s.getCount(), owed / value);
+                s.shrink(n);
+                owed -= (long) n * value;
+                taken += (long) n * value;
+            }
+        }
+        // Pass 2: still owing but only bigger coins left: take the smallest coin that covers it, change to bank.
+        if (owed > 0) {
+            String[] ascending = COINS.keySet().toArray(new String[0]);
+            for (int c = ascending.length - 1; c >= 0 && owed > 0; c--) {
+                Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(ascending[c]));
+                int value = COINS.get(ascending[c]);
+                for (int i = 0; i < inv.getContainerSize() && owed > 0; i++) {
+                    ItemStack s = inv.getItem(i);
+                    if (!s.is(item)) continue;
+                    s.shrink(1);
+                    long change = value - Math.min(value, owed);
+                    taken += value - change;
+                    owed -= value - change;
+                    depositBank(player.getUUID(), change);
+                }
+            }
+        }
+        inv.setChanged();
+        return taken;
+    }
+}
