@@ -4,8 +4,8 @@ plugins {
 }
 
 version = mod_version
-group = 'dev.plunderprotect'
-base { archivesName = 'plunderprotect' }
+group = 'dev.neoplex.core'
+base { archivesName = 'neoplex-core' }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 

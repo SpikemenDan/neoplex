@@ -1,6 +1,6 @@
 # Custom Mod: Architecture Plan
 
-The `plunderprotect` mod enforces the Plunder & Protect rules that no existing mod covers. Its code is in `mod/`.
+Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no existing mod covers. Its code is in `mod/`.
 
 ## Ground rules
 
@@ -10,7 +10,7 @@ The `plunderprotect` mod enforces the Plunder & Protect rules that no existing m
 * **Builds on existing mods.** Open Parties and Claims (OPAC) handles the claims and parties, Numismatics
   handles money, and Ragdoll Corpse handles corpses. This mod adds the rules around them.
 * **Every number is a config option.** Values that are still undecided ship as placeholders in
-  `world/serverconfig/plunderprotect-server.toml`. Money is counted in spurs, Numismatics' smallest coin.
+  `world/serverconfig/neoplexcore-server.toml`. Money is counted in spurs, Numismatics' smallest coin.
 * **Chat text is plain English.** Clients don't have the mod's language files, so it can't use translation keys.
 
 ## Modules
@@ -18,7 +18,7 @@ The `plunderprotect` mod enforces the Plunder & Protect rules that no existing m
 | Package | Job |
 |---|---|
 | `economy` | The `Economy` interface: bank balance, carried coins, withdraw and deposit. `NumismaticsEconomy` uses Numismatics accounts and coin items. `LedgerEconomy` is a fallback with balances stored in the mod's own data. Switching to custom coins later means writing one new class. `Payments` holds the shared rules: charge from the bank first, then carried coins, with any shortfall becoming debt, and pay debt first. |
-| `data` | `PPData`, one saved-data file (`world/data/plunderprotect.dat`) holding player status, pending switches, debt, items kept from a Protected death, what was paid for each chunk, warrants and bounty state. |
+| `data` | `PPData`, one saved-data file (`world/data/neoplexcore.dat`) holding player status, pending switches, debt, items kept from a Protected death, what was paid for each chunk, warrants and bounty state. |
 | `rules/StatusService` | Protected or Plunderer. Going Protected costs a fee, every switch takes 24 real hours, and nothing switches during a fight. |
 | `rules/CombatTracker` | Remembers PvP hits for 15 s. Used for combat logging, for blocking a switch mid-fight, and for kill credit. |
 | `rules/ZoneService` | Claimed chunks are safe zones and the rest is a plunder zone. Blocks PvP damage when either player is in a safe zone. Gives a 5 s grace period after stepping out, which ends early if you attack someone. Shows "Safe zone" or "Plunder zone" above the hotbar. |
