@@ -34,6 +34,8 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue PENALTY_PERCENT;
     public static final ModConfigSpec.LongValue PENALTY_CAP;
     public static final ModConfigSpec.BooleanValue PROTECTED_KEEP_XP;
+    public static final ModConfigSpec.BooleanValue DEBT_REVOKES_PROTECTION;
+    public static final ModConfigSpec.LongValue DEBT_REVOKE_THRESHOLD;
 
     // Combat
     public static final ModConfigSpec.IntValue COMBAT_TAG_SECONDS;
@@ -97,6 +99,10 @@ public final class Config {
         PENALTY_PERCENT = b.comment("Percent of net worth (bank + carried coins) added to the penalty").defineInRange("percentOfNetWorth", 5.0, 0.0, 100.0);
         PENALTY_CAP = b.comment("Maximum penalty per death, 0 = no cap").defineInRange("cap", 4096L, 0L, Long.MAX_VALUE);
         PROTECTED_KEEP_XP = b.comment("Protected players also keep their XP").define("protectedKeepXp", true);
+        DEBT_REVOKES_PROTECTION = b.comment("A Protected player whose death penalty leaves them in debt becomes a Plunderer straight away (they keep that death's items)")
+                .define("debtRevokesProtection", true);
+        DEBT_REVOKE_THRESHOLD = b.comment("Only revoke when total debt after the death is above this. 0 = any debt.")
+                .defineInRange("debtRevokeThreshold", 0L, 0L, Long.MAX_VALUE);
         b.pop();
 
         b.push("combat");

@@ -145,6 +145,21 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   // Bounty
   A = await mkBot('Alice'); await sleep(1500);
   if (!A.entity || A.health <= 0) { A.respawn(); await sleep(1500); }
+
+  // Death into debt revokes protection (items are still kept for that death)
+  cmd('ppadmin setstatus Alice protected'); cmd('clear Alice'); cmd('give Alice minecraft:emerald 3'); await sleep(800);
+  { const mb = await run(A, '/pp', /Bank:/); const bal = +((mb || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
+    if (bal > 0) { cmd(`ppadmin debt Alice ${bal}`); await sleep(300); await run(A, `/pp debt pay ${bal}`, /Paid|don't/); } } // empty the bank
+  A.chatLog.length = 0;
+  cmd('kill Alice');
+  m = await said(A, /Death penalty/);
+  check('death into debt revokes protection', m && /now a Plunderer/.test(m), m);
+  await sleep(1000); A.respawn(); await sleep(2000);
+  const em = A.inventory.items().filter(i => i.name === 'emerald').reduce((s, i) => s + i.count, 0);
+  check('items kept for the death that caused it', em === 3, `emeralds=${em}`);
+  m = await run(A, '/pp', /Alice:/);
+  check('status shows Plunderer', m && /Alice: Plunderer/.test(m), m);
+  cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   cmd('tp Alice 400 -60 400'); cmd('tp Bob 401 -60 400');
   cmd('effect give Bob minecraft:strength 120 20');
   await sleep(7000);
