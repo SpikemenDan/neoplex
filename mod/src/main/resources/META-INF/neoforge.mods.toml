@@ -38,3 +38,7 @@ type = "optional"
 versionRange = "[1.1,)"
 ordering = "AFTER"
 side = "SERVER"
+
+# Server-side mixin into Numismatics (credit for cards). Skipped if Numismatics isn't installed.
+[[mixins]]
+config = "neoplexcore.mixins.json"

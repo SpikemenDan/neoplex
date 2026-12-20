@@ -28,6 +28,9 @@ public final class PPData extends SavedData {
     /** Warrants: player -> dimension -> chunks they may still claim there. */
     public final Map<UUID, Map<String, Integer>> warrants = new HashMap<>();
 
+    /** Epoch day interest was last charged on. */
+    public long lastInterestDay = -1;
+
     // Daily bounty
     public UUID bountyTarget;
     public int bountyTicksLeft;
@@ -76,6 +79,7 @@ public final class PPData extends SavedData {
         bountyPastTargets.forEach(u -> past.add(StringTag.valueOf(u.toString())));
         b.put("past", past);
         tag.put("bounty", b);
+        tag.putLong("lastInterestDay", lastInterestDay);
         return tag;
     }
 
@@ -99,6 +103,7 @@ public final class PPData extends SavedData {
         if (b.hasUUID("target")) d.bountyTarget = b.getUUID("target");
         d.bountyTicksLeft = b.getInt("ticksLeft");
         d.bountyLastStartDay = b.contains("lastDay") ? b.getLong("lastDay") : -1;
+        d.lastInterestDay = tag.contains("lastInterestDay") ? tag.getLong("lastInterestDay") : -1;
         for (Tag t : b.getList("past", Tag.TAG_STRING)) d.bountyPastTargets.add(UUID.fromString(t.getAsString()));
         return d;
     }

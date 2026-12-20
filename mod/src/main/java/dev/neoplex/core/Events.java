@@ -1,5 +1,6 @@
 package dev.neoplex.core;
 
+import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.rules.BountyService;
 import dev.neoplex.core.rules.CombatTracker;
@@ -12,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -101,6 +103,18 @@ public final class Events {
         if (server.getTickCount() % 20 != 0) return;
         StatusService.applyDue(server);
         BountyService.tick(server);
+        if (server.getTickCount() % 1200 == 0) BankService.tick(server);
+    }
+
+    // ---- Bank terminals ----
+
+    @SubscribeEvent
+    public static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (!Config.TERMINALS_GOVERNMENT_ONLY.get() || !(e.getEntity() instanceof ServerPlayer p)) return;
+        var t = BankService.terminal();
+        if (t == null || !e.getPlacedBlock().is(t) || p.hasPermissions(2)) return;
+        e.setCanceled(true);
+        p.sendSystemMessage(Component.literal("Only the government can build bank terminals."));
     }
 
     private Events() {}

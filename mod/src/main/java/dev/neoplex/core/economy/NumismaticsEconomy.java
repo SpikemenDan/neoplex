@@ -2,6 +2,7 @@ package dev.neoplex.core.economy;
 
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
+import dev.neoplex.core.bank.BalanceAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,7 +21,7 @@ import java.util.UUID;
  */
 public final class NumismaticsEconomy implements Economy {
     /** Coin item -> value in spurs, highest first (so payments use big coins before small ones). */
-    private static final Map<String, Integer> COINS = new LinkedHashMap<>();
+    public static final Map<String, Integer> COINS = new LinkedHashMap<>();
     static {
         COINS.put("numismatics:sun", 4096);
         COINS.put("numismatics:crown", 512);
@@ -36,20 +37,25 @@ public final class NumismaticsEconomy implements Economy {
         return Numismatics.BANK.getOrCreateAccount(player, BankAccount.Type.PLAYER);
     }
 
+    /** Real money in the account. getMaxWithdrawal() can't be used: the credit mixin adds credit to it. */
+    private static long real(BankAccount acc) {
+        return acc instanceof BalanceAccess b ? b.neoplex$realBalance() : acc.getBalance();
+    }
+
     @Override
     public long bank(UUID player) {
-        return account(player).getBalance();
+        return real(account(player));
     }
 
     @Override
     public long withdrawBank(UUID player, long amount) {
         BankAccount acc = account(player);
-        int taken = (int) Math.min(Math.max(0, amount), acc.getBalance());
-        if (taken > 0) {
-            acc.setBalance(acc.getBalance() - taken);
+        int taken = (int) Math.min(Math.min(Math.max(0, amount), real(acc)), Integer.MAX_VALUE);
+        if (taken > 0 && acc.deduct(taken, false)) { // the boolean overload never uses credit
             acc.markDirty();
+            return taken;
         }
-        return taken;
+        return 0;
     }
 
     @Override
