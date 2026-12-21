@@ -145,7 +145,7 @@
 	#	
 	#Should recruit-companions load chunks? Disabling would make patrolling in to unloaded chunk impossible.
 	#default: true
-	RecruitsChunkLoading = true
+	RecruitsChunkLoading = false
 	#RecruitsStarving
 	#	(takes effect after restart)
 	#	
