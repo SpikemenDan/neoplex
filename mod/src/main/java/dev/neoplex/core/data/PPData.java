@@ -55,7 +55,8 @@ public final class PPData extends SavedData {
 
     /** A certified market counter: the block players click, where sold items go, and where bought items come from. */
     public static final class Counter {
-        public String pos, intake, shelf;
+        /** pos = the lectern the counter's book was last used on ("" until placed); token = the certified book's id. */
+        public String pos, intake, shelf, token = "", kind = "market"; // kind: market or bank
         public Counter(String pos, String intake, String shelf) { this.pos = pos; this.intake = intake; this.shelf = shelf; }
     }
 
@@ -126,7 +127,9 @@ public final class PPData extends SavedData {
         CompoundTag ct = new CompoundTag();
         counters.forEach((name, c) -> {
             CompoundTag one = new CompoundTag();
-            one.putString("pos", c.pos);
+            one.putString("pos", c.pos == null ? "" : c.pos);
+            one.putString("token", c.token == null ? "" : c.token);
+            one.putString("kind", c.kind);
             if (c.intake != null) one.putString("intake", c.intake);
             if (c.shelf != null) one.putString("shelf", c.shelf);
             ct.put(name, one);
@@ -220,8 +223,11 @@ public final class PPData extends SavedData {
         CompoundTag ct = tag.getCompound("counters");
         for (String name : ct.getAllKeys()) {
             CompoundTag one = ct.getCompound(name);
-            d.counters.put(name, new Counter(one.getString("pos"),
-                    one.contains("intake") ? one.getString("intake") : null, one.contains("shelf") ? one.getString("shelf") : null));
+            Counter cn = new Counter(one.getString("pos"),
+                    one.contains("intake") ? one.getString("intake") : null, one.contains("shelf") ? one.getString("shelf") : null);
+            cn.token = one.getString("token");
+            if (one.contains("kind")) cn.kind = one.getString("kind");
+            d.counters.put(name, cn);
         }
         CompoundTag ex = tag.getCompound("expectedStock");
         for (String k : ex.getAllKeys()) d.expectedStock.put(k, ex.getLong(k));

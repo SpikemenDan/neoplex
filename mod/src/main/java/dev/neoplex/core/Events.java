@@ -51,17 +51,21 @@ public final class Events {
 
     // ---- Government market counters ----
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
-        String key = dev.neoplex.core.market.Warehouse.key(p.level(), e.getPos());
-        for (var entry : dev.neoplex.core.data.PPData.get(p.getServer()).counters.entrySet()) {
-            if (!entry.getValue().pos.equals(key)) continue;
-            e.setCanceled(true);
-            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-            dev.neoplex.core.market.CounterMenu.open(p, entry.getKey());
+        if (!p.level().getBlockState(e.getPos()).is(net.minecraft.world.level.block.Blocks.LECTERN)) return;
+        String counter = dev.neoplex.core.market.CounterBook.onLectern(p.serverLevel(), e.getPos());
+        if (counter == null) {
+            // Placing a certified book: refresh its pages once it's on the lectern.
+            if (dev.neoplex.core.market.CounterBook.counterOf(p.getServer(), p.getMainHandItem()) != null)
+                dev.neoplex.core.market.CounterBook.afterPlace(p.serverLevel(), e.getPos());
             return;
         }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        if (dev.neoplex.core.market.CounterBook.isBank(p.getServer(), counter)) dev.neoplex.core.bank.BankMenu.open(p, true);
+        else dev.neoplex.core.market.CounterMenu.open(p, counter);
     }
 
     // ---- Death ----
@@ -173,6 +177,8 @@ public final class Events {
             dev.neoplex.core.gov.Policy.tick(server);
             dev.neoplex.core.gov.PriceIndex.tick(server);
             dev.neoplex.core.gov.FarmTax.tick(server);
+            dev.neoplex.core.market.CounterBook.tick(server);
+            dev.neoplex.core.hud.NetWorthBoard.tick(server);
         }
     }
 

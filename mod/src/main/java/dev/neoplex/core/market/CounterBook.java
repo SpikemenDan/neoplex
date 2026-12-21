@@ -1,0 +1,176 @@
+package dev.neoplex.core.market;
+
+import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.economy.Treasury;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Certified market books. The government turns a Book and Quill into a written "Government Market" book with
+ * /gov counter book <name>. Placed on any lectern, it becomes that counter: right-clicking the lectern opens the
+ * market instead of the book, so nobody can take it off. The book's pages show the counter's status and shelf
+ * prices and are rewritten every minute and on each use. Copies (generation above 0) and books from an older
+ * certification (a different token) are ordinary books.
+ */
+public final class CounterBook {
+    private static final String NAME = "neoplex_counter", TOKEN = "neoplex_token";
+    private static final int LINES_PER_PAGE = 12, MAX_PAGES = 20;
+
+    /** Turns the held Book and Quill into the counter's certified book. Returns an error, or null. */
+    public static String certify(ServerPlayer player, String name, String kind) {
+        ItemStack held = player.getMainHandItem();
+        if (!held.is(Items.WRITABLE_BOOK)) return "Hold a Book and Quill in your main hand.";
+        MinecraftServer server = player.getServer();
+        PPData d = PPData.get(server);
+        PPData.Counter c = d.counters.get(name);
+        if (c == null) {
+            c = new PPData.Counter("", null, null);
+            c.kind = kind;
+            d.counters.put(name, c);
+        } else if (!c.kind.equals(kind)) {
+            return name + " is already a " + c.kind + " book. Pick another name.";
+        }
+        c.token = UUID.randomUUID().toString(); // any older book for this counter stops working
+        c.pos = "";
+        d.setDirty();
+        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+        CompoundTag tag = new CompoundTag();
+        tag.putString(NAME, name);
+        tag.putString(TOKEN, c.token);
+        book.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        write(server, name, book);
+        held.shrink(1);
+        if (held.isEmpty()) player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, book);
+        else if (!player.getInventory().add(book)) player.drop(book, false);
+        Warehouse.log(server, "[market] " + player.getGameProfile().getName() + " certified a " + kind + " book: " + name);
+        return null;
+    }
+
+    /** The counter this book certifies, or null if it's an ordinary, copied or revoked book. */
+    public static String counterOf(MinecraftServer server, ItemStack book) {
+        if (!book.is(Items.WRITTEN_BOOK)) return null;
+        CustomData cd = book.get(DataComponents.CUSTOM_DATA);
+        if (cd == null) return null;
+        CompoundTag tag = cd.copyTag();
+        if (!tag.contains(NAME)) return null;
+        WrittenBookContent w = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
+        if (w == null || w.generation() != 0) return null;
+        PPData.Counter c = PPData.get(server).counters.get(tag.getString(NAME));
+        return c != null && !c.token.isEmpty() && c.token.equals(tag.getString(TOKEN)) ? tag.getString(NAME) : null;
+    }
+
+    /** Called when a lectern is right-clicked. Returns the counter to open, or null to let the lectern act normally. */
+    public static String onLectern(ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern) || !lectern.hasBook()) return null;
+        MinecraftServer server = level.getServer();
+        String name = counterOf(server, lectern.getBook());
+        if (name == null) return null;
+        PPData d = PPData.get(server);
+        String key = Warehouse.key(level, pos);
+        PPData.Counter c = d.counters.get(name);
+        if (!key.equals(c.pos)) { c.pos = key; d.setDirty(); }
+        refreshLectern(server, name, lectern);
+        return name;
+    }
+
+    /** Once a minute: rewrites the pages of every certified book sitting on its lectern. */
+    public static void tick(MinecraftServer server) {
+        for (var e : PPData.get(server).counters.entrySet()) {
+            String key = e.getValue().pos;
+            if (key == null || key.isEmpty()) continue;
+            ServerLevel level = Warehouse.level(server, key);
+            BlockPos pos = Warehouse.pos(key);
+            if (level == null || !level.isLoaded(pos)) continue;
+            if (level.getBlockEntity(pos) instanceof LecternBlockEntity lectern && lectern.hasBook()
+                    && e.getKey().equals(counterOf(server, lectern.getBook())))
+                refreshLectern(server, e.getKey(), lectern);
+        }
+    }
+
+    private static void refreshLectern(MinecraftServer server, String name, LecternBlockEntity lectern) {
+        ItemStack book = lectern.getBook().copy();
+        write(server, name, book);
+        lectern.setBook(book);
+        lectern.setChanged();
+    }
+
+    private static void write(MinecraftServer server, String name, ItemStack book) {
+        PPData.Counter c = PPData.get(server).counters.get(name);
+        if (c.kind.equals("bank")) { writeBank(server, name, book); return; }
+        Warehouse.refresh(server);
+        List<Filterable<Component>> pages = new ArrayList<>();
+        int pct = Warehouse.slotsTotal() == 0 ? 0 : 100 * Warehouse.slotsUsed() / Warehouse.slotsTotal();
+        String status = !Warehouse.isOpen() ? "CLOSED (no warehouse)" : c.intake == null ? "Not buying (no intake)" : "Open";
+        pages.add(Filterable.passThrough(Component.literal(
+                "Government Market\n" + name + "\n\n"
+                        + "Status: " + status + "\n"
+                        + "Warehouse " + pct + "% full\n"
+                        + "Treasury " + Economies.fmt(Treasury.balance(server)) + "\n\n"
+                        + "Right-click this lectern to buy and sell.\n\n"
+                        + "Prices on the next pages are each, for buying from the shelf.")));
+        List<String> lines = new ArrayList<>();
+        Map<String, ItemStack> shelf = c.shelf == null ? Map.of() : Warehouse.shelf(server, c);
+        for (var e : shelf.entrySet()) {
+            String id = e.getKey();
+            boolean food = e.getValue().has(DataComponents.FOOD);
+            String n = e.getValue().getHoverName().getString();
+            if (n.length() > 16) n = n.substring(0, 15) + ".";
+            lines.add(n + ": " + Economies.fmt(Warehouse.buyQuote(id, 1, food)).replace(" spurs", "") + " (" + e.getValue().getCount() + ")");
+        }
+        if (lines.isEmpty()) lines.add("The shelf is empty.");
+        for (int i = 0; i < lines.size() && pages.size() < MAX_PAGES; i += LINES_PER_PAGE) {
+            StringBuilder b = new StringBuilder(i == 0 ? "On the shelf\n" : "");
+            for (int j = i; j < Math.min(lines.size(), i + LINES_PER_PAGE); j++) b.append(lines.get(j)).append('\n');
+            pages.add(Filterable.passThrough(Component.literal(b.toString())));
+        }
+        String time = String.format(Locale.ROOT, "%tR UTC", System.currentTimeMillis());
+        pages.add(Filterable.passThrough(Component.literal("Updated " + time + ".\n\nThis is a certified government book. Copies don't work.")));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+                Filterable.passThrough("Market: " + name), "Government", 0, pages, true));
+        book.set(DataComponents.CUSTOM_NAME, Component.literal("Government Market: " + name));
+    }
+
+    private static void writeBank(MinecraftServer server, String name, ItemStack book) {
+        List<Filterable<Component>> pages = new ArrayList<>();
+        pages.add(Filterable.passThrough(Component.literal(
+                "Government Bank\n" + name + "\n\n"
+                        + "Right-click this lectern to open your account.\n\n"
+                        + "Deposit or withdraw coins, pay off debt, and choose whether you pay with cash or your bank first.\n\n"
+                        + "Credit limit " + Economies.fmt(dev.neoplex.core.Config.CREDIT_LIMIT.get()) + ", interest "
+                        + dev.neoplex.core.Config.INTEREST_PERCENT_PER_DAY.get() + "% a day.")));
+        pages.add(Filterable.passThrough(Component.literal("Coins you carry can be lost if you die as a Plunderer. Money in the bank is safe.\n\nThis is a certified government book. Copies don't work.")));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+                Filterable.passThrough("Bank: " + name), "Government", 0, pages, true));
+        book.set(DataComponents.CUSTOM_NAME, Component.literal("Government Bank: " + name));
+    }
+
+    public static boolean isBank(MinecraftServer server, String name) {
+        PPData.Counter c = PPData.get(server).counters.get(name);
+        return c != null && c.kind.equals("bank");
+    }
+
+    /** Rewrites a certified book's pages soon after it's placed on a lectern. */
+    public static void afterPlace(ServerLevel level, BlockPos pos) {
+        level.getServer().execute(() -> onLectern(level, pos));
+    }
+
+    private CounterBook() {}
+}

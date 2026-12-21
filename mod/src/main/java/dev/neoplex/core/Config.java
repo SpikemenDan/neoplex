@@ -34,6 +34,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue PENALTY_PERCENT;
     public static final ModConfigSpec.LongValue PENALTY_CAP;
     public static final ModConfigSpec.BooleanValue PROTECTED_KEEP_XP;
+    public static final ModConfigSpec.BooleanValue PENALTY_COUNTS_CASH;
     public static final ModConfigSpec.BooleanValue DEBT_REVOKES_PROTECTION;
     public static final ModConfigSpec.LongValue DEBT_REVOKE_THRESHOLD;
     public static final ModConfigSpec.IntValue DEBT_GRACE_HOURS;
@@ -141,6 +142,7 @@ public final class Config {
         PENALTY_FLAT = b.comment("Flat part of a Protected player's death penalty").defineInRange("flat", 64L, 0L, Long.MAX_VALUE);
         PENALTY_PERCENT = b.comment("Percent of net worth (bank + carried coins) added to the penalty").defineInRange("percentOfNetWorth", 5.0, 0.0, 100.0);
         PENALTY_CAP = b.comment("Maximum penalty per death, 0 = no cap").defineInRange("cap", 4096L, 0L, Long.MAX_VALUE);
+        PENALTY_COUNTS_CASH = b.comment("Count carried coins in net worth for the penalty percent (false = bank balance only)").define("penaltyCountsCash", false);
         PROTECTED_KEEP_XP = b.comment("Protected players also keep their XP").define("protectedKeepXp", true);
         DEBT_REVOKES_PROTECTION = b.comment("A Protected player whose death penalty leaves them in debt loses protection (they keep that death's items)")
                 .define("debtRevokesProtection", true);

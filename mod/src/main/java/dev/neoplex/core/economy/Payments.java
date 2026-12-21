@@ -19,11 +19,21 @@ public final class Payments {
         return Economies.get().netWorth(player) >= amount;
     }
 
-    /** Bank first, then carried coins (if online), then any shortfall becomes debt owed to the treasury. */
+    /**
+     * Bank first, then carried coins (if online), unless the player chose cash first at a bank. Any shortfall becomes
+     * debt owed to the treasury.
+     */
     public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category) {
         Economy eco = Economies.get();
-        long bank = eco.withdrawBank(id, amount);
-        long carried = onlineOrNull != null ? eco.takeCarried(onlineOrNull, amount - bank) : 0;
+        boolean cashFirst = onlineOrNull != null && PPData.get(server).player(id).cashFirst;
+        long bank, carried;
+        if (cashFirst) {
+            carried = eco.takeCarried(onlineOrNull, amount);
+            bank = eco.withdrawBank(id, amount - carried);
+        } else {
+            bank = eco.withdrawBank(id, amount);
+            carried = onlineOrNull != null ? eco.takeCarried(onlineOrNull, amount - bank) : 0;
+        }
         Treasury.receive(server, category, bank + carried);
         long shortfall = amount - bank - carried;
         if (shortfall > 0) {
