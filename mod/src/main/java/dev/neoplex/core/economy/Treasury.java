@@ -24,6 +24,7 @@ public final class Treasury {
     public static final String REFUND = "refund";               // out: land refunds
     public static final String ADMIN_PAY = "admin_pay";         // out
     public static final String CREDIT_LENT = "credit_lent";     // out: card purchases on credit
+    public static final String BANKING = "banking";             // in/out: coins in and out of the government bank vault
     public static final String FEES = "fees";                   // in: protection fee, fares, passes
     public static final String LAND = "land";                   // in: land and warrants
     public static final String TAX = "tax";                     // in: farm tax

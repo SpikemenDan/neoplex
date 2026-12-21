@@ -38,9 +38,17 @@ public final class CombatTracker {
         LAST_ATTACK.put(attacker.getUUID(), now);
     }
 
+    private static final java.util.Map<UUID, Long> TAGGED_UNTIL = new java.util.HashMap<>();
+
+    /** Marks a player as in a fight for {@code seconds} (used for robbers). */
+    public static void tag(UUID id, int seconds) {
+        TAGGED_UNTIL.merge(id, System.currentTimeMillis() + seconds * 1000L, Math::max);
+    }
+
     public static boolean isTagged(UUID id) {
         long window = Config.COMBAT_TAG_SECONDS.get() * 1000L;
         long now = System.currentTimeMillis();
+        if (TAGGED_UNTIL.getOrDefault(id, 0L) > now) return true;
         Hit h = LAST_HIT.get(id);
         Long a = LAST_ATTACK.get(id);
         return (h != null && now - h.atMillis <= window) || (a != null && now - a <= window);

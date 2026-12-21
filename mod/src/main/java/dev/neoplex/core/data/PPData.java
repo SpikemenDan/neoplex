@@ -54,6 +54,16 @@ public final class PPData extends SavedData {
     public final Map<String, CompoundTag> services = new java.util.TreeMap<>();
 
     /** A certified market counter: the block players click, where sold items go, and where bought items come from. */
+    /** ATMs by position key: owner (null = government) and fee. Robbers with a price on their head. */
+    public final Map<String, Atm> atms = new java.util.TreeMap<>();
+    public final Map<UUID, Long> wanted = new HashMap<>();
+
+    public static final class Atm {
+        public UUID owner;
+        public double fee;
+        public Atm(UUID owner, double fee) { this.owner = owner; this.fee = fee; }
+    }
+
     public static final class Counter {
         /** pos = the lectern the counter's book was last used on ("" until placed); token = the certified book's id. */
         public String pos, intake, shelf, token = "", kind = "market"; // kind: market or bank
@@ -135,6 +145,17 @@ public final class PPData extends SavedData {
             ct.put(name, one);
         });
         tag.put("counters", ct);
+        CompoundTag at = new CompoundTag();
+        atms.forEach((k, a) -> {
+            CompoundTag one = new CompoundTag();
+            if (a.owner != null) one.putUUID("owner", a.owner);
+            one.putDouble("fee", a.fee);
+            at.put(k, one);
+        });
+        tag.put("atms", at);
+        CompoundTag wt = new CompoundTag();
+        wanted.forEach((u, v) -> wt.putLong(u.toString(), v));
+        tag.put("wanted", wt);
         CompoundTag ex = new CompoundTag();
         expectedStock.forEach(ex::putLong);
         tag.put("expectedStock", ex);
@@ -229,6 +250,13 @@ public final class PPData extends SavedData {
             if (one.contains("kind")) cn.kind = one.getString("kind");
             d.counters.put(name, cn);
         }
+        CompoundTag at = tag.getCompound("atms");
+        for (String k : at.getAllKeys()) {
+            CompoundTag one = at.getCompound(k);
+            d.atms.put(k, new Atm(one.hasUUID("owner") ? one.getUUID("owner") : null, one.getDouble("fee")));
+        }
+        CompoundTag wt = tag.getCompound("wanted");
+        for (String k : wt.getAllKeys()) d.wanted.put(UUID.fromString(k), wt.getLong(k));
         CompoundTag ex = tag.getCompound("expectedStock");
         for (String k : ex.getAllKeys()) d.expectedStock.put(k, ex.getLong(k));
         CompoundTag rl = tag.getCompound("roles");

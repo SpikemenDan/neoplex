@@ -1,5 +1,8 @@
 package dev.neoplex.core;
 
+import dev.neoplex.core.bank.AtmService;
+import dev.neoplex.core.bank.BankMenu;
+
 import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.rules.BountyService;
@@ -54,7 +57,36 @@ public final class Events {
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
-        if (!p.level().getBlockState(e.getPos()).is(net.minecraft.world.level.block.Blocks.LECTERN)) return;
+        var level = p.serverLevel();
+        var state = level.getBlockState(e.getPos());
+        if (AtmService.isAtm(state)) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            var a = AtmService.atm(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()));
+            if (p.isShiftKeyDown() && a.owner != null && a.owner.equals(p.getUUID())) AtmService.cycleFee(p, a, level, e.getPos());
+            else BankMenu.open(p, AtmService.context(level, e.getPos()));
+            return;
+        }
+        if (AtmService.isGovernmentCash(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()))
+                && !AtmService.isOwnerOrGov(p.getServer(), new PPData.Atm(null, 0), p) && !p.isCreative()) {
+            e.setCanceled(true);
+            p.displayClientMessage(Component.literal("That's the government bank's vault."), true);
+            return;
+        }
+        if (AtmService.atmAbove(level, e.getPos()) != null) { // a cash drawer
+            var a = AtmService.atm(p.getServer(), AtmService.atmAbove(level, e.getPos()));
+            if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()) {
+                if (a.owner == null || dev.neoplex.core.opac.Opac.isSafeZone(level, e.getPos())) {
+                    e.setCanceled(true);
+                    p.displayClientMessage(Component.literal("That's the ATM's cash drawer."), true);
+                } else if (ROBBED.getOrDefault(p.getUUID() + "|" + e.getPos(), 0L) < System.currentTimeMillis()) {
+                    ROBBED.put(p.getUUID() + "|" + e.getPos(), System.currentTimeMillis() + 60_000L);
+                    AtmService.robbery(p, level, e.getPos().above(), AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos())));
+                }
+            }
+            return;
+        }
+        if (!state.is(net.minecraft.world.level.block.Blocks.LECTERN)) return;
         String counter = dev.neoplex.core.market.CounterBook.onLectern(p.serverLevel(), e.getPos());
         if (counter == null) {
             // Placing a certified book: refresh its pages once it's on the lectern.
@@ -64,7 +96,10 @@ public final class Events {
         }
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        if (dev.neoplex.core.market.CounterBook.isBank(p.getServer(), counter)) dev.neoplex.core.bank.BankMenu.open(p, true);
+        if (dev.neoplex.core.market.CounterBook.isBank(p.getServer(), counter)) {
+            var c = PPData.get(p.getServer()).counters.get(counter);
+            BankMenu.open(p, c.intake != null ? AtmService.Context.government(c.intake, "Government bank: " + counter) : AtmService.Context.PLAIN);
+        }
         else dev.neoplex.core.market.CounterMenu.open(p, counter);
     }
 
@@ -80,6 +115,7 @@ public final class Events {
         dev.neoplex.core.trade.TradeManager.cancelFor(player.getUUID(), player.getGameProfile().getName() + " died"); // items back first
         DeathService.onDeath(player);
         BountyService.onDeath(server, player, killer);
+        AtmService.onDeath(server, player, killer);
         CombatTracker.clear(player.getUUID());
     }
 
@@ -186,11 +222,45 @@ public final class Events {
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent e) {
-        if (!Config.TERMINALS_GOVERNMENT_ONLY.get() || !(e.getEntity() instanceof ServerPlayer p)) return;
-        var t = BankService.terminal();
-        if (t == null || !e.getPlacedBlock().is(t) || p.hasPermissions(2)) return;
-        e.setCanceled(true);
-        p.sendSystemMessage(Component.literal("Only the government can build bank terminals."));
+        if (!(e.getEntity() instanceof ServerPlayer p) || !AtmService.isAtm(e.getPlacedBlock())) return;
+        if (Config.TERMINALS_GOVERNMENT_ONLY.get() && !p.hasPermissions(2)) {
+            e.setCanceled(true);
+            p.sendSystemMessage(Component.literal("Only the government can build bank terminals."));
+            return;
+        }
+        AtmService.onPlaced(p, p.serverLevel(), e.getPos());
+    }
+
+    private static final java.util.Map<String, Long> ROBBED = new java.util.HashMap<>();
+
+    /** Breaking an ATM or its drawer that isn't yours is a robbery. LOWEST: claim protection gets its say first. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBreak(BlockEvent.BreakEvent e) {
+        if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel level)) return;
+        var pos = e.getPos();
+        if (AtmService.isGovernmentCash(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, pos))
+                && !AtmService.isOwnerOrGov(p.getServer(), new PPData.Atm(null, 0), p) && !p.isCreative()) {
+            e.setCanceled(true);
+            return;
+        }
+        boolean atm = AtmService.isAtm(e.getState());
+        String atmKey = atm ? dev.neoplex.core.market.Warehouse.key(level, pos) : AtmService.atmAbove(level, pos);
+        if (atmKey == null) return;
+        var a = AtmService.atm(p.getServer(), atmKey);
+        var atmPos = atm ? pos : pos.above();
+        if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()
+                && (a.owner == null || dev.neoplex.core.opac.Opac.isSafeZone(level, pos))) {
+            e.setCanceled(true); // government ATMs and anything on claimed land can't be robbed
+            return;
+        }
+        if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative())
+            AtmService.robbery(p, level, atmPos, AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos.below())));
+        if (atm) { PPData.get(p.getServer()).atms.remove(atmKey); PPData.get(p.getServer()).setDirty(); }
+    }
+
+    @SubscribeEvent
+    public static void onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent e) {
+        if (e.getPlayer() == null) AtmService.removeRecipes(e.getPlayerList().getServer());
     }
 
     private Events() {}

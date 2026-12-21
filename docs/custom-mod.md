@@ -61,6 +61,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 * **Counters and banks are certified books on lecterns** (user's choice, 2026-12-21), not special blocks.
 * **The bank is physical.** There is no /bank command: a certified bank book on a lectern opens the bank menu (deposit, withdraw, pay debt, payment order). Numismatics terminals still work for coins.
 * **Net worth is bank money only** (`penaltyCountsCash = false`). Penalties are a percent of the bank balance, paid bank first then cash, or cash first if the player chose that at a bank.
+* **ATMs and robbery (0.6.0):** bank terminals can't be crafted (`removedRecipes`), only bought from the government (base value 2,048). A placed terminal is its placer's ATM; the container under it is the cash drawer (a vault under several terminals makes a player bank). Withdrawals take drawer coins and move account money from customer to owner plus a fee; deposits do the reverse minus the fee. Plunder-zone ATMs: fee cap 10%, no tax, and they can be robbed (opening or breaking the drawer: alarm to owner and Sheriff, 60 s fight tag, bounty of 25% of the drawer paid by the treasury, court log). Safe-zone ATMs: cap 3%, 10% of fees taxed, never robbable. The government bank's vault (`bank vault`) and government ATMs can't be opened or broken by non-government players. No government bank raids (user's choice). Details in the economy design doc.
 * **Net worth leaderboard**: the scoreboard objective `networth` holds every player's bank balance. A Create Display Link on a command block, set to Scoreboard / networth, shows it on a Display Board.
 * **The bounty issuer is the government (automatic).** Admins can start one on a chosen player with
   `/ppadmin bounty start <player>`.
@@ -118,6 +119,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 * **Nothing tracks the time for a protection renewal yet.** The renewal period is still undecided.
 * **Wages over a real hour, daily tax bills, the daily pay factor and proposal expiry** need real time to pass.
   The bot test uses the admin commands that run them early.
+* **Create funnels or hoppers** can drain a plunder-zone ATM drawer without an alarm.
 * **Create machines.** Harvesters and drills may not fire the drop events farm tax relies on, so Create farms may
   go untaxed. Test on the real server.
 * **Recruits costs** change live, but Recruits may keep an old value until it next reads its config.

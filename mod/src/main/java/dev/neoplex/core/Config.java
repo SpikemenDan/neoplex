@@ -23,6 +23,16 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue AUTO_REPAY_FROM_BANK;
     public static final ModConfigSpec.IntValue TERMINAL_RANGE;
     public static final ModConfigSpec.BooleanValue TERMINALS_GOVERNMENT_ONLY;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> REMOVED_RECIPES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ATM_BLOCKS;
+    public static final ModConfigSpec.DoubleValue ATM_FEE;
+    public static final ModConfigSpec.DoubleValue ATM_FEE_MAX;
+    public static final ModConfigSpec.DoubleValue ATM_FEE_MAX_SAFE;
+    public static final ModConfigSpec.LongValue ATM_FEE_MIN;
+    public static final ModConfigSpec.DoubleValue ATM_TAX_SHARE;
+    public static final ModConfigSpec.DoubleValue ROBBERY_BOUNTY_SHARE;
+    public static final ModConfigSpec.IntValue ROBBERY_TAG_SECONDS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> LEDGER_TEST_COINS;
 
     // Status
     public static final ModConfigSpec.ConfigValue<String> DEFAULT_STATUS;
@@ -127,8 +137,21 @@ public final class Config {
         AUTO_REPAY_FROM_BANK = b.comment("Money in a player's bank pays off their debt automatically (checked every minute)").define("autoRepayFromBank", true);
         TERMINAL_RANGE = b.comment("/bank can deposit or withdraw coins only within this many blocks of a Numismatics bank terminal. 0 = anywhere.")
                 .defineInRange("terminalRange", 8, 0, 64);
-        TERMINALS_GOVERNMENT_ONLY = b.comment("Only ops (permission level 2, e.g. a LuckPerms government group) can place bank terminals")
-                .define("terminalsGovernmentOnly", true);
+        TERMINALS_GOVERNMENT_ONLY = b.comment("Only ops can place bank terminals. Off: anyone can place one they bought, and it becomes their ATM")
+                .define("terminalsGovernmentOnly", false);
+        REMOVED_RECIPES = b.comment("Recipes removed at server start, so these items can only be bought from the government")
+                .defineListAllowEmpty("removedRecipes", List.of("numismatics:crafting/bank_terminal"), () -> "", o -> o instanceof String);
+        ATM_BLOCKS = b.comment("Blocks that work as ATMs when placed (the container directly below is the cash drawer)")
+                .defineListAllowEmpty("atmBlocks", List.of("numismatics:bank_terminal"), () -> "", o -> o instanceof String);
+        ATM_FEE = b.comment("Default fee on ATM deposits and withdrawals, paid to the ATM's owner").defineInRange("atmFee", 0.02, 0.0, 1.0);
+        ATM_FEE_MAX = b.comment("Highest fee an owner can set in a plunder zone").defineInRange("atmFeeMax", 0.10, 0.0, 1.0);
+        ATM_FEE_MAX_SAFE = b.comment("Highest fee an owner can set on claimed land (safe zone)").defineInRange("atmFeeMaxSafe", 0.03, 0.0, 1.0);
+        ATM_FEE_MIN = b.comment("Smallest fee in spurs when the fee isn't 0%").defineInRange("atmFeeMin", 1L, 0L, 1_000_000L);
+        ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (plunder-zone ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
+        ROBBERY_BOUNTY_SHARE = b.comment("A robber gets a bounty of this share of what the drawer held, paid by the treasury").defineInRange("robberyBountyShare", 0.25, 0.0, 10.0);
+        ROBBERY_TAG_SECONDS = b.comment("A robber counts as in a fight for this long (logging out kills them)").defineInRange("robberyTagSeconds", 60, 0, 3600);
+        LEDGER_TEST_COINS = b.comment("Only for the ledger backend (tests): items that act as coins, as id=value")
+                .defineListAllowEmpty("ledgerTestCoins", List.of(), () -> "", o -> o instanceof String);
         b.pop();
 
         b.push("status");
@@ -212,7 +235,7 @@ public final class Config {
                         "minecraft:ice=0.2", "minecraft:snowball=0.05", "minecraft:mud=0.1", "minecraft:moss_block=0.3",
                         "minecraft:coal=1", "minecraft:iron_ingot=4", "minecraft:iron_nugget=0.45", "minecraft:gold_ingot=8",
                         "minecraft:gold_nugget=0.9", "minecraft:copper_ingot=1.5", "create:zinc_ingot=2.5", "minecraft:raw_iron=3", "minecraft:raw_copper=1", "minecraft:raw_gold=6", "create:raw_zinc=2",
-                        "minecraft:diamond=64", "minecraft:emerald=32", "minecraft:lapis_lazuli=1.5", "minecraft:redstone=1",
+                        "minecraft:diamond=64", "numismatics:bank_terminal=2048", "minecraft:emerald=32", "minecraft:lapis_lazuli=1.5", "minecraft:redstone=1",
                         "minecraft:quartz=1.5", "minecraft:amethyst_shard=1", "minecraft:ancient_debris=256", "minecraft:glowstone_dust=1",
                         "minecraft:string=0.5", "minecraft:bone=0.5", "minecraft:gunpowder=2", "minecraft:rotten_flesh=0.1",
                         "minecraft:spider_eye=1", "minecraft:ender_pearl=8", "minecraft:blaze_rod=8", "minecraft:slime_ball=2",
