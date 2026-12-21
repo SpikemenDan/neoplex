@@ -40,7 +40,7 @@ Players hire recruits with Numismatics coins. The overrides are in `pack/server-
 - Hiring is paid in sprockets (16 each): recruit 8, bowman 12, crossbowman 16, shieldman 20, horseman 40, nomad 38. That's 128 to 640 spurs.
 - Upkeep is 1 sprocket per recruit per hour. Unpaid recruits lose morale.
 - Each player can have at most 20 recruits.
-- Recruits don't load chunks.
+- Recruits load the chunks they're in, so they can patrol and fight in unloaded areas. Up to 20 per player keeps the load in check.
 - The update check is off.
 
 The licence is All Rights Reserved, so it's treated like Essential: players get it from Modrinth instead of a bundled zip.
