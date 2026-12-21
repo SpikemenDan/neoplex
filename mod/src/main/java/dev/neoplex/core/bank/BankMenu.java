@@ -44,33 +44,34 @@ public final class BankMenu extends ChestMenu {
     private final SimpleContainer display;
     private final List<String> coinIds; // smallest first
 
-    /** Opened from a certified bank book on a lectern (atBank), so coins can move without a terminal nearby. */
-    public static void open(ServerPlayer player, boolean atBank) {
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new BankMenu(id, inv, (ServerPlayer) p, atBank),
-                Component.literal("Bank")));
+    /** Opened from a certified bank book on a lectern or from an ATM; ctx says where coins go. */
+    public static void open(ServerPlayer player, AtmService.Context ctx) {
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new BankMenu(id, inv, (ServerPlayer) p, ctx),
+                Component.literal(ctx.label())));
     }
 
-    private final boolean atBank;
+    private final AtmService.Context ctx;
 
-    private BankMenu(int id, Inventory inv, ServerPlayer player, boolean atBank) {
-        this(id, inv, player, new SimpleContainer(27), atBank);
+    private BankMenu(int id, Inventory inv, ServerPlayer player, AtmService.Context ctx) {
+        this(id, inv, player, new SimpleContainer(27), ctx);
     }
 
-    private BankMenu(int id, Inventory inv, ServerPlayer player, SimpleContainer display, boolean atBank) {
+    private BankMenu(int id, Inventory inv, ServerPlayer player, SimpleContainer display, AtmService.Context ctx) {
         super(MenuType.GENERIC_9x3, id, inv, display, 3);
         this.player = player;
-        this.atBank = atBank;
+        this.ctx = ctx;
         this.display = display;
-        List<String> ids = new ArrayList<>(NumismaticsEconomy.COINS.keySet());
+        List<String> ids = new ArrayList<>(Economies.coins().keySet());
         java.util.Collections.reverse(ids);
-        this.coinIds = Economies.get().name().equals("numismatics") ? ids : List.of();
+        // Without a cash drawer, coins only move through Numismatics itself.
+        this.coinIds = ctx.drawer() != null || Economies.get().name().equals("numismatics") ? ids : List.of();
         refresh();
     }
 
     private void refresh() {
         Economy eco = Economies.get();
         PlayerRecord r = PPData.get(player.getServer()).player(player.getUUID());
-        boolean near = atBank || BankService.nearTerminal(player);
+        boolean near = true;
         String needTerminal = "Stand within " + Config.TERMINAL_RANGE.get() + " blocks of a bank terminal";
         display.clearContent();
 
@@ -90,7 +91,7 @@ public final class BankMenu extends ChestMenu {
             for (int i = 0; i < coinIds.size(); i++) {
                 String id = coinIds.get(i);
                 Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
-                int value = NumismaticsEconomy.COINS.get(id);
+                int value = Economies.coins().get(id);
                 display.setItem(FIRST_COIN + i, icon(item, "Withdraw " + item.getDescription().getString(), ChatFormatting.WHITE,
                         "Worth " + Economies.fmt(value),
                         near ? "Left-click: 1   Right-click: 8" : needTerminal));
@@ -151,16 +152,16 @@ public final class BankMenu extends ChestMenu {
             long paid = BankService.repayFromBank(server, player.getUUID(), slot == PAY_ALL ? Long.MAX_VALUE : 64);
             say(paid > 0 ? "Paid " + Economies.fmt(paid) + " of debt." : "Nothing paid: no debt, or no money in the bank.");
         } else if (slot == DEPOSIT && !coinIds.isEmpty()) {
-            if (!atBank && !BankService.nearTerminal(player)) { say("Go to a bank to deposit coins."); return; }
+            if (ctx.drawer() != null) { say(AtmService.deposit(player, ctx)); refresh(); return; }
             long carried = eco.carried(player);
             long taken = eco.takeCarried(player, carried);
             eco.depositBank(player.getUUID(), taken);
             say(taken > 0 ? "Deposited " + Economies.fmt(taken) + "." : "You have no coins to deposit.");
         } else if (slot >= FIRST_COIN && slot < FIRST_COIN + coinIds.size()) {
-            if (!atBank && !BankService.nearTerminal(player)) { say("Go to a bank to withdraw coins."); return; }
             if (Config.AUTO_REPAY_FROM_BANK.get()) BankService.repayFromBank(server, player.getUUID(), Long.MAX_VALUE); // debt first
             String id = coinIds.get(slot - FIRST_COIN);
-            int value = NumismaticsEconomy.COINS.get(id);
+            if (ctx.drawer() != null) { say(AtmService.withdraw(player, ctx, id, rightClick ? 8 : 1)); refresh(); return; }
+            int value = Economies.coins().get(id);
             int count = rightClick ? 8 : 1;
             long taken = eco.withdrawBank(player.getUUID(), (long) value * count);
             int coins = (int) (taken / value);

@@ -26,6 +26,7 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | right-click a certified bank book on a lectern | everyone | Bank menu: balance, debt, credit left, interest, deposit and withdraw coins, pay off debt, choose cash-first or bank-first payments. There is no /bank command |
 | `/trade <player>`, `/trade accept\|deny <player>` | everyone | Trade window: items plus bank money, market value shown, both must accept |
 | `/price` | everyone | Government price, stock and base value of the held item |
+| place a bank terminal (bought, not craftable) with a chest or vault under it | everyone | Your ATM: others use their accounts there and pay your fee. Sneak-right-click to set the fee (up to 10% in plunder zones, 3% on claimed land) |
 | right-click a certified market book on a lectern | everyone | Government market: shift-click a stack to sell, click shelf items to buy |
 | `/gov`, `/gov index`, `/gov tax` | everyone | Government roster, price index and wage, your farm tax so far today |
 | `/handle`, `/handle list`, `/handle settings`, `/handle vote <id> yes\|no` | everyone (votes: Protected) | Open proposals, history, settings, vote |
@@ -48,7 +49,7 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/ppadmin values export`, `/ppadmin values recompute` | op 2 | Write every item's base value to `neoplexcore-base-values.csv`, or work them out again after a config change |
 | `/ppadmin warehouse add\|remove <pos>`, `list`, `audit`, `accept` | op 2 | Warehouse vaults and the stock audit |
 | `/ppadmin counter book <name>` (hold a Book and Quill), `counter intake\|shelf <name> <pos>`, `remove`, `list` | op 2 | Certified market books and their chests. Re-certifying a name voids the old book |
-| `/ppadmin bank book <name>` (hold a Book and Quill) | op 2 | Certified bank book (also `/gov bank book` for the Treasurer, Minister or President) |
+| `/ppadmin bank book <name>` (hold a Book and Quill), `bank vault <name> <pos>`, `bank government` (look at an ATM) | op 2 | Certified bank book, the government bank's coin vault, make an ATM a government one (also `/gov bank ...` for the Treasurer, Minister or President) |
 | `/ppadmin treasury`, `/ppadmin treasury print <amount>` | op 2 | Money positions and flows, emergency printing (logged) |
 | `/ppadmin market stop\|allow <item>` | op 2 | Stop or resume government buying of an item |
 | `/ppadmin role set <role> <player>`, `/ppadmin role clear <player>` | op 2 | Assign election winners (president, economist, treasurer, minister, sheriff, justice) |

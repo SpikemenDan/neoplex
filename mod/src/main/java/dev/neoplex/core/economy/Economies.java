@@ -24,6 +24,17 @@ public final class Economies {
         return current;
     }
 
+    /** Coin item id -> value, largest first. Numismatics coins, or the ledger's test coins. */
+    public static java.util.Map<String, Integer> coins() {
+        if (get().name().equals("numismatics")) return NumismaticsEconomy.COINS;
+        java.util.Map<String, Integer> m = new java.util.LinkedHashMap<>();
+        java.util.List<String[]> pairs = new java.util.ArrayList<>();
+        for (String s : dev.neoplex.core.Config.LEDGER_TEST_COINS.get()) { String[] kv = s.split("="); if (kv.length == 2) pairs.add(kv); }
+        pairs.sort((a, b) -> Integer.parseInt(b[1].trim()) - Integer.parseInt(a[1].trim()));
+        for (String[] kv : pairs) m.put(kv[0].trim(), Integer.parseInt(kv[1].trim()));
+        return m;
+    }
+
     public static String fmt(long spurs) {
         return String.format("%,d %s", spurs, Config.CURRENCY_NAME.get());
     }

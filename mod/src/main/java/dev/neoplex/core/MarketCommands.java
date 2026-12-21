@@ -77,9 +77,26 @@ public final class MarketCommands {
             String name = StringArgumentType.getString(c, "name");
             String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), name, "bank");
             if (err != null) { c.getSource().sendFailure(Component.literal(err)); return 0; }
-            c.getSource().sendSuccess(() -> Component.literal("Certified bank book " + name + ". Put it on a lectern: players right-click it to bank."), true);
+            c.getSource().sendSuccess(() -> Component.literal("Certified bank book " + name + ". Put it on a lectern: players right-click it to bank. Set its coin vault with bank vault " + name + " <pos>."), true);
             return 1;
-        })));
+        })))
+                .then(literal("vault").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                        .executes(c -> counterSet(c, "intake")))))
+                .then(literal("government").executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    var hit = p.pick(6, 0, false);
+                    if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || !dev.neoplex.core.bank.AtmService.isAtm(p.level().getBlockState(bh.getBlockPos()))) {
+                        c.getSource().sendFailure(Component.literal("Look at an ATM (bank terminal)."));
+                        return 0;
+                    }
+                    var a = dev.neoplex.core.bank.AtmService.atm(c.getSource().getServer(), Warehouse.key(p.level(), bh.getBlockPos()));
+                    a.owner = null;
+                    a.fee = 0;
+                    PPData.get(c.getSource().getServer()).setDirty();
+                    Warehouse.log(c.getSource().getServer(), "[bank] " + p.getGameProfile().getName() + " made ATM " + Warehouse.key(p.level(), bh.getBlockPos()) + " a government ATM");
+                    c.getSource().sendSuccess(() -> Component.literal("That ATM now belongs to the government: free to use, backed by the treasury."), true);
+                    return 1;
+                }));
     }
 
     public static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> counterNode() {

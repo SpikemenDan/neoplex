@@ -434,6 +434,76 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   { const n1 = log.length; cmd('scoreboard players get Alice networth'); await sleep(800);
     check('net worth scoreboard for Create display boards', log.slice(n1).some(l => /Alice has \d+ \[Net worth\]/.test(l)), log.slice(n1).join(' | ')); }
 
+  // ATMs (test server: lodestone stands in for the bank terminal, emeralds for coins worth 1 spur)
+  { const r0 = log.length; cmd('recipe give Bob minecraft:lodestone'); await sleep(800);
+    check('government-only items have no recipe', log.slice(r0).some(l => /Unknown recipe/.test(l)), log.slice(r0).join(' | ')); }
+  const VV = require('vec3');
+  cmd('tp Alice 328 -60 330'); cmd('tp Bob 332 -60 330'); cmd('clear Alice'); cmd('clear Bob');
+  cmd('ppadmin pay Alice 500'); cmd('ppadmin pay Bob 500'); cmd('give Alice minecraft:lodestone 1'); await sleep(2000);
+  A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'lodestone').slot - 36); await sleep(300);
+  A.chatLog.length = 0;
+  await A.lookAt(new VV(330.5, -60.5, 330.5));
+  await A.placeBlock(A.blockAt(new VV(330, -61, 330)), new VV(0, 1, 0)).catch(e => {});
+  check('a placed terminal becomes its owner\'s ATM', !!(await said(A, /Your ATM is set up/)), A.chatLog.join(' | '));
+  cmd('setblock 330 -61 330 minecraft:chest'); await sleep(300);
+  cmd('item replace block 330 -61 330 container.0 with minecraft:emerald 64'); await sleep(500);
+  const atmWin = async (bot) => new Promise(res => { bot.once('windowOpen', res); bot.activateBlock(bot.blockAt(new VV(330, -60, 330))).catch(() => {}); setTimeout(() => res(null), 5000); });
+  const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
+  const aBefore = await bankOf(A), bBefore = await bankOf(B);
+  await B.lookAt(new VV(330.5, -59.5, 330.5));
+  let aw = await atmWin(B);
+  check('an ATM opens the bank menu with its owner and fee', !!aw && /ATM: Alice, fee 2%/.test(JSON.stringify(aw.title)), aw && JSON.stringify(aw.title));
+  if (aw) {
+    B.chatLog.length = 0;
+    await B.clickWindow(12, 1, 0); // right-click: withdraw 8
+    m = await said(B, /Withdrew|Not enough|Out of cash/);
+    check('withdrawing takes coins from the drawer, with the fee', m && /Withdrew 8 x Emerald \(fee 1 spurs\)/.test(m), m);
+    await sleep(500);
+    B.chatLog.length = 0;
+    await B.clickWindow(10, 0, 0); // deposit all
+    m = await said(B, /Deposited|full|can't|no coins/);
+    check('depositing puts coins in the drawer, with the fee', m && /Deposited 8 spurs \(fee 1 spurs\)/.test(m), m);
+    B.closeWindow(aw); await sleep(500);
+  }
+  const aAfter = await bankOf(A), bAfter = await bankOf(B);
+  check('the owner earns the fees and accounts balance out', aAfter - aBefore === 2 && bBefore - bAfter === 2, `Alice ${aBefore}->${aAfter}, Bob ${bBefore}->${bAfter}`);
+  A.chatLog.length = 0;
+  A.setControlState('sneak', true); await sleep(300);
+  await A.activateBlock(A.blockAt(new VV(330, -60, 330))).catch(() => {}); await sleep(800);
+  A.setControlState('sneak', false);
+  check('the owner sneak-clicks to change the fee', A.chatLog.some(x => /ATM fee set to 3%/.test(x)), A.chatLog.join(' | '));
+  // Robbery: Bob opens the drawer in a plunder zone
+  A.chatLog.length = 0; B.chatLog.length = 0;
+  await B.lookAt(new VV(330.5, -60.5, 331)); 
+  await B.activateBlock(B.blockAt(new VV(330, -61, 330))).catch(() => {}); await sleep(1500);
+  if (B.currentWindow) B.closeWindow(B.currentWindow);
+  check('robbing a drawer sounds the alarm for the owner', A.chatLog.some(x => /\[Alarm\] Bob is robbing your ATM/.test(x)), A.chatLog.join(' | '));
+  check('the robber is wanted with a bounty of 25% of the drawer', B.chatLog.some(x => /Wanted: Bob robbed an ATM .* Kill them for 16/.test(x)), B.chatLog.join(' | '));
+  m = await run(B, '/pp status protected', /fight|Protect|become/);
+  check('the robber counts as in a fight', m && /during a fight/.test(m), m);
+  cmd('effect give Alice minecraft:strength 60 20'); await sleep(500);
+  B.chatLog.length = 0;
+  for (let i = 0; i < 8 && B.health > 0; i++) { await A.lookAt(B.entity.position.offset(0, 1.5, 0)); A.attack(B.entity); await sleep(700); }
+  check('killing the robber pays the bounty from the treasury', !!(await said(B, /Alice collected the robbery bounty on Bob for 16/, 5000)), B.chatLog.join(' | '));
+  B.respawn(); await sleep(2000);
+  // Government bank vault behind the bank book
+  cmd('tp Bob 320 -60 320'); cmd('setblock 323 -61 320 minecraft:chest'); await sleep(1500);
+  cmd('item replace block 323 -61 320 container.0 with minecraft:emerald 10'); cmd('ppadmin bank vault main 323 -61 320'); await sleep(500);
+  await B.lookAt(new VV(322.5, -59.5, 320.5));
+  const gw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new VV(322, -60, 320))).catch(() => {}); setTimeout(() => res(null), 5000); });
+  if (gw) {
+    B.chatLog.length = 0;
+    await B.clickWindow(12, 0, 0);
+    m = await said(B, /Withdrew|Out of cash|Not enough/);
+    check('the government bank pays out coins from its vault, free', m && /Withdrew 1 x Emerald\.$/.test(m), m);
+    B.closeWindow(gw); await sleep(300);
+  } else check('the government bank pays out coins from its vault, free', false, 'no window');
+  cmd('gov fire Bob'); await sleep(500); // employees may open the vault; ordinary players may not
+  await B.lookAt(new VV(323.5, -60.5, 320.5));
+  const vw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new VV(323, -61, 320))).catch(() => {}); setTimeout(() => res(null), 3000); });
+  check("the government bank's vault can't be opened or robbed", !vw, vw && JSON.stringify(vw.title));
+  if (vw) B.closeWindow(vw);
+
   // Warrant dimension refusal (uniform message)
   cmd('execute in minecraft:the_nether run tp Alice 0 70 0'); await sleep(4000);
   m = await run(A, '/oclaims claim', /not for sale|Bought|claim/i, 6000);
