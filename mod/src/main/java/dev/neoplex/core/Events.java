@@ -30,21 +30,23 @@ public final class Events {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onIncomingDamage(LivingIncomingDamageEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer victim)) return;
-        ServerPlayer attacker = CombatTracker.pvpAttacker(e.getSource(), victim);
-        if (attacker == null) return;
-        if (ZoneService.blocksPvp(victim, attacker)) e.setCanceled(true);
+        // Players and what they own (hired recruits, tamed animals) follow the same safe-zone rules.
+        UUID[] sides = CombatTracker.sides(e.getSource(), e.getEntity());
+        if (sides == null) return;
+        if (ZoneService.blocksSideHit(e.getEntity(), e.getSource().getEntity(), sides[1])) e.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onDamageDealt(LivingDamageEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer victim) || e.getNewDamage() <= 0) return;
-        ServerPlayer attacker = CombatTracker.pvpAttacker(e.getSource(), victim);
-        if (attacker != null) {
-            CombatTracker.recordHit(victim, attacker);
-            dev.neoplex.core.trade.TradeManager.cancelFor(victim.getUUID(), "a fight started");
-            dev.neoplex.core.trade.TradeManager.cancelFor(attacker.getUUID(), "a fight started");
-        }
+        if (e.getNewDamage() <= 0) return;
+        UUID[] sides = CombatTracker.sides(e.getSource(), e.getEntity());
+        if (sides == null) return;
+        var players = e.getEntity().getServer().getPlayerList();
+        ServerPlayer victim = players.getPlayer(sides[0]), attacker = players.getPlayer(sides[1]);
+        if (victim == null || attacker == null) return; // the combat tag is for two online players
+        CombatTracker.recordHit(victim, attacker);
+        dev.neoplex.core.trade.TradeManager.cancelFor(victim.getUUID(), "a fight started");
+        dev.neoplex.core.trade.TradeManager.cancelFor(attacker.getUUID(), "a fight started");
     }
 
     // ---- Death ----

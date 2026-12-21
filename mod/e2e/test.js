@@ -70,6 +70,20 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   for (let i = 0; i < 4; i++) { B.attack(A.entity); await sleep(600); }
   check('no PvP damage in safe zone', A.health >= hp, `health ${hp} -> ${A.health}`);
 
+  // Owned mobs (hired recruits, tamed wolves) follow their owner's PvP rules
+  const intArr = (u) => { const h = u.replace(/-/g, ''); return [0, 8, 16, 24].map(i => (parseInt(h.substr(i, 8), 16) | 0)).join(','); };
+  const bobId = B.player.uuid;
+  cmd(`execute at Alice run summon minecraft:wolf ~2 ~ ~ {Owner:[I;${intArr(bobId)}],Tags:["bobwolf"],NoAI:1b}`);
+  cmd('execute at Alice run summon minecraft:wolf ~-2 ~ ~ {Tags:["wildwolf"],NoAI:1b}');
+  await sleep(1000);
+  hp = A.health;
+  cmd('damage Alice 2 minecraft:mob_attack by @e[tag=bobwolf,limit=1]'); await sleep(800);
+  check("a player's mob can't hurt players in a safe zone", A.health >= hp, `health ${hp} -> ${A.health}`);
+  hp = A.health;
+  cmd('damage Alice 2 minecraft:mob_attack by @e[tag=wildwolf,limit=1]'); await sleep(800);
+  check('wild mobs still hurt players in a safe zone', A.health < hp, `health ${hp} -> ${A.health}`);
+  cmd('kill @e[tag=wildwolf]'); cmd('kill @e[tag=bobwolf]'); cmd('effect give Alice minecraft:instant_health 1 5'); await sleep(800);
+
   // Wilderness, after grace
   cmd('tp Alice 200 -60 200'); cmd('tp Bob 201 -60 200');
   await sleep(7000);
@@ -78,6 +92,11 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   hp = A.health;
   B.attack(A.entity); await sleep(800);
   check('PvP damage in plunder zone', A.health < hp, `health ${hp} -> ${A.health}`);
+  cmd(`execute at Alice run summon minecraft:wolf ~2 ~ ~ {Owner:[I;${intArr(bobId)}],Tags:["bobwolf"],NoAI:1b}`); await sleep(800);
+  hp = A.health;
+  cmd('damage Alice 2 minecraft:mob_attack by @e[tag=bobwolf,limit=1]'); await sleep(800);
+  check("a player's mob can hurt players in a plunder zone", A.health < hp, `health ${hp} -> ${A.health}`);
+  cmd('kill @e[tag=bobwolf]');
   m = await run(A, '/pp status protected', /fight|Protect/);
   check('no status switch mid-fight', m && /during a fight/.test(m), m);
 

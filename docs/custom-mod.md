@@ -21,7 +21,7 @@ Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no
 | `data` | `PPData`, one saved-data file (`world/data/neoplexcore.dat`) holding player status, pending switches, debt, items kept from a Protected death, what was paid for each chunk, warrants and bounty state. |
 | `rules/StatusService` | Protected or Plunderer. Going Protected costs a fee, every switch takes 24 real hours, and nothing switches during a fight. |
 | `rules/CombatTracker` | Remembers PvP hits for 15 s. Used for combat logging, for blocking a switch mid-fight, and for kill credit. |
-| `rules/ZoneService` | Claimed chunks are safe zones and the rest is a plunder zone. Blocks PvP damage when either player is in a safe zone. Gives a 5 s grace period after stepping out, which ends early if you attack someone. Shows "Safe zone" or "Plunder zone" above the hotbar. |
+| `rules/ZoneService`, `rules/Owners` | Claimed chunks are safe zones and the rest is a plunder zone. Blocks PvP damage when either player is in a safe zone. Anything a player owns (Villager Recruits recruits, tamed wolves) counts as that player: their hits on another player's side are blocked in safe zones, allowed in plunder zones, and put both owners in combat. Owners are found through vanilla's `OwnableEntity` or a `getOwnerUUID()` method, so there's no compile-time link to Recruits. `/ppadmin owner` shows who owns the nearest mob. Gives a 5 s grace period after stepping out, which ends early if you attack someone. Shows "Safe zone" or "Plunder zone" above the hotbar. |
 | `rules/DeathService` | Protected deaths: the penalty is a flat amount plus a percent of net worth, capped. It comes from the bank first, then carried coins, and any shortfall becomes debt. The inventory and XP are set aside before Ragdoll Corpse sees them, then given back on respawn. If a death leaves a Protected player in debt, they keep that death's items and have 24 hours to pay the debt off. If they don't, they become a Plunderer, and they can't cancel this with `/pp status` (`debtRevokesProtection`, `debtGraceHours`, `debtRevokeThreshold`). Plunderer deaths are left to Ragdoll Corpse, and their bank is never touched. |
 | `land` | An OPAC claim-action listener runs on every claim (map screen, commands and area claims). Before a claim, it refuses warrant dimensions without a warrant, stronghold chunks plus a buffer around them, seeded decoy chunks, and claims the player can't afford. All of these refusals use the same message. After a claim, it charges the price, records it and uses up a warrant chunk. When a chunk is unclaimed, it refunds the donation share. The price is the base price + a % per chunk already owned − a team discount, × a multiplier while unopened loot chests remain, + the warrant fee. |
 | `rules/BountyService` | One bounty a day on a random online player, with no repeats until everyone online has had one. The target's timer only runs while they're online. A non-teammate kill pays the killer, and surviving pays the target. |
@@ -32,6 +32,18 @@ Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no
 | `market/PriceHistory`, `market/ChartMap`, `market/EconomyMenu` | Each traded item's value is kept hourly for 7 days and daily forever, plus an **economy index** (average traded price against base value, 100 = at base) and **money traded** per hour and day. `/economy` opens a chest menu with the index, the money traded in 24 h, and every traded or government-listed item with its value, base value and 24 h change. Clicking any of them draws its chart. `/chart [24h\|7d\|all]` charts the held item, and `/chart item <item>`, `/chart economy` and `/chart volume` chart anything. Charts are drawn on a vanilla map item (one per player, redrawn each time), so no client mod is needed. |
 | `hud/BalanceSidebar` | Each player's scoreboard sidebar shows their own status, bank balance, carried coins and debt. It's sent to that player only. |
 | `Commands`, `Events` | The player and admin commands, and the event hooks that connect it all. |
+
+## Villager Recruits (pack mod, both sides)
+
+Players hire recruits with Numismatics coins. The overrides are in `pack/server-config/recruits-server.toml`:
+- Recruits' own claims and sieges are off (`AllowClaiming = false`), so Open Parties and Claims is the only land system.
+- Hiring is paid in sprockets (16 each): recruit 8, bowman 12, crossbowman 16, shieldman 20, horseman 40, nomad 38. That's 128 to 640 spurs.
+- Upkeep is 1 sprocket per recruit per hour. Unpaid recruits lose morale.
+- Each player can have at most 20 recruits.
+- Recruits don't load chunks.
+- The update check is off.
+
+The licence is All Rights Reserved, so it's treated like Essential: players get it from Modrinth instead of a bundled zip.
 
 ## Decisions made in the skeleton (easy to change)
 
@@ -68,11 +80,12 @@ Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no
 * The full v0.1.14 server (80 jars plus this mod) boots cleanly. It picks the Numismatics backend and registers
   with OPAC.
 * `/ppadmin selftest credit` passes 7 of 7 on the full v0.1.14 server with Numismatics 1.1.0. It checks card credit, the limit, and that terminal withdrawals don't use credit.
+* Villager Recruits 1.15.2 boots with the full pack, and recruit owners are detected.
 * On the full pack, base values come out for 2,000 items from 6,700 recipes in about 0.2 s.
-* A bot test with two players passes all 58 checks on a minimal server (OPAC plus this mod, ledger economy):
+* A bot test with two players passes all 61 checks on a minimal server (OPAC plus this mod, ledger economy):
   claim pricing and refunds, safe-zone PvP, the grace period, combat logging, the fee and 24 h switch,
   Protected deaths, the `/bank` menu, the market, the bounty, Nether warrants, the sidebar, `/trade` (window,
-  values, money, accepts, swap, cancel), `/price`, base values, `/chart` and `/economy`.
+  values, money, accepts, swap, cancel), `/price`, base values, `/chart`, `/economy` and owned mobs in safe and plunder zones.
 
 ## Not yet tested or built
 
