@@ -68,15 +68,16 @@ public final class PriceHistory {
         return switch (key.substring(MONEY.length())) { case "banks" -> m[1]; case "coins" -> m[2]; case "debt" -> m[3]; default -> m[0]; };
     }
 
-    /** Average of value / base value over every traded item, as a percentage. 100 when nothing has traded. */
+    /**
+     * Price index: the government price of a fixed basket (config indexBasket) against base value, as a percentage.
+     * Only basket items the warehouse actually stocks count, so an empty warehouse reads 100 rather than 200.
+     */
     public static double index(MinecraftServer server) {
-        PPData d = PPData.get(server);
         double sum = 0;
         int n = 0;
-        for (String id : d.hourly.keySet()) {
-            if (special(id)) continue;
+        for (String id : dev.neoplex.core.Config.INDEX_BASKET.get()) {
             double base = BaseValues.of(id);
-            if (base <= 0) continue;
+            if (base <= 0 || Warehouse.stock(id) <= 0) continue;
             sum += PriceBook.unitValue(server, id) / base;
             n++;
         }

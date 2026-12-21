@@ -41,25 +41,8 @@ public final class MarketCommands {
         d.register(literal("price").executes(MarketCommands::price));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
-                .then(literal("warehouse")
-                        .then(literal("add").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> vault(c, true))))
-                        .then(literal("remove").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> vault(c, false))))
-                        .then(literal("list").executes(MarketCommands::warehouseList))
-                        .then(literal("audit").executes(MarketCommands::audit))
-                        .then(literal("accept").executes(c -> {
-                            Warehouse.acceptStock(c.getSource().getServer());
-                            c.getSource().sendSuccess(() -> Component.literal("Current warehouse stock accepted as correct for the audit."), true);
-                            return 1;
-                        })))
-                .then(literal("counter")
-                        .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
-                                .executes(c -> counterSet(c, "add")))))
-                        .then(literal("intake").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
-                                .executes(c -> counterSet(c, "intake")))))
-                        .then(literal("shelf").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
-                                .executes(c -> counterSet(c, "shelf")))))
-                        .then(literal("remove").then(argument("name", StringArgumentType.word()).executes(MarketCommands::counterRemove)))
-                        .then(literal("list").executes(MarketCommands::counterList)))
+                .then(warehouseNode())
+                .then(counterNode())
                 .then(literal("treasury").executes(MarketCommands::treasury)
                         .then(literal("print").then(argument("amount", LongArgumentType.longArg(1)).executes(c -> {
                             long n = LongArgumentType.getLong(c, "amount");
@@ -71,6 +54,32 @@ public final class MarketCommands {
                 .then(literal("market")
                         .then(literal("stop").then(argument("item", ItemArgument.item(ctx)).executes(c -> notBought(c, true))))
                         .then(literal("allow").then(argument("item", ItemArgument.item(ctx)).executes(c -> notBought(c, false))))));
+    }
+
+    /** Warehouse vault tools: admins, and the Infrastructure Minister or President through /gov. */
+    public static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> warehouseNode() {
+        return literal("warehouse")
+                        .then(literal("add").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> vault(c, true))))
+                        .then(literal("remove").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> vault(c, false))))
+                        .then(literal("list").executes(MarketCommands::warehouseList))
+                        .then(literal("audit").executes(MarketCommands::audit))
+                        .then(literal("accept").executes(c -> {
+                            Warehouse.acceptStock(c.getSource().getServer());
+                            c.getSource().sendSuccess(() -> Component.literal("Current warehouse stock accepted as correct for the audit."), true);
+                            return 1;
+                        }));
+    }
+
+    public static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> counterNode() {
+        return literal("counter")
+                        .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "add")))))
+                        .then(literal("intake").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "intake")))))
+                        .then(literal("shelf").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "shelf")))))
+                        .then(literal("remove").then(argument("name", StringArgumentType.word()).executes(MarketCommands::counterRemove)))
+                        .then(literal("list").executes(MarketCommands::counterList));
     }
 
     private static int price(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -182,7 +191,7 @@ public final class MarketCommands {
         return 1;
     }
 
-    private static int treasury(CommandContext<CommandSourceStack> c) {
+    static int treasury(CommandContext<CommandSourceStack> c) {
         MinecraftServer server = c.getSource().getServer();
         long[] m = Treasury.positions(server);
         PPData d = PPData.get(server);
@@ -204,12 +213,7 @@ public final class MarketCommands {
 
     private static int notBought(CommandContext<CommandSourceStack> c, boolean stop) {
         String id = BuiltInRegistries.ITEM.getKey(ItemArgument.getItem(c, "item").getItem()).toString();
-        List<String> list = new ArrayList<>(Config.NOT_BOUGHT.get());
-        list.remove(id);
-        if (stop) list.add(id);
-        Config.NOT_BOUGHT.set(list);
-        Config.NOT_BOUGHT.save();
-        Warehouse.log(c.getSource().getServer(), "[market] " + c.getSource().getTextName() + (stop ? " stopped buying " : " resumed buying ") + id);
+        dev.neoplex.core.gov.Policy.setBuying(c.getSource().getServer(), id, stop, c.getSource().getTextName());
         c.getSource().sendSuccess(() -> Component.literal("The government " + (stop ? "stops buying " : "buys again: ") + id + "."), true);
         return 1;
     }

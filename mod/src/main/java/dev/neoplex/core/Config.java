@@ -81,6 +81,29 @@ public final class Config {
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
     public static final ModConfigSpec.BooleanValue PAY_DEBT_FIRST;
+
+    // Government, wages and votes
+    public static final ModConfigSpec.LongValue WAGE_BASE;
+    public static final ModConfigSpec.IntValue WAGE_MAX_HOURS;
+    public static final ModConfigSpec.IntValue AFK_MINUTES;
+    public static final ModConfigSpec.IntValue VOTE_HOURS;
+    public static final ModConfigSpec.DoubleValue QUORUM_SHARE;
+    public static final ModConfigSpec.IntValue QUORUM_MIN;
+    public static final ModConfigSpec.IntValue ACTIVE_DAYS;
+    // Price index
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> INDEX_BASKET;
+    public static final ModConfigSpec.IntValue INDEX_AVERAGE_DAYS;
+    public static final ModConfigSpec.DoubleValue PAY_MAX_DAILY_CHANGE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RECRUITS_BASE_COSTS;
+    // Farm tax
+    public static final ModConfigSpec.DoubleValue TAX_CROPS;
+    public static final ModConfigSpec.DoubleValue TAX_MOBS;
+    public static final ModConfigSpec.DoubleValue TAX_ANIMALS;
+    // Government services
+    public static final ModConfigSpec.LongValue TRAIN_FARE;
+    public static final ModConfigSpec.LongValue ROAD_PASS;
+    public static final ModConfigSpec.IntValue ROAD_PASS_MINUTES;
+    public static final ModConfigSpec.LongValue SERVICE_FEE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BASE_VALUES;
     public static final ModConfigSpec.DoubleValue CRAFT_MARKUP;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_RECIPE_TYPES;
@@ -213,6 +236,42 @@ public final class Config {
         CRAFT_MARKUP = b.comment("A crafted item is worth its ingredients plus this share, for the work").defineInRange("craftMarkup", 0.05, 0.0, 10.0);
         RARITY_VALUES = b.comment("Base value of items with no listed value and no recipe, by rarity: common, uncommon, rare, epic")
                 .defineList("rarityValues", List.of(1.0, 16.0, 64.0, 256.0), () -> 1.0, o -> o instanceof Double d && d >= 0);
+        b.pop();
+
+        b.push("government");
+        WAGE_BASE = b.comment("Government employee wage per active hour at price index 100 (scaled by the index)").defineInRange("wageBase", 48L, 0L, 1_000_000L);
+        WAGE_MAX_HOURS = b.comment("Paid hours per employee per day").defineInRange("wageMaxHoursPerDay", 8, 0, 24);
+        AFK_MINUTES = b.comment("Minutes without moving before a player stops counting as active").defineInRange("afkMinutes", 5, 1, 60);
+        VOTE_HOURS = b.comment("How long a /handle proposal stays open for votes").defineInRange("voteHours", 24, 1, 24 * 14);
+        QUORUM_SHARE = b.comment("Share of Protected players active in the last activeDays who must vote").defineInRange("quorumShare", 0.25, 0.0, 1.0);
+        QUORUM_MIN = b.comment("Never fewer votes than this").defineInRange("quorumMin", 3, 1, 1000);
+        ACTIVE_DAYS = b.comment("A player counts as active if seen within this many days").defineInRange("activeDays", 7, 1, 90);
+        b.pop();
+
+        b.push("priceIndex");
+        INDEX_BASKET = b.comment("Everyday goods in the price index (their government price vs base value; 100 = at base)")
+                .defineListAllowEmpty("basket", List.of("minecraft:bread", "minecraft:oak_log", "minecraft:iron_ingot", "minecraft:coal",
+                        "minecraft:wheat", "minecraft:cobblestone", "minecraft:copper_ingot", "minecraft:white_wool", "minecraft:cooked_beef",
+                        "create:andesite_alloy"), () -> "", o -> o instanceof String);
+        INDEX_AVERAGE_DAYS = b.comment("Wages and hire costs follow the average index over this many days").defineInRange("averageDays", 7, 1, 60);
+        PAY_MAX_DAILY_CHANGE = b.comment("Wages and hire costs move at most this much a day, up or down").defineInRange("maxDailyChange", 0.05, 0.0, 1.0);
+        RECRUITS_BASE_COSTS = b.comment("Villager Recruits hire costs at index 100 (setting=amount), scaled by the index each day",
+                        "Upkeep (RecruitsPaymentAmount) is scaled too.")
+                .defineListAllowEmpty("recruitsBaseCosts", List.of("RecruitCost=8", "BowmanCost=12", "CrossbowmanCost=16", "ShieldmanCost=20",
+                        "HorsemanCost=40", "NomadCost=38", "RecruitsPaymentAmount=1"), () -> "", o -> o instanceof String s && s.contains("="));
+        b.pop();
+
+        b.push("farmTax");
+        TAX_CROPS = b.comment("Daily tax on crops harvested on claimed land, as a share of their base value").defineInRange("crops", 0.05, 0.0, 1.0);
+        TAX_MOBS = b.comment("Tax on mob drops from kills on claimed land").defineInRange("mobDrops", 0.10, 0.0, 1.0);
+        TAX_ANIMALS = b.comment("Tax on animal products (wool, milk) on claimed land").defineInRange("animalProducts", 0.05, 0.0, 1.0);
+        b.pop();
+
+        b.push("services");
+        TRAIN_FARE = b.comment("Plunderer fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
+        ROAD_PASS = b.comment("Plunderer pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
+        ROAD_PASS_MINUTES = b.comment("How long a road pass lasts").defineInRange("roadPassMinutes", 60, 1, 24 * 60);
+        SERVICE_FEE = b.comment("Plunderer fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
         b.pop();
 
         b.push("trading");

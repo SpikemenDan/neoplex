@@ -40,6 +40,19 @@ public final class PPData extends SavedData {
     public final Map<String, Long> expectedStock = new HashMap<>();
     public final Map<String, Integer> auditStrikes = new HashMap<>();
 
+    /** Government: elected roles (role name -> holders), employees (player -> the role that hired them), policy votes. */
+    public final Map<String, List<UUID>> roles = new java.util.TreeMap<>();
+    public final Map<UUID, String> employees = new HashMap<>();
+    public final List<CompoundTag> proposals = new ArrayList<>();
+    public int nextProposalId = 1;
+    /** Wages and hire costs are multiplied by this; follows the price index, at most a few % a day. */
+    public double payFactor = 1.0;
+    public long lastIndexDay = -1;
+    /** Farm tax owed since the last daily bill (claim owner -> spurs), and government service areas. */
+    public final Map<UUID, Double> taxDue = new HashMap<>();
+    public long lastTaxDay = -1;
+    public final Map<String, CompoundTag> services = new java.util.TreeMap<>();
+
     /** A certified market counter: the block players click, where sold items go, and where bought items come from. */
     public static final class Counter {
         public String pos, intake, shelf;
@@ -122,6 +135,29 @@ public final class PPData extends SavedData {
         CompoundTag ex = new CompoundTag();
         expectedStock.forEach(ex::putLong);
         tag.put("expectedStock", ex);
+        CompoundTag rl = new CompoundTag();
+        roles.forEach((role, ids) -> {
+            ListTag l = new ListTag();
+            ids.forEach(u -> l.add(StringTag.valueOf(u.toString())));
+            rl.put(role, l);
+        });
+        tag.put("roles", rl);
+        CompoundTag emp = new CompoundTag();
+        employees.forEach((u, role) -> emp.putString(u.toString(), role));
+        tag.put("employees", emp);
+        ListTag props = new ListTag();
+        props.addAll(proposals);
+        tag.put("proposals", props);
+        tag.putInt("nextProposalId", nextProposalId);
+        tag.putDouble("payFactor", payFactor);
+        tag.putLong("lastIndexDay", lastIndexDay);
+        CompoundTag tax = new CompoundTag();
+        taxDue.forEach((u, v) -> tax.putDouble(u.toString(), v));
+        tag.put("taxDue", tax);
+        tag.putLong("lastTaxDay", lastTaxDay);
+        CompoundTag sv = new CompoundTag();
+        services.forEach(sv::put);
+        tag.put("services", sv);
         tag.put("hourly", saveSeries(hourly));
         tag.put("daily", saveSeries(daily));
         tag.putLong("lastHistoryHour", lastHistoryHour);
@@ -189,6 +225,23 @@ public final class PPData extends SavedData {
         }
         CompoundTag ex = tag.getCompound("expectedStock");
         for (String k : ex.getAllKeys()) d.expectedStock.put(k, ex.getLong(k));
+        CompoundTag rl = tag.getCompound("roles");
+        for (String role : rl.getAllKeys()) {
+            List<UUID> ids = new ArrayList<>();
+            for (Tag t : rl.getList(role, Tag.TAG_STRING)) ids.add(UUID.fromString(t.getAsString()));
+            d.roles.put(role, ids);
+        }
+        CompoundTag emp = tag.getCompound("employees");
+        for (String k : emp.getAllKeys()) d.employees.put(UUID.fromString(k), emp.getString(k));
+        for (Tag t : tag.getList("proposals", Tag.TAG_COMPOUND)) d.proposals.add((CompoundTag) t);
+        d.nextProposalId = Math.max(1, tag.getInt("nextProposalId"));
+        d.payFactor = tag.contains("payFactor") ? tag.getDouble("payFactor") : 1.0;
+        d.lastIndexDay = tag.contains("lastIndexDay") ? tag.getLong("lastIndexDay") : -1;
+        CompoundTag tax = tag.getCompound("taxDue");
+        for (String k : tax.getAllKeys()) d.taxDue.put(UUID.fromString(k), tax.getDouble(k));
+        d.lastTaxDay = tag.contains("lastTaxDay") ? tag.getLong("lastTaxDay") : -1;
+        CompoundTag sv = tag.getCompound("services");
+        for (String k : sv.getAllKeys()) d.services.put(k, sv.getCompound(k));
         loadSeries(tag.getCompound("hourly"), d.hourly);
         loadSeries(tag.getCompound("daily"), d.daily);
         d.lastHistoryHour = tag.contains("lastHistoryHour") ? tag.getLong("lastHistoryHour") : -1;

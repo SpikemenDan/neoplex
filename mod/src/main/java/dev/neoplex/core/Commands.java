@@ -73,6 +73,7 @@ public final class Commands {
                 })));
 
         MarketCommands.register(d, e.getBuildContext());
+        GovCommands.register(d);
 
         d.register(literal("economy").executes(c -> {
             dev.neoplex.core.market.EconomyMenu.open(c.getSource().getPlayerOrException());

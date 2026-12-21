@@ -96,6 +96,7 @@ public final class Events {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         PPData d = PPData.get(p.getServer());
         d.player(p.getUUID()).lastName = p.getGameProfile().getName();
+        d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
         d.setDirty();
         if (p.isAlive()) DeathService.restore(p); // in case a respawn was missed (crash between death and respawn)
     }
@@ -104,12 +105,16 @@ public final class Events {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
+        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        dev.neoplex.core.gov.Government.forget(p.getUUID());
         if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
             p.getServer().getPlayerList().broadcastSystemMessage(
                     Component.literal(p.getGameProfile().getName() + " logged out during a fight and died.").withStyle(ChatFormatting.RED), false);
             p.kill(); // same death rules as any other death; leaves a corpse for Plunderers
         }
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
+        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        dev.neoplex.core.gov.Government.forget(p.getUUID());
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
@@ -133,6 +138,9 @@ public final class Events {
         if (server.getTickCount() % 1200 == 0) {
             BankService.tick(server);
             dev.neoplex.core.market.PriceHistory.tick(server);
+            dev.neoplex.core.gov.Government.minute(server);
+            dev.neoplex.core.gov.Policy.tick(server);
+            dev.neoplex.core.gov.PriceIndex.tick(server);
         }
     }
 
