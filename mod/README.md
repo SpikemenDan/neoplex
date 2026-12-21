@@ -23,10 +23,10 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/pp` | everyone | Status, bank, carried coins, debt, zone |
 | `/pp status protected` / `plunderer` | everyone | Queue a switch (24 h delay, fee to go Protected, not mid-fight). Repeat your current status to cancel |
 | `/pp debt pay <amount>` | everyone | Pay off debt |
-| `/bank` | everyone | Bank menu: balance, debt, credit left, interest. Deposit and withdraw coins (near a bank terminal), pay off debt |
+| right-click a certified bank book on a lectern | everyone | Bank menu: balance, debt, credit left, interest, deposit and withdraw coins, pay off debt, choose cash-first or bank-first payments. There is no /bank command |
 | `/trade <player>`, `/trade accept\|deny <player>` | everyone | Trade window: items plus bank money, market value shown, both must accept |
 | `/price` | everyone | Government price, stock and base value of the held item |
-| right-click a certified counter | everyone | Government market: shift-click a stack to sell, click shelf items to buy |
+| right-click a certified market book on a lectern | everyone | Government market: shift-click a stack to sell, click shelf items to buy |
 | `/gov`, `/gov index`, `/gov tax` | everyone | Government roster, price index and wage, your farm tax so far today |
 | `/handle`, `/handle list`, `/handle settings`, `/handle vote <id> yes\|no` | everyone (votes: Protected) | Open proposals, history, settings, vote |
 | `/handle propose <setting> <value>` | Economist | Propose a change; also `stopBuying`, `resumeBuying <item>`, `printMoney <amount>` |
@@ -47,7 +47,8 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/ppadmin owner` | op 2 | Who owns the nearest mob (checks hired recruits are linked to their player) |
 | `/ppadmin values export`, `/ppadmin values recompute` | op 2 | Write every item's base value to `neoplexcore-base-values.csv`, or work them out again after a config change |
 | `/ppadmin warehouse add\|remove <pos>`, `list`, `audit`, `accept` | op 2 | Warehouse vaults and the stock audit |
-| `/ppadmin counter add\|intake\|shelf <name> <pos>`, `remove`, `list` | op 2 | Certified counters |
+| `/ppadmin counter book <name>` (hold a Book and Quill), `counter intake\|shelf <name> <pos>`, `remove`, `list` | op 2 | Certified market books and their chests. Re-certifying a name voids the old book |
+| `/ppadmin bank book <name>` (hold a Book and Quill) | op 2 | Certified bank book (also `/gov bank book` for the Treasurer, Minister or President) |
 | `/ppadmin treasury`, `/ppadmin treasury print <amount>` | op 2 | Money positions and flows, emergency printing (logged) |
 | `/ppadmin market stop\|allow <item>` | op 2 | Stop or resume government buying of an item |
 | `/ppadmin role set <role> <player>`, `/ppadmin role clear <player>` | op 2 | Assign election winners (president, economist, treasurer, minister, sheriff, justice) |

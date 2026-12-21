@@ -43,6 +43,7 @@ public final class MarketCommands {
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
                 .then(warehouseNode())
                 .then(counterNode())
+                .then(bankNode())
                 .then(literal("treasury").executes(MarketCommands::treasury)
                         .then(literal("print").then(argument("amount", LongArgumentType.longArg(1)).executes(c -> {
                             long n = LongArgumentType.getLong(c, "amount");
@@ -70,10 +71,26 @@ public final class MarketCommands {
                         }));
     }
 
+    /** Certified bank books: admins, and the Treasurer, Minister or President through /gov. */
+    public static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> bankNode() {
+        return literal("bank").then(literal("book").then(argument("name", StringArgumentType.word()).executes(c -> {
+            String name = StringArgumentType.getString(c, "name");
+            String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), name, "bank");
+            if (err != null) { c.getSource().sendFailure(Component.literal(err)); return 0; }
+            c.getSource().sendSuccess(() -> Component.literal("Certified bank book " + name + ". Put it on a lectern: players right-click it to bank."), true);
+            return 1;
+        })));
+    }
+
     public static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> counterNode() {
         return literal("counter")
-                        .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
-                                .executes(c -> counterSet(c, "add")))))
+                        .then(literal("book").then(argument("name", StringArgumentType.word()).executes(c -> {
+                            String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name"), "market");
+                            if (err != null) { c.getSource().sendFailure(Component.literal(err)); return 0; }
+                            c.getSource().sendSuccess(() -> Component.literal("Certified market book for counter " + StringArgumentType.getString(c, "name")
+                                    + ". Put it on a lectern, then set the intake and shelf chests. Any older book for this counter no longer works."), true);
+                            return 1;
+                        })))
                         .then(literal("intake").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
                                 .executes(c -> counterSet(c, "intake")))))
                         .then(literal("shelf").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
@@ -155,11 +172,8 @@ public final class MarketCommands {
         MinecraftServer server = c.getSource().getServer();
         PPData d = PPData.get(server);
         PPData.Counter counter = d.counters.get(name);
-        if (what.equals("add")) {
-            if (counter == null) d.counters.put(name, new PPData.Counter(key, null, null));
-            else counter.pos = key;
-        } else {
-            if (counter == null) { c.getSource().sendFailure(Component.literal("No counter called " + name + ". Add it first.")); return 0; }
+        {
+            if (counter == null) { c.getSource().sendFailure(Component.literal("No counter called " + name + ". Make its book first with counter book " + name + ".")); return 0; }
             if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
                 c.getSource().sendFailure(Component.literal("That block has no item storage (use a chest, barrel or vault)."));
                 return 0;
@@ -185,7 +199,7 @@ public final class MarketCommands {
     private static int counterList(CommandContext<CommandSourceStack> c) {
         PPData d = PPData.get(c.getSource().getServer());
         StringBuilder sb = new StringBuilder("Market counters: " + d.counters.size());
-        d.counters.forEach((n, k) -> sb.append("\n  ").append(n).append(" at ").append(k.pos)
+        d.counters.forEach((n, k) -> sb.append("\n  ").append(n).append(k.pos == null || k.pos.isEmpty() ? " (book not on a lectern yet)" : " on the lectern at " + k.pos)
                 .append(", intake ").append(k.intake == null ? "none" : k.intake).append(", shelf ").append(k.shelf == null ? "none" : k.shelf));
         c.getSource().sendSystemMessage(Component.literal(sb.toString()));
         return 1;

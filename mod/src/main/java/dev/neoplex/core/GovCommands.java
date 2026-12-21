@@ -94,7 +94,8 @@ public final class GovCommands {
                             return say(c, all.isEmpty() ? "No service areas." : "Service areas:\n " + String.join("\n ", all.stream().map(Services::describe).toList()));
                         })))
                 .then(MarketCommands.warehouseNode().requires(role(Role.MINISTER, Role.PRESIDENT)))
-                .then(MarketCommands.counterNode().requires(role(Role.MINISTER, Role.PRESIDENT))));
+                .then(MarketCommands.counterNode().requires(role(Role.MINISTER, Role.PRESIDENT)))
+                .then(MarketCommands.bankNode().requires(role(Role.TREASURER, Role.MINISTER, Role.PRESIDENT))));
 
         d.register(literal("handle").executes(c -> list(c, true))
                 .then(literal("list").executes(c -> list(c, false)))

@@ -53,10 +53,6 @@ public final class Commands {
                 .then(literal("debt").then(literal("pay")
                         .then(argument("amount", LongArgumentType.longArg(1)).executes(Commands::payDebt)))));
 
-        d.register(literal("bank").executes(c -> {
-            BankMenu.open(c.getSource().getPlayerOrException());
-            return 1;
-        }));
 
         d.register(literal("trade")
                 .then(literal("accept").then(argument("player", EntityArgument.player()).executes(c -> {

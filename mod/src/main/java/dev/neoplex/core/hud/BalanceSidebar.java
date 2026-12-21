@@ -45,7 +45,7 @@ public final class BalanceSidebar {
             }
             PlayerRecord r = PPData.get(server).player(p.getUUID());
             String bank = "Bank: " + Economies.fmt(Economies.get().bank(p.getUUID()));
-            String carried = "Coins: " + Economies.fmt(Economies.get().carried(p));
+            String carried = "Cash: " + Economies.fmt(Economies.get().carried(p));
             String debt = r.debt > 0 ? "Debt: " + Economies.fmt(r.debt) : "";
             String status = r.status.pretty() + (r.pendingStatus != null ? " (changing)" : "");
             String key = bank + carried + debt + status;

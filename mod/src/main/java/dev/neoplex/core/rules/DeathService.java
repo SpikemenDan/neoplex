@@ -26,7 +26,7 @@ public final class DeathService {
         PlayerRecord r = data.player(player.getUUID());
         if (r.status != Status.PROTECTED) return;
 
-        long worth = Economies.get().netWorth(player);
+        long worth = Config.PENALTY_COUNTS_CASH.get() ? Economies.get().netWorth(player) : Economies.get().bank(player.getUUID());
         long penalty = PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), Config.PENALTY_CAP.get());
         Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY);
 

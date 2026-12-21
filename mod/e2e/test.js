@@ -135,15 +135,28 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   await sleep(800); B.respawn(); await sleep(1500);
   cmd(`ppadmin debt Bob 0`);
 
-  // Bank menu (ledger backend here: no coin buttons, terminal range doesn't apply)
+  // Bank: a certified bank book on a lectern (no /bank command; ledger backend here, so no coin buttons)
+  const V = require('vec3');
   cmd('ppadmin debt Bob 100'); await sleep(500);
   const bankBefore = +(((await run(B, '/pp', /Bank:/)) || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
-  const win = await new Promise(res => { B.once('windowOpen', res); B.chat('/bank'); setTimeout(() => res(null), 5000); });
-  check('/bank opens a menu', !!win, win && win.title);
+  m = await run(B, '/bank', /Unknown|incorrect|Bank/i);
+  check('/bank command is gone', m && /Unknown|incorrect/i.test(m), m);
+  cmd('tp Bob 320 -60 320'); cmd('setblock 322 -60 320 minecraft:lectern'); cmd('clear Bob'); cmd('give Bob minecraft:writable_book 1'); await sleep(1500);
+  B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
+  cmd('execute as Bob run ppadmin bank book main'); await sleep(800);
+  check('a Book and Quill becomes a certified bank book', B.heldItem && B.heldItem.name === 'written_book', B.heldItem && B.heldItem.name);
+  await B.lookAt(new V(322.5, -59.5, 320.5)); await B.activateBlock(B.blockAt(new V(322, -60, 320))).catch(() => {}); await sleep(1000);
+  const win = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(322, -60, 320))).catch(() => {}); setTimeout(() => res(null), 5000); });
+  check('the bank lectern opens the bank', !!win && /Bank/.test(JSON.stringify(win.title)), win && JSON.stringify(win.title));
   if (win) {
     const label = i => { const it = win.slots[i]; return it ? JSON.stringify(it.customName || it.nbt || it.components || it.name) : ''; };
     check('menu shows debt', /Debt: 100/.test(label(3)), label(3));
     check('menu shows credit left', /Credit left: 924/.test(label(5)), label(5));
+    check('menu shows the payment order', /Pay with: bank first/.test(label(19)), label(19));
+    B.chatLog.length = 0;
+    await B.clickWindow(19, 0, 0);
+    check('players can choose to pay with cash first', !!(await said(B, /You now pay with cash first/)), B.chatLog.join(' | '));
+    await B.clickWindow(19, 0, 0); await sleep(500);
     await B.clickWindow(21, 0, 0); await sleep(1000);
     check('display items cannot be taken', !B.inventory.items().some(i => i.name === 'emerald_block') && !(win.selectedItem), '');
     B.closeWindow(win); await sleep(500);
@@ -152,12 +165,19 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   }
 
   // Government market: warehouse vault, certified counter with intake and shelf, treasury
-  const V = require('vec3');
   cmd('tp Bob 300 -60 300'); await sleep(1500);
   cmd('setblock 302 -60 300 minecraft:lectern'); cmd('setblock 302 -61 301 minecraft:chest'); cmd('setblock 303 -61 301 minecraft:chest');
   cmd('setblock 304 -61 301 minecraft:barrel'); await sleep(500);
-  cmd('ppadmin warehouse add 304 -61 301'); cmd('ppadmin counter add shop 302 -60 300');
-  cmd('ppadmin counter intake shop 302 -61 301'); cmd('ppadmin counter shelf shop 303 -61 301'); await sleep(800);
+  cmd('ppadmin warehouse add 304 -61 301');
+  cmd('clear Bob'); cmd('give Bob minecraft:writable_book 1'); await sleep(800);
+  B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
+  cmd('execute as Bob run ppadmin counter book shop'); await sleep(800);
+  check('a Book and Quill becomes the certified market book', B.heldItem && B.heldItem.name === 'written_book', B.heldItem && B.heldItem.name);
+  cmd('ppadmin counter intake shop 302 -61 301'); cmd('ppadmin counter shelf shop 303 -61 301'); await sleep(500);
+  await B.lookAt(new V(302.5, -59.5, 300.5)); await B.activateBlock(B.blockAt(new V(302, -60, 300))).catch(() => {}); await sleep(1000);
+  check('the book goes on an ordinary lectern', !B.inventory.items().some(i => i.name === 'written_book'), B.inventory.items().map(i => i.name).join(','));
+  let b0 = log.length; cmd('data get block 302 -60 300 Book'); await sleep(800);
+  check('the book shows the market status and prices', log.slice(b0).some(l => /Government Market/.test(l) && /Status: Open/.test(l)), log.slice(b0).join(' ').slice(0, 300));
   m = await run(B, '/market sell', /Unknown|incorrect|market/i);
   check('/market sell is gone', m && /Unknown|incorrect/i.test(m), m);
   const openCounter = async (bot) => {
@@ -166,7 +186,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   };
   cmd('clear Bob'); cmd('give Bob minecraft:iron_ingot 10'); await sleep(800);
   let cw = await openCounter(B);
-  check('certified counter opens the market', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
+  check('the lectern with the certified book opens the market', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
   if (cw) {
     const iron = cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
     B.chatLog.length = 0;
@@ -205,6 +225,18 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     B.closeWindow(cw); await sleep(500);
   }
   cmd('ppadmin market allow minecraft:iron_ingot');
+  b0 = log.length; cmd('data get block 302 -60 300 Book'); await sleep(800);
+  check('the book updates itself with the shelf', log.slice(b0).some(l => /On the shelf/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
+  cmd('give Bob minecraft:writable_book 1'); await sleep(600);
+  B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
+  cmd('execute as Bob run ppadmin counter book shop'); await sleep(800);
+  const old = await openCounter(B);
+  check('re-certifying makes the old book an ordinary book', !old || !/Government market/.test(JSON.stringify(old.title)), old && JSON.stringify(old.title));
+  if (old) { B.closeWindow(old); await sleep(300); }
+  cmd('data modify block 302 -60 300 Book set from entity Bob SelectedItem'); await sleep(500);
+  cw = await openCounter(B);
+  check('the new book works', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
+  if (cw) { B.closeWindow(cw); await sleep(300); }
   let n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
@@ -398,6 +430,9 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
 
   m = await run(A, '/oclaims unclaim', /Refund|returned/, 6000);
   check('unclaim refunds 50%', m && /Refund: 64/.test(m), m);
+
+  { const n1 = log.length; cmd('scoreboard players get Alice networth'); await sleep(800);
+    check('net worth scoreboard for Create display boards', log.slice(n1).some(l => /Alice has \d+ \[Net worth\]/.test(l)), log.slice(n1).join(' | ')); }
 
   // Warrant dimension refusal (uniform message)
   cmd('execute in minecraft:the_nether run tp Alice 0 70 0'); await sleep(4000);
