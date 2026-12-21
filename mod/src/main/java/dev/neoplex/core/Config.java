@@ -64,10 +64,15 @@ public final class Config {
     public static final ModConfigSpec.LongValue BOUNTY_SURVIVAL_REWARD;
 
     // Market
-    public static final ModConfigSpec.DoubleValue PRICE_SMOOTHING;
-    public static final ModConfigSpec.DoubleValue MARKET_ELASTICITY;
-    public static final ModConfigSpec.DoubleValue MARKET_RECOVERY_HOURS;
-    public static final ModConfigSpec.DoubleValue MARKET_FLOOR;
+    public static final ModConfigSpec.LongValue STARTING_TREASURY;
+    public static final ModConfigSpec.DoubleValue EMPTY_PRICE_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue TARGET_STOCK_VALUE;
+    public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
+    public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
+    public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
+    public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
+    public static final ModConfigSpec.IntValue AUDIT_TOLERANCE;
 
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
@@ -75,8 +80,7 @@ public final class Config {
 
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> MARKET_BUY_PRICES;
-    public static final ModConfigSpec.BooleanValue MARKET_PAYS_DEBT_FIRST;
+    public static final ModConfigSpec.BooleanValue PAY_DEBT_FIRST;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BASE_VALUES;
     public static final ModConfigSpec.DoubleValue CRAFT_MARKUP;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_RECIPE_TYPES;
@@ -154,13 +158,25 @@ public final class Config {
         b.pop();
 
         b.push("market");
-        MARKET_BUY_PRICES = b.comment("What the government market pays per item, as item_id=price. Food is never listed: all food is player-made and player-sold.")
-                .defineListAllowEmpty("buyPrices", List.of(
-                        "minecraft:iron_ingot=4", "minecraft:gold_ingot=8", "minecraft:diamond=64",
-                        "minecraft:coal=1", "create:brass_ingot=6", "create:andesite_alloy=1"), () -> "", o -> o instanceof String s && s.contains("="));
-        MARKET_PAYS_DEBT_FIRST = b.comment("Market income pays off debt before it reaches the bank").define("paysDebtFirst", true);
+        STARTING_TREASURY = b.comment("Money the treasury starts with on a new world. After that money is only moved, never created,",
+                        "except by a printing vote or an admin.").defineInRange("startingTreasury", 50_000L, 0L, Long.MAX_VALUE);
+        PAY_DEBT_FIRST = b.comment("Government payments settle the player's debt before reaching their bank").define("paysDebtFirst", true);
+        EMPTY_PRICE_MULTIPLIER = b.comment("Price of an item when the warehouse holds none, as a multiple of its base value.",
+                        "At the target stock the price is the base value; above it the price keeps falling toward zero (no floor).")
+                .defineInRange("emptyPriceMultiplier", 2.0, 1.01, 100.0);
+        TARGET_STOCK_VALUE = b.comment("Target stock of each item: this many spurs' worth of it (so cheap goods need big piles)")
+                .defineInRange("targetStockValue", 4096.0, 1.0, 1e9);
+        TARGET_STOCK_MIN = b.comment("Smallest target stock for any item").defineInRange("targetStockMin", 1.0, 1.0, 1e9);
+        TARGET_STOCK_MAX = b.comment("Largest target stock for any item").defineInRange("targetStockMax", 16384.0, 1.0, 1e9);
+        FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
+                .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
+        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
+                .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
+        STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
+        AUDIT_TOLERANCE = b.comment("Stock gaps up to this many items (e.g. items in transit on belts) aren't flagged by the audit")
+                .defineInRange("auditTolerance", 64, 0, 1_000_000);
         BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
-                        "Every other item's base value is worked out from its recipes. Once players trade an item, its value follows their prices.")
+                        "Every other item's base value is worked out from its recipes. Base values set each item's target stock and price scale.")
                 .defineListAllowEmpty("baseValues", List.of(
                         "*:*_log=0.5", "*:*_stem=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
                         "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
@@ -197,12 +213,6 @@ public final class Config {
         CRAFT_MARKUP = b.comment("A crafted item is worth its ingredients plus this share, for the work").defineInRange("craftMarkup", 0.05, 0.0, 10.0);
         RARITY_VALUES = b.comment("Base value of items with no listed value and no recipe, by rarity: common, uncommon, rare, epic")
                 .defineList("rarityValues", List.of(1.0, 16.0, 64.0, 256.0), () -> 1.0, o -> o instanceof Double d && d >= 0);
-        PRICE_SMOOTHING = b.comment("How fast an item's market value follows new player trade prices (0-1; higher = reacts faster)")
-                .defineInRange("priceSmoothing", 0.25, 0.01, 1.0);
-        MARKET_ELASTICITY = b.comment("Government buy price halves after this many units of an item are sold (before recovery)")
-                .defineInRange("elasticityUnits", 512.0, 1.0, 1_000_000.0);
-        MARKET_RECOVERY_HOURS = b.comment("Hours for sales pressure on an item to fall by half").defineInRange("recoveryHalfLifeHours", 24.0, 0.1, 24.0 * 30);
-        MARKET_FLOOR = b.comment("The government never pays less than this share of an item's listed price").defineInRange("priceFloor", 0.25, 0.0, 1.0);
         b.pop();
 
         b.push("trading");

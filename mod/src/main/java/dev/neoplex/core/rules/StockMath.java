@@ -1,0 +1,49 @@
+package dev.neoplex.core.rules;
+
+/**
+ * Government prices come only from warehouse stock. With base value b, target stock T and empty-warehouse
+ * multiplier m, the price of one unit when the warehouse holds s is
+ *
+ *     price(s) = b * m * T / (T * (m - 1) + s)
+ *
+ * so it is m*b when empty, exactly b at the target and heads toward zero (no floor) as stock grows.
+ * Batches are priced one unit at a time: selling a unit moves the stock from s to s+1 and pays price(s+1);
+ * buying that unit back charges the same price(s+1). Selling and buying the same units comes out even, and
+ * splitting a sale into parts pays the same as one sale. Pure Java so it can be unit tested.
+ */
+public final class StockMath {
+
+    public static double price(double base, double target, double mult, double stock) {
+        if (base <= 0) return 0;
+        double t = Math.max(1e-9, target);
+        return base * mult * t / (t * (mult - 1) + Math.max(0, stock));
+    }
+
+    /** Target stock: a fixed money amount's worth of the item, within limits. */
+    public static double target(double base, double targetValue, double min, double max) {
+        if (base <= 0) return max;
+        return Math.max(min, Math.min(max, targetValue / base));
+    }
+
+    /** Exact payout for selling n units into a warehouse holding {@code stock}: price(s+1) + ... + price(s+n). */
+    public static double sellValue(double base, double target, double mult, long stock, long n) {
+        double sum = 0;
+        for (long j = 1; j <= n; j++) sum += price(base, target, mult, stock + j);
+        return sum;
+    }
+
+    /** Exact cost for buying n units from a warehouse holding {@code stock}: price(s) + price(s-1) + ... + price(s-n+1). */
+    public static double buyValue(double base, double target, double mult, long stock, long n) {
+        double sum = 0;
+        for (long j = 0; j < n; j++) sum += price(base, target, mult, stock - j);
+        return sum;
+    }
+
+    /** Spurs paid to a seller: rounded down, so no rounding profit is possible. */
+    public static long payout(double exact) { return (long) Math.floor(exact + 1e-9); }
+
+    /** Spurs charged to a buyer: rounded up. */
+    public static long charge(double exact) { return (long) Math.ceil(exact - 1e-9); }
+
+    private StockMath() {}
+}

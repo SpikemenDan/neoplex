@@ -17,16 +17,17 @@ public final class CreditHooks {
     public static long creditLeft(UUID player) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return 0;
-        long debt = PPData.get(server).player(player).debt;
-        return Math.max(0, Config.CREDIT_LIMIT.get() - debt);
+        PPData d = PPData.get(server);
+        long debt = d.player(player).debt;
+        // Credit is lent from the treasury, so it can never be more than the treasury holds.
+        return Math.max(0, Math.min(Config.CREDIT_LIMIT.get() - debt, d.treasury));
     }
 
     public static void addCreditDebt(UUID player, long amount) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || amount <= 0) return;
         PPData d = PPData.get(server);
-        d.player(player).debt += amount;
-        d.setDirty();
+        dev.neoplex.core.economy.Treasury.lend(server, player, amount);
         ServerPlayer p = server.getPlayerList().getPlayer(player);
         if (p != null) {
             p.sendSystemMessage(Component.literal("Paid " + Economies.fmt(amount) + " on credit. Debt is now "

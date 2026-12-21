@@ -48,6 +48,13 @@ public final class NumismaticsEconomy implements Economy {
     }
 
     @Override
+    public long totalBanks(net.minecraft.server.MinecraftServer server) {
+        long sum = 0;
+        for (BankAccount acc : dev.ithundxr.createnumismatics.Numismatics.BANK.accounts.values()) sum += real(acc);
+        return sum;
+    }
+
+    @Override
     public long withdrawBank(UUID player, long amount) {
         BankAccount acc = account(player);
         int taken = (int) Math.min(Math.min(Math.max(0, amount), real(acc)), Integer.MAX_VALUE);

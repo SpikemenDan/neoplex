@@ -95,29 +95,18 @@ public final class TradeSession {
         }
         List<ItemStack> from0 = drain(offers[0]), from1 = drain(offers[1]);
         // Learn and log before handing items over: Inventory.add empties the stacks it merges.
-        learnPrice(from0, 0, from1);
-        learnPrice(from1, 1, from0);
         dev.neoplex.core.market.PriceHistory.addVolume(players[0].getServer(), money[0] + money[1]);
         NeoplexCore.LOGGER.info("[trade] {} gave {} + {} | {} gave {} + {}",
                 players[0].getGameProfile().getName(), describe(from0), money[0],
                 players[1].getGameProfile().getName(), describe(from1), money[1]);
+        // Every trade is court evidence.
+        dev.neoplex.core.market.Warehouse.log(players[0].getServer(), "[trade] " + players[0].getGameProfile().getName() + " gave "
+                + describe(from0) + " + " + money[0] + " | " + players[1].getGameProfile().getName() + " gave " + describe(from1) + " + " + money[1]);
+        dev.neoplex.core.economy.Treasury.flow(players[0].getServer(), dev.neoplex.core.economy.Treasury.TRADE, money[0] + money[1]);
         giveAll(players[1], from0);
         giveAll(players[0], from1);
         for (ServerPlayer p : players) p.sendSystemMessage(Component.literal("Trade complete."));
         finish();
-    }
-
-    /** Only "one kind of item for money only" trades teach the market a price. */
-    private void learnPrice(List<ItemStack> fromGiver, int giver, List<ItemStack> fromPayer) {
-        int payer = 1 - giver;
-        if (fromGiver.isEmpty() || !fromPayer.isEmpty() || money[payer] <= 0 || money[giver] > 0) return;
-        String id = PriceBook.id(fromGiver.get(0));
-        int count = 0;
-        for (ItemStack s : fromGiver) {
-            if (!PriceBook.id(s).equals(id) || !s.getComponentsPatch().isEmpty()) return;
-            count += s.getCount();
-        }
-        PriceBook.recordTrade(players[0].getServer(), id, count, money[payer]);
     }
 
     private static List<ItemStack> drain(SimpleContainer c) {

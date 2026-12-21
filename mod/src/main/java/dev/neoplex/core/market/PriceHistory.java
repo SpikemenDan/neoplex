@@ -13,7 +13,7 @@ import java.util.ArrayList;
  * "neoplex:volume" (money that changed hands, summed per hour/day).
  */
 public final class PriceHistory {
-    public static final String ECONOMY = "neoplex:economy", VOLUME = "neoplex:volume";
+    public static final String ECONOMY = "neoplex:economy", VOLUME = "neoplex:volume", MONEY = "neoplex:money_";
     public static final int HOURS_KEPT = 7 * 24;
 
     public static long hourNow() { return System.currentTimeMillis() / 3_600_000L; }
@@ -42,11 +42,30 @@ public final class PriceHistory {
         if (hour == d.lastHistoryHour) return;
         d.lastHistoryHour = hour;
         for (String id : new ArrayList<>(d.hourly.keySet())) {
-            if (id.equals(VOLUME) || id.equals(ECONOMY)) continue;
+            if (special(id)) continue;
             put(d, id, PriceBook.unitValue(server, id));
         }
         put(d, ECONOMY, index(server));
+        recordMoney(server);
+        Warehouse.audit(server, true);
         d.setDirty();
+    }
+
+    public static boolean special(String id) {
+        return id.equals(VOLUME) || id.equals(ECONOMY) || id.startsWith(MONEY);
+    }
+
+    /** Where money sits right now, for /chart money. */
+    public static void recordMoney(MinecraftServer server) {
+        PPData d = PPData.get(server);
+        long[] m = dev.neoplex.core.economy.Treasury.positions(server);
+        String[] names = {"treasury", "banks", "coins", "debt"};
+        for (int i = 0; i < 4; i++) put(d, MONEY + names[i], m[i]);
+    }
+
+    public static double moneyNow(MinecraftServer server, String key) {
+        long[] m = dev.neoplex.core.economy.Treasury.positions(server);
+        return switch (key.substring(MONEY.length())) { case "banks" -> m[1]; case "coins" -> m[2]; case "debt" -> m[3]; default -> m[0]; };
     }
 
     /** Average of value / base value over every traded item, as a percentage. 100 when nothing has traded. */
@@ -55,7 +74,7 @@ public final class PriceHistory {
         double sum = 0;
         int n = 0;
         for (String id : d.hourly.keySet()) {
-            if (id.equals(VOLUME) || id.equals(ECONOMY)) continue;
+            if (special(id)) continue;
             double base = BaseValues.of(id);
             if (base <= 0) continue;
             sum += PriceBook.unitValue(server, id) / base;
@@ -69,7 +88,7 @@ public final class PriceHistory {
         Series s = PPData.get(server).hourly.get(id);
         if (s == null || s.size() == 0) return Double.NaN;
         double then = s.at(hourNow() - 24);
-        double now = id.equals(ECONOMY) ? index(server) : PriceBook.unitValue(server, id);
+        double now = id.equals(ECONOMY) ? index(server) : id.startsWith(MONEY) ? moneyNow(server, id) : PriceBook.unitValue(server, id);
         return then > 0 ? 100 * (now - then) / then : Double.NaN;
     }
 
@@ -82,7 +101,7 @@ public final class PriceHistory {
     }
 
     private static void put(PPData d, String id, double value) {
-        if (value < 0) return;
+        if (value < 0 && !id.startsWith(MONEY)) return;
         Series h = d.hourly.computeIfAbsent(id, k -> new Series());
         h.set(hourNow(), value);
         h.prune(hourNow() - HOURS_KEPT);

@@ -1,0 +1,218 @@
+package dev.neoplex.core;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.economy.Treasury;
+import dev.neoplex.core.market.BaseValues;
+import dev.neoplex.core.market.PriceBook;
+import dev.neoplex.core.market.Warehouse;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.arguments.item.ItemArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.capabilities.Capabilities;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
+
+/**
+ * /price, and the admin tools for the government market: warehouse vaults, certified counters, the treasury and
+ * the list of items the government won't buy. There is deliberately no buy or sell command: trading happens at
+ * counters.
+ */
+public final class MarketCommands {
+
+    public static void register(CommandDispatcher<CommandSourceStack> d, CommandBuildContext ctx) {
+        d.register(literal("price").executes(MarketCommands::price));
+
+        d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
+                .then(literal("warehouse")
+                        .then(literal("add").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> vault(c, true))))
+                        .then(literal("remove").then(argument("pos", BlockPosArgument.blockPos()).executes(c -> vault(c, false))))
+                        .then(literal("list").executes(MarketCommands::warehouseList))
+                        .then(literal("audit").executes(MarketCommands::audit))
+                        .then(literal("accept").executes(c -> {
+                            Warehouse.acceptStock(c.getSource().getServer());
+                            c.getSource().sendSuccess(() -> Component.literal("Current warehouse stock accepted as correct for the audit."), true);
+                            return 1;
+                        })))
+                .then(literal("counter")
+                        .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "add")))))
+                        .then(literal("intake").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "intake")))))
+                        .then(literal("shelf").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "shelf")))))
+                        .then(literal("remove").then(argument("name", StringArgumentType.word()).executes(MarketCommands::counterRemove)))
+                        .then(literal("list").executes(MarketCommands::counterList)))
+                .then(literal("treasury").executes(MarketCommands::treasury)
+                        .then(literal("print").then(argument("amount", LongArgumentType.longArg(1)).executes(c -> {
+                            long n = LongArgumentType.getLong(c, "amount");
+                            Treasury.print(c.getSource().getServer(), n, "admin " + c.getSource().getTextName());
+                            Warehouse.log(c.getSource().getServer(), "[treasury] " + c.getSource().getTextName() + " printed " + n);
+                            c.getSource().sendSuccess(() -> Component.literal("Printed " + Economies.fmt(n) + " into the treasury (logged)."), true);
+                            return 1;
+                        }))))
+                .then(literal("market")
+                        .then(literal("stop").then(argument("item", ItemArgument.item(ctx)).executes(c -> notBought(c, true))))
+                        .then(literal("allow").then(argument("item", ItemArgument.item(ctx)).executes(c -> notBought(c, false))))));
+    }
+
+    private static int price(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        var held = p.getMainHandItem();
+        if (held.isEmpty()) { c.getSource().sendSystemMessage(Component.literal("Hold an item to see its price.")); return 0; }
+        String id = PriceBook.id(held);
+        Warehouse.refresh(c.getSource().getServer());
+        boolean food = held.has(DataComponents.FOOD);
+        String msg = id + ": " + PriceBook.fmtUnit(Warehouse.price(id)) + " each. Sell 1: " + Economies.fmt(Warehouse.sellQuote(id, 1))
+                + ", buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + (food ? " (with the food surcharge)" : "")
+                + ". Warehouse stock " + Warehouse.stock(id) + " of a normal " + Math.round(Warehouse.target(id))
+                + ". Base value " + PriceBook.fmtUnit(BaseValues.of(id)) + "."
+                + (Warehouse.tradable(held) ? "" : " The government doesn't trade this item.")
+                + (Warehouse.bought(id) ? "" : " The government isn't buying it right now.");
+        c.getSource().sendSystemMessage(Component.literal(msg));
+        return 1;
+    }
+
+    private static int vault(CommandContext<CommandSourceStack> c, boolean add) throws CommandSyntaxException {
+        BlockPos pos = BlockPosArgument.getLoadedBlockPos(c, "pos");
+        var level = c.getSource().getLevel();
+        String key = Warehouse.key(level, pos);
+        MinecraftServer server = c.getSource().getServer();
+        PPData d = PPData.get(server);
+        if (add) {
+            if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
+                c.getSource().sendFailure(Component.literal("That block has no item storage. Use a Create Item Vault."));
+                return 0;
+            }
+            if (!d.vaults.contains(key)) d.vaults.add(key);
+            Warehouse.forceLoad(server, key, true);
+        } else {
+            d.vaults.remove(key);
+            Warehouse.forceLoad(server, key, false);
+        }
+        d.setDirty();
+        Warehouse.refresh(server);
+        String block = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
+        c.getSource().sendSuccess(() -> Component.literal((add ? "Registered " : "Removed ") + block + " at " + pos.toShortString()
+                + (add ? " as government warehouse storage." : " from the warehouse.")), true);
+        return 1;
+    }
+
+    private static int warehouseList(CommandContext<CommandSourceStack> c) {
+        MinecraftServer server = c.getSource().getServer();
+        Warehouse.refresh(server);
+        PPData d = PPData.get(server);
+        StringBuilder sb = new StringBuilder("Warehouse: " + (Warehouse.isOpen() ? "open" : "closed") + ", " + Warehouse.slotsUsed() + "/"
+                + Warehouse.slotsTotal() + " slots used, " + d.vaults.size() + " registered blocks.");
+        for (String k : d.vaults) sb.append("\n  ").append(k).append(Warehouse.handler(server, k) == null ? " (not readable)" : "");
+        List<Map.Entry<String, Long>> top = new ArrayList<>(Warehouse.allStock().entrySet());
+        top.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
+        for (int i = 0; i < Math.min(10, top.size()); i++) sb.append("\n  ").append(top.get(i).getValue()).append("x ").append(top.get(i).getKey());
+        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
+        return 1;
+    }
+
+    private static int audit(CommandContext<CommandSourceStack> c) {
+        Map<String, Long> gaps = Warehouse.audit(c.getSource().getServer(), false);
+        if (gaps.isEmpty()) { c.getSource().sendSystemMessage(Component.literal("Audit: stock matches the market's records.")); return 1; }
+        StringBuilder sb = new StringBuilder("Audit gaps (counted minus expected):");
+        gaps.forEach((id, g) -> sb.append("\n  ").append(id).append(": ").append(g > 0 ? "+" : "").append(g));
+        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
+        return 1;
+    }
+
+    private static int counterSet(CommandContext<CommandSourceStack> c, String what) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "name");
+        BlockPos pos = BlockPosArgument.getLoadedBlockPos(c, "pos");
+        var level = c.getSource().getLevel();
+        String key = Warehouse.key(level, pos);
+        MinecraftServer server = c.getSource().getServer();
+        PPData d = PPData.get(server);
+        PPData.Counter counter = d.counters.get(name);
+        if (what.equals("add")) {
+            if (counter == null) d.counters.put(name, new PPData.Counter(key, null, null));
+            else counter.pos = key;
+        } else {
+            if (counter == null) { c.getSource().sendFailure(Component.literal("No counter called " + name + ". Add it first.")); return 0; }
+            if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
+                c.getSource().sendFailure(Component.literal("That block has no item storage (use a chest, barrel or vault)."));
+                return 0;
+            }
+            if (what.equals("intake")) counter.intake = key; else counter.shelf = key;
+            Warehouse.forceLoad(server, key, true);
+        }
+        d.setDirty();
+        Warehouse.refresh(server);
+        c.getSource().sendSuccess(() -> Component.literal("Counter " + name + ": " + what + " set to " + pos.toShortString() + "."), true);
+        return 1;
+    }
+
+    private static int counterRemove(CommandContext<CommandSourceStack> c) {
+        String name = StringArgumentType.getString(c, "name");
+        PPData d = PPData.get(c.getSource().getServer());
+        if (d.counters.remove(name) == null) { c.getSource().sendFailure(Component.literal("No counter called " + name + ".")); return 0; }
+        d.setDirty();
+        c.getSource().sendSuccess(() -> Component.literal("Counter " + name + " removed."), true);
+        return 1;
+    }
+
+    private static int counterList(CommandContext<CommandSourceStack> c) {
+        PPData d = PPData.get(c.getSource().getServer());
+        StringBuilder sb = new StringBuilder("Market counters: " + d.counters.size());
+        d.counters.forEach((n, k) -> sb.append("\n  ").append(n).append(" at ").append(k.pos)
+                .append(", intake ").append(k.intake == null ? "none" : k.intake).append(", shelf ").append(k.shelf == null ? "none" : k.shelf));
+        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
+        return 1;
+    }
+
+    private static int treasury(CommandContext<CommandSourceStack> c) {
+        MinecraftServer server = c.getSource().getServer();
+        long[] m = Treasury.positions(server);
+        PPData d = PPData.get(server);
+        String msg = "Treasury " + Economies.fmt(m[0]) + ". Banks " + Economies.fmt(m[1]) + ". Coins in circulation " + Economies.fmt(m[2])
+                + ". Debt owed " + Economies.fmt(m[3]) + ". Money issued " + Economies.fmt(d.issued) + "."
+                + (m[2] < 0 ? " WARNING: more money exists than was ever issued." : "")
+                + "\nLast 7 days: bought from players " + Economies.fmt(Treasury.flowTotal(server, Treasury.GOV_PURCHASE, 7))
+                + ", sold to players " + Economies.fmt(Treasury.flowTotal(server, Treasury.GOV_SALE, 7))
+                + ", penalties " + Economies.fmt(Treasury.flowTotal(server, Treasury.PENALTY, 7))
+                + ", fees " + Economies.fmt(Treasury.flowTotal(server, Treasury.FEES, 7))
+                + ", land " + Economies.fmt(Treasury.flowTotal(server, Treasury.LAND, 7))
+                + ", bounties " + Economies.fmt(Treasury.flowTotal(server, Treasury.BOUNTY, 7))
+                + ", credit lent " + Economies.fmt(Treasury.flowTotal(server, Treasury.CREDIT_LENT, 7))
+                + ", debt repaid " + Economies.fmt(Treasury.flowTotal(server, Treasury.DEBT_REPAID, 7))
+                + ", player trades " + Economies.fmt(Treasury.flowTotal(server, Treasury.TRADE, 7)) + ".";
+        c.getSource().sendSystemMessage(Component.literal(msg));
+        return 1;
+    }
+
+    private static int notBought(CommandContext<CommandSourceStack> c, boolean stop) {
+        String id = BuiltInRegistries.ITEM.getKey(ItemArgument.getItem(c, "item").getItem()).toString();
+        List<String> list = new ArrayList<>(Config.NOT_BOUGHT.get());
+        list.remove(id);
+        if (stop) list.add(id);
+        Config.NOT_BOUGHT.set(list);
+        Config.NOT_BOUGHT.save();
+        Warehouse.log(c.getSource().getServer(), "[market] " + c.getSource().getTextName() + (stop ? " stopped buying " : " resumed buying ") + id);
+        c.getSource().sendSuccess(() -> Component.literal("The government " + (stop ? "stops buying " : "buys again: ") + id + "."), true);
+        return 1;
+    }
+
+    private MarketCommands() {}
+}

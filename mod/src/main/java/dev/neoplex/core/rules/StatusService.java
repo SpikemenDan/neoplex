@@ -42,7 +42,7 @@ public final class StatusService {
             return Component.literal("Switch cancelled. You stay " + target.pretty() + ".");
         }
         long fee = target == Status.PROTECTED ? Config.PROTECTION_FEE.get() : 0;
-        if (!Payments.tryCharge(server, player, fee)) {
+        if (!Payments.tryCharge(server, player, fee, dev.neoplex.core.economy.Treasury.FEES)) {
             return Component.literal("Protection costs " + Economies.fmt(fee) + ". You don't have enough.");
         }
         int hours = Config.SWITCH_DELAY_HOURS.get();

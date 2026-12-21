@@ -1,14 +1,12 @@
 package dev.neoplex.core.economy;
 
-import dev.neoplex.core.Config;
 import dev.neoplex.core.data.PPData;
-import dev.neoplex.core.data.PlayerRecord;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.UUID;
 
-/** Charging and paying rules shared by death penalties, land, warrants, bounties and the market. */
+/** Charging rules shared by death penalties, fees, land and warrants. Everything charged goes to the treasury. */
 public final class Payments {
 
     /** Result of a charge: what came from the bank, from carried coins, and what became debt. */
@@ -21,11 +19,12 @@ public final class Payments {
         return Economies.get().netWorth(player) >= amount;
     }
 
-    /** Bank first, then carried coins (if online), then any shortfall becomes debt. Money taken vanishes. */
-    public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount) {
+    /** Bank first, then carried coins (if online), then any shortfall becomes debt owed to the treasury. */
+    public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category) {
         Economy eco = Economies.get();
         long bank = eco.withdrawBank(id, amount);
         long carried = onlineOrNull != null ? eco.takeCarried(onlineOrNull, amount - bank) : 0;
+        Treasury.receive(server, category, bank + carried);
         long shortfall = amount - bank - carried;
         if (shortfall > 0) {
             PPData d = PPData.get(server);
@@ -36,27 +35,11 @@ public final class Payments {
     }
 
     /** Charge only if fully affordable. Returns false and takes nothing otherwise. */
-    public static boolean tryCharge(MinecraftServer server, ServerPlayer player, long amount) {
+    public static boolean tryCharge(MinecraftServer server, ServerPlayer player, long amount, String category) {
         if (amount <= 0) return true;
         if (!canAfford(server, player, amount)) return false;
-        chargeWithDebt(server, player.getUUID(), player, amount);
+        chargeWithDebt(server, player.getUUID(), player, amount, category);
         return true;
-    }
-
-    /** Government pays a player: debt first (if configured), the rest into the bank. Returns the amount that reached the bank. */
-    public static long pay(MinecraftServer server, UUID id, long amount) {
-        if (amount <= 0) return 0;
-        long rest = amount;
-        if (Config.MARKET_PAYS_DEBT_FIRST.get()) {
-            PPData d = PPData.get(server);
-            PlayerRecord r = d.player(id);
-            long toDebt = Math.min(r.debt, rest);
-            r.debt -= toDebt;
-            rest -= toDebt;
-            if (toDebt > 0) d.setDirty();
-        }
-        Economies.get().depositBank(id, rest);
-        return rest;
     }
 
     private Payments() {}

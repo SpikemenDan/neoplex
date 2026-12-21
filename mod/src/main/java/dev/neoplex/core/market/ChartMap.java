@@ -57,7 +57,8 @@ public final class ChartMap {
         PPData d = PPData.get(server);
         boolean volume = key.equals(PriceHistory.VOLUME);
         boolean economy = key.equals(PriceHistory.ECONOMY);
-        double now = volume ? 0 : economy ? PriceHistory.index(server) : PriceBook.unitValue(server, key);
+        double now = volume ? 0 : economy ? PriceHistory.index(server)
+                : key.startsWith(PriceHistory.MONEY) ? PriceHistory.moneyNow(server, key) : PriceBook.unitValue(server, key);
 
         Series s = (range == Range.ALL ? d.daily : d.hourly).get(key);
         double unitMillis = range == Range.ALL ? 86_400_000d : 3_600_000d;

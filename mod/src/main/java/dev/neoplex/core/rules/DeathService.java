@@ -28,7 +28,7 @@ public final class DeathService {
 
         long worth = Economies.get().netWorth(player);
         long penalty = PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), Config.PENALTY_CAP.get());
-        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty);
+        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY);
 
         // Keep everything that is left (coins used for the penalty are already gone).
         if (r.keptInventory == null) r.keptInventory = player.getInventory().save(new ListTag());

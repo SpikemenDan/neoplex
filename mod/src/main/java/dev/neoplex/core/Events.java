@@ -49,6 +49,21 @@ public final class Events {
         dev.neoplex.core.trade.TradeManager.cancelFor(attacker.getUUID(), "a fight started");
     }
 
+    // ---- Government market counters ----
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        String key = dev.neoplex.core.market.Warehouse.key(p.level(), e.getPos());
+        for (var entry : dev.neoplex.core.data.PPData.get(p.getServer()).counters.entrySet()) {
+            if (!entry.getValue().pos.equals(key)) continue;
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            dev.neoplex.core.market.CounterMenu.open(p, entry.getKey());
+            return;
+        }
+    }
+
     // ---- Death ----
 
     /** HIGHEST so the Protected inventory is set aside before Ragdoll Corpse (HIGH) captures it. */
@@ -114,6 +129,7 @@ public final class Events {
         StatusService.applyDue(server);
         BountyService.tick(server);
         dev.neoplex.core.hud.BalanceSidebar.tick(server);
+        dev.neoplex.core.market.Warehouse.tick(server);
         if (server.getTickCount() % 1200 == 0) {
             BankService.tick(server);
             dev.neoplex.core.market.PriceHistory.tick(server);

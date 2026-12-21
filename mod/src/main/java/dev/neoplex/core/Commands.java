@@ -15,7 +15,6 @@ import dev.neoplex.core.economy.Payments;
 import dev.neoplex.core.land.LandRules;
 import dev.neoplex.core.opac.Opac;
 import dev.neoplex.core.rules.BountyService;
-import dev.neoplex.core.rules.MarketService;
 import dev.neoplex.core.rules.StatusService;
 import dev.neoplex.core.rules.ZoneService;
 import net.minecraft.commands.CommandSourceStack;
@@ -36,7 +35,7 @@ import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 /**
- * Player commands: /pp, /pp status, /pp debt pay, /bank, /trade, /price, /economy, /chart, /land price, /bounty, /market.
+ * Player commands: /pp, /pp status, /pp debt pay, /bank, /trade, /price, /economy, /chart, /land price, /bounty.
  * Admin commands (permission level 2, so LuckPerms can grant them): /ppadmin ...
  * Text is plain English (Component.literal) because clients don't have this mod's language files.
  */
@@ -73,23 +72,7 @@ public final class Commands {
                     return 1;
                 })));
 
-        d.register(literal("price").executes(c -> {
-            ServerPlayer p = c.getSource().getPlayerOrException();
-            var held = p.getMainHandItem();
-            if (held.isEmpty()) { c.getSource().sendSystemMessage(Component.literal("Hold an item to see its market value.")); return 0; }
-            String id = dev.neoplex.core.market.PriceBook.id(held);
-            var server = c.getSource().getServer();
-            double unit = dev.neoplex.core.market.PriceBook.unitValue(server, id);
-            int n = dev.neoplex.core.market.PriceBook.samples(server, id);
-            double gov = dev.neoplex.core.market.PriceBook.governmentUnitPrice(server, id);
-            double base = dev.neoplex.core.market.BaseValues.of(id);
-            String msg = id + ": ~" + dev.neoplex.core.market.PriceBook.fmtUnit(unit) + " each"
-                    + (n > 0 ? " (from " + n + " player trades)" : "")
-                    + ". Base value " + dev.neoplex.core.market.PriceBook.fmtUnit(base)
-                    + (gov >= 0 ? ". Government pays " + dev.neoplex.core.market.PriceBook.fmtUnit(gov) + " now." : ".");
-            c.getSource().sendSystemMessage(Component.literal(msg));
-            return 1;
-        }));
+        MarketCommands.register(d, e.getBuildContext());
 
         d.register(literal("economy").executes(c -> {
             dev.neoplex.core.market.EconomyMenu.open(c.getSource().getPlayerOrException());
@@ -109,7 +92,13 @@ public final class Commands {
             chartVolume.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.VOLUME, "Money traded", r)));
             chartItem.then(literal(r).executes(c -> chartItem(c, r)));
         }
-        d.register(chart.then(chartEconomy).then(chartVolume).then(literal("item").then(chartItem)));
+        var chartMoney = literal("money").executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.MONEY + "treasury", "Treasury", "24h"));
+        for (String what : new String[]{"treasury", "banks", "coins", "debt"}) {
+            var w = literal(what).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.MONEY + what, cap(what), "24h"));
+            for (String r : new String[]{"24h", "7d", "all"}) w.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.MONEY + what, cap(what), r)));
+            chartMoney.then(w);
+        }
+        d.register(chart.then(chartEconomy).then(chartVolume).then(chartMoney).then(literal("item").then(chartItem)));
 
         d.register(literal("land").then(literal("price").executes(Commands::landPrice)));
 
@@ -117,11 +106,6 @@ public final class Commands {
             c.getSource().sendSystemMessage(BountyService.describe(c.getSource().getServer()));
             return 1;
         }));
-
-        d.register(literal("market")
-                .then(literal("prices").executes(Commands::marketPrices))
-                .then(literal("sell").executes(c -> sell(c, false))
-                        .then(literal("all").executes(c -> sell(c, true)))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
                 .then(literal("owner").executes(c -> {
@@ -224,7 +208,7 @@ public final class Commands {
             c.getSource().sendSystemMessage(Component.literal("You have no debt."));
             return 0;
         }
-        if (!Payments.tryCharge(server, p, amount)) {
+        if (!Payments.tryCharge(server, p, amount, dev.neoplex.core.economy.Treasury.DEBT_REPAID)) {
             c.getSource().sendSystemMessage(Component.literal("You don't have " + Economies.fmt(amount) + "."));
             return 0;
         }
@@ -250,21 +234,6 @@ public final class Commands {
         }
         long price = LandRules.price(server, p.getUUID(), level, cp.x, cp.z);
         c.getSource().sendSystemMessage(Component.literal("This chunk costs " + Economies.fmt(price) + " for you."));
-        return 1;
-    }
-
-    private static int marketPrices(CommandContext<CommandSourceStack> c) {
-        StringBuilder sb = new StringBuilder("Government market buys:");
-        var server = c.getSource().getServer();
-        MarketService.prices().forEach((id, price) -> sb.append("\n  ").append(id).append(": ")
-                .append(dev.neoplex.core.market.PriceBook.fmtUnit(dev.neoplex.core.market.PriceBook.governmentUnitPrice(server, id)))
-                .append(" (listed ").append(price).append(")"));
-        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
-        return 1;
-    }
-
-    private static int sell(CommandContext<CommandSourceStack> c, boolean all) throws CommandSyntaxException {
-        c.getSource().sendSystemMessage(MarketService.sell(c.getSource().getPlayerOrException(), all));
         return 1;
     }
 
@@ -296,12 +265,12 @@ public final class Commands {
         return 1;
     }
 
-    /** Government payment (mints money): pays debt first if configured, the rest into the bank. */
+    /** Government payment from the treasury: pays debt first if configured, the rest into the bank. */
     private static int adminPay(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         long amount = LongArgumentType.getLong(c, "amount");
-        Payments.pay(c.getSource().getServer(), p.getUUID(), amount);
-        c.getSource().sendSuccess(() -> Component.literal("Paid " + p.getGameProfile().getName() + " " + Economies.fmt(amount) + "."), true);
+        long paid = dev.neoplex.core.economy.Treasury.payOut(c.getSource().getServer(), dev.neoplex.core.economy.Treasury.ADMIN_PAY, p.getUUID(), amount);
+        c.getSource().sendSuccess(() -> Component.literal("Paid " + p.getGameProfile().getName() + " " + Economies.fmt(paid) + " from the treasury" + (paid < amount ? " (the treasury ran short)" : "") + "."), true);
         return 1;
     }
 
@@ -336,5 +305,9 @@ public final class Commands {
     private static int chartKey(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String key, String name, String range) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         dev.neoplex.core.market.ChartMap.show(c.getSource().getPlayerOrException(), key, name, dev.neoplex.core.market.ChartMap.Range.parse(range));
         return 1;
+    }
+
+    private static String cap(String s) {
+        return switch (s) { case "banks" -> "Money in banks"; case "coins" -> "Coins in circulation"; case "debt" -> "Debt owed"; default -> "Treasury"; };
     }
 }

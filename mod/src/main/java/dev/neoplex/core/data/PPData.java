@@ -28,10 +28,23 @@ public final class PPData extends SavedData {
     /** Warrants: player -> dimension -> chunks they may still claim there. */
     public final Map<UUID, Map<String, Integer>> warrants = new HashMap<>();
 
-    /** Player-set prices: item id -> {average unit price (EMA), sample count, last update millis}. */
-    public final Map<String, double[]> playerPrices = new HashMap<>();
-    /** Government market supply pressure: item id -> {units sold (decaying), last update millis}. */
-    public final Map<String, double[]> marketPressure = new HashMap<>();
+    /** Treasury: government money, all money ever issued (start + printed), and the daily ledger per category. */
+    public long treasury, issued;
+    public boolean treasuryStarted;
+    public final Map<String, dev.neoplex.core.rules.Series> flows = new HashMap<>();
+
+    /** Warehouse: registered vault blocks ("dimension|x|y|z") and certified market counters by name. */
+    public final java.util.List<String> vaults = new java.util.ArrayList<>();
+    public final Map<String, Counter> counters = new java.util.TreeMap<>();
+    /** Stock the warehouse should hold according to its own sales and purchases (for the theft audit). */
+    public final Map<String, Long> expectedStock = new HashMap<>();
+    public final Map<String, Integer> auditStrikes = new HashMap<>();
+
+    /** A certified market counter: the block players click, where sold items go, and where bought items come from. */
+    public static final class Counter {
+        public String pos, intake, shelf;
+        public Counter(String pos, String intake, String shelf) { this.pos = pos; this.intake = intake; this.shelf = shelf; }
+    }
 
     /** Price history per item id (plus "neoplex:economy" and "neoplex:volume"): hourly for 7 days, daily forever. */
     public final Map<String, dev.neoplex.core.rules.Series> hourly = new HashMap<>();
@@ -90,23 +103,31 @@ public final class PPData extends SavedData {
         b.put("past", past);
         tag.put("bounty", b);
         tag.putLong("lastInterestDay", lastInterestDay);
-        tag.put("playerPrices", saveArrays(playerPrices));
-        tag.put("marketPressure", saveArrays(marketPressure));
+        tag.putLong("treasury", treasury);
+        tag.putLong("issued", issued);
+        tag.putBoolean("treasuryStarted", treasuryStarted);
+        tag.put("flows", saveSeries(flows));
+        ListTag vl = new ListTag();
+        vaults.forEach(v -> vl.add(StringTag.valueOf(v)));
+        tag.put("vaults", vl);
+        CompoundTag ct = new CompoundTag();
+        counters.forEach((name, c) -> {
+            CompoundTag one = new CompoundTag();
+            one.putString("pos", c.pos);
+            if (c.intake != null) one.putString("intake", c.intake);
+            if (c.shelf != null) one.putString("shelf", c.shelf);
+            ct.put(name, one);
+        });
+        tag.put("counters", ct);
+        CompoundTag ex = new CompoundTag();
+        expectedStock.forEach(ex::putLong);
+        tag.put("expectedStock", ex);
         tag.put("hourly", saveSeries(hourly));
         tag.put("daily", saveSeries(daily));
         tag.putLong("lastHistoryHour", lastHistoryHour);
         return tag;
     }
 
-    private static CompoundTag saveArrays(Map<String, double[]> m) {
-        CompoundTag t = new CompoundTag();
-        m.forEach((k, v) -> {
-            ListTag l = new ListTag();
-            for (double x : v) l.add(net.minecraft.nbt.DoubleTag.valueOf(x));
-            t.put(k, l);
-        });
-        return t;
-    }
 
     private static CompoundTag saveSeries(Map<String, dev.neoplex.core.rules.Series> m) {
         CompoundTag t = new CompoundTag();
@@ -133,14 +154,6 @@ public final class PPData extends SavedData {
         }
     }
 
-    private static void loadArrays(CompoundTag t, Map<String, double[]> into) {
-        for (String k : t.getAllKeys()) {
-            ListTag l = t.getList(k, Tag.TAG_DOUBLE);
-            double[] v = new double[l.size()];
-            for (int i = 0; i < v.length; i++) v[i] = l.getDouble(i);
-            into.put(k, v);
-        }
-    }
 
     public static PPData load(CompoundTag tag, HolderLookup.Provider registries) {
         PPData d = new PPData();
@@ -163,8 +176,19 @@ public final class PPData extends SavedData {
         d.bountyTicksLeft = b.getInt("ticksLeft");
         d.bountyLastStartDay = b.contains("lastDay") ? b.getLong("lastDay") : -1;
         d.lastInterestDay = tag.contains("lastInterestDay") ? tag.getLong("lastInterestDay") : -1;
-        loadArrays(tag.getCompound("playerPrices"), d.playerPrices);
-        loadArrays(tag.getCompound("marketPressure"), d.marketPressure);
+        d.treasury = tag.getLong("treasury");
+        d.issued = tag.getLong("issued");
+        d.treasuryStarted = tag.getBoolean("treasuryStarted");
+        loadSeries(tag.getCompound("flows"), d.flows);
+        for (Tag t : tag.getList("vaults", Tag.TAG_STRING)) d.vaults.add(t.getAsString());
+        CompoundTag ct = tag.getCompound("counters");
+        for (String name : ct.getAllKeys()) {
+            CompoundTag one = ct.getCompound(name);
+            d.counters.put(name, new Counter(one.getString("pos"),
+                    one.contains("intake") ? one.getString("intake") : null, one.contains("shelf") ? one.getString("shelf") : null));
+        }
+        CompoundTag ex = tag.getCompound("expectedStock");
+        for (String k : ex.getAllKeys()) d.expectedStock.put(k, ex.getLong(k));
         loadSeries(tag.getCompound("hourly"), d.hourly);
         loadSeries(tag.getCompound("daily"), d.daily);
         d.lastHistoryHour = tag.contains("lastHistoryHour") ? tag.getLong("lastHistoryHour") : -1;

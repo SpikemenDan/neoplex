@@ -48,6 +48,7 @@ public final class BankService {
         long paid = Economies.get().withdrawBank(id, want);
         if (paid > 0) {
             r.debt -= paid;
+            dev.neoplex.core.economy.Treasury.receive(server, dev.neoplex.core.economy.Treasury.DEBT_REPAID, paid);
             d.setDirty();
         }
         return paid;
