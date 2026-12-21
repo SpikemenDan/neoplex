@@ -1,0 +1,117 @@
+package dev.neoplex.core.market;
+
+import dev.neoplex.core.Config;
+import dev.neoplex.core.NeoplexCore;
+import dev.neoplex.core.rules.ValueSolver;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The starting value of every item in the game. Raw materials come from the config's baseValues list; everything
+ * else is worked out from recipes (including other mods' recipe types, as far as they expose ingredients).
+ * Items with neither get a value by rarity. Worked out once at server start and on /ppadmin values recompute.
+ */
+public final class BaseValues {
+    private static volatile Map<String, Double> values = Map.of();
+    private static volatile Map<String, String> sources = Map.of();
+
+    public static void compute(MinecraftServer server) {
+        long t0 = System.currentTimeMillis();
+        List<String> ids = new ArrayList<>();
+        for (ResourceLocation k : BuiltInRegistries.ITEM.keySet()) ids.add(k.toString());
+        Map<String, Double> seeds = ValueSolver.seeds(Config.BASE_VALUES.get(), ids);
+
+        List<ValueSolver.Recipe> recipes = new ArrayList<>();
+        java.util.Set<String> ignored = new java.util.HashSet<>(Config.IGNORED_RECIPE_TYPES.get());
+        int skipped = 0;
+        for (RecipeHolder<?> h : server.getRecipeManager().getRecipes()) {
+            try {
+                Recipe<?> r = h.value();
+                var type = BuiltInRegistries.RECIPE_TYPE.getKey(r.getType());
+                if (type != null && ignored.contains(type.toString())) continue;
+                ItemStack out = r.getResultItem(server.registryAccess());
+                if (out == null || out.isEmpty()) continue;
+                List<List<String>> slots = new ArrayList<>();
+                List<Ingredient> ings = new ArrayList<>(r.getIngredients());
+                if (ings.isEmpty()) ings.addAll(hiddenIngredients(r)); // e.g. smithing recipes don't list theirs
+                for (Ingredient ing : ings) {
+                    if (ing == null || ing.isEmpty()) continue;
+                    List<String> opts = new ArrayList<>();
+                    for (ItemStack s : ing.getItems()) if (!s.isEmpty()) opts.add(PriceBook.id(s));
+                    if (!opts.isEmpty()) slots.add(opts);
+                }
+                double extra = r instanceof AbstractCookingRecipe ? 0.125 : 0; // fuel: an eighth of a coal
+                recipes.add(new ValueSolver.Recipe(h.id().toString(), PriceBook.id(out), out.getCount(), slots, extra));
+            } catch (Throwable t) {
+                skipped++;
+            }
+        }
+        Map<String, String> via = new HashMap<>();
+        Map<String, Double> solved = ValueSolver.solve(seeds, recipes, Config.CRAFT_MARKUP.get(), 40, 1e9, via);
+        solved.replaceAll((k, v) -> seeds.containsKey(k) ? v : Math.max(0.01, v)); // nothing made is free
+        for (String id : seeds.keySet()) via.put(id, "config");
+        values = new HashMap<>(solved);
+        sources = via;
+        NeoplexCore.LOGGER.info("Base values: {} items priced from {} raw values and {} recipes ({} skipped), the rest by rarity, in {} ms",
+                solved.size(), seeds.size(), recipes.size(), skipped, System.currentTimeMillis() - t0);
+    }
+
+    /** Ingredient fields of recipes whose getIngredients() is empty (vanilla smithing recipes). */
+    private static List<Ingredient> hiddenIngredients(Recipe<?> r) {
+        List<Ingredient> out = new ArrayList<>();
+        for (Class<?> c = r.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                if (f.getType() != Ingredient.class || java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                try {
+                    f.setAccessible(true);
+                    Object o = f.get(r);
+                    if (o instanceof Ingredient i) out.add(i);
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Base value of one unit: listed or recipe-derived, else by rarity. */
+    public static double of(String itemId) {
+        Double v = values.get(itemId);
+        if (v != null) return v;
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(itemId));
+        int rarity = item == null ? 0 : new ItemStack(item).getRarity().ordinal();
+        List<? extends Double> byRarity = Config.RARITY_VALUES.get();
+        return byRarity.isEmpty() ? 1 : byRarity.get(Math.min(rarity, byRarity.size() - 1));
+    }
+
+    /** True when the value came from the config list or a recipe (not the rarity fallback). */
+    public static boolean derived(String itemId) {
+        return values.containsKey(itemId);
+    }
+
+    /** Writes every item's base value to a CSV in the server folder, for admins tuning the config. */
+    public static java.nio.file.Path export(MinecraftServer server) throws java.io.IOException {
+        StringBuilder sb = new StringBuilder("item,base_value,from\n");
+        List<String> ids = new ArrayList<>();
+        for (ResourceLocation k : BuiltInRegistries.ITEM.keySet()) ids.add(k.toString());
+        java.util.Collections.sort(ids);
+        for (String id : ids) sb.append(id).append(',').append(String.format(java.util.Locale.ROOT, "%.3f", of(id)))
+                .append(',').append(sources.getOrDefault(id, "rarity")).append('\n');
+        java.nio.file.Path out = server.getServerDirectory().resolve("neoplexcore-base-values.csv");
+        java.nio.file.Files.writeString(out, sb.toString());
+        return out;
+    }
+
+    private BaseValues() {}
+}

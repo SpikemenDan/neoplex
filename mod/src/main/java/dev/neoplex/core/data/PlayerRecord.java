@@ -15,6 +15,7 @@ public final class PlayerRecord {
     public ListTag keptInventory;     // Protected death: items held until respawn (null = none)
     public int keptXp = -1;           // Protected death: total XP held until respawn
     public String lastName = "";
+    public int chartMapId = -1;       // the map id reused for this player's /chart maps
 
     public PlayerRecord(Status status) {
         this.status = status;
@@ -33,6 +34,7 @@ public final class PlayerRecord {
         if (keptInventory != null) t.put("keptInv", keptInventory);
         t.putInt("keptXp", keptXp);
         t.putString("name", lastName);
+        t.putInt("chartMap", chartMapId);
         return t;
     }
 
@@ -48,6 +50,7 @@ public final class PlayerRecord {
         if (t.contains("keptInv", Tag.TAG_LIST)) r.keptInventory = t.getList("keptInv", Tag.TAG_COMPOUND);
         r.keptXp = t.contains("keptXp") ? t.getInt("keptXp") : -1;
         r.lastName = t.getString("name");
+        r.chartMapId = t.contains("chartMap") ? t.getInt("chartMap") : -1;
         return r;
     }
 }

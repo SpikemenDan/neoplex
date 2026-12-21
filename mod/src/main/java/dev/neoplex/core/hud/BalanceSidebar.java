@@ -1,0 +1,75 @@
+package dev.neoplex.core.hud;
+
+import dev.neoplex.core.Config;
+import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.data.PlayerRecord;
+import dev.neoplex.core.economy.Economies;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.numbers.BlankFormat;
+import net.minecraft.network.protocol.game.ClientboundResetScorePacket;
+import net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket;
+import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket;
+import net.minecraft.network.protocol.game.ClientboundSetScorePacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.scores.DisplaySlot;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * A per-player scoreboard sidebar with that player's own money. Sent as packets straight to each client,
+ * so it never touches the real scoreboard and players see only their own numbers. No client mod needed.
+ */
+public final class BalanceSidebar {
+    private static final String OBJ = "neoplex_money";
+    private static final Scoreboard DUMMY = new Scoreboard();
+    private static final Objective OBJECTIVE = new Objective(DUMMY, OBJ, ObjectiveCriteria.DUMMY,
+            Component.literal("Neoplex").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+            ObjectiveCriteria.RenderType.INTEGER, false, BlankFormat.INSTANCE);
+    private static final Map<UUID, String> LAST = new HashMap<>();
+
+    /** Called about once a second. */
+    public static void tick(MinecraftServer server) {
+        boolean on = Config.BALANCE_SIDEBAR.get();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (!on) {
+                if (LAST.remove(p.getUUID()) != null) p.connection.send(new ClientboundSetObjectivePacket(OBJECTIVE, ClientboundSetObjectivePacket.METHOD_REMOVE));
+                continue;
+            }
+            PlayerRecord r = PPData.get(server).player(p.getUUID());
+            String bank = "Bank: " + Economies.fmt(Economies.get().bank(p.getUUID()));
+            String carried = "Coins: " + Economies.fmt(Economies.get().carried(p));
+            String debt = r.debt > 0 ? "Debt: " + Economies.fmt(r.debt) : "";
+            String status = r.status.pretty() + (r.pendingStatus != null ? " (changing)" : "");
+            String key = bank + carried + debt + status;
+            if (key.equals(LAST.get(p.getUUID()))) continue;
+            if (!LAST.containsKey(p.getUUID())) {
+                p.connection.send(new ClientboundSetObjectivePacket(OBJECTIVE, ClientboundSetObjectivePacket.METHOD_ADD));
+                p.connection.send(new ClientboundSetDisplayObjectivePacket(DisplaySlot.SIDEBAR, OBJECTIVE));
+            }
+            LAST.put(p.getUUID(), key);
+            line(p, "a", 4, Component.literal(status).withStyle(r.status.name().equals("PROTECTED") ? ChatFormatting.GREEN : ChatFormatting.RED));
+            line(p, "b", 3, Component.literal(bank).withStyle(ChatFormatting.YELLOW));
+            line(p, "c", 2, Component.literal(carried).withStyle(ChatFormatting.WHITE));
+            if (!debt.isEmpty()) line(p, "d", 1, Component.literal(debt).withStyle(ChatFormatting.RED));
+            else p.connection.send(new ClientboundResetScorePacket("d", OBJ));
+        }
+    }
+
+    private static void line(ServerPlayer p, String owner, int order, Component text) {
+        p.connection.send(new ClientboundSetScorePacket(owner, OBJ, order, Optional.of(text), Optional.of(BlankFormat.INSTANCE)));
+    }
+
+    public static void forget(UUID id) {
+        LAST.remove(id);
+    }
+
+    private BalanceSidebar() {}
+}

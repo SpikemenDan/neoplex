@@ -28,6 +28,16 @@ public final class PPData extends SavedData {
     /** Warrants: player -> dimension -> chunks they may still claim there. */
     public final Map<UUID, Map<String, Integer>> warrants = new HashMap<>();
 
+    /** Player-set prices: item id -> {average unit price (EMA), sample count, last update millis}. */
+    public final Map<String, double[]> playerPrices = new HashMap<>();
+    /** Government market supply pressure: item id -> {units sold (decaying), last update millis}. */
+    public final Map<String, double[]> marketPressure = new HashMap<>();
+
+    /** Price history per item id (plus "neoplex:economy" and "neoplex:volume"): hourly for 7 days, daily forever. */
+    public final Map<String, dev.neoplex.core.rules.Series> hourly = new HashMap<>();
+    public final Map<String, dev.neoplex.core.rules.Series> daily = new HashMap<>();
+    public long lastHistoryHour = -1;
+
     /** Epoch day interest was last charged on. */
     public long lastInterestDay = -1;
 
@@ -80,7 +90,56 @@ public final class PPData extends SavedData {
         b.put("past", past);
         tag.put("bounty", b);
         tag.putLong("lastInterestDay", lastInterestDay);
+        tag.put("playerPrices", saveArrays(playerPrices));
+        tag.put("marketPressure", saveArrays(marketPressure));
+        tag.put("hourly", saveSeries(hourly));
+        tag.put("daily", saveSeries(daily));
+        tag.putLong("lastHistoryHour", lastHistoryHour);
         return tag;
+    }
+
+    private static CompoundTag saveArrays(Map<String, double[]> m) {
+        CompoundTag t = new CompoundTag();
+        m.forEach((k, v) -> {
+            ListTag l = new ListTag();
+            for (double x : v) l.add(net.minecraft.nbt.DoubleTag.valueOf(x));
+            t.put(k, l);
+        });
+        return t;
+    }
+
+    private static CompoundTag saveSeries(Map<String, dev.neoplex.core.rules.Series> m) {
+        CompoundTag t = new CompoundTag();
+        m.forEach((k, ser) -> {
+            CompoundTag one = new CompoundTag();
+            long[] keys = new long[ser.size()];
+            ListTag vals = new ListTag();
+            for (int i = 0; i < ser.size(); i++) { keys[i] = ser.bucket(i); vals.add(net.minecraft.nbt.DoubleTag.valueOf(ser.value(i))); }
+            one.putLongArray("k", keys);
+            one.put("v", vals);
+            t.put(k, one);
+        });
+        return t;
+    }
+
+    private static void loadSeries(CompoundTag t, Map<String, dev.neoplex.core.rules.Series> into) {
+        for (String k : t.getAllKeys()) {
+            CompoundTag one = t.getCompound(k);
+            long[] keys = one.getLongArray("k");
+            ListTag vals = one.getList("v", Tag.TAG_DOUBLE);
+            dev.neoplex.core.rules.Series ser = new dev.neoplex.core.rules.Series();
+            for (int i = 0; i < Math.min(keys.length, vals.size()); i++) ser.set(keys[i], vals.getDouble(i));
+            into.put(k, ser);
+        }
+    }
+
+    private static void loadArrays(CompoundTag t, Map<String, double[]> into) {
+        for (String k : t.getAllKeys()) {
+            ListTag l = t.getList(k, Tag.TAG_DOUBLE);
+            double[] v = new double[l.size()];
+            for (int i = 0; i < v.length; i++) v[i] = l.getDouble(i);
+            into.put(k, v);
+        }
     }
 
     public static PPData load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -104,6 +163,11 @@ public final class PPData extends SavedData {
         d.bountyTicksLeft = b.getInt("ticksLeft");
         d.bountyLastStartDay = b.contains("lastDay") ? b.getLong("lastDay") : -1;
         d.lastInterestDay = tag.contains("lastInterestDay") ? tag.getLong("lastInterestDay") : -1;
+        loadArrays(tag.getCompound("playerPrices"), d.playerPrices);
+        loadArrays(tag.getCompound("marketPressure"), d.marketPressure);
+        loadSeries(tag.getCompound("hourly"), d.hourly);
+        loadSeries(tag.getCompound("daily"), d.daily);
+        d.lastHistoryHour = tag.contains("lastHistoryHour") ? tag.getLong("lastHistoryHour") : -1;
         for (Tag t : b.getList("past", Tag.TAG_STRING)) d.bountyPastTargets.add(UUID.fromString(t.getAsString()));
         return d;
     }

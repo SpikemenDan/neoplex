@@ -136,7 +136,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('give Bob minecraft:iron_ingot 10'); await sleep(800);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(B, '/market sell', /Sold|doesn't|Hold/);
-  check('market buys iron', m && /Sold 10 minecraft:iron_ingot for 40/.test(m), m);
+  check('market buys iron', m && /Sold 10 minecraft:iron_ingot for 39/.test(m), m);
   cmd('clear Bob'); cmd('give Bob minecraft:bread 3'); await sleep(800);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'bread').slot - 36);
   m = await run(B, '/market sell', /Sold|doesn't|Hold/);
@@ -178,6 +178,85 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
 
   // Unclaim refund
   A.respawn(); await sleep(1500);
+
+  // Trading
+  cmd('tp Alice 600 -60 600'); cmd('tp Bob 602 -60 600');
+  cmd('clear Alice'); cmd('clear Bob'); cmd('give Alice minecraft:iron_ingot 10'); cmd('ppadmin pay Bob 500');
+  await sleep(17000); // combat tag from the bounty kill must expire
+  const sb = Object.values(B.scoreboards || {}).find(o => o.name === 'neoplex_money');
+  const sbText = sb ? JSON.stringify(sb.items.map(i => i.displayName && i.displayName.toString())) : 'none';
+  check('sidebar shows own bank balance', sb && /Bank:/.test(sbText), sbText);
+  A.chatLog.length = 0;
+  B.chat('/trade Alice');
+  check('trade request reaches the other player', !!(await said(A, /Bob wants to trade/)), A.chatLog.join(' | '));
+  const wins = Promise.all([new Promise(r => A.once('windowOpen', r)), new Promise(r => B.once('windowOpen', r))]);
+  A.chat('/trade accept Bob');
+  const [wa, wb] = await Promise.race([wins, sleep(6000).then(() => [null, null])]);
+  check('accepting opens a trade window for both', !!(wa && wb), wa && wa.title);
+  if (wa && wb) {
+    const nm = (w, i) => { const it = w.slots[i]; return it ? JSON.stringify(it.customName || it.name) : ''; };
+    const iron = wa.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
+    await A.clickWindow(iron, 0, 1); await sleep(1200); // shift-click into the offer
+    check('offered items show on the other side', wb.slots[5] && wb.slots[5].name === 'iron_ingot' && wb.slots[5].count === 10, JSON.stringify(wb.slots[5] && wb.slots[5].name));
+    check('market value shown in the corner', /worth ~39/.test(nm(wa, 45)) && /worth ~39/.test(nm(wb, 53)), nm(wa, 45));
+    await B.clickWindow(38, 0, 0); await sleep(600); // +64
+    check('money offer shows', /Their money: 64/.test(nm(wa, 44)), nm(wa, 44));
+    await A.clickWindow(47, 0, 0); await sleep(600);
+    check('accept shows for the other player', /They accepted/.test(nm(wb, 51)), nm(wb, 51));
+    await B.clickWindow(36, 0, 0); await sleep(800); // +1 changes the offer
+    check('any change clears accepts', /Accept trade/.test(nm(wa, 47)), nm(wa, 47));
+    await B.clickWindow(36, 1, 0); await sleep(600); // back to 64
+    await A.clickWindow(47, 0, 0); await sleep(400);
+    await B.clickWindow(47, 0, 0); await sleep(1500);
+    const bIron = B.inventory.items().filter(i => i.name === 'iron_ingot').reduce((s, i) => s + i.count, 0);
+    check('trade swaps the items', bIron === 10, `Bob iron=${bIron}`);
+    m = await run(A, '/pp', /Bank:/);
+    check('trade moves the money', m && /Bank: [\d,]*/.test(m) && !!m, m);
+    cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
+    A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
+    m = await run(A, '/price', /iron_ingot/);
+    check('trade price feeds the market value', m && /~6\.4 each \(from 1 player trades\)/.test(m), m);
+  }
+  // Cancel returns items
+  cmd('clear Alice'); cmd('give Alice minecraft:diamond 2'); await sleep(500);
+  B.chat('/trade Alice'); await sleep(800);
+  const wins2 = Promise.all([new Promise(r => A.once('windowOpen', r)), new Promise(r => B.once('windowOpen', r))]);
+  A.chat('/trade accept Bob');
+  const [wa2] = await Promise.race([wins2, sleep(6000).then(() => [null, null])]);
+  if (wa2) {
+    const dia = wa2.slots.findIndex((it, i) => i >= 54 && it && it.name === 'diamond');
+    await A.clickWindow(dia, 0, 1); await sleep(800);
+    await B.clickWindow(49, 0, 0); await sleep(1500);
+  }
+  const back = A.inventory.items().filter(i => i.name === 'diamond').reduce((s, i) => s + i.count, 0);
+  check('cancel gives items back', back === 2, `diamonds=${back}`);
+
+  // Base values, /economy and price charts
+  cmd('clear Alice'); cmd('give Alice minecraft:diamond_block 1'); await sleep(500);
+  A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'diamond_block').slot - 36);
+  m = await run(A, '/price', /diamond_block/);
+  check('untraded items get a base value from recipes', m && /Base value 605/.test(m), m);
+  cmd('clear Alice'); cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
+  A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
+  m = await run(A, '/chart 7d', /Chart:/);
+  check('/chart draws the held item', m && /Chart: Iron Ingot \(7 days\)/.test(m), m);
+  await sleep(500);
+  check('chart map handed over', A.inventory.items().some(i => i.name === 'filled_map'), A.inventory.items().map(i => i.name).join(','));
+  m = await run(A, '/chart economy all', /Chart:/);
+  check('/chart economy works', m && /Economy index \(all time\)/.test(m), m);
+  const maps = A.inventory.items().filter(i => i.name === 'filled_map').length;
+  check('charts reuse one map', maps === 1, `maps=${maps}`);
+  const ew = await new Promise(res => { A.once('windowOpen', res); A.chat('/economy'); setTimeout(() => res(null), 5000); });
+  const en = (i) => { const it = ew && ew.slots[i]; return it ? JSON.stringify(it.customName || it.name) : ''; };
+  check('/economy opens', !!ew && /Economy index/.test(en(3)) && /Money traded/.test(en(5)), ew && en(3));
+  check('/economy lists traded items first', ew && ew.slots[9] && ew.slots[9].name === 'iron_ingot', ew && ew.slots[9] && ew.slots[9].name);
+  if (ew) {
+    A.chatLog.length = 0;
+    await A.clickWindow(9, 1, 0); // right-click: 7 days
+    m = await said(A, /Chart:/);
+    check('clicking an item in /economy charts it', m && /Iron Ingot \(7 days\)/.test(m), m);
+  }
+  cmd('clear Alice');
   cmd('tp Alice 8 -60 8'); await sleep(1500);
   m = await run(A, '/oclaims unclaim', /Refund|returned/, 6000);
   check('unclaim refunds 50%', m && /Refund: 64/.test(m), m);

@@ -26,7 +26,11 @@ Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no
 | `land` | An OPAC claim-action listener runs on every claim (map screen, commands and area claims). Before a claim, it refuses warrant dimensions without a warrant, stronghold chunks plus a buffer around them, seeded decoy chunks, and claims the player can't afford. All of these refusals use the same message. After a claim, it charges the price, records it and uses up a warrant chunk. When a chunk is unclaimed, it refunds the donation share. The price is the base price + a % per chunk already owned − a team discount, × a multiplier while unopened loot chests remain, + the warrant fee. |
 | `rules/BountyService` | One bounty a day on a random online player, with no repeats until everyone online has had one. The target's timer only runs while they're online. A non-teammate kill pays the killer, and surviving pays the target. |
 | `bank` | Money is Numismatics coins in your hand, or virtual money in your Numismatics bank account. Coins go in and out at Numismatics bank terminals, or through `/bank` within 8 blocks of one. Only the government places terminals, so coins can't be banked at home and carried coins stay worth plundering. `/bank` is a vanilla chest menu, so players need no client mod. It shows the balance, debt, credit left and interest, and has buttons to deposit, withdraw and pay off debt. **Credit cards:** a server-side mixin into Numismatics lets a card purchase at a vendor, salepoint or depositor go through when the balance is short. It empties the account and puts the rest on the owner's debt, up to the credit limit. Death-penalty debt counts toward the limit, so it can block card spending. Taking coins out at a terminal never uses credit. Interest is added to debt once a real day. Money in the bank pays off debt every minute. `/ppadmin selftest credit` checks the mixin against whatever Numismatics version is installed. |
-| `rules/MarketService` | The government buys items at prices set in the config. It never buys food. Income pays off debt first. |
+| `rules/MarketService`, `market/PriceBook` | The government buys items at listed prices that fall as an item is sold to it (halving after `elasticityUnits` sales) and recover with a 24 h half-life, never below 25%. It never buys food. Income pays off debt first. An item's **market value** is an average of what players recently paid for it in `/trade` (only trades of one kind of item for money count). Until players have traded it, the value is the government's current price, else the item's base value. `/price` shows it for the held item. |
+| `market/BaseValues` | Every item starts with a **base value**. About 180 raw materials are set in the config (`baseValues`, `*` patterns allowed). About 2,000 more are worked out at server start from every recipe in the pack: the cheapest way to make it, plus 5% for the work. Recipe types with random or hidden costs (Create washing, crushing, sequenced assembly and similar) are left out (`ignoredRecipeTypes`). The other ~2,600 items, mostly decorative or mob-only, get a value by rarity (1, 16, 64 or 256). `/ppadmin values export` writes all of them to `neoplexcore-base-values.csv` for tuning. |
+| `trade` | `/trade <player>` sends a request with clickable Accept/Deny. Both players get a shared 6-row chest window: your offer on the left, theirs on the right, coin buttons to add bank money, and the market value of each side in the bottom corners. Both must accept, and any change clears both accepts. The trade checks balances again at the end, then swaps items and money. Fighting, logging out, dying or moving apart cancels it and returns the items. |
+| `market/PriceHistory`, `market/ChartMap`, `market/EconomyMenu` | Each traded item's value is kept hourly for 7 days and daily forever, plus an **economy index** (average traded price against base value, 100 = at base) and **money traded** per hour and day. `/economy` opens a chest menu with the index, the money traded in 24 h, and every traded or government-listed item with its value, base value and 24 h change. Clicking any of them draws its chart. `/chart [24h\|7d\|all]` charts the held item, and `/chart item <item>`, `/chart economy` and `/chart volume` chart anything. Charts are drawn on a vanilla map item (one per player, redrawn each time), so no client mod is needed. |
+| `hud/BalanceSidebar` | Each player's scoreboard sidebar shows their own status, bank balance, carried coins and debt. It's sent to that player only. |
 | `Commands`, `Events` | The player and admin commands, and the event hooks that connect it all. |
 
 ## Decisions made in the skeleton (easy to change)
@@ -51,23 +55,30 @@ Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no
 | Land | 128 base, +5% per chunk owned, −2% per teammate (at most −30%), ×3 if loot remains, 50% refund |
 | Warrant fee | 1,024 per chunk |
 | Bounty | 60 online minutes; 512 for the kill, 256 for surviving |
-| Market | iron 4, gold 8, diamond 64, coal 1, brass 6, andesite alloy 1 |
+| Market | iron 4, gold 8, diamond 64, coal 1, brass 6, andesite alloy 1. Prices halve after 512 sales, recover over 24 h, floor 25% |
+| Base values | Raw materials in `baseValues` (e.g. log 0.5, cobblestone 0.1, iron ingot 4, gold ingot 8, diamond 64, netherite scrap via ancient debris 256). Crafted items cost their ingredients plus 5% |
+| Trading | Within 16 blocks, requests last 60 s |
 | Credit limit | 1,024 |
 | Interest | 1% of debt per day, compounding |
 | Terminal range for `/bank` | 8 blocks |
 
 ## Tested
 
-* 5 unit tests for the penalty and land price maths.
+* 14 unit tests: penalty and land price maths, government price curves, base values from recipes, price history and chart drawing.
 * The full v0.1.14 server (80 jars plus this mod) boots cleanly. It picks the Numismatics backend and registers
   with OPAC.
 * `/ppadmin selftest credit` passes 7 of 7 on the full v0.1.14 server with Numismatics 1.1.0. It checks card credit, the limit, and that terminal withdrawals don't use credit.
-* A bot test with two players passes all 38 checks on a minimal server (OPAC plus this mod, ledger economy):
+* On the full pack, base values come out for 2,000 items from 6,700 recipes in about 0.2 s.
+* A bot test with two players passes all 58 checks on a minimal server (OPAC plus this mod, ledger economy):
   claim pricing and refunds, safe-zone PvP, the grace period, combat logging, the fee and 24 h switch,
-  Protected deaths, the `/bank` menu, the market, the bounty and Nether warrants.
+  Protected deaths, the `/bank` menu, the market, the bounty, Nether warrants, the sidebar, `/trade` (window,
+  values, money, accepts, swap, cancel), `/price`, base values, `/chart` and `/economy`.
 
 ## Not yet tested or built
 
+* **Charts over real time.** The hourly and daily history has unit tests, but no test has run for a real day.
+* **New default config values only reach a fresh config file.** Delete `neoplexcore-server.toml` before
+  launch so the server writes the current defaults.
 * **Daily interest** has only been checked in code review. A real day hasn't passed in a test.
 * **Numismatics in game.** It needs Create on the client, so bots can't join. Test bank and carried-coin
   penalties with a real player.

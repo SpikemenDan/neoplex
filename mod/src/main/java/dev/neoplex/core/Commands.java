@@ -36,7 +36,7 @@ import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 /**
- * Player commands: /pp, /pp status, /pp debt pay, /land price, /bounty, /market.
+ * Player commands: /pp, /pp status, /pp debt pay, /bank, /trade, /price, /economy, /chart, /land price, /bounty, /market.
  * Admin commands (permission level 2, so LuckPerms can grant them): /ppadmin ...
  * Text is plain English (Component.literal) because clients don't have this mod's language files.
  */
@@ -59,6 +59,58 @@ public final class Commands {
             return 1;
         }));
 
+        d.register(literal("trade")
+                .then(literal("accept").then(argument("player", EntityArgument.player()).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.trade.TradeManager.accept(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")));
+                    return 1;
+                })))
+                .then(literal("deny").then(argument("player", EntityArgument.player()).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.trade.TradeManager.deny(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")));
+                    return 1;
+                })))
+                .then(argument("player", EntityArgument.player()).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.trade.TradeManager.request(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")));
+                    return 1;
+                })));
+
+        d.register(literal("price").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            var held = p.getMainHandItem();
+            if (held.isEmpty()) { c.getSource().sendSystemMessage(Component.literal("Hold an item to see its market value.")); return 0; }
+            String id = dev.neoplex.core.market.PriceBook.id(held);
+            var server = c.getSource().getServer();
+            double unit = dev.neoplex.core.market.PriceBook.unitValue(server, id);
+            int n = dev.neoplex.core.market.PriceBook.samples(server, id);
+            double gov = dev.neoplex.core.market.PriceBook.governmentUnitPrice(server, id);
+            double base = dev.neoplex.core.market.BaseValues.of(id);
+            String msg = id + ": ~" + dev.neoplex.core.market.PriceBook.fmtUnit(unit) + " each"
+                    + (n > 0 ? " (from " + n + " player trades)" : "")
+                    + ". Base value " + dev.neoplex.core.market.PriceBook.fmtUnit(base)
+                    + (gov >= 0 ? ". Government pays " + dev.neoplex.core.market.PriceBook.fmtUnit(gov) + " now." : ".");
+            c.getSource().sendSystemMessage(Component.literal(msg));
+            return 1;
+        }));
+
+        d.register(literal("economy").executes(c -> {
+            dev.neoplex.core.market.EconomyMenu.open(c.getSource().getPlayerOrException());
+            return 1;
+        }));
+
+        var chart = literal("chart").executes(c -> chartHeld(c, "24h"));
+        for (String r : new String[]{"24h", "7d", "all"}) {
+            chart.then(literal(r).executes(c -> chartHeld(c, r)));
+        }
+        var chartEconomy = literal("economy").executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.ECONOMY, "Economy index", "24h"));
+        var chartVolume = literal("volume").executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.VOLUME, "Money traded", "24h"));
+        var chartItem = argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext()))
+                .executes(c -> chartItem(c, "24h"));
+        for (String r : new String[]{"24h", "7d", "all"}) {
+            chartEconomy.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.ECONOMY, "Economy index", r)));
+            chartVolume.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.VOLUME, "Money traded", r)));
+            chartItem.then(literal(r).executes(c -> chartItem(c, r)));
+        }
+        d.register(chart.then(chartEconomy).then(chartVolume).then(literal("item").then(chartItem)));
+
         d.register(literal("land").then(literal("price").executes(Commands::landPrice)));
 
         d.register(literal("bounty").executes(c -> {
@@ -72,6 +124,22 @@ public final class Commands {
                         .then(literal("all").executes(c -> sell(c, true)))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
+                .then(literal("values")
+                        .then(literal("recompute").executes(c -> {
+                            dev.neoplex.core.market.BaseValues.compute(c.getSource().getServer());
+                            c.getSource().sendSystemMessage(Component.literal("Base values worked out again from the config and recipes."));
+                            return 1;
+                        }))
+                        .then(literal("export").executes(c -> {
+                            try {
+                                var out = dev.neoplex.core.market.BaseValues.export(c.getSource().getServer());
+                                c.getSource().sendSystemMessage(Component.literal("Wrote every item's base value to " + out.getFileName()));
+                                return 1;
+                            } catch (java.io.IOException ex) {
+                                c.getSource().sendFailure(Component.literal("Couldn't write the file: " + ex.getMessage()));
+                                return 0;
+                            }
+                        })))
                 .then(literal("setstatus").then(argument("player", EntityArgument.player())
                         .then(literal("protected").executes(c -> forceStatus(c, Status.PROTECTED)))
                         .then(literal("plunderer").executes(c -> forceStatus(c, Status.PLUNDERER)))))
@@ -174,7 +242,10 @@ public final class Commands {
 
     private static int marketPrices(CommandContext<CommandSourceStack> c) {
         StringBuilder sb = new StringBuilder("Government market buys:");
-        MarketService.prices().forEach((id, price) -> sb.append("\n  ").append(id).append(": ").append(Economies.fmt(price)));
+        var server = c.getSource().getServer();
+        MarketService.prices().forEach((id, price) -> sb.append("\n  ").append(id).append(": ")
+                .append(dev.neoplex.core.market.PriceBook.fmtUnit(dev.neoplex.core.market.PriceBook.governmentUnitPrice(server, id)))
+                .append(" (listed ").append(price).append(")"));
         c.getSource().sendSystemMessage(Component.literal(sb.toString()));
         return 1;
     }
@@ -228,4 +299,29 @@ public final class Commands {
     }
 
     private Commands() {}
+
+    private static int chartHeld(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String range) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        var held = p.getMainHandItem();
+        if (held.isEmpty() || held.is(net.minecraft.world.item.Items.FILLED_MAP)) {
+            c.getSource().sendSystemMessage(Component.literal("Hold an item to chart its price, or use /chart item <item>, /chart economy or /economy."));
+            return 0;
+        }
+        dev.neoplex.core.market.ChartMap.show(p, dev.neoplex.core.market.PriceBook.id(held), held.getItem().getDescription().getString(),
+                dev.neoplex.core.market.ChartMap.Range.parse(range));
+        return 1;
+    }
+
+    private static int chartItem(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String range) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(c, "item").getItem();
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
+        dev.neoplex.core.market.ChartMap.show(c.getSource().getPlayerOrException(), id, item.getDescription().getString(),
+                dev.neoplex.core.market.ChartMap.Range.parse(range));
+        return 1;
+    }
+
+    private static int chartKey(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String key, String name, String range) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        dev.neoplex.core.market.ChartMap.show(c.getSource().getPlayerOrException(), key, name, dev.neoplex.core.market.ChartMap.Range.parse(range));
+        return 1;
+    }
 }

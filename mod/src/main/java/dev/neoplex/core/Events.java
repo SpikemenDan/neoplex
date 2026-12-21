@@ -40,7 +40,11 @@ public final class Events {
     public static void onDamageDealt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer victim) || e.getNewDamage() <= 0) return;
         ServerPlayer attacker = CombatTracker.pvpAttacker(e.getSource(), victim);
-        if (attacker != null) CombatTracker.recordHit(victim, attacker);
+        if (attacker != null) {
+            CombatTracker.recordHit(victim, attacker);
+            dev.neoplex.core.trade.TradeManager.cancelFor(victim.getUUID(), "a fight started");
+            dev.neoplex.core.trade.TradeManager.cancelFor(attacker.getUUID(), "a fight started");
+        }
     }
 
     // ---- Death ----
@@ -52,6 +56,7 @@ public final class Events {
         var server = player.getServer();
         UUID killer = e.getSource().getEntity() instanceof ServerPlayer k && k != player
                 ? k.getUUID() : CombatTracker.recentAttacker(player.getUUID());
+        dev.neoplex.core.trade.TradeManager.cancelFor(player.getUUID(), player.getGameProfile().getName() + " died"); // items back first
         DeathService.onDeath(player);
         BountyService.onDeath(server, player, killer);
         CombatTracker.clear(player.getUUID());
@@ -81,13 +86,16 @@ public final class Events {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
         if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
             p.getServer().getPlayerList().broadcastSystemMessage(
                     Component.literal(p.getGameProfile().getName() + " logged out during a fight and died.").withStyle(ChatFormatting.RED), false);
             p.kill(); // same death rules as any other death; leaves a corpse for Plunderers
         }
+        dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
+        dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
     }
 
     // ---- Ticks ----
@@ -103,7 +111,11 @@ public final class Events {
         if (server.getTickCount() % 20 != 0) return;
         StatusService.applyDue(server);
         BountyService.tick(server);
-        if (server.getTickCount() % 1200 == 0) BankService.tick(server);
+        dev.neoplex.core.hud.BalanceSidebar.tick(server);
+        if (server.getTickCount() % 1200 == 0) {
+            BankService.tick(server);
+            dev.neoplex.core.market.PriceHistory.tick(server);
+        }
     }
 
     // ---- Bank terminals ----
