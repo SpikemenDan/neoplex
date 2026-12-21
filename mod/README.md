@@ -36,6 +36,7 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/ppadmin pay <player> <amount>`, `/ppadmin debt <player> <amount>` | op 2 | Government payment, set debt |
 | `/ppadmin bounty start [player]`, `/ppadmin bounty clear` | op 2 | Manage the bounty |
 | `/ppadmin info <player>` | op 2 | Same as `/pp` for someone else |
+| `/ppadmin owner` | op 2 | Who owns the nearest mob (checks hired recruits are linked to their player) |
 | `/ppadmin values export`, `/ppadmin values recompute` | op 2 | Write every item's base value to `neoplexcore-base-values.csv`, or work them out again after a config change |
 | `/ppadmin selftest credit` | op 2 | Checks card credit still works with the installed Numismatics. Run it after updating Numismatics |
 
@@ -45,7 +46,7 @@ Claiming itself still uses Open Parties and Claims (`/oclaims claim` or its map 
 
 * Unit tests: `./gradlew test` (14: penalty, land, market price curves, base values, history, charts).
 * Bot test: `e2e/test.js` starts a minimal server (NeoForge + Open Parties and Claims + this jar, ledger
-  economy) and drives two bot players through 58 checks: claims and refunds, safe-zone PvP, grace period,
+  economy) and drives two bot players through 61 checks: claims and refunds, safe-zone PvP, grace period,
   combat logging, status switching, Protected deaths, the bank menu, market, bounty, Nether warrants,
   sidebar, trading, prices, charts and the economy menu.
   `cd e2e && npm install && node test.js /path/to/test-server`.

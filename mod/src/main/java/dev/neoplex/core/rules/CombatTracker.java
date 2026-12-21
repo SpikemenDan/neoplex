@@ -21,6 +21,17 @@ public final class CombatTracker {
         return null;
     }
 
+    /**
+     * For a hit on any living entity: the two players whose sides are fighting, as {victimOwner, attackerOwner},
+     * or null if it isn't one player's side hitting another's (wild mobs, own recruits, self-damage).
+     */
+    public static UUID[] sides(DamageSource source, net.minecraft.world.entity.Entity victim) {
+        UUID v = Owners.of(victim);
+        UUID a = Owners.of(source.getEntity());
+        if (v == null || a == null || v.equals(a)) return null;
+        return new UUID[]{v, a};
+    }
+
     public static void recordHit(ServerPlayer victim, ServerPlayer attacker) {
         long now = System.currentTimeMillis();
         LAST_HIT.put(victim.getUUID(), new Hit(now, attacker.getUUID()));

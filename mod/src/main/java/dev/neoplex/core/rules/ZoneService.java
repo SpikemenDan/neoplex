@@ -22,6 +22,10 @@ public final class ZoneService {
         return Opac.isSafeZone(p.serverLevel(), p.blockPosition());
     }
 
+    public static boolean inSafeZone(net.minecraft.world.entity.Entity e) {
+        return e.level() instanceof net.minecraft.server.level.ServerLevel l && Opac.isSafeZone(l, e.blockPosition());
+    }
+
     public static boolean inGrace(ServerPlayer p) {
         Long until = GRACE_UNTIL.get(p.getUUID());
         return until != null && System.currentTimeMillis() < until;
@@ -31,6 +35,16 @@ public final class ZoneService {
     public static boolean blocksPvp(ServerPlayer victim, ServerPlayer attacker) {
         GRACE_UNTIL.remove(attacker.getUUID());
         return inSafeZone(victim) || inSafeZone(attacker) || inGrace(victim);
+    }
+
+    /**
+     * Should a hit between two players' sides be blocked? Each side is a player or something they own (a recruit,
+     * a tamed wolf). Blocked when either entity stands in a safe zone, or the victim is a player in their grace
+     * period. The attacking owner loses their own grace period.
+     */
+    public static boolean blocksSideHit(net.minecraft.world.entity.Entity victim, net.minecraft.world.entity.Entity attacker, UUID attackerOwner) {
+        GRACE_UNTIL.remove(attackerOwner);
+        return inSafeZone(victim) || inSafeZone(attacker) || (victim instanceof ServerPlayer p && inGrace(p));
     }
 
     /** Called every 10 ticks per player to spot zone changes. */

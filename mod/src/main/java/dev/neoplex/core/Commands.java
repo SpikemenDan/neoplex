@@ -124,6 +124,19 @@ public final class Commands {
                         .then(literal("all").executes(c -> sell(c, true)))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
+                .then(literal("owner").executes(c -> {
+                    // Who owns the nearest mob? Checks that hired NPCs (e.g. recruits) are recognised as a player's.
+                    var src = c.getSource();
+                    var box = net.minecraft.world.phys.AABB.ofSize(src.getPosition(), 16, 16, 16);
+                    var list = src.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, box, le -> !(le instanceof net.minecraft.world.entity.player.Player));
+                    list.sort(java.util.Comparator.comparingDouble(le -> le.distanceToSqr(src.getPosition())));
+                    if (list.isEmpty()) { src.sendSystemMessage(Component.literal("No mob within 8 blocks.")); return 0; }
+                    var le = list.get(0);
+                    java.util.UUID owner = dev.neoplex.core.rules.Owners.of(le);
+                    src.sendSystemMessage(Component.literal(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(le.getType())
+                            + (owner == null ? " has no owner" : " is owned by " + owner) + "."));
+                    return 1;
+                }))
                 .then(literal("values")
                         .then(literal("recompute").executes(c -> {
                             dev.neoplex.core.market.BaseValues.compute(c.getSource().getServer());
