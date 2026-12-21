@@ -73,7 +73,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             if (price == null) return;
             ServerPlayer player = server.getPlayerList().getPlayer(playerId);
             // Area claims can quote several chunks before charging any; anything not covered becomes debt.
-            Payments.Charge c = Payments.chargeWithDebt(server, playerId, player, price);
+            Payments.Charge c = Payments.chargeWithDebt(server, playerId, player, price, dev.neoplex.core.economy.Treasury.LAND);
             data.landPaid.put(key, price);
             if (LandRules.needsWarrant(dim.toString())) {
                 data.warrants.computeIfAbsent(playerId, k -> new HashMap<>()).merge(dim.toString(), -1, Integer::sum);
@@ -88,7 +88,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             Long paid = data.landPaid.remove(key);
             if (paid == null) return;
             long refund = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
-            Payments.pay(server, playerId, refund);
+            dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.REFUND, playerId, refund);
             data.setDirty();
             ServerPlayer player = server.getPlayerList().getPlayer(playerId);
             if (player != null && refund > 0) {

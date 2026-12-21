@@ -102,7 +102,7 @@ public final class TradeMenu extends AbstractContainerMenu {
         broadcastChanges();
     }
 
-    /** Market value of one side's offer: a guide only; players agree their own price. */
+    /** Government value of one side's offer: a guide only; players agree their own price. */
     private ItemStack valueIcon(String who, int s) {
         var server = player.getServer();
         Map<String, Integer> counts = new LinkedHashMap<>();
@@ -117,11 +117,10 @@ public final class TradeMenu extends AbstractContainerMenu {
             double unit = PriceBook.unitValue(server, e.getKey());
             if (unit < 0) unknown = true;
             else total += unit * e.getValue();
-            String src = PriceBook.samples(server, e.getKey()) > 0 ? "" : unit >= 0 ? " (government price)" : "";
-            lore.add(e.getValue() + "x " + e.getKey() + ": " + (unit < 0 ? "no price yet" : "~" + PriceBook.fmtUnit(unit * e.getValue())) + src);
+            lore.add(e.getValue() + "x " + e.getKey() + ": " + (unit < 0 ? "no price yet" : "~" + PriceBook.fmtUnit(unit * e.getValue())));
         }
         if (session.money[s] > 0) lore.add("Money: " + Economies.fmt(session.money[s]));
-        lore.add("A guide from recent trades. You set the price.");
+        lore.add("At today's government price. You set your own price.");
         return named(new ItemStack(Items.PAPER), who + " is worth ~" + Economies.fmt(Math.round(total)) + (unknown ? " +" : ""),
                 ChatFormatting.AQUA, lore.toArray(new String[0]));
     }

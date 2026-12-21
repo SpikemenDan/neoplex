@@ -42,7 +42,7 @@ public final class StatusService {
             return Component.literal("Switch cancelled. You stay " + target.pretty() + ".");
         }
         long fee = target == Status.PROTECTED ? Config.PROTECTION_FEE.get() : 0;
-        if (!Payments.tryCharge(server, player, fee)) {
+        if (!Payments.tryCharge(server, player, fee, dev.neoplex.core.economy.Treasury.FEES)) {
             return Component.literal("Protection costs " + Economies.fmt(fee) + ". You don't have enough.");
         }
         int hours = Config.SWITCH_DELAY_HOURS.get();
@@ -80,6 +80,7 @@ public final class StatusService {
             data.setDirty();
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             if (p != null) p.sendSystemMessage(Component.literal("You are now " + r.status.pretty() + "."));
+            dev.neoplex.core.gov.Government.onStatusChanged(server, e.getKey(), r.status);
         }
     }
 
@@ -90,6 +91,7 @@ public final class StatusService {
         r.pendingStatus = null;
         r.debtRevocation = false;
         data.setDirty();
+        dev.neoplex.core.gov.Government.onStatusChanged(server, id, s);
     }
 
     private StatusService() {}

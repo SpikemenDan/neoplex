@@ -25,12 +25,20 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/pp debt pay <amount>` | everyone | Pay off debt |
 | `/bank` | everyone | Bank menu: balance, debt, credit left, interest. Deposit and withdraw coins (near a bank terminal), pay off debt |
 | `/trade <player>`, `/trade accept\|deny <player>` | everyone | Trade window: items plus bank money, market value shown, both must accept |
-| `/price` | everyone | Market value and base value of the held item |
+| `/price` | everyone | Government price, stock and base value of the held item |
+| right-click a certified counter | everyone | Government market: shift-click a stack to sell, click shelf items to buy |
+| `/gov`, `/gov index`, `/gov tax` | everyone | Government roster, price index and wage, your farm tax so far today |
+| `/handle`, `/handle list`, `/handle settings`, `/handle vote <id> yes\|no` | everyone (votes: Protected) | Open proposals, history, settings, vote |
+| `/handle propose <setting> <value>` | Economist | Propose a change; also `stopBuying`, `resumeBuying <item>`, `printMoney <amount>` |
+| `/gov hire\|fire <player>` | ministers, President | Government employees (paid per active hour) |
+| `/gov pay <player> <amount> <reason>`, `/gov treasury` | Treasurer | Pay from the treasury, treasury report |
+| `/gov fine <player> <amount> <reason>`, `/gov bounty <player>` | Sheriff (fines: justices too) | Fines go to the treasury, unpaid becomes debt |
+| `/gov warehouse ...`, `/gov counter ...`, `/gov service ...` | Infrastructure Minister, President | Same as the admin tools below, plus service areas (`add <name> train\|road\|service <from> <to>`, `rule <name> protected\|plunderer free\|pay\|banned`, `fee`, `remove`, `list`) |
+| `/gov override <id> true\|false` | President | Force or veto a proposal (logged) |
 | `/economy` | everyone | Economy menu: index, money traded, every traded item's value and 24 h change. Click for a chart |
 | `/chart [24h\|7d\|all]`, `/chart item <item> [range]`, `/chart economy\|volume [range]` | everyone | Price chart on a map item |
 | `/land price` | everyone | Price of the chunk you stand in (only that chunk) |
 | `/bounty` | everyone | Current bounty |
-| `/market prices`, `/market sell [all]` | everyone | Sell held items to the government market (never food) |
 | `/ppadmin setstatus <player> protected\|plunderer` | op 2 | Set status now |
 | `/ppadmin warrant <player> <dimension> <chunks>` | op 2 | Allow claims in the Nether/End |
 | `/ppadmin pay <player> <amount>`, `/ppadmin debt <player> <amount>` | op 2 | Government payment, set debt |
@@ -38,15 +46,21 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/ppadmin info <player>` | op 2 | Same as `/pp` for someone else |
 | `/ppadmin owner` | op 2 | Who owns the nearest mob (checks hired recruits are linked to their player) |
 | `/ppadmin values export`, `/ppadmin values recompute` | op 2 | Write every item's base value to `neoplexcore-base-values.csv`, or work them out again after a config change |
+| `/ppadmin warehouse add\|remove <pos>`, `list`, `audit`, `accept` | op 2 | Warehouse vaults and the stock audit |
+| `/ppadmin counter add\|intake\|shelf <name> <pos>`, `remove`, `list` | op 2 | Certified counters |
+| `/ppadmin treasury`, `/ppadmin treasury print <amount>` | op 2 | Money positions and flows, emergency printing (logged) |
+| `/ppadmin market stop\|allow <item>` | op 2 | Stop or resume government buying of an item |
+| `/ppadmin role set <role> <player>`, `/ppadmin role clear <player>` | op 2 | Assign election winners (president, economist, treasurer, minister, sheriff, justice) |
+| `/ppadmin handle <id> true\|false`, `/ppadmin tax bill`, `/ppadmin index` | op 2 | Override a vote, bill farm tax now, apply the index to Recruits now |
 | `/ppadmin selftest credit` | op 2 | Checks card credit still works with the installed Numismatics. Run it after updating Numismatics |
 
 Claiming itself still uses Open Parties and Claims (`/oclaims claim` or its map screen); this mod prices it.
 
 ## Tests
 
-* Unit tests: `./gradlew test` (14: penalty, land, market price curves, base values, history, charts).
+* Unit tests: `./gradlew test` (17: penalty, land, stock prices, votes and pay, base values, history, charts).
 * Bot test: `e2e/test.js` starts a minimal server (NeoForge + Open Parties and Claims + this jar, ledger
-  economy) and drives two bot players through 61 checks: claims and refunds, safe-zone PvP, grace period,
-  combat logging, status switching, Protected deaths, the bank menu, market, bounty, Nether warrants,
+  economy) and drives two bot players through 87 checks: claims and refunds, safe-zone PvP, grace period,
+  combat logging, status switching, Protected deaths, the bank menu, the government market and treasury, roles and votes, farm tax, service fees, bounty, Nether warrants,
   sidebar, trading, prices, charts and the economy menu.
   `cd e2e && npm install && node test.js /path/to/test-server`.

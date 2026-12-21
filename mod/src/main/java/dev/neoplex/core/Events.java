@@ -49,6 +49,21 @@ public final class Events {
         dev.neoplex.core.trade.TradeManager.cancelFor(attacker.getUUID(), "a fight started");
     }
 
+    // ---- Government market counters ----
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        String key = dev.neoplex.core.market.Warehouse.key(p.level(), e.getPos());
+        for (var entry : dev.neoplex.core.data.PPData.get(p.getServer()).counters.entrySet()) {
+            if (!entry.getValue().pos.equals(key)) continue;
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            dev.neoplex.core.market.CounterMenu.open(p, entry.getKey());
+            return;
+        }
+    }
+
     // ---- Death ----
 
     /** HIGHEST so the Protected inventory is set aside before Ragdoll Corpse (HIGH) captures it. */
@@ -74,6 +89,34 @@ public final class Events {
         if (e.getEntity() instanceof ServerPlayer p && !e.isEndConquered()) DeathService.restore(p);
     }
 
+    // ---- Farm tax ----
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void onBlockDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
+        if (e.isCanceled()) return;
+        dev.neoplex.core.gov.FarmTax.crops(e.getLevel(), e.getPos(), e.getState(), e.getDrops());
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void onMobDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        if (e.isCanceled() || e.getEntity() instanceof net.minecraft.world.entity.player.Player) return;
+        if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel lvl)) return;
+        dev.neoplex.core.gov.FarmTax.mobDrops(lvl, e.getEntity().blockPosition(), e.getDrops());
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void onAnimalUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (e.isCanceled() || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel lvl)) return;
+        var held = e.getItemStack();
+        var t = e.getTarget();
+        net.minecraft.world.item.ItemStack product = net.minecraft.world.item.ItemStack.EMPTY;
+        if (held.is(net.minecraft.world.item.Items.SHEARS) && t instanceof net.minecraft.world.entity.animal.Sheep sh && sh.readyForShearing())
+            product = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHITE_WOOL, 2);
+        else if (held.is(net.minecraft.world.item.Items.BUCKET) && t instanceof net.minecraft.world.entity.animal.Cow c && !c.isBaby())
+            product = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MILK_BUCKET);
+        if (!product.isEmpty()) dev.neoplex.core.gov.FarmTax.animalProduct(lvl, t.blockPosition(), product);
+    }
+
     // ---- Login / logout ----
 
     @SubscribeEvent
@@ -81,6 +124,7 @@ public final class Events {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         PPData d = PPData.get(p.getServer());
         d.player(p.getUUID()).lastName = p.getGameProfile().getName();
+        d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
         d.setDirty();
         if (p.isAlive()) DeathService.restore(p); // in case a respawn was missed (crash between death and respawn)
     }
@@ -89,12 +133,18 @@ public final class Events {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
+        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        dev.neoplex.core.gov.Government.forget(p.getUUID());
+        dev.neoplex.core.gov.Services.forget(p.getUUID());
         if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
             p.getServer().getPlayerList().broadcastSystemMessage(
                     Component.literal(p.getGameProfile().getName() + " logged out during a fight and died.").withStyle(ChatFormatting.RED), false);
             p.kill(); // same death rules as any other death; leaves a corpse for Plunderers
         }
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
+        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        dev.neoplex.core.gov.Government.forget(p.getUUID());
+        dev.neoplex.core.gov.Services.forget(p.getUUID());
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
@@ -114,9 +164,15 @@ public final class Events {
         StatusService.applyDue(server);
         BountyService.tick(server);
         dev.neoplex.core.hud.BalanceSidebar.tick(server);
+        dev.neoplex.core.market.Warehouse.tick(server);
+        dev.neoplex.core.gov.Services.tick(server);
         if (server.getTickCount() % 1200 == 0) {
             BankService.tick(server);
             dev.neoplex.core.market.PriceHistory.tick(server);
+            dev.neoplex.core.gov.Government.minute(server);
+            dev.neoplex.core.gov.Policy.tick(server);
+            dev.neoplex.core.gov.PriceIndex.tick(server);
+            dev.neoplex.core.gov.FarmTax.tick(server);
         }
     }
 

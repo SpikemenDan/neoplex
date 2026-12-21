@@ -38,6 +38,13 @@ public final class LedgerEconomy implements Economy {
         d.setDirty();
     }
 
+    @Override
+    public long totalBanks(net.minecraft.server.MinecraftServer server) {
+        long sum = 0;
+        for (var r : PPData.get(server).players.values()) sum += r.ledgerBalance;
+        return sum;
+    }
+
     @Override public long carried(ServerPlayer player) { return 0; }
 
     @Override public long takeCarried(ServerPlayer player, long amount) { return 0; }

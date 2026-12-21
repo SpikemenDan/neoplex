@@ -1,0 +1,369 @@
+package dev.neoplex.core.market;
+
+import dev.neoplex.core.Config;
+import dev.neoplex.core.NeoplexCore;
+import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.economy.NumismaticsEconomy;
+import dev.neoplex.core.economy.Payments;
+import dev.neoplex.core.economy.Treasury;
+import dev.neoplex.core.rules.StockMath;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * The government warehouse: registered Create Item Vaults (any block with an item inventory works) plus the intake
+ * and shelf storage of every certified counter. Stock is the total across all of them, and the government price of
+ * each item comes only from that stock. The government sells only what players sold it: nothing is created.
+ */
+public final class Warehouse {
+    private static Map<String, Long> stock = Map.of();
+    private static boolean open;
+    private static int slotsUsed, slotsTotal;
+    private static long lastRefresh = -1;
+    private static final Map<String, Long> FULL_ANNOUNCED = new HashMap<>();
+
+    // ---- Positions ----
+
+    public static String key(Level level, BlockPos pos) {
+        return level.dimension().location() + "|" + pos.getX() + "|" + pos.getY() + "|" + pos.getZ();
+    }
+
+    public static ServerLevel level(MinecraftServer server, String key) {
+        String[] p = key.split("\\|");
+        return server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(p[0])));
+    }
+
+    public static BlockPos pos(String key) {
+        String[] p = key.split("\\|");
+        return new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+    }
+
+    /** The item inventory at a registered position, or null if it's gone or not loaded. */
+    public static IItemHandler handler(MinecraftServer server, String key) {
+        if (key == null) return null;
+        ServerLevel l = level(server, key);
+        if (l == null) return null;
+        BlockPos p = pos(key);
+        if (!l.isLoaded(p)) return null;
+        return l.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
+    }
+
+    /** Keeps the warehouse and counter storage chunks loaded so stock can always be counted. */
+    public static void forceLoad(MinecraftServer server, String key, boolean on) {
+        ServerLevel l = level(server, key);
+        if (l == null) return;
+        ChunkPos c = new ChunkPos(pos(key));
+        if (!on) {
+            PPData d = PPData.get(server);
+            for (String other : allStorage(d)) {
+                if (!other.equals(key) && level(server, other) == l && new ChunkPos(pos(other)).equals(c)) return;
+            }
+        }
+        l.setChunkForced(c.x, c.z, on);
+    }
+
+    public static void forceLoadAll(MinecraftServer server) {
+        for (String k : allStorage(PPData.get(server))) forceLoad(server, k, true);
+    }
+
+    private static List<String> allStorage(PPData d) {
+        List<String> all = new ArrayList<>(d.vaults);
+        for (PPData.Counter c : d.counters.values()) {
+            if (c.intake != null) all.add(c.intake);
+            if (c.shelf != null) all.add(c.shelf);
+        }
+        return all;
+    }
+
+    // ---- Stock ----
+
+    /** Recounts every vault, intake and shelf. Called every few seconds and after each trade. */
+    public static void refresh(MinecraftServer server) {
+        PPData d = PPData.get(server);
+        Map<String, Long> s = new HashMap<>();
+        Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        boolean anyVault = false;
+        int used = 0, total = 0;
+        for (String k : d.vaults) {
+            IItemHandler h = handler(server, k);
+            if (h == null || !seen.add(h)) continue;
+            anyVault = true;
+            for (int i = 0; i < h.getSlots(); i++) {
+                total++;
+                ItemStack st = h.getStackInSlot(i);
+                if (st.isEmpty()) continue;
+                used++;
+                if (tradable(st)) s.merge(PriceBook.id(st), (long) st.getCount(), Long::sum);
+            }
+        }
+        for (PPData.Counter c : d.counters.values()) {
+            for (String k : new String[]{c.intake, c.shelf}) {
+                IItemHandler h = handler(server, k);
+                if (h == null || !seen.add(h)) continue;
+                for (int i = 0; i < h.getSlots(); i++) {
+                    ItemStack st = h.getStackInSlot(i);
+                    if (!st.isEmpty() && tradable(st)) s.merge(PriceBook.id(st), (long) st.getCount(), Long::sum);
+                }
+            }
+        }
+        stock = s;
+        open = anyVault;
+        slotsUsed = used;
+        slotsTotal = total;
+        lastRefresh = server.getTickCount();
+    }
+
+    public static void tick(MinecraftServer server) {
+        if (lastRefresh < 0 || server.getTickCount() - lastRefresh >= Config.STOCK_REFRESH_SECONDS.get() * 20L) refresh(server);
+    }
+
+    public static long stock(String id) { return stock.getOrDefault(id, 0L); }
+    public static Map<String, Long> allStock() { return stock; }
+    public static boolean isOpen() { return open; }
+    public static int slotsUsed() { return slotsUsed; }
+    public static int slotsTotal() { return slotsTotal; }
+
+    /** Only plain, stackable, undamaged items that hold nothing else; never money itself. */
+    public static boolean tradable(ItemStack s) {
+        if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged() || !s.getComponentsPatch().isEmpty()) return false;
+        if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
+        String id = PriceBook.id(s);
+        return !NumismaticsEconomy.COINS.containsKey(id);
+    }
+
+    public static boolean bought(String id) {
+        return !Config.NOT_BOUGHT.get().contains(id);
+    }
+
+    public static double target(String id) {
+        return StockMath.target(BaseValues.of(id), Config.TARGET_STOCK_VALUE.get(), Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
+    }
+
+    /** The government price of one unit right now (the only price the mod shows). */
+    public static double price(String id) {
+        return StockMath.price(BaseValues.of(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id));
+    }
+
+    public static long sellQuote(String id, long n) {
+        return StockMath.payout(StockMath.sellValue(BaseValues.of(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n));
+    }
+
+    public static long buyQuote(String id, long n, boolean food) {
+        double exact = StockMath.buyValue(BaseValues.of(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n);
+        if (food) exact *= 1 + Config.FOOD_SURCHARGE.get();
+        return StockMath.charge(exact);
+    }
+
+    /** How many of {@code item} the vaults could still take (counted up to {@code max}). */
+    public static int vaultRoom(MinecraftServer server, ItemStack item, int max) {
+        PPData d = PPData.get(server);
+        Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        int room = 0;
+        for (String k : d.vaults) {
+            IItemHandler h = handler(server, k);
+            if (h == null || !seen.add(h)) continue;
+            ItemStack rest = ItemHandlerHelper.insertItemStacked(h, item.copyWithCount(max - room), true);
+            room += (max - room) - rest.getCount();
+            if (room >= max) break;
+        }
+        return room;
+    }
+
+    // ---- Selling to the government ----
+
+    /** Sells up to the whole {@code stack} at a counter. The stack is shrunk by what was sold. */
+    public static Component sell(ServerPlayer player, PPData.Counter counter, ItemStack stack) {
+        MinecraftServer server = player.getServer();
+        if (stack.isEmpty()) return Component.literal("Nothing to sell.");
+        String id = PriceBook.id(stack);
+        String name = stack.getHoverName().getString();
+        if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
+        if (!bought(id)) return Component.literal("The government isn't buying " + name + " right now.");
+        refresh(server);
+        if (!open) return Component.literal("The market is closed: no warehouse vaults are registered or loaded.");
+        IItemHandler intake = handler(server, counter.intake);
+        if (intake == null) return Component.literal("This counter has no intake storage, so it can't buy.");
+
+        int want = stack.getCount();
+        int room = vaultRoom(server, stack, want);
+        if (room <= 0) {
+            announceFull(server, id, name);
+            return Component.literal("The warehouse is full for " + name + ". Selling it is paused until there's room.");
+        }
+        ItemStack rest = ItemHandlerHelper.insertItemStacked(intake, stack.copyWithCount(Math.min(want, room)), true);
+        int k = Math.min(want, room) - rest.getCount();
+        if (k <= 0) return Component.literal("This counter's intake is full. Ask a government employee to empty it.");
+        // The treasury can only pay what it has.
+        long treasury = Treasury.balance(server);
+        while (k > 0 && sellQuote(id, k) > treasury) k--;
+        if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
+
+        long pay = sellQuote(id, k);
+        ItemStack moved = stack.copyWithCount(k);
+        ItemStack left = ItemHandlerHelper.insertItemStacked(intake, moved, false);
+        int stored = k - left.getCount();
+        if (stored < k) { pay = sellQuote(id, stored); k = stored; }
+        stack.shrink(k);
+        long credited = Treasury.payOut(server, Treasury.GOV_PURCHASE, player.getUUID(), pay);
+        afterTrade(server, id, k, pay);
+        log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
+        String msg = "Sold " + k + " " + name + " for " + Economies.fmt(pay) + ".";
+        if (k < want) msg += " (" + (want - k) + " kept: not enough room or money.)";
+        return Component.literal(msg);
+    }
+
+    private static void announceFull(MinecraftServer server, String id, String name) {
+        long now = System.currentTimeMillis();
+        Long last = FULL_ANNOUNCED.get(id);
+        if (last != null && now - last < 3_600_000L) return;
+        FULL_ANNOUNCED.put(id, now);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("[Market] The government warehouse is full for " + name
+                + ". Selling it is paused until there's more room.").withStyle(ChatFormatting.GOLD), false);
+    }
+
+    // ---- Buying from the government ----
+
+    /** What's on a counter's shelf: item id -> {count, a sample stack}. */
+    public static Map<String, ItemStack> shelf(MinecraftServer server, PPData.Counter counter) {
+        Map<String, ItemStack> out = new LinkedHashMap<>();
+        IItemHandler h = handler(server, counter.shelf);
+        if (h == null) return out;
+        for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (st.isEmpty() || !tradable(st)) continue;
+            String id = PriceBook.id(st);
+            ItemStack acc = out.get(id);
+            if (acc == null) out.put(id, st.copy());
+            else acc.grow(st.getCount());
+        }
+        return out;
+    }
+
+    public static Component buy(ServerPlayer player, PPData.Counter counter, String id, int n) {
+        MinecraftServer server = player.getServer();
+        refresh(server);
+        IItemHandler h = handler(server, counter.shelf);
+        if (h == null) return Component.literal("This counter has no shelf storage.");
+        ItemStack sample = shelf(server, counter).get(id);
+        if (sample == null) return Component.literal("That's sold out on this shelf.");
+        n = Math.min(n, sample.getCount());
+        boolean food = sample.has(DataComponents.FOOD);
+        long cost = buyQuote(id, n, food);
+        long worth = Economies.get().netWorth(player);
+        while (n > 0 && cost > worth) { n--; cost = buyQuote(id, n, food); }
+        if (n <= 0) return Component.literal("You can't afford that.");
+
+        int taken = 0;
+        List<ItemStack> got = new ArrayList<>();
+        for (int i = 0; i < h.getSlots() && taken < n; i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (st.isEmpty() || !tradable(st) || !PriceBook.id(st).equals(id)) continue;
+            ItemStack ex = h.extractItem(i, n - taken, false);
+            taken += ex.getCount();
+            if (!ex.isEmpty()) got.add(ex);
+        }
+        if (taken <= 0) return Component.literal("The shelf couldn't hand that over.");
+        if (taken < n) cost = buyQuote(id, taken, food);
+        Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE);
+        for (ItemStack g : got) if (!player.getInventory().add(g)) player.drop(g, false);
+        afterTrade(server, id, -taken, cost);
+        log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
+        return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
+                + (food ? " (includes the food surcharge)" : "") + ".");
+    }
+
+    private static void afterTrade(MinecraftServer server, String id, long change, long money) {
+        PPData d = PPData.get(server);
+        d.expectedStock.merge(id, change, Long::sum);
+        d.setDirty();
+        refresh(server);
+        PriceHistory.note(server, id);
+        PriceHistory.addVolume(server, money);
+    }
+
+    // ---- Theft audit ----
+
+    /**
+     * Compares the stock the warehouse should hold (from its own sales and purchases) with what is really in the
+     * vaults, intakes and shelves. A gap bigger than the tolerance three checks in a row is flagged for the court.
+     * Returns the gaps found now.
+     */
+    public static Map<String, Long> audit(MinecraftServer server, boolean report) {
+        PPData d = PPData.get(server);
+        refresh(server);
+        Map<String, Long> gaps = new HashMap<>();
+        java.util.Set<String> ids = new java.util.HashSet<>(d.expectedStock.keySet());
+        ids.addAll(stock.keySet());
+        int tol = Config.AUDIT_TOLERANCE.get();
+        for (String id : ids) {
+            long gap = stock(id) - d.expectedStock.getOrDefault(id, 0L);
+            if (gap != 0) gaps.put(id, gap);
+            if (Math.abs(gap) > tol) {
+                int strikes = d.auditStrikes.merge(id, 1, Integer::sum);
+                if (report && strikes == 3) {
+                    String msg = "[Audit] Warehouse stock of " + id + " is " + (gap < 0 ? "missing " + (-gap) : gap + " more than expected")
+                            + " (expected " + d.expectedStock.getOrDefault(id, 0L) + ", counted " + stock(id) + ").";
+                    log(server, msg);
+                    NeoplexCore.LOGGER.warn(msg);
+                    for (ServerPlayer p : server.getPlayerList().getPlayers())
+                        if (p.hasPermissions(2)) p.sendSystemMessage(Component.literal(msg).withStyle(ChatFormatting.RED));
+                }
+            } else {
+                d.auditStrikes.remove(id);
+            }
+        }
+        d.setDirty();
+        return gaps;
+    }
+
+    /** Admin: accept the current stock as correct (e.g. after the government stocks the warehouse directly). */
+    public static void acceptStock(MinecraftServer server) {
+        PPData d = PPData.get(server);
+        refresh(server);
+        d.expectedStock.clear();
+        d.expectedStock.putAll(stock);
+        d.auditStrikes.clear();
+        d.setDirty();
+    }
+
+    /** Appends to the court log in the server folder (every market sale, purchase and audit flag). */
+    public static void log(MinecraftServer server, String line) {
+        try {
+            Path f = server.getServerDirectory().resolve("neoplexcore-court.log");
+            Files.writeString(f, LocalDateTime.now().withNano(0) + " " + line + System.lineSeparator(),
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (Exception e) {
+            NeoplexCore.LOGGER.warn("Couldn't write the court log: {}", e.toString());
+        }
+    }
+
+    private Warehouse() {}
+}

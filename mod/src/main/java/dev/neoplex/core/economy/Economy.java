@@ -28,6 +28,9 @@ public interface Economy {
      */
     long takeCarried(ServerPlayer player, long amount);
 
+    /** All money in every bank account (players, shops, vendors). */
+    long totalBanks(net.minecraft.server.MinecraftServer server);
+
     default long netWorth(ServerPlayer player) {
         return bank(player.getUUID()) + carried(player);
     }

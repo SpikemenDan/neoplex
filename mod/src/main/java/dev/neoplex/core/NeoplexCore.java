@@ -34,6 +34,8 @@ public final class NeoplexCore {
     private static void onServerStarted(ServerStartedEvent e) {
         Economies.init(e.getServer());
         dev.neoplex.core.market.BaseValues.compute(e.getServer());
+        dev.neoplex.core.economy.Treasury.init(e.getServer());
+        dev.neoplex.core.market.Warehouse.forceLoadAll(e.getServer());
         Opac.api(e.getServer()).getServerClaimsManager().getActionListenerManager().register(new ClaimListener());
         LOGGER.info("Neoplex Core loaded");
     }

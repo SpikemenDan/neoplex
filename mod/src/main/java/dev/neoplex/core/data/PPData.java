@@ -28,10 +28,36 @@ public final class PPData extends SavedData {
     /** Warrants: player -> dimension -> chunks they may still claim there. */
     public final Map<UUID, Map<String, Integer>> warrants = new HashMap<>();
 
-    /** Player-set prices: item id -> {average unit price (EMA), sample count, last update millis}. */
-    public final Map<String, double[]> playerPrices = new HashMap<>();
-    /** Government market supply pressure: item id -> {units sold (decaying), last update millis}. */
-    public final Map<String, double[]> marketPressure = new HashMap<>();
+    /** Treasury: government money, all money ever issued (start + printed), and the daily ledger per category. */
+    public long treasury, issued;
+    public boolean treasuryStarted;
+    public final Map<String, dev.neoplex.core.rules.Series> flows = new HashMap<>();
+
+    /** Warehouse: registered vault blocks ("dimension|x|y|z") and certified market counters by name. */
+    public final java.util.List<String> vaults = new java.util.ArrayList<>();
+    public final Map<String, Counter> counters = new java.util.TreeMap<>();
+    /** Stock the warehouse should hold according to its own sales and purchases (for the theft audit). */
+    public final Map<String, Long> expectedStock = new HashMap<>();
+    public final Map<String, Integer> auditStrikes = new HashMap<>();
+
+    /** Government: elected roles (role name -> holders), employees (player -> the role that hired them), policy votes. */
+    public final Map<String, List<UUID>> roles = new java.util.TreeMap<>();
+    public final Map<UUID, String> employees = new HashMap<>();
+    public final List<CompoundTag> proposals = new ArrayList<>();
+    public int nextProposalId = 0;
+    /** Wages and hire costs are multiplied by this; follows the price index, at most a few % a day. */
+    public double payFactor = 1.0;
+    public long lastIndexDay = -1;
+    /** Farm tax owed since the last daily bill (claim owner -> spurs), and government service areas. */
+    public final Map<UUID, Double> taxDue = new HashMap<>();
+    public long lastTaxDay = -1;
+    public final Map<String, CompoundTag> services = new java.util.TreeMap<>();
+
+    /** A certified market counter: the block players click, where sold items go, and where bought items come from. */
+    public static final class Counter {
+        public String pos, intake, shelf;
+        public Counter(String pos, String intake, String shelf) { this.pos = pos; this.intake = intake; this.shelf = shelf; }
+    }
 
     /** Price history per item id (plus "neoplex:economy" and "neoplex:volume"): hourly for 7 days, daily forever. */
     public final Map<String, dev.neoplex.core.rules.Series> hourly = new HashMap<>();
@@ -90,23 +116,54 @@ public final class PPData extends SavedData {
         b.put("past", past);
         tag.put("bounty", b);
         tag.putLong("lastInterestDay", lastInterestDay);
-        tag.put("playerPrices", saveArrays(playerPrices));
-        tag.put("marketPressure", saveArrays(marketPressure));
+        tag.putLong("treasury", treasury);
+        tag.putLong("issued", issued);
+        tag.putBoolean("treasuryStarted", treasuryStarted);
+        tag.put("flows", saveSeries(flows));
+        ListTag vl = new ListTag();
+        vaults.forEach(v -> vl.add(StringTag.valueOf(v)));
+        tag.put("vaults", vl);
+        CompoundTag ct = new CompoundTag();
+        counters.forEach((name, c) -> {
+            CompoundTag one = new CompoundTag();
+            one.putString("pos", c.pos);
+            if (c.intake != null) one.putString("intake", c.intake);
+            if (c.shelf != null) one.putString("shelf", c.shelf);
+            ct.put(name, one);
+        });
+        tag.put("counters", ct);
+        CompoundTag ex = new CompoundTag();
+        expectedStock.forEach(ex::putLong);
+        tag.put("expectedStock", ex);
+        CompoundTag rl = new CompoundTag();
+        roles.forEach((role, ids) -> {
+            ListTag l = new ListTag();
+            ids.forEach(u -> l.add(StringTag.valueOf(u.toString())));
+            rl.put(role, l);
+        });
+        tag.put("roles", rl);
+        CompoundTag emp = new CompoundTag();
+        employees.forEach((u, role) -> emp.putString(u.toString(), role));
+        tag.put("employees", emp);
+        ListTag props = new ListTag();
+        props.addAll(proposals);
+        tag.put("proposals", props);
+        tag.putInt("nextProposalId", nextProposalId);
+        tag.putDouble("payFactor", payFactor);
+        tag.putLong("lastIndexDay", lastIndexDay);
+        CompoundTag tax = new CompoundTag();
+        taxDue.forEach((u, v) -> tax.putDouble(u.toString(), v));
+        tag.put("taxDue", tax);
+        tag.putLong("lastTaxDay", lastTaxDay);
+        CompoundTag sv = new CompoundTag();
+        services.forEach(sv::put);
+        tag.put("services", sv);
         tag.put("hourly", saveSeries(hourly));
         tag.put("daily", saveSeries(daily));
         tag.putLong("lastHistoryHour", lastHistoryHour);
         return tag;
     }
 
-    private static CompoundTag saveArrays(Map<String, double[]> m) {
-        CompoundTag t = new CompoundTag();
-        m.forEach((k, v) -> {
-            ListTag l = new ListTag();
-            for (double x : v) l.add(net.minecraft.nbt.DoubleTag.valueOf(x));
-            t.put(k, l);
-        });
-        return t;
-    }
 
     private static CompoundTag saveSeries(Map<String, dev.neoplex.core.rules.Series> m) {
         CompoundTag t = new CompoundTag();
@@ -133,14 +190,6 @@ public final class PPData extends SavedData {
         }
     }
 
-    private static void loadArrays(CompoundTag t, Map<String, double[]> into) {
-        for (String k : t.getAllKeys()) {
-            ListTag l = t.getList(k, Tag.TAG_DOUBLE);
-            double[] v = new double[l.size()];
-            for (int i = 0; i < v.length; i++) v[i] = l.getDouble(i);
-            into.put(k, v);
-        }
-    }
 
     public static PPData load(CompoundTag tag, HolderLookup.Provider registries) {
         PPData d = new PPData();
@@ -163,8 +212,36 @@ public final class PPData extends SavedData {
         d.bountyTicksLeft = b.getInt("ticksLeft");
         d.bountyLastStartDay = b.contains("lastDay") ? b.getLong("lastDay") : -1;
         d.lastInterestDay = tag.contains("lastInterestDay") ? tag.getLong("lastInterestDay") : -1;
-        loadArrays(tag.getCompound("playerPrices"), d.playerPrices);
-        loadArrays(tag.getCompound("marketPressure"), d.marketPressure);
+        d.treasury = tag.getLong("treasury");
+        d.issued = tag.getLong("issued");
+        d.treasuryStarted = tag.getBoolean("treasuryStarted");
+        loadSeries(tag.getCompound("flows"), d.flows);
+        for (Tag t : tag.getList("vaults", Tag.TAG_STRING)) d.vaults.add(t.getAsString());
+        CompoundTag ct = tag.getCompound("counters");
+        for (String name : ct.getAllKeys()) {
+            CompoundTag one = ct.getCompound(name);
+            d.counters.put(name, new Counter(one.getString("pos"),
+                    one.contains("intake") ? one.getString("intake") : null, one.contains("shelf") ? one.getString("shelf") : null));
+        }
+        CompoundTag ex = tag.getCompound("expectedStock");
+        for (String k : ex.getAllKeys()) d.expectedStock.put(k, ex.getLong(k));
+        CompoundTag rl = tag.getCompound("roles");
+        for (String role : rl.getAllKeys()) {
+            List<UUID> ids = new ArrayList<>();
+            for (Tag t : rl.getList(role, Tag.TAG_STRING)) ids.add(UUID.fromString(t.getAsString()));
+            d.roles.put(role, ids);
+        }
+        CompoundTag emp = tag.getCompound("employees");
+        for (String k : emp.getAllKeys()) d.employees.put(UUID.fromString(k), emp.getString(k));
+        for (Tag t : tag.getList("proposals", Tag.TAG_COMPOUND)) d.proposals.add((CompoundTag) t);
+        d.nextProposalId = tag.getInt("nextProposalId");
+        d.payFactor = tag.contains("payFactor") ? tag.getDouble("payFactor") : 1.0;
+        d.lastIndexDay = tag.contains("lastIndexDay") ? tag.getLong("lastIndexDay") : -1;
+        CompoundTag tax = tag.getCompound("taxDue");
+        for (String k : tax.getAllKeys()) d.taxDue.put(UUID.fromString(k), tax.getDouble(k));
+        d.lastTaxDay = tag.contains("lastTaxDay") ? tag.getLong("lastTaxDay") : -1;
+        CompoundTag sv = tag.getCompound("services");
+        for (String k : sv.getAllKeys()) d.services.put(k, sv.getCompound(k));
         loadSeries(tag.getCompound("hourly"), d.hourly);
         loadSeries(tag.getCompound("daily"), d.daily);
         d.lastHistoryHour = tag.contains("lastHistoryHour") ? tag.getLong("lastHistoryHour") : -1;

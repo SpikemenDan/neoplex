@@ -15,7 +15,11 @@ public final class PlayerRecord {
     public ListTag keptInventory;     // Protected death: items held until respawn (null = none)
     public int keptXp = -1;           // Protected death: total XP held until respawn
     public String lastName = "";
-    public int chartMapId = -1;       // the map id reused for this player's /chart maps
+    public int chartMapId = -1;
+    public long lastSeen;             // wall-clock millis the player was last online
+    public long workDay = -1;         // epoch day of workMinutes
+    public int workMinutes;           // active minutes today (government employees)
+    public int paidHours;             // wage hours already paid today       // the map id reused for this player's /chart maps
 
     public PlayerRecord(Status status) {
         this.status = status;
@@ -35,6 +39,10 @@ public final class PlayerRecord {
         t.putInt("keptXp", keptXp);
         t.putString("name", lastName);
         t.putInt("chartMap", chartMapId);
+        t.putLong("lastSeen", lastSeen);
+        t.putLong("workDay", workDay);
+        t.putInt("workMinutes", workMinutes);
+        t.putInt("paidHours", paidHours);
         return t;
     }
 
@@ -51,6 +59,10 @@ public final class PlayerRecord {
         r.keptXp = t.contains("keptXp") ? t.getInt("keptXp") : -1;
         r.lastName = t.getString("name");
         r.chartMapId = t.contains("chartMap") ? t.getInt("chartMap") : -1;
+        r.lastSeen = t.getLong("lastSeen");
+        r.workDay = t.contains("workDay") ? t.getLong("workDay") : -1;
+        r.workMinutes = t.getInt("workMinutes");
+        r.paidHours = t.getInt("paidHours");
         return r;
     }
 }

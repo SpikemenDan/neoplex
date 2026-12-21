@@ -64,10 +64,15 @@ public final class Config {
     public static final ModConfigSpec.LongValue BOUNTY_SURVIVAL_REWARD;
 
     // Market
-    public static final ModConfigSpec.DoubleValue PRICE_SMOOTHING;
-    public static final ModConfigSpec.DoubleValue MARKET_ELASTICITY;
-    public static final ModConfigSpec.DoubleValue MARKET_RECOVERY_HOURS;
-    public static final ModConfigSpec.DoubleValue MARKET_FLOOR;
+    public static final ModConfigSpec.LongValue STARTING_TREASURY;
+    public static final ModConfigSpec.DoubleValue EMPTY_PRICE_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue TARGET_STOCK_VALUE;
+    public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
+    public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
+    public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
+    public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
+    public static final ModConfigSpec.IntValue AUDIT_TOLERANCE;
 
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
@@ -75,8 +80,30 @@ public final class Config {
 
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> MARKET_BUY_PRICES;
-    public static final ModConfigSpec.BooleanValue MARKET_PAYS_DEBT_FIRST;
+    public static final ModConfigSpec.BooleanValue PAY_DEBT_FIRST;
+
+    // Government, wages and votes
+    public static final ModConfigSpec.LongValue WAGE_BASE;
+    public static final ModConfigSpec.IntValue WAGE_MAX_HOURS;
+    public static final ModConfigSpec.IntValue AFK_MINUTES;
+    public static final ModConfigSpec.IntValue VOTE_HOURS;
+    public static final ModConfigSpec.DoubleValue QUORUM_SHARE;
+    public static final ModConfigSpec.IntValue QUORUM_MIN;
+    public static final ModConfigSpec.IntValue ACTIVE_DAYS;
+    // Price index
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> INDEX_BASKET;
+    public static final ModConfigSpec.IntValue INDEX_AVERAGE_DAYS;
+    public static final ModConfigSpec.DoubleValue PAY_MAX_DAILY_CHANGE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RECRUITS_BASE_COSTS;
+    // Farm tax
+    public static final ModConfigSpec.DoubleValue TAX_CROPS;
+    public static final ModConfigSpec.DoubleValue TAX_MOBS;
+    public static final ModConfigSpec.DoubleValue TAX_ANIMALS;
+    // Government services
+    public static final ModConfigSpec.LongValue TRAIN_FARE;
+    public static final ModConfigSpec.LongValue ROAD_PASS;
+    public static final ModConfigSpec.IntValue ROAD_PASS_MINUTES;
+    public static final ModConfigSpec.LongValue SERVICE_FEE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BASE_VALUES;
     public static final ModConfigSpec.DoubleValue CRAFT_MARKUP;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_RECIPE_TYPES;
@@ -154,13 +181,25 @@ public final class Config {
         b.pop();
 
         b.push("market");
-        MARKET_BUY_PRICES = b.comment("What the government market pays per item, as item_id=price. Food is never listed: all food is player-made and player-sold.")
-                .defineListAllowEmpty("buyPrices", List.of(
-                        "minecraft:iron_ingot=4", "minecraft:gold_ingot=8", "minecraft:diamond=64",
-                        "minecraft:coal=1", "create:brass_ingot=6", "create:andesite_alloy=1"), () -> "", o -> o instanceof String s && s.contains("="));
-        MARKET_PAYS_DEBT_FIRST = b.comment("Market income pays off debt before it reaches the bank").define("paysDebtFirst", true);
+        STARTING_TREASURY = b.comment("Money the treasury starts with on a new world. After that money is only moved, never created,",
+                        "except by a printing vote or an admin.").defineInRange("startingTreasury", 50_000L, 0L, Long.MAX_VALUE);
+        PAY_DEBT_FIRST = b.comment("Government payments settle the player's debt before reaching their bank").define("paysDebtFirst", true);
+        EMPTY_PRICE_MULTIPLIER = b.comment("Price of an item when the warehouse holds none, as a multiple of its base value.",
+                        "At the target stock the price is the base value; above it the price keeps falling toward zero (no floor).")
+                .defineInRange("emptyPriceMultiplier", 2.0, 1.01, 100.0);
+        TARGET_STOCK_VALUE = b.comment("Target stock of each item: this many spurs' worth of it (so cheap goods need big piles)")
+                .defineInRange("targetStockValue", 4096.0, 1.0, 1e9);
+        TARGET_STOCK_MIN = b.comment("Smallest target stock for any item").defineInRange("targetStockMin", 1.0, 1.0, 1e9);
+        TARGET_STOCK_MAX = b.comment("Largest target stock for any item").defineInRange("targetStockMax", 16384.0, 1.0, 1e9);
+        FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
+                .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
+        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
+                .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
+        STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
+        AUDIT_TOLERANCE = b.comment("Stock gaps up to this many items (e.g. items in transit on belts) aren't flagged by the audit")
+                .defineInRange("auditTolerance", 64, 0, 1_000_000);
         BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
-                        "Every other item's base value is worked out from its recipes. Once players trade an item, its value follows their prices.")
+                        "Every other item's base value is worked out from its recipes. Base values set each item's target stock and price scale.")
                 .defineListAllowEmpty("baseValues", List.of(
                         "*:*_log=0.5", "*:*_stem=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
                         "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
@@ -197,12 +236,42 @@ public final class Config {
         CRAFT_MARKUP = b.comment("A crafted item is worth its ingredients plus this share, for the work").defineInRange("craftMarkup", 0.05, 0.0, 10.0);
         RARITY_VALUES = b.comment("Base value of items with no listed value and no recipe, by rarity: common, uncommon, rare, epic")
                 .defineList("rarityValues", List.of(1.0, 16.0, 64.0, 256.0), () -> 1.0, o -> o instanceof Double d && d >= 0);
-        PRICE_SMOOTHING = b.comment("How fast an item's market value follows new player trade prices (0-1; higher = reacts faster)")
-                .defineInRange("priceSmoothing", 0.25, 0.01, 1.0);
-        MARKET_ELASTICITY = b.comment("Government buy price halves after this many units of an item are sold (before recovery)")
-                .defineInRange("elasticityUnits", 512.0, 1.0, 1_000_000.0);
-        MARKET_RECOVERY_HOURS = b.comment("Hours for sales pressure on an item to fall by half").defineInRange("recoveryHalfLifeHours", 24.0, 0.1, 24.0 * 30);
-        MARKET_FLOOR = b.comment("The government never pays less than this share of an item's listed price").defineInRange("priceFloor", 0.25, 0.0, 1.0);
+        b.pop();
+
+        b.push("government");
+        WAGE_BASE = b.comment("Government employee wage per active hour at price index 100 (scaled by the index)").defineInRange("wageBase", 48L, 0L, 1_000_000L);
+        WAGE_MAX_HOURS = b.comment("Paid hours per employee per day").defineInRange("wageMaxHoursPerDay", 8, 0, 24);
+        AFK_MINUTES = b.comment("Minutes without moving before a player stops counting as active").defineInRange("afkMinutes", 5, 1, 60);
+        VOTE_HOURS = b.comment("How long a /handle proposal stays open for votes").defineInRange("voteHours", 24, 1, 24 * 14);
+        QUORUM_SHARE = b.comment("Share of Protected players active in the last activeDays who must vote").defineInRange("quorumShare", 0.25, 0.0, 1.0);
+        QUORUM_MIN = b.comment("Never fewer votes than this").defineInRange("quorumMin", 3, 1, 1000);
+        ACTIVE_DAYS = b.comment("A player counts as active if seen within this many days").defineInRange("activeDays", 7, 1, 90);
+        b.pop();
+
+        b.push("priceIndex");
+        INDEX_BASKET = b.comment("Everyday goods in the price index (their government price vs base value; 100 = at base)")
+                .defineListAllowEmpty("basket", List.of("minecraft:bread", "minecraft:oak_log", "minecraft:iron_ingot", "minecraft:coal",
+                        "minecraft:wheat", "minecraft:cobblestone", "minecraft:copper_ingot", "minecraft:white_wool", "minecraft:cooked_beef",
+                        "create:andesite_alloy"), () -> "", o -> o instanceof String);
+        INDEX_AVERAGE_DAYS = b.comment("Wages and hire costs follow the average index over this many days").defineInRange("averageDays", 7, 1, 60);
+        PAY_MAX_DAILY_CHANGE = b.comment("Wages and hire costs move at most this much a day, up or down").defineInRange("maxDailyChange", 0.05, 0.0, 1.0);
+        RECRUITS_BASE_COSTS = b.comment("Villager Recruits hire costs at index 100 (setting=amount), scaled by the index each day",
+                        "Upkeep (RecruitsPaymentAmount) is scaled too.")
+                .defineListAllowEmpty("recruitsBaseCosts", List.of("RecruitCost=8", "BowmanCost=12", "CrossbowmanCost=16", "ShieldmanCost=20",
+                        "HorsemanCost=40", "NomadCost=38", "RecruitsPaymentAmount=1"), () -> "", o -> o instanceof String s && s.contains("="));
+        b.pop();
+
+        b.push("farmTax");
+        TAX_CROPS = b.comment("Daily tax on crops harvested on claimed land, as a share of their base value").defineInRange("crops", 0.05, 0.0, 1.0);
+        TAX_MOBS = b.comment("Tax on mob drops from kills on claimed land").defineInRange("mobDrops", 0.10, 0.0, 1.0);
+        TAX_ANIMALS = b.comment("Tax on animal products (wool, milk) on claimed land").defineInRange("animalProducts", 0.05, 0.0, 1.0);
+        b.pop();
+
+        b.push("services");
+        TRAIN_FARE = b.comment("Plunderer fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
+        ROAD_PASS = b.comment("Plunderer pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
+        ROAD_PASS_MINUTES = b.comment("How long a road pass lasts").defineInRange("roadPassMinutes", 60, 1, 24 * 60);
+        SERVICE_FEE = b.comment("Plunderer fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
         b.pop();
 
         b.push("trading");

@@ -151,15 +151,66 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     check('pay-all button pays debt from bank', m && /Debt: 0/.test(m) && new RegExp('Bank: ' + (bankBefore - 100).toLocaleString('en-US')).test(m), m);
   }
 
-  // Market
-  cmd('give Bob minecraft:iron_ingot 10'); await sleep(800);
+  // Government market: warehouse vault, certified counter with intake and shelf, treasury
+  const V = require('vec3');
+  cmd('tp Bob 300 -60 300'); await sleep(1500);
+  cmd('setblock 302 -60 300 minecraft:lectern'); cmd('setblock 302 -61 301 minecraft:chest'); cmd('setblock 303 -61 301 minecraft:chest');
+  cmd('setblock 304 -61 301 minecraft:barrel'); await sleep(500);
+  cmd('ppadmin warehouse add 304 -61 301'); cmd('ppadmin counter add shop 302 -60 300');
+  cmd('ppadmin counter intake shop 302 -61 301'); cmd('ppadmin counter shelf shop 303 -61 301'); await sleep(800);
+  m = await run(B, '/market sell', /Unknown|incorrect|market/i);
+  check('/market sell is gone', m && /Unknown|incorrect/i.test(m), m);
+  const openCounter = async (bot) => {
+    const w = await new Promise(res => { bot.once('windowOpen', res); bot.activateBlock(bot.blockAt(new V(302, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
+    return w;
+  };
+  cmd('clear Bob'); cmd('give Bob minecraft:iron_ingot 10'); await sleep(800);
+  let cw = await openCounter(B);
+  check('certified counter opens the market', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
+  if (cw) {
+    const iron = cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
+    B.chatLog.length = 0;
+    await B.clickWindow(iron, 0, 1); // shift-click sells the stack
+    m = await said(B, /Sold|full|closed|can't/);
+    check('counter buys iron from the player at the stock price', m && /Sold 10 Iron Ingot for 79/.test(m), m);
+    B.closeWindow(cw); await sleep(500);
+  }
+  m = await run(B, '/pp', /Bank:/);
+  check('sale paid from the treasury into the bank', m && /Bank: /.test(m), m);
+  B.chat('/ppadmin warehouse audit'); // Bob isn't op: just make sure players can't use it
+  cmd('give Bob minecraft:iron_ingot 1'); await sleep(500);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
-  m = await run(B, '/market sell', /Sold|doesn't|Hold/);
-  check('market buys iron', m && /Sold 10 minecraft:iron_ingot for 39/.test(m), m);
-  cmd('clear Bob'); cmd('give Bob minecraft:bread 3'); await sleep(800);
-  B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'bread').slot - 36);
-  m = await run(B, '/market sell', /Sold|doesn't|Hold/);
-  check('market refuses food', m && /doesn't buy food/.test(m), m);
+  m = await run(B, '/price', /iron_ingot/);
+  check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
+  // Employees move stock from the intake to the shelf
+  cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
+  cmd('give Bob minecraft:bread 1'); cmd('item replace block 303 -61 301 container.1 with minecraft:bread 4'); await sleep(800);
+  cw = await openCounter(B);
+  if (cw) {
+    check('shelf items are listed', cw.slots[9] && cw.slots[9].name === 'iron_ingot', cw.slots[9] && cw.slots[9].name);
+    B.chatLog.length = 0;
+    await B.clickWindow(9, 0, 0); // buy 1
+    m = await said(B, /Bought|can't|sold out/);
+    check('players buy from the shelf at the same price', m && /Bought 1 Iron Ingot for 8/.test(m), m);
+    B.closeWindow(cw); await sleep(500);
+  }
+  cmd('ppadmin market stop minecraft:iron_ingot'); await sleep(500);
+  cw = await openCounter(B);
+  if (cw) {
+    const iron = cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
+    B.chatLog.length = 0;
+    await B.clickWindow(iron, 0, 1);
+    m = await said(B, /Sold|isn't buying/);
+    check('items the economist stopped are refused', m && /isn't buying/.test(m), m);
+    B.closeWindow(cw); await sleep(500);
+  }
+  cmd('ppadmin market allow minecraft:iron_ingot');
+  let n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+  check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
+  n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
+  const auditOut = log.slice(n0, n0 + 4).join(' | ');
+  check('audit catches stock put on a shelf outside the market (bread +4) and iron matches', /minecraft:bread: \+4/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
+  cmd('clear Bob');
 
   // Bounty
   A = await mkBot('Alice'); await sleep(1500);
@@ -217,7 +268,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     const iron = wa.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
     await A.clickWindow(iron, 0, 1); await sleep(1200); // shift-click into the offer
     check('offered items show on the other side', wb.slots[5] && wb.slots[5].name === 'iron_ingot' && wb.slots[5].count === 10, JSON.stringify(wb.slots[5] && wb.slots[5].name));
-    check('market value shown in the corner', /worth ~39/.test(nm(wa, 45)) && /worth ~39/.test(nm(wb, 53)), nm(wa, 45));
+    check('government value shown in the corner', /worth ~\d+/.test(nm(wa, 45)) && /worth ~\d+/.test(nm(wb, 53)), nm(wa, 45));
     await B.clickWindow(38, 0, 0); await sleep(600); // +64
     check('money offer shows', /Their money: 64/.test(nm(wa, 44)), nm(wa, 44));
     await A.clickWindow(47, 0, 0); await sleep(600);
@@ -231,10 +282,6 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     check('trade swaps the items', bIron === 10, `Bob iron=${bIron}`);
     m = await run(A, '/pp', /Bank:/);
     check('trade moves the money', m && /Bank: [\d,]*/.test(m) && !!m, m);
-    cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
-    A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
-    m = await run(A, '/price', /iron_ingot/);
-    check('trade price feeds the market value', m && /~6\.4 each \(from 1 player trades\)/.test(m), m);
   }
   // Cancel returns items
   cmd('clear Alice'); cmd('give Alice minecraft:diamond 2'); await sleep(500);
@@ -267,7 +314,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('charts reuse one map', maps === 1, `maps=${maps}`);
   const ew = await new Promise(res => { A.once('windowOpen', res); A.chat('/economy'); setTimeout(() => res(null), 5000); });
   const en = (i) => { const it = ew && ew.slots[i]; return it ? JSON.stringify(it.customName || it.name) : ''; };
-  check('/economy opens', !!ew && /Economy index/.test(en(3)) && /Money traded/.test(en(5)), ew && en(3));
+  check('/economy opens', !!ew && /Economy index/.test(en(2)) && /Money traded/.test(en(4)) && /Treasury/.test(en(6)), ew && en(2));
   check('/economy lists traded items first', ew && ew.slots[9] && ew.slots[9].name === 'iron_ingot', ew && ew.slots[9] && ew.slots[9].name);
   if (ew) {
     A.chatLog.length = 0;
@@ -277,6 +324,78 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   }
   cmd('clear Alice');
   cmd('tp Alice 8 -60 8'); await sleep(1500);
+  // Government: roles, /handle votes, employees, price index
+  cmd('ppadmin setstatus Bob plunderer'); await sleep(300);
+  let g0 = log.length;
+  cmd('ppadmin role set economist Bob'); await sleep(800);
+  check("Plunderers can't hold a role", log.slice(g0).some(l => /Bob isn't Protected/.test(l)), log.slice(g0).join(' | '));
+  A.chatLog.length = 0;
+  cmd('ppadmin role set economist Alice');
+  check('admin assigns an election winner', !!(await said(A, /\[Government\] Alice is now Economist/)), A.chatLog.join(' | '));
+  m = await run(A, '/gov', /Government:/);
+  check('/gov shows the roster', m && /Economist: Alice/.test(m) && /President: vacant/.test(m), m);
+  A.chatLog.length = 0; B.chatLog.length = 0;
+  A.chat('/handle propose trainFare 20');
+  check('a proposal is announced to everyone', !!(await said(B, /Proposal #1 by Alice: set trainFare from 16 to 20/)), B.chatLog.join(' | '));
+  m = await run(A, '/handle vote 1 yes', /Voted|vote/);
+  check('Protected players vote', m && /Voted yes on #1\. Now 1 yes, 0 no \(3 votes needed\)/.test(m), m);
+  m = await run(B, '/handle vote 1 yes', /vote/);
+  check("Plunderers can't vote", m && /Only Protected players can vote/.test(m), m);
+  m = await run(B, '/handle propose trainFare 1', /Unknown|incorrect|permission/i);
+  check('only the Economist can propose', !!m, m);
+  B.chatLog.length = 0;
+  cmd('ppadmin handle 1 true');
+  check('admin override applies a proposal', !!(await said(B, /Proposal #1 \(set trainFare from 16 to 20\) was forced through/)), B.chatLog.join(' | '));
+  m = await run(A, '/handle list', /Proposals:/);
+  check('/handle list keeps the record', m && /#1 set trainFare .*forced through/.test(m), m);
+  g0 = log.length;
+  cmd('gov hire Bob'); cmd('gov'); cmd('gov index'); await sleep(800);
+  check('employees show on the roster', log.slice(g0).some(l => /Employees: Bob/.test(l)), log.slice(g0).join(' | '));
+  check('price index and wage shown', log.slice(g0).some(l => /Price index \d+ now.*Pay factor 1\.00 \(wage 48/.test(l)), log.slice(g0).join(' | '));
+
+  // Farm tax on claimed land
+  cmd('setblock 10 -61 10 minecraft:farmland'); cmd('setblock 10 -60 10 minecraft:wheat[age=7]'); await sleep(300);
+  cmd('setblock 10 -60 10 minecraft:air destroy'); await sleep(500);
+  m = await run(A, '/gov tax', /Farm tax/);
+  check('harvested crops on a claim are taxed', m && !/today: 0\.00 /.test(m), m);
+  A.chat('/handle propose taxMobs 1.0'); await sleep(500);
+  cmd('ppadmin handle 2 true'); await sleep(500);
+  for (let i = 0; i < 6; i++) cmd('summon minecraft:cow 12 -60 12');
+  await sleep(500); cmd('kill @e[type=minecraft:cow]'); await sleep(1000);
+  cmd('summon minecraft:cow 200 -60 200'); await sleep(300); cmd('kill @e[type=minecraft:cow]'); await sleep(500);
+  A.chatLog.length = 0;
+  cmd('ppadmin tax bill');
+  m = await said(A, /Farm tax for yesterday: \d/);
+  check('daily tax bill charges the claim owner', !!m, A.chatLog.join(' | '));
+
+  // Service areas: fees and bans for Plunderers inside safe zones
+  cmd('gov service add gate service 0 -61 12 3 -57 15');
+  cmd('gov service add line train 8 -61 0 12 -57 5');
+  cmd('tp Bob 6 -60 6'); await sleep(2000);
+  B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
+  m = await said(B, /Entry fee for gate|You need/, 4000);
+  check('Plunderers pay to enter a service area', m && /Entry fee for gate: 32/.test(m), B.chatLog.join(' | '));
+  A.chatLog.length = 0; cmd('tp Alice 2 -60 14'); await sleep(2000);
+  check('Protected enter for free', !A.chatLog.some(x => /gate/.test(x)), A.chatLog.join(' | '));
+  cmd('gov service rule gate plunderer banned');
+  cmd('tp Bob 6 -60 6'); await sleep(2000);
+  B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
+  m = await said(B, /aren't allowed/, 4000);
+  await sleep(500);
+  const bp = B.entity.position;
+  check('banned Plunderers are pushed back out', !!m && !(bp.x < 4 && bp.z >= 12), `${m} at ${bp.x.toFixed(1)},${bp.z.toFixed(1)}`);
+  cmd('tp Bob 10 -60 8'); await sleep(1500);
+  cmd('summon minecraft:minecart 10 -60 2'); cmd('tp Bob 10 -60 2'); await sleep(500);
+  B.chatLog.length = 0;
+  cmd('ride Bob mount @e[type=minecraft:minecart,limit=1,sort=nearest]');
+  m = await said(B, /Train fare|fare/, 4000);
+  check('Plunderers pay the train fare (set by the vote)', m && /Train fare at line: 20/.test(m), B.chatLog.join(' | '));
+  cmd('kill @e[type=minecraft:minecart]');
+  g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+  check('money still conserved after taxes and fees', log.slice(g0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(g0).join(' | '));
+  m = await run(B, '/handle', /proposals/);
+  check('/handle shows open proposals', !!m, m);
+
   m = await run(A, '/oclaims unclaim', /Refund|returned/, 6000);
   check('unclaim refunds 50%', m && /Refund: 64/.test(m), m);
 

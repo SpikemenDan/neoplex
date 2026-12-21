@@ -1,0 +1,162 @@
+package dev.neoplex.core.market;
+
+import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.economy.Treasury;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemLore;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * A certified government market counter. Top: status. Middle: what's on this counter's shelf, with the price to
+ * buy. Selling: shift-click a stack in your own inventory. One price both ways, from warehouse stock.
+ */
+public final class CounterMenu extends ChestMenu {
+    private static final int HELP = 0, STATUS = 4, CLOSE = 8;
+    private static final int FIRST = 9, PER_PAGE = 36, PREV = 45, SELL_INFO = 49, NEXT = 53;
+
+    private final ServerPlayer player;
+    private final SimpleContainer display;
+    private final String counterName;
+    private List<String> ids = List.of();
+    private int page;
+
+    public static void open(ServerPlayer player, String counterName) {
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CounterMenu(id, inv, (ServerPlayer) p, counterName, new SimpleContainer(54)),
+                Component.literal("Government market: " + counterName)));
+    }
+
+    private CounterMenu(int id, Inventory inv, ServerPlayer player, String counterName, SimpleContainer display) {
+        super(MenuType.GENERIC_9x6, id, inv, display, 6);
+        this.player = player;
+        this.display = display;
+        this.counterName = counterName;
+        refresh();
+    }
+
+    private PPData.Counter counter() {
+        return PPData.get(player.getServer()).counters.get(counterName);
+    }
+
+    private void refresh() {
+        MinecraftServer server = player.getServer();
+        display.clearContent();
+        PPData.Counter c = counter();
+        if (c == null) { player.closeContainer(); return; }
+        Warehouse.refresh(server);
+        display.setItem(HELP, icon(new ItemStack(Items.BOOK), "How this counter works", ChatFormatting.YELLOW,
+                "Buy: click an item below.",
+                "  Left = 1, right = 8, shift = 64.",
+                "Sell: shift-click a stack in your inventory.",
+                "One price both ways. It falls as the",
+                "warehouse fills and rises as it empties."));
+        int pct = Warehouse.slotsTotal() == 0 ? 0 : 100 * Warehouse.slotsUsed() / Warehouse.slotsTotal();
+        display.setItem(STATUS, icon(new ItemStack(Items.CHEST), Warehouse.isOpen() ? "Market open" : "Market closed",
+                Warehouse.isOpen() ? ChatFormatting.GREEN : ChatFormatting.RED,
+                "Warehouse " + pct + "% full",
+                "Treasury: " + Economies.fmt(Treasury.balance(server)),
+                c.intake == null ? "This counter can't buy (no intake)" : "This counter buys",
+                c.shelf == null ? "This counter can't sell (no shelf)" : "This counter sells what's on its shelf"));
+        display.setItem(CLOSE, icon(new ItemStack(Items.BARRIER), "Close", ChatFormatting.GRAY));
+
+        Map<String, ItemStack> shelf = Warehouse.shelf(server, c);
+        ids = new ArrayList<>(shelf.keySet());
+        int pages = Math.max(1, (ids.size() + PER_PAGE - 1) / PER_PAGE);
+        page = Math.min(page, pages - 1);
+        for (int i = 0; i < PER_PAGE; i++) {
+            int k = page * PER_PAGE + i;
+            if (k >= ids.size()) break;
+            String id = ids.get(k);
+            ItemStack sample = shelf.get(id);
+            boolean food = sample.has(DataComponents.FOOD);
+            ItemStack show = sample.copyWithCount(Math.min(64, Math.max(1, sample.getCount())));
+            display.setItem(FIRST + i, icon(show, sample.getHoverName().getString(), ChatFormatting.WHITE,
+                    "Price: " + PriceBook.fmtUnit(Warehouse.price(id)) + " each" + (food ? " + food surcharge" : ""),
+                    "Buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + "   Buy 8: " + Economies.fmt(Warehouse.buyQuote(id, Math.min(8, sample.getCount()), food)),
+                    "On this shelf: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id),
+                    "Left: buy 1   Right: buy 8   Shift: buy 64"));
+        }
+        if (page > 0) display.setItem(PREV, icon(new ItemStack(Items.ARROW), "Previous page", ChatFormatting.GRAY));
+        display.setItem(SELL_INFO, icon(new ItemStack(Items.HOPPER), "Sell: shift-click a stack in your inventory", ChatFormatting.GOLD,
+                "Only plain, stackable, undamaged items.",
+                "Check a price first with /price."));
+        if (page + 1 < pages) display.setItem(NEXT, icon(new ItemStack(Items.ARROW), "Next page", ChatFormatting.GRAY));
+        broadcastChanges();
+    }
+
+    private static ItemStack icon(ItemStack s, String name, ChatFormatting color, String... lore) {
+        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(color).withStyle(st -> st.withItalic(false)));
+        List<Component> lines = new ArrayList<>();
+        for (String l : lore) lines.add(Component.literal(l).withStyle(ChatFormatting.GRAY).withStyle(st -> st.withItalic(false)));
+        if (!lines.isEmpty()) s.set(DataComponents.LORE, new ItemLore(lines));
+        return s;
+    }
+
+    @Override
+    public void clicked(int slot, int button, ClickType type, Player p) {
+        PPData.Counter c = counter();
+        if (c == null) { player.closeContainer(); return; }
+        if (slot >= 54 && slot < slots.size()) {
+            if (type == ClickType.QUICK_MOVE) {
+                Slot s = slots.get(slot);
+                ItemStack stack = s.getItem();
+                if (!stack.isEmpty()) {
+                    player.sendSystemMessage(Warehouse.sell(player, c, stack));
+                    s.setChanged();
+                    refresh();
+                }
+            } else if (type != ClickType.PICKUP_ALL && type != ClickType.QUICK_CRAFT) {
+                super.clicked(slot, button, type, p); // normal moves inside your own inventory
+            }
+            sendAllDataToRemote();
+            return;
+        }
+        if (slot >= 0 && slot < 54 && (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE)) {
+            if (slot == CLOSE) { player.closeContainer(); return; }
+            if (slot == PREV && page > 0) { page--; refresh(); }
+            else if (slot == NEXT) { page++; refresh(); }
+            else if (slot >= FIRST && slot < FIRST + PER_PAGE) {
+                int k = page * PER_PAGE + slot - FIRST;
+                if (k < ids.size()) {
+                    int n = type == ClickType.QUICK_MOVE ? 64 : button == 1 ? 8 : 1;
+                    player.sendSystemMessage(Warehouse.buy(player, c, ids.get(k), n));
+                    refresh();
+                }
+            }
+        }
+        sendAllDataToRemote();
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player p, int index) {
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public boolean stillValid(Player p) {
+        return p.isAlive() && counter() != null;
+    }
+
+    @Override
+    public void removed(Player p) {
+        display.clearContent();
+        super.removed(p);
+    }
+}
