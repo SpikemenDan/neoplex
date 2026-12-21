@@ -44,7 +44,7 @@ public final class PPData extends SavedData {
     public final Map<String, List<UUID>> roles = new java.util.TreeMap<>();
     public final Map<UUID, String> employees = new HashMap<>();
     public final List<CompoundTag> proposals = new ArrayList<>();
-    public int nextProposalId = 1;
+    public int nextProposalId = 0;
     /** Wages and hire costs are multiplied by this; follows the price index, at most a few % a day. */
     public double payFactor = 1.0;
     public long lastIndexDay = -1;
@@ -234,7 +234,7 @@ public final class PPData extends SavedData {
         CompoundTag emp = tag.getCompound("employees");
         for (String k : emp.getAllKeys()) d.employees.put(UUID.fromString(k), emp.getString(k));
         for (Tag t : tag.getList("proposals", Tag.TAG_COMPOUND)) d.proposals.add((CompoundTag) t);
-        d.nextProposalId = Math.max(1, tag.getInt("nextProposalId"));
+        d.nextProposalId = tag.getInt("nextProposalId");
         d.payFactor = tag.contains("payFactor") ? tag.getDouble("payFactor") : 1.0;
         d.lastIndexDay = tag.contains("lastIndexDay") ? tag.getLong("lastIndexDay") : -1;
         CompoundTag tax = tag.getCompound("taxDue");

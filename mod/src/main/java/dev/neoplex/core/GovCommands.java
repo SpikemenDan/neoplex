@@ -16,6 +16,8 @@ import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Policy;
 import dev.neoplex.core.gov.PriceIndex;
 import dev.neoplex.core.gov.Role;
+import dev.neoplex.core.gov.Services;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.rules.BountyService;
 import net.minecraft.commands.CommandSourceStack;
@@ -66,6 +68,31 @@ public final class GovCommands {
                         .then(argument("id", IntegerArgumentType.integer(1)).then(argument("pass", BoolArgumentType.bool()).executes(c ->
                                 say(c, Policy.force(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "id"), BoolArgumentType.getBool(c, "pass"),
                                         "President " + c.getSource().getTextName()))))))
+                .then(literal("tax").executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    return say(c, String.format(java.util.Locale.ROOT, "Farm tax so far today: %.2f spurs. Billed once a day; crops and animal products %.0f%%, mob drops %.0f%% of base value.",
+                            dev.neoplex.core.gov.FarmTax.due(c.getSource().getServer(), p.getUUID()), Config.TAX_CROPS.get() * 100, Config.TAX_MOBS.get() * 100));
+                }))
+                .then(literal("service").requires(role(Role.MINISTER, Role.PRESIDENT))
+                        .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("type", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.TRAIN, Services.ROAD, Services.SERVICE}, b))
+                                .then(argument("from", BlockPosArgument.blockPos()).then(argument("to", BlockPosArgument.blockPos()).executes(GovCommands::serviceAdd))))))
+                        .then(literal("rule").then(argument("name", StringArgumentType.word()).then(argument("status", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"protected", "plunderer"}, b))
+                                .then(argument("rule", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.FREE, Services.PAY, Services.BANNED}, b))
+                                        .executes(GovCommands::serviceRule)))))
+                        .then(literal("fee").then(argument("name", StringArgumentType.word()).then(argument("amount", LongArgumentType.longArg(-1))
+                                .executes(c -> serviceEdit(c, t -> t.putLong("fee", LongArgumentType.getLong(c, "amount")))))))
+                        .then(literal("remove").then(argument("name", StringArgumentType.word()).executes(c -> {
+                            boolean ok = PPData.get(c.getSource().getServer()).services.remove(StringArgumentType.getString(c, "name")) != null;
+                            PPData.get(c.getSource().getServer()).setDirty();
+                            return say(c, ok ? "Service area removed." : "No such service area.");
+                        })))
+                        .then(literal("list").executes(c -> {
+                            var all = PPData.get(c.getSource().getServer()).services.values();
+                            return say(c, all.isEmpty() ? "No service areas." : "Service areas:\n " + String.join("\n ", all.stream().map(Services::describe).toList()));
+                        })))
                 .then(MarketCommands.warehouseNode().requires(role(Role.MINISTER, Role.PRESIDENT)))
                 .then(MarketCommands.counterNode().requires(role(Role.MINISTER, Role.PRESIDENT))));
 
@@ -94,6 +121,8 @@ public final class GovCommands {
                 .then(literal("handle").then(argument("id", IntegerArgumentType.integer(1)).then(argument("pass", BoolArgumentType.bool()).executes(c ->
                         say(c, Policy.force(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "id"), BoolArgumentType.getBool(c, "pass"),
                                 "admin " + c.getSource().getTextName()))))))
+                .then(literal("tax").then(literal("bill").executes(c ->
+                        say(c, "Billed " + Economies.fmt(dev.neoplex.core.gov.FarmTax.bill(c.getSource().getServer())) + " of farm tax."))))
                 .then(literal("index").executes(c -> {
                     int n = PriceIndex.applyRecruits(c.getSource().getServer());
                     return say(c, PriceIndex.describe(c.getSource().getServer()) + " Recruits costs set: " + n + ".");
@@ -174,6 +203,35 @@ public final class GovCommands {
         Warehouse.log(server, "[court] " + c.getSource().getTextName() + " fined " + g.getName() + " " + n + ": " + why);
         if (target != null) target.sendSystemMessage(Component.literal("You were fined " + Economies.fmt(n) + ": " + why + "."));
         return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? " (" + Economies.fmt(ch.toDebt()) + " became debt)." : "."));
+    }
+
+    private static int serviceAdd(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "name"), type = StringArgumentType.getString(c, "type");
+        if (!type.equals(Services.TRAIN) && !type.equals(Services.ROAD) && !type.equals(Services.SERVICE))
+            return say(c, "Type must be train, road or service.");
+        var t = Services.create(name, type, c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "from"), BlockPosArgument.getLoadedBlockPos(c, "to"));
+        PPData d = PPData.get(c.getSource().getServer());
+        d.services.put(name, t);
+        d.setDirty();
+        Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " added service area " + Services.describe(t));
+        return say(c, "Service area added: " + Services.describe(t) + ". Fees only apply where it's inside a safe zone.");
+    }
+
+    private static int serviceRule(CommandContext<CommandSourceStack> c) {
+        String st = StringArgumentType.getString(c, "status"), rule = StringArgumentType.getString(c, "rule");
+        if (!st.equals("protected") && !st.equals("plunderer")) return say(c, "Status must be protected or plunderer.");
+        if (!rule.equals(Services.FREE) && !rule.equals(Services.PAY) && !rule.equals(Services.BANNED)) return say(c, "Rule must be free, pay or banned.");
+        return serviceEdit(c, t -> t.putString(st, rule));
+    }
+
+    private static int serviceEdit(CommandContext<CommandSourceStack> c, java.util.function.Consumer<net.minecraft.nbt.CompoundTag> edit) {
+        PPData d = PPData.get(c.getSource().getServer());
+        var t = d.services.get(StringArgumentType.getString(c, "name"));
+        if (t == null) return say(c, "No such service area.");
+        edit.accept(t);
+        d.setDirty();
+        Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " changed service area " + Services.describe(t));
+        return say(c, Services.describe(t));
     }
 
     private static int list(CommandContext<CommandSourceStack> c, boolean openOnly) {

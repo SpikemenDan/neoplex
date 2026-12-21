@@ -26,7 +26,13 @@ Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no
 | `land` | An OPAC claim-action listener runs on every claim (map screen, commands and area claims). Before a claim, it refuses warrant dimensions without a warrant, stronghold chunks plus a buffer around them, seeded decoy chunks, and claims the player can't afford. All of these refusals use the same message. After a claim, it charges the price, records it and uses up a warrant chunk. When a chunk is unclaimed, it refunds the donation share. The price is the base price + a % per chunk already owned − a team discount, × a multiplier while unopened loot chests remain, + the warrant fee. |
 | `rules/BountyService` | One bounty a day on a random online player, with no repeats until everyone online has had one. The target's timer only runs while they're online. A non-teammate kill pays the killer, and surviving pays the target. |
 | `bank` | Money is Numismatics coins in your hand, or virtual money in your Numismatics bank account. Coins go in and out at Numismatics bank terminals, or through `/bank` within 8 blocks of one. Only the government places terminals, so coins can't be banked at home and carried coins stay worth plundering. `/bank` is a vanilla chest menu, so players need no client mod. It shows the balance, debt, credit left and interest, and has buttons to deposit, withdraw and pay off debt. **Credit cards:** a server-side mixin into Numismatics lets a card purchase at a vendor, salepoint or depositor go through when the balance is short. It empties the account and puts the rest on the owner's debt, up to the credit limit. Death-penalty debt counts toward the limit, so it can block card spending. Taking coins out at a terminal never uses credit. Interest is added to debt once a real day. Money in the bank pays off debt every minute. `/ppadmin selftest credit` checks the mixin against whatever Numismatics version is installed. |
-| `rules/MarketService`, `market/PriceBook` | The government buys items at listed prices that fall as an item is sold to it (halving after `elasticityUnits` sales) and recover with a 24 h half-life, never below 25%. It never buys food. Income pays off debt first. An item's **market value** is an average of what players recently paid for it in `/trade` (only trades of one kind of item for money count). Until players have traded it, the value is the government's current price, else the item's base value. `/price` shows it for the held item. |
+| `economy/Treasury` | The government's own money. It starts at 50,000 (`startingTreasury`) and only pays out what it holds, so money is never created except by a voted `printMoney`. Penalties, fees, land, warrants, farm tax, fines and government sales flow in. Wages, bounties, refunds, purchases from players and card credit flow out. Every flow is totalled per day by category. **Coins in circulation** = money issued − treasury − bank balances, so a negative number means money appeared from nowhere and is flagged. `/ppadmin treasury` (or `/gov treasury` for the Treasurer) shows it all, and `/chart money` charts the treasury, banks, coins and debt. |
+| `market/Warehouse`, `market/CounterMenu`, `market/PriceBook` | The government market. The **warehouse** is any set of registered containers (Create Item Vaults in practice), force-loaded and counted every 5 s. The **price** of an item comes from stock alone: price = 2 × base × T ÷ (T + stock), where T is a normal stock worth 4,096 spurs. An empty warehouse pays twice base, a normal stock pays base, and there is no floor. Buying and selling use the same price, unit by unit, so flipping or splitting a sale gains nothing. Food sold by the government carries a 20% surcharge. There are no buy or sell commands: players use a **certified counter** (any block, a Lectern suggested), which opens a chest menu. Shift-click a stack to sell it into the counter's intake chest, or buy from the shelf chest. A full warehouse pauses all sales to the government, and it's announced. If the treasury runs dry, the government stops buying. The government buys only stackable, undamaged, plain items, never containers or coins. An **audit** each hour compares the counted stock with what the market's own trades say it should be, and flags a gap that lasts 3 checks (theft or untracked moves). Every sale, purchase and trade is in `neoplexcore-court.log`. `/price` shows the held item's price, stock and base value. |
+| `gov/Government`, `gov/Role` | Elected roles: President, Economist, Treasurer, Infrastructure Minister, Sheriff and three Supreme Court justices. Elections happen outside the game, and an admin assigns winners with `/ppadmin role set`. Only Protected players can hold a role, one each. Becoming a Plunderer loses it and a special election is announced. Ministers hire **employees** with `/gov hire`. Employees earn `wageBase` (48) per active (not AFK) hour, up to 8 hours a day, scaled by the pay factor and paid from the treasury. |
+| `gov/Policy` | `/handle`: the Economist proposes a new value for any number or on/off setting (`/handle settings` lists them), or `stopBuying`/`resumeBuying <item>` or `printMoney <amount>`. Everyone is told. Players who were Protected when it was proposed vote with `/handle vote <id> yes\|no` for 24 hours. It passes with a yes majority and a quorum of a quarter of Protected players active in the last 7 days, never fewer than 3. The President breaks ties. The President (`/gov override`) or an admin (`/ppadmin handle`) can force or veto a proposal. Every step is logged. |
+| `gov/PriceIndex` | A daily **price index**: the government price of a basket (bread, logs, iron, coal, wheat, cobblestone, copper, wool, beef, andesite alloy) against base value, counting only items in stock. Its 7-day average moves the **pay factor** by at most 5% a day. The pay factor scales government wages and Villager Recruits' hire and upkeep costs, which are set live by reflection. |
+| `gov/FarmTax` | Production on player claims is taxed: harvested crops 5% and mob drops 10% of base value, and shearing or milking 5%. It's charged to the claim owner, billed once a day, and anything unpaid becomes debt. Plunder zones and server claims aren't taxed. `/gov tax` shows what you owe so far today. |
+| `gov/Services` | Government **service areas** are exact boxes (a station, a road, a building), set with `/gov service add <name> train\|road\|service <from> <to>`. Each has a rule per status: free, pay or banned. The default is Protected free and Plunderers pay. Fees only apply inside safe zones. **Train**: the fare (16) is charged once per ride while seated; if banned or broke you're dismounted. **Road**: a 1-hour pass (32); if banned or broke you're pushed back and dismounted. **Service**: a fee per entry (32); if banned or broke you're pushed back. |
 | `market/BaseValues` | Every item starts with a **base value**. About 180 raw materials are set in the config (`baseValues`, `*` patterns allowed). About 2,000 more are worked out at server start from every recipe in the pack: the cheapest way to make it, plus 5% for the work. Recipe types with random or hidden costs (Create washing, crushing, sequenced assembly and similar) are left out (`ignoredRecipeTypes`). The other ~2,600 items, mostly decorative or mob-only, get a value by rarity (1, 16, 64 or 256). `/ppadmin values export` writes all of them to `neoplexcore-base-values.csv` for tuning. |
 | `trade` | `/trade <player>` sends a request with clickable Accept/Deny. Both players get a shared 6-row chest window: your offer on the left, theirs on the right, coin buttons to add bank money, and the market value of each side in the bottom corners. Both must accept, and any change clears both accepts. The trade checks balances again at the end, then swaps items and money. Fighting, logging out, dying or moving apart cancels it and returns the items. |
 | `market/PriceHistory`, `market/ChartMap`, `market/EconomyMenu` | Each traded item's value is kept hourly for 7 days and daily forever, plus an **economy index** (average traded price against base value, 100 = at base) and **money traded** per hour and day. `/economy` opens a chest menu with the index, the money traded in 24 h, and every traded or government-listed item with its value, base value and 24 h change. Clicking any of them draws its chart. `/chart [24h\|7d\|all]` charts the held item, and `/chart item <item>`, `/chart economy` and `/chart volume` chart anything. Charts are drawn on a vanilla map item (one per player, redrawn each time), so no client mod is needed. |
@@ -48,8 +54,11 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 ## Decisions made in the skeleton (easy to change)
 
 * **New players start as Plunderers**, because Protected is the paid option.
-* **Penalty money vanishes**, and the government mints money for market sales and bounty rewards. There's no
-  treasury account yet.
+* **Penalty money goes to the treasury**, and the treasury pays for market purchases, wages and bounties.
+  Money is only created by a voted `printMoney`.
+* **Plunderers pay for government services, but aren't banned** by default. Each service area can be set to
+  `banned` for Plunderers with `/gov service rule`.
+* **Any block can be a certified counter.** A Lectern is the suggested look. The mod takes over right-clicks on it.
 * **The bounty issuer is the government (automatic).** Admins can start one on a chosen player with
   `/ppadmin bounty start <player>`.
 * **A Plunderer's carried coins drop with their items**, since they're physical Numismatics coins.
@@ -67,7 +76,12 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 | Land | 128 base, +5% per chunk owned, −2% per teammate (at most −30%), ×3 if loot remains, 50% refund |
 | Warrant fee | 1,024 per chunk |
 | Bounty | 60 online minutes; 512 for the kill, 256 for surviving |
-| Market | iron 4, gold 8, diamond 64, coal 1, brass 6, andesite alloy 1. Prices halve after 512 sales, recover over 24 h, floor 25% |
+| Market | Price = 2 × base × T ÷ (T + stock), T = 4,096 spurs' worth (1 to 16,384 items). No floor. Food +20% when the government sells |
+| Treasury | Starts at 50,000 |
+| Government | Wage 48 per active hour (8 h a day max, AFK after 5 min). Votes last 24 h, quorum ¼ of active Protected (min 3, active = 7 days) |
+| Price index | 10-item basket, 7-day average, pay moves at most 5% a day |
+| Farm tax | Crops 5%, mob drops 10%, animal products 5% of base value, billed daily |
+| Services | Train fare 16, road pass 32 for 60 min, other services 32 per entry |
 | Base values | Raw materials in `baseValues` (e.g. log 0.5, cobblestone 0.1, iron ingot 4, gold ingot 8, diamond 64, netherite scrap via ancient debris 256). Crafted items cost their ingredients plus 5% |
 | Trading | Within 16 blocks, requests last 60 s |
 | Credit limit | 1,024 |
@@ -76,15 +90,16 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 
 ## Tested
 
-* 14 unit tests: penalty and land price maths, government price curves, base values from recipes, price history and chart drawing.
+* 17 unit tests: penalty and land price maths, stock-based prices (no floor, flipping and splitting gain nothing), vote rules, the pay factor, base values from recipes, price history and chart drawing.
 * The full v0.1.14 server (80 jars plus this mod) boots cleanly. It picks the Numismatics backend and registers
   with OPAC.
 * `/ppadmin selftest credit` passes 7 of 7 on the full v0.1.14 server with Numismatics 1.1.0. It checks card credit, the limit, and that terminal withdrawals don't use credit.
 * Villager Recruits 1.15.2 boots with the full pack, and recruit owners are detected.
 * On the full pack, base values come out for 2,000 items from 6,700 recipes in about 0.2 s.
-* A bot test with two players passes all 61 checks on a minimal server (OPAC plus this mod, ledger economy):
+* v0.5.0 boots with the full pack (Recruits 1.15.2 included), the credit self-test passes 7 of 7, and Recruits' 7 cost settings follow the pay factor.
+* A bot test with two players passes all 87 checks on a minimal server (OPAC plus this mod, ledger economy):
   claim pricing and refunds, safe-zone PvP, the grace period, combat logging, the fee and 24 h switch,
-  Protected deaths, the `/bank` menu, the market, the bounty, Nether warrants, the sidebar, `/trade` (window,
+  Protected deaths, the `/bank` menu, the government market (counter, sell, buy from the shelf, stock price, stopped items, money conservation, audit), roles, `/handle` proposals, votes and overrides, employees, the price index, farm tax, service fees, bans and train fares, the bounty, Nether warrants, the sidebar, `/trade` (window,
   values, money, accepts, swap, cancel), `/price`, base values, `/chart`, `/economy` and owned mobs in safe and plunder zones.
 
 ## Not yet tested or built
@@ -98,5 +113,12 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 * **Stronghold refusal.** Not tested on a real stronghold yet. The bot world was flat.
 * **Curios and Accessories slots** are not kept on a Protected death (the pack doesn't use them yet).
 * **Nothing tracks the time for a protection renewal yet.** The renewal period is still undecided.
-* **The court, fines and government roles** are still to design. Admin commands are op level 2, which LuckPerms
-  can grant to a "government" group.
+* **Wages over a real hour, daily tax bills, the daily pay factor and proposal expiry** need real time to pass.
+  The bot test uses the admin commands that run them early.
+* **Create machines.** Harvesters and drills may not fire the drop events farm tax relies on, so Create farms may
+  go untaxed. Test on the real server.
+* **Recruits costs** change live, but Recruits may keep an old value until it next reads its config.
+* **Recruits takes coins when you hire**, and those coins leave the money supply. The conservation check can't
+  see coins, so this doesn't show as a gap.
+* **Remote counters** work, since a counter's intake and shelf can be anywhere. But items moved by players
+  between counters and vaults outside the market show up in the audit.

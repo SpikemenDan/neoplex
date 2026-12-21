@@ -324,6 +324,78 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   }
   cmd('clear Alice');
   cmd('tp Alice 8 -60 8'); await sleep(1500);
+  // Government: roles, /handle votes, employees, price index
+  cmd('ppadmin setstatus Bob plunderer'); await sleep(300);
+  let g0 = log.length;
+  cmd('ppadmin role set economist Bob'); await sleep(800);
+  check("Plunderers can't hold a role", log.slice(g0).some(l => /Bob isn't Protected/.test(l)), log.slice(g0).join(' | '));
+  A.chatLog.length = 0;
+  cmd('ppadmin role set economist Alice');
+  check('admin assigns an election winner', !!(await said(A, /\[Government\] Alice is now Economist/)), A.chatLog.join(' | '));
+  m = await run(A, '/gov', /Government:/);
+  check('/gov shows the roster', m && /Economist: Alice/.test(m) && /President: vacant/.test(m), m);
+  A.chatLog.length = 0; B.chatLog.length = 0;
+  A.chat('/handle propose trainFare 20');
+  check('a proposal is announced to everyone', !!(await said(B, /Proposal #1 by Alice: set trainFare from 16 to 20/)), B.chatLog.join(' | '));
+  m = await run(A, '/handle vote 1 yes', /Voted|vote/);
+  check('Protected players vote', m && /Voted yes on #1\. Now 1 yes, 0 no \(3 votes needed\)/.test(m), m);
+  m = await run(B, '/handle vote 1 yes', /vote/);
+  check("Plunderers can't vote", m && /Only Protected players can vote/.test(m), m);
+  m = await run(B, '/handle propose trainFare 1', /Unknown|incorrect|permission/i);
+  check('only the Economist can propose', !!m, m);
+  B.chatLog.length = 0;
+  cmd('ppadmin handle 1 true');
+  check('admin override applies a proposal', !!(await said(B, /Proposal #1 \(set trainFare from 16 to 20\) was forced through/)), B.chatLog.join(' | '));
+  m = await run(A, '/handle list', /Proposals:/);
+  check('/handle list keeps the record', m && /#1 set trainFare .*forced through/.test(m), m);
+  g0 = log.length;
+  cmd('gov hire Bob'); cmd('gov'); cmd('gov index'); await sleep(800);
+  check('employees show on the roster', log.slice(g0).some(l => /Employees: Bob/.test(l)), log.slice(g0).join(' | '));
+  check('price index and wage shown', log.slice(g0).some(l => /Price index \d+ now.*Pay factor 1\.00 \(wage 48/.test(l)), log.slice(g0).join(' | '));
+
+  // Farm tax on claimed land
+  cmd('setblock 10 -61 10 minecraft:farmland'); cmd('setblock 10 -60 10 minecraft:wheat[age=7]'); await sleep(300);
+  cmd('setblock 10 -60 10 minecraft:air destroy'); await sleep(500);
+  m = await run(A, '/gov tax', /Farm tax/);
+  check('harvested crops on a claim are taxed', m && !/today: 0\.00 /.test(m), m);
+  A.chat('/handle propose taxMobs 1.0'); await sleep(500);
+  cmd('ppadmin handle 2 true'); await sleep(500);
+  for (let i = 0; i < 6; i++) cmd('summon minecraft:cow 12 -60 12');
+  await sleep(500); cmd('kill @e[type=minecraft:cow]'); await sleep(1000);
+  cmd('summon minecraft:cow 200 -60 200'); await sleep(300); cmd('kill @e[type=minecraft:cow]'); await sleep(500);
+  A.chatLog.length = 0;
+  cmd('ppadmin tax bill');
+  m = await said(A, /Farm tax for yesterday: \d/);
+  check('daily tax bill charges the claim owner', !!m, A.chatLog.join(' | '));
+
+  // Service areas: fees and bans for Plunderers inside safe zones
+  cmd('gov service add gate service 0 -61 12 3 -57 15');
+  cmd('gov service add line train 8 -61 0 12 -57 5');
+  cmd('tp Bob 6 -60 6'); await sleep(2000);
+  B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
+  m = await said(B, /Entry fee for gate|You need/, 4000);
+  check('Plunderers pay to enter a service area', m && /Entry fee for gate: 32/.test(m), B.chatLog.join(' | '));
+  A.chatLog.length = 0; cmd('tp Alice 2 -60 14'); await sleep(2000);
+  check('Protected enter for free', !A.chatLog.some(x => /gate/.test(x)), A.chatLog.join(' | '));
+  cmd('gov service rule gate plunderer banned');
+  cmd('tp Bob 6 -60 6'); await sleep(2000);
+  B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
+  m = await said(B, /aren't allowed/, 4000);
+  await sleep(500);
+  const bp = B.entity.position;
+  check('banned Plunderers are pushed back out', !!m && !(bp.x < 4 && bp.z >= 12), `${m} at ${bp.x.toFixed(1)},${bp.z.toFixed(1)}`);
+  cmd('tp Bob 10 -60 8'); await sleep(1500);
+  cmd('summon minecraft:minecart 10 -60 2'); cmd('tp Bob 10 -60 2'); await sleep(500);
+  B.chatLog.length = 0;
+  cmd('ride Bob mount @e[type=minecraft:minecart,limit=1,sort=nearest]');
+  m = await said(B, /Train fare|fare/, 4000);
+  check('Plunderers pay the train fare (set by the vote)', m && /Train fare at line: 20/.test(m), B.chatLog.join(' | '));
+  cmd('kill @e[type=minecraft:minecart]');
+  g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+  check('money still conserved after taxes and fees', log.slice(g0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(g0).join(' | '));
+  m = await run(B, '/handle', /proposals/);
+  check('/handle shows open proposals', !!m, m);
+
   m = await run(A, '/oclaims unclaim', /Refund|returned/, 6000);
   check('unclaim refunds 50%', m && /Refund: 64/.test(m), m);
 

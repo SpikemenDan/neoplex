@@ -31,7 +31,7 @@ public final class PriceIndex {
         PPData d = PPData.get(server);
         long today = PriceHistory.dayNow();
         if (d.lastIndexDay == today) return;
-        boolean first = d.lastIndexDay == 0;
+        boolean first = d.lastIndexDay < 0;
         d.lastIndexDay = today;
         if (!first) d.payFactor = VoteMath.nextPayFactor(d.payFactor, average(server), Config.PAY_MAX_DAILY_CHANGE.get());
         d.setDirty();
