@@ -64,8 +64,23 @@ public final class Config {
     public static final ModConfigSpec.LongValue BOUNTY_SURVIVAL_REWARD;
 
     // Market
+    public static final ModConfigSpec.DoubleValue PRICE_SMOOTHING;
+    public static final ModConfigSpec.DoubleValue MARKET_ELASTICITY;
+    public static final ModConfigSpec.DoubleValue MARKET_RECOVERY_HOURS;
+    public static final ModConfigSpec.DoubleValue MARKET_FLOOR;
+
+    // Trading
+    public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
+    public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
+
+    // Display
+    public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> MARKET_BUY_PRICES;
     public static final ModConfigSpec.BooleanValue MARKET_PAYS_DEBT_FIRST;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> BASE_VALUES;
+    public static final ModConfigSpec.DoubleValue CRAFT_MARKUP;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_RECIPE_TYPES;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> RARITY_VALUES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -144,6 +159,60 @@ public final class Config {
                         "minecraft:iron_ingot=4", "minecraft:gold_ingot=8", "minecraft:diamond=64",
                         "minecraft:coal=1", "create:brass_ingot=6", "create:andesite_alloy=1"), () -> "", o -> o instanceof String s && s.contains("="));
         MARKET_PAYS_DEBT_FIRST = b.comment("Market income pays off debt before it reaches the bank").define("paysDebtFirst", true);
+        BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
+                        "Every other item's base value is worked out from its recipes. Once players trade an item, its value follows their prices.")
+                .defineListAllowEmpty("baseValues", List.of(
+                        "*:*_log=0.5", "*:*_stem=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
+                        "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
+                        "minecraft:sand=0.1", "minecraft:red_sand=0.1", "minecraft:gravel=0.1", "minecraft:clay_ball=0.25", "minecraft:flint=0.2",
+                        "minecraft:netherrack=0.05", "minecraft:end_stone=0.2", "minecraft:blackstone=0.1", "minecraft:basalt=0.1",
+                        "minecraft:tuff=0.1", "minecraft:calcite=0.2", "minecraft:granite=0.1", "minecraft:diorite=0.1", "minecraft:andesite=0.1",
+                        "minecraft:soul_sand=0.2", "minecraft:soul_soil=0.2", "minecraft:obsidian=4", "minecraft:crying_obsidian=6",
+                        "minecraft:ice=0.2", "minecraft:snowball=0.05", "minecraft:mud=0.1", "minecraft:moss_block=0.3",
+                        "minecraft:coal=1", "minecraft:iron_ingot=4", "minecraft:iron_nugget=0.45", "minecraft:gold_ingot=8",
+                        "minecraft:gold_nugget=0.9", "minecraft:copper_ingot=1.5", "create:zinc_ingot=2.5", "minecraft:raw_iron=3", "minecraft:raw_copper=1", "minecraft:raw_gold=6", "create:raw_zinc=2",
+                        "minecraft:diamond=64", "minecraft:emerald=32", "minecraft:lapis_lazuli=1.5", "minecraft:redstone=1",
+                        "minecraft:quartz=1.5", "minecraft:amethyst_shard=1", "minecraft:ancient_debris=256", "minecraft:glowstone_dust=1",
+                        "minecraft:string=0.5", "minecraft:bone=0.5", "minecraft:gunpowder=2", "minecraft:rotten_flesh=0.1",
+                        "minecraft:spider_eye=1", "minecraft:ender_pearl=8", "minecraft:blaze_rod=8", "minecraft:slime_ball=2",
+                        "minecraft:leather=1.5", "minecraft:feather=0.25", "minecraft:ink_sac=0.5", "minecraft:glow_ink_sac=2",
+                        "minecraft:ghast_tear=16", "minecraft:phantom_membrane=6", "minecraft:shulker_shell=64", "minecraft:nether_star=2048",
+                        "minecraft:dragon_egg=8192", "minecraft:elytra=1024", "minecraft:trident=256", "minecraft:totem_of_undying=256",
+                        "minecraft:heart_of_the_sea=128", "minecraft:nautilus_shell=16", "minecraft:prismarine_shard=1",
+                        "minecraft:prismarine_crystals=1.5", "minecraft:egg=0.25", "minecraft:honeycomb=1", "minecraft:white_wool=1",
+                        "minecraft:wheat=0.5", "minecraft:wheat_seeds=0.05", "minecraft:carrot=0.5", "minecraft:potato=0.5",
+                        "minecraft:beetroot=0.5", "minecraft:sugar_cane=0.25", "minecraft:pumpkin=1", "minecraft:melon_slice=0.15",
+                        "minecraft:apple=0.5", "minecraft:cocoa_beans=0.5", "minecraft:sweet_berries=0.25", "minecraft:cactus=0.25",
+                        "minecraft:kelp=0.1", "minecraft:nether_wart=0.5", "minecraft:chorus_fruit=0.5", "minecraft:beef=1",
+                        "minecraft:porkchop=1", "minecraft:chicken=1", "minecraft:mutton=1", "minecraft:rabbit=1", "minecraft:cod=1",
+                        "minecraft:salmon=1", "minecraft:milk_bucket=12", "minecraft:water_bucket=11", "minecraft:lava_bucket=12",
+                        "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32", "minecraft:name_tag=16", "minecraft:saddle=24",
+                        "numismatics:spur=1", "numismatics:bevel=8", "numismatics:sprocket=16", "numismatics:cog=64",
+                        "numismatics:crown=512", "numismatics:sun=4096"), () -> "", o -> o instanceof String s && s.contains("="));
+        IGNORED_RECIPE_TYPES = b.comment("Recipe types left out when working out base values, because their output is random or",
+                        "their ingredient list doesn't show the whole cost (washing, crushing, sequenced assembly, molds, fermenting)")
+                .defineListAllowEmpty("ignoredRecipeTypes", List.of("create:splashing", "create:crushing", "create:milling", "create:haunting",
+                        "create:sequenced_assembly", "createdieselgenerators:compression_molding",
+                        "createdieselgenerators:basin_fermenting", "createdieselgenerators:hammering"), () -> "", o -> o instanceof String);
+        CRAFT_MARKUP = b.comment("A crafted item is worth its ingredients plus this share, for the work").defineInRange("craftMarkup", 0.05, 0.0, 10.0);
+        RARITY_VALUES = b.comment("Base value of items with no listed value and no recipe, by rarity: common, uncommon, rare, epic")
+                .defineList("rarityValues", List.of(1.0, 16.0, 64.0, 256.0), () -> 1.0, o -> o instanceof Double d && d >= 0);
+        PRICE_SMOOTHING = b.comment("How fast an item's market value follows new player trade prices (0-1; higher = reacts faster)")
+                .defineInRange("priceSmoothing", 0.25, 0.01, 1.0);
+        MARKET_ELASTICITY = b.comment("Government buy price halves after this many units of an item are sold (before recovery)")
+                .defineInRange("elasticityUnits", 512.0, 1.0, 1_000_000.0);
+        MARKET_RECOVERY_HOURS = b.comment("Hours for sales pressure on an item to fall by half").defineInRange("recoveryHalfLifeHours", 24.0, 0.1, 24.0 * 30);
+        MARKET_FLOOR = b.comment("The government never pays less than this share of an item's listed price").defineInRange("priceFloor", 0.25, 0.0, 1.0);
+        b.pop();
+
+        b.push("trading");
+        TRADE_MAX_DISTANCE = b.comment("Players must be within this many blocks, in the same dimension, to trade. 0 = anywhere.")
+                .defineInRange("maxDistance", 16, 0, 100_000);
+        TRADE_REQUEST_SECONDS = b.comment("How long a /trade request stays open").defineInRange("requestSeconds", 60, 5, 600);
+        b.pop();
+
+        b.push("display");
+        BALANCE_SIDEBAR = b.comment("Show each player their own bank balance and debt in the scoreboard sidebar").define("balanceSidebar", true);
         b.pop();
 
         SPEC = b.build();

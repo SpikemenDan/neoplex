@@ -34,8 +34,7 @@ public final class MarketService {
         if (held.isEmpty()) return Component.literal("Hold the item you want to sell.");
         if (held.has(DataComponents.FOOD)) return Component.literal("The government market doesn't buy food. Sell it to players.");
         String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
-        Long each = prices().get(id);
-        if (each == null) return Component.literal("The government market doesn't buy " + id + ".");
+        if (!prices().containsKey(id)) return Component.literal("The government market doesn't buy " + id + ".");
 
         int count = 0;
         if (all) {
@@ -53,7 +52,7 @@ public final class MarketService {
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }
         if (count == 0) return Component.literal("Nothing to sell.");
-        long total = each * count;
+        long total = dev.neoplex.core.market.PriceBook.sellToGovernment(player.getServer(), id, count);
         long toBank = Payments.pay(player.getServer(), player.getUUID(), total);
         String msg = "Sold " + count + " " + id + " for " + Economies.fmt(total) + ".";
         if (toBank < total) msg += " " + Economies.fmt(total - toBank) + " went to your debt.";

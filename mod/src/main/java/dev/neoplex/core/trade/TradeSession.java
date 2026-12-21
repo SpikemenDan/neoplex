@@ -1,0 +1,164 @@
+package dev.neoplex.core.trade;
+
+import dev.neoplex.core.NeoplexCore;
+import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.market.PriceBook;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * One trade between two players. Each side has a 16-slot offer and a money offer (from their bank).
+ * Both must accept; any change to either offer clears both accepts. Items sit in the session while
+ * offered and go back to their owner if the trade is cancelled.
+ */
+public final class TradeSession {
+    final ServerPlayer[] players = new ServerPlayer[2];
+    final SimpleContainer[] offers = {new SimpleContainer(16), new SimpleContainer(16)};
+    final long[] money = new long[2];
+    final boolean[] accepted = new boolean[2];
+    final TradeMenu[] menus = new TradeMenu[2];
+    private boolean done;
+
+    TradeSession(ServerPlayer a, ServerPlayer b) {
+        players[0] = a;
+        players[1] = b;
+    }
+
+    int side(ServerPlayer p) {
+        return players[0] == p ? 0 : 1;
+    }
+
+    void open() {
+        for (int i = 0; i < 2; i++) {
+            final int side = i;
+            ServerPlayer p = players[i];
+            ServerPlayer other = players[1 - i];
+            p.openMenu(new SimpleMenuProvider((id, inv, pl) -> menus[side] = new TradeMenu(id, inv, this, side),
+                    Component.literal("Trade: you | " + other.getGameProfile().getName())));
+        }
+        refreshAll();
+    }
+
+    /** Something in an offer changed: nobody's acceptance stands any more. */
+    void changed() {
+        if (accepted[0] || accepted[1]) {
+            accepted[0] = accepted[1] = false;
+            for (ServerPlayer p : players) p.displayClientMessage(Component.literal("The offer changed. Check it and accept again."), true);
+        }
+        refreshAll();
+    }
+
+    void refreshAll() {
+        for (TradeMenu m : menus) if (m != null) m.refresh();
+    }
+
+    void addMoney(int side, long delta) {
+        long want = Math.max(0, money[side] + delta);
+        long bank = Economies.get().bank(players[side].getUUID());
+        if (want > bank) {
+            players[side].displayClientMessage(Component.literal("You only have " + Economies.fmt(bank) + " in the bank."), true);
+            want = bank;
+        }
+        if (want != money[side]) {
+            money[side] = want;
+            changed();
+        }
+    }
+
+    void toggleAccept(int side) {
+        if (done) return;
+        accepted[side] = !accepted[side];
+        refreshAll();
+        if (accepted[0] && accepted[1]) complete();
+    }
+
+    private void complete() {
+        var eco = Economies.get();
+        for (int i = 0; i < 2; i++) {
+            if (eco.bank(players[i].getUUID()) < money[i]) {
+                accepted[0] = accepted[1] = false;
+                for (ServerPlayer p : players) p.sendSystemMessage(Component.literal(players[i].getGameProfile().getName() + " no longer has the money they offered."));
+                refreshAll();
+                return;
+            }
+        }
+        done = true;
+        for (int i = 0; i < 2; i++) {
+            long taken = eco.withdrawBank(players[i].getUUID(), money[i]);
+            eco.depositBank(players[1 - i].getUUID(), taken);
+        }
+        List<ItemStack> from0 = drain(offers[0]), from1 = drain(offers[1]);
+        // Learn and log before handing items over: Inventory.add empties the stacks it merges.
+        learnPrice(from0, 0, from1);
+        learnPrice(from1, 1, from0);
+        dev.neoplex.core.market.PriceHistory.addVolume(players[0].getServer(), money[0] + money[1]);
+        NeoplexCore.LOGGER.info("[trade] {} gave {} + {} | {} gave {} + {}",
+                players[0].getGameProfile().getName(), describe(from0), money[0],
+                players[1].getGameProfile().getName(), describe(from1), money[1]);
+        giveAll(players[1], from0);
+        giveAll(players[0], from1);
+        for (ServerPlayer p : players) p.sendSystemMessage(Component.literal("Trade complete."));
+        finish();
+    }
+
+    /** Only "one kind of item for money only" trades teach the market a price. */
+    private void learnPrice(List<ItemStack> fromGiver, int giver, List<ItemStack> fromPayer) {
+        int payer = 1 - giver;
+        if (fromGiver.isEmpty() || !fromPayer.isEmpty() || money[payer] <= 0 || money[giver] > 0) return;
+        String id = PriceBook.id(fromGiver.get(0));
+        int count = 0;
+        for (ItemStack s : fromGiver) {
+            if (!PriceBook.id(s).equals(id) || !s.getComponentsPatch().isEmpty()) return;
+            count += s.getCount();
+        }
+        PriceBook.recordTrade(players[0].getServer(), id, count, money[payer]);
+    }
+
+    private static List<ItemStack> drain(SimpleContainer c) {
+        List<ItemStack> out = new ArrayList<>();
+        for (int i = 0; i < c.getContainerSize(); i++) {
+            ItemStack s = c.removeItemNoUpdate(i);
+            if (!s.isEmpty()) out.add(s);
+        }
+        return out;
+    }
+
+    private static void giveAll(ServerPlayer p, List<ItemStack> items) {
+        for (ItemStack s : items) if (!p.getInventory().add(s)) p.drop(s, false);
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    private static String describe(List<ItemStack> items) {
+        if (items.isEmpty()) return "nothing";
+        List<String> parts = new ArrayList<>();
+        for (ItemStack s : items) parts.add(s.getCount() + "x " + PriceBook.id(s));
+        return String.join(", ", parts);
+    }
+
+    /** Cancel and give every offered item back to its owner. */
+    void cancel(String reason) {
+        if (done) return;
+        done = true;
+        for (int i = 0; i < 2; i++) giveAll(players[i], drain(offers[i]));
+        for (ServerPlayer p : players) p.sendSystemMessage(Component.literal("Trade cancelled" + (reason == null ? "." : ": " + reason)));
+        finish();
+    }
+
+    private void finish() {
+        TradeManager.ended(this);
+        for (int i = 0; i < 2; i++) {
+            ServerPlayer p = players[i];
+            if (p.containerMenu == menus[i]) p.closeContainer();
+        }
+    }
+
+    boolean isDone() {
+        return done;
+    }
+}
