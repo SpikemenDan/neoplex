@@ -1,0 +1,12 @@
+name = "createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge"
+filename = "createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Dq3STxps/versions/yutkbx5l/createrailwaysnavigator-0.10.1-beta%2Bmc1.21.1-neoforge.jar"
+hash-format = "sha1"
+hash = "aa3e6b60b89a29aefd0a9bb9781195f71affdbb5"
+
+[update.modrinth]
+mod-id = "Dq3STxps"
+version = "yutkbx5l"

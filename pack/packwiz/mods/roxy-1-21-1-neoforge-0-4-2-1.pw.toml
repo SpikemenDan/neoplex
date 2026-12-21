@@ -1,0 +1,17 @@
+name = "roxy-1.21.1-NeoForge-0.4.2.1"
+filename = "roxy-1.21.1-NeoForge-0.4.2.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Ap78bKTp/versions/JJlkgYxJ/roxy-1.21.1-NeoForge-0.4.2.1.jar"
+hash-format = "sha1"
+hash = "708a946046f3a95154166b87c4f08c576bf216fb"
+
+[option]
+optional = true
+default = false
+description = "Voxy set (Voxy + Roxy + Forgified Fabric API): far view distance, alternative to Distant Horizons. Pick ONE. Turn on all three or none."
+
+[update.modrinth]
+mod-id = "Ap78bKTp"
+version = "JJlkgYxJ"

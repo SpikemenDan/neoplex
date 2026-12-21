@@ -1,0 +1,17 @@
+name = "voxy-0.2.16-beta+1.21.11"
+filename = "voxy-0.2.16-beta+1.21.11.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/fxxUqruK/versions/H3w2nVdU/voxy-0.2.16-beta%2B1.21.11.jar"
+hash-format = "sha1"
+hash = "280a55279e0860d29146d908cd8a0246a12e2537"
+
+[option]
+optional = true
+default = false
+description = "Voxy set (Voxy + Roxy + Forgified Fabric API): far view distance, alternative to Distant Horizons. Pick ONE. Turn on all three or none."
+
+[update.modrinth]
+mod-id = "fxxUqruK"
+version = "H3w2nVdU"

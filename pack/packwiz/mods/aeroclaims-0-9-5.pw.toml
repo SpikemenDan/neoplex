@@ -1,0 +1,12 @@
+name = "aeroclaims-0.9.5"
+filename = "aeroclaims-0.9.5.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/CwZ8q37q/versions/GBQG9g6R/aeroclaims-0.9.5.jar"
+hash-format = "sha1"
+hash = "2c7fc26273d7648e15d264e9c9f005c538868a37"
+
+[update.modrinth]
+mod-id = "CwZ8q37q"
+version = "GBQG9g6R"

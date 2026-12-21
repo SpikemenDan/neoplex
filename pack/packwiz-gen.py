@@ -1,0 +1,36 @@
+# Writes pack/packwiz/ from /tmp/p18 (unpacked player zip) and /tmp/pw/files.json (from a Modrinth
+# version_files lookup of those jars by sha1). CurseForge-only mods use direct forgecdn URLs below.
+import json,hashlib,os,re,shutil
+OUT='/home/user/neoplex/pack/packwiz'
+shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/mods')
+files=json.load(open('/tmp/pw/files.json'))
+cf={'WI-Zoom-1.6-MC1.21.1-NeoForge.jar':'https://mediafilez.forgecdn.net/files/6288/498/WI-Zoom-1.6-MC1.21.1-NeoForge.jar',
+ 'cgs-aeronautics-compat-1.1.0.jar':'https://mediafilez.forgecdn.net/files/9410/969/cgs-aeronautics-compat-1.1.0.jar',
+ 'sta-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10309/927/sta-0.7.1.jar',
+ 'ruminate-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10248/201/ruminate-0.7.1.jar'}
+extra=[dict(name='Essential_1-5-3_neoforge_1-21-1.jar',sha1='5514529b137ac49aaa4fd10d26192a070f9a6b76',url='https://cdn.modrinth.com/data/k2ZPuTBm/versions/M4P8TCdl/Essential_1-5-3_neoforge_1-21-1.jar',project='k2ZPuTBm',version='M4P8TCdl',path='mods/x'),
+ dict(name='recruits-1.21.1-1.15.2.jar',sha1='950b96c29619523c517133f01bc4a7347e9c050b',url='https://cdn.modrinth.com/data/WOg9lm4u/versions/IYZdzeH9/recruits-1.21.1-1.15.2.jar',project='WOg9lm4u',version='IYZdzeH9',path='mods/x')]
+skip={'Incendium_1.21.x_v5.4.4.jar','Nullscape_1.21.x_v1.2.14.jar'}
+opt={'DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar':'Distant Horizons: far view distance. Pick this OR Voxy, never both. Needs a decent PC.'}
+voxy='Voxy set (Voxy + Roxy + Forgified Fabric API): far view distance, alternative to Distant Horizons. Pick ONE. Turn on all three or none.'
+def q(s): return json.dumps(s)
+idx=[]
+for x in files+extra:
+    n=x['name']
+    if n in skip: continue
+    url=x.get('url') or cf[n]
+    slug=re.sub(r'[^a-z0-9]+','-',n.lower().rsplit('.jar',1)[0]).strip('-')
+    t=f'name = {q(n[:-4])}\nfilename = {q(n)}\nside = "client"\n\n[download]\nurl = {q(url)}\nhash-format = "sha1"\nhash = {q(x["sha1"])}\n'
+    if 'Voxy-instead' in x['path']:
+        t+=f'\n[option]\noptional = true\ndefault = false\ndescription = {q(voxy)}\n'
+    elif n in opt:
+        t+=f'\n[option]\noptional = true\ndefault = false\ndescription = {q(opt[n])}\n'
+    if x.get('project'):
+        t+=f'\n[update.modrinth]\nmod-id = {q(x["project"])}\nversion = {q(x["version"])}\n'
+    p=f'mods/{slug}.pw.toml'; open(f'{OUT}/{p}','w').write(t)
+    idx.append((p,hashlib.sha256(t.encode()).hexdigest()))
+it='hash-format = "sha256"\n'+''.join(f'\n[[files]]\nfile = {q(p)}\nhash = {q(h)}\nmetafile = true\n' for p,h in sorted(idx))
+open(OUT+'/index.toml','w').write(it)
+ih=hashlib.sha256(it.encode()).hexdigest()
+open(OUT+'/pack.toml','w').write(f'name = "Plunder & Protect"\nauthor = "SpikemenDan"\nversion = "0.1.18"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+print(len(idx),'mod files')

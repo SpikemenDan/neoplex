@@ -1,0 +1,8 @@
+name = "WI-Zoom-1.6-MC1.21.1-NeoForge"
+filename = "WI-Zoom-1.6-MC1.21.1-NeoForge.jar"
+side = "client"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/6288/498/WI-Zoom-1.6-MC1.21.1-NeoForge.jar"
+hash-format = "sha1"
+hash = "6b2079c846ffd0573a8fd9adf6e99b8325ab4ab6"
