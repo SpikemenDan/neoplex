@@ -1,0 +1,12 @@
+name = "sable_player_ragdoll-1.21.1-0.8.1"
+filename = "sable_player_ragdoll-1.21.1-0.8.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/I3mWDgfy/versions/7VQ9pGev/sable_player_ragdoll-1.21.1-0.8.1.jar"
+hash-format = "sha1"
+hash = "bfb37d0d38b7a1fab249dd4c7b044f80c8aee802"
+
+[update.modrinth]
+mod-id = "I3mWDgfy"
+version = "7VQ9pGev"

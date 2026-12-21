@@ -1,0 +1,12 @@
+name = "mezz_config-1.21.1-neoforge-0.7.5-standalone"
+filename = "mezz_config-1.21.1-neoforge-0.7.5-standalone.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/sCHar43R/mezz_config-1.21.1-neoforge-0.7.5-standalone.jar"
+hash-format = "sha1"
+hash = "1f009379db13587a1532bef8c2b5cd50dd36d593"
+
+[update.modrinth]
+mod-id = "7tEfOcA7"
+version = "sCHar43R"

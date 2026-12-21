@@ -1,0 +1,12 @@
+name = "open-parties-and-claims-neoforge-1.21.1-0.34.1"
+filename = "open-parties-and-claims-neoforge-1.21.1-0.34.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/gF3BGWvG/versions/ZekDWLzZ/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar"
+hash-format = "sha1"
+hash = "2173577940e069adf64fec02748a991a63bc0f98"
+
+[update.modrinth]
+mod-id = "gF3BGWvG"
+version = "ZekDWLzZ"

@@ -1,0 +1,12 @@
+name = "lootr-neoforge-1.21.1-1.11.38.128"
+filename = "lootr-neoforge-1.21.1-1.11.38.128.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/EltpO5cN/versions/ptToQiRD/lootr-neoforge-1.21.1-1.11.38.128.jar"
+hash-format = "sha1"
+hash = "29c6b2b42aa3e6b6fd5df8a9277871185c859fd6"
+
+[update.modrinth]
+mod-id = "EltpO5cN"
+version = "ptToQiRD"

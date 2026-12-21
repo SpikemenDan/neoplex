@@ -1,0 +1,12 @@
+name = "displaydelight-1.7.0"
+filename = "displaydelight-1.7.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/yXepZhp8/versions/xiS3GrrW/displaydelight-1.7.0.jar"
+hash-format = "sha1"
+hash = "0d2040a348a1d42907561babff9ac983c466b825"
+
+[update.modrinth]
+mod-id = "yXepZhp8"
+version = "xiS3GrrW"
