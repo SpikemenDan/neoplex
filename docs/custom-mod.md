@@ -68,6 +68,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
   * Land names: `/land name <name>` renames the land you stand in (OPAC claims name of its sub-config), `/land section <name>` moves the chunk into a separately named section. Entering a different land shows a title: its name and "Safe zone · owner, party/nation"; all wilderness shows "Rogue Zone", so strongholds and decoys look the same.
   * Rogue kills: a Rogue (not a teammate) killing a Protected player replaces the normal penalty with 10% of the victim's carried value (items at base value, coins at face, `rogueKillPercent`), charged bank first; the killer gets 50% of what was actually paid (`rogueKillKillerShare`), the treasury keeps the rest.
   * Airships: AeroClaims protection (player breaking and using, explosions, Create tools, Big Cannons) is skipped for ships over Rogue Zones (`rogueShipsUnprotected`). Not covered: Create drills and saws on claimed ships (AeroClaims' kineticBlockProtection).
+  * No team discount (0.8.3, user 2026-12-22): land price depends only on the buyer's own chunk count; teams are cosmetic for price. Settings teamDiscountPerMember/teamDiscountMax removed.
   * Look (0.8.2): Theme.java holds the palette. Orange #F26B1D accent, white text, gray detail; chat lines start with an orange marker; green and red stay only for safe vs Rogue and good vs bad.
   * No food trades (0.8.1, `noFoodTrades`): villager and wandering trader listings that roll a food result are skipped, and food offers a merchant already has are removed when a player opens it.
   * /trade: a one-sided offer shows "Accept gift" and is logged as [gift].
@@ -89,7 +90,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 |---|---|
 | Protection fee | 256 |
 | Death penalty | 64 + 5% of net worth, capped at 4,096 |
-| Land | 128 base, +5% per chunk owned, −2% per teammate (at most −30%), ×3 if loot remains, 50% refund |
+| Land | 128 base, +5% per chunk owned (compounding; only the buyer's own land counts, no team discount), ×3 if loot remains, 50% refund |
 | Warrant fee | 1,024 per chunk |
 | Bounty | 60 online minutes; 512 for the kill, 256 for surviving |
 | Market | Price = 2 × base × T ÷ (T + stock), T = 4,096 spurs' worth (1 to 16,384 items). No floor. Food +20% when the government sells |
