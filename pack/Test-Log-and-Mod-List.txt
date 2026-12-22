@@ -297,3 +297,12 @@ Dependency check: 0 problems (server, 101 jars). Server boot passed: Done (22.9s
 C2ME pregen test (Chunky radius 320 = 1,681 chunks, Terralith/Tectonic/Noisium/Lithium/Sable loaded, 4 cores): 1:01 with C2ME vs 3:49 without (3.7x faster). No errors in either run.
 Packwiz update test: install from live 0.1.18, then update from 0.1.19: 87 -> 89 jars, Vista and Moonlight hashes match.
 Server zip: 101 jars. Player zip: 82 jars in mods (Moonlight added; Vista downloaded separately).
+
+== v0.1.20 (2026-12-22) ==
+Pack renamed "Neoplex". Removed Create Slice & Dice + Kotlin for Forge (no food automation). Added Aileron (both sides).
+Updated Ube's Delight 0.4.16, Polymorph 1.2.0, MezzConfig 0.7.6, Forgified Fabric API 0.116.15 (Voxy set). WI Zoom default key C (options.txt, preserve).
+Server only: Neoplex Core 0.8.0 (blocks Create food machines, 136 food recipes removed), Towns and Towers 1.13.11 + Cristel Lib 3.1.7, Structory 1.3.7, Structory: Towers 1.0.15 (the 26.2 build has no NeoForge loader entry; 1.0.15 does).
+farmersdelight-common.toml: enableCuttingBoardDispenserBehavior = false.
+Server boot passed (Done 24.3s). Chunky pregen 1,681 chunks in 1:47, no errors. /locate found minecraft:village_plains (364 blocks), towns_and_towers:village_meadow, structory:northern_ruin, structory_towers:farmer_outpost.
+packwiz update test 0.1.19 -> 0.1.20: 89 -> 88 jars, removed jars deleted, nothing missing.
+Server zip 104 jars, player zip 81 jars (+ optional 6).

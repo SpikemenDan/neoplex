@@ -73,6 +73,7 @@ public final class Events {
     private static void onRightClickBlockImpl(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         var level = p.serverLevel();
+        if (HandmadeFood.blocksUse(p, level, e.getPos())) { e.setCanceled(true); return; } // deployers can't cook
         var state = level.getBlockState(e.getPos());
         if (AtmService.isAtm(state)) {
             e.setCanceled(true);
@@ -128,7 +129,7 @@ public final class Events {
         UUID killer = e.getSource().getEntity() instanceof ServerPlayer k && k != player
                 ? k.getUUID() : CombatTracker.recentAttacker(player.getUUID());
         dev.neoplex.core.trade.TradeManager.cancelFor(player.getUUID(), player.getGameProfile().getName() + " died"); // items back first
-        DeathService.onDeath(player);
+        DeathService.onDeath(player, killer);
         BountyService.onDeath(server, player, killer);
         AtmService.onDeath(server, player, killer);
         CombatTracker.clear(player.getUUID());
@@ -212,6 +213,7 @@ public final class Events {
         dev.neoplex.core.gov.Services.forget(p.getUUID());
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
+        dev.neoplex.core.land.LandNames.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
     }
 
@@ -224,7 +226,17 @@ public final class Events {
     }
 
     private static void onPlayerTickImpl(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0) ZoneService.tick(p);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        DisabledItems.tick(p);
+        if (p.tickCount % 10 == 0) {
+            ZoneService.tick(p);
+            dev.neoplex.core.land.LandNames.tick(p);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onEntityJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        DisabledItems.onJoin(e);
     }
 
     @SubscribeEvent
@@ -243,7 +255,7 @@ public final class Events {
             Perf.run("Policy", () -> dev.neoplex.core.gov.Policy.tick(server));
             Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
             Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
-            Perf.run("PlundererLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
+            Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
             Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
             Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
         }

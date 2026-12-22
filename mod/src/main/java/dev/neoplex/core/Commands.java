@@ -1,5 +1,6 @@
 package dev.neoplex.core;
 
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
@@ -49,6 +50,7 @@ public final class Commands {
                 .executes(Commands::info)
                 .then(literal("status")
                         .then(literal("protected").executes(c -> requestStatus(c, Status.PROTECTED)))
+                        .then(literal("rogue").executes(c -> requestStatus(c, Status.PLUNDERER)))
                         .then(literal("plunderer").executes(c -> requestStatus(c, Status.PLUNDERER))))
                 .then(literal("debt").then(literal("pay")
                         .then(argument("amount", LongArgumentType.longArg(1)).executes(Commands::payDebt)))));
@@ -97,7 +99,15 @@ public final class Commands {
         }
         d.register(chart.then(chartEconomy).then(chartVolume).then(chartMoney).then(literal("item").then(chartItem)));
 
-        d.register(literal("land").then(literal("price").executes(Commands::landPrice)));
+        d.register(literal("land").then(literal("price").executes(Commands::landPrice))
+                .then(literal("name").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
+                    return 1;
+                })))
+                .then(literal("section").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.section(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
+                    return 1;
+                }))));
 
         d.register(literal("bounty").executes(c -> {
             c.getSource().sendSystemMessage(BountyService.describe(c.getSource().getServer()));
@@ -136,6 +146,7 @@ public final class Commands {
                         })))
                 .then(literal("setstatus").then(argument("player", EntityArgument.player())
                         .then(literal("protected").executes(c -> forceStatus(c, Status.PROTECTED)))
+                        .then(literal("rogue").executes(c -> forceStatus(c, Status.PLUNDERER)))
                         .then(literal("plunderer").executes(c -> forceStatus(c, Status.PLUNDERER)))))
                 .then(literal("warrant").then(argument("player", EntityArgument.player())
                         .then(literal("land").then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantLandWarrant)))
@@ -154,6 +165,23 @@ public final class Commands {
                             c.getSource().sendSuccess(() -> Component.literal("Bounty cleared."), true);
                             return 1;
                         })))
+                .then(literal("automation")
+                        .then(literal("stations").executes(c -> {
+                            c.getSource().sendSystemMessage(Component.literal("Delight block entities:\n  " + String.join("\n  ", HandmadeFood.delightTypes())));
+                            return 1;
+                        }))
+                        .then(literal("probe").then(argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos");
+                            var h = c.getSource().getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, net.minecraft.core.Direction.UP);
+                            String fan = HandmadeFood.fanCooks(c.getSource().getLevel());
+                            c.getSource().sendSystemMessage(Component.literal("Machine view of " + pos.toShortString() + ": " + (h == null ? "no inventory" : h.getSlots() + " slots") + ". Fan smoking raw beef: " + fan));
+                            return 1;
+                        })))
+                        .then(literal("reload").executes(c -> {
+                            int n = HandmadeFood.reload();
+                            c.getSource().sendSuccess(() -> Component.literal("Machines are blocked from " + n + " cooking station type(s)."), true);
+                            return 1;
+                        })))
                 .then(literal("perf").executes(c -> {
                             c.getSource().sendSystemMessage(Component.literal(Perf.report()));
                             return 1;
@@ -165,7 +193,7 @@ public final class Commands {
                         })))
                 .then(literal("landfee").then(literal("bill").executes(c -> {
                     long t = dev.neoplex.core.land.PlundererLand.bill(c.getSource().getServer());
-                    c.getSource().sendSuccess(() -> Component.literal("Billed Plunderer land fees: " + Economies.fmt(t) + "."), true);
+                    c.getSource().sendSuccess(() -> Component.literal("Billed Rogue land fees: " + Economies.fmt(t) + "."), true);
                     return 1;
                 })))
                 .then(literal("selftest").then(literal("credit").executes(c -> {
@@ -199,7 +227,7 @@ public final class Commands {
         sb.append("\nBank: ").append(Economies.fmt(eco.bank(p.getUUID())))
           .append("  Carried: ").append(Economies.fmt(eco.carried(p)))
           .append("  Debt: ").append(Economies.fmt(r.debt));
-        sb.append("\nZone: ").append(ZoneService.inSafeZone(p) ? "safe" : "plunder");
+        sb.append("\nZone: ").append(ZoneService.inSafeZone(p) ? "safe" : "Rogue Zone");
         src.sendSystemMessage(Component.literal(sb.toString()));
         return 1;
     }
@@ -242,7 +270,7 @@ public final class Commands {
         }
         LandRules.Verdict verdict = LandRules.check(server, p.getUUID(), level, cp.x, cp.z);
         if (verdict == LandRules.Verdict.NEEDS_LAND_WARRANT) {
-            c.getSource().sendSystemMessage(Component.literal("Plunderers need a land warrant from the government to buy land. With one, this chunk would cost "
+            c.getSource().sendSystemMessage(Component.literal("Rogues need a land warrant from the government to buy land. With one, this chunk would cost "
                     + Economies.fmt(LandRules.price(server, p.getUUID(), level, cp.x, cp.z)) + " plus " + Economies.fmt(LandRules.plundererFee(server)) + " a day."));
             return 0;
         }
@@ -252,7 +280,7 @@ public final class Commands {
         }
         long price = LandRules.price(server, p.getUUID(), level, cp.x, cp.z);
         String extra = StatusService.status(server, p.getUUID()) == Status.PLUNDERER
-                ? " Plunderer land also costs " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk." : "";
+                ? " Rogue land also costs " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk." : "";
         c.getSource().sendSystemMessage(Component.literal("This chunk costs " + Economies.fmt(price) + " for you." + extra));
         return 1;
     }
@@ -282,9 +310,9 @@ public final class Commands {
         d.warrants.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(LandRules.LAND_WARRANT, chunks);
         d.setDirty();
         dev.neoplex.core.market.Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " gave " + p.getGameProfile().getName() + " a land warrant for " + chunks + " chunks");
-        p.sendSystemMessage(Component.literal("You have a land warrant: you may buy " + chunks + " chunk(s) as a Plunderer. Plunderer land costs "
+        p.sendSystemMessage(Component.literal("You have a land warrant: you may buy " + chunks + " chunk(s) as a Rogue. Rogue land costs "
                 + Economies.fmt(LandRules.plundererFee(c.getSource().getServer())) + " a day per chunk."));
-        c.getSource().sendSuccess(() -> Component.literal("Land warrant: " + p.getGameProfile().getName() + " may buy " + chunks + " chunks as a Plunderer."), true);
+        c.getSource().sendSuccess(() -> Component.literal("Land warrant: " + p.getGameProfile().getName() + " may buy " + chunks + " chunks as a Rogue."), true);
         return 1;
     }
 

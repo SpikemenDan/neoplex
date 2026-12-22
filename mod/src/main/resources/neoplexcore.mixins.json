@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.neoplex.core.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BankAccountMixin"],
+  "mixins": ["BankAccountMixin", "FanFoodMixin", "AeroProtectionEventsMixin", "AeroCreateHelperMixin", "AeroCannonMixin"],
   "injectors": { "defaultRequire": 1 }
 }

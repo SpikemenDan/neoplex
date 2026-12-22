@@ -30,6 +30,15 @@ public final class TradeSession {
         players[1] = b;
     }
 
+    boolean offers(int side) {
+        return money[side] > 0 || !offers[side].isEmpty();
+    }
+
+    /** Only one side is giving anything: it's a gift. */
+    boolean isGift() {
+        return offers(0) != offers(1);
+    }
+
     int side(ServerPlayer p) {
         return players[0] == p ? 0 : 1;
     }
@@ -93,19 +102,21 @@ public final class TradeSession {
             long taken = eco.withdrawBank(players[i].getUUID(), money[i]);
             eco.depositBank(players[1 - i].getUUID(), taken);
         }
+        boolean gift = isGift();
+        String tag = gift ? "[gift]" : "[trade]";
         List<ItemStack> from0 = drain(offers[0]), from1 = drain(offers[1]);
         // Learn and log before handing items over: Inventory.add empties the stacks it merges.
         dev.neoplex.core.market.PriceHistory.addVolume(players[0].getServer(), money[0] + money[1]);
-        NeoplexCore.LOGGER.info("[trade] {} gave {} + {} | {} gave {} + {}",
+        NeoplexCore.LOGGER.info(tag + " {} gave {} + {} | {} gave {} + {}",
                 players[0].getGameProfile().getName(), describe(from0), money[0],
                 players[1].getGameProfile().getName(), describe(from1), money[1]);
         // Every trade is court evidence.
-        dev.neoplex.core.market.Warehouse.log(players[0].getServer(), "[trade] " + players[0].getGameProfile().getName() + " gave "
+        dev.neoplex.core.market.Warehouse.log(players[0].getServer(), tag + " " + players[0].getGameProfile().getName() + " gave "
                 + describe(from0) + " + " + money[0] + " | " + players[1].getGameProfile().getName() + " gave " + describe(from1) + " + " + money[1]);
         dev.neoplex.core.economy.Treasury.flow(players[0].getServer(), dev.neoplex.core.economy.Treasury.TRADE, money[0] + money[1]);
         giveAll(players[1], from0);
         giveAll(players[0], from1);
-        for (ServerPlayer p : players) p.sendSystemMessage(Component.literal("Trade complete."));
+        for (ServerPlayer p : players) p.sendSystemMessage(Component.literal(gift ? "Gift sent." : "Trade complete."));
         finish();
     }
 

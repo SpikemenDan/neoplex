@@ -28,12 +28,18 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.register(Events.class);
         NeoForge.EVENT_BUS.register(Commands.class);
         CuriosCompat.register();
+        HandmadeFood.register(modBus);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onWandererTrades);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, FoodTrades::onInteract);
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStarted);
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
     }
 
     private static void onServerStarted(ServerStartedEvent e) {
         Economies.init(e.getServer());
+        HandmadeFood.reload();
+        DisabledItems.reload();
         dev.neoplex.core.market.BaseValues.compute(e.getServer());
         dev.neoplex.core.economy.Treasury.init(e.getServer());
         dev.neoplex.core.bank.AtmService.removeRecipes(e.getServer());
