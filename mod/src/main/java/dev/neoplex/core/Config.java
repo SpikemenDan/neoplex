@@ -65,6 +65,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_NEEDS_WARRANT;
     public static final ModConfigSpec.BooleanValue HANDMADE_FOOD;
     public static final ModConfigSpec.BooleanValue LAND_TITLES;
+    public static final ModConfigSpec.BooleanValue NO_FOOD_TRADES;
     public static final ModConfigSpec.BooleanValue ROGUE_SHIPS_UNPROTECTED;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_PERCENT;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
@@ -208,6 +209,7 @@ public final class Config {
         ROGUE_KILL_PERCENT = b.comment("When a Rogue kills a Protected player (not a teammate), the victim pays this percent of what they carry (items at base value, coins at face value) instead of the normal penalty, and the Rogue gets what was paid. 0 = off").defineInRange("rogueKillPercent", 10.0, 0.0, 100.0);
         ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in a Rogue Zone (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
         ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Rogue kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
+        NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
         HANDMADE_FOOD = b.comment("All food is handmade: Create funnels, chutes, arms and deployers can't use cooking stations").define("handmadeFood", true);
         HANDMADE_ALLOW_HOPPERS = b.comment("Vanilla hoppers may still feed and empty cooking stations").define("allowHoppers", true);
