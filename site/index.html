@@ -36,21 +36,47 @@
 
 <section class="band" id="join">
   <h2>How to join</h2>
-  <div class="join">
-    <ol class="steps">
-      <li><h3>Get on the whitelist</h3><p>Neoplex is invite-only. Send the host your Minecraft username. You need Minecraft: Java Edition on a Windows PC.</p></li>
-      <li><h3>Sign in to the Minecraft Launcher</h3><p>Install the <a href="https://www.minecraft.net/download">official Minecraft Launcher</a>, open it once and sign in with your Microsoft account.</p></li>
-      <li><h3>Open the Neoplex launcher and press Play</h3><p>It sets up NeoForge and the mods, and later it only downloads what changed. It never asks for your Minecraft or Microsoft login.</p></li>
-      <li><h3>Press Play in the Minecraft Launcher</h3><p>The Neoplex profile is ready there. In the game, go to Multiplayer and add the address the host gave you. Please don't share the address.</p></li>
-    </ol>
-    <aside>
-      <h3>Neoplex launcher</h3>
-      {{LAUNCHER}}
-      <dl><div><dt>Pack</dt><dd>{{VERSION}}</dd></div><div><dt>Minecraft</dt><dd>{{MC}}</dd></div><div><dt>NeoForge</dt><dd>{{NEOFORGE}}</dd></div><div><dt>First download</dt><dd>up to 500 MB</dd></div><div><dt>Memory for the game</dt><dd>6 GB, or 8 GB with shaders or a far-view mod</dd></div></dl>
-      <p>If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because the launcher isn't code-signed.</p>
-      <p>Optional mods are your choice in the launcher. Leave them off on a weaker PC.</p>
-    </aside>
-  </div>
+  <ol class="steps">
+    <li><h3>Get on the whitelist</h3><p>Neoplex is invite-only. Send the host your Minecraft username. You need Minecraft: Java Edition on a Windows PC or a Mac.</p></li>
+    <li><h3>Sign in to the Minecraft Launcher</h3><p>Install the <a href="https://www.minecraft.net/download">official Minecraft Launcher</a>, open it once and sign in with your Microsoft account.</p></li>
+    <li><h3>Install the Neoplex launcher</h3><p>It sets up NeoForge and the mods, and later it only downloads what changed. It never asks for your Minecraft or Microsoft login.</p>
+      <p class="jump"><a href="#windows">Windows guide</a> <a href="#mac">Mac guide</a></p>
+      <div class="os">
+        <article id="windows">
+          <h3>Windows</h3>
+          {{WINDOWS}}
+          <ol>
+            <li>Open <b>Neoplex-Launcher.exe</b> from your Downloads folder.</li>
+            <li>Press <b>Play</b> and wait for the mods to download.</li>
+          </ol>
+          <h4>If it says "Windows protected your PC"</h4>
+          <ol>
+            <li>Click <b>More info</b>.</li>
+            <li>Click <b>Run anyway</b>.</li>
+          </ol>
+        </article>
+        <article id="mac">
+          <h3>Mac</h3>
+          {{MAC}}
+          <ol>
+            <li>Open the download, then open <b>Neoplex Launcher</b>.</li>
+            <li>Press <b>Play</b> and wait for the mods to download.</li>
+          </ol>
+          <h4>If it says the developer can't be verified</h4>
+          <ol>
+            <li>Click <b>Done</b> or <b>Cancel</b>. Don't click Move to Trash.</li>
+            <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>.</li>
+            <li>Scroll down to Security and click <b>Open Anyway</b> next to Neoplex Launcher. The button stays for about an hour after you try to open the app.</li>
+            <li>Enter your Mac password if it asks, then click <b>Open</b>. You only do this once.</li>
+          </ol>
+        </article>
+      </div>
+      <p class="why">You may see these warnings because Neoplex is a small private project without a paid Microsoft or Apple developer certificate. Only do this for a launcher you downloaded from this site.</p>
+    </li>
+    <li><h3>Press Play in the Minecraft Launcher</h3><p>The Neoplex profile is ready there. In the game, go to Multiplayer and add the address the host gave you. Please don't share the address.</p></li>
+  </ol>
+  <dl class="facts"><div><dt>Pack</dt><dd>{{VERSION}}</dd></div><div><dt>Minecraft</dt><dd>{{MC}}</dd></div><div><dt>NeoForge</dt><dd>{{NEOFORGE}}</dd></div><div><dt>First download</dt><dd>up to 500 MB</dd></div><div><dt>Memory for the game</dt><dd>6 GB, or 8 GB with shaders or a far-view mod</dd></div></dl>
+  <p>Optional mods are your choice in the launcher. Leave them off on a weaker computer.</p>
 </section>
 
 <section class="band split" id="status">
