@@ -287,7 +287,7 @@ public final class AtmService {
         Warehouse.log(server, "[robbery] " + name + " robbed ATM " + Warehouse.key(level, atmPos) + " owner "
                 + (a.owner == null ? "government" : d.player(a.owner).lastName) + " drawer " + value);
         }
-        long reward = Math.round(taken * Config.ROBBERY_BOUNTY_SHARE.get());
+        long reward = Math.min(Math.round(taken * Config.ROBBERY_BOUNTY_SHARE.get()), Config.ROBBERY_BOUNTY_MAX.get());
         if (reward > 0) { // treasury-paid robbery bounties are limited per robber and per ATM owner each day
             long day = java.time.LocalDate.now().toEpochDay();
             net.minecraft.nbt.CompoundTag lim = d.extra.getCompound("robberyBounties");
