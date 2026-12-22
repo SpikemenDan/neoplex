@@ -10,7 +10,7 @@ hash = "280a55279e0860d29146d908cd8a0246a12e2537"
 [option]
 optional = true
 default = false
-description = "Voxy set (Voxy + Roxy + Forgified Fabric API): far view distance, alternative to Distant Horizons. Pick ONE. Turn on all three or none."
+description = "Voxy: see much farther. Needs a strong PC."
 
 [update.modrinth]
 mod-id = "fxxUqruK"

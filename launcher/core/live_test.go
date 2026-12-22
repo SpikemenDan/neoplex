@@ -14,8 +14,11 @@ func TestLive(t *testing.T) {
 	if os.Getenv("NEOPLEX_LIVE") == "" {
 		t.Skip("set NEOPLEX_LIVE=1 to run")
 	}
-	dir := t.TempDir()
-	a := &App{DataDir: filepath.Join(dir, "data"), MinecraftDir: filepath.Join(dir, "mc"), PackURL: DefaultPackURL,
+	dir := os.Getenv("NEOPLEX_LIVE_DIR") // keeps the install, to start the game from it
+	if dir == "" {
+		dir = t.TempDir()
+	}
+	a := &App{DataDir: filepath.Join(dir, "data"), MinecraftDir: filepath.Join(dir, "mc"), PackURL: packURL(),
 		Icon: "Grass", Settings: Settings{MemoryMB: 4096}, launcherRunning: func() bool { return false }}
 	if err := os.MkdirAll(a.MinecraftDir, 0o755); err != nil {
 		t.Fatal(err)

@@ -65,13 +65,13 @@ func TestSync(t *testing.T) {
 	dir := t.TempDir()
 	game := filepath.Join(dir, "game")
 	st := filepath.Join(dir, "installed.json")
-	sync := func(choice string, verify bool) SyncResult {
+	sync := func(optional []string, verify bool) SyncResult {
 		t.Helper()
 		p, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", filepath.Join(dir, "cache"))
 		if err != nil {
 			t.Fatal(err)
 		}
-		r, err := Sync(context.Background(), p, choice, game, st, filepath.Join(dir, "tmp"), verify, quiet)
+		r, err := Sync(context.Background(), p, optional, game, st, filepath.Join(dir, "tmp"), verify, quiet)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -87,21 +87,24 @@ func TestSync(t *testing.T) {
 			t.Fatalf("%s = %q, want %q", rel, b, want)
 		}
 	}
-	far, vox := "Distant Horizons: far. Pick one.", "Voxy set (A + B): far."
+	far, vox := "Far Hills: far.", "Voxy (A + B): far."
 	f.publish("1", entry{"a.jar", "a1", ""}, entry{"b.jar", "b1", ""}, entry{"dh.jar", "dh", far}, entry{"v1.jar", "v1", vox}, entry{"v2.jar", "v2", vox})
 
-	if r := sync("", false); r.Downloaded != 3 {
+	if r := sync(nil, false); r.Downloaded != 3 {
 		t.Fatalf("first install downloaded %d", r.Downloaded)
 	}
 	has("mods/dh.jar", "")
-	if r := sync("", false); r != (SyncResult{}) {
+	if r := sync(nil, false); r != (SyncResult{}) {
 		t.Fatalf("second run changed %+v", r)
 	}
 
-	sync("voxy set", false)
+	sync([]string{"voxy"}, false)
 	has("mods/v1.jar", "v1")
 	has("mods/v2.jar", "v2")
-	sync("distant horizons", false)
+	sync([]string{"voxy", "far hills"}, false)
+	has("mods/v1.jar", "v1")
+	has("mods/dh.jar", "dh")
+	sync([]string{"far hills"}, false)
 	has("mods/v1.jar", "")
 	has("mods/dh.jar", "dh")
 
@@ -109,7 +112,7 @@ func TestSync(t *testing.T) {
 	os.WriteFile(filepath.Join(game, "mods/mine.jar"), []byte("mine"), 0o644)
 	os.WriteFile(filepath.Join(game, "options.txt"), []byte("zoom:v"), 0o644)
 	f.publish("2", entry{"a.jar", "a2", ""}, entry{"c.jar", "c", ""})
-	sync("", false)
+	sync(nil, false)
 	has("mods/a.jar", "a2")
 	has("mods/b.jar", "")
 	has("mods/c.jar", "c")
@@ -121,7 +124,7 @@ func TestSync(t *testing.T) {
 	info, _ := os.Stat(p)
 	os.WriteFile(p, []byte("xx"), 0o644)
 	os.Chtimes(p, info.ModTime(), info.ModTime())
-	if r := sync("", true); r.Downloaded != 1 {
+	if r := sync(nil, true); r.Downloaded != 1 {
 		t.Fatalf("repair downloaded %d", r.Downloaded)
 	}
 	has("mods/a.jar", "a2")
@@ -136,7 +139,7 @@ func TestBadDownloadLeavesGameAlone(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := Sync(context.Background(), p, "", filepath.Join(dir, "game"), filepath.Join(dir, "s"), filepath.Join(dir, "tmp"), false, quiet); err == nil {
+	if _, err := Sync(context.Background(), p, nil, filepath.Join(dir, "game"), filepath.Join(dir, "s"), filepath.Join(dir, "tmp"), false, quiet); err == nil {
 		t.Fatal("expected an error")
 	}
 	if _, err := os.Stat(filepath.Join(dir, "game", "mods")); err == nil {

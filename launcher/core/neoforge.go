@@ -169,6 +169,9 @@ func javaExe(home string) string {
 	if runtime.GOOS == "windows" {
 		return filepath.Join(home, "bin", "java.exe")
 	}
+	if runtime.GOOS == "darwin" {
+		home = filepath.Join(home, "jre.bundle", "Contents", "Home")
+	}
 	return filepath.Join(home, "bin", "java")
 }
 

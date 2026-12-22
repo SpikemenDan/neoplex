@@ -24,8 +24,8 @@ const (
 
 // Settings are the player's choices.
 type Settings struct {
-	Choice   string `json:"choice"`
-	MemoryMB int    `json:"memoryMB"`
+	Optional []string `json:"optional"` // IDs of the optional mods that are on
+	MemoryMB int      `json:"memoryMB"`
 }
 
 // App holds the folders. Nothing outside DataDir and MinecraftDir is touched.
@@ -40,16 +40,21 @@ type App struct {
 	logFile         *os.File
 }
 
+// packURL can be pointed at a pack that isn't published yet, for testing.
+func packURL() string {
+	if v := os.Getenv("NEOPLEX_PACK_URL"); v != "" {
+		return v
+	}
+	return DefaultPackURL
+}
+
 func New(icon string) (*App, error) {
 	cfg, err := os.UserConfigDir()
 	if err != nil {
 		return nil, err
 	}
-	a := &App{DataDir: filepath.Join(cfg, "Neoplex"), MinecraftDir: minecraftDir(cfg), PackURL: DefaultPackURL,
+	a := &App{DataDir: filepath.Join(cfg, "Neoplex"), MinecraftDir: minecraftDir(cfg), PackURL: packURL(),
 		Icon: icon, launcherRunning: launcherRunning}
-	if v := os.Getenv("NEOPLEX_PACK_URL"); v != "" { // for testing a pack before it's published
-		a.PackURL = v
-	}
 	if err := os.MkdirAll(a.DataDir, 0o755); err != nil {
 		return nil, err
 	}
@@ -137,7 +142,7 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 		}
 		return "", &UserError{Msg: "Couldn't reach the Neoplex pack. Check your internet connection and try again.", Err: err}
 	}
-	a.Log("pack %s, neoforge %s, choice %q, memory %d", pack.Version, pack.NeoForge, a.Settings.Choice, a.Settings.MemoryMB)
+	a.Log("pack %s, neoforge %s, optional %q, memory %d", pack.Version, pack.NeoForge, a.Settings.Optional, a.Settings.MemoryMB)
 
 	if verify {
 		os.Remove(a.markerPath())
@@ -147,7 +152,7 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 			return "", explain("NeoForge couldn't be installed.", err)
 		}
 	}
-	res, err := Sync(ctx, pack, a.Settings.Choice, a.GameDir(), a.statePath(), filepath.Join(a.DataDir, "tmp-mods"), verify, report)
+	res, err := Sync(ctx, pack, a.Settings.Optional, a.GameDir(), a.statePath(), filepath.Join(a.DataDir, "tmp-mods"), verify, report)
 	if err != nil {
 		return "", explain("The mods couldn't be updated.", err)
 	}

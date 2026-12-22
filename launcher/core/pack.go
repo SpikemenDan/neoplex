@@ -10,6 +10,8 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"runtime"
+	"slices"
 	"sort"
 	"strings"
 	"sync/atomic"
@@ -23,7 +25,7 @@ type Pack struct {
 	Name, Version       string
 	Minecraft, NeoForge string
 	Files               []PackFile
-	Choices             []Choice
+	Options             []Option
 }
 
 // PackFile is one file the pack wants in the game folder.
@@ -32,13 +34,21 @@ type PackFile struct {
 	URL         string
 	Format, Sum string
 	Preserve    bool   // only written if missing; the player's copy wins
-	Choice      string // ID of the choice that turns it on, "" for always
+	Optional    string // ID of the optional mod it belongs to, "" for always
 }
 
-// Choice is a set of optional files that go together. The pack marks a set by
-// giving its files the same option description. Players pick at most one.
-type Choice struct {
+// Option is an optional mod the player can tick. It can be several files; the
+// pack marks those by giving them the same option description.
+type Option struct {
 	ID, Label, Detail string
+}
+
+// notOnMac lists optional mods that can't run there: Voxy needs OpenGL 4.6 and
+// macOS stops at 4.1.
+var notOnMac = []string{"voxy"}
+
+func available(o Option) bool {
+	return runtime.GOOS != "darwin" || !slices.Contains(notOnMac, o.ID)
 }
 
 type packToml struct {
@@ -215,7 +225,7 @@ func fetchPack(ctx context.Context, packURL, cacheDir, bust string) (*Pack, erro
 	}
 
 	seen := map[string]bool{}
-	choices := map[string]bool{}
+	options := map[string]bool{}
 	for i, f := range files {
 		if f == nil {
 			continue
@@ -232,27 +242,34 @@ func fetchPack(ctx context.Context, packURL, cacheDir, bust string) (*Pack, erro
 		}
 		seen[key] = true
 		if d := descs[i]; d != "" {
-			c := parseChoice(d)
-			f.Choice = c.ID
-			if !choices[c.ID] {
-				choices[c.ID] = true
-				p.Choices = append(p.Choices, c)
+			c := parseOption(d)
+			if !available(c) {
+				continue
+			}
+			f.Optional = c.ID
+			if !options[c.ID] {
+				options[c.ID] = true
+				p.Options = append(p.Options, c)
 			}
 		}
 		p.Files = append(p.Files, *f)
 	}
-	sort.Slice(p.Choices, func(i, j int) bool { return p.Choices[i].Label < p.Choices[j].Label })
+	sort.Slice(p.Options, func(i, j int) bool { return p.Options[i].Label < p.Options[j].Label })
 	return p, nil
 }
 
 var parens = regexp.MustCompile(`\s*\([^)]*\)`)
 
-// parseChoice turns "Voxy set (A + B): far view distance." into a label and
+// parseOption turns "Voxy set (A + B): far view distance." into a label and
 // a detail. The label doubles as the ID, so rewording the rest is harmless.
-func parseChoice(desc string) Choice {
+func parseOption(desc string) Option {
 	label, detail, _ := strings.Cut(desc, ":")
 	label = strings.TrimSpace(parens.ReplaceAllString(label, ""))
-	return Choice{ID: strings.ToLower(label), Label: label, Detail: strings.TrimSpace(detail)}
+	detail = strings.TrimSpace(detail)
+	if detail != "" {
+		detail = strings.ToUpper(detail[:1]) + detail[1:]
+	}
+	return Option{ID: strings.ToLower(label), Label: label, Detail: detail}
 }
 
 // state remembers which files the launcher put in the game folder, so it only
@@ -293,14 +310,14 @@ type SyncResult struct{ Downloaded, Removed int }
 
 // Sync makes the game folder match the pack. With verify, every file is
 // hashed again instead of trusting its size and date.
-func Sync(ctx context.Context, p *Pack, choice, gameDir, statePath, tmpDir string, verify bool, report func(Progress)) (SyncResult, error) {
+func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, tmpDir string, verify bool, report func(Progress)) (SyncResult, error) {
 	var res SyncResult
 	st := loadState(statePath)
 	want := map[string]bool{}
 	var todo []PackFile
 	report(Progress{Step: "Checking your mods"})
 	for _, f := range p.Files {
-		if f.Choice != "" && f.Choice != choice {
+		if f.Optional != "" && !slices.Contains(optional, f.Optional) {
 			continue
 		}
 		want[f.Path] = true

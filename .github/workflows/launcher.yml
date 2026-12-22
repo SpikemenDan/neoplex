@@ -27,7 +27,7 @@ jobs:
           go-version-file: launcher/go.mod
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
-      - run: ./build.sh
+      - run: ./build-windows.sh
       - name: Open the app, click Play and take pictures
         shell: pwsh
         run: |
@@ -71,9 +71,46 @@ jobs:
           name: Neoplex-Launcher
           path: launcher/dist/
 
+  mac:
+    name: Build and open on a Mac
+    runs-on: macos-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go vet ./... && go test ./...
+      - run: ./build-mac.sh
+      - name: Unzip like a player would, and open it
+        run: |
+          mkdir /tmp/player && ditto -x -k dist/Neoplex-Launcher-Mac.zip /tmp/player
+          app="/tmp/player/Neoplex Launcher.app"
+          lipo -info "$app/Contents/MacOS/NeoplexLauncher"
+          codesign --verify --strict --verbose=2 "$app"
+          open "$app"
+          sleep 12
+          cat "$HOME/Library/Application Support/Neoplex/launcher.log"
+          pgrep -f "Neoplex Launcher.app" || { echo "The app closed by itself"; exit 1; }
+          screencapture -x dist/window-mac.png || true
+          rm -rf "dist/Neoplex Launcher.app"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Neoplex-Launcher-Mac
+          path: launcher/dist/
+
   install:
-    name: Install the real pack on Windows
-    runs-on: windows-latest
+    name: Install the real pack (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     defaults:
       run:
@@ -92,7 +129,7 @@ jobs:
   release:
     name: Release if the version is new
     if: github.ref == 'refs/heads/main'
-    needs: [build, install]
+    needs: [build, mac, install]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -100,7 +137,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: Neoplex-Launcher
+          pattern: Neoplex-Launcher*
+          merge-multiple: true
           path: dist
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -110,7 +148,7 @@ jobs:
             echo "$tag is already released. Raise launcher/VERSION to release again."
             exit 0
           fi
-          (cd dist && sha256sum Neoplex-Launcher.exe > Neoplex-Launcher.exe.sha256)
-          gh release create "$tag" dist/Neoplex-Launcher.exe dist/Neoplex-Launcher.exe.sha256 \
+          (cd dist && sha256sum Neoplex-Launcher.exe Neoplex-Launcher-Mac.zip > SHA256SUMS.txt)
+          gh release create "$tag" dist/Neoplex-Launcher.exe dist/Neoplex-Launcher-Mac.zip dist/SHA256SUMS.txt \
             --target "$GITHUB_SHA" --latest --title "Neoplex Launcher $(cat launcher/VERSION)" \
-            --notes "Download Neoplex-Launcher.exe and open it. Windows may say \"Windows protected your PC\" because the app isn't code-signed: choose More info, then Run anyway."
+            --notes "Windows: Neoplex-Launcher.exe. Mac: Neoplex-Launcher-Mac.zip. How to install, and what to do about the security warnings: https://spikemendan.github.io/neoplex"

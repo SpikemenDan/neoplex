@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds dist/Neoplex-Launcher.exe on any system with Go. Usage: ./build.sh
+# Builds dist/Neoplex-Launcher.exe on any system with Go. Usage: ./build-windows.sh
 set -eu
 cd "$(dirname "$0")"
 V=$(cat VERSION)

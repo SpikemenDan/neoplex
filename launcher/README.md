@@ -43,7 +43,7 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 
 - Every file needs a direct https link with a sha1, sha256 or sha512 hash.
 - `preserve = true` files are only written if they're missing.
-- Optional mods with the same option description form one choice in the app, named by the text before the colon. Players can pick one choice at most.
+- Optional mods show as checkboxes, off by default. Files with the same option description share one checkbox, named by the text before the colon.
 
 ### Fonts
 
