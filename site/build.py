@@ -12,6 +12,7 @@ from pathlib import Path
 
 # Download links. Set each one once that release is out; empty shows "coming soon".
 # Windows: https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe
+# Mac: https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip
 DOWNLOADS = {"WINDOWS": ("Windows", ""), "MAC": ("Mac", "")}
 
 NAV = ["rules", "laws", "status", "land", "money", "commands", "mods"]
