@@ -97,6 +97,8 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
     public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
     public static final ModConfigSpec.IntValue AUDIT_TOLERANCE;
@@ -255,6 +257,35 @@ public final class Config {
         TARGET_STOCK_MAX = b.comment("Largest target stock for any item").defineInRange("targetStockMax", 16384.0, 1.0, 1e9);
         FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
                 .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
+        RAW_GOODS = b.comment("The only items the government market buys and sells: raw materials, not things players craft.",
+                        "'*' matches anything and a leading '-' takes items back out. Metals trade as ingots only, so nobody can",
+                        "profit by turning one form into another. Bank terminals are here because the government is their only source.")
+                .defineListAllowEmpty("rawGoods", List.of(
+                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo", "*:*_sapling",
+                        "minecraft:dirt", "minecraft:cobblestone", "minecraft:cobbled_deepslate", "minecraft:sand", "minecraft:red_sand",
+                        "minecraft:gravel", "minecraft:clay_ball", "minecraft:flint", "minecraft:netherrack", "minecraft:end_stone",
+                        "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff", "minecraft:calcite", "minecraft:soul_sand",
+                        "minecraft:soul_soil", "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:ice",
+                        "minecraft:coal", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:copper_ingot", "create:zinc_ingot",
+                        "minecraft:diamond", "minecraft:emerald", "minecraft:lapis_lazuli", "minecraft:redstone", "minecraft:quartz",
+                        "minecraft:amethyst_shard", "minecraft:ancient_debris", "minecraft:glowstone_dust",
+                        "minecraft:string", "minecraft:bone", "minecraft:gunpowder", "minecraft:rotten_flesh", "minecraft:spider_eye",
+                        "minecraft:ender_pearl", "minecraft:blaze_rod", "minecraft:slime_ball", "minecraft:leather", "minecraft:feather",
+                        "minecraft:ink_sac", "minecraft:glow_ink_sac", "minecraft:ghast_tear", "minecraft:phantom_membrane",
+                        "minecraft:shulker_shell", "minecraft:nether_star", "minecraft:heart_of_the_sea", "minecraft:nautilus_shell",
+                        "minecraft:prismarine_shard", "minecraft:prismarine_crystals", "minecraft:egg", "minecraft:honeycomb",
+                        "minecraft:wheat", "minecraft:wheat_seeds", "minecraft:carrot", "minecraft:potato", "minecraft:beetroot",
+                        "minecraft:sugar_cane", "minecraft:pumpkin", "minecraft:melon_slice", "minecraft:apple", "minecraft:cocoa_beans",
+                        "minecraft:sweet_berries", "minecraft:cactus", "minecraft:kelp", "minecraft:nether_wart", "minecraft:chorus_fruit",
+                        "minecraft:beef", "minecraft:porkchop", "minecraft:chicken", "minecraft:mutton", "minecraft:rabbit",
+                        "minecraft:cod", "minecraft:salmon", "farmersdelight:tomato", "farmersdelight:onion", "farmersdelight:cabbage",
+                        "farmersdelight:rice_panicle", "ubesdelight:garlic", "ubesdelight:ginger", "ubesdelight:lemongrass", "ubesdelight:ube",
+                        "numismatics:bank_terminal"), () -> "", o -> o instanceof String);
+        ITEM_TARGETS = b.comment("Per-item targets, as item_id=price/supply. The target price is what the item costs at normal stock; the target",
+                        "supply is how much stock is normal (bigger = the price moves more slowly). 'auto' keeps the worked-out value.",
+                        "The economist changes these by vote (targetPrice and targetSupply).")
+                .defineListAllowEmpty("itemTargets", List.of("minecraft:gunpowder=auto/20000"), () -> "",
+                        o -> o instanceof String s && dev.neoplex.core.rules.ItemTargets.valid(s));
         NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
                 .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
         STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
@@ -312,9 +343,9 @@ public final class Config {
 
         b.push("priceIndex");
         INDEX_BASKET = b.comment("Everyday goods in the price index (their government price vs base value; 100 = at base)")
-                .defineListAllowEmpty("basket", List.of("minecraft:bread", "minecraft:oak_log", "minecraft:iron_ingot", "minecraft:coal",
-                        "minecraft:wheat", "minecraft:cobblestone", "minecraft:copper_ingot", "minecraft:white_wool", "minecraft:cooked_beef",
-                        "create:andesite_alloy"), () -> "", o -> o instanceof String);
+                .defineListAllowEmpty("basket", List.of("minecraft:oak_log", "minecraft:iron_ingot", "minecraft:coal", "minecraft:redstone",
+                        "minecraft:wheat", "minecraft:cobblestone", "minecraft:copper_ingot", "minecraft:string", "minecraft:beef",
+                        "minecraft:leather"), () -> "", o -> o instanceof String);
         INDEX_AVERAGE_DAYS = b.comment("Wages and hire costs follow the average index over this many days").defineInRange("averageDays", 7, 1, 60);
         PAY_MAX_DAILY_CHANGE = b.comment("Wages and hire costs move at most this much a day, up or down").defineInRange("maxDailyChange", 0.05, 0.0, 1.0);
         RECRUITS_BASE_COSTS = b.comment("Villager Recruits hire costs at index 100 (setting=amount), scaled by the index each day",

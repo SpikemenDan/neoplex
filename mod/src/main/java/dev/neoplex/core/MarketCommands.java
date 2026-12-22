@@ -123,10 +123,15 @@ public final class MarketCommands {
         String id = PriceBook.id(held);
         Warehouse.refresh(c.getSource().getServer());
         boolean food = held.has(DataComponents.FOOD);
+        if (!Warehouse.rawGood(id)) {
+            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the government only trades raw materials, so players set this price. Base value "
+                    + PriceBook.fmtUnit(BaseValues.of(id)) + "."));
+            return 1;
+        }
         String msg = id + ": " + PriceBook.fmtUnit(Warehouse.price(id)) + " each. Sell 1: " + Economies.fmt(Warehouse.sellQuote(id, 1))
                 + ", buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + (food ? " (with the food surcharge)" : "")
                 + ". Warehouse stock " + Warehouse.stock(id) + " of a normal " + Math.round(Warehouse.target(id))
-                + ". Base value " + PriceBook.fmtUnit(BaseValues.of(id)) + "."
+                + ". Target price " + PriceBook.fmtUnit(Warehouse.targetPrice(id)) + "."
                 + (Warehouse.tradable(held) ? "" : " The government doesn't trade this item.")
                 + (Warehouse.bought(id) ? "" : " The government isn't buying it right now.");
         c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(msg));

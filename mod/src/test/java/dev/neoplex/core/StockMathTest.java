@@ -1,6 +1,8 @@
 package dev.neoplex.core;
 
+import dev.neoplex.core.rules.ItemTargets;
 import dev.neoplex.core.rules.StockMath;
+import dev.neoplex.core.rules.ValueSolver;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,6 +38,35 @@ class StockMathTest {
             assertEquals(sell, buy, 1e-6);                                  // even, exactly
             assertTrue(StockMath.payout(sell) <= StockMath.charge(buy));     // and rounding never favours the player
         }
+    }
+
+    @Test
+    void biggerTargetSupplySlowsTheFall() {
+        assertEquals(StockMath.price(2, 2048, 2, 0), StockMath.price(2, 20000, 2, 0), 1e-9);
+        assertEquals(0.68, StockMath.price(2, 2048, 2, 10000), 0.01);
+        assertEquals(2.67, StockMath.price(2, 20000, 2, 10000), 0.01);
+    }
+
+    @Test
+    void itemTargetsParseAndChange() {
+        var l = java.util.List.of("minecraft:gunpowder=auto/20000");
+        assertNull(ItemTargets.get(l, "minecraft:gunpowder").price());
+        assertEquals(20000, ItemTargets.get(l, "minecraft:gunpowder").supply());
+        assertNull(ItemTargets.get(l, "minecraft:gun").supply());
+        var l2 = ItemTargets.with(l, "minecraft:gunpowder", true, 3.5);
+        assertEquals(java.util.List.of("minecraft:gunpowder=3.5/20000"), l2);
+        assertEquals(java.util.List.of("minecraft:gunpowder=3.5/auto"), ItemTargets.with(l2, "minecraft:gunpowder", false, null));
+        assertEquals(java.util.List.of(), ItemTargets.with(l, "minecraft:gunpowder", false, null));
+        for (String bad : new String[]{"a:b=1", "a:b=0/5", "a:b=x/5", "a:b=-1/auto", "a:b=NaN/auto"}) assertFalse(ItemTargets.valid(bad), bad);
+    }
+
+    @Test
+    void rawGoodsPatterns() {
+        var l = java.util.List.of("*:*_log", "-*:stripped_*", "minecraft:iron_ingot");
+        assertTrue(ValueSolver.listed(l, "minecraft:oak_log"));
+        assertFalse(ValueSolver.listed(l, "minecraft:stripped_oak_log"));
+        assertTrue(ValueSolver.listed(l, "minecraft:iron_ingot"));
+        assertFalse(ValueSolver.listed(l, "minecraft:iron_block"));
     }
 
     @Test
