@@ -266,6 +266,11 @@ hash = "d29ea3684f62021a26a5c9f631c5f6f6d9f3df6a646508fb36d4f430b03baf3b"
 metafile = true
 
 [[files]]
+file = "mods/moonlight-1-21-1-3-9-6-neoforge.pw.toml"
+hash = "659e85543b83c591d024ef0645f8c72bd4f45c95081bb6298757bab5b6d9374b"
+metafile = true
+
+[[files]]
 file = "mods/moredelight-26-05-20a-1-21-neoforge.pw.toml"
 hash = "967575364bc83d626e09507468006f1a52896e7a00ab8ce5f105f272852d7950"
 metafile = true
@@ -393,6 +398,11 @@ metafile = true
 [[files]]
 file = "mods/ubesdelight-neoforge-1-21-1-0-4-15.pw.toml"
 hash = "7abe980c9860f551bbd78a14afe2f06b586ca88b2b3ecfa12a17adb1c770a45f"
+metafile = true
+
+[[files]]
+file = "mods/vista-1-21-1-7-0-0-neoforge.pw.toml"
+hash = "d5f5ab6c18c35ba0285442a9cace26b155156ffa6f9907b2fee2be0433e049dc"
 metafile = true
 
 [[files]]

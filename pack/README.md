@@ -1,6 +1,6 @@
 # Pack
 
-The current pack is v0.1.18 (player set: 87 jars including Essential and Villager Recruits; server zip in the Claude project).
+The current pack is v0.1.19 (player set: 89 jars, including Essential, Villager Recruits and Vista; the server zip lives in the Claude project).
 
 * `packwiz/`: the auto-updating player pack. Players' launchers read `packwiz/pack.toml` from this public repo on every Play.
 * `packwiz-gen.py`: the script that wrote `packwiz/` from the tested player jars (needs the unpacked player zip and its Modrinth lookup; see the top of the file).
