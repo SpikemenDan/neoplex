@@ -158,7 +158,7 @@ public final class CounterBook {
                         + "Deposit or withdraw coins, pay off debt, and choose whether you pay with cash or your bank first.\n\n"
                         + "Credit limit " + Economies.fmt(dev.neoplex.core.Config.CREDIT_LIMIT.get()) + ", interest "
                         + dev.neoplex.core.Config.INTEREST_PERCENT_PER_DAY.get() + "% a day.")));
-        pages.add(Filterable.passThrough(Component.literal("Coins you carry can be lost if you die as a Plunderer. Money in the bank is safe.\n\nThis is a certified government book. Copies don't work.")));
+        pages.add(Filterable.passThrough(Component.literal("Coins you carry can be lost if you die as a Rogue. Money in the bank is safe.\n\nThis is a certified government book. Copies don't work.")));
         book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
                 Filterable.passThrough("Bank: " + name), "Government", 0, pages, true));
         book.set(DataComponents.CUSTOM_NAME, Component.literal("Government Bank: " + name));

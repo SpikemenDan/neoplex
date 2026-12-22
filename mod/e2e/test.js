@@ -90,7 +90,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('tp Alice 200 -60 200'); cmd('tp Bob 201 -60 200');
   await sleep(7000);
   m = await run(A, '/pp', /Zone:/);
-  check('wilderness is a plunder zone', m && /Zone: plunder/.test(m), m);
+  check('wilderness is a plunder zone', m && /Zone: Rogue Zone/.test(m), m);
   hp = A.health;
   B.attack(A.entity); await sleep(800);
   check('PvP damage in plunder zone', A.health < hp, `health ${hp} -> ${A.health}`);
@@ -262,7 +262,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   const em = A.inventory.items().filter(i => i.name === 'emerald').reduce((s, i) => s + i.count, 0);
   check('items kept for the death that caused it', em === 3, `emeralds=${em}`);
   m = await run(A, '/pp', /Alice:/);
-  check('status shows pending loss of protection', m && /Alice: Protected \(becoming Plunderer in 23h/.test(m), m);
+  check('status shows pending loss of protection', m && /Alice: Protected \(becoming Rogue in 23h/.test(m), m);
   m = await run(A, '/pp status protected', /debt|already|switch/i);
   check('cannot cancel the countdown with /pp status', m && /over debt/.test(m), m);
   A.chatLog.length = 0;
@@ -302,6 +302,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     const iron = wa.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
     await A.clickWindow(iron, 0, 1); await sleep(1200); // shift-click into the offer
     check('offered items show on the other side', wb.slots[5] && wb.slots[5].name === 'iron_ingot' && wb.slots[5].count === 10, JSON.stringify(wb.slots[5] && wb.slots[5].name));
+    check('a one-sided offer shows as a gift', /Accept gift/.test(nm(wa, 47)), nm(wa, 47));
     check('government value shown in the corner', /worth ~\d+/.test(nm(wa, 45)) && /worth ~\d+/.test(nm(wb, 53)), nm(wa, 45));
     await B.clickWindow(38, 0, 0); await sleep(600); // +64
     check('money offer shows', /Their money: 64/.test(nm(wa, 44)), nm(wa, 44));
@@ -531,13 +532,39 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('ppadmin setstatus Alice plunderer'); await sleep(800);
   check('a Protected player who turns Plunderer keeps their land and is told the fee', A.chatLog.some(x => /stay safe.*a day per chunk/.test(x)), A.chatLog.slice(-4).join(' | '));
   cmd('ppadmin landfee bill'); await sleep(800);
-  check('Plunderer land pays the daily fee', B.chatLog.some(x => /Plunderer land fee for 1 chunk\(s\)/.test(x)), B.chatLog.slice(-4).join(' | '));
-  check('converted land pays the fee too', A.chatLog.some(x => /Plunderer land fee for \d+ chunk\(s\)/.test(x)), A.chatLog.slice(-4).join(' | '));
+  check('Plunderer land pays the daily fee', B.chatLog.some(x => /Rogue land fee for 1 chunk\(s\)/.test(x)), B.chatLog.slice(-4).join(' | '));
+  check('converted land pays the fee too', A.chatLog.some(x => /Rogue land fee for \d+ chunk\(s\)/.test(x)), A.chatLog.slice(-4).join(' | '));
   cmd('ppadmin debt Bob 5000'); B.chatLog.length = 0; await sleep(300);
   cmd('ppadmin landfee bill'); await sleep(800);
   check('debt over the limit makes the government take back a chunk', B.chatLog.some(x => /took back chunk/.test(x)), B.chatLog.slice(-4).join(' | '));
   m = await run(B, '/pp', /Zone:/);
-  check('the repossessed chunk is no longer safe', m && /Zone: plunder/.test(m), m);
+  check('the repossessed chunk is no longer safe', m && /Zone: Rogue Zone/.test(m), m);
+
+  // Rogue kills a Protected player: the victim pays 10% of what they carry, the Rogue gets it
+  cmd('ppadmin setstatus Alice protected'); cmd('ppadmin setstatus Bob rogue'); cmd('ppadmin pay Alice 500');
+  cmd('clear Alice'); cmd('give Alice minecraft:diamond 10');
+  cmd('execute in minecraft:overworld run tp Alice 300 -60 300'); cmd('execute in minecraft:overworld run tp Bob 301 -60 300');
+  await sleep(7000); A.chatLog.length = 0; B.chatLog.length = 0;
+  B.attack(A.entity); await sleep(600);
+  cmd('kill Alice');
+  m = await said(A, /Rogue killed you|Death penalty/);
+  check('a Rogue kill costs the victim a share of what they carried, not the normal penalty', m && /A Rogue killed you and took \d+/.test(m), m);
+  const took = m && /took ([\d,]+)/.exec(m);
+  const half = took ? Math.round(parseInt(took[1].replace(/,/g, '')) / 2) : -1;
+  check('the Rogue gets half, the government the other half', B.chatLog.some(x => new RegExp('You robbed Alice of ' + half + ' ').test(x)), B.chatLog.slice(-3).join(' | ') + ' expected ' + half);
+  A.respawn && A.respawn(); await sleep(1500);
+
+  // Land names and the title on entering a land
+  cmd('execute in minecraft:overworld run tp Alice 408 -60 408'); await sleep(2500);
+  m = await run(A, '/oclaims claim', /Bought|afford|not for sale/, 6000);
+  m = await run(A, '/land name Alice Town', /now called|Stand in/);
+  check('/land name names your land', m && /now called Alice Town/.test(m), m);
+  const titles = [];
+  A.on('title', (t) => titles.push(typeof t === 'string' ? t : JSON.stringify(t)));
+  cmd('tp Alice 440 -60 408'); await sleep(1500);
+  cmd('tp Alice 408 -60 408'); await sleep(1500);
+  check('walking into wild land shows Rogue Zone', titles.some(t => /Rogue Zone/.test(t)), titles.join(' | '));
+  check("walking into a named land shows its name", titles.some(t => /Alice Town/.test(t)), titles.join(' | '));
 
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);
   const perf = log.slice(p0).join('\n');

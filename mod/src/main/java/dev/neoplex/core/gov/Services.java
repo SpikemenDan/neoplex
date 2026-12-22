@@ -76,7 +76,7 @@ public final class Services {
     }
 
     public static String describe(CompoundTag t) {
-        return String.format(Locale.ROOT, "%s (%s) %d %d %d to %d %d %d, fee %s, Protected %s, Plunderers %s",
+        return String.format(Locale.ROOT, "%s (%s) %d %d %d to %d %d %d, fee %s, Protected %s, Rogues %s",
                 t.getString("name"), t.getString("type"), t.getInt("x1"), t.getInt("y1"), t.getInt("z1"),
                 t.getInt("x2"), t.getInt("y2"), t.getInt("z2"), Economies.fmt(fee(t)), t.getString("protected"), t.getString("plunderer"));
     }
@@ -111,7 +111,7 @@ public final class Services {
                             p.sendSystemMessage(Component.literal("Train fare at " + name + ": " + Economies.fmt(fee) + "."));
                         } else {
                             p.stopRiding();
-                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Plunderers can't ride the " + name + " line."
+                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Rogues can't ride the " + name + " line."
                                     : "You can't afford the " + Economies.fmt(fee) + " fare for " + name + "."));
                         }
                     }
@@ -125,7 +125,7 @@ public final class Services {
                                     + Config.ROAD_PASS_MINUTES.get() + " minutes."));
                         } else {
                             pushed = true;
-                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Plunderers can't use " + name + "."
+                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Rogues can't use " + name + "."
                                     : "You need " + Economies.fmt(fee) + " for a pass to use " + name + "."));
                         }
                     }
@@ -135,7 +135,7 @@ public final class Services {
                             p.sendSystemMessage(Component.literal("Entry fee for " + name + ": " + Economies.fmt(fee) + "."));
                         } else {
                             pushed = true;
-                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Plunderers aren't allowed in " + name + "."
+                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Rogues aren't allowed in " + name + "."
                                     : "You need " + Economies.fmt(fee) + " to enter " + name + "."));
                         }
                     }

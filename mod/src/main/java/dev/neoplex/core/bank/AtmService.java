@@ -285,12 +285,23 @@ public final class AtmService {
     public static void removeRecipes(MinecraftServer server) {
         var rm = server.getRecipeManager();
         var drop = Config.REMOVED_RECIPES.get();
-        if (drop.isEmpty()) return;
-        var keep = rm.getRecipes().stream().filter(r -> !drop.contains(r.id().toString())).toList();
+        var machineTypes = Config.HANDMADE_FOOD.get() ? Config.HANDMADE_MACHINE_RECIPE_TYPES.get() : java.util.List.<String>of();
+        var access = server.registryAccess();
+        java.util.List<String> food = new java.util.ArrayList<>();
+        var keep = rm.getRecipes().stream().filter(r -> {
+            if (drop.contains(r.id().toString())) return false;
+            var type = net.minecraft.core.registries.BuiltInRegistries.RECIPE_TYPE.getKey(r.value().getType());
+            if (type != null && machineTypes.contains(type.toString())) {
+                net.minecraft.world.item.ItemStack out;
+                try { out = r.value().getResultItem(access); } catch (RuntimeException ex) { out = net.minecraft.world.item.ItemStack.EMPTY; }
+                if (!out.isEmpty() && out.has(net.minecraft.core.component.DataComponents.FOOD)) { food.add(r.id().toString()); return false; }
+            }
+            return true;
+        }).toList();
         int removed = rm.getRecipes().size() - keep.size();
         if (removed > 0) {
             rm.replaceRecipes(keep);
-            dev.neoplex.core.NeoplexCore.LOGGER.info("Removed {} recipe(s): {}", removed, drop);
+            dev.neoplex.core.NeoplexCore.LOGGER.info("Removed {} recipe(s): {} plus {} machine food recipe(s): {}", removed - food.size(), drop, food.size(), food);
         }
     }
 

@@ -52,7 +52,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
         LandRules.Verdict v = LandRules.check(server, playerId, level, cx, cz);
         if (v == LandRules.Verdict.NEEDS_LAND_WARRANT) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
-                    Component.literal("Plunderers need a land warrant from the government to buy land."));
+                    Component.literal("Rogues need a land warrant from the government to buy land."));
         }
         if (v != LandRules.Verdict.OK) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,

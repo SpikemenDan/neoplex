@@ -63,6 +63,16 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WARRANT_DIMENSIONS;
     public static final ModConfigSpec.LongValue WARRANT_PRICE_PER_CHUNK;
     public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_NEEDS_WARRANT;
+    public static final ModConfigSpec.BooleanValue HANDMADE_FOOD;
+    public static final ModConfigSpec.BooleanValue LAND_TITLES;
+    public static final ModConfigSpec.BooleanValue ROGUE_SHIPS_UNPROTECTED;
+    public static final ModConfigSpec.DoubleValue ROGUE_KILL_PERCENT;
+    public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
+    public static final ModConfigSpec.BooleanValue HANDMADE_ALLOW_HOPPERS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDMADE_MACHINE_RECIPE_TYPES;
+    public static final ModConfigSpec.BooleanValue HANDMADE_NO_FAN_COOKING;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_ITEMS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDMADE_STATIONS;
     public static final ModConfigSpec.BooleanValue LAND_COMPOUND;
     public static final ModConfigSpec.LongValue PLUNDERER_WARRANT_PRICE_PER_CHUNK;
     public static final ModConfigSpec.LongValue PLUNDERER_LAND_FEE_PER_CHUNK;
@@ -149,10 +159,10 @@ public final class Config {
         ATM_BLOCKS = b.comment("Blocks that work as ATMs when placed (the container directly below is the cash drawer)")
                 .defineListAllowEmpty("atmBlocks", List.of("numismatics:bank_terminal"), () -> "", o -> o instanceof String);
         ATM_FEE = b.comment("Default fee on ATM deposits and withdrawals, paid to the ATM's owner").defineInRange("atmFee", 0.02, 0.0, 1.0);
-        ATM_FEE_MAX = b.comment("Highest fee an owner can set in a plunder zone").defineInRange("atmFeeMax", 0.10, 0.0, 1.0);
+        ATM_FEE_MAX = b.comment("Highest fee an owner can set in a Rogue Zone").defineInRange("atmFeeMax", 0.10, 0.0, 1.0);
         ATM_FEE_MAX_SAFE = b.comment("Highest fee an owner can set on claimed land (safe zone)").defineInRange("atmFeeMaxSafe", 0.03, 0.0, 1.0);
         ATM_FEE_MIN = b.comment("Smallest fee in spurs when the fee isn't 0%").defineInRange("atmFeeMin", 1L, 0L, 1_000_000L);
-        ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (plunder-zone ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
+        ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (Rogue Zone ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
         ROBBERY_BOUNTY_SHARE = b.comment("A robber gets a bounty of this share of what the drawer held, paid by the treasury").defineInRange("robberyBountyShare", 0.25, 0.0, 10.0);
         ROBBERY_TAG_SECONDS = b.comment("A robber counts as in a fight for this long (logging out kills them)").defineInRange("robberyTagSeconds", 60, 0, 3600);
         LEDGER_TEST_COINS = b.comment("Only for the ledger backend (tests): items that act as coins, as id=value")
@@ -195,11 +205,26 @@ public final class Config {
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")
                 .defineListAllowEmpty("warrantDimensions", List.of("minecraft:the_nether", "minecraft:the_end"), () -> "", o -> o instanceof String);
         WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 1024L, 0L, Long.MAX_VALUE);
+        ROGUE_KILL_PERCENT = b.comment("When a Rogue kills a Protected player (not a teammate), the victim pays this percent of what they carry (items at base value, coins at face value) instead of the normal penalty, and the Rogue gets what was paid. 0 = off").defineInRange("rogueKillPercent", 10.0, 0.0, 100.0);
+        ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in a Rogue Zone (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
+        ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Rogue kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
+        LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
+        HANDMADE_FOOD = b.comment("All food is handmade: Create funnels, chutes, arms and deployers can't use cooking stations").define("handmadeFood", true);
+        HANDMADE_ALLOW_HOPPERS = b.comment("Vanilla hoppers may still feed and empty cooking stations").define("allowHoppers", true);
+        HANDMADE_MACHINE_RECIPE_TYPES = b.comment("Machine recipe types whose food-making recipes are removed (any recipe here that makes food)")
+                .defineListAllowEmpty("machineFoodRecipeTypes", List.of("create:mixing", "create:compacting", "create:filling", "create:emptying", "create:milling", "create:crushing",
+                        "create:pressing", "create:deploying", "create:item_application", "create:sequenced_assembly", "create:cutting", "create:haunting", "create:splashing"), () -> "", o -> o instanceof String);
+        HANDMADE_NO_FAN_COOKING = b.comment("Create encased fans can't smoke or blast food").define("noFanCooking", true);
+        DISABLED_ITEMS = b.comment("Items that are removed wherever they show up (inventories, dropped items, item frames). Off by default; add minecraft:elytra to also stop all gliding.")
+                .defineListAllowEmpty("disabledItems", List.of(), () -> "", o -> o instanceof String);
+        HANDMADE_STATIONS = b.comment("Block entity ids of cooking stations machines can't touch (/ppadmin automation stations lists the pack's)")
+                .defineListAllowEmpty("handmadeStations", List.of("farmersdelight:cooking_pot", "farmersdelight:cutting_board", "farmersdelight:skillet", "farmersdelight:stove",
+                        "ends_delight:end_stove", "minersdelight:copper_pot", "mynethersdelight:nether_stove", "mynethersdelight:blazier", "ubesdelight:baking_mat_bamboo", "minecraft:smoker"), () -> "", o -> o instanceof String);
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
-        PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Plunderers need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
-        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Plunderer buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Plunderer (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 32L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_REPOSSESS = b.comment("When a Plunderer's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
+        PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Rogues need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
+        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Rogue buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Rogue (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 32L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_REPOSSESS = b.comment("When a Rogue's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
                 .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold"), () -> "", o -> o instanceof String);
         STRUCTURE_BUFFER_CHUNKS = b.comment("Also refuse this many chunks around those structures, so the edge cannot be mapped").defineInRange("structureBufferChunks", 2, 0, 16);
@@ -303,10 +328,10 @@ public final class Config {
         b.pop();
 
         b.push("services");
-        TRAIN_FARE = b.comment("Plunderer fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
-        ROAD_PASS = b.comment("Plunderer pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
+        TRAIN_FARE = b.comment("Rogue fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
+        ROAD_PASS = b.comment("Rogue pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
         ROAD_PASS_MINUTES = b.comment("How long a road pass lasts").defineInRange("roadPassMinutes", 60, 1, 24 * 60);
-        SERVICE_FEE = b.comment("Plunderer fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
+        SERVICE_FEE = b.comment("Rogue fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
         b.pop();
 
         b.push("trading");

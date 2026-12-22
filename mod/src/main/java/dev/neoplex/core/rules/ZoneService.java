@@ -58,7 +58,7 @@ public final class ZoneService {
         } else {
             int s = Config.GRACE_SECONDS.get();
             GRACE_UNTIL.put(p.getUUID(), System.currentTimeMillis() + s * 1000L);
-            p.displayClientMessage(Component.literal("Plunder zone: " + s + "s grace").withStyle(ChatFormatting.RED), true);
+            p.displayClientMessage(Component.literal("Rogue Zone: " + s + "s grace").withStyle(ChatFormatting.RED), true);
         }
     }
 

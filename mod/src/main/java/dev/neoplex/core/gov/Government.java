@@ -76,7 +76,7 @@ public final class Government {
     /** Called whenever a player's status changes. */
     public static void onStatusChanged(MinecraftServer server, UUID id, Status now) {
         if (now == Status.PROTECTED) return;
-        remove(server, id, "became a Plunderer");
+        remove(server, id, "became a Rogue");
     }
 
     // ---- Employees ----
