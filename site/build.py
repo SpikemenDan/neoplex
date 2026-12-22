@@ -15,7 +15,10 @@ from pathlib import Path
 # Download links. Set each one once that release is out; empty shows "coming soon".
 # Windows: https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe
 # Mac: https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip
-DOWNLOADS = {"WINDOWS": ("Windows", ""), "MAC": ("Mac", "")}
+DOWNLOADS = {
+    "WINDOWS": ("Windows", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe"),
+    "MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip"),
+}
 
 TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money", "fees"]), ("Guide", ["commands", "mods"])]
 
@@ -53,8 +56,8 @@ buttons = {k: f'<a class="btn" href="{esc(url)}">Download for {os}</a>' if url e
            for k, (os, url) in DOWNLOADS.items()}
 count = sum(map(len, groups.values())) + len(libs)
 
-# When the pack last changed: the newest commit that touched it (needs the full git history)
-stamp = subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(pack_dir.resolve())], cwd=HERE, capture_output=True, text=True).stdout.strip()
+# When the pack last changed on main: the merge that brought it in, not the commit on its branch (needs the full git history)
+stamp = subprocess.run(["git", "log", "-1", "--first-parent", "--format=%ct", "--", str(pack_dir.resolve())], cwd=HERE, capture_output=True, text=True).stdout.strip()
 assert stamp, "no git history for the pack, so the update time is unknown"
 updated = datetime.fromtimestamp(int(stamp), timezone.utc)
 
