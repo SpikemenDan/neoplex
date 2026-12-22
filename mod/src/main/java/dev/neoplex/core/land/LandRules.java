@@ -29,12 +29,26 @@ public final class LandRules {
     /** Cache of "is this chunk near a never-claimable structure", keyed by dimension|x|z. Structures never move. */
     private static final Map<String, Boolean> STRUCTURE_CACHE = new HashMap<>();
 
-    public enum Verdict { OK, NEEDS_WARRANT, HIDDEN }
+    public enum Verdict { OK, NEEDS_WARRANT, NEEDS_LAND_WARRANT, HIDDEN }
+
+    /** Warrant key for a Plunderer's land warrant (any dimension). */
+    public static final String LAND_WARRANT = "neoplexcore:land";
+
+    /** Today's daily fee per Plunderer-owned chunk. */
+    public static long plundererFee(MinecraftServer server) {
+        return Math.round(Config.PLUNDERER_LAND_FEE_PER_CHUNK.get() * PPData.get(server).payFactor);
+    }
+
+    public static boolean needsLandWarrant(MinecraftServer server, UUID player) {
+        return Config.PLUNDERER_LAND_NEEDS_WARRANT.get()
+                && dev.neoplex.core.rules.StatusService.status(server, player) == dev.neoplex.core.data.Status.PLUNDERER;
+    }
 
     public static Verdict check(MinecraftServer server, UUID player, ServerLevel level, int cx, int cz) {
         String dim = level.dimension().location().toString();
         if (isDecoy(level, cx, cz) || nearForbiddenStructure(level, cx, cz)) return Verdict.HIDDEN;
         if (needsWarrant(dim) && warrantChunksLeft(server, player, dim) <= 0) return Verdict.NEEDS_WARRANT;
+        if (needsLandWarrant(server, player) && warrantChunksLeft(server, player, LAND_WARRANT) <= 0) return Verdict.NEEDS_LAND_WARRANT;
         return Verdict.OK;
     }
 
@@ -58,7 +72,9 @@ public final class LandRules {
                 Config.LAND_TEAM_DISCOUNT_MAX.get(),
                 hasUnopenedLoot(level, cx, cz),
                 Config.LAND_LOOT_MULTIPLIER.get(),
-                needsWarrant(dim) ? Config.WARRANT_PRICE_PER_CHUNK.get() : 0);
+                (needsWarrant(dim) ? Config.WARRANT_PRICE_PER_CHUNK.get() : 0)
+                        + (needsLandWarrant(server, player) ? Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.get() : 0),
+                Config.LAND_COMPOUND.get());
     }
 
     /** Decoys: a fixed, seed-based scatter of refused chunks so the real stronghold refusals blend in. */

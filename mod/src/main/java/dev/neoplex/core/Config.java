@@ -62,6 +62,11 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue LAND_DONATION_REFUND;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WARRANT_DIMENSIONS;
     public static final ModConfigSpec.LongValue WARRANT_PRICE_PER_CHUNK;
+    public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_NEEDS_WARRANT;
+    public static final ModConfigSpec.BooleanValue LAND_COMPOUND;
+    public static final ModConfigSpec.LongValue PLUNDERER_WARRANT_PRICE_PER_CHUNK;
+    public static final ModConfigSpec.LongValue PLUNDERER_LAND_FEE_PER_CHUNK;
+    public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_REPOSSESS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NEVER_CLAIMABLE_STRUCTURES;
     public static final ModConfigSpec.IntValue STRUCTURE_BUFFER_CHUNKS;
     public static final ModConfigSpec.IntValue DECOY_CHUNKS_PER_1000;
@@ -190,6 +195,11 @@ public final class Config {
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")
                 .defineListAllowEmpty("warrantDimensions", List.of("minecraft:the_nether", "minecraft:the_end"), () -> "", o -> o instanceof String);
         WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 1024L, 0L, Long.MAX_VALUE);
+        LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
+        PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Plunderers need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
+        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Plunderer buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Plunderer (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 32L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_REPOSSESS = b.comment("When a Plunderer's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
                 .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold"), () -> "", o -> o instanceof String);
         STRUCTURE_BUFFER_CHUNKS = b.comment("Also refuse this many chunks around those structures, so the edge cannot be mapped").defineInRange("structureBufferChunks", 2, 0, 16);

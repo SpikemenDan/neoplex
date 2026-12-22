@@ -50,6 +50,10 @@ public final class ClaimListener implements IClaimActionListenerAPI {
         if (level == null) return current;
 
         LandRules.Verdict v = LandRules.check(server, playerId, level, cx, cz);
+        if (v == LandRules.Verdict.NEEDS_LAND_WARRANT) {
+            return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
+                    Component.literal("Plunderers need a land warrant from the government to buy land."));
+        }
         if (v != LandRules.Verdict.OK) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
                     Component.literal(Config.REFUSAL_MESSAGE.get()));
@@ -77,6 +81,9 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             data.landPaid.put(key, price);
             if (LandRules.needsWarrant(dim.toString())) {
                 data.warrants.computeIfAbsent(playerId, k -> new HashMap<>()).merge(dim.toString(), -1, Integer::sum);
+            }
+            if (LandRules.needsLandWarrant(server, playerId)) {
+                data.warrants.computeIfAbsent(playerId, k -> new HashMap<>()).merge(LandRules.LAND_WARRANT, -1, Integer::sum);
             }
             data.setDirty();
             if (player != null) {

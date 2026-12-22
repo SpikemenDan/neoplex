@@ -54,7 +54,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   let m = await run(A, '/pp', /Bank:/);
   check('/pp shows info', m && /Bank: 1,000/.test(m), m);
 
-  // Land
+  // Land (Plunderers need a land warrant, tested further down; Alice buys as Protected here)
+  cmd('ppadmin setstatus Alice protected'); await sleep(300);
   m = await run(A, '/land price', /costs|not for sale/);
   check('/land price quotes base price', m && /128/.test(m), m);
   m = await run(A, '/oclaims claim', /Bought chunk|can't afford|not for sale/, 6000);
@@ -63,6 +64,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('bank reduced after claim', m && /Bank: 872/.test(m), m);
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);
+  cmd('ppadmin setstatus Alice plunderer'); await sleep(300);
 
   // No PvP in safe zone
   await sleep(1000);
@@ -511,6 +513,31 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('ppadmin warrant Alice minecraft:the_nether 1'); cmd('ppadmin pay Alice 5000'); await sleep(500);
   m = await run(A, '/oclaims claim', /Bought|not for sale|afford/, 6000);
   check('warrant allows a Nether claim', m && /Bought/.test(m), m);
+
+  // Plunderer land: land warrant, daily fee, keep land on becoming a Plunderer, repossession
+  cmd('ppadmin setstatus Bob plunderer'); cmd('ppadmin debt Bob 0'); cmd('ppadmin pay Bob 2000');
+  cmd('tp Bob 200 -60 200'); await sleep(2500);
+  m = await run(B, '/oclaims claim', /land warrant|Bought|not for sale|afford/, 6000);
+  check('Plunderers need a land warrant to buy land', m && /land warrant/.test(m), m);
+  m = await run(B, '/land price', /land warrant|costs/);
+  check('/land price tells a Plunderer the warrant, price and daily fee', m && /384/.test(m) && /\d+ spurs a day/.test(m), m);
+  cmd('ppadmin warrant Bob land 1'); await sleep(500);
+  m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
+  check('a land warrant lets a Plunderer buy a chunk (price + warrant fee)', m && /Bought chunk .*384/.test(m), m);
+  cmd('tp Bob 216 -60 200'); await sleep(1500);
+  m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
+  check('each land warrant covers one chunk', m && /land warrant/.test(m), m);
+  B.chatLog.length = 0; A.chatLog.length = 0;
+  cmd('ppadmin setstatus Alice plunderer'); await sleep(800);
+  check('a Protected player who turns Plunderer keeps their land and is told the fee', A.chatLog.some(x => /stay safe.*a day per chunk/.test(x)), A.chatLog.slice(-4).join(' | '));
+  cmd('ppadmin landfee bill'); await sleep(800);
+  check('Plunderer land pays the daily fee', B.chatLog.some(x => /Plunderer land fee for 1 chunk\(s\)/.test(x)), B.chatLog.slice(-4).join(' | '));
+  check('converted land pays the fee too', A.chatLog.some(x => /Plunderer land fee for \d+ chunk\(s\)/.test(x)), A.chatLog.slice(-4).join(' | '));
+  cmd('ppadmin debt Bob 5000'); B.chatLog.length = 0; await sleep(300);
+  cmd('ppadmin landfee bill'); await sleep(800);
+  check('debt over the limit makes the government take back a chunk', B.chatLog.some(x => /took back chunk/.test(x)), B.chatLog.slice(-4).join(' | '));
+  m = await run(B, '/pp', /Zone:/);
+  check('the repossessed chunk is no longer safe', m && /Zone: plunder/.test(m), m);
 
   finish();
 })().catch(e => { check('harness', false, e.stack); finish(); });

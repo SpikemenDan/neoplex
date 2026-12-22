@@ -51,6 +51,8 @@ public final class PPData extends SavedData {
     /** Farm tax owed since the last daily bill (claim owner -> spurs), and government service areas. */
     public final Map<UUID, Double> taxDue = new HashMap<>();
     public long lastTaxDay = -1;
+    /** Last day Plunderer land fees were billed. */
+    public long lastLandFeeDay = -1;
     public final Map<String, CompoundTag> services = new java.util.TreeMap<>();
 
     /** A certified market counter: the block players click, where sold items go, and where bought items come from. */
@@ -179,6 +181,7 @@ public final class PPData extends SavedData {
         taxDue.forEach((u, v) -> tax.putDouble(u.toString(), v));
         tag.put("taxDue", tax);
         tag.putLong("lastTaxDay", lastTaxDay);
+        tag.putLong("lastLandFeeDay", lastLandFeeDay);
         CompoundTag sv = new CompoundTag();
         services.forEach(sv::put);
         tag.put("services", sv);
@@ -274,6 +277,7 @@ public final class PPData extends SavedData {
         CompoundTag tax = tag.getCompound("taxDue");
         for (String k : tax.getAllKeys()) d.taxDue.put(UUID.fromString(k), tax.getDouble(k));
         d.lastTaxDay = tag.contains("lastTaxDay") ? tag.getLong("lastTaxDay") : -1;
+        d.lastLandFeeDay = tag.contains("lastLandFeeDay") ? tag.getLong("lastLandFeeDay") : -1;
         CompoundTag sv = tag.getCompound("services");
         for (String k : sv.getAllKeys()) d.services.put(k, sv.getCompound(k));
         loadSeries(tag.getCompound("hourly"), d.hourly);
