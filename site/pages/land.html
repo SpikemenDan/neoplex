@@ -1,0 +1,41 @@
+title: Land
+nav: Land
+description: How buying land works on Neoplex, with a price calculator.
+banner: land | Cottages and wheat fields outside the city walls
+lead: Claim chunks on the map screen or with <code>/oclaims claim</code>. The government charges for each one, and every chunk you own makes the next one 5% pricier.
+---
+<section class="band ">
+  <div class="land">
+    <div>
+      <ul>
+        <li>Each teammate takes 2% off, up to 30%. In a team, a chunk still belongs to whoever bought it.</li>
+        <li>Villages and temples cost three times as much while they have unopened loot.</li>
+        <li>Giving land back refunds 50%.</li>
+        <li>The Nether and the End need a government warrant, at 1,024 per chunk on top of the price.</li>
+        <li>Strongholds can never be claimed.</li>
+        <li>Crops, mob drops and animal products from your land are taxed 5%, 10% and 5%, billed daily.</li>
+        <li>Name your land with <code>/land name</code>. Players see the name when they walk in.</li>
+      </ul>
+    </div>
+    <div class="mapside">
+    <div class="mapbox">
+    <div id="map" role="group" aria-label="Example land map. Select a chunk to claim it or give it back."></div>
+    <p id="told" aria-live="polite">Click a chunk to claim it. Your next one costs 180 spurs.</p>
+  </div>
+    </div>
+  </div>
+</section>
+<section class="band tint">
+  <div class="land mid">
+    <form id="calc">
+      <h3>What will my next chunk cost?</h3>
+      <label for="own">Chunks you own <output id="ownv">9</output></label><input type="range" id="own" min="0" max="80" value="9">
+      <label for="mates">Teammates <output id="matesv">3</output></label><input type="range" id="mates" min="0" max="20" value="3">
+      <label class="check"><input type="checkbox" id="loot"> It has unopened loot</label>
+      <label class="check"><input type="checkbox" id="rogue"> I'm a Rogue with a land warrant</label>
+      <p class="price" aria-live="polite"><b id="price">187</b> spurs</p>
+      <p id="note">You'd get 94 back if you returned it.</p>
+    </form>
+    {{img:above|The city and the farmland around it from above}}
+  </div>
+</section>

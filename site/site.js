@@ -1,6 +1,9 @@
 {
   const $ = id => document.getElementById(id), fmt = n => n.toLocaleString("en-US");
 
+  // Show the update time in the visitor's own time zone
+  for (const t of document.querySelectorAll("time")) t.textContent = new Date(t.dateTime).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" });
+
   // Same maths as LandMath.price in Neoplex Core, with the starting values
   const price = () => {
     const own = +$("own").value, mates = +$("mates").value;
@@ -13,10 +16,13 @@
       ? `Plus ${fmt(32 * (own + 1))} a day in fees for ${own + 1} chunk${own ? "s" : ""}.`
       : `You'd get ${fmt(Math.round(total / 2))} back if you returned it.`;
   };
-  $("calc").addEventListener("input", price);
-  $("calc").addEventListener("submit", e => e.preventDefault());
-  price();
+  if ($("calc")) {
+    $("calc").addEventListener("input", price);
+    $("calc").addEventListener("submit", e => e.preventDefault());
+    price();
+  }
 
+  if ($("map")) {
   // The example map: claim chunks and watch the price climb
   const W = 12, H = 9, YOU = [40, 41, 42, 52, 53, 54, 65];
   const LANDS = { Ironport: [8, 9, 10, 20, 21, 22, 33], Millbrook: [73, 74, 84, 85, 86, 97] }, VILLAGE = [81, 82, 93, 94];
@@ -49,7 +55,9 @@
     e.preventDefault(); e.target.tabIndex = -1; cells[to].tabIndex = 0; cells[to].focus();
   });
 
-  $("q").addEventListener("input", () => {
+  }
+
+  $("q")?.addEventListener("input", () => {
     const q = $("q").value.trim().toLowerCase();
     let any = false;
     for (const s of document.querySelectorAll(".mods section")) {
