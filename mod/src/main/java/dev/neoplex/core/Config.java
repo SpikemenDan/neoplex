@@ -56,8 +56,6 @@ public final class Config {
     // Land
     public static final ModConfigSpec.LongValue LAND_BASE_PRICE;
     public static final ModConfigSpec.DoubleValue LAND_PERCENT_PER_OWNED;
-    public static final ModConfigSpec.DoubleValue LAND_TEAM_DISCOUNT_PER_MEMBER;
-    public static final ModConfigSpec.DoubleValue LAND_TEAM_DISCOUNT_MAX;
     public static final ModConfigSpec.DoubleValue LAND_LOOT_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue LAND_DONATION_REFUND;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WARRANT_DIMENSIONS;
@@ -201,8 +199,6 @@ public final class Config {
         b.push("land");
         LAND_BASE_PRICE = b.comment("Base price of one chunk").defineInRange("basePrice", 128L, 0L, Long.MAX_VALUE);
         LAND_PERCENT_PER_OWNED = b.comment("Price rises by this percent for every chunk the buyer already owns").defineInRange("percentPerOwnedChunk", 5.0, 0.0, 1000.0);
-        LAND_TEAM_DISCOUNT_PER_MEMBER = b.comment("Percent off per other member of the buyer's party").defineInRange("teamDiscountPerMember", 2.0, 0.0, 100.0);
-        LAND_TEAM_DISCOUNT_MAX = b.comment("Largest team discount, in percent").defineInRange("teamDiscountMax", 30.0, 0.0, 100.0);
         LAND_LOOT_MULTIPLIER = b.comment("Price multiplier for a chunk that still holds unopened loot chests (villages, temples)").defineInRange("unlootedMultiplier", 3.0, 1.0, 100.0);
         LAND_DONATION_REFUND = b.comment("Share of the price paid that is refunded when a chunk is unclaimed (government can change)").defineInRange("donationRefund", 0.5, 0.0, 1.0);
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")

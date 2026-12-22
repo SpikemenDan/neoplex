@@ -67,9 +67,6 @@ public final class LandRules {
                 Config.LAND_BASE_PRICE.get(),
                 Config.LAND_PERCENT_PER_OWNED.get(),
                 Opac.ownedChunks(server, player),
-                Opac.otherPartyMembers(server, player),
-                Config.LAND_TEAM_DISCOUNT_PER_MEMBER.get(),
-                Config.LAND_TEAM_DISCOUNT_MAX.get(),
                 hasUnopenedLoot(level, cx, cz),
                 Config.LAND_LOOT_MULTIPLIER.get(),
                 (needsWarrant(dim) ? Config.WARRANT_PRICE_PER_CHUNK.get() : 0)
