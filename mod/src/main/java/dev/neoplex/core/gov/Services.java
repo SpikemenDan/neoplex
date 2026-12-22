@@ -108,10 +108,10 @@ public final class Services {
                         if (riding.contains(name) || rule.equals(FREE)) { riding.add(name); break; }
                         if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
                             riding.add(name);
-                            p.sendSystemMessage(Component.literal("Train fare at " + name + ": " + Economies.fmt(fee) + "."));
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Train fare at " + name + ": " + Economies.fmt(fee) + "."));
                         } else {
                             p.stopRiding();
-                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Rogues can't ride the " + name + " line."
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Rogues can't ride the " + name + " line."
                                     : "You can't afford the " + Economies.fmt(fee) + " fare for " + name + "."));
                         }
                     }
@@ -121,21 +121,21 @@ public final class Services {
                         if (PASSES.getOrDefault(key, 0L) > now) break;
                         if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
                             PASSES.put(key, now + Config.ROAD_PASS_MINUTES.get() * 60_000L);
-                            p.sendSystemMessage(Component.literal("Road pass for " + name + ": " + Economies.fmt(fee) + ", good for "
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Road pass for " + name + ": " + Economies.fmt(fee) + ", good for "
                                     + Config.ROAD_PASS_MINUTES.get() + " minutes."));
                         } else {
                             pushed = true;
-                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Rogues can't use " + name + "."
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Rogues can't use " + name + "."
                                     : "You need " + Economies.fmt(fee) + " for a pass to use " + name + "."));
                         }
                     }
                     default -> {
                         if (was.contains(name) || rule.equals(FREE)) break;
                         if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
-                            p.sendSystemMessage(Component.literal("Entry fee for " + name + ": " + Economies.fmt(fee) + "."));
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Entry fee for " + name + ": " + Economies.fmt(fee) + "."));
                         } else {
                             pushed = true;
-                            p.sendSystemMessage(Component.literal(rule.equals(BANNED) ? "Rogues aren't allowed in " + name + "."
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Rogues aren't allowed in " + name + "."
                                     : "You need " + Economies.fmt(fee) + " to enter " + name + "."));
                         }
                     }

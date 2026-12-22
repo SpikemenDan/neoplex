@@ -135,15 +135,15 @@ public final class ChartMap {
             stack = new ItemStack(Items.FILLED_MAP);
             stack.set(DataComponents.MAP_ID, id);
         }
-        stack.set(DataComponents.CUSTOM_NAME, Component.literal("Chart: " + title).withStyle(ChatFormatting.AQUA).withStyle(st -> st.withItalic(false)));
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal("Chart: " + title).withStyle(dev.neoplex.core.Theme.ACCENT).withStyle(st -> st.withItalic(false)));
         stack.set(DataComponents.LORE, new ItemLore(List.of(Component.literal(footer).withStyle(ChatFormatting.GRAY).withStyle(st -> st.withItalic(false)))));
         if (fresh) {
             if (player.getMainHandItem().isEmpty()) player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
             else if (!inv.add(stack)) player.drop(stack, false);
         }
         player.inventoryMenu.broadcastChanges();
-        player.sendSystemMessage(Component.literal("Chart: " + title + ". " + footer.toLowerCase(Locale.ROOT)
-                + ". Hold the chart map to see it.").withStyle(ChatFormatting.AQUA));
+        player.sendSystemMessage(dev.neoplex.core.Theme.msg("Chart: " + title + ". " + footer.toLowerCase(Locale.ROOT)
+                + ". Hold the chart map to see it.").withStyle(dev.neoplex.core.Theme.ACCENT));
     }
 
     private ChartMap() {}

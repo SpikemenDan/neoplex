@@ -30,7 +30,7 @@ public final class CreditHooks {
         dev.neoplex.core.economy.Treasury.lend(server, player, amount);
         ServerPlayer p = server.getPlayerList().getPlayer(player);
         if (p != null) {
-            p.sendSystemMessage(Component.literal("Paid " + Economies.fmt(amount) + " on credit. Debt is now "
+            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Paid " + Economies.fmt(amount) + " on credit. Debt is now "
                     + Economies.fmt(d.player(player).debt) + ", credit left " + Economies.fmt(creditLeft(player)) + "."));
         }
     }

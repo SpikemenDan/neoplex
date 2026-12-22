@@ -36,10 +36,10 @@ public final class LandNames {
         Component title, subtitle;
         if (claim == null) {
             title = Component.literal("Rogue Zone").withStyle(ChatFormatting.RED);
-            subtitle = Component.literal("Unclaimed land. Anything goes.").withStyle(ChatFormatting.GRAY);
+            subtitle = Component.literal("Unclaimed").withStyle(ChatFormatting.GRAY).append(Component.literal(" · ").withStyle(dev.neoplex.core.Theme.ACCENT)).append(Component.literal("anything goes").withStyle(ChatFormatting.GRAY));
         } else {
-            title = Component.literal(name(p.getServer(), claim)).withStyle(ChatFormatting.GREEN);
-            subtitle = Component.literal("Safe zone · " + owner(p.getServer(), claim.getPlayerId())).withStyle(ChatFormatting.GRAY);
+            title = Component.literal(name(p.getServer(), claim)).withStyle(ChatFormatting.WHITE);
+            subtitle = Component.literal("Safe zone").withStyle(ChatFormatting.GREEN).append(Component.literal(" · ").withStyle(dev.neoplex.core.Theme.ACCENT)).append(Component.literal(owner(p.getServer(), claim.getPlayerId())).withStyle(ChatFormatting.GRAY));
         }
         p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 10));
         p.connection.send(new ClientboundSetTitleTextPacket(title));

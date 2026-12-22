@@ -252,7 +252,7 @@ public final class Warehouse {
         if (last != null && now - last < 3_600_000L) return;
         FULL_ANNOUNCED.put(id, now);
         server.getPlayerList().broadcastSystemMessage(Component.literal("[Market] The government warehouse is full for " + name
-                + ". Selling it is paused until there's more room.").withStyle(ChatFormatting.GOLD), false);
+                + ". Selling it is paused until there's more room.").withStyle(dev.neoplex.core.Theme.ACCENT), false);
     }
 
     // ---- Buying from the government ----
@@ -340,7 +340,7 @@ public final class Warehouse {
                     log(server, msg);
                     NeoplexCore.LOGGER.warn(msg);
                     for (ServerPlayer p : server.getPlayerList().getPlayers())
-                        if (p.hasPermissions(2)) p.sendSystemMessage(Component.literal(msg).withStyle(ChatFormatting.RED));
+                        if (p.hasPermissions(2)) p.sendSystemMessage(dev.neoplex.core.Theme.msg(msg).withStyle(ChatFormatting.RED));
                 }
             } else {
                 d.auditStrikes.remove(id);

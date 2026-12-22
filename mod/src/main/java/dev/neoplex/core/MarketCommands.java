@@ -49,7 +49,7 @@ public final class MarketCommands {
                             long n = LongArgumentType.getLong(c, "amount");
                             Treasury.print(c.getSource().getServer(), n, "admin " + c.getSource().getTextName());
                             Warehouse.log(c.getSource().getServer(), "[treasury] " + c.getSource().getTextName() + " printed " + n);
-                            c.getSource().sendSuccess(() -> Component.literal("Printed " + Economies.fmt(n) + " into the treasury (logged)."), true);
+                            c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Printed " + Economies.fmt(n) + " into the treasury (logged)."), true);
                             return 1;
                         }))))
                 .then(literal("market")
@@ -66,7 +66,7 @@ public final class MarketCommands {
                         .then(literal("audit").executes(MarketCommands::audit))
                         .then(literal("accept").executes(c -> {
                             Warehouse.acceptStock(c.getSource().getServer());
-                            c.getSource().sendSuccess(() -> Component.literal("Current warehouse stock accepted as correct for the audit."), true);
+                            c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Current warehouse stock accepted as correct for the audit."), true);
                             return 1;
                         }));
     }
@@ -76,8 +76,8 @@ public final class MarketCommands {
         return literal("bank").then(literal("book").then(argument("name", StringArgumentType.word()).executes(c -> {
             String name = StringArgumentType.getString(c, "name");
             String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), name, "bank");
-            if (err != null) { c.getSource().sendFailure(Component.literal(err)); return 0; }
-            c.getSource().sendSuccess(() -> Component.literal("Certified bank book " + name + ". Put it on a lectern: players right-click it to bank. Set its coin vault with bank vault " + name + " <pos>."), true);
+            if (err != null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg(err)); return 0; }
+            c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Certified bank book " + name + ". Put it on a lectern: players right-click it to bank. Set its coin vault with bank vault " + name + " <pos>."), true);
             return 1;
         })))
                 .then(literal("vault").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
@@ -86,7 +86,7 @@ public final class MarketCommands {
                     var p = c.getSource().getPlayerOrException();
                     var hit = p.pick(6, 0, false);
                     if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || !dev.neoplex.core.bank.AtmService.isAtm(p.level().getBlockState(bh.getBlockPos()))) {
-                        c.getSource().sendFailure(Component.literal("Look at an ATM (bank terminal)."));
+                        c.getSource().sendFailure(dev.neoplex.core.Theme.msg("Look at an ATM (bank terminal)."));
                         return 0;
                     }
                     var a = dev.neoplex.core.bank.AtmService.atm(c.getSource().getServer(), Warehouse.key(p.level(), bh.getBlockPos()));
@@ -94,7 +94,7 @@ public final class MarketCommands {
                     a.fee = 0;
                     PPData.get(c.getSource().getServer()).setDirty();
                     Warehouse.log(c.getSource().getServer(), "[bank] " + p.getGameProfile().getName() + " made ATM " + Warehouse.key(p.level(), bh.getBlockPos()) + " a government ATM");
-                    c.getSource().sendSuccess(() -> Component.literal("That ATM now belongs to the government: free to use, backed by the treasury."), true);
+                    c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("That ATM now belongs to the government: free to use, backed by the treasury."), true);
                     return 1;
                 }));
     }
@@ -103,8 +103,8 @@ public final class MarketCommands {
         return literal("counter")
                         .then(literal("book").then(argument("name", StringArgumentType.word()).executes(c -> {
                             String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name"), "market");
-                            if (err != null) { c.getSource().sendFailure(Component.literal(err)); return 0; }
-                            c.getSource().sendSuccess(() -> Component.literal("Certified market book for counter " + StringArgumentType.getString(c, "name")
+                            if (err != null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg(err)); return 0; }
+                            c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Certified market book for counter " + StringArgumentType.getString(c, "name")
                                     + ". Put it on a lectern, then set the intake and shelf chests. Any older book for this counter no longer works."), true);
                             return 1;
                         })))
@@ -119,7 +119,7 @@ public final class MarketCommands {
     private static int price(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         var held = p.getMainHandItem();
-        if (held.isEmpty()) { c.getSource().sendSystemMessage(Component.literal("Hold an item to see its price.")); return 0; }
+        if (held.isEmpty()) { c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Hold an item to see its price.")); return 0; }
         String id = PriceBook.id(held);
         Warehouse.refresh(c.getSource().getServer());
         boolean food = held.has(DataComponents.FOOD);
@@ -129,7 +129,7 @@ public final class MarketCommands {
                 + ". Base value " + PriceBook.fmtUnit(BaseValues.of(id)) + "."
                 + (Warehouse.tradable(held) ? "" : " The government doesn't trade this item.")
                 + (Warehouse.bought(id) ? "" : " The government isn't buying it right now.");
-        c.getSource().sendSystemMessage(Component.literal(msg));
+        c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
         return 1;
     }
 
@@ -141,7 +141,7 @@ public final class MarketCommands {
         PPData d = PPData.get(server);
         if (add) {
             if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
-                c.getSource().sendFailure(Component.literal("That block has no item storage. Use a Create Item Vault."));
+                c.getSource().sendFailure(dev.neoplex.core.Theme.msg("That block has no item storage. Use a Create Item Vault."));
                 return 0;
             }
             if (!d.vaults.contains(key)) d.vaults.add(key);
@@ -153,7 +153,7 @@ public final class MarketCommands {
         d.setDirty();
         Warehouse.refresh(server);
         String block = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
-        c.getSource().sendSuccess(() -> Component.literal((add ? "Registered " : "Removed ") + block + " at " + pos.toShortString()
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg((add ? "Registered " : "Removed ") + block + " at " + pos.toShortString()
                 + (add ? " as government warehouse storage." : " from the warehouse.")), true);
         return 1;
     }
@@ -168,16 +168,16 @@ public final class MarketCommands {
         List<Map.Entry<String, Long>> top = new ArrayList<>(Warehouse.allStock().entrySet());
         top.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
         for (int i = 0; i < Math.min(10, top.size()); i++) sb.append("\n  ").append(top.get(i).getValue()).append("x ").append(top.get(i).getKey());
-        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
+        c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(sb.toString()));
         return 1;
     }
 
     private static int audit(CommandContext<CommandSourceStack> c) {
         Map<String, Long> gaps = Warehouse.audit(c.getSource().getServer(), false);
-        if (gaps.isEmpty()) { c.getSource().sendSystemMessage(Component.literal("Audit: stock matches the market's records.")); return 1; }
+        if (gaps.isEmpty()) { c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Audit: stock matches the market's records.")); return 1; }
         StringBuilder sb = new StringBuilder("Audit gaps (counted minus expected):");
         gaps.forEach((id, g) -> sb.append("\n  ").append(id).append(": ").append(g > 0 ? "+" : "").append(g));
-        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
+        c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(sb.toString()));
         return 1;
     }
 
@@ -190,9 +190,9 @@ public final class MarketCommands {
         PPData d = PPData.get(server);
         PPData.Counter counter = d.counters.get(name);
         {
-            if (counter == null) { c.getSource().sendFailure(Component.literal("No counter called " + name + ". Make its book first with counter book " + name + ".")); return 0; }
+            if (counter == null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg("No counter called " + name + ". Make its book first with counter book " + name + ".")); return 0; }
             if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
-                c.getSource().sendFailure(Component.literal("That block has no item storage (use a chest, barrel or vault)."));
+                c.getSource().sendFailure(dev.neoplex.core.Theme.msg("That block has no item storage (use a chest, barrel or vault)."));
                 return 0;
             }
             if (what.equals("intake")) counter.intake = key; else counter.shelf = key;
@@ -200,16 +200,16 @@ public final class MarketCommands {
         }
         d.setDirty();
         Warehouse.refresh(server);
-        c.getSource().sendSuccess(() -> Component.literal("Counter " + name + ": " + what + " set to " + pos.toShortString() + "."), true);
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Counter " + name + ": " + what + " set to " + pos.toShortString() + "."), true);
         return 1;
     }
 
     private static int counterRemove(CommandContext<CommandSourceStack> c) {
         String name = StringArgumentType.getString(c, "name");
         PPData d = PPData.get(c.getSource().getServer());
-        if (d.counters.remove(name) == null) { c.getSource().sendFailure(Component.literal("No counter called " + name + ".")); return 0; }
+        if (d.counters.remove(name) == null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg("No counter called " + name + ".")); return 0; }
         d.setDirty();
-        c.getSource().sendSuccess(() -> Component.literal("Counter " + name + " removed."), true);
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Counter " + name + " removed."), true);
         return 1;
     }
 
@@ -218,7 +218,7 @@ public final class MarketCommands {
         StringBuilder sb = new StringBuilder("Market counters: " + d.counters.size());
         d.counters.forEach((n, k) -> sb.append("\n  ").append(n).append(k.pos == null || k.pos.isEmpty() ? " (book not on a lectern yet)" : " on the lectern at " + k.pos)
                 .append(", intake ").append(k.intake == null ? "none" : k.intake).append(", shelf ").append(k.shelf == null ? "none" : k.shelf));
-        c.getSource().sendSystemMessage(Component.literal(sb.toString()));
+        c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(sb.toString()));
         return 1;
     }
 
@@ -238,14 +238,14 @@ public final class MarketCommands {
                 + ", credit lent " + Economies.fmt(Treasury.flowTotal(server, Treasury.CREDIT_LENT, 7))
                 + ", debt repaid " + Economies.fmt(Treasury.flowTotal(server, Treasury.DEBT_REPAID, 7))
                 + ", player trades " + Economies.fmt(Treasury.flowTotal(server, Treasury.TRADE, 7)) + ".";
-        c.getSource().sendSystemMessage(Component.literal(msg));
+        c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
         return 1;
     }
 
     private static int notBought(CommandContext<CommandSourceStack> c, boolean stop) {
         String id = BuiltInRegistries.ITEM.getKey(ItemArgument.getItem(c, "item").getItem()).toString();
         dev.neoplex.core.gov.Policy.setBuying(c.getSource().getServer(), id, stop, c.getSource().getTextName());
-        c.getSource().sendSuccess(() -> Component.literal("The government " + (stop ? "stops buying " : "buys again: ") + id + "."), true);
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("The government " + (stop ? "stops buying " : "buys again: ") + id + "."), true);
         return 1;
     }
 
