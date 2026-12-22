@@ -271,3 +271,29 @@ Full mods.toml dependency/incompatibility check (incl. nested jars) on the exact
 Server boot passed: Done (17.7s), Veil 4.6.0 loaded, no tick exceptions. A real client launch could not be run here (no display); the static check stands in for it.
 
 v0.1.14 delivery change: no more .mrpack files (both are in Archive). Players and host use the jar zips plus the Mod List sheet.
+
+v0.1.15 (2026-12-20): player-only additions, server unchanged. Added Iris Shaders 1.8.14-beta.1 and WI Zoom 1.6 (CurseForge-only, NeoForge build) to player mods. Added optional Voxy set (Voxy 0.2.16-beta + Roxy 0.4.2.1 beta translation layer + Forgified Fabric API 0.116.14) as an alternative to Distant Horizons, never both. Static dependency check on all 94 player jars: 0 problems. Not launched on a real client.
+
+v0.1.16 (2026-12-21): added Villager Recruits 1.15.2 (both sides; ARR so not in player zip, players download from Modrinth) and Neoplex Core 0.4.1 (custom mod, server only). recruits-server.toml override ships in the server zip's config/ folder (Recruits reads config/, not serverconfig). Server boot PASSED (Done 17.4s, "Neoplex Core loaded", override kept). depcheck 0 problems both sides. Server zip now 82 jars.
+
+== v0.1.17 (2026-12-21) ==
+Added (both sides): Sophisticated Backpacks 3.26.27 + Sophisticated Core 1.5.52, Curios 9.6.1, Lootr 1.11.38.128, Alex's Mobs Continued 2.3.0 + CodxLib 1.6.1, Create: Radars 5.1.3, Polymorph 1.1.0, NetherPortalFix 21.1.1 + Balm 21.0.68, FastWorkbench 9.1.3 + FastSuite 6.0.7 + Placebo 9.9.4, No Chat Reports 2.9.1.
+Added (server only): Noisium 2.3.0, AI-Improvements 0.5.3. Added (player only): Iris Flywheel Compat 2.4.0, Jade Sable Compat 1.3.0.
+Alex's Mobs trades checked: villagers/wandering traders only deal non-food items (fur, scutes, eggs, Animal Dictionary), so the food rule holds with default config.
+Dependency check: 0 missing on both sides (DragonLib's Architectury is bundled, as before).
+Server boot passed: Done (17.1s). Neoplex Core priced 2253 items. Log noise: Sable "abnormally large AABB" errors from Recruits' arrow cleaner, also present on v0.1.16 (35 in a 100s boot), not new. Other errors are the known Create Connected / Diesel / Deco data noise.
+Server zip: 98 jars. Player zip: 81 jars in mods.
+
+== v0.1.18 (2026-12-21) ==
+Server only: Neoplex Core 0.7.1 replaces 0.4.1 (0.7.0: Plunderer land, compounding prices; 0.7.1: perf pass, backpacks kept on Protected death; bot test 121/121; 0.5.1: certified market and bank books, /bank removed; 0.6.0: ATMs, uncraftable terminals, robbery; bot test 111/111, full boot passed) (government warehouse economy: treasury, certified counters, stock-based prices, roles and wages, /handle votes, price index driving Recruits costs, farm tax, service fees; /market removed). Player mods unchanged (player zip identical apart from its README).
+Server boot passed: Done (21.6s) on the exact v0.1.18 zip contents. /ppadmin selftest credit 7/7 PASS. Recruits' 7 cost settings set from the index. No Neoplex errors; same known Sable/Recruits AABB noise.
+Bot test on a minimal server: 87/87 checks. Unit tests 17/17.
+Server zip: 98 jars. Player zip: 81 jars in mods.
+
+== v0.1.19 (2026-12-22) ==
+Added (server only): C2ME 0.4.0-alpha.0.124 (alpha; multithreaded chunk gen/loading). Added (both sides): Vista 7.0.0 + Moonlight Lib 3.9.6 (Vista's licence: not in player zip; packwiz links Modrinth). Neoplex Core 0.7.1.
+NOT added: Vista Aeronautics Fix 1.0.0. It @Overwrites TvBlockEntityRenderer.render with Vista 3.1.2 code that reads TVBlockEntity.endermanAnimation, a field Vista 7 no longer has, so it would crash clients when a TV renders. Vista 7 has its own Sable fixes (6.0.2, 6.0.5).
+Dependency check: 0 problems (server, 101 jars). Server boot passed: Done (22.9s), Neoplex Core 0.7.1 loaded, Curios hook active, no new errors. C2ME warns natives_math disabled (Java version) and overrides 3 ModernFix chunk options; both expected.
+C2ME pregen test (Chunky radius 320 = 1,681 chunks, Terralith/Tectonic/Noisium/Lithium/Sable loaded, 4 cores): 1:01 with C2ME vs 3:49 without (3.7x faster). No errors in either run.
+Packwiz update test: install from live 0.1.18, then update from 0.1.19: 87 -> 89 jars, Vista and Moonlight hashes match.
+Server zip: 101 jars. Player zip: 82 jars in mods (Moonlight added; Vista downloaded separately).
