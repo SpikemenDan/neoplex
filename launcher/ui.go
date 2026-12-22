@@ -268,7 +268,7 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 	case working:
 		title = v.progress.Step
 	case ready:
-		title, label = "Press Play in the Minecraft Launcher", "Open it again"
+		title, label = "Press Play in the Minecraft Launcher", "Open Minecraft Launcher"
 		body = "Choose the Neoplex profile if it isn't selected."
 		if v.note != "" {
 			body = v.note + " " + body
