@@ -37,7 +37,11 @@ it='hash-format = "sha256"\n'+''.join(f'\n[[files]]\nfile = {q(p)}\nhash = {q(h)
 opts='key_key.wi_zoom.zoom:key.keyboard.c\n'
 open(OUT+'/options.txt','w').write(opts)
 it+=f'\n[[files]]\nfile = "options.txt"\nhash = {q(hashlib.sha256(opts.encode()).hexdigest())}\npreserve = true\n'
+# Skip first-run pop-ups on NEW installs only: Split the Atom's visuals prompt (marker file) and Vista's Iris/Veil warnings.
+for f,c in {'config/sta-visuals-prompt-seen':'','config/vista-client.toml':'[general]\n\tiris_warn_screen_off = true\n\tveil_warn_screen_off = true\n'}.items():
+    os.makedirs(os.path.dirname(f'{OUT}/{f}'),exist_ok=True); open(f'{OUT}/{f}','w').write(c)
+    it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(c.encode()).hexdigest())}\npreserve = true\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
-open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.21"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.22"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
 print(len(idx),'mod files')

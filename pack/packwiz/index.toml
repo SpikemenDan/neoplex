@@ -439,3 +439,13 @@ metafile = true
 file = "options.txt"
 hash = "4763aed4543964ea91fdbbbcde3c5957487c441273839aff62c492909133a64c"
 preserve = true
+
+[[files]]
+file = "config/sta-visuals-prompt-seen"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+preserve = true
+
+[[files]]
+file = "config/vista-client.toml"
+hash = "656e3376e07ec64ec72f7bbbc0f646b131fcde00a9b9bafd2cf8c514861122f0"
+preserve = true
