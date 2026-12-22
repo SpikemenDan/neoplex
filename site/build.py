@@ -52,6 +52,6 @@ assert "{{" not in page, "unfilled placeholder"
 dist = HERE / "dist"
 shutil.rmtree(dist, ignore_errors=True); dist.mkdir()
 (dist / "index.html").write_text(page)
-for f in ("style.css", "site.js", "hero.png", "icon.png"): shutil.copy(HERE / f, dist / f)
+for f in ("style.css", "site.js", "icon.svg"): shutil.copy(HERE / f, dist / f)
 shutil.copytree(HERE / "fonts", dist / "fonts")
 print(f"Built {dist} for pack {pack['version']} with {count} mods")

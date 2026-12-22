@@ -3,33 +3,35 @@
 <head>
 <meta charset="utf-8">
 <title>Neoplex</title>
-<meta name="claude:search" content="Website for Neoplex, a private modded Minecraft server with safe zones, Rogue Zones, a player-run government and a real economy. Explains how to join, how the server works, the rules, land prices with a calculator, commands and the full mod list. Pixel-art landscape split between day and dusk.">
+<meta name="claude:search" content="Website for Neoplex, a private modded Minecraft server with safe zones, Rogue Zones, a player-run government and a real economy. Explains how to join, how the server works, the rules, land prices with a calculator, commands and the full mod list. White and orange, with a map of land chunks you can click to claim.">
 <meta name="description" content="Neoplex is a private modded Minecraft server with safe zones, Rogue Zones, an elected government and a player-run economy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#f26b1d">
+<meta property="og:title" content="Neoplex">
+<meta property="og:description" content="A private modded Minecraft server with safe zones, Rogue Zones, an elected government and a player-run economy.">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#join">Skip to how to join</a>
 <header>
-  <a class="logo" href="#top"><img src="icon.png" alt="" width="32" height="32">Neoplex</a>
+  <a class="logo" href="#top"><img src="icon.svg" alt="" width="30" height="30">Neoplex</a>
   <nav aria-label="Main"><a href="#join">Join</a><a href="#status">Protected or Rogue</a><a href="#rules">Rules</a><a href="#land">Land</a><a href="#money">Money</a><a href="#government">Government</a><a href="#commands">Commands</a><a href="#mods">Mods</a></nav>
 </header>
 
 <main id="top">
 <div class="hero">
-  <div class="sky">
-    <div class="day">
-      <h1>Claim land. Get rich. Stay alive.</h1>
-      <p>Neoplex is a private modded Minecraft server with an elected government, a player-run economy and land you have to buy.</p>
-      <a class="btn" href="#join">How to join</a>
-    </div>
-    <div class="dusk">
-      <p class="big">Everything outside claimed land is a Rogue Zone.</p>
-      <p>Fighting, raiding and looting are all allowed there, even against airships.</p>
-    </div>
+  <div class="intro">
+    <h1>Claim land. Get rich. Stay alive.</h1>
+    <p>Neoplex is a private modded Minecraft server with an elected government, a player-run economy and land you have to buy.</p>
+    <p>Everything outside claimed land is a Rogue Zone, where fighting, raiding and looting are allowed.</p>
+    <a class="btn" href="#join">How to join</a>
   </div>
-  <img src="hero.png" width="2560" height="944" alt="Pixel-art landscape split by a claim border. On the left, a sunny town with a government hall, a windmill and crops. On the right, a dusky Rogue Zone with ruins, fires and a cannon. An airship is crossing the line.">
+  <div class="mapbox">
+    <div id="map" role="group" aria-label="Example land map. Select a chunk to claim it or give it back."></div>
+    <svg class="ship" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 14h16v32H8z" fill="#f26b1d"/><ellipse cx="64" cy="30" rx="50" ry="21" fill="#fff" stroke="#241a15" stroke-width="3"/><path d="M46 11v38M64 9v42M82 11v38" stroke="#f26b1d" stroke-width="5"/></svg>
+    <p id="told" aria-live="polite">Click a chunk to claim it. Your next one costs 180 spurs.</p>
+  </div>
 </div>
 
 <section class="band" id="join">
@@ -44,9 +46,9 @@
     <aside>
       <h3>Neoplex launcher</h3>
       {{LAUNCHER}}
-      <dl><div><dt>Pack</dt><dd>{{VERSION}}</dd></div><div><dt>Minecraft</dt><dd>{{MC}}</dd></div><div><dt>NeoForge</dt><dd>{{NEOFORGE}}</dd></div><div><dt>First download</dt><dd>about 280 MB</dd></div><div><dt>Memory for the game</dt><dd>6 GB, or 8 GB with shaders or a far-view mod</dd></div></dl>
+      <dl><div><dt>Pack</dt><dd>{{VERSION}}</dd></div><div><dt>Minecraft</dt><dd>{{MC}}</dd></div><div><dt>NeoForge</dt><dd>{{NEOFORGE}}</dd></div><div><dt>First download</dt><dd>up to 500 MB</dd></div><div><dt>Memory for the game</dt><dd>6 GB, or 8 GB with shaders or a far-view mod</dd></div></dl>
       <p>If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because the launcher isn't code-signed.</p>
-      <p>For far view distance, choose Distant Horizons or Voxy. Never use both.</p>
+      <p>Optional mods are your choice in the launcher. Leave them off on a weaker PC.</p>
     </aside>
   </div>
 </section>
@@ -93,7 +95,7 @@
   </div>
 </section>
 
-<section class="band teal" id="land">
+<section class="band hot" id="land">
   <h2>Land</h2>
   <div class="land">
     <div>
