@@ -64,6 +64,9 @@ public final class GovCommands {
                             Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " set a bounty on " + (t == null ? "?" : t.getGameProfile().getName()));
                             return say(c, t == null ? "Couldn't start a bounty." : "Bounty set on " + t.getGameProfile().getName() + ".");
                         })))
+                .then(literal("warrant").requires(role(Role.PRESIDENT, Role.MINISTER))
+                        .then(argument("player", EntityArgument.player()).then(literal("land")
+                                .then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantLandWarrant)))))
                 .then(literal("override").requires(role(Role.PRESIDENT))
                         .then(argument("id", IntegerArgumentType.integer(1)).then(argument("pass", BoolArgumentType.bool()).executes(c ->
                                 say(c, Policy.force(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "id"), BoolArgumentType.getBool(c, "pass"),

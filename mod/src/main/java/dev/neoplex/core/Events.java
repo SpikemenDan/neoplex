@@ -213,6 +213,7 @@ public final class Events {
             dev.neoplex.core.gov.Policy.tick(server);
             dev.neoplex.core.gov.PriceIndex.tick(server);
             dev.neoplex.core.gov.FarmTax.tick(server);
+            dev.neoplex.core.land.PlundererLand.tick(server);
             dev.neoplex.core.market.CounterBook.tick(server);
             dev.neoplex.core.hud.NetWorthBoard.tick(server);
         }

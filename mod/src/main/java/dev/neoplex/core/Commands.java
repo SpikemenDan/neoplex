@@ -138,6 +138,7 @@ public final class Commands {
                         .then(literal("protected").executes(c -> forceStatus(c, Status.PROTECTED)))
                         .then(literal("plunderer").executes(c -> forceStatus(c, Status.PLUNDERER)))))
                 .then(literal("warrant").then(argument("player", EntityArgument.player())
+                        .then(literal("land").then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantLandWarrant)))
                         .then(argument("dimension", DimensionArgument.dimension())
                                 .then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantWarrant)))))
                 .then(literal("debt").then(argument("player", EntityArgument.player())
@@ -153,6 +154,11 @@ public final class Commands {
                             c.getSource().sendSuccess(() -> Component.literal("Bounty cleared."), true);
                             return 1;
                         })))
+                .then(literal("landfee").then(literal("bill").executes(c -> {
+                    long t = dev.neoplex.core.land.PlundererLand.bill(c.getSource().getServer());
+                    c.getSource().sendSuccess(() -> Component.literal("Billed Plunderer land fees: " + Economies.fmt(t) + "."), true);
+                    return 1;
+                })))
                 .then(literal("selftest").then(literal("credit").executes(c -> {
                     if (!net.neoforged.fml.ModList.get().isLoaded("numismatics")) {
                         c.getSource().sendFailure(Component.literal("Numismatics isn't installed."));
@@ -225,12 +231,20 @@ public final class Commands {
             c.getSource().sendSystemMessage(Component.literal("This chunk is already owned."));
             return 0;
         }
-        if (LandRules.check(server, p.getUUID(), level, cp.x, cp.z) != LandRules.Verdict.OK) {
+        LandRules.Verdict verdict = LandRules.check(server, p.getUUID(), level, cp.x, cp.z);
+        if (verdict == LandRules.Verdict.NEEDS_LAND_WARRANT) {
+            c.getSource().sendSystemMessage(Component.literal("Plunderers need a land warrant from the government to buy land. With one, this chunk would cost "
+                    + Economies.fmt(LandRules.price(server, p.getUUID(), level, cp.x, cp.z)) + " plus " + Economies.fmt(LandRules.plundererFee(server)) + " a day."));
+            return 0;
+        }
+        if (verdict != LandRules.Verdict.OK) {
             c.getSource().sendSystemMessage(Component.literal(Config.REFUSAL_MESSAGE.get()));
             return 0;
         }
         long price = LandRules.price(server, p.getUUID(), level, cp.x, cp.z);
-        c.getSource().sendSystemMessage(Component.literal("This chunk costs " + Economies.fmt(price) + " for you."));
+        String extra = StatusService.status(server, p.getUUID()) == Status.PLUNDERER
+                ? " Plunderer land also costs " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk." : "";
+        c.getSource().sendSystemMessage(Component.literal("This chunk costs " + Economies.fmt(price) + " for you." + extra));
         return 1;
     }
 
@@ -249,6 +263,19 @@ public final class Commands {
         d.warrants.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(dim, chunks);
         d.setDirty();
         c.getSource().sendSuccess(() -> Component.literal("Warrant: " + p.getGameProfile().getName() + " may claim " + chunks + " chunks in " + dim + "."), true);
+        return 1;
+    }
+
+    static int grantLandWarrant(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        int chunks = IntegerArgumentType.getInteger(c, "chunks");
+        PPData d = PPData.get(c.getSource().getServer());
+        d.warrants.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(LandRules.LAND_WARRANT, chunks);
+        d.setDirty();
+        dev.neoplex.core.market.Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " gave " + p.getGameProfile().getName() + " a land warrant for " + chunks + " chunks");
+        p.sendSystemMessage(Component.literal("You have a land warrant: you may buy " + chunks + " chunk(s) as a Plunderer. Plunderer land costs "
+                + Economies.fmt(LandRules.plundererFee(c.getSource().getServer())) + " a day per chunk."));
+        c.getSource().sendSuccess(() -> Component.literal("Land warrant: " + p.getGameProfile().getName() + " may buy " + chunks + " chunks as a Plunderer."), true);
         return 1;
     }
 

@@ -9,7 +9,17 @@ public final class LandMath {
     public static long price(long base, double percentPerOwned, int ownedChunks,
                              int otherTeamMembers, double discountPerMember, double discountMax,
                              boolean unlooted, double lootMultiplier, long warrantFee) {
-        double p = base * (1.0 + percentPerOwned / 100.0 * Math.max(0, ownedChunks));
+        return price(base, percentPerOwned, ownedChunks, otherTeamMembers, discountPerMember, discountMax, unlooted, lootMultiplier, warrantFee, false);
+    }
+
+    /** compound: price grows by percentPerOwned on top of the last chunk's price (exponential), else linearly. */
+    public static long price(long base, double percentPerOwned, int ownedChunks,
+                             int otherTeamMembers, double discountPerMember, double discountMax,
+                             boolean unlooted, double lootMultiplier, long warrantFee, boolean compound) {
+        int n = Math.max(0, ownedChunks);
+        double p = compound ? base * Math.pow(1.0 + percentPerOwned / 100.0, n)
+                : base * (1.0 + percentPerOwned / 100.0 * n);
+        if (!Double.isFinite(p) || p > 1e15) p = 1e15;
         double discount = Math.min(discountPerMember * Math.max(0, otherTeamMembers), discountMax) / 100.0;
         p *= (1.0 - discount);
         if (unlooted) p *= lootMultiplier;

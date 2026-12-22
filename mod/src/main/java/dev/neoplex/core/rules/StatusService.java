@@ -81,6 +81,7 @@ public final class StatusService {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             if (p != null) p.sendSystemMessage(Component.literal("You are now " + r.status.pretty() + "."));
             dev.neoplex.core.gov.Government.onStatusChanged(server, e.getKey(), r.status);
+            dev.neoplex.core.land.PlundererLand.onStatusChanged(server, e.getKey(), r.status);
         }
     }
 
@@ -92,6 +93,7 @@ public final class StatusService {
         r.debtRevocation = false;
         data.setDirty();
         dev.neoplex.core.gov.Government.onStatusChanged(server, id, s);
+        dev.neoplex.core.land.PlundererLand.onStatusChanged(server, id, s);
     }
 
     private StatusService() {}

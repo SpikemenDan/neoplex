@@ -23,6 +23,13 @@ class MathTest {
     }
 
     @Test
+    void compoundLandPriceIsExponential() {
+        assertEquals(128, LandMath.price(128, 5, 0, 0, 2, 30, false, 3, 0, true));
+        assertEquals(Math.round(128 * Math.pow(1.05, 10)), LandMath.price(128, 5, 10, 0, 2, 30, false, 3, 0, true));
+        assertEquals(Math.round(128 * Math.pow(1.05, 50)), LandMath.price(128, 5, 50, 0, 2, 30, false, 3, 0, true));
+    }
+
+    @Test
     void teamDiscountIsCapped() {
         assertEquals(Math.round(128 * 0.9), LandMath.price(128, 5, 0, 5, 2, 30, false, 3, 0));
         assertEquals(Math.round(128 * 0.7), LandMath.price(128, 5, 0, 100, 2, 30, false, 3, 0));
