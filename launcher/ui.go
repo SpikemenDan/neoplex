@@ -52,7 +52,7 @@ var (
 type link struct {
 	click  widget.Clickable
 	label  string
-	target string
+	target func() string
 }
 
 type ui struct {
@@ -66,6 +66,9 @@ type ui struct {
 	repair     widget.Clickable
 	less, more widget.Clickable
 	optional   map[string]*widget.Clickable
+	useDir     widget.Clickable
+	gameDir    widget.Clickable
+	mcDir      widget.Clickable
 	links      []*link
 }
 
@@ -91,8 +94,8 @@ func newUI(l *launcher) *ui {
 	}
 	return &ui{l: l, th: th, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
 		links: []*link{
-			{label: "Game folder", target: l.core.GameDir()},
-			{label: "Log", target: l.core.LogPath()},
+			{label: "Game folder", target: l.core.GameDir},
+			{label: "Log", target: l.core.LogPath},
 		}}
 }
 
@@ -102,18 +105,26 @@ type view struct {
 	err                            *core.UserError
 	note, installed, latest, newer string
 	options                        []core.Option
+	picking                        bool
 }
 
 func (u *ui) snapshot() view {
 	m := &u.l.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.newer, m.options}
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.newer, m.options, m.picking}
 }
 
 const panelWidth = 400
 
 func (u *ui) layout(gtx layout.Context) layout.Dimensions {
+	u.l.m.mu.Lock()
+	p := u.l.m.pick
+	u.l.m.pick = nil
+	u.l.m.mu.Unlock()
+	if p != nil {
+		u.l.apply(p)
+	}
 	u.handle(gtx, u.snapshot())
 	v := u.snapshot()
 	paint.Fill(gtx.Ops, white)
@@ -150,16 +161,31 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 }
 
 func (u *ui) handle(gtx layout.Context, v view) {
-	busy := v.phase == working
+	busy := v.phase == working || v.picking
 	if u.play.Clicked(gtx) && !busy {
-		u.l.start(false)
-		busy = true
+		u.l.play()
+		return
 	}
-	if u.repair.Clicked(gtx) && !busy {
+	if u.useDir.Clicked(gtx) && !busy {
+		u.l.apply(&picked{exact: true, dir: u.l.core.GameDir()})
+		if u.l.core.Settings.GameDir != "" {
+			u.l.start(false)
+		}
+		return
+	}
+	if u.gameDir.Clicked(gtx) && !busy {
+		u.l.choose(false)
+		return
+	}
+	if u.mcDir.Clicked(gtx) && !busy {
+		u.l.choose(true)
+		return
+	}
+	if u.repair.Clicked(gtx) && !busy && v.installed != "" {
 		u.l.start(true)
 		busy = true
 	}
-	if u.cancel.Clicked(gtx) && busy && u.l.stop != nil {
+	if u.cancel.Clicked(gtx) && v.phase == working && u.l.stop != nil {
 		u.l.stop()
 	}
 	if u.action.Clicked(gtx) && v.err != nil && v.err.URL != "" {
@@ -170,7 +196,7 @@ func (u *ui) handle(gtx layout.Context, v view) {
 	}
 	for _, k := range u.links {
 		if k.click.Clicked(gtx) {
-			u.l.open(k.target)
+			u.l.open(k.target())
 		}
 	}
 	s := &u.l.core.Settings
@@ -230,6 +256,9 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		if v.note != "" {
 			body = v.note
 		}
+	case asking:
+		title = "Where should Neoplex go?"
+		body = "The mods, worlds and settings go in this new folder. Your own mods stay where they are."
 	case working:
 		title = v.progress.Step
 	case ready:
@@ -259,7 +288,12 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		kids = append(kids, gap(4), layout.Rigid(u.text(15, font.Normal, muted, body)))
 	}
 	kids = append(kids, gap(18))
-	if v.phase == working {
+	if v.phase == asking {
+		kids = append(kids,
+			layout.Rigid(u.text(15, font.SemiBold, ink, shortPath(u.l.core.GameDir()))), gap(14),
+			full(u.button(&u.useDir, "Install here", orange, white, 22, 14, 18)), gap(10),
+			full(u.button(&u.gameDir, "Choose or make another folder", line, ink, 16, 11, 18)))
+	} else if v.phase == working {
 		kids = append(kids,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.bar(gtx, v.progress) }), gap(16),
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
@@ -273,6 +307,15 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		kids = append(kids, full(u.button(&u.play, label, orange, white, 22, 14, 18)))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+}
+
+// shortPath keeps the end of a long path, which is the part that matters.
+func shortPath(p string) string {
+	const most = 42
+	if r := []rune(p); len(r) > most {
+		return "…" + string(r[len(r)-most:])
+	}
+	return p
 }
 
 func short(s string) string {
@@ -322,7 +365,7 @@ func (u *ui) bar(gtx layout.Context, p core.Progress) layout.Dimensions {
 
 func (u *ui) settings(gtx layout.Context, v view) layout.Dimensions {
 	s := u.l.core.Settings
-	if v.phase == working {
+	if v.phase == working || v.picking {
 		gtx = gtx.Disabled()
 	}
 	var kids []layout.FlexChild
@@ -345,8 +388,27 @@ func (u *ui) settings(gtx layout.Context, v view) layout.Dimensions {
 			}),
 			layout.Rigid(u.step(&u.more, "+", "More memory")),
 		)
-	}))
+	}), gap(12))
+	if v.phase != asking {
+		kids = append(kids, layout.Rigid(u.folder(&u.gameDir, "Neoplex folder", u.l.core.GameDir())), gap(8))
+	}
+	kids = append(kids, layout.Rigid(u.folder(&u.mcDir, "Minecraft folder", u.l.core.MinecraftDir)))
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+}
+
+func (u *ui) folder(c *widget.Clickable, name, path string) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Flexed(1, u.text(16, font.SemiBold, ink, name)),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						semantic.DescriptionOp("Change the " + name).Add(gtx.Ops)
+						return u.textButton(gtx, c, "Change", orangeText)
+					}))
+			}),
+			layout.Rigid(u.text(14, font.Normal, muted, shortPath(path))))
+	}
 }
 
 func (u *ui) step(c *widget.Clickable, sign, desc string) layout.Widget {
@@ -406,25 +468,31 @@ func box(gtx layout.Context, on bool) layout.Dimensions {
 	return layout.Dimensions{Size: image.Pt(d, d)}
 }
 
+func (u *ui) textButton(gtx layout.Context, c *widget.Clickable, label string, col color.NRGBA) layout.Dimensions {
+	return focusRing(gtx, c, func(gtx layout.Context) layout.Dimensions {
+		return c.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+			semantic.Button.Add(gtx.Ops)
+			if c.Hovered() {
+				col = ink
+			}
+			d := layout.Inset{Top: 4, Bottom: 4}.Layout(gtx, u.text(14, font.Normal, col, label))
+			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
+			pointer.CursorPointer.Add(gtx.Ops)
+			return d
+		})
+	})
+}
+
 func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 	var kids []layout.FlexChild
 	add := func(c *widget.Clickable, label string, col color.NRGBA) {
 		kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-			return focusRing(gtx, c, func(gtx layout.Context) layout.Dimensions {
-				return c.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-					semantic.Button.Add(gtx.Ops)
-					if c.Hovered() {
-						col = ink
-					}
-					d := layout.Inset{Top: 6, Bottom: 6}.Layout(gtx, u.text(14, font.Normal, col, label))
-					defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
-					pointer.CursorPointer.Add(gtx.Ops)
-					return d
-				})
-			})
+			return u.textButton(gtx, c, label, col)
 		}), layout.Rigid(layout.Spacer{Width: 16}.Layout))
 	}
-	add(&u.repair, "Repair", muted)
+	if v.installed != "" {
+		add(&u.repair, "Repair", muted)
+	}
 	for _, k := range u.links {
 		add(&k.click, k.label, muted)
 	}

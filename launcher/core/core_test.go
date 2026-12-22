@@ -237,3 +237,65 @@ func TestRunningLauncherIsNotOverwritten(t *testing.T) {
 		t.Fatalf("no change needed, but got %v", err)
 	}
 }
+
+func TestPlayerFilesAreNeverOverwritten(t *testing.T) {
+	f := newFakePack(t)
+	f.publish("1", entry{"a.jar", "ours", ""})
+	mc := t.TempDir()
+	mine := filepath.Join(mc, "mods", "a.jar")
+	os.MkdirAll(filepath.Dir(mine), 0o755)
+	os.WriteFile(mine, []byte("mine"), 0o644)
+	a := &App{MinecraftDir: mc}
+
+	// Whatever the player picks, the result is a new or empty folder.
+	for _, picked := range []string{mc, filepath.Join(mc, "mods")} {
+		if got, err := a.SuggestGameDir(picked); err != nil || got != filepath.Join(mc, "Neoplex") {
+			t.Fatalf("picked %s, got %s %v", picked, got, err)
+		}
+	}
+	empty := t.TempDir()
+	if got, err := a.SuggestGameDir(empty); err != nil || got != empty {
+		t.Fatalf("empty folder: %s %v", got, err)
+	}
+	taken := t.TempDir()
+	os.MkdirAll(filepath.Join(taken, "Neoplex", "mods"), 0o755)
+	if got, err := a.SuggestGameDir(taken); err == nil {
+		t.Fatalf("accepted %s, which already has files", got)
+	}
+
+	// If a file of the player's is in the way anyway, it's kept under a new name.
+	dir := filepath.Join(mc, "Neoplex")
+	p, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	own := filepath.Join(dir, "mods", "a.jar")
+	os.MkdirAll(filepath.Dir(own), 0o755)
+	os.WriteFile(own, []byte("player's"), 0o644)
+	if _, err := Sync(context.Background(), p, nil, dir, filepath.Join(dir, stateName), filepath.Join(mc, "tmp"), false, quiet); err != nil {
+		t.Fatal(err)
+	}
+	for path, want := range map[string]string{own: "ours", own + ".old1": "player's", mine: "mine"} {
+		if b, _ := os.ReadFile(path); string(b) != want {
+			t.Errorf("%s = %q, want %q", path, b, want)
+		}
+	}
+	if got, err := a.SuggestGameDir(dir); err != nil || got != dir {
+		t.Errorf("our own folder was refused: %s %v", got, err)
+	}
+}
+
+func TestFindMinecraftDir(t *testing.T) {
+	home := t.TempDir()
+	mc := filepath.Join(home, ".minecraft")
+	os.MkdirAll(mc, 0o755)
+	if _, err := FindMinecraftDir(mc); err == nil {
+		t.Error("accepted a folder without the launcher's files")
+	}
+	os.WriteFile(filepath.Join(mc, "launcher_profiles.json"), []byte("{}"), 0o644)
+	for _, p := range []string{mc, home} {
+		if got, err := FindMinecraftDir(p); err != nil || got != mc {
+			t.Errorf("picked %s, got %s %v", p, got, err)
+		}
+	}
+}

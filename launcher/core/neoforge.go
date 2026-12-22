@@ -48,7 +48,7 @@ func neoReady(mcDir, version, markerPath string) bool {
 // installNeoForge runs the official installer against a temporary folder and
 // then copies the result into .minecraft. That way a failed install leaves
 // nothing behind, and no second "NeoForge" profile shows up in the launcher.
-func (a *App) installNeoForge(ctx context.Context, version string, report func(Progress)) error {
+func (a *App) installNeoForge(ctx context.Context, version string, verify bool, report func(Progress)) error {
 	java, err := a.findJava(ctx, report)
 	if err != nil {
 		return fmt.Errorf("getting Java: %w", err)
@@ -105,6 +105,10 @@ func (a *App) installNeoForge(ctx context.Context, version string, report func(P
 	}
 
 	report(Progress{Step: "Finishing NeoForge"})
+	var before neoMarker
+	if b, err := os.ReadFile(a.markerPath()); err == nil {
+		_ = json.Unmarshal(b, &before)
+	}
 	m := neoMarker{Version: version, Files: map[string]int64{}}
 	for _, top := range []string{"libraries", "versions"} {
 		root := filepath.Join(mc, top)
@@ -122,8 +126,15 @@ func (a *App) installNeoForge(ctx context.Context, version string, report func(P
 			}
 			dest := filepath.Join(a.MinecraftDir, rel)
 			m.Files[filepath.ToSlash(rel)] = info.Size()
-			if have, err := os.Stat(dest); err == nil && have.Size() == info.Size() {
-				return nil
+			if have, err := os.Stat(dest); err == nil {
+				if have.Size() == info.Size() && !verify {
+					return nil
+				}
+				if _, ours := before.Files[filepath.ToSlash(rel)]; !ours && have.Size() != info.Size() {
+					if err := setAside(dest); err != nil {
+						return inUse(err)
+					}
+				}
 			}
 			if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 				return err

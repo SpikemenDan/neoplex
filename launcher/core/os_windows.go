@@ -59,8 +59,14 @@ func classicLauncher() string {
 
 func LauncherInstalled() bool { return storeLauncherInstalled() || classicLauncher() != "" }
 
-// OpenLauncher starts the official Minecraft Launcher.
-func OpenLauncher() error {
+// OpenLauncher starts the official Minecraft Launcher. workDir is only set
+// when the player moved the Minecraft folder; the Store edition can't take it.
+func OpenLauncher(workDir string) error {
+	if p := classicLauncher(); p != "" && workDir != "" {
+		c := exec.Command(p, "--workDir", workDir)
+		c.Dir = filepath.Dir(p)
+		return c.Start()
+	}
 	if storeLauncherInstalled() {
 		return exec.Command("explorer.exe", `shell:AppsFolder\`+storeFamily+`!Minecraft`).Start()
 	}

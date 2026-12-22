@@ -27,7 +27,8 @@ var profileIcon []byte
 type phase int
 
 const (
-	idle phase = iota
+	idle   phase = iota
+	asking       // the first install waits for a folder
 	working
 	ready  // the Minecraft Launcher was opened
 	failed // err is set
@@ -44,6 +45,17 @@ type model struct {
 	latest    string // pack version online, "" while unknown
 	options   []core.Option
 	newer     string // newer launcher version, if any
+	pick      *picked
+	picking   bool // the folder window is open
+}
+
+// picked is a folder chosen in the folder window. The screen loop applies it,
+// because it owns the settings.
+type picked struct {
+	minecraft bool // the Minecraft folder rather than the Neoplex one
+	exact     bool // use dir as it is, without making a folder inside
+	dir       string
+	err       error
 }
 
 type launcher struct {
@@ -71,7 +83,7 @@ func main() {
 	c.Log("Neoplex Launcher %s", version)
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed = c.InstalledVersion()
-	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(560)), app.MinSize(unit.Dp(640), unit.Dp(520)))
+	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(640)), app.MinSize(unit.Dp(640), unit.Dp(620)))
 	go l.checkOnline()
 	go func() {
 		if err := l.run(); err != nil {
@@ -127,7 +139,7 @@ func (l *launcher) start(repair bool) {
 			l.update(func(m *model) { m.progress = p })
 		})
 		if err == nil && !repair {
-			err = core.OpenLauncher()
+			err = core.OpenLauncher(l.core.Settings.MinecraftDir)
 		}
 		l.update(func(m *model) {
 			m.installed = l.core.InstalledVersion()
@@ -145,11 +157,73 @@ func (l *launcher) start(repair bool) {
 	}()
 }
 
+// play starts straight away once the player has confirmed a folder.
+func (l *launcher) play() {
+	if l.core.Settings.GameDir == "" {
+		l.core.Log("asking where to install")
+		l.update(func(m *model) { m.phase, m.err, m.note = asking, nil, "" })
+		return
+	}
+	l.start(false)
+}
+
+func (l *launcher) choose(minecraft bool) {
+	title, from := "Choose or make a folder for Neoplex", l.core.MinecraftDir
+	if minecraft {
+		title = "Choose your Minecraft folder"
+	}
+	l.update(func(m *model) { m.picking = true })
+	go func() {
+		dir, err := core.PickFolder(title, from)
+		l.update(func(m *model) {
+			m.picking = false
+			if dir != "" || err != nil {
+				m.pick = &picked{minecraft: minecraft, dir: dir, err: err}
+			}
+		})
+	}()
+}
+
+// apply checks a picked folder and saves it. Nothing is moved or installed yet.
+func (l *launcher) apply(p *picked) {
+	err := p.err
+	s := &l.core.Settings
+	if err == nil && p.minecraft {
+		var dir string
+		if dir, err = core.FindMinecraftDir(p.dir); err == nil {
+			s.MinecraftDir, l.core.MinecraftDir = dir, dir
+		}
+	} else if err == nil && p.exact {
+		if err = core.CheckGameDir(p.dir); err == nil {
+			s.GameDir = p.dir
+		}
+	} else if err == nil {
+		var dir string
+		if dir, err = l.core.SuggestGameDir(p.dir); err == nil {
+			s.GameDir = dir
+		}
+	}
+	if err == nil {
+		err = l.core.SaveSettings()
+	}
+	l.update(func(m *model) {
+		m.err, m.note = nil, ""
+		if err != nil {
+			m.phase, m.err = failed, asUserError(err)
+			return
+		}
+		if m.phase != asking || !p.minecraft {
+			m.phase = idle
+		}
+		m.installed = l.core.InstalledVersion()
+	})
+}
+
 func (l *launcher) open(target string) {
 	var err error
 	switch target {
 	case core.OpenLauncherAction:
-		err = core.OpenLauncher()
+		err = core.OpenLauncher(l.core.Settings.MinecraftDir)
 	case l.core.GameDir():
 		_ = os.MkdirAll(target, 0o755)
 		fallthrough

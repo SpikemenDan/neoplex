@@ -42,15 +42,26 @@ func macLauncher() string {
 	return ""
 }
 
-// OpenLauncher starts the official Minecraft Launcher.
-func OpenLauncher() error {
+// OpenLauncher starts the official Minecraft Launcher. workDir is only set
+// when the player moved the Minecraft folder.
+func OpenLauncher(workDir string) error {
 	if !LauncherInstalled() {
 		return errNoLauncher()
 	}
 	if runtime.GOOS == "darwin" {
-		return exec.Command("open", macLauncher()).Run()
+		return exec.Command("open", append([]string{macLauncher()}, withArgs(workDir)...)...).Run()
+	}
+	if workDir != "" {
+		return exec.Command("minecraft-launcher", "--workDir", workDir).Start()
 	}
 	return exec.Command("minecraft-launcher").Start()
+}
+
+func withArgs(workDir string) []string {
+	if workDir == "" {
+		return nil
+	}
+	return []string{"--args", "--workDir", workDir}
 }
 
 func OpenPath(p string) error {
