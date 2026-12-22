@@ -1,6 +1,11 @@
 {
   "types": ["Create and Tech", "Airships and Trains", "Combat", "Food", "Building", "Mobs and Loot", "World", "Maps and Comfort", "Social", "Claims", "Performance", "Libraries"],
   "mods": {
+    "zi3Fnfmc": ["Etched", "Building", "Make your own music discs and play them for everyone nearby"],
+    "6txNkua3": ["Immersive Paintings", "Building", "Turn your own pictures into paintings"],
+    "YOs4tZea": ["Joy of Painting", "Building", "Paint on a canvas and hang it on the wall"],
+    "hYykXjDp": ["Fzzy Config", "Libraries"],
+    "ordsPcFz": ["Kotlin for Forge", "Libraries"],
     "LNytGWDc": ["Create", "Create and Tech", "Machines, belts, trains and automation. The heart of the pack"],
     "Vg5TIO6d": ["Create: Connected", "Create and Tech", "Extra parts that make Create builds easier"],
     "ZM3tt6p1": ["Create: Diesel Generators", "Create and Tech", "Oil, fuel and compact engines"],
