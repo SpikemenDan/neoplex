@@ -1,0 +1,236 @@
+package core
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+type fakePack struct {
+	*httptest.Server
+	files map[string]string
+	hits  map[string]int
+}
+
+func newFakePack(t *testing.T) *fakePack {
+	allowHTTP = true
+	f := &fakePack{files: map[string]string{}, hits: map[string]int{}}
+	f.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, ok := f.files[r.URL.Path]
+		if !ok {
+			w.WriteHeader(404)
+			return
+		}
+		fmt.Fprint(w, b)
+	}))
+	t.Cleanup(func() { f.Close(); allowHTTP = false })
+	return f
+}
+
+func sum(s string) string { h, _ := hashBytes("sha256", []byte(s)); return h }
+
+type entry struct{ name, body, option string }
+
+// publish writes a pack with these mods plus a preserved options.txt.
+func (f *fakePack) publish(version string, mods ...entry) {
+	idx := "hash-format = \"sha256\"\n"
+	for _, m := range mods {
+		f.files["/jars/"+m.name] = m.body
+		meta := fmt.Sprintf("name = %q\nfilename = %q\nside = \"client\"\n[download]\nurl = %q\nhash-format = \"sha256\"\nhash = %q\n",
+			m.name, m.name, f.URL+"/jars/"+m.name, sum(m.body))
+		if m.option != "" {
+			meta += fmt.Sprintf("[option]\noptional = true\ndescription = %q\n", m.option)
+		}
+		f.files["/pack/mods/"+m.name+".pw.toml"] = meta
+		idx += fmt.Sprintf("[[files]]\nfile = %q\nhash = %q\nmetafile = true\n", "mods/"+m.name+".pw.toml", sum(meta))
+	}
+	f.files["/pack/options.txt"] = "zoom:c"
+	idx += fmt.Sprintf("[[files]]\nfile = \"options.txt\"\nhash = %q\npreserve = true\n", sum("zoom:c"))
+	f.files["/pack/index.toml"] = idx
+	f.files["/pack/pack.toml"] = fmt.Sprintf("name = \"T\"\nversion = %q\n[index]\nfile = \"index.toml\"\nhash-format = \"sha256\"\nhash = %q\n[versions]\nminecraft = \"1.21.1\"\nneoforge = \"21.1.268\"\n", version, sum(idx))
+}
+
+func quiet(Progress) {}
+
+func TestSync(t *testing.T) {
+	f := newFakePack(t)
+	dir := t.TempDir()
+	game := filepath.Join(dir, "game")
+	st := filepath.Join(dir, "installed.json")
+	sync := func(choice string, verify bool) SyncResult {
+		t.Helper()
+		p, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", filepath.Join(dir, "cache"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		r, err := Sync(context.Background(), p, choice, game, st, filepath.Join(dir, "tmp"), verify, quiet)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return r
+	}
+	has := func(rel, want string) {
+		t.Helper()
+		b, err := os.ReadFile(filepath.Join(game, rel))
+		if want == "" && err == nil {
+			t.Fatalf("%s should be gone", rel)
+		}
+		if want != "" && string(b) != want {
+			t.Fatalf("%s = %q, want %q", rel, b, want)
+		}
+	}
+	far, vox := "Distant Horizons: far. Pick one.", "Voxy set (A + B): far."
+	f.publish("1", entry{"a.jar", "a1", ""}, entry{"b.jar", "b1", ""}, entry{"dh.jar", "dh", far}, entry{"v1.jar", "v1", vox}, entry{"v2.jar", "v2", vox})
+
+	if r := sync("", false); r.Downloaded != 3 {
+		t.Fatalf("first install downloaded %d", r.Downloaded)
+	}
+	has("mods/dh.jar", "")
+	if r := sync("", false); r != (SyncResult{}) {
+		t.Fatalf("second run changed %+v", r)
+	}
+
+	sync("voxy set", false)
+	has("mods/v1.jar", "v1")
+	has("mods/v2.jar", "v2")
+	sync("distant horizons", false)
+	has("mods/v1.jar", "")
+	has("mods/dh.jar", "dh")
+
+	// The player's own files and settings survive an update that changes and removes mods.
+	os.WriteFile(filepath.Join(game, "mods/mine.jar"), []byte("mine"), 0o644)
+	os.WriteFile(filepath.Join(game, "options.txt"), []byte("zoom:v"), 0o644)
+	f.publish("2", entry{"a.jar", "a2", ""}, entry{"c.jar", "c", ""})
+	sync("", false)
+	has("mods/a.jar", "a2")
+	has("mods/b.jar", "")
+	has("mods/c.jar", "c")
+	has("mods/mine.jar", "mine")
+	has("options.txt", "zoom:v")
+
+	// Damage that keeps size and date is only found by Repair.
+	p := filepath.Join(game, "mods/a.jar")
+	info, _ := os.Stat(p)
+	os.WriteFile(p, []byte("xx"), 0o644)
+	os.Chtimes(p, info.ModTime(), info.ModTime())
+	if r := sync("", true); r.Downloaded != 1 {
+		t.Fatalf("repair downloaded %d", r.Downloaded)
+	}
+	has("mods/a.jar", "a2")
+}
+
+func TestBadDownloadLeavesGameAlone(t *testing.T) {
+	f := newFakePack(t)
+	dir := t.TempDir()
+	f.publish("1", entry{"a.jar", "good", ""}, entry{"gone.jar", "x", ""})
+	delete(f.files, "/jars/gone.jar")
+	p, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", filepath.Join(dir, "cache"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Sync(context.Background(), p, "", filepath.Join(dir, "game"), filepath.Join(dir, "s"), filepath.Join(dir, "tmp"), false, quiet); err == nil {
+		t.Fatal("expected an error")
+	}
+	if _, err := os.Stat(filepath.Join(dir, "game", "mods")); err == nil {
+		t.Fatal("game folder changed after a failed download")
+	}
+}
+
+func TestHashMismatchIsRefused(t *testing.T) {
+	f := newFakePack(t)
+	f.files["/x"] = "evil"
+	dest := filepath.Join(t.TempDir(), "x")
+	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
+	defer cancel()
+	if err := download(ctx, f.URL+"/x", dest, "sha256", sum("good"), nil); err == nil {
+		t.Fatal("accepted a changed file")
+	}
+	if _, err := os.Stat(dest); err == nil {
+		t.Fatal("kept a changed file")
+	}
+}
+
+func TestUnsafePaths(t *testing.T) {
+	for _, p := range []string{"", "../x", "mods/../../x", "/etc/x", `mods\..\..\x`, "C:/x", "a:b"} {
+		if _, err := safeJoin("root", p); err == nil {
+			t.Errorf("%q was allowed", p)
+		}
+	}
+	f := newFakePack(t)
+	f.publish("1", entry{"../../evil.jar", "x", ""})
+	if _, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", t.TempDir()); err == nil {
+		t.Error("pack with an escaping path was accepted")
+	}
+	allowHTTP = false
+	if _, err := fetchBytes(context.Background(), f.URL+"/pack/pack.toml"); err == nil {
+		t.Error("plain http was accepted")
+	}
+}
+
+func TestProfile(t *testing.T) {
+	spec := profileSpec{Name: "Neoplex", VersionID: "neoforge-21.1.268", GameDir: `C:\g`, Icon: "Grass", MemoryMB: 6144}
+	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	in := `{"profiles":{"abc":{"name":"Mine","javaArgs":"-Xmx2G","odd":1}},"settings":{"keepLauncherOpen":true},"version":4}`
+	out, changed, err := applyProfile([]byte(in), spec, now)
+	if err != nil || !changed {
+		t.Fatal(changed, err)
+	}
+	var d struct {
+		Profiles map[string]map[string]any
+		Settings map[string]any
+		Version  int
+	}
+	json.Unmarshal(out, &d)
+	if d.Version != 4 || d.Settings["keepLauncherOpen"] != true || d.Profiles["abc"]["odd"] != 1.0 || d.Profiles["abc"]["javaArgs"] != "-Xmx2G" {
+		t.Fatalf("other data changed: %s", out)
+	}
+	n := d.Profiles["neoplex"]
+	if n["lastVersionId"] != spec.VersionID || n["gameDir"] != `C:\g` || !strings.HasPrefix(n["javaArgs"].(string), "-Xmx6144M ") {
+		t.Fatalf("profile: %v", n)
+	}
+	if _, changed, _ = applyProfile(out, spec, now.Add(time.Hour)); changed {
+		t.Fatal("nothing changed, but it asked for a rewrite")
+	}
+	// A player's own Java arguments stay; only the memory follows the setting.
+	edited := strings.Replace(string(out), n["javaArgs"].(string), "-Dfoo=1 -Xmx2G", 1)
+	spec.MemoryMB = 8192
+	out, _, _ = applyProfile([]byte(edited), spec, now)
+	if !strings.Contains(string(out), `"-Dfoo=1 -Xmx8192M"`) {
+		t.Fatalf("java args: %s", out)
+	}
+	if _, _, err := applyProfile([]byte("not json"), spec, now); err == nil {
+		t.Fatal("accepted a broken file")
+	}
+}
+
+func TestRunningLauncherIsNotOverwritten(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, "launcher_profiles_microsoft_store.json")
+	os.WriteFile(p, []byte(`{"profiles":{}}`), 0o644)
+	running := true
+	a := &App{DataDir: dir, MinecraftDir: dir, launcherRunning: func() bool { return running }}
+	spec := profileSpec{Name: "Neoplex", VersionID: "v", MemoryMB: 4096}
+	var u *UserError
+	if err := a.updateProfiles(spec); !errors.As(err, &u) {
+		t.Fatalf("got %v", err)
+	}
+	if b, _ := os.ReadFile(p); string(b) != `{"profiles":{}}` {
+		t.Fatal("file changed while the launcher was running")
+	}
+	running = false
+	if err := a.updateProfiles(spec); err != nil {
+		t.Fatal(err)
+	}
+	running = true
+	if err := a.updateProfiles(spec); err != nil {
+		t.Fatalf("no change needed, but got %v", err)
+	}
+}

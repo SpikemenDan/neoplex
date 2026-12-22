@@ -1,0 +1,207 @@
+package core
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+)
+
+const (
+	DefaultPackURL = "https://raw.githubusercontent.com/SpikemenDan/neoplex/main/pack/packwiz/pack.toml"
+	ReleasesURL    = "https://github.com/SpikemenDan/neoplex/releases/latest"
+	DownloadURL    = "https://www.minecraft.net/download"
+	tagPrefix      = "launcher-v"
+
+	// OpenLauncherAction is a UserError.URL that opens the Minecraft Launcher.
+	OpenLauncherAction = "action:open-launcher"
+)
+
+// Settings are the player's choices.
+type Settings struct {
+	Choice   string `json:"choice"`
+	MemoryMB int    `json:"memoryMB"`
+}
+
+// App holds the folders. Nothing outside DataDir and MinecraftDir is touched.
+type App struct {
+	DataDir      string
+	MinecraftDir string
+	PackURL      string
+	Icon         string // profile picture as a data URI
+	Settings     Settings
+
+	launcherRunning func() bool
+	logFile         *os.File
+}
+
+func New(icon string) (*App, error) {
+	cfg, err := os.UserConfigDir()
+	if err != nil {
+		return nil, err
+	}
+	a := &App{DataDir: filepath.Join(cfg, "Neoplex"), MinecraftDir: minecraftDir(cfg), PackURL: DefaultPackURL,
+		Icon: icon, launcherRunning: launcherRunning}
+	if v := os.Getenv("NEOPLEX_PACK_URL"); v != "" { // for testing a pack before it's published
+		a.PackURL = v
+	}
+	if err := os.MkdirAll(a.DataDir, 0o755); err != nil {
+		return nil, err
+	}
+	logPath := filepath.Join(a.DataDir, "launcher.log")
+	if i, err := os.Stat(logPath); err == nil && i.Size() > 2<<20 {
+		os.Remove(logPath)
+	}
+	a.logFile, _ = os.OpenFile(logPath, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+	if b, err := os.ReadFile(a.settingsPath()); err == nil {
+		_ = json.Unmarshal(b, &a.Settings)
+	}
+	if a.Settings.MemoryMB < 2048 || a.Settings.MemoryMB > 32768 {
+		a.Settings.MemoryMB = SuggestMemory(totalMemoryMB())
+	}
+	return a, nil
+}
+
+// GameDir sits inside .minecraft on purpose. The Microsoft Store edition of the
+// Minecraft Launcher may redirect what the game writes elsewhere in AppData to
+// a private copy that disappears when the launcher is uninstalled.
+func (a *App) GameDir() string      { return filepath.Join(a.MinecraftDir, "neoplex") }
+func (a *App) LogPath() string      { return filepath.Join(a.DataDir, "launcher.log") }
+func (a *App) settingsPath() string { return filepath.Join(a.DataDir, "settings.json") }
+func (a *App) statePath() string    { return filepath.Join(a.DataDir, "installed.json") }
+func (a *App) markerPath() string   { return filepath.Join(a.DataDir, "neoforge.json") }
+func (a *App) cacheDir() string     { return filepath.Join(a.DataDir, "cache") }
+
+func (a *App) SaveSettings() error {
+	b, _ := json.MarshalIndent(a.Settings, "", "  ")
+	return writeFileAtomic(a.settingsPath(), b)
+}
+
+func (a *App) Log(format string, v ...any) {
+	if a.logFile != nil {
+		fmt.Fprintf(a.logFile, time.Now().Format("2006-01-02 15:04:05 ")+format+"\n", v...)
+	}
+}
+
+// InstalledVersion is the pack version on disk, "" before the first install.
+func (a *App) InstalledVersion() string { return loadState(a.statePath()).Version }
+
+// FetchPack reads the current pack.
+func (a *App) FetchPack(ctx context.Context) (*Pack, error) {
+	return FetchPack(ctx, a.PackURL, a.cacheDir())
+}
+
+// SuggestMemory leaves room for Windows on small PCs.
+func SuggestMemory(totalMB int) int {
+	switch {
+	case totalMB <= 0:
+		return 6144
+	case totalMB < 10000:
+		return 4096
+	case totalMB < 15000:
+		return 5120
+	case totalMB < 30000:
+		return 6144
+	}
+	return 8192
+}
+
+// Prepare does everything up to opening the Minecraft Launcher. The returned
+// note is non-empty when the update check failed but an older install is fine.
+func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (note string, err error) {
+	defer func() {
+		if err != nil {
+			a.Log("failed: %v", err)
+		}
+	}()
+	if len(existingProfileFiles(a.MinecraftDir)) == 0 {
+		if !LauncherInstalled() {
+			return "", errNoLauncher()
+		}
+		return "", errNoProfiles()
+	}
+	report(Progress{Step: "Checking for updates"})
+	pack, err := a.FetchPack(ctx)
+	if err != nil {
+		if ctx.Err() != nil {
+			return "", ctx.Err()
+		}
+		a.Log("update check failed: %v", err)
+		if v, neo := a.InstalledVersion(), a.installedNeoForge(); v != "" && neo != "" && !verify {
+			return "Couldn't check for updates, so this is still pack " + v + ".", a.updateProfiles(a.spec(neo))
+		}
+		return "", &UserError{Msg: "Couldn't reach the Neoplex pack. Check your internet connection and try again.", Err: err}
+	}
+	a.Log("pack %s, neoforge %s, choice %q, memory %d", pack.Version, pack.NeoForge, a.Settings.Choice, a.Settings.MemoryMB)
+
+	if verify {
+		os.Remove(a.markerPath())
+	}
+	if !neoReady(a.MinecraftDir, pack.NeoForge, a.markerPath()) {
+		if err := a.installNeoForge(ctx, pack.NeoForge, report); err != nil {
+			return "", explain("NeoForge couldn't be installed.", err)
+		}
+	}
+	res, err := Sync(ctx, pack, a.Settings.Choice, a.GameDir(), a.statePath(), filepath.Join(a.DataDir, "tmp-mods"), verify, report)
+	if err != nil {
+		return "", explain("The mods couldn't be updated.", err)
+	}
+	a.Log("mods: %d downloaded, %d removed", res.Downloaded, res.Removed)
+
+	report(Progress{Step: "Setting up the Neoplex profile"})
+	return "", a.updateProfiles(a.spec(pack.NeoForge))
+}
+
+func (a *App) spec(neo string) profileSpec {
+	return profileSpec{Name: "Neoplex", VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
+}
+
+// installedNeoForge is the version our last install left in .minecraft, "" if
+// it's missing or damaged.
+func (a *App) installedNeoForge() string {
+	var m neoMarker
+	b, err := os.ReadFile(a.markerPath())
+	if err != nil || json.Unmarshal(b, &m) != nil || !neoReady(a.MinecraftDir, m.Version, a.markerPath()) {
+		return ""
+	}
+	return m.Version
+}
+
+func explain(msg string, err error) error {
+	var u *UserError
+	if errors.As(err, &u) || errors.Is(err, context.Canceled) {
+		return err
+	}
+	return &UserError{Msg: msg + " Finished downloads are kept, so trying again is quick.", Err: err}
+}
+
+func errNoLauncher() error {
+	return &UserError{Msg: "The official Minecraft Launcher isn't installed. Install it, sign in once, then press Play here.",
+		Label: "Get Minecraft Launcher", URL: DownloadURL}
+}
+
+// NewerLauncher returns the latest released version if it isn't this one.
+func NewerLauncher(ctx context.Context, current string) string {
+	c := *client
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	req, err := http.NewRequestWithContext(ctx, "HEAD", ReleasesURL, nil)
+	if err != nil {
+		return ""
+	}
+	req.Header.Set("User-Agent", userAgent)
+	res, err := c.Do(req)
+	if err != nil {
+		return ""
+	}
+	res.Body.Close()
+	_, v, ok := strings.Cut(res.Header.Get("Location"), "/tag/"+tagPrefix)
+	if !ok || v == current || !versionRE.MatchString(v) {
+		return ""
+	}
+	return v
+}

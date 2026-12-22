@@ -1,0 +1,92 @@
+name: Launcher
+
+on:
+  pull_request:
+    paths: [launcher/**, .github/workflows/launcher.yml]
+  push:
+    branches: [main]
+    paths: [launcher/**, .github/workflows/launcher.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and open on Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go vet ./... && go test ./...
+      - run: ./build.sh
+      - name: Open the app and take a picture
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/Neoplex-Launcher.exe -PassThru
+          Start-Sleep 15
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+          $i.Save("$PWD/dist/window.png")
+          Get-Content "$env:APPDATA/Neoplex/launcher.log"
+          if ($p.HasExited) { throw "The app closed by itself (exit code $($p.ExitCode))" }
+          Stop-Process $p
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Neoplex-Launcher
+          path: launcher/dist/
+
+  install:
+    name: Install the real pack on Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go test ./core -run Live -v
+        env:
+          NEOPLEX_LIVE: "1"
+
+  release:
+    name: Release if the version is new
+    if: github.ref == 'refs/heads/main'
+    needs: [build, install]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: Neoplex-Launcher
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="launcher-v$(cat launcher/VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released. Raise launcher/VERSION to release again."
+            exit 0
+          fi
+          (cd dist && sha256sum Neoplex-Launcher.exe > Neoplex-Launcher.exe.sha256)
+          gh release create "$tag" dist/Neoplex-Launcher.exe dist/Neoplex-Launcher.exe.sha256 \
+            --target "$GITHUB_SHA" --latest --title "Neoplex Launcher $(cat launcher/VERSION)" \
+            --notes "Download Neoplex-Launcher.exe and open it. Windows may say \"Windows protected your PC\" because the app isn't code-signed: choose More info, then Run anyway."
