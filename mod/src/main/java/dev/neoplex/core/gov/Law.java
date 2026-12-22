@@ -50,10 +50,9 @@ public final class Law {
     public static final java.util.List<String> PERMS = java.util.List.of("move", "search", "seize", "break");
     private static final Map<UUID, Map<UUID, net.minecraft.server.level.ServerBossEvent>> BARS = new HashMap<>();
 
-    private static final Map<UUID, Long> RELEASES = new HashMap<>(); // ship owner -> impound pass expiry (millis)
 
     public static boolean isSheriff(ServerPlayer p) {
-        return Government.has(p.getServer(), p.getUUID(), Role.SHERIFF);
+        return Government.can(p.getServer(), p.getUUID(), Role.Perm.ENFORCE);
     }
 
     private static String key(String perm) { return "neoplexcore:w_" + perm; }
@@ -75,7 +74,7 @@ public final class Law {
         d.setDirty();
         String what = String.join(", ", list);
         Warehouse.log(server, "[court] " + issuer + " issued a warrant on " + name + " (" + what + ") for " + hours + "h: " + reason);
-        for (UUID s : Government.holders(server, Role.SHERIFF)) {
+        for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
             ServerPlayer sp = server.getPlayerList().getPlayer(s);
             if (sp != null) sp.sendSystemMessage(Theme.msg("New warrant on " + name + " (" + what + ") for " + hours + "h: " + reason + "."));
         }
@@ -109,9 +108,8 @@ public final class Law {
         PPData.get(server).warrants.forEach((id, w) -> {
             java.util.List<String> on = new java.util.ArrayList<>();
             long max = 0;
-            for (String x : PERMS) { long l = left(server, id, x); if (l > 0) { on.add(x); max = Math.max(max, l); } }
-            if (!on.isEmpty()) b.append("\n ").append(dev.neoplex.core.land.LandNames.ownerName(server, id)).append(": ")
-                    .append(String.join(", ", on)).append(", ").append(fmtLeft(max)).append(" left");
+            for (String x : PERMS) { long l = left(server, id, x); if (l > 0) on.add(x + " (" + fmtLeft(l) + " left)"); }
+            if (!on.isEmpty()) b.append("\n ").append(dev.neoplex.core.land.LandNames.ownerName(server, id)).append(": ").append(String.join(", ", on));
         });
         return b.isEmpty() ? "No active warrants." : "Active warrants:" + b;
     }
@@ -123,7 +121,7 @@ public final class Law {
     /** Once a second: a boss bar countdown on each online Sheriff for every active warrant. */
     public static void tick(MinecraftServer server) {
         java.util.Set<UUID> sheriffs = new java.util.HashSet<>();
-        for (UUID s : Government.holders(server, Role.SHERIFF)) {
+        for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
             ServerPlayer sp = server.getPlayerList().getPlayer(s);
             if (sp == null) continue;
             sheriffs.add(s);
@@ -141,8 +139,10 @@ public final class Law {
                     e.addPlayer(sp);
                     return e;
                 });
+                java.util.List<String> parts = new java.util.ArrayList<>();
+                for (String x : on) parts.add(x + " " + fmtLeft(left(server, target, x)));
                 bar.setName(Component.literal("Warrant: ").withStyle(Theme.ACCENT)
-                        .append(Component.literal(dev.neoplex.core.land.LandNames.ownerName(server, target) + " · " + String.join(", ", on) + " · " + fmtLeft(max)).withStyle(net.minecraft.ChatFormatting.WHITE)));
+                        .append(Component.literal(dev.neoplex.core.land.LandNames.ownerName(server, target) + " · " + String.join(" · ", parts)).withStyle(net.minecraft.ChatFormatting.WHITE)));
                 bar.setProgress(Math.max(0f, Math.min(1f, max / (float) (Config.WARRANT_MAX_HOURS.get() * 60))));
                 if (!bar.getPlayers().contains(sp)) bar.addPlayer(sp);
             });
@@ -186,49 +186,98 @@ public final class Law {
         if (!seize && !allowed(p, owner, "search")) return false;
         IItemHandler h = items(level, pos);
         if (h == null || h.getSlots() == 0) return false;
-        int size = Math.min(h.getSlots(), 54);
-        int rows = Math.max(1, (size + 8) / 9);
-        SimpleContainer view = new SimpleContainer(rows * 9);
-        for (int i = 0; i < size; i++) view.setItem(i, h.getStackInSlot(i).copy());
+        boolean paged = h.getSlots() > 54;
+        int rows = paged ? 6 : Math.max(1, (h.getSlots() + 8) / 9);
         String ownerName = dev.neoplex.core.land.LandNames.ownerName(p.getServer(), owner);
         String where = level.getBlockState(pos).getBlock().getName().getString() + " at " + pos.toShortString();
-        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new WarrantMenu(rows, id, inv, view, seize ? h : null, size, ownerName, where),
+        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new WarrantMenu(rows, id, inv, level, pos, owner, paged, ownerName, where),
                 Component.literal((seize ? "Seize: " : "Search: ") + ownerName + (seize ? " (click to take)" : " (look only)"))));
         Warehouse.log(p.getServer(), "[court] Sheriff " + p.getGameProfile().getName() + (seize ? " opened for seizure " : " searched ") + ownerName + "'s "
-                + level.getBlockState(pos).getBlock().getName().getString() + " at " + pos.toShortString()
-                + " in " + level.dimension().location() + (h.getSlots() > 54 ? " (first 54 of " + h.getSlots() + " slots)" : ""));
+                + where + " in " + level.dimension().location() + " (" + h.getSlots() + " slots)");
         return true;
     }
 
-    /** Look-only view of a container; with a seizure warrant, clicking a slot takes that stack from the real container. */
+    /**
+     * Look-only view of a container, read fresh on every click. With a seizure warrant, clicking a slot takes that
+     * stack from the real container. The warrant, the distance and the block are checked again on every click, so it
+     * stops working the moment any of them changes. Containers over 54 slots get pages (bottom row: back / next).
+     */
     private static final class WarrantMenu extends ChestMenu {
+        private static final int PER_PAGE = 45, PREV = 45, NEXT = 53;
         private final SimpleContainer view;
-        private final IItemHandler real;
-        private final int size;
+        private final ServerLevel level;
+        private final BlockPos pos;
+        private final UUID owner;
+        private final boolean paged;
         private final String ownerName, where;
+        private int page;
 
-        WarrantMenu(int rows, int id, Inventory inv, SimpleContainer c, IItemHandler real, int size, String ownerName, String where) {
+        WarrantMenu(int rows, int id, Inventory inv, ServerLevel level, BlockPos pos, UUID owner, boolean paged, String ownerName, String where) {
+            this(rows, id, inv, new SimpleContainer(rows * 9), level, pos, owner, paged, ownerName, where);
+        }
+
+        private WarrantMenu(int rows, int id, Inventory inv, SimpleContainer c, ServerLevel level, BlockPos pos, UUID owner, boolean paged, String ownerName, String where) {
             super(switch (rows) {
                 case 1 -> MenuType.GENERIC_9x1; case 2 -> MenuType.GENERIC_9x2; case 3 -> MenuType.GENERIC_9x3;
                 case 4 -> MenuType.GENERIC_9x4; case 5 -> MenuType.GENERIC_9x5; default -> MenuType.GENERIC_9x6;
             }, id, inv, c, rows);
-            this.view = c; this.real = real; this.size = size; this.ownerName = ownerName; this.where = where;
+            this.view = c; this.level = level; this.pos = pos; this.owner = owner; this.paged = paged; this.ownerName = ownerName; this.where = where;
+            refresh();
         }
-        @Override public void clicked(int slot, int button, ClickType type, Player p) {
-            if (real != null && slot >= 0 && slot < size && p instanceof ServerPlayer sp && type == ClickType.PICKUP) {
-                ItemStack taken = real.extractItem(slot, real.getStackInSlot(slot).getCount(), false);
-                if (!taken.isEmpty()) {
-                    String desc = taken.getCount() + "x " + taken.getHoverName().getString();
-                    if (!sp.getInventory().add(taken)) sp.drop(taken, false);
-                    Warehouse.log(sp.getServer(), "[court] Sheriff " + sp.getGameProfile().getName() + " seized " + desc + " from " + ownerName + "'s " + where);
-                    sp.sendSystemMessage(Theme.msg("Seized " + desc + "."));
-                }
-                view.setItem(slot, real.getStackInSlot(slot).copy());
+
+        private IItemHandler handler() {
+            return level.isLoaded(pos) ? items(level, pos) : null;
+        }
+
+        private int perPage() { return paged ? PER_PAGE : view.getContainerSize(); }
+
+        private void refresh() {
+            IItemHandler h = handler();
+            view.clearContent();
+            if (h == null) return;
+            int start = page * perPage();
+            for (int i = 0; i < perPage() && start + i < h.getSlots(); i++) view.setItem(i, h.getStackInSlot(start + i).copy());
+            if (paged) {
+                int pages = (h.getSlots() + PER_PAGE - 1) / PER_PAGE;
+                if (page > 0) view.setItem(PREV, named(net.minecraft.world.item.Items.ARROW, "Back (page " + page + " of " + pages + ")"));
+                if (page < pages - 1) view.setItem(NEXT, named(net.minecraft.world.item.Items.ARROW, "Next (page " + (page + 2) + " of " + pages + ")"));
             }
+        }
+
+        private static ItemStack named(net.minecraft.world.item.Item item, String name) {
+            ItemStack s = new ItemStack(item);
+            s.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(name));
+            return s;
+        }
+
+        private boolean valid(Player p) {
+            return p instanceof ServerPlayer sp && sp.level() == level && sp.distanceToSqr(pos.getCenter()) <= 64
+                    && (allowed(sp, owner, "search") || allowed(sp, owner, "seize")) && handler() != null && owner.equals(ownerAt(level, pos));
+        }
+
+        @Override public void clicked(int slot, int button, ClickType type, Player p) {
+            if (!(p instanceof ServerPlayer sp)) return;
+            if (!valid(sp)) { sp.closeContainer(); sp.sendSystemMessage(Theme.msg("The warrant no longer covers this container.")); return; }
+            IItemHandler h = handler();
+            if (paged && slot == PREV && page > 0) page--;
+            else if (paged && slot == NEXT && (page + 1) * PER_PAGE < h.getSlots()) page++;
+            else if (slot >= 0 && slot < perPage() && type == ClickType.PICKUP && allowed(sp, owner, "seize")) {
+                int real = page * perPage() + slot;
+                if (real < h.getSlots()) {
+                    ItemStack taken = h.extractItem(real, h.getStackInSlot(real).getCount(), false);
+                    if (!taken.isEmpty()) {
+                        String desc = taken.getCount() + "x " + taken.getHoverName().getString();
+                        if (!sp.getInventory().add(taken)) sp.drop(taken, false);
+                        Warehouse.log(sp.getServer(), "[court] Sheriff " + sp.getGameProfile().getName() + " seized " + desc + " from " + ownerName + "'s " + where);
+                        sp.sendSystemMessage(Theme.msg("Seized " + desc + "."));
+                    }
+                }
+            }
+            refresh();
             sendAllDataToRemote();
         }
         @Override public ItemStack quickMoveStack(Player p, int i) { return ItemStack.EMPTY; }
-        @Override public boolean stillValid(Player p) { return true; }
+        @Override public boolean stillValid(Player p) { return valid(p); }
     }
 
     // ---- impound ----
@@ -239,38 +288,70 @@ public final class Law {
                 && b.getZ() >= t.getInt("z1") && b.getZ() <= t.getInt("z2");
     }
 
-    /** The owner of the claimed ship at pos if that ship sits in an impound area, else null. */
+    /** Owner of an impounded ship that has no AeroClaims claim. */
+    public static final UUID NO_OWNER = new UUID(0, 0);
+
+    /**
+     * The owner of the ship at pos if that ship sits in an impound area, else null. Unclaimed ships in an impound lot
+     * return NO_OWNER: they're locked for everyone but the Sheriff. Claimed ones are recorded so the owner can pay.
+     */
     public static UUID impoundedOwner(ServerLevel level, BlockPos pos) {
         PPData d = PPData.get(level.getServer());
         if (d.services.values().stream().noneMatch(t -> Services.IMPOUND.equals(t.getString("type")))) return null;
-        UUID owner = AeroCompat.shipOwner(level, pos);
-        if (owner == null) return null;
+        if (!AeroCompat.isShip(level, pos)) return null;
         BlockPos world = AeroCompat.worldPos(level, pos);
         if (world == null) return null;
+        boolean inLot = false;
         for (CompoundTag t : d.services.values())
-            if (Services.IMPOUND.equals(t.getString("type")) && contains(t, level, world)) return owner;
-        return null;
+            if (Services.IMPOUND.equals(t.getString("type")) && contains(t, level, world)) { inLot = true; break; }
+        if (!inLot) return null;
+        UUID owner = AeroCompat.shipOwner(level, pos);
+        if (owner == null) return NO_OWNER;
+        String ship = AeroCompat.shipId(level, pos);
+        if (ship != null) {
+            CompoundTag imp = d.extra.getCompound("impounded");
+            if (!imp.contains(ship)) { imp.putString(ship, owner.toString()); d.extra.put("impounded", imp); d.setDirty(); }
+        }
+        return owner;
     }
 
     /** True when this player is locked out of the ship block at pos because it's impounded and unpaid. */
     public static boolean lockedOut(ServerPlayer p, BlockPos pos) {
         UUID owner = impoundedOwner(p.serverLevel(), pos);
         if (owner == null || isSheriff(p)) return false;
-        Long pass = RELEASES.get(owner);
-        if (pass != null && pass > System.currentTimeMillis()
-                && (owner.equals(p.getUUID()) || Opac.sameParty(p.getServer(), owner, p.getUUID()))) return false;
+        if (owner.equals(NO_OWNER)) {
+            p.sendSystemMessage(Theme.msg("This ship is impounded and has no registered owner. Ask the Sheriff."));
+            return true;
+        }
+        String ship = AeroCompat.shipId(p.serverLevel(), pos);
+        long pass = ship == null ? 0 : PPData.get(p.getServer()).extra.getCompound("impoundPasses").getLong(ship);
+        if (pass > System.currentTimeMillis() && (owner.equals(p.getUUID()) || Opac.sameParty(p.getServer(), owner, p.getUUID()))) return false;
         p.sendSystemMessage(Theme.msg(owner.equals(p.getUUID())
                 ? "Your ship is impounded. Pay " + Economies.fmt(Config.IMPOUND_FEE.get()) + " with /impound pay to take it back."
                 : "This ship is impounded."));
         return true;
     }
 
+    /** Pays the fee for each of the player's impounded ships that isn't already unlocked; unlocks each for impoundUnlockMinutes. */
     public static String pay(ServerPlayer p) {
-        long fee = Config.IMPOUND_FEE.get();
-        if (!Payments.tryCharge(p.getServer(), p, fee, Treasury.FEES)) return "You need " + Economies.fmt(fee) + " to pay the impound fee.";
-        RELEASES.put(p.getUUID(), System.currentTimeMillis() + 30 * 60_000L);
-        Warehouse.log(p.getServer(), "[gov] " + p.getGameProfile().getName() + " paid the impound fee " + fee);
-        return "Paid " + Economies.fmt(fee) + ". Your impounded ships are unlocked for 30 minutes, so fly them out.";
+        PPData d = PPData.get(p.getServer());
+        CompoundTag imp = d.extra.getCompound("impounded"), passes = d.extra.getCompound("impoundPasses");
+        long now = System.currentTimeMillis();
+        java.util.List<String> mine = new java.util.ArrayList<>();
+        for (String ship : imp.getAllKeys())
+            if (imp.getString(ship).equals(p.getUUID().toString()) && passes.getLong(ship) <= now) mine.add(ship);
+        if (mine.isEmpty()) return "None of your ships is waiting in an impound lot. If one is, right-click it there first.";
+        long fee = Config.IMPOUND_FEE.get() * mine.size();
+        if (!Payments.tryCharge(p.getServer(), p, fee, Treasury.FEES))
+            return "You need " + Economies.fmt(fee) + " to pay the impound fee for " + mine.size() + " ship(s).";
+        int minutes = Config.IMPOUND_UNLOCK_MINUTES.get();
+        for (String ship : mine) { passes.putLong(ship, now + minutes * 60_000L); imp.remove(ship); }
+        passes.getAllKeys().removeIf(k -> passes.getLong(k) < now);
+        d.extra.put("impoundPasses", passes);
+        d.extra.put("impounded", imp);
+        d.setDirty();
+        Warehouse.log(p.getServer(), "[gov] " + p.getGameProfile().getName() + " paid the impound fee " + fee + " for " + mine.size() + " ship(s)");
+        return "Paid " + Economies.fmt(fee) + ". " + (mine.size() == 1 ? "Your ship is" : "Your " + mine.size() + " ships are") + " unlocked for " + minutes + " minutes, so fly out.";
     }
 
     /** Sheriff with a move warrant on the ship's owner may use its controls and fuel parts (not its storage). */

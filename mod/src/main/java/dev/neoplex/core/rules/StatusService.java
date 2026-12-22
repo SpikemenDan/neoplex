@@ -41,9 +41,9 @@ public final class StatusService {
             data.setDirty();
             return Component.literal("Switch cancelled. You stay " + target.pretty() + ".");
         }
-        long fee = target == Status.PROTECTED ? Config.PROTECTION_FEE.get() : 0;
+        long fee = target == Status.PROTECTED ? ProtectionFee.joinFee() : 0;
         if (!Payments.tryCharge(server, player, fee, dev.neoplex.core.economy.Treasury.FEES)) {
-            return Component.literal("Protection costs " + Economies.fmt(fee) + ". You don't have enough.");
+            return Component.literal("Protection costs " + Economies.fmt(fee) + " to join, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day. You don't have enough.");
         }
         int hours = Config.SWITCH_DELAY_HOURS.get();
         r.pendingStatus = target;
@@ -75,6 +75,7 @@ public final class StatusService {
             // Never flip mid-fight; it lands as soon as the fight ends.
             if (CombatTracker.isTagged(e.getKey())) continue;
             r.status = r.pendingStatus;
+            if (r.status == Status.PROTECTED) ProtectionFee.onBecameProtected(r);
             r.pendingStatus = null;
             r.debtRevocation = false;
             data.setDirty();
@@ -88,12 +89,36 @@ public final class StatusService {
     public static void forceSet(MinecraftServer server, UUID id, Status s) {
         PPData data = PPData.get(server);
         PlayerRecord r = data.player(id);
+        if (s == Status.PROTECTED && r.status != Status.PROTECTED) ProtectionFee.onBecameProtected(r);
         r.status = s;
         r.pendingStatus = null;
         r.debtRevocation = false;
         data.setDirty();
         dev.neoplex.core.gov.Government.onStatusChanged(server, id, s);
         dev.neoplex.core.land.PlundererLand.onStatusChanged(server, id, s);
+    }
+
+    /**
+     * Unpaid fines and taxes: a Protected player whose debt grew from one gets a countdown to becoming a Rogue.
+     * Paying the debt off (to debtRevokeThreshold or less) stops it.
+     */
+    public static void startDebtCountdown(MinecraftServer server, UUID id, String why) {
+        if (!Config.FINES_REVOKE_PROTECTION.get()) return;
+        PPData data = PPData.get(server);
+        PlayerRecord r = data.player(id);
+        if (r.status != Status.PROTECTED || r.debtRevocation || r.debt <= Config.DEBT_REVOKE_THRESHOLD.get()) return;
+        int hours = Config.FINES_GRACE_HOURS.get();
+        ServerPlayer p = server.getPlayerList().getPlayer(id);
+        if (hours == 0) {
+            forceSet(server, id, Status.PLUNDERER);
+            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ", so you are now a Rogue."));
+            return;
+        }
+        r.pendingStatus = Status.PLUNDERER;
+        r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
+        r.debtRevocation = true;
+        data.setDirty();
+        if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ". Pay off your debt within " + hours + " hours or you become a Rogue."));
     }
 
     private StatusService() {}

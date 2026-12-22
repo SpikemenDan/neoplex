@@ -35,8 +35,8 @@ public final class Economies {
         return m;
     }
 
-    public static String fmt(long spurs) {
-        return String.format("%,d %s", spurs, Config.CURRENCY_NAME.get());
+    public static String fmt(long amount) {
+        return String.format("%,d %s", amount, Math.abs(amount) == 1 ? Config.CURRENCY_SINGULAR.get() : Config.CURRENCY_NAME.get());
     }
 
     private Economies() {}

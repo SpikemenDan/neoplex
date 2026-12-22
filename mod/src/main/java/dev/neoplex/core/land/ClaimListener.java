@@ -48,6 +48,10 @@ public final class ClaimListener implements IClaimActionListenerAPI {
 
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));
         if (level == null) return current;
+        // Only the chunk you stand in, checked before anything else, so the map can't be used to probe hidden land.
+        if (Config.CLAIM_ONLY_WHERE_STANDING.get() && (player.level() != level || player.chunkPosition().x != cx || player.chunkPosition().z != cz)) {
+            return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID, Component.literal("Stand in this chunk to claim it."));
+        }
 
         LandRules.Verdict v = LandRules.check(server, playerId, level, cx, cz);
         if (v == LandRules.Verdict.NEEDS_LAND_WARRANT) {

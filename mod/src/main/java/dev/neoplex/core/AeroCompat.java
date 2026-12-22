@@ -30,7 +30,7 @@ public final class AeroCompat {
         }
     }
 
-    private static Method getClaimAt, getOwner, isActive;
+    private static Method getClaimAt, getOwner, isActive, getShipId;
     private static boolean lookedClaims;
 
     /** The AeroClaims owner of the claimed ship at pos, or null if pos isn't part of an active claimed ship. */
@@ -44,6 +44,7 @@ public final class AeroCompat {
                     getClaimAt = cm.getMethod("getClaimAtWithMargin", ServerLevel.class, BlockPos.class);
                     getOwner = c.getMethod("getOwner");
                     isActive = c.getMethod("isActive");
+                    getShipId = c.getMethod("getShipId");
                 } catch (ReflectiveOperationException | LinkageError e) {
                     getClaimAt = null;
                 }
@@ -56,6 +57,29 @@ public final class AeroCompat {
             return (UUID) getOwner.invoke(claim);
         } catch (ReflectiveOperationException | RuntimeException e) {
             return null;
+        }
+    }
+
+    /** The AeroClaims ship id of the active claimed ship at pos, or null. */
+    public static String shipId(ServerLevel level, BlockPos pos) {
+        if (shipOwner(level, pos) == null || getShipId == null) return null;
+        try {
+            Object claim = getClaimAt.invoke(null, level, pos);
+            Object id = claim == null ? null : getShipId.invoke(claim);
+            return id == null ? null : id.toString();
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** True when pos is a block of a ship (claimed or not). */
+    public static boolean isShip(Level level, BlockPos pos) {
+        lookUp();
+        if (isOnShip == null) return false;
+        try {
+            return (Boolean) isOnShip.invoke(null, level, pos);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return false;
         }
     }
 

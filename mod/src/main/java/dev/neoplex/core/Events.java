@@ -98,7 +98,9 @@ public final class Events {
                     p.displayClientMessage(Component.literal("That's the ATM's cash drawer."), true);
                 } else if (ROBBED.getOrDefault(p.getUUID() + "|" + e.getPos(), 0L) < System.currentTimeMillis()) {
                     ROBBED.put(p.getUUID() + "|" + e.getPos(), System.currentTimeMillis() + 60_000L);
-                    AtmService.robbery(p, level, e.getPos().above(), AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos())));
+                    AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), true);
+                } else {
+                    AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), false); // re-open within a minute: no second alarm
                 }
             }
             return;
@@ -197,6 +199,11 @@ public final class Events {
     }
 
     @SubscribeEvent
+    public static void onContainerClose(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close e) {
+        if (e.getEntity() instanceof ServerPlayer p) AtmService.robberyClosed(p);
+    }
+
+    @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
@@ -255,6 +262,7 @@ public final class Events {
             Perf.run("BankService", () -> BankService.tick(server));
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
             Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
+            Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
             Perf.run("Policy", () -> dev.neoplex.core.gov.Policy.tick(server));
             Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
             Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
@@ -309,8 +317,10 @@ public final class Events {
             e.setCanceled(true); // government ATMs and anything on claimed land can't be robbed
             return;
         }
-        if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative())
-            AtmService.robbery(p, level, atmPos, AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos.below())));
+        if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()) {
+            long inDrawer = AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos.below()));
+            AtmService.robbery(p, level, atmPos, inDrawer, atm ? 0 : inDrawer); // breaking the drawer spills it all; the terminal alone holds no coins
+        }
         if (atm) { PPData.get(p.getServer()).atms.remove(atmKey); PPData.get(p.getServer()).setDirty(); }
     }
 

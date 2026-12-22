@@ -78,9 +78,11 @@ public final class LandRules {
     static boolean isDecoy(ServerLevel level, int cx, int cz) {
         int perMille = Config.DECOY_CHUNKS_PER_1000.get();
         if (perMille <= 0) return false;
+        int g = Math.max(1, Config.DECOY_GROUP_SIZE.get()); // decoys come in square groups, like a stronghold's buffer
+        long gx = Math.floorDiv(cx, g), gz = Math.floorDiv(cz, g);
         long h = level.getSeed() ^ level.dimension().location().hashCode();
-        h ^= cx * 0x9E3779B97F4A7C15L;
-        h ^= cz * 0xC2B2AE3D27D4EB4FL;
+        h ^= gx * 0x9E3779B97F4A7C15L;
+        h ^= gz * 0xC2B2AE3D27D4EB4FL;
         h = (h ^ (h >>> 31)) * 0xBF58476D1CE4E5B9L;
         h ^= h >>> 29;
         return Math.floorMod(h, 1000) < perMille;
