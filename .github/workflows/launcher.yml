@@ -28,19 +28,43 @@ jobs:
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
       - run: ./build.sh
-      - name: Open the app and take a picture
+      - name: Open the app, click Play and take pictures
         shell: pwsh
         run: |
-          $p = Start-Process dist/Neoplex-Launcher.exe -PassThru
-          Start-Sleep 15
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-          $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
-          $i.Save("$PWD/dist/window.png")
-          Get-Content "$env:APPDATA/Neoplex/launcher.log"
-          if ($p.HasExited) { throw "The app closed by itself (exit code $($p.ExitCode))" }
+          Add-Type -Namespace Win -Name Api -MemberDefinition @'
+            [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr w, int[] r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr w);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);
+          '@
+          [Win.Api]::SetProcessDPIAware() | Out-Null
+          function Picture($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+            $i.Save("$PWD/dist/$name.png")
+          }
+          $log = "$env:APPDATA/Neoplex/launcher.log"
+          $p = Start-Process dist/Neoplex-Launcher.exe -PassThru
+          Start-Sleep 12
+          Picture window
+          $p.Refresh()
+          if ($p.HasExited) { Get-Content $log; throw "The app closed by itself (exit code $($p.ExitCode))" }
+          $r = New-Object int[] 4
+          [Win.Api]::GetWindowRect($p.MainWindowHandle, $r) | Out-Null
+          [Win.Api]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
+          # Middle of the Play button, measured from the bottom left so the title bar's height doesn't matter.
+          [Win.Api]::SetCursorPos($r[0] + 110, $r[3] - 198) | Out-Null
+          Start-Sleep 1
+          [Win.Api]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Api]::mouse_event(4, 0, 0, 0, 0)
+          Start-Sleep 3
+          Picture clicked
           Stop-Process $p
+          Get-Content $log
+          # This machine has no Minecraft Launcher, so a working click ends in that message.
+          if (-not (Select-String -Path $log -Pattern "official Minecraft Launcher isn't installed" -SimpleMatch)) { throw "Clicking Play did nothing" }
       - uses: actions/upload-artifact@v7
         if: always()
         with:
