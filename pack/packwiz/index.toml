@@ -191,6 +191,11 @@ hash = "d1ad2d44471fe130b5c2515671130c8dcf9d9a43e36bee1a5c7d2cdb29035080"
 metafile = true
 
 [[files]]
+file = "mods/fzzy-config-0-7-7-fix1-1-21-neoforge.pw.toml"
+hash = "4dd4833bad74ad7694698762ea1bdc2a16ad5c1175fbd6e690a5005faf210246"
+metafile = true
+
+[[files]]
 file = "mods/geckolib-neoforge-1-21-1-4-9-6.pw.toml"
 hash = "7a3aae90d70b5f13b3b13d477c8b7b97b23687b6354a17461bde0b1ffeb38887"
 metafile = true
@@ -203,6 +208,11 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast-neoforge-1-6-15-1-21-1.pw.toml"
 hash = "f009a4267f491520e60a0e912d6a0bc1c8012b8c8440d46e5cb4e4b971f82b86"
+metafile = true
+
+[[files]]
+file = "mods/immersive-paintings-neoforge-1-21-1-0-8-2.pw.toml"
+hash = "d1585e6c35739463358568fcf8da8b12f50ebb605f5e1058793e449b9c3dcc1e"
 metafile = true
 
 [[files]]
@@ -223,6 +233,11 @@ metafile = true
 [[files]]
 file = "mods/jei-1-21-1-neoforge-19-76-1-484.pw.toml"
 hash = "2c922cdc5fafa6bbb685392dab2f3930cd82e170dc028aa0e997b0f218bd277e"
+metafile = true
+
+[[files]]
+file = "mods/kotlinforforge-5-13-0-all.pw.toml"
+hash = "8181fa2bf0680b161f4639a1c49aa7bffeeecce9fcc86e0eb95afc3230538baf"
 metafile = true
 
 [[files]]
@@ -423,6 +438,11 @@ metafile = true
 [[files]]
 file = "mods/xaeroworldmap-neoforge-1-21-1-1-47-0.pw.toml"
 hash = "1df4760a99f3b36724d736cc060231694b042e5acb71be73a3fec62c46514137"
+metafile = true
+
+[[files]]
+file = "mods/xercapaint-neoforge-1-21-1-3-0-0.pw.toml"
+hash = "5bb30f4e4ca1bb814de0e5c215cb138b39b59dcb7163055efdb014616d6f4d67"
 metafile = true
 
 [[files]]

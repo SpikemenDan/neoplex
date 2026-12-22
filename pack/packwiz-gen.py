@@ -8,7 +8,12 @@ cf={'WI-Zoom-1.6-MC1.21.1-NeoForge.jar':'https://mediafilez.forgecdn.net/files/6
  'cgs-aeronautics-compat-1.1.0.jar':'https://mediafilez.forgecdn.net/files/9410/969/cgs-aeronautics-compat-1.1.0.jar',
  'sta-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10309/927/sta-0.7.1.jar',
  'ruminate-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10248/201/ruminate-0.7.1.jar'}
-extra=[dict(name='etched-5.1.0.jar',sha1='0cc1f1d0bc5d9af3f9ffbb8ce166f5cc9b59ec89',url='https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar',project='zi3Fnfmc',version='h6eJfwiW',path='mods/x'),
+extra=[
+ dict(name='fzzy_config-0.7.7+fix1+1.21+neoforge.jar',sha1='aa04a2ddbce2f50b21d667d2f3e589f9e043e472',url='https://cdn.modrinth.com/data/hYykXjDp/versions/jRuOkBAG/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar',project='hYykXjDp',version='jRuOkBAG',path='mods/x'),
+ dict(name='immersive_paintings-neoforge-1.21.1-0.8.2.jar',sha1='b3e38ffcba8c639c2ac08074b6ddf7698f26cba4',url='https://cdn.modrinth.com/data/6txNkua3/versions/8fksg6yl/immersive_paintings-neoforge-1.21.1-0.8.2.jar',project='6txNkua3',version='8fksg6yl',path='mods/x'),
+ dict(name='kotlinforforge-5.13.0-all.jar',sha1='b1d5563f4e3db9ec4a4a2b371560aa171d6de237',url='https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar',project='ordsPcFz',version='9ZlVvei8',path='mods/x'),
+ dict(name='xercapaint-neoforge-1.21.1-3.0.0.jar',sha1='ec472e22adadc2ea6dcf5bbba621096ca7e078a1',url='https://cdn.modrinth.com/data/YOs4tZea/versions/V6xYiN2f/xercapaint-neoforge-1.21.1-3.0.0.jar',project='YOs4tZea',version='V6xYiN2f',path='mods/x'),
+dict(name='etched-5.1.0.jar',sha1='0cc1f1d0bc5d9af3f9ffbb8ce166f5cc9b59ec89',url='https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar',project='zi3Fnfmc',version='h6eJfwiW',path='mods/x'),
  dict(name='Essential_1-5-3_neoforge_1-21-1.jar',sha1='5514529b137ac49aaa4fd10d26192a070f9a6b76',url='https://cdn.modrinth.com/data/k2ZPuTBm/versions/M4P8TCdl/Essential_1-5-3_neoforge_1-21-1.jar',project='k2ZPuTBm',version='M4P8TCdl',path='mods/x'),
  dict(name='vista-1.21.1-7.0.0-neoforge.jar',sha1='c7299e0b393256c69189c10756b98970ef0fafe1',url='https://cdn.modrinth.com/data/zuARv1N7/versions/5aCndswx/vista-1.21.1-7.0.0-neoforge.jar',project='zuARv1N7',version='5aCndswx',path='mods/x'),
  dict(name='moonlight-1.21.1-3.9.6-neoforge.jar',sha1='4b60db30bca9e3d032146256ba7553834997ec32',url='https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar',project='twkfQtEc',version='RPo9xKin',path='mods/x'),
