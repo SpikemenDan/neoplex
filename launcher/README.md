@@ -7,7 +7,7 @@ A small app for Windows and Mac that installs the Neoplex pack, keeps it up to d
 1. Install the [Minecraft Launcher](https://www.minecraft.net/download), open it once, sign in, then close it.
 2. Download [Neoplex-Launcher.exe](https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe) and open it.
 3. If a blue box says "Windows protected your PC", choose **More info**, then **Run anyway**. It appears because the app isn't code-signed.
-4. Press **Install and play**. It asks where Neoplex should go: choose **Install here**, or make another folder. The first download is up to 500 MB.
+4. Press **Install and play**. It installs into the folder shown above the button; the pencil next to it picks or makes another. The first download is up to 500 MB.
 5. The Minecraft Launcher opens. Press Play there, with the **Neoplex** profile selected.
 
 ## Mac
@@ -19,7 +19,7 @@ Needs macOS 12 or later, on Apple silicon or Intel.
 3. Double-click it. macOS says it can't verify the app, or that it's from an unidentified developer. Choose **Done**, not Move to Trash. It appears because the app isn't registered with Apple.
 4. Open the Apple menu > **System Settings** > **Privacy & Security**, scroll down to Security and choose **Open Anyway**. The button is only there for about an hour after step 3; if it's gone, repeat step 3.
 5. Choose **Open Anyway** again if asked, and enter your Mac password. This is needed once.
-6. Press **Install and play** and choose where Neoplex should go. When it finishes, press Play in the Minecraft Launcher, with the **Neoplex** profile selected.
+6. Press **Install and play**. It installs into the folder shown above the button; the pencil next to it picks or makes another. When it finishes, press Play in the Minecraft Launcher, with the **Neoplex** profile selected.
 
 These are [Apple's own steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac). On macOS 14 and earlier, Control-clicking the app and choosing Open also works.
 
@@ -43,7 +43,7 @@ If something seems broken, press **Repair**. It checks every file and reinstalls
 - It only installs into a new or empty folder, or one it set up before. If the player picks a folder with files in it, it makes a new `Neoplex` folder inside.
 - If a file it didn't install is in the way, it keeps that file and adds `.old1` to its name.
 - Changing the Neoplex folder later installs a fresh copy in the new place. Worlds and settings stay in the old folder until the player moves them.
-- Players who moved their Minecraft folder can point to it under Change. The Microsoft Store edition of the Minecraft Launcher only reads the usual place.
+- If the Minecraft folder isn't in the usual place, the main button asks for it. The Microsoft Store edition of the Minecraft Launcher only reads the usual place.
 
 With no internet, it opens the pack that's already installed.
 

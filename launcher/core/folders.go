@@ -62,6 +62,9 @@ func CheckGameDir(dir string) error {
 	return nil
 }
 
+// MinecraftFound reports whether the Minecraft folder is where we expect it.
+func (a *App) MinecraftFound() bool { return len(existingProfileFiles(a.MinecraftDir)) > 0 }
+
 // FindMinecraftDir checks a folder the player picked. The folder above the
 // Minecraft folder works too, since .minecraft is easy to miss.
 func FindMinecraftDir(picked string) (string, error) {

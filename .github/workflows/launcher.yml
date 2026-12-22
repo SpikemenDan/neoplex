@@ -47,6 +47,9 @@ jobs:
             $i.Save("$PWD/dist/$name.png")
           }
           $log = "$env:APPDATA/Neoplex/launcher.log"
+          # A Minecraft folder, so that Play is the main button.
+          New-Item -Force -ItemType Directory "$env:APPDATA/.minecraft" | Out-Null
+          Set-Content "$env:APPDATA/.minecraft/launcher_profiles.json" '{"profiles":{}}'
           $p = Start-Process dist/Neoplex-Launcher.exe -PassThru
           Start-Sleep 12
           Picture window
@@ -56,15 +59,15 @@ jobs:
           [Win.Api]::GetWindowRect($p.MainWindowHandle, $r) | Out-Null
           [Win.Api]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
           # Middle of the Play button, measured from the bottom left so the title bar's height doesn't matter.
-          [Win.Api]::SetCursorPos($r[0] + 210, $r[3] - 405) | Out-Null
+          [Win.Api]::SetCursorPos($r[0] + 210, $r[3] - 354) | Out-Null
           Start-Sleep 1
           [Win.Api]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Api]::mouse_event(4, 0, 0, 0, 0)
           Start-Sleep 3
           Picture clicked
           Stop-Process $p
           Get-Content $log
-          # On a first install, a working click asks for a folder.
-          if (-not (Select-String -Path $log -Pattern "asking where to install" -SimpleMatch)) { throw "Clicking Play did nothing" }
+          # A working click starts the install, which logs the pack version.
+          if (-not (Select-String -Path $log -Pattern " pack " -SimpleMatch)) { throw "Clicking Play did nothing" }
       - uses: actions/upload-artifact@v7
         if: always()
         with:

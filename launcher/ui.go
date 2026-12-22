@@ -9,6 +9,7 @@ import (
 	"image/jpeg"
 	"path/filepath"
 	"slices"
+	"time"
 
 	"gioui.org/f32"
 	"gioui.org/font"
@@ -23,6 +24,8 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
+
+	"golang.org/x/exp/shiny/materialdesign/icons"
 
 	"neoplex.dev/launcher/core"
 )
@@ -67,10 +70,10 @@ type ui struct {
 	repair     widget.Clickable
 	less, more widget.Clickable
 	optional   map[string]*widget.Clickable
-	useDir     widget.Clickable
 	gameDir    widget.Clickable
-	change     widget.Clickable
 	mcDir      widget.Clickable
+	openMC     widget.Clickable
+	pencil     *widget.Icon
 	links      []*link
 }
 
@@ -94,7 +97,11 @@ func newUI(l *launcher) *ui {
 	if err != nil {
 		panic(err)
 	}
-	return &ui{l: l, th: th, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
+	pencil, err := widget.NewIcon(icons.EditorModeEdit)
+	if err != nil {
+		panic(err)
+	}
+	return &ui{l: l, th: th, pencil: pencil, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
 		links: []*link{
 			{label: "Open folder", target: l.core.GameDir},
 			{label: "Log", target: l.core.LogPath},
@@ -168,19 +175,12 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		u.l.play()
 		return
 	}
-	if u.useDir.Clicked(gtx) && !busy {
-		if v.installed != "" {
-			u.l.update(func(m *model) { m.phase = idle })
-			return
+	if u.openMC.Clicked(gtx) && !busy {
+		if core.LauncherInstalled() {
+			u.l.open(core.OpenLauncherAction)
+		} else {
+			u.l.open(core.DownloadURL)
 		}
-		if u.l.apply(&picked{exact: true, dir: u.l.core.GameDir()}) {
-			u.l.start(false)
-		}
-		return
-	}
-	if u.change.Clicked(gtx) && !busy {
-		u.l.update(func(m *model) { m.phase, m.err, m.note = asking, nil, "" })
-		return
 	}
 	if u.gameDir.Clicked(gtx) && !busy {
 		u.l.choose(false)
@@ -252,8 +252,8 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 	case idle:
 		switch {
 		case v.installed == "":
-			title, label = "Not installed yet", "Install and play"
-			body = "The first download is up to 500 MB."
+			title, label = "Where should Neoplex go?", "Install and play"
+			body = "Mods, worlds and settings go in this folder, up to 500 MB. Your own mods stay where they are."
 		case v.latest != "" && v.latest != v.installed:
 			title, label = "Version "+v.latest+" is out", "Update and play"
 			body = "You have " + v.installed + "."
@@ -265,9 +265,6 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		if v.note != "" {
 			body = v.note
 		}
-	case asking:
-		title = "Where should Neoplex go?"
-		body = "Mods, worlds and settings go in this folder. Your own mods stay where they are."
 	case working:
 		title = v.progress.Step
 	case ready:
@@ -283,6 +280,17 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 			body = short(v.err.Err.Error())
 		}
 	}
+	// Without the Minecraft folder nothing can be installed, so finding it
+	// becomes the main button. It appears by itself once the Minecraft
+	// Launcher has been opened, so keep looking.
+	lost := v.phase != working && !u.l.core.MinecraftFound()
+	if lost {
+		if v.phase != failed {
+			title, tone = "Minecraft folder not found", ink
+			body = "If you haven't opened the Minecraft Launcher yet, open it once and sign in. If your Minecraft folder is somewhere else, choose it."
+		}
+		gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(2 * time.Second)})
+	}
 	full := func(w layout.Widget) layout.FlexChild {
 		return layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 			gtx.Constraints.Min.X = gtx.Constraints.Max.X
@@ -296,19 +304,18 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 	if body != "" {
 		kids = append(kids, gap(4), layout.Rigid(u.text(15, font.Normal, muted, body)))
 	}
-	kids = append(kids, gap(18))
-	if v.phase == asking {
-		use := "Install here"
-		if v.installed != "" {
-			use = "Keep this folder"
+	if v.phase != working && !lost {
+		kids = append(kids, gap(12), layout.Rigid(u.path))
+	}
+	kids = append(kids, gap(16))
+	if lost {
+		open := "Open Minecraft Launcher"
+		if !core.LauncherInstalled() {
+			open = "Get Minecraft Launcher"
 		}
 		kids = append(kids,
-			layout.Rigid(u.text(17, font.SemiBold, ink, shortPath(u.l.core.GameDir()))), gap(14),
-			full(u.button(&u.useDir, use, orange, white, 22, 14, 18)), gap(10),
-			full(u.button(&u.gameDir, "Choose or make another folder", line, ink, 16, 11, 18)), gap(10),
-			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-				return u.textButton(gtx, &u.mcDir, "My Minecraft folder isn't in the usual place", muted)
-			}))
+			full(u.button(&u.mcDir, "Choose Minecraft folder", orange, white, 22, 14, 18)), gap(10),
+			full(u.button(&u.openMC, open, line, ink, 17, 12, 18)))
 	} else if v.phase == working {
 		kids = append(kids,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.bar(gtx, v.progress) }), gap(16),
@@ -323,6 +330,26 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		kids = append(kids, full(u.button(&u.play, label, orange, white, 22, 14, 18)))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+}
+
+// path is the folder in use. Clicking it or the pencil picks another.
+func (u *ui) path(gtx layout.Context) layout.Dimensions {
+	return focusRing(gtx, &u.gameDir, func(gtx layout.Context) layout.Dimensions {
+		return u.gameDir.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+			semantic.Button.Add(gtx.Ops)
+			semantic.DescriptionOp("Change the Neoplex folder").Add(gtx.Ops)
+			d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Rigid(u.text(16, font.SemiBold, ink, shortPath(u.l.core.GameDir()))),
+				layout.Rigid(layout.Spacer{Width: 8}.Layout),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(18), gtx.Dp(18)))
+					return u.pencil.Layout(gtx, orangeText)
+				}))
+			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
+			pointer.CursorPointer.Add(gtx.Ops)
+			return d
+		})
+	})
 }
 
 // shortPath shows the folder and the one it's in, such as ".minecraft › Neoplex".
@@ -405,18 +432,6 @@ func (u *ui) settings(gtx layout.Context, v view) layout.Dimensions {
 			layout.Rigid(u.step(&u.more, "+", "More memory")),
 		)
 	}))
-	if v.phase != asking {
-		kids = append(kids, gap(12), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-				layout.Rigid(u.text(16, font.SemiBold, ink, "Folder")),
-				layout.Rigid(layout.Spacer{Width: 12}.Layout),
-				layout.Flexed(1, u.text(15, font.Normal, muted, shortPath(u.l.core.GameDir()))),
-				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-					semantic.DescriptionOp("Change the folder").Add(gtx.Ops)
-					return u.textButton(gtx, &u.change, "Change", orangeText)
-				}))
-		}))
-	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
 
@@ -441,10 +456,8 @@ func (u *ui) checkbox(o core.Option, on bool) layout.Widget {
 				semantic.SelectedOp(on).Add(gtx.Ops)
 				gtx.Constraints.Min.X = gtx.Constraints.Max.X
 				return layout.Inset{Top: 5, Bottom: 5}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-					return layout.Flex{}.Layout(gtx,
-						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-							return layout.Inset{Top: 1}.Layout(gtx, func(gtx layout.Context) layout.Dimensions { return box(gtx, on) })
-						}),
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions { return box(gtx, on) }),
 						layout.Rigid(layout.Spacer{Width: 10}.Layout),
 						layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
 							return layout.Flex{Axis: layout.Vertical}.Layout(gtx,

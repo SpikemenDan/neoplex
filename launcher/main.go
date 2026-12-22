@@ -157,14 +157,11 @@ func (l *launcher) start(repair bool) {
 	}()
 }
 
-// play starts straight away once the player has confirmed a folder.
+// play confirms the folder on screen, then installs or updates.
 func (l *launcher) play() {
-	if l.core.Settings.GameDir == "" {
-		l.core.Log("asking where to install")
-		l.update(func(m *model) { m.phase, m.err, m.note = asking, nil, "" })
-		return
+	if l.core.Settings.GameDir != "" || l.apply(&picked{exact: true, dir: l.core.GameDir()}) {
+		l.start(false)
 	}
-	l.start(false)
 }
 
 func (l *launcher) choose(minecraft bool) {
@@ -213,9 +210,7 @@ func (l *launcher) apply(p *picked) bool {
 			m.phase, m.err = failed, asUserError(err)
 			return
 		}
-		if m.installed = l.core.InstalledVersion(); m.installed != "" {
-			m.phase = idle
-		}
+		m.phase, m.installed = idle, l.core.InstalledVersion()
 	})
 	return err == nil
 }
