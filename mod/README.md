@@ -14,30 +14,32 @@ Needs Java 21. Open Parties and Claims and Numismatics are compile-only dependen
 ## Install
 
 Copy `build/libs/neoplex-core-<version>.jar` into the server's `mods/` folder. Settings are created on first
-start in `world/serverconfig/neoplexcore-server.toml` and reload when the file is saved.
+start in `config/neoplexcore-server.toml` and reload when the file is saved.
 
 ## Commands
 
 | Command | Who | What |
 |---|---|---|
 | `/pp` | everyone | Status, bank, carried coins, debt, zone |
-| `/pp status protected` / `plunderer` | everyone | Queue a switch (24 h delay, fee to go Protected, not mid-fight). Repeat your current status to cancel |
+| `/pp status protected` / `rogue` | everyone | Queue a switch (24 h delay, fee to go Protected, not mid-fight). Repeat your current status to cancel |
 | `/pp debt pay <amount>` | everyone | Pay off debt |
 | right-click a certified bank book on a lectern | everyone | Bank menu: balance, debt, credit left, interest, deposit and withdraw coins, pay off debt, choose cash-first or bank-first payments. There is no /bank command |
 | `/trade <player>`, `/trade accept\|deny <player>` | everyone | Trade window: items plus bank money, market value shown, both must accept |
 | `/price` | everyone | Government price, stock and target price of the held item (crafted items: base value only) |
-| place a bank terminal (bought, not craftable) with a chest or vault under it | everyone | Your ATM: others use their accounts there and pay your fee. Sneak-right-click to set the fee (up to 10% in plunder zones, 3% on claimed land) |
+| place a bank terminal (bought, not craftable) with a chest or vault under it | everyone | Your ATM: others use their accounts there and pay your fee. Sneak-right-click to set the fee (up to 10% in Rogue Zones, 3% on claimed land) |
 | right-click a certified market book on a lectern | everyone | Government market (raw materials only): shift-click a stack to sell, click shelf items to buy |
 | `/gov`, `/gov index`, `/gov tax` | everyone | Government roster, price index and wage, your farm tax so far today |
 | `/handle`, `/handle list`, `/handle settings`, `/handle vote <id> yes\|no` | everyone (votes: Protected) | Open proposals, history, settings, vote |
 | `/handle propose <setting> <value>` | Economist | Propose a change; also `stopBuying`, `resumeBuying <item>`, `printMoney <amount>`, `targetPrice <item> <spurs\|auto>`, `targetSupply <item> <amount\|auto>` |
-| `/gov hire\|fire <player>` | ministers, President | Government employees (paid per active hour) |
-| `/gov pay <player> <amount> <reason>`, `/gov treasury` | Treasurer | Pay from the treasury, treasury report |
+| `/gov hire\|fire <player>` | President, Treasurer, Infrastructure Minister, Sheriff | Government employees (paid per active hour) |
+| `/gov pay <player> <amount> <reason>`, `/gov treasury` | Treasurer (report: President and Economist too) | Pay from the treasury, treasury report |
 | `/gov fine <player> <amount> <reason>`, `/gov bounty <player>` | Sheriff (fines: justices too) | Fines go to the treasury, unpaid becomes debt |
 | `/gov warehouse ...`, `/gov counter ...`, `/gov service ...` | Infrastructure Minister, President | Same as the admin tools below, plus service areas (`add <name> train\|road\|service <from> <to>`, `rule <name> protected\|plunderer free\|pay\|banned`, `fee`, `remove`, `list`) |
 | `/gov override <id> true\|false` | President | Force or veto a proposal (logged) |
 | `/economy` | everyone | Economy menu: index, money traded, every traded item's value and 24 h change. Click for a chart |
 | `/chart [24h\|7d\|all]`, `/chart item <item> [range]`, `/chart economy\|volume [range]` | everyone | Price chart on a map item |
+| `/gov warrant <player> land <chunks>` | President, Infrastructure Minister | Let a Rogue buy that many chunks |
+| `/land name <name>`, `/land section <name>` | land owners | Name your land, or part of it |
 | `/land price` | everyone | Price of the chunk you stand in (only that chunk) |
 | `/bounty` | everyone | Current bounty |
 | `/ppadmin setstatus <player> protected\|plunderer` | op 2 | Set status now |

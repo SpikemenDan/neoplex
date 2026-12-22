@@ -91,6 +91,7 @@ label{display:flex;justify-content:space-between;font-weight:500}input[type=rang
 
 .roles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:36px;font-weight:600;line-height:1.25}
 .roles li{margin:0;background:var(--tint);border-top:6px solid var(--hot);border-radius:6px;padding:16px;min-height:92px}.roles span{display:block;font-weight:400;font-size:15px;margin-top:4px}
+.four{grid-template-columns:repeat(4,1fr)!important}
 .cmds,.credits{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .cmds section,.credits section{background:var(--tint);border-radius:10px;padding:clamp(20px,2.6vw,34px)}.cmds h2,.credits h2{font-size:26px;margin-bottom:14px}.cmds dl{margin:0}
 .cmds dl div{padding:13px 0;border-top:1px solid var(--mid)}.cmds dl div:last-child{padding-bottom:0}.cmds code{color:var(--link);font-size:16px;font-weight:600}.cmds dd{margin-top:3px}
@@ -109,7 +110,7 @@ em{font-style:normal;font-size:13px;background:var(--mid);padding:2px 8px;margin
 .libs{font-size:15px;color:var(--soft)}
 footer{background:var(--hot);padding:36px max(4vw,16px,(100vw - 1240px)/2)}footer h2{font-size:24px;margin-bottom:16px}footer p{font-size:15px;margin:0}footer a{color:var(--ink)}
 
-@media(max-width:1000px){.cols{grid-template-columns:1fr 1fr}.mods{columns:2}.roles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.cols{grid-template-columns:1fr 1fr}.mods{columns:2}.roles{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:1fr 1fr!important}}
 @media(max-width:860px){
   .land{grid-template-columns:1fr}
 }
@@ -133,6 +134,7 @@ footer{background:var(--hot);padding:36px max(4vw,16px,(100vw - 1240px)/2)}foote
   .mods{columns:1}.mods details{margin-bottom:8px;padding:0 18px}.mods summary{padding:15px 0}.mods h2{font-size:19px}
   .roles{grid-template-columns:1fr 1fr;margin-bottom:24px}.cmds{gap:12px}.cmds h2{font-size:22px;margin-bottom:10px}.cmds dl div{padding:10px 0}
   .jump{display:grid;grid-template-columns:1fr auto}.jump span{grid-row:2;font-size:15px;line-height:1.4}.jump::after{grid-area:1/2/3/3}.libs{margin-top:18px}.ledger dd{font-size:17px;max-width:6.5em}.sub a{line-height:1.2}
+  .four{grid-template-columns:1fr 1fr!important}
   .find{display:block;margin-bottom:18px}.find input{display:block;margin-top:6px;width:100%}#map span{font-size:13px;padding:1px 5px}
   footer{padding-top:28px;padding-bottom:28px}footer .cols{gap:12px}footer h2{font-size:20px;margin-bottom:12px}footer p{font-size:14px;line-height:1.5}
 }

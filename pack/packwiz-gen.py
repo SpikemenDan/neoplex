@@ -12,9 +12,9 @@ extra=[dict(name='Essential_1-5-3_neoforge_1-21-1.jar',sha1='5514529b137ac49aaa4
  dict(name='vista-1.21.1-7.0.0-neoforge.jar',sha1='c7299e0b393256c69189c10756b98970ef0fafe1',url='https://cdn.modrinth.com/data/zuARv1N7/versions/5aCndswx/vista-1.21.1-7.0.0-neoforge.jar',project='zuARv1N7',version='5aCndswx',path='mods/x'),
  dict(name='moonlight-1.21.1-3.9.6-neoforge.jar',sha1='4b60db30bca9e3d032146256ba7553834997ec32',url='https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar',project='twkfQtEc',version='RPo9xKin',path='mods/x'),
  dict(name='recruits-1.21.1-1.15.2.jar',sha1='950b96c29619523c517133f01bc4a7347e9c050b',url='https://cdn.modrinth.com/data/WOg9lm4u/versions/IYZdzeH9/recruits-1.21.1-1.15.2.jar',project='WOg9lm4u',version='IYZdzeH9',path='mods/x')]
-skip={'Incendium_1.21.x_v5.4.4.jar','Nullscape_1.21.x_v1.2.14.jar'}
-opt={'DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar':'Distant Horizons: far view distance. Pick this OR Voxy, never both. Needs a decent PC.'}
-voxy='Voxy set (Voxy + Roxy + Forgified Fabric API): far view distance, alternative to Distant Horizons. Pick ONE. Turn on all three or none.'
+skip={'DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar','Incendium_1.21.x_v5.4.4.jar','Nullscape_1.21.x_v1.2.14.jar'}
+opt={}
+voxy='Voxy: see much farther. Needs a strong PC.'
 def q(s): return json.dumps(s)
 idx=[]
 for x in files+extra:
@@ -39,5 +39,5 @@ open(OUT+'/options.txt','w').write(opts)
 it+=f'\n[[files]]\nfile = "options.txt"\nhash = {q(hashlib.sha256(opts.encode()).hexdigest())}\npreserve = true\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
-open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.20"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.21"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
 print(len(idx),'mod files')

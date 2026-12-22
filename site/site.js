@@ -43,8 +43,8 @@
     const i = +c.dataset.i, o = owner(i);
     if (o) return void ($("told").textContent = `${o} already owns that chunk.`);
     let said;
-    if (paid.has(i)) { said = `Returned for ${fmt(Math.round(paid.get(i) / 2))} spurs, half of what you paid.`; paid.delete(i); }
-    else { const p = next(i); paid.set(i, p); said = `Claimed for ${fmt(p)} spurs${VILLAGE.includes(i) ? ", triple because of the village's loot" : ""}.`; }
+    if (paid.has(i)) { said = `Returned for ${fmt(Math.round(paid.get(i) / 2))} Plex, half of what you paid.`; paid.delete(i); }
+    else { const p = next(i); paid.set(i, p); said = `Claimed for ${fmt(p)} Plex${VILLAGE.includes(i) ? ", triple because of the village's loot" : ""}.`; }
     $("told").textContent = `${said} Your next one costs ${fmt(next(-1))}.`;
     paint();
   });

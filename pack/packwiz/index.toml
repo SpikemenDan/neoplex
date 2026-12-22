@@ -141,11 +141,6 @@ hash = "94477cb9db2bdcd840b909a3b9467f14da25b371f6b639916bb04d46e0b99691"
 metafile = true
 
 [[files]]
-file = "mods/distanthorizons-3-4-1-1-21-1-fabric-neoforge.pw.toml"
-hash = "a970d0e6f01b6aabaefcc67af5f0fc7753894e5afebe9b026f46c3ccb44128fe"
-metafile = true
-
-[[files]]
 file = "mods/dragonlib-3-1-0-beta-3-mc1-21-1-neoforge.pw.toml"
 hash = "11979ff52dead0eb30532dd9e6244fddaab07b3effaf5daa27d996c070b00d33"
 metafile = true
@@ -187,7 +182,7 @@ metafile = true
 
 [[files]]
 file = "mods/forgified-fabric-api-0-116-15-2-3-6-1-21-1.pw.toml"
-hash = "b6268cf6b3b6f8b61978935b14d9862b7c97e9e5ffdfdbed537844b181ef1b9c"
+hash = "d1ad2d44471fe130b5c2515671130c8dcf9d9a43e36bee1a5c7d2cdb29035080"
 metafile = true
 
 [[files]]
@@ -332,7 +327,7 @@ metafile = true
 
 [[files]]
 file = "mods/roxy-1-21-1-neoforge-0-4-2-1.pw.toml"
-hash = "0f9300aa238fa2bf12d17892223cac147facd36b3cb4438be678c52bfcf58a26"
+hash = "c139b65ab2949662abcf18b91f32d11f369c0fcd4772b329663b3ab88f3337f7"
 metafile = true
 
 [[files]]
@@ -407,7 +402,7 @@ metafile = true
 
 [[files]]
 file = "mods/voxy-0-2-16-beta-1-21-11.pw.toml"
-hash = "4c769c32baf7a574e70c3002af386b4b259316d7c15fea5886a3ce07fb743db2"
+hash = "72ede65c12b38aaf525679a46df45fd3cb82b7cd3e5c4b5cf4329a0d11a5728f"
 metafile = true
 
 [[files]]

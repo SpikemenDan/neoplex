@@ -1,4 +1,4 @@
-# CurseForge-Only Mods (v0.1.19)
+# CurseForge-Only Mods (v0.1.20)
 
 These four mods aren't on Modrinth. The auto-update pack downloads them straight from CurseForge's servers, and the private zips already include them, so nobody needs to add them by hand.
 
