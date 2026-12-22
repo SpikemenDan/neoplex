@@ -3,6 +3,7 @@
 The current pack is v0.1.20 (player set: 88 jars, including Essential, Villager Recruits and Vista; the server zip lives in the Claude project).
 
 * `packwiz/`: the auto-updating player pack. Players' launchers read `packwiz/pack.toml` from this public repo on every Play.
+* `packwiz/config/`: first-run defaults for new installs only (preserve = true): the Split the Atom visuals prompt is marked as seen, and Vista's Iris and Veil warning screens are off.
 * `packwiz-gen.py`: the script that wrote `packwiz/` from the tested player jars (needs the unpacked player zip and its Modrinth lookup; see the top of the file).
 * `Test-Log-and-Mod-List.txt`: every test boot and the exact jar list per version.
 * `CurseForge-Only-Mods.md`: jars that aren't on Modrinth.

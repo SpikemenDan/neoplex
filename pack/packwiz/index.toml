@@ -161,6 +161,11 @@ hash = "1cff8cf2a01b3918fc13bd9f9deb151eb92add77d235e538b45408024e646142"
 metafile = true
 
 [[files]]
+file = "mods/etched-5-1-0.pw.toml"
+hash = "d9ef882c167840c2e6811ad53f88fc5c77867944811d3c7e330b945b9ee3413d"
+metafile = true
+
+[[files]]
 file = "mods/farmersdelight-1-21-1-1-3-4.pw.toml"
 hash = "58505379c6e295a391d80a05f3d8826d44477e43857371e7725bd95ff487371f"
 metafile = true
@@ -186,6 +191,11 @@ hash = "d1ad2d44471fe130b5c2515671130c8dcf9d9a43e36bee1a5c7d2cdb29035080"
 metafile = true
 
 [[files]]
+file = "mods/fzzy-config-0-7-7-fix1-1-21-neoforge.pw.toml"
+hash = "4dd4833bad74ad7694698762ea1bdc2a16ad5c1175fbd6e690a5005faf210246"
+metafile = true
+
+[[files]]
 file = "mods/geckolib-neoforge-1-21-1-4-9-6.pw.toml"
 hash = "7a3aae90d70b5f13b3b13d477c8b7b97b23687b6354a17461bde0b1ffeb38887"
 metafile = true
@@ -198,6 +208,11 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast-neoforge-1-6-15-1-21-1.pw.toml"
 hash = "f009a4267f491520e60a0e912d6a0bc1c8012b8c8440d46e5cb4e4b971f82b86"
+metafile = true
+
+[[files]]
+file = "mods/immersive-paintings-neoforge-1-21-1-0-8-2.pw.toml"
+hash = "d1585e6c35739463358568fcf8da8b12f50ebb605f5e1058793e449b9c3dcc1e"
 metafile = true
 
 [[files]]
@@ -218,6 +233,11 @@ metafile = true
 [[files]]
 file = "mods/jei-1-21-1-neoforge-19-76-1-484.pw.toml"
 hash = "2c922cdc5fafa6bbb685392dab2f3930cd82e170dc028aa0e997b0f218bd277e"
+metafile = true
+
+[[files]]
+file = "mods/kotlinforforge-5-13-0-all.pw.toml"
+hash = "8181fa2bf0680b161f4639a1c49aa7bffeeecce9fcc86e0eb95afc3230538baf"
 metafile = true
 
 [[files]]
@@ -421,6 +441,11 @@ hash = "1df4760a99f3b36724d736cc060231694b042e5acb71be73a3fec62c46514137"
 metafile = true
 
 [[files]]
+file = "mods/xercapaint-neoforge-1-21-1-3-0-0.pw.toml"
+hash = "5bb30f4e4ca1bb814de0e5c215cb138b39b59dcb7163055efdb014616d6f4d67"
+metafile = true
+
+[[files]]
 file = "mods/yungsapi-1-21-1-neoforge-5-1-9.pw.toml"
 hash = "96a6e5e5c2fda91db45cb04c6b07c7426ad965844bbb303a70f68c9f17129661"
 metafile = true
@@ -438,4 +463,14 @@ metafile = true
 [[files]]
 file = "options.txt"
 hash = "4763aed4543964ea91fdbbbcde3c5957487c441273839aff62c492909133a64c"
+preserve = true
+
+[[files]]
+file = "config/sta-visuals-prompt-seen"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+preserve = true
+
+[[files]]
+file = "config/vista-client.toml"
+hash = "656e3376e07ec64ec72f7bbbc0f646b131fcde00a9b9bafd2cf8c514861122f0"
 preserve = true
