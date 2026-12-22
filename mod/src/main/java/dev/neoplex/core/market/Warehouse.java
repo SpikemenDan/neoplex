@@ -160,6 +160,7 @@ public final class Warehouse {
     public static boolean tradable(ItemStack s) {
         if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged() || !s.getComponentsPatch().isEmpty()) return false;
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
+        if (dev.neoplex.core.DisabledItems.disabled(s)) return false;
         String id = PriceBook.id(s);
         return !NumismaticsEconomy.COINS.containsKey(id);
     }

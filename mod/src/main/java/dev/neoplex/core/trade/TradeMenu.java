@@ -94,7 +94,7 @@ public final class TradeMenu extends AbstractContainerMenu {
         display.setItem(THEIR_VALUE, valueIcon("Their offer", other));
         display.setItem(MY_ACCEPT, session.accepted[side]
                 ? named(new ItemStack(Items.LIME_WOOL), "You accepted", ChatFormatting.GREEN, "Click to take it back")
-                : named(new ItemStack(Items.RED_WOOL), "Accept trade", ChatFormatting.RED, "Both players must accept", "Any change clears both accepts"));
+                : named(new ItemStack(Items.RED_WOOL), session.isGift() ? "Accept gift" : "Accept trade", ChatFormatting.RED, "Both players must accept", "Any change clears both accepts"));
         display.setItem(THEIR_ACCEPT, session.accepted[other]
                 ? named(new ItemStack(Items.LIME_WOOL), "They accepted", ChatFormatting.GREEN)
                 : named(new ItemStack(Items.RED_WOOL), "They haven't accepted", ChatFormatting.RED));

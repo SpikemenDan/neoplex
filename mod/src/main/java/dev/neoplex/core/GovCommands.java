@@ -81,7 +81,7 @@ public final class GovCommands {
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.TRAIN, Services.ROAD, Services.SERVICE}, b))
                                 .then(argument("from", BlockPosArgument.blockPos()).then(argument("to", BlockPosArgument.blockPos()).executes(GovCommands::serviceAdd))))))
                         .then(literal("rule").then(argument("name", StringArgumentType.word()).then(argument("status", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"protected", "plunderer"}, b))
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"protected", "rogue"}, b))
                                 .then(argument("rule", StringArgumentType.word())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.FREE, Services.PAY, Services.BANNED}, b))
                                         .executes(GovCommands::serviceRule)))))
@@ -222,10 +222,13 @@ public final class GovCommands {
     }
 
     private static int serviceRule(CommandContext<CommandSourceStack> c) {
-        String st = StringArgumentType.getString(c, "status"), rule = StringArgumentType.getString(c, "rule");
-        if (!st.equals("protected") && !st.equals("plunderer")) return say(c, "Status must be protected or plunderer.");
+        String rule = StringArgumentType.getString(c, "rule");
+        String st = StringArgumentType.getString(c, "status");
+        if (st.equals("rogue")) st = "plunderer"; // saved key stays "plunderer"
+        if (!st.equals("protected") && !st.equals("plunderer")) return say(c, "Status must be protected or rogue.");
+        final String key = st;
         if (!rule.equals(Services.FREE) && !rule.equals(Services.PAY) && !rule.equals(Services.BANNED)) return say(c, "Rule must be free, pay or banned.");
-        return serviceEdit(c, t -> t.putString(st, rule));
+        return serviceEdit(c, t -> t.putString(key, rule));
     }
 
     private static int serviceEdit(CommandContext<CommandSourceStack> c, java.util.function.Consumer<net.minecraft.nbt.CompoundTag> edit) {
