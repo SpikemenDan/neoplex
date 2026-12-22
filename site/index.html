@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neoplex</title>
+<meta name="claude:search" content="Website for Neoplex, a private modded Minecraft server with safe zones, Rogue Zones, a player-run government and a real economy. Explains how to join, how the server works, the rules, land prices with a calculator, commands and the full mod list. White and orange, with a map of land chunks you can click to claim.">
+<meta name="description" content="Neoplex is a private modded Minecraft server with safe zones, Rogue Zones, an elected government and a player-run economy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f26b1d">
+<meta property="og:title" content="Neoplex">
+<meta property="og:description" content="A private modded Minecraft server with safe zones, Rogue Zones, an elected government and a player-run economy.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#join">Skip to how to join</a>
+<header>
+  <a class="logo" href="#top"><img src="icon.svg" alt="" width="30" height="30">Neoplex</a>
+  <nav aria-label="Main"><a href="#join">Join</a><a href="#status">Protected or Rogue</a><a href="#rules">Rules</a><a href="#land">Land</a><a href="#money">Money</a><a href="#government">Government</a><a href="#commands">Commands</a><a href="#mods">Mods</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="intro">
+    <h1>Claim land. Get rich. Stay alive.</h1>
+    <p>Neoplex is a private modded Minecraft server with an elected government, a player-run economy and land you have to buy.</p>
+    <p>Everything outside claimed land is a Rogue Zone, where fighting, raiding and looting are allowed.</p>
+    <a class="btn" href="#join">How to join</a>
+  </div>
+  <div class="mapbox">
+    <div id="map" role="group" aria-label="Example land map. Select a chunk to claim it or give it back."></div>
+    <svg class="ship" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 14h16v32H8z" fill="#f26b1d"/><ellipse cx="64" cy="30" rx="50" ry="21" fill="#fff" stroke="#241a15" stroke-width="3"/><path d="M46 11v38M64 9v42M82 11v38" stroke="#f26b1d" stroke-width="5"/></svg>
+    <p id="told" aria-live="polite">Click a chunk to claim it. Your next one costs 180 spurs.</p>
+  </div>
+</div>
+
+<section class="band" id="join">
+  <h2>How to join</h2>
+  <div class="join">
+    <ol class="steps">
+      <li><h3>Get on the whitelist</h3><p>Neoplex is invite-only. Send the host your Minecraft username. You need Minecraft: Java Edition on a Windows PC.</p></li>
+      <li><h3>Sign in to the Minecraft Launcher</h3><p>Install the <a href="https://www.minecraft.net/download">official Minecraft Launcher</a>, open it once and sign in with your Microsoft account.</p></li>
+      <li><h3>Open the Neoplex launcher and press Play</h3><p>It sets up NeoForge and the mods, and later it only downloads what changed. It never asks for your Minecraft or Microsoft login.</p></li>
+      <li><h3>Press Play in the Minecraft Launcher</h3><p>The Neoplex profile is ready there. In the game, go to Multiplayer and add the address the host gave you. Please don't share the address.</p></li>
+    </ol>
+    <aside>
+      <h3>Neoplex launcher</h3>
+      {{LAUNCHER}}
+      <dl><div><dt>Pack</dt><dd>{{VERSION}}</dd></div><div><dt>Minecraft</dt><dd>{{MC}}</dd></div><div><dt>NeoForge</dt><dd>{{NEOFORGE}}</dd></div><div><dt>First download</dt><dd>up to 500 MB</dd></div><div><dt>Memory for the game</dt><dd>6 GB, or 8 GB with shaders or a far-view mod</dd></div></dl>
+      <p>If Windows says "Windows protected your PC", choose More info, then Run anyway. It appears because the launcher isn't code-signed.</p>
+      <p>Optional mods are your choice in the launcher. Leave them off on a weaker PC.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band split" id="status">
+  <h2>Protected or Rogue</h2>
+  <p>Everyone starts as a Rogue. Protection is the paid option, and switching takes 24 hours either way. You can't switch in the middle of a fight.</p>
+  <div class="sides">
+    <article class="p">
+      <h3>Protected</h3>
+      <dl>
+        <dt>Cost</dt><dd>256 to switch</dd>
+        <dt>When you die</dt><dd>You keep your items and pay 64 plus 5% of your bank balance, up to 4,096</dd>
+        <dt>When a Rogue kills you</dt><dd>You keep your items and pay 10% of what they're worth instead. The Rogue gets half and the government gets half</dd>
+        <dt>If you can't pay</dt><dd>The rest becomes debt. Pay it within 24 hours or you become a Rogue</dd>
+        <dt>Land</dt><dd>Normal price, no daily fee</dd>
+        <dt>Voting and government jobs</dt><dd>Yes</dd>
+      </dl>
+    </article>
+    <article class="r">
+      <h3>Rogue</h3>
+      <dl>
+        <dt>Cost</dt><dd>Free</dd>
+        <dt>When you die</dt><dd>You drop everything you carry, coins included, in a body anyone can loot</dd>
+        <dt>When you kill a Protected player</dt><dd>You get half of what they pay, unless they're your teammate</dd>
+        <dt>Your bank</dt><dd>Dying never touches it</dd>
+        <dt>Land</dt><dd>Needs a government land warrant, costs 256 more per chunk, and 32 per chunk every day</dd>
+        <dt>Voting and government jobs</dt><dd>No</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <h2>The rules</h2>
+  <p>The server enforces most of these by itself. Anything it can't judge goes to the Supreme Court, with block and chat logs as evidence.</p>
+  <div class="cols">
+    <div><h3>In safe zones</h3><p>Safe zones are claimed land. The text above your hotbar tells you where you are.</p>
+      <ul><li>Players can't hurt each other, though knockback still works. That covers recruits and pets too.</li><li>Only members can break blocks or use lava, fire or TNT.</li><li>Claimed airships are protected.</li></ul></div>
+    <div><h3>In Rogue Zones</h3><p>Rogue Zones are everywhere else.</p>
+      <ul><li>Fighting, raiding, looting, trapping and blowing up builds are allowed.</li><li>Any airship can be broken, shot down and looted, even a claimed one.</li><li>You get 5 seconds of grace when you leave a safe zone. It ends early if you attack someone.</li></ul></div>
+    <div><h3>Everywhere</h3>
+      <ul><li>Logging out within 15 seconds of being hit by a player counts as dying.</li><li>Every death counts the same, whether it's a player, a mob, lava or a fall.</li><li>A Rogue's body stays until someone empties it, then disappears after 5 minutes.</li><li>All food is made by players. Villagers and traders don't sell it, and Create machines can't cook it. Hoppers can still feed a cooking pot.</li></ul></div>
+  </div>
+</section>
+
+<section class="band hot" id="land">
+  <h2>Land</h2>
+  <div class="land">
+    <div>
+      <p>Claim chunks on the map screen or with <code>/oclaims claim</code>. The government charges for each one, and every chunk you own makes the next one 5% pricier.</p>
+      <ul>
+        <li>Each teammate takes 2% off, up to 30%. In a team, a chunk still belongs to whoever bought it.</li>
+        <li>Villages and temples cost three times as much while they have unopened loot.</li>
+        <li>Giving land back refunds 50%.</li>
+        <li>The Nether and the End need a government warrant, at 1,024 per chunk on top of the price.</li>
+        <li>Strongholds can never be claimed.</li>
+        <li>Crops, mob drops and animal products from your land are taxed 5%, 10% and 5%, billed daily.</li>
+        <li>Name your land with <code>/land name</code>. Players see the name when they walk in.</li>
+      </ul>
+    </div>
+    <form id="calc">
+      <h3>What will my next chunk cost?</h3>
+      <label for="own">Chunks you own <output id="ownv">9</output></label><input type="range" id="own" min="0" max="80" value="9">
+      <label for="mates">Teammates <output id="matesv">3</output></label><input type="range" id="mates" min="0" max="20" value="3">
+      <label class="check"><input type="checkbox" id="loot"> It has unopened loot</label>
+      <label class="check"><input type="checkbox" id="rogue"> I'm a Rogue with a land warrant</label>
+      <p class="price" aria-live="polite"><b id="price">187</b> spurs</p>
+      <p id="note">You'd get 94 back if you returned it.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="money">
+  <h2>Money</h2>
+  <p>Coins are real items: you can carry them, drop them and be robbed of them. Prices are in spurs, the smallest coin. Your balance, coins and debt are always on your sidebar.</p>
+  <div class="cols">
+    <div><h3>The bank</h3><p>Right-click the bank book on its lectern in the government bank to deposit, withdraw or pay debt.</p><p>Cards can go over your balance, up to 1,024 of debt. Debt grows 1% a day, and money in your bank pays it off automatically.</p></div>
+    <div><h3>The government market</h3><p>Right-click the market book at a government counter to buy and sell. Prices follow the warehouse: an empty one pays about twice an item's base value, and a full one pays much less.</p><p>Buying and selling use the same price, except food, which costs 20% more to buy. The market only takes plain, stackable, undamaged items, and never coins or containers.</p></div>
+    <div><h3>Trading and shops</h3><p><code>/trade</code> opens a shared window for items and money. Both players must accept, and any change clears both accepts. If only one side offers something, it's a gift.</p><p>Anyone can run a shop at their own prices.</p></div>
+    <div><h3>ATMs</h3><p>Buy a terminal from the government, put a chest under it and charge others to use it. You can charge up to 3% in a safe zone and 10% in a Rogue Zone.</p><p>Rogue Zone ATMs can be robbed. The owner and the Sheriff are alerted, and the robber gets a bounty.</p></div>
+    <div><h3>The daily bounty</h3><p>One random online player becomes the target each day. Kill them in a Rogue Zone for 512. If they survive 60 minutes online, they earn 256.</p><p>Teammates can't claim each other's bounties.</p></div>
+    <div><h3>Recruits</h3><p>Hire villager soldiers for 8 to 40 sprockets each (a sprocket is 16 spurs). Each costs 1 sprocket an hour, and you can have 20.</p></div>
+  </div>
+</section>
+
+<section class="band" id="government">
+  <h2>Government</h2>
+  <p>Protected players elect every role, and only Protected players can hold one. A minister who becomes a Rogue loses the job.</p>
+  <ul class="roles"><li>President</li><li>Economist</li><li>Treasurer</li><li>Infrastructure Minister</li><li>Sheriff</li><li>Supreme Court <span>3 justices</span></li></ul>
+  <div class="cols">
+    <div><h3>Votes</h3><p>Every number on this page is a starting value. The Economist proposes changes, and Protected players vote on them for 24 hours.</p></div>
+    <div><h3>Jobs</h3><p>Ministers hire employees, who earn 48 per active hour for up to 8 hours a day.</p></div>
+    <div><h3>Services and fines</h3><p>Government trains, roads and buildings are free for Protected players by default, and Rogues pay. The Sheriff and justices can fine players, and unpaid fines become debt.</p></div>
+  </div>
+</section>
+
+<section class="band tint" id="commands">
+  <h2>Commands</h2>
+  <dl class="cmds">
+    <div><dt><code>/pp</code></dt><dd>Your status, bank, coins, debt and zone</dd></div>
+    <div><dt><code>/pp status protected</code></dt><dd>Start a 24-hour switch to Protected. Repeat it to cancel</dd></div>
+    <div><dt><code>/pp status rogue</code></dt><dd>Start a 24-hour switch to Rogue. Repeat it to cancel</dd></div>
+    <div><dt><code>/pp debt pay &lt;amount&gt;</code></dt><dd>Pay off debt</dd></div>
+    <div><dt><code>/trade &lt;player&gt;</code></dt><dd>Trade or give items and money</dd></div>
+    <div><dt><code>/price</code></dt><dd>Price, stock and base value of the item in your hand</dd></div>
+    <div><dt><code>/economy</code></dt><dd>Market overview</dd></div>
+    <div><dt><code>/chart</code></dt><dd>Price chart of the item in your hand</dd></div>
+    <div><dt><code>/land price</code></dt><dd>Price of the chunk you're standing in</dd></div>
+    <div><dt><code>/land name &lt;name&gt;</code></dt><dd>Name your land</dd></div>
+    <div><dt><code>/land section &lt;name&gt;</code></dt><dd>Give this chunk its own name</dd></div>
+    <div><dt><code>/oclaims claim</code></dt><dd>Claim the chunk you're standing in</dd></div>
+    <div><dt><code>/bounty</code></dt><dd>Today's bounty</dd></div>
+    <div><dt><code>/gov</code></dt><dd>Who holds which role</dd></div>
+    <div><dt><code>/gov tax</code></dt><dd>Your farm tax so far today</dd></div>
+    <div><dt><code>/gov index</code></dt><dd>The price index</dd></div>
+    <div><dt><code>/handle</code></dt><dd>Open proposals</dd></div>
+    <div><dt><code>/handle vote &lt;id&gt; yes|no</code></dt><dd>Vote on a proposal (Protected only)</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="mods">
+  <h2>The {{COUNT}} mods in the pack</h2>
+  <p>The launcher installs these for you, and you choose the optional ones. The server also adds redesigned dungeons, temples, mineshafts and caves from YUNG's mods, and Neoplex Core, our own mod that runs the rules above.</p>
+  <label class="find" for="q">Find a mod <input type="search" id="q" placeholder="airship, food, map" autocomplete="off"></label>
+  <p id="none" hidden>No mod matches that.</p>
+  <div class="mods">
+{{MODS}}
+  </div>
+  <p class="libs"><b>Libraries the other mods need:</b> {{LIBS}}.</p>
+</section>
+</main>
+
+<footer>
+  <p><b>Neoplex</b> is a private, fan-run server. It is not an official Minecraft product, and it is not approved by or associated with Mojang or Microsoft.</p>
+  <p>Mods belong to their authors and download from their official pages.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
