@@ -1,0 +1,12 @@
+name = "ubesdelight-neoforge-1.21.1-0.4.16"
+filename = "ubesdelight-neoforge-1.21.1-0.4.16.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/PYjpoAys/versions/t5FZh6iF/ubesdelight-neoforge-1.21.1-0.4.16.jar"
+hash-format = "sha1"
+hash = "5a4e4eb06e99bee287aa45ede0db1cc4ab7fab24"
+
+[update.modrinth]
+mod-id = "PYjpoAys"
+version = "t5FZh6iF"

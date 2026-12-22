@@ -1,12 +1,12 @@
-name = "Plunder & Protect"
+name = "Neoplex"
 author = "SpikemenDan"
-version = "0.1.19"
+version = "0.1.20"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "6b8efdcf444098a6bbf587ba2d2d02fcd6df6ea343150e7d84739ccdf6645e84"
+hash = "03f3924d3b6645c753f7e301f5aa2c75fb69aa5bd3506bfbb00317dd2a51e62a"
 
 [versions]
 minecraft = "1.21.1"

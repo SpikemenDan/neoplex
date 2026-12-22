@@ -1,6 +1,6 @@
 # Neoplex
 
-Everything for the Plunder & Protect Minecraft server (NeoForge 21.1.268, Minecraft 1.21.1).
+Everything for the Neoplex Minecraft server (NeoForge 21.1.268, Minecraft 1.21.1).
 
 | Folder | What's in it |
 |---|---|
@@ -10,13 +10,11 @@ Everything for the Plunder & Protect Minecraft server (NeoForge 21.1.268, Minecr
 
 ## Joining the Server (Players)
 
-The player modpack updates itself. Ask the host for `Plunder-Protect-Prism-Instance.zip`, then:
+Players use the normal Minecraft Launcher. The **Neoplex Launcher** (in progress, `launcher/`) installs NeoForge and every mod into its own Neoplex folder, keeps them up to date, and then opens the Minecraft Launcher. It reads the same pack list in `pack/packwiz/`.
 
-1. Install [Prism Launcher](https://prismlauncher.org) and sign in with your Microsoft account.
-2. Add Instance > Import, and pick the zip.
-3. Press Launch. The updater downloads every mod the first time (about 280 MB) and asks whether you want Distant Horizons or the Voxy set (one or the other, never both). After that it only downloads what changed.
+Until it's ready, ask the host for the player zip and follow its README (NeoForge installer, a separate game folder, then copy the mods). Prism Launcher users can import `Neoplex-Prism-Instance.zip` instead, which updates itself on every launch.
 
-The pack itself is in `pack/packwiz/`. It contains no jar files, only links to each mod's official download.
+The pack in `pack/packwiz/` contains no jar files, only links to each mod's official download.
 
 ## For Developers
 
