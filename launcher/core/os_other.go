@@ -95,3 +95,12 @@ func totalMemoryMB() int {
 // SingleInstance is only needed on Windows; macOS already brings the open
 // copy forward.
 func SingleInstance() bool { return true }
+
+// ReducedMotion reports whether the player turned on Reduce Motion on a Mac.
+func ReducedMotion() bool {
+	if runtime.GOOS != "darwin" {
+		return false
+	}
+	out, err := exec.Command("defaults", "read", "com.apple.universalaccess", "reduceMotion").Output()
+	return err == nil && strings.TrimSpace(string(out)) == "1"
+}

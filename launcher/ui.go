@@ -75,6 +75,7 @@ type ui struct {
 	openMC     widget.Clickable
 	pencil     *widget.Icon
 	links      []*link
+	whimsy     *whimsy
 }
 
 func newUI(l *launcher) *ui {
@@ -101,7 +102,7 @@ func newUI(l *launcher) *ui {
 	if err != nil {
 		panic(err)
 	}
-	return &ui{l: l, th: th, pencil: pencil, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
+	return &ui{l: l, th: th, whimsy: newWhimsy(core.ReducedMotion()), pencil: pencil, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
 		links: []*link{
 			{label: "Open folder", target: l.core.GameDir},
 			{label: "Log", target: l.core.LogPath},
@@ -136,6 +137,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 	}
 	u.handle(gtx, u.snapshot())
 	v := u.snapshot()
+	u.whimsy.tick(gtx, v.phase)
 	paint.Fill(gtx.Ops, white)
 	return layout.Flex{}.Layout(gtx,
 		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
@@ -163,9 +165,11 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 	img := layout.FPt(u.photo.Size())
 	scale := max(float32(size.X)/img.X, float32(size.Y)/img.Y)
 	off := layout.FPt(size).Sub(img.Mul(scale)).Mul(0.5)
-	defer op.Affine(f32.AffineId().Scale(f32.Point{}, f32.Pt(scale, scale)).Offset(off)).Push(gtx.Ops).Pop()
+	t := op.Affine(f32.AffineId().Scale(f32.Point{}, f32.Pt(scale, scale)).Offset(off)).Push(gtx.Ops)
 	u.photo.Add(gtx.Ops)
 	paint.PaintOp{}.Add(gtx.Ops)
+	t.Pop()
+	u.whimsy.overlay(gtx, size)
 	return layout.Dimensions{Size: size}
 }
 
@@ -266,7 +270,8 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 			body = v.note
 		}
 	case working:
-		title = v.progress.Step
+		title, body = v.progress.Step, u.whimsy.errand(gtx.Now)
+		gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(time.Second)})
 	case ready:
 		title, label = "Press Play in the Minecraft Launcher", "Open Minecraft Launcher"
 		body = "Choose the Neoplex profile if it isn't selected."
@@ -298,7 +303,7 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		})
 	}
 	kids := []layout.FlexChild{
-		layout.Rigid(u.text(38, font.Bold, ink, "Neoplex")), gap(14),
+		layout.Rigid(u.title), gap(14),
 		layout.Rigid(u.text(17, font.SemiBold, tone, title)),
 	}
 	if body != "" {

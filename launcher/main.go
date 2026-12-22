@@ -27,8 +27,7 @@ var profileIcon []byte
 type phase int
 
 const (
-	idle   phase = iota
-	asking       // the first install waits for a folder
+	idle phase = iota
 	working
 	ready  // the Minecraft Launcher was opened
 	failed // err is set
@@ -102,6 +101,9 @@ func (l *launcher) run() error {
 		switch e := l.win.Event().(type) {
 		case app.DestroyEvent:
 			return e.Err
+		case app.ConfigEvent:
+			ui.whimsy.focused = e.Config.Focused
+			l.win.Invalidate()
 		case app.FrameEvent:
 			gtx := app.NewContext(&ops, e)
 			ui.layout(gtx)

@@ -117,3 +117,11 @@ func SingleInstance() bool {
 	_, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("NeoplexLauncher"))
 	return err != windows.ERROR_ALREADY_EXISTS
 }
+
+// ReducedMotion reports whether the player turned animations off in Windows.
+func ReducedMotion() bool {
+	const spiGetClientAreaAnimation = 0x1042
+	on := int32(1)
+	r, _, _ := windows.NewLazySystemDLL("user32.dll").NewProc("SystemParametersInfoW").Call(spiGetClientAreaAnimation, 0, uintptr(unsafe.Pointer(&on)), 0)
+	return r != 0 && on == 0
+}

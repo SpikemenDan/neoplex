@@ -60,6 +60,7 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 - Test: `go test ./...`. `NEOPLEX_LIVE=1 go test ./core -run Live -v` installs the real pack into a temporary folder.
 - Try an unpublished pack: set `NEOPLEX_PACK_URL` to another branch's `pack.toml` before starting the app.
 - Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release. Players see "Get launcher x.y.z" in the app. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
+- Splash text and the lines shown while installing are lists at the top of `whimsy.go`. Animations rest while another window is in use, and stay off if the player turned them off in Windows or macOS.
 - Icon: `python3 assets/icon.py`. `assets/village.jpg` is a screenshot taken in the pack.
 
 ### What the Pack Must Keep
