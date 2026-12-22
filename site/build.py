@@ -6,9 +6,9 @@ descriptions are in mods.json; a mod that isn't there yet is listed under "New i
 import argparse, html, json, re, shutil, tomllib
 from pathlib import Path
 
-# Set this once the first release is out (empty shows "coming soon"):
-# https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe
-LAUNCHER_URL = ""
+# Download links. Set each one once that release is out; empty shows "coming soon".
+# Windows: https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe
+DOWNLOADS = {"WINDOWS": ("Windows", ""), "MAC": ("Mac", "")}
 
 HERE = Path(__file__).parent
 ap = argparse.ArgumentParser()
@@ -40,12 +40,12 @@ for kind, mods in groups.items():
     items = "".join(f'<li>{l}{" <em>optional</em>" if o else ""}{f"<span>{esc(d)}</span>" if d else ""}</li>' for _, l, d, o in mods)
     out.append(f"<section><h3>{esc(kind)}</h3><ul>{items}</ul></section>")
 
-launcher = (f'<a class="btn" href="{esc(LAUNCHER_URL)}">Download the launcher</a>' if LAUNCHER_URL
-            else '<p class="soon">The launcher download is coming soon.</p>')
+buttons = {k: f'<a class="btn" href="{esc(url)}">Download for {os}</a>' if url else f'<p class="soon">The {os} download is coming soon.</p>'
+           for k, (os, url) in DOWNLOADS.items()}
 count = sum(map(len, groups.values())) + len(libs)
 page = (HERE / "index.html").read_text()
 for k, v in {"MODS": "\n".join(out), "LIBS": ", ".join(l for _, l, _, _ in libs), "COUNT": str(count), "VERSION": esc(pack["version"]),
-             "MC": esc(pack["versions"]["minecraft"]), "NEOFORGE": esc(pack["versions"]["neoforge"]), "LAUNCHER": launcher}.items():
+             "MC": esc(pack["versions"]["minecraft"]), "NEOFORGE": esc(pack["versions"]["neoforge"]), **buttons}.items():
     page = page.replace("{{" + k + "}}", v)
 assert "{{" not in page, "unfilled placeholder"
 
