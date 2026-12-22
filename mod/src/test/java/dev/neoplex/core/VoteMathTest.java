@@ -29,4 +29,13 @@ class VoteMathTest {
         assertEquals(0.95, VoteMath.nextPayFactor(1.0, 50, 0.05), 1e-9);
         assertEquals(1.02, VoteMath.nextPayFactor(1.0, 102, 0.05), 1e-9);
     }
+
+    @org.junit.jupiter.api.Test
+    void configurableMajority() {
+        assertEquals(1, VoteMath.result(3, 2, 1, -1, 0.5));   // 60% beats a simple majority
+        assertEquals(0, VoteMath.result(3, 2, 1, -1, 0.66));  // but not two thirds
+        assertEquals(1, VoteMath.result(2, 1, 1, -1, 0.66));  // 66.7% does
+        assertEquals(1, VoteMath.result(1, 1, 1, 1, 0.5));    // tie: the President decides
+        assertEquals(-1, VoteMath.result(0, 0, 0, -1, 0.5));  // nobody voted
+    }
 }

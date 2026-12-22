@@ -210,7 +210,7 @@ public final class Policy {
         String s = t.getString("setting"), v = t.getString("value");
         if (s.equalsIgnoreCase(STOP)) return "stop buying " + v;
         if (s.equalsIgnoreCase(RESUME)) return "buy " + v + " again";
-        if (s.equalsIgnoreCase(PRINT)) return "print " + v + " spurs into the treasury";
+        if (s.equalsIgnoreCase(PRINT)) return "print " + v + " " + Config.CURRENCY_NAME.get() + " into the treasury";
         if (isTarget(s)) {
             String[] p = v.trim().split("\\s+");
             return "set the target " + (s.equalsIgnoreCase(TARGET_PRICE) ? "price" : "supply") + " of " + p[0] + " from " + t.getString("old") + " to " + p[1];

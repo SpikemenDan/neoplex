@@ -1,5 +1,7 @@
 package dev.neoplex.core;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.BlockPos;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
@@ -49,7 +51,10 @@ public final class GovCommands {
         StringBuilder b = new StringBuilder("Standard offenses:");
         for (String o : list) {
             int i = o.indexOf('=');
-            b.append("\n ").append(i > 0 ? o.substring(0, i).trim() + ": " + Economies.fmt(parseLong(o.substring(i + 1))) : o);
+            if (i <= 0) { b.append("\n ").append(o); continue; }
+            String[] fine = o.substring(i + 1).split("\\|", 2);
+            b.append("\n ").append(o.substring(0, i).trim()).append(": ").append(Economies.fmt(parseLong(fine[0])))
+                    .append(fine.length > 1 ? ", and " + fine[1].trim() : "");
         }
         return b.toString();
     }
@@ -65,7 +70,18 @@ public final class GovCommands {
         for (String o : Config.OFFENSES.get()) {
             int i = o.indexOf('=');
             if (i <= 0 || !o.substring(0, i).trim().equalsIgnoreCase(want)) continue;
-            return fineWith(c, g, parseLong(o.substring(i + 1)), o.substring(0, i).trim());
+            String name = o.substring(0, i).trim();
+            String[] fine = o.substring(i + 1).split("\\|", 2);
+            PPData d = PPData.get(c.getSource().getServer());
+            CompoundTag conv = d.extra.getCompound("convictions");
+            String key = g.getId() + "|" + name.toLowerCase(java.util.Locale.ROOT);
+            int before = conv.getInt(key);
+            long amount = Math.round(parseLong(fine[0]) * Math.pow(Config.REPEAT_OFFENSE_MULTIPLIER.get(), before));
+            conv.putInt(key, before + 1);
+            d.extra.put("convictions", conv);
+            d.setDirty();
+            String why = name + (before > 0 ? " (repeat offense #" + (before + 1) + ")" : "") + (fine.length > 1 ? "; must also " + fine[1].trim() : "");
+            return fineWith(c, g, amount, why);
         }
         return say(c, "No standard offense called " + want + ". See /gov offenses.");
     }
@@ -120,7 +136,7 @@ public final class GovCommands {
                                         "President " + c.getSource().getTextName()))))))
                 .then(literal("tax").executes(c -> {
                     var p = c.getSource().getPlayerOrException();
-                    return say(c, String.format(java.util.Locale.ROOT, "Farm tax so far today: %.2f spurs. Billed once a day; crops and animal products %.0f%%, mob drops %.0f%% of base value.",
+                    return say(c, String.format(java.util.Locale.ROOT, "Farm tax so far today: %.2f " + Config.CURRENCY_NAME.get() + ". Billed once a day; crops and animal products %.0f%%, mob drops %.0f%% of base value.",
                             dev.neoplex.core.gov.FarmTax.due(c.getSource().getServer(), p.getUUID()), Config.TAX_CROPS.get() * 100, Config.TAX_MOBS.get() * 100));
                 }))
                 .then(literal("service").requires(perm(Role.Perm.SERVICES))
@@ -239,7 +255,7 @@ public final class GovCommands {
     private static java.util.Set<Role.Perm> parsePerms(String s, StringBuilder bad) {
         java.util.Set<Role.Perm> out = java.util.EnumSet.noneOf(Role.Perm.class);
         if (s.equalsIgnoreCase("none")) return out;
-        for (String x : s.split(",")) {
+        for (String x : s.split("[,+]")) {
             if (x.isBlank()) continue;
             Role.Perm p = Role.Perm.parse(x);
             if (p == null) bad.append(bad.isEmpty() ? "" : ", ").append(x.trim()); else out.add(p);
@@ -364,7 +380,16 @@ public final class GovCommands {
         String name = StringArgumentType.getString(c, "name"), type = StringArgumentType.getString(c, "type");
         if (!type.equals(Services.TRAIN) && !type.equals(Services.ROAD) && !type.equals(Services.SERVICE) && !type.equals(Services.IMPOUND))
             return say(c, "Type must be train, road, service or impound.");
-        var t = Services.create(name, type, c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "from"), BlockPosArgument.getLoadedBlockPos(c, "to"));
+        BlockPos from = BlockPosArgument.getLoadedBlockPos(c, "from"), to = BlockPosArgument.getLoadedBlockPos(c, "to");
+        if (type.equals(Services.IMPOUND)) { // impound lots only on government land, so nobody's dock can be turned into one
+            var lvl = c.getSource().getLevel();
+            for (int x = Math.min(from.getX(), to.getX()); x <= Math.max(from.getX(), to.getX()); x += 16)
+                for (int z = Math.min(from.getZ(), to.getZ()); z <= Math.max(from.getZ(), to.getZ()); z += 16)
+                    if (!dev.neoplex.core.opac.Opac.isGovernmentLand(lvl, new BlockPos(x, from.getY(), z)))
+                        return say(c, "An impound lot has to be entirely on government land.");
+            if (!dev.neoplex.core.opac.Opac.isGovernmentLand(lvl, to)) return say(c, "An impound lot has to be entirely on government land.");
+        }
+        var t = Services.create(name, type, c.getSource().getLevel(), from, to);
         PPData d = PPData.get(c.getSource().getServer());
         d.services.put(name, t);
         d.setDirty();
@@ -401,7 +426,7 @@ public final class GovCommands {
     private static int settings(CommandContext<CommandSourceStack> c) {
         StringBuilder b = new StringBuilder("Settings the Economist can propose:");
         Policy.settings().forEach((k, v) -> b.append(' ').append(k).append('=').append(v.get()).append(','));
-        b.append(" plus stopBuying <item>, resumeBuying <item>, printMoney <amount>, targetPrice <item> <spurs|auto>, targetSupply <item> <amount|auto>.");
+        b.append(" plus stopBuying <item>, resumeBuying <item>, printMoney <amount>, targetPrice <item> <price|auto>, targetSupply <item> <amount|auto>.");
         return say(c, b.toString());
     }
 

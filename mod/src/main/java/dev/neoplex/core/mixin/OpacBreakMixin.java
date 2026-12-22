@@ -1,5 +1,12 @@
 package dev.neoplex.core.mixin;
 
+import dev.neoplex.core.gov.Government;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
 import dev.neoplex.core.gov.Law;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,17 +19,34 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A Sheriff with a break warrant on the land's owner can mine there despite Open Parties and Claims' protection. */
+/** Exceptions to Open Parties and Claims protection: a Sheriff with a break warrant, and government staff on government land. */
 @Pseudo
 @Mixin(targets = "xaero.pac.common.event.CommonEvents", remap = false)
 public abstract class OpacBreakMixin {
     @Inject(method = "onLeftClickBlock", at = @At("HEAD"), cancellable = true, require = 0)
     private void neoplex$warrantMine(Level level, BlockPos pos, Player player, CallbackInfoReturnable<Boolean> cir) {
-        if (player instanceof ServerPlayer p && Law.mayBreak(p, pos)) cir.setReturnValue(false);
+        if (player instanceof ServerPlayer p && (Law.mayBreak(p, pos) || Government.worksOnGovLand(p, pos))) cir.setReturnValue(false);
     }
 
     @Inject(method = "onDestroyBlock", at = @At("HEAD"), cancellable = true, require = 0)
     private void neoplex$warrantBreak(LevelAccessor level, BlockPos pos, Player player, CallbackInfoReturnable<Boolean> cir) {
+        if (player instanceof ServerPlayer p && Government.worksOnGovLand(p, pos)) { cir.setReturnValue(false); return; }
         if (player instanceof ServerPlayer p && Law.mayBreak(p, pos)) { Law.logBreak(p, pos); cir.setReturnValue(false); }
+    }
+
+    @Inject(method = "onRightClickBlock", at = @At("HEAD"), cancellable = true, require = 0)
+    private void neoplex$govUse(Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<Boolean> cir) {
+        if (player instanceof ServerPlayer p && (Government.worksOnGovLand(p, pos) || Government.worksOnGovLand(p, pos.relative(hit.getDirection()))))
+            cir.setReturnValue(false);
+    }
+
+    @Inject(method = "onItemRightClick", at = @At("HEAD"), cancellable = true, require = 0)
+    private void neoplex$govItem(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (player instanceof ServerPlayer p && pos != null && Government.worksOnGovLand(p, pos)) cir.setReturnValue(false);
+    }
+
+    @Inject(method = "onEntityPlaceBlock", at = @At("HEAD"), cancellable = true, require = 0)
+    private void neoplex$govPlace(LevelAccessor level, BlockPos pos, Entity entity, BlockState placed, BlockState replaced, CallbackInfoReturnable<Boolean> cir) {
+        if (entity instanceof ServerPlayer p && Government.worksOnGovLand(p, pos)) cir.setReturnValue(false);
     }
 }

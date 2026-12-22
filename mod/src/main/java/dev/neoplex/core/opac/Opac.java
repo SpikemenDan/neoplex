@@ -26,6 +26,11 @@ public final class Opac {
         return owner(level, pos) != null;
     }
 
+    /** True on government land (Open Parties and Claims server claims). */
+    public static boolean isGovernmentLand(ServerLevel level, BlockPos pos) {
+        return xaero.pac.common.server.player.config.PlayerConfig.SERVER_CLAIM_UUID.equals(owner(level, pos));
+    }
+
     public static boolean sameParty(MinecraftServer server, UUID a, UUID b) {
         if (a.equals(b)) return true;
         IServerPartyAPI party = api(server).getPartyManager().getPartyByMember(a);

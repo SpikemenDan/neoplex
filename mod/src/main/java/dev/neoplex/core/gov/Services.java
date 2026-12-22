@@ -39,7 +39,6 @@ public final class Services {
     private static final Map<UUID, Set<String>> INSIDE = new HashMap<>();
     private static final Map<UUID, Set<String>> RIDING = new HashMap<>();
     private static final Map<UUID, Vec3> LAST_OUTSIDE = new HashMap<>();
-    private static final Map<String, Long> PASSES = new HashMap<>(); // uuid|area -> expiry millis
 
     public static CompoundTag create(String name, String type, ServerLevel level, BlockPos a, BlockPos b) {
         CompoundTag t = new CompoundTag();
@@ -119,9 +118,13 @@ public final class Services {
                     case ROAD -> {
                         if (rule.equals(FREE)) break;
                         String key = id + "|" + name;
-                        if (PASSES.getOrDefault(key, 0L) > now) break;
+                        CompoundTag passes = d.extra.getCompound("roadPasses"); // saved, so a restart doesn't charge again
+                        if (passes.getLong(key) > now) break;
                         if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
-                            PASSES.put(key, now + Config.ROAD_PASS_MINUTES.get() * 60_000L);
+                            passes.putLong(key, now + Config.ROAD_PASS_MINUTES.get() * 60_000L);
+                            passes.getAllKeys().removeIf(k -> passes.getLong(k) < now);
+                            d.extra.put("roadPasses", passes);
+                            d.setDirty();
                             p.sendSystemMessage(dev.neoplex.core.Theme.msg("Road pass for " + name + ": " + Economies.fmt(fee) + ", good for "
                                     + Config.ROAD_PASS_MINUTES.get() + " minutes."));
                         } else {

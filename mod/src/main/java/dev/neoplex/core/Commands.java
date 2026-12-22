@@ -72,6 +72,7 @@ public final class Commands {
 
         MarketCommands.register(d, e.getBuildContext());
         GovCommands.register(d);
+        ConfigCommands.register(d);
 
         d.register(literal("economy").executes(c -> {
             dev.neoplex.core.market.EconomyMenu.open(c.getSource().getPlayerOrException());
@@ -109,7 +110,10 @@ public final class Commands {
                     return 1;
                 }))));
 
-        d.register(literal("warrant").executes(c -> say(c, dev.neoplex.core.gov.Law.list(c.getSource().getServer())))
+        java.util.function.Predicate<net.minecraft.commands.CommandSourceStack> lawman = s -> s.hasPermission(2) || (s.getPlayer() != null
+                && (dev.neoplex.core.gov.Government.can(s.getServer(), s.getPlayer().getUUID(), dev.neoplex.core.gov.Role.Perm.COURT)
+                || dev.neoplex.core.gov.Government.can(s.getServer(), s.getPlayer().getUUID(), dev.neoplex.core.gov.Role.Perm.ENFORCE)));
+        d.register(literal("warrant").requires(lawman).executes(c -> say(c, dev.neoplex.core.gov.Law.list(c.getSource().getServer())))
                 .then(literal("list").executes(c -> say(c, dev.neoplex.core.gov.Law.list(c.getSource().getServer()))))
                 .then(literal("issue").requires(s -> s.hasPermission(2) || (s.getPlayer() != null
                                 && dev.neoplex.core.gov.Government.can(s.getServer(), s.getPlayer().getUUID(), dev.neoplex.core.gov.Role.Perm.COURT)))

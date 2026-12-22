@@ -163,6 +163,8 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDLE_LOCKED;
     public static final ModConfigSpec.BooleanValue CLAIM_ONLY_WHERE_STANDING;
     public static final ModConfigSpec.IntValue DECOY_GROUP_SIZE;
+    public static final ModConfigSpec.BooleanValue GOV_LAND_ACCESS;
+    public static final ModConfigSpec.DoubleValue REPEAT_OFFENSE_MULTIPLIER;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -170,8 +172,8 @@ public final class Config {
         b.push("economy");
         ECONOMY_BACKEND = b.comment("auto = Numismatics if installed, otherwise the built-in ledger. Or force: numismatics | ledger")
                 .define("backend", "auto");
-        CURRENCY_NAME = b.comment("Shown in chat after amounts. Placeholder until the currency is named.")
-                .define("currencyName", "spurs");
+        CURRENCY_NAME = b.comment("Currency name shown after amounts (plural). Numismatics coin items keep their own names.")
+                .define("currencyName", "Plex");
         b.pop();
 
         b.push("bank");
@@ -190,7 +192,7 @@ public final class Config {
         ATM_FEE = b.comment("Default fee on ATM deposits and withdrawals, paid to the ATM's owner").defineInRange("atmFee", 0.02, 0.0, 1.0);
         ATM_FEE_MAX = b.comment("Highest fee an owner can set in a Rogue Zone").defineInRange("atmFeeMax", 0.10, 0.0, 1.0);
         ATM_FEE_MAX_SAFE = b.comment("Highest fee an owner can set on claimed land (safe zone)").defineInRange("atmFeeMaxSafe", 0.03, 0.0, 1.0);
-        ATM_FEE_MIN = b.comment("Smallest fee in spurs when the fee isn't 0%").defineInRange("atmFeeMin", 1L, 0L, 1_000_000L);
+        ATM_FEE_MIN = b.comment("Smallest fee in currency units when the fee isn't 0%").defineInRange("atmFeeMin", 1L, 0L, 1_000_000L);
         ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (Rogue Zone ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
         ROBBERY_BOUNTY_SHARE = b.comment("A robber gets a bounty of this share of what the drawer held, paid by the treasury").defineInRange("robberyBountyShare", 0.25, 0.0, 10.0);
         ROBBERY_TAG_SECONDS = b.comment("A robber counts as in a fight for this long (logging out kills them)").defineInRange("robberyTagSeconds", 60, 0, 3600);
@@ -277,7 +279,7 @@ public final class Config {
         EMPTY_PRICE_MULTIPLIER = b.comment("Price of an item when the warehouse holds none, as a multiple of its base value.",
                         "At the target stock the price is the base value; above it the price keeps falling toward zero (no floor).")
                 .defineInRange("emptyPriceMultiplier", 2.0, 1.01, 100.0);
-        TARGET_STOCK_VALUE = b.comment("Target stock of each item: this many spurs' worth of it (so cheap goods need big piles)")
+        TARGET_STOCK_VALUE = b.comment("Target stock of each item: this much money's worth of it (so cheap goods need big piles)")
                 .defineInRange("targetStockValue", 4096.0, 1.0, 1e9);
         TARGET_STOCK_MIN = b.comment("Smallest target stock for any item").defineInRange("targetStockMin", 1.0, 1.0, 1e9);
         TARGET_STOCK_MAX = b.comment("Largest target stock for any item").defineInRange("targetStockMax", 16384.0, 1.0, 1e9);
@@ -417,14 +419,17 @@ public final class Config {
         b.push("court");
         FINES_REVOKE_PROTECTION = b.comment("Unpaid court fines and taxes that become debt start a countdown to becoming a Rogue (paying the debt stops it)").define("finesRevokeProtection", true);
         FINES_GRACE_HOURS = b.comment("Hours to pay an unpaid fine or tax before becoming a Rogue").defineInRange("finesGraceHours", 24, 0, 24 * 14);
-        OFFENSES = b.comment("Standard offenses a justice can charge with /gov charge <player> <offense>: \"Name=fine\"").defineListAllowEmpty("offenses",
-                List.of("Theft=256", "Griefing=512", "Combat logging=128", "Scamming=512", "Trespassing=64", "Assault in a safe zone=256"), () -> "", o -> o instanceof String);
+        OFFENSES = b.comment("Standard offenses a justice can charge with /gov charge <player> <offense>: \"Name=fine\" or \"Name=fine|what else they must do\"")
+                .defineListAllowEmpty("offenses", List.of("Theft=128|return the stolen items", "Griefing=256|repair the damage", "Trap kill in a safe zone=512"),
+                        () -> "", o -> o instanceof String);
+        REPEAT_OFFENSE_MULTIPLIER = b.comment("Each earlier conviction for the same offense multiplies its fine by this (2 = double for a repeat)")
+                .defineInRange("repeatOffenseMultiplier", 2.0, 1.0, 10.0);
         b.pop();
 
         b.push("government_terms");
         ROLE_SEATS = b.comment("Seats per role: \"ROLE=n\" (roles not listed have 1)").defineListAllowEmpty("roleSeats", List.of("JUSTICE=3"), () -> "", o -> o instanceof String);
         HIRING_ROLES = b.comment("Roles that can hire government employees").defineListAllowEmpty("hiringRoles", List.of("PRESIDENT", "MINISTER", "TREASURER", "SHERIFF"), () -> "", o -> o instanceof String);
-        ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=spurs\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
+        ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=amount\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
                 List.of("PRESIDENT=96", "ECONOMIST=72", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
         TERM_DAYS = b.comment("Term length per role in days: \"ROLE=days\"").defineListAllowEmpty("termDays", List.of("JUSTICE=28"), () -> "", o -> o instanceof String);
         TERM_DAYS_DEFAULT = b.comment("Term length for roles not in termDays").defineInRange("termDaysDefault", 14, 1, 365);
@@ -435,12 +440,13 @@ public final class Config {
         b.pop();
 
         b.push("misc_rules");
-        CURRENCY_SINGULAR = b.comment("Currency name for an amount of exactly 1").define("currencySingular", "spur");
+        CURRENCY_SINGULAR = b.comment("Currency name for an amount of exactly 1").define("currencySingular", "Plex");
         BOUNTIES_PER_DAY = b.comment("Daily bounties started per real day").defineInRange("bountiesPerDay", 1, 0, 24);
         ATM_FEE_STEPS = b.comment("ATM fee choices in percent, in order, for sneak-right-clicking an ATM").defineListAllowEmpty("atmFeeSteps", List.of("0", "1", "2", "3", "5", "10"), () -> "", o -> o instanceof String);
         IMPOUND_UNLOCK_MINUTES = b.comment("Minutes an impounded ship stays unlocked after its owner pays").defineInRange("impoundUnlockMinutes", 30, 1, 24 * 60);
         CLAIM_ONLY_WHERE_STANDING = b.comment("Land can only be claimed in the chunk the player stands in (stops map probing and area claims)").define("claimOnlyWhereStanding", true);
         DECOY_GROUP_SIZE = b.comment("Decoy refused chunks come in square groups this wide, like a stronghold's buffer").defineInRange("decoyGroupSize", 3, 1, 9);
+        GOV_LAND_ACCESS = b.comment("Officials and government employees can build and open containers on government land (server claims) without op").define("govLandAccess", true);
         HANDLE_LOCKED = b.comment("Settings /handle votes can't change (admins still can with /ppadmin config)").defineListAllowEmpty("handleLocked",
                 List.of("handleLocked", "currencyName", "currencySingular", "roleSeats", "hiringRoles", "termDays", "termDaysDefault", "firstMonthTermDays", "vacateOnTermEnd", "warrantMaxHours"), () -> "", o -> o instanceof String);
         b.pop();

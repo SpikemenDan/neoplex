@@ -98,7 +98,9 @@ public final class Events {
                     p.displayClientMessage(Component.literal("That's the ATM's cash drawer."), true);
                 } else if (ROBBED.getOrDefault(p.getUUID() + "|" + e.getPos(), 0L) < System.currentTimeMillis()) {
                     ROBBED.put(p.getUUID() + "|" + e.getPos(), System.currentTimeMillis() + 60_000L);
-                    AtmService.robbery(p, level, e.getPos().above(), AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos())));
+                    AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), true);
+                } else {
+                    AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), false); // re-open within a minute: no second alarm
                 }
             }
             return;
@@ -194,6 +196,11 @@ public final class Events {
         d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
         d.setDirty();
         if (p.isAlive()) DeathService.restore(p); // in case a respawn was missed (crash between death and respawn)
+    }
+
+    @SubscribeEvent
+    public static void onContainerClose(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close e) {
+        if (e.getEntity() instanceof ServerPlayer p) AtmService.robberyClosed(p);
     }
 
     @SubscribeEvent
@@ -310,8 +317,10 @@ public final class Events {
             e.setCanceled(true); // government ATMs and anything on claimed land can't be robbed
             return;
         }
-        if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative())
-            AtmService.robbery(p, level, atmPos, AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos.below())));
+        if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()) {
+            long inDrawer = AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos.below()));
+            AtmService.robbery(p, level, atmPos, inDrawer, atm ? 0 : inDrawer); // breaking the drawer spills it all; the terminal alone holds no coins
+        }
         if (atm) { PPData.get(p.getServer()).atms.remove(atmKey); PPData.get(p.getServer()).setDirty(); }
     }
 

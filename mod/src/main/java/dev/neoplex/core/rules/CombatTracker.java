@@ -66,6 +66,7 @@ public final class CombatTracker {
     public static void clear(UUID id) {
         LAST_HIT.remove(id);
         LAST_ATTACK.remove(id);
+        TAGGED_UNTIL.remove(id); // a robber's fight tag ends with their death
     }
 
     private CombatTracker() {}
