@@ -8,7 +8,8 @@ cf={'WI-Zoom-1.6-MC1.21.1-NeoForge.jar':'https://mediafilez.forgecdn.net/files/6
  'cgs-aeronautics-compat-1.1.0.jar':'https://mediafilez.forgecdn.net/files/9410/969/cgs-aeronautics-compat-1.1.0.jar',
  'sta-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10309/927/sta-0.7.1.jar',
  'ruminate-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10248/201/ruminate-0.7.1.jar'}
-extra=[dict(name='Essential_1-5-3_neoforge_1-21-1.jar',sha1='5514529b137ac49aaa4fd10d26192a070f9a6b76',url='https://cdn.modrinth.com/data/k2ZPuTBm/versions/M4P8TCdl/Essential_1-5-3_neoforge_1-21-1.jar',project='k2ZPuTBm',version='M4P8TCdl',path='mods/x'),
+extra=[dict(name='etched-5.1.0.jar',sha1='0cc1f1d0bc5d9af3f9ffbb8ce166f5cc9b59ec89',url='https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar',project='zi3Fnfmc',version='h6eJfwiW',path='mods/x'),
+ dict(name='Essential_1-5-3_neoforge_1-21-1.jar',sha1='5514529b137ac49aaa4fd10d26192a070f9a6b76',url='https://cdn.modrinth.com/data/k2ZPuTBm/versions/M4P8TCdl/Essential_1-5-3_neoforge_1-21-1.jar',project='k2ZPuTBm',version='M4P8TCdl',path='mods/x'),
  dict(name='vista-1.21.1-7.0.0-neoforge.jar',sha1='c7299e0b393256c69189c10756b98970ef0fafe1',url='https://cdn.modrinth.com/data/zuARv1N7/versions/5aCndswx/vista-1.21.1-7.0.0-neoforge.jar',project='zuARv1N7',version='5aCndswx',path='mods/x'),
  dict(name='moonlight-1.21.1-3.9.6-neoforge.jar',sha1='4b60db30bca9e3d032146256ba7553834997ec32',url='https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar',project='twkfQtEc',version='RPo9xKin',path='mods/x'),
  dict(name='recruits-1.21.1-1.15.2.jar',sha1='950b96c29619523c517133f01bc4a7347e9c050b',url='https://cdn.modrinth.com/data/WOg9lm4u/versions/IYZdzeH9/recruits-1.21.1-1.15.2.jar',project='WOg9lm4u',version='IYZdzeH9',path='mods/x')]
@@ -43,5 +44,5 @@ for f,c in {'config/sta-visuals-prompt-seen':'','config/vista-client.toml':'[gen
     it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(c.encode()).hexdigest())}\npreserve = true\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
-open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.22"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.23"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
 print(len(idx),'mod files')

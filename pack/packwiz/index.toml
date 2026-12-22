@@ -161,6 +161,11 @@ hash = "1cff8cf2a01b3918fc13bd9f9deb151eb92add77d235e538b45408024e646142"
 metafile = true
 
 [[files]]
+file = "mods/etched-5-1-0.pw.toml"
+hash = "d9ef882c167840c2e6811ad53f88fc5c77867944811d3c7e330b945b9ee3413d"
+metafile = true
+
+[[files]]
 file = "mods/farmersdelight-1-21-1-1-3-4.pw.toml"
 hash = "58505379c6e295a391d80a05f3d8826d44477e43857371e7725bd95ff487371f"
 metafile = true
