@@ -24,14 +24,20 @@ public final class Payments {
      * debt owed to the treasury.
      */
     public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category) {
+        return chargeWithDebt(server, id, onlineOrNull, amount, category, 0);
+    }
+
+    /** Same, but never takes the last keepInBank from the bank: what can't be covered otherwise becomes debt. */
+    public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category, long keepInBank) {
         Economy eco = Economies.get();
         boolean cashFirst = onlineOrNull != null && PPData.get(server).player(id).cashFirst;
+        long usableBank = Math.max(0, eco.bank(id) - Math.max(0, keepInBank));
         long bank, carried;
         if (cashFirst) {
             carried = eco.takeCarried(onlineOrNull, amount);
-            bank = eco.withdrawBank(id, amount - carried);
+            bank = eco.withdrawBank(id, Math.min(usableBank, amount - carried));
         } else {
-            bank = eco.withdrawBank(id, amount);
+            bank = eco.withdrawBank(id, Math.min(usableBank, amount));
             carried = onlineOrNull != null ? eco.takeCarried(onlineOrNull, amount - bank) : 0;
         }
         Treasury.receive(server, category, bank + carried);

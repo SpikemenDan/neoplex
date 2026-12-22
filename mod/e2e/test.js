@@ -676,18 +676,32 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     const ch = log.slice(c0).join(' | ');
     check('/gov charge uses the standard fine and doubles it for a repeat', /Fined Bob 5 Plex/.test(ch) && /Fined Bob 10 Plex/.test(ch), ch);
     cmd('ppadmin debt Bob 0');
-    c0 = log.length; cmd('ppadmin role create deputy 2 10 20 enforce+court Deputy Sheriff'); await sleep(500);
+    c0 = log.length; cmd('ppadmin role create deputy 2 10 20 enforce+hire Deputy Sheriff'); await sleep(500);
     check('an admin can create a custom role', log.slice(c0).some(l => /Created Deputy Sheriff/.test(l)), log.slice(c0).join(' | '));
     cmd('ppadmin setstatus Bob protected'); await sleep(300);
     cmd('ppadmin role clear Bob'); cmd('ppadmin role set deputy Bob'); await sleep(500);
     m = await run(B, '/warrant list', /warrant/i);
     check('a custom role gets its powers (deputy can see warrants)', m && /warrant/i.test(m) && !/Unknown|incorrect/i.test(m), m);
     m = await run(B, '/gov roles', /Deputy Sheriff/);
-    check('/gov roles lists the custom role with its powers', m && /Deputy Sheriff.*court, enforce/.test(m), m);
+    check('/gov roles lists the custom role with its powers', m && /Deputy Sheriff.*hire, enforce/.test(m), m);
     m = await run(A, '/warrant list', /warrant|Unknown|incorrect/i, 2500);
     check('players without the power can\'t see warrants', !m || !/Active warrants|No active warrants/.test(m), m);
     c0 = log.length; cmd('ppadmin role delete deputy'); await sleep(500);
     check('a custom role can be removed', log.slice(c0).some(l => /Deputy Sheriff was removed/.test(l)), log.slice(c0).join(' | '));
+  }
+
+  // 0.11.1: a death never takes the next protection fee out of the bank
+  { cmd('ppadmin setstatus Alice protected'); cmd('ppadmin debt Alice 0'); await sleep(300);
+    { const bal = await bankOf(A); if (bal > 0) { cmd(`ppadmin debt Alice ${bal}`); await sleep(300); await run(A, `/pp debt pay ${bal}`, /Paid|don't/); } } // empty the bank
+    cmd('ppadmin debt Alice 0'); cmd('ppadmin pay Alice 100'); cmd('clear Alice');
+    cmd('give Alice minecraft:diamond 50'); await sleep(800);
+    if (!A.entity || A.health <= 0) { A.respawn(); await sleep(1500); }
+    A.chatLog.length = 0; cmd('kill Alice');
+    m = await said(A, /Death cost/);
+    await sleep(800); A.respawn && A.respawn(); await sleep(2000);
+    const left = await bankOf(A);
+    check('a death leaves one day of protection fee in the bank and puts the rest in debt', left === 36 && /added to your debt/.test(m || ''), `bank ${left}: ${m}`);
+    cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   }
 
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);

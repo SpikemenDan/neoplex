@@ -288,6 +288,17 @@ public final class AtmService {
                 + (a.owner == null ? "government" : d.player(a.owner).lastName) + " drawer " + value);
         }
         long reward = Math.round(taken * Config.ROBBERY_BOUNTY_SHARE.get());
+        if (reward > 0) { // treasury-paid robbery bounties are limited per robber and per ATM owner each day
+            long day = java.time.LocalDate.now().toEpochDay();
+            net.minecraft.nbt.CompoundTag lim = d.extra.getCompound("robberyBounties");
+            if (lim.getLong("day") != day) { lim = new net.minecraft.nbt.CompoundTag(); lim.putLong("day", day); }
+            String rk = "r" + robber.getUUID(), ok = "o" + (a.owner == null ? "gov" : a.owner.toString());
+            int max = Config.ROBBERY_BOUNTIES_PER_DAY.get();
+            if (lim.getInt(rk) >= max || lim.getInt(ok) >= max) reward = 0;
+            else { lim.putInt(rk, lim.getInt(rk) + 1); lim.putInt(ok, lim.getInt(ok) + 1); }
+            d.extra.put("robberyBounties", lim);
+            d.setDirty();
+        }
         if (reward > 0) {
             d.wanted.merge(robber.getUUID(), reward, Long::sum);
             d.setDirty();

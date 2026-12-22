@@ -308,9 +308,14 @@ public final class Law {
         UUID owner = AeroCompat.shipOwner(level, pos);
         if (owner == null) return NO_OWNER;
         String ship = AeroCompat.shipId(level, pos);
-        if (ship != null) {
+        if (ship != null) { // owner + when it was last seen in the lot; /impound pay only counts ships seen there recently
             CompoundTag imp = d.extra.getCompound("impounded");
-            if (!imp.contains(ship)) { imp.putString(ship, owner.toString()); d.extra.put("impounded", imp); d.setDirty(); }
+            CompoundTag e = new CompoundTag();
+            e.putString("owner", owner.toString());
+            e.putLong("seen", System.currentTimeMillis());
+            imp.put(ship, e);
+            d.extra.put("impounded", imp);
+            d.setDirty();
         }
         return owner;
     }
@@ -338,9 +343,10 @@ public final class Law {
         CompoundTag imp = d.extra.getCompound("impounded"), passes = d.extra.getCompound("impoundPasses");
         long now = System.currentTimeMillis();
         java.util.List<String> mine = new java.util.ArrayList<>();
+        imp.getAllKeys().removeIf(k -> imp.getCompound(k).getLong("seen") < now - 15 * 60_000L); // moved out or long gone
         for (String ship : imp.getAllKeys())
-            if (imp.getString(ship).equals(p.getUUID().toString()) && passes.getLong(ship) <= now) mine.add(ship);
-        if (mine.isEmpty()) return "None of your ships is waiting in an impound lot. If one is, right-click it there first.";
+            if (imp.getCompound(ship).getString("owner").equals(p.getUUID().toString()) && passes.getLong(ship) <= now) mine.add(ship);
+        if (mine.isEmpty()) return "None of your ships was seen in an impound lot in the last 15 minutes. If one is there, right-click it first.";
         long fee = Config.IMPOUND_FEE.get() * mine.size();
         if (!Payments.tryCharge(p.getServer(), p, fee, Treasury.FEES))
             return "You need " + Economies.fmt(fee) + " to pay the impound fee for " + mine.size() + " ship(s).";

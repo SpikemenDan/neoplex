@@ -263,6 +263,12 @@ public final class GovCommands {
         return out;
     }
 
+    /** Court and enforce together let one person issue warrants and carry them out: allowed, but the admin is warned. */
+    private static String bothWarning(java.util.Set<Role.Perm> perms) {
+        return perms.contains(Role.Perm.COURT) && perms.contains(Role.Perm.ENFORCE)
+                ? " Warning: this role has both court and enforce, so one person can issue a warrant and carry it out. Usually keep them on separate roles." : "";
+    }
+
     private static int roleCreate(CommandContext<CommandSourceStack> c) {
         StringBuilder bad = new StringBuilder();
         var perms = parsePerms(StringArgumentType.getString(c, "powers"), bad);
@@ -274,7 +280,7 @@ public final class GovCommands {
         MinecraftServer server = c.getSource().getServer();
         PPData.get(server).setDirty();
         Warehouse.log(server, "[gov] role created: " + name + " (" + Role.keyFor(id) + ") powers " + Role.parse(id).permList());
-        return say(c, "Created " + name + ". Assign it with /ppadmin role set " + Role.keyFor(id).toLowerCase() + " <player>.");
+        return say(c, "Created " + name + ". Assign it with /ppadmin role set " + Role.keyFor(id).toLowerCase() + " <player>." + bothWarning(perms));
     }
 
     private static int roleEdit(CommandContext<CommandSourceStack> c) {
@@ -307,7 +313,7 @@ public final class GovCommands {
         }
         PPData.get(c.getSource().getServer()).setDirty();
         Warehouse.log(c.getSource().getServer(), "[gov] role " + r.name() + " " + f + " set to " + v);
-        return say(c, r.pretty + ": " + f + " set to " + v + ".");
+        return say(c, r.pretty + ": " + f + " set to " + v + "." + bothWarning(r.perms));
     }
 
     private static int roleSet(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
