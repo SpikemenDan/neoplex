@@ -43,7 +43,7 @@ If something seems broken, press **Repair**. It checks every file and reinstalls
 - It only installs into a new or empty folder, or one it set up before. If the player picks a folder with files in it, it makes a new `Neoplex` folder inside.
 - If a file it didn't install is in the way, it keeps that file and adds `.old1` to its name.
 - Changing the Neoplex folder later installs a fresh copy in the new place. Worlds and settings stay in the old folder until the player moves them.
-- The Minecraft folder can be changed too, for players who moved it. The Microsoft Store edition of the Minecraft Launcher only reads the usual place.
+- Players who moved their Minecraft folder can point to it under Change. The Microsoft Store edition of the Minecraft Launcher only reads the usual place.
 
 With no internet, it opens the pack that's already installed.
 

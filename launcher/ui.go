@@ -7,6 +7,7 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
+	"path/filepath"
 	"slices"
 
 	"gioui.org/f32"
@@ -68,6 +69,7 @@ type ui struct {
 	optional   map[string]*widget.Clickable
 	useDir     widget.Clickable
 	gameDir    widget.Clickable
+	change     widget.Clickable
 	mcDir      widget.Clickable
 	links      []*link
 }
@@ -94,7 +96,7 @@ func newUI(l *launcher) *ui {
 	}
 	return &ui{l: l, th: th, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
 		links: []*link{
-			{label: "Game folder", target: l.core.GameDir},
+			{label: "Open folder", target: l.core.GameDir},
 			{label: "Log", target: l.core.LogPath},
 		}}
 }
@@ -167,10 +169,17 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		return
 	}
 	if u.useDir.Clicked(gtx) && !busy {
-		u.l.apply(&picked{exact: true, dir: u.l.core.GameDir()})
-		if u.l.core.Settings.GameDir != "" {
+		if v.installed != "" {
+			u.l.update(func(m *model) { m.phase = idle })
+			return
+		}
+		if u.l.apply(&picked{exact: true, dir: u.l.core.GameDir()}) {
 			u.l.start(false)
 		}
+		return
+	}
+	if u.change.Clicked(gtx) && !busy {
+		u.l.update(func(m *model) { m.phase, m.err, m.note = asking, nil, "" })
 		return
 	}
 	if u.gameDir.Clicked(gtx) && !busy {
@@ -258,7 +267,7 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		}
 	case asking:
 		title = "Where should Neoplex go?"
-		body = "The mods, worlds and settings go in this new folder. Your own mods stay where they are."
+		body = "Mods, worlds and settings go in this folder. Your own mods stay where they are."
 	case working:
 		title = v.progress.Step
 	case ready:
@@ -289,10 +298,17 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 	}
 	kids = append(kids, gap(18))
 	if v.phase == asking {
+		use := "Install here"
+		if v.installed != "" {
+			use = "Keep this folder"
+		}
 		kids = append(kids,
-			layout.Rigid(u.text(15, font.SemiBold, ink, shortPath(u.l.core.GameDir()))), gap(14),
-			full(u.button(&u.useDir, "Install here", orange, white, 22, 14, 18)), gap(10),
-			full(u.button(&u.gameDir, "Choose or make another folder", line, ink, 16, 11, 18)))
+			layout.Rigid(u.text(17, font.SemiBold, ink, shortPath(u.l.core.GameDir()))), gap(14),
+			full(u.button(&u.useDir, use, orange, white, 22, 14, 18)), gap(10),
+			full(u.button(&u.gameDir, "Choose or make another folder", line, ink, 16, 11, 18)), gap(10),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return u.textButton(gtx, &u.mcDir, "My Minecraft folder isn't in the usual place", muted)
+			}))
 	} else if v.phase == working {
 		kids = append(kids,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.bar(gtx, v.progress) }), gap(16),
@@ -309,13 +325,13 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
 
-// shortPath keeps the end of a long path, which is the part that matters.
+// shortPath shows the folder and the one it's in, such as ".minecraft › Neoplex".
 func shortPath(p string) string {
-	const most = 42
-	if r := []rune(p); len(r) > most {
-		return "…" + string(r[len(r)-most:])
+	name, parent := filepath.Base(p), filepath.Base(filepath.Dir(p))
+	if len(parent) <= 1 { // the top of a drive
+		return name
 	}
-	return p
+	return parent + " › " + name
 }
 
 func short(s string) string {
@@ -388,27 +404,20 @@ func (u *ui) settings(gtx layout.Context, v view) layout.Dimensions {
 			}),
 			layout.Rigid(u.step(&u.more, "+", "More memory")),
 		)
-	}), gap(12))
+	}))
 	if v.phase != asking {
-		kids = append(kids, layout.Rigid(u.folder(&u.gameDir, "Neoplex folder", u.l.core.GameDir())), gap(8))
+		kids = append(kids, gap(12), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Rigid(u.text(16, font.SemiBold, ink, "Folder")),
+				layout.Rigid(layout.Spacer{Width: 12}.Layout),
+				layout.Flexed(1, u.text(15, font.Normal, muted, shortPath(u.l.core.GameDir()))),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					semantic.DescriptionOp("Change the folder").Add(gtx.Ops)
+					return u.textButton(gtx, &u.change, "Change", orangeText)
+				}))
+		}))
 	}
-	kids = append(kids, layout.Rigid(u.folder(&u.mcDir, "Minecraft folder", u.l.core.MinecraftDir)))
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
-}
-
-func (u *ui) folder(c *widget.Clickable, name, path string) layout.Widget {
-	return func(gtx layout.Context) layout.Dimensions {
-		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
-			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-					layout.Flexed(1, u.text(16, font.SemiBold, ink, name)),
-					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-						semantic.DescriptionOp("Change the " + name).Add(gtx.Ops)
-						return u.textButton(gtx, c, "Change", orangeText)
-					}))
-			}),
-			layout.Rigid(u.text(14, font.Normal, muted, shortPath(path))))
-	}
 }
 
 func (u *ui) step(c *widget.Clickable, sign, desc string) layout.Widget {

@@ -83,7 +83,7 @@ func main() {
 	c.Log("Neoplex Launcher %s", version)
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed = c.InstalledVersion()
-	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(640)), app.MinSize(unit.Dp(640), unit.Dp(620)))
+	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(640), unit.Dp(560)))
 	go l.checkOnline()
 	go func() {
 		if err := l.run(); err != nil {
@@ -184,8 +184,9 @@ func (l *launcher) choose(minecraft bool) {
 	}()
 }
 
-// apply checks a picked folder and saves it. Nothing is moved or installed yet.
-func (l *launcher) apply(p *picked) {
+// apply checks a picked folder and saves it, and reports whether it was fine.
+// Nothing is moved or installed yet.
+func (l *launcher) apply(p *picked) bool {
 	err := p.err
 	s := &l.core.Settings
 	if err == nil && p.minecraft {
@@ -212,11 +213,11 @@ func (l *launcher) apply(p *picked) {
 			m.phase, m.err = failed, asUserError(err)
 			return
 		}
-		if m.phase != asking || !p.minecraft {
+		if m.installed = l.core.InstalledVersion(); m.installed != "" {
 			m.phase = idle
 		}
-		m.installed = l.core.InstalledVersion()
 	})
+	return err == nil
 }
 
 func (l *launcher) open(target string) {
