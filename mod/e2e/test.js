@@ -607,6 +607,46 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     check(label, sells !== 'no window' && !/bread|pie|cookie|cake|golden_carrot|stew/.test(sells) && sells.length > 0, sells);
   }
 
+  // Warrants: the Sheriff only gets access to someone's things with a justice's warrant
+  cmd('ppadmin setstatus Alice protected'); cmd('ppadmin pay Alice 5000'); cmd('execute in minecraft:overworld run tp Alice 904 -60 904'); await sleep(2500);
+  m = await run(A, '/oclaims claim', /Bought chunk|can't afford|not for sale/, 6000);
+  cmd('setblock 906 -60 906 minecraft:chest'); cmd('item replace block 906 -60 906 container.0 with minecraft:diamond 5');
+  cmd('setblock 906 -60 908 minecraft:oak_planks');
+  cmd('ppadmin setstatus Bob protected'); cmd('ppadmin role set sheriff Bob'); cmd('clear Bob');
+  cmd('execute in minecraft:overworld run tp Bob 905 -60 907'); await sleep(2500);
+  const openChest = async () => {
+    await B.lookAt(new VV(906.5, -59.5, 906.5));
+    return new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new VV(906, -60, 906))).catch(() => {}); setTimeout(() => res(null), 3000); });
+  };
+  let ww = await openChest();
+  check("without a warrant the Sheriff can't open someone's chest", !ww, ww && JSON.stringify(ww.title));
+  if (ww) B.closeWindow(ww);
+  let bar = null; B.once('bossBarCreated', b => { bar = b; });
+  cmd('warrant issue Alice search 2 stolen diamonds'); await sleep(2500);
+  check('a warrant shows a countdown on the Sheriff\'s screen', bar && /Warrant/.test(JSON.stringify(bar.title)) && /search/.test(JSON.stringify(bar.title)), bar && JSON.stringify(bar.title));
+  ww = await openChest();
+  let title = ww && JSON.stringify(ww.title);
+  check('a search warrant lets the Sheriff look inside', ww && /Search: Alice/.test(title) && ww.slots[0] && ww.slots[0].name === 'diamond', title);
+  if (ww) { await B.clickWindow(0, 0, 0).catch(() => {}); await sleep(500); B.closeWindow(ww); await sleep(300); }
+  check('searching takes nothing', !B.inventory.items().some(i => i.name === 'diamond'), B.inventory.items().map(i => i.name).join(','));
+  cmd('warrant issue Alice seize 1 stolen diamonds'); await sleep(800);
+  ww = await openChest();
+  if (ww) { await B.clickWindow(0, 0, 0).catch(() => {}); await sleep(800); B.closeWindow(ww); await sleep(300); }
+  check('a seizure warrant lets the Sheriff take items', B.inventory.items().some(i => i.name === 'diamond' && i.count === 5), B.inventory.items().map(i => i.name + 'x' + i.count).join(','));
+  const plankThere = async () => { const n = log.length; cmd('execute if block 906 -60 908 minecraft:oak_planks run say PLANK_YES'); await sleep(700); return log.slice(n).some(l => /PLANK_YES/.test(l)); };
+  const plank = () => B.blockAt(new VV(906, -60, 908));
+  await B.lookAt(new VV(906.5, -59.5, 908.5)); await Promise.race([B.dig(plank(), true).catch(() => {}), sleep(6000)]); await sleep(800);
+  check("without a break warrant the Sheriff can't break blocks on someone's land", await plankThere(), '');
+  cmd('warrant issue Alice break 1 evidence'); cmd('setblock 906 -60 908 minecraft:air'); await sleep(300); cmd('setblock 906 -60 908 minecraft:oak_planks'); await sleep(1000);
+  B.stopDigging(); await sleep(300); await Promise.race([B.dig(plank(), true).catch(() => {}), sleep(6000)]); await sleep(800);
+  check('a break warrant lets the Sheriff break blocks there', !(await plankThere()), '');
+  cmd('warrant revoke Alice'); await sleep(2500);
+  ww = await openChest();
+  check('revoked warrants stop working', !ww, ww && JSON.stringify(ww.title));
+  if (ww) B.closeWindow(ww);
+  const courtLog = require('fs').existsSync(dir + '/neoplexcore-court.log') ? require('fs').readFileSync(dir + '/neoplexcore-court.log', 'utf8') : '';
+  check('warrants and searches are logged for the court', /issued a warrant on Alice \(search\)/.test(courtLog) && /searched Alice/.test(courtLog) && /seized 5x Diamond/.test(courtLog) && /broke Oak Planks/.test(courtLog), '');
+
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);
   const perf = log.slice(p0).join('\n');
   console.log('PERF ' + perf.replace(/\n/g, ' | '));

@@ -65,6 +65,9 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue LAND_TITLES;
     public static final ModConfigSpec.BooleanValue NO_FOOD_TRADES;
     public static final ModConfigSpec.BooleanValue ROGUE_SHIPS_UNPROTECTED;
+    public static final ModConfigSpec.LongValue IMPOUND_FEE;
+    public static final ModConfigSpec.IntValue WARRANT_DEFAULT_HOURS;
+    public static final ModConfigSpec.IntValue WARRANT_MAX_HOURS;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_PERCENT;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
     public static final ModConfigSpec.BooleanValue HANDMADE_ALLOW_HOPPERS;
@@ -206,6 +209,9 @@ public final class Config {
         WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 1024L, 0L, Long.MAX_VALUE);
         ROGUE_KILL_PERCENT = b.comment("When a Rogue kills a Protected player (not a teammate), the victim pays this percent of what they carry (items at base value, coins at face value) instead of the normal penalty, and the Rogue gets what was paid. 0 = off").defineInRange("rogueKillPercent", 10.0, 0.0, 100.0);
         ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in a Rogue Zone (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
+        IMPOUND_FEE = b.comment("Fee a ship's owner pays to get it out of an impound area (goes to the treasury)").defineInRange("impoundFee", 256L, 0L, 1_000_000L);
+        WARRANT_DEFAULT_HOURS = b.comment("How long a warrant lasts when the justice doesn't say").defineInRange("warrantDefaultHours", 24, 1, 720);
+        WARRANT_MAX_HOURS = b.comment("Longest warrant a justice can issue").defineInRange("warrantMaxHours", 168, 1, 720);
         ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Rogue kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
         NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);

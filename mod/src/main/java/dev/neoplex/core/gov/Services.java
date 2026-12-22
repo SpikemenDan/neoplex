@@ -33,7 +33,7 @@ import java.util.UUID;
  * </ul>
  */
 public final class Services {
-    public static final String TRAIN = "train", ROAD = "road", SERVICE = "service";
+    public static final String TRAIN = "train", ROAD = "road", SERVICE = "service", IMPOUND = "impound";
     public static final String FREE = "free", PAY = "pay", BANNED = "banned";
 
     private static final Map<UUID, Set<String>> INSIDE = new HashMap<>();
@@ -97,6 +97,7 @@ public final class Services {
             Status status = d.player(id).status;
             for (CompoundTag t : d.services.values()) {
                 if (!contains(t, p)) continue;
+                if (IMPOUND.equals(t.getString("type"))) continue; // impound lots charge nothing on entry
                 String name = t.getString("name");
                 now_in.add(name);
                 if (!safe) continue; // fees only apply inside safe zones

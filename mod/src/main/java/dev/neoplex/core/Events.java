@@ -74,6 +74,7 @@ public final class Events {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         var level = p.serverLevel();
         if (HandmadeFood.blocksUse(p, level, e.getPos())) { e.setCanceled(true); return; } // deployers can't cook
+        if (dev.neoplex.core.gov.Law.trySearch(p, e.getPos())) { e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS); return; }
         var state = level.getBlockState(e.getPos());
         if (AtmService.isAtm(state)) {
             e.setCanceled(true);
@@ -214,6 +215,7 @@ public final class Events {
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
         dev.neoplex.core.land.LandNames.forget(p.getUUID());
+        dev.neoplex.core.gov.Law.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
     }
 
@@ -248,6 +250,7 @@ public final class Events {
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
         Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
         Perf.run("Services", () -> dev.neoplex.core.gov.Services.tick(server));
+        Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
         if (server.getTickCount() % 1200 == 0) {
             Perf.run("BankService", () -> BankService.tick(server));
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
