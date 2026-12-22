@@ -57,6 +57,16 @@ public final class ValueSolver {
         return v;
     }
 
+    /** Whether a list of patterns includes an item. Later lines win; a leading '-' takes items back out. */
+    public static boolean listed(List<? extends String> patterns, String id) {
+        boolean in = false;
+        for (String p : patterns) {
+            boolean out = p.startsWith("-");
+            if (glob(out ? p.substring(1) : p, id)) in = !out;
+        }
+        return in;
+    }
+
     /** Matches "namespace:path" against a pattern where '*' stands for any run of characters. */
     public static boolean glob(String pattern, String id) {
         if (!pattern.contains("*")) return pattern.equals(id);
