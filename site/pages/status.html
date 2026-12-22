@@ -5,8 +5,9 @@ banner: town | A walled village under a cliff at sunrise
 lead: Everyone starts as a Rogue. Protection is the paid option, and switching takes 24 hours either way. You can't switch in the middle of a fight.
 ---
 <section class="band ">
+  <div class="switch" role="group" aria-label="Compare" hidden><button type="button" data-show="protected">Protected</button><button type="button" data-show="rogues">Rogue</button></div>
   <div class="sides">
-    <article class="p">
+    <article class="p" id="protected">
       {{img:castle|A red-roofed castle standing over a forest}}
       <h3>Protected</h3>
       <dl>
@@ -18,7 +19,7 @@ lead: Everyone starts as a Rogue. Protection is the paid option, and switching t
         <dt>Voting and Government Jobs</dt><dd>Yes</dd>
       </dl>
     </article>
-    <article class="r">
+    <article class="r" id="rogues">
       {{img:pirate|A black-sailed pirate ship at sunset}}
       <h3>Rogue</h3>
       <dl>
@@ -31,4 +32,5 @@ lead: Everyone starts as a Rogue. Protection is the paid option, and switching t
       </dl>
     </article>
   </div>
+  <a class="jump" href="fees.html"><b>Fines and Fees</b><span>See every charge, including debt and what Rogues pay to travel</span></a>
 </section>

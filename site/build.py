@@ -17,7 +17,7 @@ from pathlib import Path
 # Mac: https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip
 DOWNLOADS = {"WINDOWS": ("Windows", ""), "MAC": ("Mac", "")}
 
-TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods"])]
+TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money", "fees"]), ("Guide", ["commands", "mods"])]
 
 HERE = Path(__file__).parent
 ap = argparse.ArgumentParser()
@@ -47,7 +47,7 @@ out = []
 for kind, mods in groups.items():
     if not mods: continue
     items = "".join(f'<li>{l}{" <em>optional</em>" if o else ""}{f"<span>{esc(d)}</span>" if d else ""}</li>' for _, l, d, o in mods)
-    out.append(f"<section><h3>{esc(kind)}</h3><ul>{items}</ul></section>")
+    out.append(f"<details open><summary><h2>{esc(kind)}</h2><span>{len(mods)}</span></summary><ul>{items}</ul></details>")
 
 buttons = {k: f'<a class="btn" href="{esc(url)}">Download for {os}</a>' if url else f'<p class="soon">The {os} Launcher Is Coming Soon</p>'
            for k, (os, url) in DOWNLOADS.items()}
@@ -99,6 +99,8 @@ for name, (meta, body) in pages.items():
     for k, v in {"NAV": nav, "BODY": body, "TITLE": title, "DESCRIPTION": esc(meta["description"]), **values}.items():
         page = page.replace("{{" + k + "}}", v)
     page = re.sub(r"\{\{img:([\w-]+)\|([^}]*)\}\}", picture, page)
+    if name == "404":  # served at any address, so its links can't be relative
+        page = page.replace("<head>", '<head>\n<base href="/neoplex/">')
     assert "{{" not in page, f"unfilled placeholder in {name}"
     (dist / f"{name}.html").write_text(page)
 for f in ("style.css", "site.js", "icon.svg"): shutil.copy(HERE / f, dist / f)
