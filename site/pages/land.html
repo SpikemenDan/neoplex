@@ -1,9 +1,10 @@
 title: Land
 nav: Land
 description: How buying land works on Neoplex, with a price calculator.
-banner: land | Cottages and wheat fields outside the city walls
+banner: farm | An orange farmhouse behind a pumpkin field
 lead: Claim chunks on the map screen or with <code>/oclaims claim</code>. The government charges for each one, and every chunk you own makes the next one 5% pricier.
 ---
+<dl class="nums"><div><dd>128 Spurs</dd><dt>Your first chunk</dt></div><div><dd>+5%</dd><dt>For every chunk you own</dt></div><div><dd>50% Back</dd><dt>When you return land</dt></div></dl>
 <section class="band ">
   <div class="land">
     <div>
@@ -28,7 +29,7 @@ lead: Claim chunks on the map screen or with <code>/oclaims claim</code>. The go
 <section class="band tint">
   <div class="land mid">
     <form id="calc">
-      <h3>What will my next chunk cost?</h3>
+      <h3>What Will My Next Chunk Cost?</h3>
       <label for="own">Chunks you own <output id="ownv">9</output></label><input type="range" id="own" min="0" max="80" value="9">
       <label for="mates">Teammates <output id="matesv">3</output></label><input type="range" id="mates" min="0" max="20" value="3">
       <label class="check"><input type="checkbox" id="loot"> It has unopened loot</label>
@@ -36,6 +37,6 @@ lead: Claim chunks on the map screen or with <code>/oclaims claim</code>. The go
       <p class="price" aria-live="polite"><b id="price">187</b> spurs</p>
       <p id="note">You'd get 94 back if you returned it.</p>
     </form>
-    {{img:above|The city and the farmland around it from above}}
+    {{img:town|A walled village under a cliff}}
   </div>
 </section>
