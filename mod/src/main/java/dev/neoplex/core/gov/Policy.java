@@ -87,6 +87,7 @@ public final class Policy {
         }
         var v = settings().get(setting);
         if (v == null) return "Unknown setting " + setting + ". Use /handle settings to list them.";
+        if (Config.HANDLE_LOCKED.get().stream().anyMatch(x -> x.trim().equalsIgnoreCase(setting))) return setting + " can't be changed by a vote.";
         try {
             parse(v, value);
             return null;
@@ -259,7 +260,7 @@ public final class Policy {
         ListTag ys = t.getList("yes", Tag.TAG_STRING), ns = t.getList("no", Tag.TAG_STRING);
         int pres = -1;
         for (UUID p : Government.holders(server, Role.PRESIDENT)) pres = contains(ys, p) ? 1 : contains(ns, p) ? 0 : pres;
-        int r = VoteMath.result(ys.size(), ns.size(), t.getInt("quorum"), pres);
+        int r = VoteMath.result(ys.size(), ns.size(), t.getInt("quorum"), pres, Config.VOTE_MAJORITY.get());
         String state = r == 1 ? "passed" : r == 0 ? "failed" : "no quorum";
         t.putString("state", state);
         PPData.get(server).setDirty();
@@ -274,12 +275,36 @@ public final class Policy {
         CompoundTag t = find(server, id);
         if (t == null) return "No proposal #" + id + ".";
         if (!t.getString("state").equals("open")) return "Proposal #" + id + " is already closed.";
+        if (pass && t.getString("setting").equalsIgnoreCase(PRINT)) return "Printing money needs a vote. It can't be forced through.";
         t.putString("state", pass ? "forced through" : "vetoed");
         PPData.get(server).setDirty();
         String line = "Proposal #" + id + " (" + describe(t) + ") was " + (pass ? "forced through" : "vetoed") + " by " + who + ".";
         Government.announce(server, line);
         Warehouse.log(server, "[handle] OVERRIDE " + line);
         if (pass) apply(server, t.getString("setting"), t.getString("value"), who + " override");
+        return line;
+    }
+
+    /** A Supreme Court justice reverses an override: a forced-through change is put back, a veto reopens the vote. */
+    public static String reverse(MinecraftServer server, int id, String who) {
+        CompoundTag t = find(server, id);
+        if (t == null) return "No proposal #" + id + ".";
+        String state = t.getString("state"), setting = t.getString("setting"), value = t.getString("value");
+        if (state.equals("vetoed")) {
+            t.putString("state", "open");
+            t.putLong("ends", System.currentTimeMillis() + Config.VOTE_HOURS.get() * 3_600_000L);
+        } else if (state.equals("forced through")) {
+            String old = t.getString("old");
+            if (setting.equalsIgnoreCase(STOP)) apply(server, RESUME, value, who + " reversal");
+            else if (setting.equalsIgnoreCase(RESUME)) apply(server, STOP, value, who + " reversal");
+            else if (isTarget(setting)) apply(server, setting, value.trim().split("\\s+")[0] + " " + old, who + " reversal");
+            else if (!old.isEmpty() && !old.equals("?") && !old.equals("-")) apply(server, setting, old, who + " reversal");
+            t.putString("state", "reversed");
+        } else return "Only an override (forced through or vetoed) can be reversed.";
+        PPData.get(server).setDirty();
+        String line = "Proposal #" + id + " (" + describe(t) + "): the override was reversed by " + who + ".";
+        Government.announce(server, line);
+        Warehouse.log(server, "[court] " + line);
         return line;
     }
 

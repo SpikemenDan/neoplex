@@ -53,7 +53,7 @@ public final class Law {
     private static final Map<UUID, Long> RELEASES = new HashMap<>(); // ship owner -> impound pass expiry (millis)
 
     public static boolean isSheriff(ServerPlayer p) {
-        return Government.has(p.getServer(), p.getUUID(), Role.SHERIFF);
+        return Government.can(p.getServer(), p.getUUID(), Role.Perm.ENFORCE);
     }
 
     private static String key(String perm) { return "neoplexcore:w_" + perm; }
@@ -75,7 +75,7 @@ public final class Law {
         d.setDirty();
         String what = String.join(", ", list);
         Warehouse.log(server, "[court] " + issuer + " issued a warrant on " + name + " (" + what + ") for " + hours + "h: " + reason);
-        for (UUID s : Government.holders(server, Role.SHERIFF)) {
+        for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
             ServerPlayer sp = server.getPlayerList().getPlayer(s);
             if (sp != null) sp.sendSystemMessage(Theme.msg("New warrant on " + name + " (" + what + ") for " + hours + "h: " + reason + "."));
         }
@@ -123,7 +123,7 @@ public final class Law {
     /** Once a second: a boss bar countdown on each online Sheriff for every active warrant. */
     public static void tick(MinecraftServer server) {
         java.util.Set<UUID> sheriffs = new java.util.HashSet<>();
-        for (UUID s : Government.holders(server, Role.SHERIFF)) {
+        for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
             ServerPlayer sp = server.getPlayerList().getPlayer(s);
             if (sp == null) continue;
             sheriffs.add(s);

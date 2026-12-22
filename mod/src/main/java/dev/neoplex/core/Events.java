@@ -255,6 +255,7 @@ public final class Events {
             Perf.run("BankService", () -> BankService.tick(server));
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
             Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
+            Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
             Perf.run("Policy", () -> dev.neoplex.core.gov.Policy.tick(server));
             Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
             Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));

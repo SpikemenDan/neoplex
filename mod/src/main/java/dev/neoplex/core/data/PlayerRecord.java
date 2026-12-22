@@ -20,7 +20,11 @@ public final class PlayerRecord {
     public long lastSeen;             // wall-clock millis the player was last online
     public long workDay = -1;         // epoch day of workMinutes
     public int workMinutes;           // active minutes today (government employees)
-    public int paidHours;             // wage hours already paid today       // the map id reused for this player's /chart maps
+    public int paidHours;             // wage hours already counted today
+    public int owedHours;             // employee: worked hours not yet paid by whoever hired them
+    public int keptLevel = -1;        // Protected death: XP level held until respawn
+    public float keptProgress;        // Protected death: XP bar progress held until respawn
+    public long feeDay = -1;          // epoch day the protection fee was last charged
 
     public PlayerRecord(Status status) {
         this.status = status;
@@ -33,8 +37,12 @@ public final class PlayerRecord {
             t.putString("pending", pendingStatus.name());
             t.putLong("switchAt", switchAtMillis);
             t.putBoolean("debtRevocation", debtRevocation);
-            t.putBoolean("cashFirst", cashFirst);
         }
+        t.putBoolean("cashFirst", cashFirst);
+        t.putInt("owedHours", owedHours);
+        t.putInt("keptLevel", keptLevel);
+        t.putFloat("keptProgress", keptProgress);
+        t.putLong("feeDay", feeDay);
         t.putLong("debt", debt);
         t.putLong("ledger", ledgerBalance);
         if (keptInventory != null) t.put("keptInv", keptInventory);
@@ -54,8 +62,12 @@ public final class PlayerRecord {
             r.pendingStatus = Status.parse(t.getString("pending"), null);
             r.switchAtMillis = t.getLong("switchAt");
             r.debtRevocation = t.getBoolean("debtRevocation");
-            r.cashFirst = t.getBoolean("cashFirst");
         }
+        r.cashFirst = t.getBoolean("cashFirst");
+        r.owedHours = t.getInt("owedHours");
+        r.keptLevel = t.contains("keptLevel") ? t.getInt("keptLevel") : -1;
+        r.keptProgress = t.getFloat("keptProgress");
+        r.feeDay = t.contains("feeDay") ? t.getLong("feeDay") : -1;
         r.debt = t.getLong("debt");
         r.ledgerBalance = t.getLong("ledger");
         if (t.contains("keptInv", Tag.TAG_LIST)) r.keptInventory = t.getList("keptInv", Tag.TAG_COMPOUND);

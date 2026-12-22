@@ -228,7 +228,7 @@ public final class AtmService {
 
     public static boolean isOwnerOrGov(MinecraftServer server, PPData.Atm a, ServerPlayer p) {
         if (a.owner != null) return a.owner.equals(p.getUUID());
-        return p.hasPermissions(2) || Government.has(server, p.getUUID(), Role.TREASURER, Role.MINISTER, Role.PRESIDENT)
+        return p.hasPermissions(2) || Government.can(server, p.getUUID(), Role.Perm.BANK)
                 || PPData.get(server).employees.containsKey(p.getUUID());
     }
 
@@ -252,7 +252,7 @@ public final class AtmService {
             ServerPlayer o = server.getPlayerList().getPlayer(a.owner);
             if (o != null && o != robber) o.sendSystemMessage(alarm);
         }
-        for (UUID s : Government.holders(server, Role.SHERIFF)) {
+        for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
             ServerPlayer sp = server.getPlayerList().getPlayer(s);
             if (sp != null && sp != robber) sp.sendSystemMessage(alarm);
         }

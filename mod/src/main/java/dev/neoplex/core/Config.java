@@ -68,7 +68,6 @@ public final class Config {
     public static final ModConfigSpec.LongValue IMPOUND_FEE;
     public static final ModConfigSpec.IntValue WARRANT_DEFAULT_HOURS;
     public static final ModConfigSpec.IntValue WARRANT_MAX_HOURS;
-    public static final ModConfigSpec.DoubleValue ROGUE_KILL_PERCENT;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
     public static final ModConfigSpec.BooleanValue HANDMADE_ALLOW_HOPPERS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDMADE_MACHINE_RECIPE_TYPES;
@@ -139,6 +138,32 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_RECIPE_TYPES;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RARITY_VALUES;
 
+    // ---- 0.11.0 ----
+    public static final ModConfigSpec.ConfigValue<String> CURRENCY_SINGULAR;
+    public static final ModConfigSpec.LongValue PROTECTION_DAILY_FEE;
+    public static final ModConfigSpec.IntValue PROTECTION_JOIN_DAYS;
+    public static final ModConfigSpec.BooleanValue PROTECTION_CHARGE_LOGIN_DAYS_ONLY;
+    public static final ModConfigSpec.LongValue PROTECTION_RESERVE_DAYS;
+    public static final ModConfigSpec.DoubleValue DEATH_CARRIED_PERCENT;
+    public static final ModConfigSpec.BooleanValue FINES_REVOKE_PROTECTION;
+    public static final ModConfigSpec.IntValue FINES_GRACE_HOURS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ROLE_SEATS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> HIRING_ROLES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ROLE_WAGES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> TERM_DAYS;
+    public static final ModConfigSpec.IntValue TERM_DAYS_DEFAULT;
+    public static final ModConfigSpec.IntValue FIRST_MONTH_TERM_DAYS;
+    public static final ModConfigSpec.BooleanValue VACATE_ON_TERM_END;
+    public static final ModConfigSpec.DoubleValue VOTE_MAJORITY;
+    public static final ModConfigSpec.LongValue GOV_PAY_DAILY_LIMIT;
+    public static final ModConfigSpec.IntValue BOUNTIES_PER_DAY;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ATM_FEE_STEPS;
+    public static final ModConfigSpec.IntValue IMPOUND_UNLOCK_MINUTES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> OFFENSES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDLE_LOCKED;
+    public static final ModConfigSpec.BooleanValue CLAIM_ONLY_WHERE_STANDING;
+    public static final ModConfigSpec.IntValue DECOY_GROUP_SIZE;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -181,13 +206,13 @@ public final class Config {
         b.pop();
 
         b.push("deathPenalty");
-        PENALTY_FLAT = b.comment("Flat part of a Protected player's death penalty").defineInRange("flat", 64L, 0L, Long.MAX_VALUE);
-        PENALTY_PERCENT = b.comment("Percent of net worth (bank + carried coins) added to the penalty").defineInRange("percentOfNetWorth", 5.0, 0.0, 100.0);
-        PENALTY_CAP = b.comment("Maximum penalty per death, 0 = no cap").defineInRange("cap", 4096L, 0L, Long.MAX_VALUE);
+        PENALTY_FLAT = b.comment("Flat part of a Protected player's death penalty").defineInRange("flat", 0L, 0L, Long.MAX_VALUE);
+        PENALTY_PERCENT = b.comment("Percent of net worth (bank + carried coins) added to the penalty").defineInRange("percentOfNetWorth", 0.0, 0.0, 100.0);
+        PENALTY_CAP = b.comment("Maximum penalty per death, 0 = no cap").defineInRange("cap", 0L, 0L, Long.MAX_VALUE);
         PENALTY_COUNTS_CASH = b.comment("Count carried coins in net worth for the penalty percent (false = bank balance only)").define("penaltyCountsCash", false);
         PROTECTED_KEEP_XP = b.comment("Protected players also keep their XP").define("protectedKeepXp", true);
         DEBT_REVOKES_PROTECTION = b.comment("A Protected player whose death penalty leaves them in debt loses protection (they keep that death's items)")
-                .define("debtRevokesProtection", true);
+                .define("debtRevokesProtection", false);
         DEBT_GRACE_HOURS = b.comment("Hours to pay the debt off before protection is lost. Paying in time keeps protection. 0 = instantly.")
                 .defineInRange("debtGraceHours", 24, 0, 24 * 14);
         DEBT_REVOKE_THRESHOLD = b.comment("Only revoke when total debt after the death is above this. 0 = any debt.")
@@ -207,7 +232,6 @@ public final class Config {
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")
                 .defineListAllowEmpty("warrantDimensions", List.of("minecraft:the_nether", "minecraft:the_end"), () -> "", o -> o instanceof String);
         WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 1024L, 0L, Long.MAX_VALUE);
-        ROGUE_KILL_PERCENT = b.comment("When a Rogue kills a Protected player (not a teammate), the victim pays this percent of what they carry (items at base value, coins at face value) instead of the normal penalty, and the Rogue gets what was paid. 0 = off").defineInRange("rogueKillPercent", 10.0, 0.0, 100.0);
         ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in a Rogue Zone (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
         IMPOUND_FEE = b.comment("Fee a ship's owner pays to get it out of an impound area (goes to the treasury)").defineInRange("impoundFee", 256L, 0L, 1_000_000L);
         WARRANT_DEFAULT_HOURS = b.comment("How long a warrant lasts when the justice doesn't say").defineInRange("warrantDefaultHours", 24, 1, 720);
@@ -377,6 +401,48 @@ public final class Config {
 
         b.push("display");
         BALANCE_SIDEBAR = b.comment("Show each player their own bank balance and debt in the scoreboard sidebar").define("balanceSidebar", true);
+        b.pop();
+
+        b.push("protection_fee");
+        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Protected. If a Protected player can't pay it from bank plus coins, they become a Rogue.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
+        PROTECTION_JOIN_DAYS = b.comment("The one-time fee to become Protected is this many days of the daily fee").defineInRange("protectionJoinDays", 7, 0, 365);
+        PROTECTION_CHARGE_LOGIN_DAYS_ONLY = b.comment("Charge the daily fee only for days the player logs in (false = every day, offline too, from the bank)").define("protectionChargeLoginDaysOnly", true);
+        PROTECTION_RESERVE_DAYS = b.comment("Automatic debt repayment leaves this many days of the protection fee in a Protected player's bank").defineInRange("protectionReserveDays", 1L, 0L, 30L);
+        b.pop();
+
+        b.push("death_cost");
+        DEATH_CARRIED_PERCENT = b.comment("Every Protected death costs this percent of what the player carries (items at base value, coins at face value), bank first. A Rogue killer who isn't a teammate gets rogueKillKillerShare of it; the rest goes to the treasury.").defineInRange("deathCarriedPercent", 10.0, 0.0, 100.0);
+        b.pop();
+
+        b.push("court");
+        FINES_REVOKE_PROTECTION = b.comment("Unpaid court fines and taxes that become debt start a countdown to becoming a Rogue (paying the debt stops it)").define("finesRevokeProtection", true);
+        FINES_GRACE_HOURS = b.comment("Hours to pay an unpaid fine or tax before becoming a Rogue").defineInRange("finesGraceHours", 24, 0, 24 * 14);
+        OFFENSES = b.comment("Standard offenses a justice can charge with /gov charge <player> <offense>: \"Name=fine\"").defineListAllowEmpty("offenses",
+                List.of("Theft=256", "Griefing=512", "Combat logging=128", "Scamming=512", "Trespassing=64", "Assault in a safe zone=256"), () -> "", o -> o instanceof String);
+        b.pop();
+
+        b.push("government_terms");
+        ROLE_SEATS = b.comment("Seats per role: \"ROLE=n\" (roles not listed have 1)").defineListAllowEmpty("roleSeats", List.of("JUSTICE=3"), () -> "", o -> o instanceof String);
+        HIRING_ROLES = b.comment("Roles that can hire government employees").defineListAllowEmpty("hiringRoles", List.of("PRESIDENT", "MINISTER", "TREASURER", "SHERIFF"), () -> "", o -> o instanceof String);
+        ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=spurs\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
+                List.of("PRESIDENT=96", "ECONOMIST=72", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
+        TERM_DAYS = b.comment("Term length per role in days: \"ROLE=days\"").defineListAllowEmpty("termDays", List.of("JUSTICE=28"), () -> "", o -> o instanceof String);
+        TERM_DAYS_DEFAULT = b.comment("Term length for roles not in termDays").defineInRange("termDaysDefault", 14, 1, 365);
+        FIRST_MONTH_TERM_DAYS = b.comment("Term length for every role during the government's first 30 days. 0 = no special first month").defineInRange("firstMonthTermDays", 7, 0, 365);
+        VACATE_ON_TERM_END = b.comment("When a term ends the seat becomes vacant (false = the holder stays until an admin assigns the next winner)").define("vacateOnTermEnd", false);
+        VOTE_MAJORITY = b.comment("Share of yes votes (of yes + no) a proposal needs to pass. 0.5 = more yes than no").defineInRange("voteMajority", 0.5, 0.0, 1.0);
+        GOV_PAY_DAILY_LIMIT = b.comment("Most the Treasurer can pay out with /gov pay per day (0 = no limit). Payments are announced and can't go to the payer.").defineInRange("govPayDailyLimit", 2048L, 0L, Long.MAX_VALUE);
+        b.pop();
+
+        b.push("misc_rules");
+        CURRENCY_SINGULAR = b.comment("Currency name for an amount of exactly 1").define("currencySingular", "spur");
+        BOUNTIES_PER_DAY = b.comment("Daily bounties started per real day").defineInRange("bountiesPerDay", 1, 0, 24);
+        ATM_FEE_STEPS = b.comment("ATM fee choices in percent, in order, for sneak-right-clicking an ATM").defineListAllowEmpty("atmFeeSteps", List.of("0", "1", "2", "3", "5", "10"), () -> "", o -> o instanceof String);
+        IMPOUND_UNLOCK_MINUTES = b.comment("Minutes an impounded ship stays unlocked after its owner pays").defineInRange("impoundUnlockMinutes", 30, 1, 24 * 60);
+        CLAIM_ONLY_WHERE_STANDING = b.comment("Land can only be claimed in the chunk the player stands in (stops map probing and area claims)").define("claimOnlyWhereStanding", true);
+        DECOY_GROUP_SIZE = b.comment("Decoy refused chunks come in square groups this wide, like a stronghold's buffer").defineInRange("decoyGroupSize", 3, 1, 9);
+        HANDLE_LOCKED = b.comment("Settings /handle votes can't change (admins still can with /ppadmin config)").defineListAllowEmpty("handleLocked",
+                List.of("handleLocked", "currencyName", "currencySingular", "roleSeats", "hiringRoles", "termDays", "termDaysDefault", "firstMonthTermDays", "vacateOnTermEnd", "warrantMaxHours"), () -> "", o -> o instanceof String);
         b.pop();
 
         SPEC = b.build();

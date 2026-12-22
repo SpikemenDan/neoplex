@@ -72,7 +72,8 @@ public final class BankService {
                 if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Interest of " + Economies.fmt(r.debt - before) + " was added to your debt."));
             }
             if (Config.AUTO_REPAY_FROM_BANK.get()) {
-                long paid = repayFromBank(server, e.getKey(), r.debt);
+                long keep = r.status == dev.neoplex.core.data.Status.PROTECTED ? dev.neoplex.core.rules.ProtectionFee.reserve() : 0; // leave the next protection fee
+                long paid = repayFromBank(server, e.getKey(), Math.min(r.debt, Math.max(0, Economies.get().bank(e.getKey()) - keep)));
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
                 if (paid > 0 && p != null) {
                     p.sendSystemMessage(dev.neoplex.core.Theme.msg(Economies.fmt(paid) + " from your bank paid off debt. Debt left: " + Economies.fmt(r.debt) + "."));
