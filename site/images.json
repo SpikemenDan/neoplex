@@ -1,0 +1,121 @@
+{
+ "projects": {
+  "noble": {
+   "name": "Noble Shaders",
+   "by": "BelmuTM",
+   "license": "GPL-3.0-only"
+  },
+  "castle-shift": {
+   "name": "Castle Shift",
+   "by": "ksoichiro",
+   "license": "LGPL-3.0-only"
+  },
+  "towns-and-towers": {
+   "name": "Towns and Towers",
+   "by": "Biban_Auriu, Kubek and Cristelknight",
+   "license": "CC-BY-NC-SA-4.0"
+  },
+  "the-vervada": {
+   "name": "The Vervada",
+   "by": "Valdr687",
+   "license": "CC-BY-NC-SA-4.0"
+  },
+  "trial-airship": {
+   "name": "Trial Airship",
+   "by": "Lithalisk",
+   "license": "Apache-2.0"
+  },
+  "create-steam-n-rails": {
+   "name": "Create: Steam 'n' Rails",
+   "by": "IThundxr, SlimeistDev and team",
+   "license": "LGPL-3.0-only"
+  },
+  "create-deco": {
+   "name": "Create Deco",
+   "by": "talrey, Baileybun and Ordana",
+   "license": "MIT"
+  }
+ },
+ "images": {
+  "hero": {
+   "project": "noble",
+   "shows": "Novigrad, a harbor city"
+  },
+  "sunrise": {
+   "project": "noble",
+   "shows": "Giebichenstein at sunrise"
+  },
+  "fields": {
+   "project": "noble",
+   "shows": "Windmills at Giebichenstein"
+  },
+  "castle": {
+   "project": "castle-shift",
+   "shows": "A red-roofed castle"
+  },
+  "keep": {
+   "project": "castle-shift",
+   "shows": "A sandstone castle"
+  },
+  "fortress": {
+   "project": "castle-shift",
+   "shows": "A green-roofed castle"
+  },
+  "towers": {
+   "project": "castle-shift",
+   "shows": "A stone castle by a river"
+  },
+  "farm": {
+   "project": "towns-and-towers",
+   "shows": "Rustic Outpost"
+  },
+  "town": {
+   "project": "towns-and-towers",
+   "shows": "Mediterranean Village"
+  },
+  "badlands": {
+   "project": "towns-and-towers",
+   "shows": "Badlands Village"
+  },
+  "outpost": {
+   "project": "towns-and-towers",
+   "shows": "Savanna Outpost"
+  },
+  "pirate": {
+   "project": "towns-and-towers",
+   "shows": "Pillager Galleon"
+  },
+  "watchtower": {
+   "project": "towns-and-towers",
+   "shows": "A forest watchtower"
+  },
+  "fleet": {
+   "project": "towns-and-towers",
+   "shows": "Villager Fleet"
+  },
+  "market": {
+   "project": "the-vervada",
+   "shows": "A waterside market"
+  },
+  "airship": {
+   "project": "trial-airship",
+   "shows": "Airship"
+  },
+  "train": {
+   "project": "create-steam-n-rails",
+   "shows": "An orange train at night"
+  },
+  "skyline": {
+   "project": "create-steam-n-rails",
+   "shows": "A railway into the city"
+  },
+  "factory": {
+   "project": "create-deco",
+   "shows": "Industrial buildings"
+  },
+  "warehouse": {
+   "project": "create-deco",
+   "shows": "A warehouse"
+  }
+ }
+}
