@@ -1,0 +1,17 @@
+name = "forgified-fabric-api-0.116.15+2.3.6+1.21.1"
+filename = "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Aqlf1Shp/versions/C4eskNuR/forgified-fabric-api-0.116.15%2B2.3.6%2B1.21.1.jar"
+hash-format = "sha1"
+hash = "1fe1ca9f440cd30c86186e42505694b70ececc11"
+
+[option]
+optional = true
+default = false
+description = "Voxy set (Voxy + Roxy + Forgified Fabric API): far view distance, alternative to Distant Horizons. Pick ONE. Turn on all three or none."
+
+[update.modrinth]
+mod-id = "Aqlf1Shp"
+version = "C4eskNuR"

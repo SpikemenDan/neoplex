@@ -32,6 +32,11 @@ for x in files+extra:
     p=f'mods/{slug}.pw.toml'; open(f'{OUT}/{p}','w').write(t)
     idx.append((p,hashlib.sha256(t.encode()).hexdigest()))
 it='hash-format = "sha256"\n'+''.join(f'\n[[files]]\nfile = {q(p)}\nhash = {q(h)}\nmetafile = true\n' for p,h in sorted(idx))
+# Default keybinds for NEW installs only (preserve = true never overwrites a player's own options.txt).
+# WI Zoom moves off V, which Simple Voice Chat uses for its menu.
+opts='key_key.wi_zoom.zoom:key.keyboard.c\n'
+open(OUT+'/options.txt','w').write(opts)
+it+=f'\n[[files]]\nfile = "options.txt"\nhash = {q(hashlib.sha256(opts.encode()).hexdigest())}\npreserve = true\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
 open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.20"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
