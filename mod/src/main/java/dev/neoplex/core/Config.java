@@ -165,6 +165,7 @@ public final class Config {
     public static final ModConfigSpec.IntValue DECOY_GROUP_SIZE;
     public static final ModConfigSpec.BooleanValue GOV_LAND_ACCESS;
     public static final ModConfigSpec.DoubleValue REPEAT_OFFENSE_MULTIPLIER;
+    public static final ModConfigSpec.IntValue ROBBERY_BOUNTIES_PER_DAY;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -447,6 +448,7 @@ public final class Config {
         CLAIM_ONLY_WHERE_STANDING = b.comment("Land can only be claimed in the chunk the player stands in (stops map probing and area claims)").define("claimOnlyWhereStanding", true);
         DECOY_GROUP_SIZE = b.comment("Decoy refused chunks come in square groups this wide, like a stronghold's buffer").defineInRange("decoyGroupSize", 3, 1, 9);
         GOV_LAND_ACCESS = b.comment("Officials and government employees can build and open containers on government land (server claims) without op").define("govLandAccess", true);
+        ROBBERY_BOUNTIES_PER_DAY = b.comment("Most treasury-paid robbery bounties per robber, and per ATM owner, each day").defineInRange("robberyBountiesPerDay", 1, 0, 100);
         HANDLE_LOCKED = b.comment("Settings /handle votes can't change (admins still can with /ppadmin config)").defineListAllowEmpty("handleLocked",
                 List.of("handleLocked", "currencyName", "currencySingular", "roleSeats", "hiringRoles", "termDays", "termDaysDefault", "firstMonthTermDays", "vacateOnTermEnd", "warrantMaxHours"), () -> "", o -> o instanceof String);
         b.pop();

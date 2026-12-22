@@ -53,6 +53,16 @@ public final class ProtectionFee {
                 Treasury.receive(server, Treasury.FEES, fee);
                 paid = true;
             } else paid = false;
+            if (!paid && r.diedSinceFee) { // a death left them short: this one fee becomes debt instead of costing protection
+                r.diedSinceFee = false;
+                r.debt += fee;
+                d.setDirty();
+                Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the protection fee after a death; " + fee + " added to debt");
+                if (p != null) p.sendSystemMessage(Theme.msg("You couldn't pay today's protection fee of " + Economies.fmt(fee)
+                        + " after your death, so it was added to your debt. Next time you can't pay, you become a Rogue."));
+                continue;
+            }
+            if (paid) r.diedSinceFee = false;
             if (!paid) {
                 StatusService.forceSet(server, e.getKey(), Status.PLUNDERER);
                 Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the protection fee and became a Rogue");

@@ -1,8 +1,6 @@
 # Custom Mod: Architecture Plan
 
-Neoplex Core (mod ID `neoplexcore`) enforces the Neoplex rules that no existing mod covers. Its code is in `mod/`.
-
-Older notes below say "Plunderer" and "plunder zone". Players see "Rogue" and "Rogue Zone".
+Neoplex Core (mod ID `neoplexcore`) enforces the Plunder & Protect rules that no existing mod covers. Its code is in `mod/`.
 
 ## Ground rules
 
@@ -12,7 +10,7 @@ Older notes below say "Plunderer" and "plunder zone". Players see "Rogue" and "R
 * **Builds on existing mods.** Open Parties and Claims (OPAC) handles the claims and parties, Numismatics
   handles money, and Ragdoll Corpse handles corpses. This mod adds the rules around them.
 * **Every number is a config option.** Values that are still undecided ship as placeholders in
-  `config/neoplexcore-server.toml`. Money is counted in spurs, Numismatics' smallest coin.
+  `world/serverconfig/neoplexcore-server.toml`. Money is counted in spurs, Numismatics' smallest coin.
 * **Chat text is plain English.** Clients don't have the mod's language files, so it can't use translation keys.
 
 ## Modules
@@ -24,13 +22,13 @@ Older notes below say "Plunderer" and "plunder zone". Players see "Rogue" and "R
 | `rules/StatusService` | Protected or Plunderer. Going Protected costs a fee, every switch takes 24 real hours, and nothing switches during a fight. |
 | `rules/CombatTracker` | Remembers PvP hits for 15 s. Used for combat logging, for blocking a switch mid-fight, and for kill credit. |
 | `rules/ZoneService`, `rules/Owners` | Claimed chunks are safe zones and the rest is a plunder zone. Blocks PvP damage when either player is in a safe zone. Anything a player owns (Villager Recruits recruits, tamed wolves) counts as that player: their hits on another player's side are blocked in safe zones, allowed in plunder zones, and put both owners in combat. Owners are found through vanilla's `OwnableEntity` or a `getOwnerUUID()` method, so there's no compile-time link to Recruits. `/ppadmin owner` shows who owns the nearest mob. Gives a 5 s grace period after stepping out, which ends early if you attack someone. Shows "Safe zone" or "Plunder zone" above the hotbar. |
-| `rules/DeathService` | Protected deaths: the penalty is a flat amount plus a percent of the bank balance, capped. It comes from the bank first, then carried coins, and any shortfall becomes debt. The inventory and XP are set aside before Ragdoll Corpse sees them, then given back on respawn. If a death leaves a Protected player in debt, they keep that death's items and have 24 hours to pay the debt off. If they don't, they become a Plunderer, and they can't cancel this with `/pp status` (`debtRevokesProtection`, `debtGraceHours`, `debtRevokeThreshold`). Plunderer deaths are left to Ragdoll Corpse, and their bank is never touched. |
-| `land` | An OPAC claim-action listener runs on every claim (map screen, commands and area claims). Before a claim, it refuses warrant dimensions without a warrant, stronghold chunks plus a buffer around them, seeded decoy chunks, and claims the player can't afford. All of these refusals use the same message. After a claim, it charges the price, records it and uses up a warrant chunk. When a chunk is unclaimed, it refunds the donation share. The price is the base price, 5% higher for each chunk the buyer already owns (compounding), × a multiplier while unopened loot chests remain, + the warrant fee. Teams don't change it. |
+| `rules/DeathService` | Protected deaths: the penalty is a flat amount plus a percent of net worth, capped. It comes from the bank first, then carried coins, and any shortfall becomes debt. The inventory and XP are set aside before Ragdoll Corpse sees them, then given back on respawn. If a death leaves a Protected player in debt, they keep that death's items and have 24 hours to pay the debt off. If they don't, they become a Plunderer, and they can't cancel this with `/pp status` (`debtRevokesProtection`, `debtGraceHours`, `debtRevokeThreshold`). Plunderer deaths are left to Ragdoll Corpse, and their bank is never touched. |
+| `land` | An OPAC claim-action listener runs on every claim (map screen, commands and area claims). Before a claim, it refuses warrant dimensions without a warrant, stronghold chunks plus a buffer around them, seeded decoy chunks, and claims the player can't afford. All of these refusals use the same message. After a claim, it charges the price, records it and uses up a warrant chunk. When a chunk is unclaimed, it refunds the donation share. The price is the base price + a % per chunk already owned − a team discount, × a multiplier while unopened loot chests remain, + the warrant fee. |
 | `rules/BountyService` | One bounty a day on a random online player, with no repeats until everyone online has had one. The target's timer only runs while they're online. A non-teammate kill pays the killer, and surviving pays the target. |
-| `bank` | Money is Numismatics coins in your hand, or virtual money in your Numismatics bank account. Coins go in and out at a certified bank book on a lectern, or at a player's ATM (see ATMs and robbery below). There is no `/bank` command. The bank is a vanilla chest menu, so players need no client mod. It shows the balance, debt, credit left and interest, and has buttons to deposit, withdraw and pay off debt. **Credit cards:** a server-side mixin into Numismatics lets a card purchase at a vendor, salepoint or depositor go through when the balance is short. It empties the account and puts the rest on the owner's debt, up to the credit limit. Death-penalty debt counts toward the limit, so it can block card spending. Taking coins out at a terminal never uses credit. Interest is added to debt once a real day. Money in the bank pays off debt every minute. `/ppadmin selftest credit` checks the mixin against whatever Numismatics version is installed. |
+| `bank` | Money is Numismatics coins in your hand, or virtual money in your Numismatics bank account. Coins go in and out at Numismatics bank terminals, or through `/bank` within 8 blocks of one. Only the government places terminals, so coins can't be banked at home and carried coins stay worth plundering. `/bank` is a vanilla chest menu, so players need no client mod. It shows the balance, debt, credit left and interest, and has buttons to deposit, withdraw and pay off debt. **Credit cards:** a server-side mixin into Numismatics lets a card purchase at a vendor, salepoint or depositor go through when the balance is short. It empties the account and puts the rest on the owner's debt, up to the credit limit. Death-penalty debt counts toward the limit, so it can block card spending. Taking coins out at a terminal never uses credit. Interest is added to debt once a real day. Money in the bank pays off debt every minute. `/ppadmin selftest credit` checks the mixin against whatever Numismatics version is installed. |
 | `economy/Treasury` | The government's own money. It starts at 50,000 (`startingTreasury`) and only pays out what it holds, so money is never created except by a voted `printMoney`. Penalties, fees, land, warrants, farm tax, fines and government sales flow in. Wages, bounties, refunds, purchases from players and card credit flow out. Every flow is totalled per day by category. **Coins in circulation** = money issued − treasury − bank balances, so a negative number means money appeared from nowhere and is flagged. `/ppadmin treasury` (or `/gov treasury` for the Treasurer) shows it all, and `/chart money` charts the treasury, banks, coins and debt. |
 | `market/Warehouse`, `market/CounterMenu`, `market/PriceBook` | The government market, for **raw materials only** (config `rawGoods`: no crafted goods or cooked food; metals trade as ingots only, so changing an item's form can't earn a profit). Any item can have its own target price and target supply (`itemTargets`, changed by a `targetPrice` or `targetSupply` vote). The **warehouse** is any set of registered containers (Create Item Vaults in practice), force-loaded and counted every 5 s. The **price** of an item comes from stock alone: price = 2 × base × T ÷ (T + stock), where T is a normal stock worth 4,096 spurs. An empty warehouse pays twice base, a normal stock pays base, and there is no floor. Buying and selling use the same price, unit by unit, so flipping or splitting a sale gains nothing. Food sold by the government carries a 20% surcharge. There are no buy or sell commands: players use a **certified market book** on a lectern. `/gov counter book <name>` turns a held Book and Quill into the book; its pages show the counter's status and shelf prices and rewrite themselves every minute. Right-clicking the lectern opens a chest menu instead of the book, so nobody can take it. Copies and books from an older certification are ordinary books. Shift-click a stack to sell it into the counter's intake chest, or buy from the shelf chest. A full warehouse pauses all sales to the government, and it's announced. If the treasury runs dry, the government stops buying. The government buys only stackable, undamaged, plain items, never containers or coins. An **audit** each hour compares the counted stock with what the market's own trades say it should be, and flags a gap that lasts 3 checks (theft or untracked moves). Every sale, purchase and trade is in `neoplexcore-court.log`. `/price` shows the held item's price, stock and base value. |
-| `gov/Government`, `gov/Role` | Elected roles: President, Economist, Treasurer, Infrastructure Minister, Sheriff and three Supreme Court justices. Elections happen outside the game, and an admin assigns winners with `/ppadmin role set`. Only Protected players can hold a role, one each. Becoming a Plunderer loses it and a special election is announced. The President, Treasurer, Infrastructure Minister and Sheriff hire **employees** with `/gov hire`. Employees earn `wageBase` (48) per active (not AFK) hour, up to 8 hours a day, scaled by the pay factor and paid from the treasury. |
+| `gov/Government`, `gov/Role` | Elected roles: President, Economist, Treasurer, Infrastructure Minister, Sheriff and three Supreme Court justices. Elections happen outside the game, and an admin assigns winners with `/ppadmin role set`. Only Protected players can hold a role, one each. Becoming a Plunderer loses it and a special election is announced. Ministers hire **employees** with `/gov hire`. Employees earn `wageBase` (48) per active (not AFK) hour, up to 8 hours a day, scaled by the pay factor and paid from the treasury. |
 | `gov/Policy` | `/handle`: the Economist proposes a new value for any number or on/off setting (`/handle settings` lists them), or `stopBuying`/`resumeBuying <item>` or `printMoney <amount>`. Everyone is told. Players who were Protected when it was proposed vote with `/handle vote <id> yes\|no` for 24 hours. It passes with a yes majority and a quorum of a quarter of Protected players active in the last 7 days, never fewer than 3. The President breaks ties. The President (`/gov override`) or an admin (`/ppadmin handle`) can force or veto a proposal. Every step is logged. |
 | `gov/PriceIndex` | A daily **price index**: the government price of a basket (logs, iron, coal, redstone, wheat, cobblestone, copper, string, beef, leather) against base value, counting only items in stock. Its 7-day average moves the **pay factor** by at most 5% a day. The pay factor scales government wages and Villager Recruits' hire and upkeep costs, which are set live by reflection. |
 | `gov/FarmTax` | Production on player claims is taxed: harvested crops 5% and mob drops 10% of base value, and shearing or milking 5%. It's charged to the claim owner, billed once a day, and anything unpaid becomes debt. Plunder zones and server claims aren't taxed. `/gov tax` shows what you owe so far today. |
@@ -61,7 +59,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 * **Plunderers pay for government services, but aren't banned** by default. Each service area can be set to
   `banned` for Plunderers with `/gov service rule`.
 * **Counters and banks are certified books on lecterns** (user's choice, 2026-12-21), not special blocks.
-* **The bank is physical.** There is no /bank command: a certified bank book on a lectern opens the bank menu (deposit, withdraw, pay debt, payment order). Placed terminals work as ATMs.
+* **The bank is physical.** There is no /bank command: a certified bank book on a lectern opens the bank menu (deposit, withdraw, pay debt, payment order). Numismatics terminals still work for coins.
 * **Net worth is bank money only** (`penaltyCountsCash = false`). Penalties are a percent of the bank balance, paid bank first then cash, or cash first if the player chose that at a bank.
 * **0.8.0 (user 2026-12-22):**
   * Names: players see "Rogue" and "Rogue Zone" (internally still Status.PLUNDERER, saved data and config keys unchanged; `/pp status rogue` and `plunderer` both work).
@@ -77,7 +75,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
     * Death: every Protected death costs `deathCarriedPercent` 10% of what you carry (items at base value + coins), bank first. A non-teammate Rogue killer gets `rogueKillKillerShare` 0.5, the rest goes to the treasury. Death debt no longer makes you a Rogue (`debtRevokesProtection` false). Unpaid court fines and farm tax start a `finesGraceHours` 24h countdown to Rogue (`finesRevokeProtection`). XP level and bar are restored exactly.
     * Court: only justices fine. `/gov offenses`, `/gov charge <player> <offense>` from `offenses` (Theft 128 + return the items, Griefing 256 + repairs, Trap kill in a safe zone 512), repeats multiply by `repeatOffenseMultiplier` 2. `/gov reverse <id>` undoes an override; overrides can't print money. `voteMajority` 0.5.
     * Government: officials paid automatically per active hour (`roleWages`), employees accrue hours and their hirer pays with `/gov payroll`. `/gov pay` capped by `govPayDailyLimit` 2048 a day, not to yourself, announced. Jobs are Protected-only and lost on turning Rogue. Terms: `termDaysDefault` 14, `termDays` JUSTICE=28, `firstMonthTermDays` 7; ended terms are announced and admins reminded (`vacateOnTermEnd` false). `roleSeats`, `hiringRoles`.
-    * Custom roles: `/ppadmin role create <id> <seats> <termDays> <wage> <powers> <name>` (powers joined with + or comma: hire, treasury, pay, warehouse, services, bank, landwarrants, court, enforce, propose; never override/printing), `/ppadmin role edit|delete|list`, `/gov roles`.
+    * Custom roles: `/ppadmin role create <id> <seats> <termDays> <wage> <powers> <name>` (powers joined with + or comma, e.g. enforce+hire; court and enforce together trigger a warning: hire, treasury, pay, warehouse, services, bank, landwarrants, court, enforce, propose; never override/printing), `/ppadmin role edit|delete|list`, `/gov roles`.
     * Land: claim only the chunk you stand in (`claimOnlyWhereStanding`), refused with "Stand in this chunk to claim it." before any other check. Decoys come in `decoyGroupSize` 3x3 groups. Officials and employees can build and open things on government land (`govLandAccess`).
     * Bounty: timer counts only in Rogue Zones; `bountiesPerDay` 1. ATM robbery: alarm on opening, bounty 25% of coins actually taken (breaking the drawer = all of it). Death clears a robber's fight tag. Road passes survive restarts. `atmFeeSteps`.
     * Warrants/impound: the search/seize view re-checks warrant, distance (8 blocks) and block on every click and pages through big vaults; `/warrant` is for court/enforce roles only; impound lots only on government land; unclaimed ships in a lot are locked for all but the Sheriff; `/impound pay` charges `impoundFee` per impounded ship and unlocks each for `impoundUnlockMinutes` 30 (saved); boss bar shows each power's time.
@@ -95,7 +93,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 * **A Plunderer's carried coins drop with their items**, since they're physical Numismatics coins.
 * **Plots stay with their owner when they leave a team.** OPAC already stores claims per player, so this
   needs no code.
-* **Nether and End warrants are granted by admins** (`/ppadmin warrant`). Rogue land warrants also come from the President or Infrastructure Minister (`/gov warrant`). They're counted in chunks per dimension, and each
+* **Warrants are granted by admins** (`/ppadmin warrant`). They're counted in chunks per dimension, and each
   claim made under one also costs the warrant fee.
 
 ## Placeholder defaults (decide later)
@@ -103,9 +101,7 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 | Setting | Default |
 |---|---|
 | Protection fee | 256 |
-| Death penalty | 64 + 5% of the bank balance, capped at 4,096 |
-| Rogue kill | 10% of the victim's carried value, no cap, half to the Rogue |
-| Rogue land | 256 extra per chunk, then 32 per chunk per day |
+| Death penalty | 64 + 5% of net worth, capped at 4,096 |
 | Land | 128 base, +5% per chunk owned (compounding; only the buyer's own land counts, no team discount), ×3 if loot remains, 50% refund |
 | Warrant fee | 1,024 per chunk |
 | Bounty | 60 online minutes; 512 for the kill, 256 for surviving |
@@ -119,31 +115,21 @@ The licence is All Rights Reserved, so it's treated like Essential: players get 
 | Trading | Within 16 blocks, requests last 60 s |
 | Credit limit | 1,024 |
 | Interest | 1% of debt per day, compounding |
+| Terminal range for `/bank` | 8 blocks |
 
 ## Tested
 
-* 21 unit tests: penalty and land price maths, stock-based prices (no floor, flipping and splitting gain nothing), vote rules, the pay factor, base values from recipes, price history and chart drawing.
+* 17 unit tests: penalty and land price maths, stock-based prices (no floor, flipping and splitting gain nothing), vote rules, the pay factor, base values from recipes, price history and chart drawing.
 * The full v0.1.14 server (80 jars plus this mod) boots cleanly. It picks the Numismatics backend and registers
   with OPAC.
 * `/ppadmin selftest credit` passes 7 of 7 on the full v0.1.14 server with Numismatics 1.1.0. It checks card credit, the limit, and that terminal withdrawals don't use credit.
 * Villager Recruits 1.15.2 boots with the full pack, and recruit owners are detected.
 * On the full pack, base values come out for 2,000 items from 6,700 recipes in about 0.2 s.
 * v0.5.0 boots with the full pack (Recruits 1.15.2 included), the credit self-test passes 7 of 7, and Recruits' 7 cost settings follow the pay factor.
-* A bot test with two players passes all 134 checks (0.9.1) on a minimal server (OPAC plus this mod, ledger economy):
+* A bot test with two players passes all 87 checks on a minimal server (OPAC plus this mod, ledger economy):
   claim pricing and refunds, safe-zone PvP, the grace period, combat logging, the fee and 24 h switch,
-  Protected deaths, the bank menu, the government market (counter, sell, buy from the shelf, stock price, stopped items, money conservation, audit), roles, `/handle` proposals, votes and overrides, employees, the price index, farm tax, service fees, bans and train fares, the bounty, Nether warrants, the sidebar, `/trade` (window,
+  Protected deaths, the `/bank` menu, the government market (counter, sell, buy from the shelf, stock price, stopped items, money conservation, audit), roles, `/handle` proposals, votes and overrides, employees, the price index, farm tax, service fees, bans and train fares, the bounty, Nether warrants, the sidebar, `/trade` (window,
   values, money, accepts, swap, cancel), `/price`, base values, `/chart`, `/economy` and owned mobs in safe and plunder zones.
-
-## Approved, not built yet (user, 2026-12-22)
-
-Rule changes only. The full fix list is kept private because this repo is public.
-
-* Officials get automatic pay. They pay the employees they hired, up to the hours worked.
-* Employees must be Protected.
-* Only Rogue Zone time counts toward surviving a bounty.
-* Players can only claim, or see the price of, the chunk they stand in.
-* Only the court fines. Unpaid fines and taxes start the 24-hour countdown to Rogue.
-* Sheriff warrants with a time limit.
 
 ## Not yet tested or built
 

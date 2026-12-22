@@ -36,7 +36,9 @@ public final class DeathService {
         long carriedPart = Math.round(carriedValue(player) * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
         long penalty = carriedPart + PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), 0);
         if (Config.PENALTY_CAP.get() > 0) penalty = Math.min(penalty, Config.PENALTY_CAP.get());
-        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY);
+        // Leave the next protection fee in the bank (the rest becomes debt), so a death never makes someone a Rogue.
+        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY, ProtectionFee.reserve());
+        r.diedSinceFee = true;
         if (rogueKill) {
             long paid = Math.round((c.fromBank() + c.fromCarried()) * Config.ROGUE_KILL_KILLER_SHARE.get());
             long got = paid > 0 ? dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, paid) : 0;
