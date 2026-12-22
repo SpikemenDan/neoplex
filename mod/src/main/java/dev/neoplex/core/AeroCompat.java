@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
 import java.lang.reflect.Method;
+import java.util.UUID;
 
 /**
  * Ships in Rogue Zones can be broken, shot down and looted, even when claimed with AeroClaims. Ships in safe zones
@@ -29,24 +30,54 @@ public final class AeroCompat {
         }
     }
 
+    private static Method getClaimAt, getOwner, isActive;
+    private static boolean lookedClaims;
+
+    /** The AeroClaims owner of the claimed ship at pos, or null if pos isn't part of an active claimed ship. */
+    public static UUID shipOwner(ServerLevel level, BlockPos pos) {
+        synchronized (AeroCompat.class) {
+            if (!lookedClaims) {
+                lookedClaims = true;
+                try {
+                    Class<?> cm = Class.forName("com.mapter.aeroclaims.claim.ClaimManager");
+                    Class<?> c = Class.forName("com.mapter.aeroclaims.claim.Claim");
+                    getClaimAt = cm.getMethod("getClaimAtWithMargin", ServerLevel.class, BlockPos.class);
+                    getOwner = c.getMethod("getOwner");
+                    isActive = c.getMethod("isActive");
+                } catch (ReflectiveOperationException | LinkageError e) {
+                    getClaimAt = null;
+                }
+            }
+        }
+        if (getClaimAt == null) return null;
+        try {
+            Object claim = getClaimAt.invoke(null, level, pos);
+            if (claim == null || !(Boolean) isActive.invoke(claim)) return null;
+            return (UUID) getOwner.invoke(claim);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** The world position a ship block is over, the position itself for a world block, or null if unknown. */
+    public static BlockPos worldPos(Level level, BlockPos pos) {
+        lookUp();
+        if (isOnShip == null) return pos;
+        try {
+            if (!(Boolean) isOnShip.invoke(null, level, pos)) return pos;
+            Object ship = getShipAt.invoke(null, level, pos);
+            double[] w = ship == null ? null : (double[]) getShipWorldPos.invoke(null, ship);
+            return w == null || w.length < 3 ? null : BlockPos.containing(w[0], w[1], w[2]);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
     /** True when AeroClaims protection should be ignored at pos (a ship block or a world position). */
     public static boolean inRogueZone(Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel sl) || !Config.ROGUE_SHIPS_UNPROTECTED.get()) return false;
-        lookUp();
-        BlockPos world = pos;
-        if (isOnShip != null) {
-            try {
-                if ((Boolean) isOnShip.invoke(null, level, pos)) {
-                    Object ship = getShipAt.invoke(null, level, pos);
-                    double[] w = ship == null ? null : (double[]) getShipWorldPos.invoke(null, ship);
-                    if (w == null || w.length < 3) return false;
-                    world = BlockPos.containing(w[0], w[1], w[2]);
-                }
-            } catch (ReflectiveOperationException | RuntimeException e) {
-                return false;
-            }
-        }
-        return !Opac.isSafeZone(sl, world);
+        BlockPos world = worldPos(level, pos);
+        return world != null && !Opac.isSafeZone(sl, world);
     }
 
     private AeroCompat() {}

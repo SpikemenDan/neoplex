@@ -109,6 +109,26 @@ public final class Commands {
                     return 1;
                 }))));
 
+        d.register(literal("warrant").executes(c -> say(c, dev.neoplex.core.gov.Law.list(c.getSource().getServer())))
+                .then(literal("list").executes(c -> say(c, dev.neoplex.core.gov.Law.list(c.getSource().getServer()))))
+                .then(literal("issue").requires(s -> s.hasPermission(2) || (s.getPlayer() != null
+                                && dev.neoplex.core.gov.Government.has(s.getServer(), s.getPlayer().getUUID(), dev.neoplex.core.gov.Role.JUSTICE)))
+                        .then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile())
+                                .then(argument("permissions", StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"move", "search", "seize", "break", "all", "move,search", "search,seize"}, b))
+                                        .then(argument("hours", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
+                                                .then(argument("reason", StringArgumentType.greedyString()).executes(c -> warrantIssue(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "hours")))))
+                                        .then(argument("reason", StringArgumentType.greedyString()).executes(c -> warrantIssue(c, Config.WARRANT_DEFAULT_HOURS.get()))))))
+                .then(literal("revoke").requires(s -> s.hasPermission(2) || (s.getPlayer() != null
+                                && dev.neoplex.core.gov.Government.has(s.getServer(), s.getPlayer().getUUID(), dev.neoplex.core.gov.Role.JUSTICE)))
+                        .then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> {
+                            var g = net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles(c, "player").iterator().next();
+                            return say(c, dev.neoplex.core.gov.Law.revoke(c.getSource().getServer(), c.getSource().getTextName(), g.getId(), g.getName()));
+                        }))));
+
+        d.register(literal("impound").executes(c -> say(c, "Impounded ships are locked until their owner pays " + Economies.fmt(Config.IMPOUND_FEE.get()) + " with /impound pay."))
+                .then(literal("pay").executes(c -> say(c, dev.neoplex.core.gov.Law.pay(c.getSource().getPlayerOrException())))));
+
         d.register(literal("bounty").executes(c -> {
             c.getSource().sendSystemMessage(BountyService.describe(c.getSource().getServer()));
             return 1;
@@ -207,6 +227,18 @@ public final class Commands {
                 })))
                 .then(literal("info").then(argument("player", EntityArgument.player())
                         .executes(c -> info(c.getSource(), EntityArgument.getPlayer(c, "player"))))));
+    }
+
+    private static int say(CommandContext<CommandSourceStack> c, String msg) {
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg(msg), false);
+        return 1;
+    }
+
+    private static int warrantIssue(CommandContext<CommandSourceStack> c, int hours) throws CommandSyntaxException {
+        var g = net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles(c, "player").iterator().next();
+        int h = Math.min(hours, Config.WARRANT_MAX_HOURS.get());
+        return say(c, dev.neoplex.core.gov.Law.issue(c.getSource().getServer(), c.getSource().getTextName(), g.getId(), g.getName(),
+                StringArgumentType.getString(c, "permissions"), h, StringArgumentType.getString(c, "reason")));
     }
 
     private static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

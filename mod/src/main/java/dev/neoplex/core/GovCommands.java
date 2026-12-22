@@ -78,7 +78,7 @@ public final class GovCommands {
                 }))
                 .then(literal("service").requires(role(Role.MINISTER, Role.PRESIDENT))
                         .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("type", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.TRAIN, Services.ROAD, Services.SERVICE}, b))
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.TRAIN, Services.ROAD, Services.SERVICE, Services.IMPOUND}, b))
                                 .then(argument("from", BlockPosArgument.blockPos()).then(argument("to", BlockPosArgument.blockPos()).executes(GovCommands::serviceAdd))))))
                         .then(literal("rule").then(argument("name", StringArgumentType.word()).then(argument("status", StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"protected", "rogue"}, b))
@@ -211,8 +211,8 @@ public final class GovCommands {
 
     private static int serviceAdd(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         String name = StringArgumentType.getString(c, "name"), type = StringArgumentType.getString(c, "type");
-        if (!type.equals(Services.TRAIN) && !type.equals(Services.ROAD) && !type.equals(Services.SERVICE))
-            return say(c, "Type must be train, road or service.");
+        if (!type.equals(Services.TRAIN) && !type.equals(Services.ROAD) && !type.equals(Services.SERVICE) && !type.equals(Services.IMPOUND))
+            return say(c, "Type must be train, road, service or impound.");
         var t = Services.create(name, type, c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "from"), BlockPosArgument.getLoadedBlockPos(c, "to"));
         PPData d = PPData.get(c.getSource().getServer());
         d.services.put(name, t);
