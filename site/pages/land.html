@@ -9,7 +9,7 @@ lead: Claim chunks on the map screen or with <code>/oclaims claim</code>. The go
   <div class="land">
     <div>
       <ul>
-        <li>Each teammate takes 2% off, up to 30%. In a team, a chunk still belongs to whoever bought it.</li>
+        <li>The price depends only on how many chunks you own yourself. Being in a team doesn't change it, and each chunk belongs to whoever bought it.</li>
         <li>Villages and temples cost three times as much while they have unopened loot.</li>
         <li>Giving land back refunds 50%.</li>
         <li>The Nether and the End need a government warrant, at 1,024 per chunk on top of the price.</li>
@@ -31,11 +31,10 @@ lead: Claim chunks on the map screen or with <code>/oclaims claim</code>. The go
     <form id="calc">
       <h3>What Will My Next Chunk Cost?</h3>
       <label for="own">Chunks you own <output id="ownv">9</output></label><input type="range" id="own" min="0" max="80" value="9">
-      <label for="mates">Teammates <output id="matesv">3</output></label><input type="range" id="mates" min="0" max="20" value="3">
       <label class="check"><input type="checkbox" id="loot"> It has unopened loot</label>
       <label class="check"><input type="checkbox" id="rogue"> I'm a Rogue with a land warrant</label>
-      <p class="price" aria-live="polite"><b id="price">187</b> spurs</p>
-      <p id="note">You'd get 94 back if you returned it.</p>
+      <p class="price" aria-live="polite"><b id="price">199</b> spurs</p>
+      <p id="note">You'd get 100 back if you returned it.</p>
     </form>
     <div class="wide">{{img:town|A walled village under a cliff}}</div>
   </div>
