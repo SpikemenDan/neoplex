@@ -34,5 +34,5 @@ for x in files+extra:
 it='hash-format = "sha256"\n'+''.join(f'\n[[files]]\nfile = {q(p)}\nhash = {q(h)}\nmetafile = true\n' for p,h in sorted(idx))
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
-open(OUT+'/pack.toml','w').write(f'name = "Plunder & Protect"\nauthor = "SpikemenDan"\nversion = "0.1.19"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.20"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
 print(len(idx),'mod files')
