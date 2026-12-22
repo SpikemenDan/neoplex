@@ -166,6 +166,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue GOV_LAND_ACCESS;
     public static final ModConfigSpec.DoubleValue REPEAT_OFFENSE_MULTIPLIER;
     public static final ModConfigSpec.IntValue ROBBERY_BOUNTIES_PER_DAY;
+    public static final ModConfigSpec.LongValue ROBBERY_BOUNTY_MAX;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -449,6 +450,7 @@ public final class Config {
         DECOY_GROUP_SIZE = b.comment("Decoy refused chunks come in square groups this wide, like a stronghold's buffer").defineInRange("decoyGroupSize", 3, 1, 9);
         GOV_LAND_ACCESS = b.comment("Officials and government employees can build and open containers on government land (server claims) without op").define("govLandAccess", true);
         ROBBERY_BOUNTIES_PER_DAY = b.comment("Most treasury-paid robbery bounties per robber, and per ATM owner, each day").defineInRange("robberyBountiesPerDay", 1, 0, 100);
+        ROBBERY_BOUNTY_MAX = b.comment("Largest robbery bounty the treasury pays").defineInRange("robberyBountyMax", 512L, 0L, 1_000_000_000L);
         HANDLE_LOCKED = b.comment("Settings /handle votes can't change (admins still can with /ppadmin config)").defineListAllowEmpty("handleLocked",
                 List.of("handleLocked", "currencyName", "currencySingular", "roleSeats", "hiringRoles", "termDays", "termDaysDefault", "firstMonthTermDays", "vacateOnTermEnd", "warrantMaxHours"), () -> "", o -> o instanceof String);
         b.pop();
