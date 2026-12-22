@@ -16,7 +16,7 @@ Everything that updates players reads
 * **Neoplex Launcher** (`launcher/`, the default for players on the official Minecraft Launcher): checks the pack on start, downloads only what changed, deletes mods we removed, then opens the Minecraft Launcher.
 * **Prism Launcher** (secondary): the "Neoplex" instance's pre-launch command runs `packwiz-installer-bootstrap.jar` against the same link.
 
-Optional mods that belong together share the exact same description text (the Voxy set), so they show as one choice. `options.txt` is marked `preserve = true`, so it only sets defaults (zoom on C) on a fresh install.
+Each optional mod is a checkbox in Neoplex Launcher, off by default. Files that belong together (Voxy, Roxy and Forgified Fabric API) share the exact same description, so they show as one checkbox. The text before the colon is the name. `options.txt` is marked `preserve = true`, so it only sets defaults (zoom on C) on a fresh install.
 
 No jar is stored here. Every mod file is downloaded from its official source: Modrinth's CDN, or CurseForge's CDN
 for the four CurseForge-only mods. That's why All Rights Reserved mods (Essential, Villager Recruits, the

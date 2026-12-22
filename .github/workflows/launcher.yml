@@ -1,0 +1,157 @@
+name: Launcher
+
+on:
+  pull_request:
+    paths: [launcher/**, .github/workflows/launcher.yml]
+  push:
+    branches: [main]
+    paths: [launcher/**, .github/workflows/launcher.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and open on Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go vet ./... && go test ./...
+      - run: ./build-windows.sh
+      - name: Open the app, click Play and take pictures
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -Namespace Win -Name Api -MemberDefinition @'
+            [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr w, int[] r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr w);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);
+          '@
+          [Win.Api]::SetProcessDPIAware() | Out-Null
+          function Picture($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+            $i.Save("$PWD/dist/$name.png")
+          }
+          $log = "$env:APPDATA/Neoplex/launcher.log"
+          # A Minecraft folder, so that Play is the main button.
+          New-Item -Force -ItemType Directory "$env:APPDATA/.minecraft" | Out-Null
+          Set-Content "$env:APPDATA/.minecraft/launcher_profiles.json" '{"profiles":{}}'
+          $p = Start-Process dist/Neoplex-Launcher.exe -PassThru
+          Start-Sleep 12
+          Picture window
+          $p.Refresh()
+          if ($p.HasExited) { Get-Content $log; throw "The app closed by itself (exit code $($p.ExitCode))" }
+          $r = New-Object int[] 4
+          [Win.Api]::GetWindowRect($p.MainWindowHandle, $r) | Out-Null
+          [Win.Api]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
+          # Middle of the Play button, measured from the bottom left so the title bar's height doesn't matter.
+          [Win.Api]::SetCursorPos($r[0] + 210, $r[3] - 354) | Out-Null
+          Start-Sleep 1
+          [Win.Api]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Api]::mouse_event(4, 0, 0, 0, 0)
+          Start-Sleep 3
+          Picture clicked
+          Stop-Process $p
+          Get-Content $log
+          # A working click starts the install, which logs the pack version.
+          if (-not (Select-String -Path $log -Pattern " pack " -SimpleMatch)) { throw "Clicking Play did nothing" }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Neoplex-Launcher
+          path: launcher/dist/
+
+  mac:
+    name: Build and open on a Mac
+    runs-on: macos-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go vet ./... && go test ./...
+      - run: ./build-mac.sh
+      - name: Unzip like a player would, and open it
+        run: |
+          mkdir /tmp/player && ditto -x -k dist/Neoplex-Launcher-Mac.zip /tmp/player
+          app="/tmp/player/Neoplex Launcher.app"
+          lipo -info "$app/Contents/MacOS/NeoplexLauncher"
+          codesign --verify --strict --verbose=2 "$app"
+          open "$app"
+          sleep 12
+          cat "$HOME/Library/Application Support/Neoplex/launcher.log"
+          pgrep -f "Neoplex Launcher.app" || { echo "The app closed by itself"; exit 1; }
+          screencapture -x dist/window-mac.png || true
+          rm -rf "dist/Neoplex Launcher.app"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Neoplex-Launcher-Mac
+          path: launcher/dist/
+
+  install:
+    name: Install the real pack (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go test ./core -run Live -v
+        env:
+          NEOPLEX_LIVE: "1"
+
+  release:
+    name: Release if the version is new
+    if: github.ref == 'refs/heads/main'
+    needs: [build, mac, install]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Neoplex-Launcher*
+          merge-multiple: true
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="launcher-v$(cat launcher/VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released. Raise launcher/VERSION to release again."
+            exit 0
+          fi
+          (cd dist && sha256sum Neoplex-Launcher.exe Neoplex-Launcher-Mac.zip > SHA256SUMS.txt)
+          gh release create "$tag" dist/Neoplex-Launcher.exe dist/Neoplex-Launcher-Mac.zip dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --latest --title "Neoplex Launcher $(cat launcher/VERSION)" \
+            --notes "Windows: Neoplex-Launcher.exe. Mac: Neoplex-Launcher-Mac.zip. How to install, and what to do about the security warnings: https://spikemendan.github.io/neoplex"
