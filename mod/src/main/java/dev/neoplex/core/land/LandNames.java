@@ -83,7 +83,7 @@ public final class LandNames {
         return who + (party.getAllyCount() > 0 ? ", nation of " : ", ") + pn;
     }
 
-    static String ownerName(MinecraftServer server, UUID id) {
+    public static String ownerName(MinecraftServer server, UUID id) {
         var info = Opac.api(server).getServerClaimsManager().getPlayerInfo(id);
         String n = info == null ? null : info.getPlayerUsername();
         if (n == null || n.isBlank()) {

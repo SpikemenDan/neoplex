@@ -13,9 +13,15 @@ public final class VoteMath {
      * ({@code presidentVote}: 1 yes, 0 no, -1 didn't vote; a tie with no president vote fails).
      */
     public static int result(int yes, int no, int quorum, int presidentVote) {
-        if (yes + no < quorum) return -1;
-        if (yes > no) return 1;
-        if (yes < no) return 0;
+        return result(yes, no, quorum, presidentVote, 0.5);
+    }
+
+    /** Same, with a configurable majority: the yes share of (yes + no) must be above it; exactly on it is a tie. */
+    public static int result(int yes, int no, int quorum, int presidentVote, double majority) {
+        if (yes + no < quorum || yes + no == 0) return -1;
+        double share = yes / (double) (yes + no);
+        if (share > majority + 1e-9) return 1;
+        if (share < majority - 1e-9) return 0;
         return presidentVote == 1 ? 1 : 0;
     }
 

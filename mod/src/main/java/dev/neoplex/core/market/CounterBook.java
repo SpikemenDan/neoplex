@@ -135,7 +135,7 @@ public final class CounterBook {
             boolean food = e.getValue().has(DataComponents.FOOD);
             String n = e.getValue().getHoverName().getString();
             if (n.length() > 16) n = n.substring(0, 15) + ".";
-            lines.add(n + ": " + Economies.fmt(Warehouse.buyQuote(id, 1, food)).replace(" spurs", "") + " (" + e.getValue().getCount() + ")");
+            lines.add(n + ": " + Economies.fmt(Warehouse.buyQuote(id, 1, food)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), "") + " (" + e.getValue().getCount() + ")");
         }
         if (lines.isEmpty()) lines.add("The shelf is empty.");
         for (int i = 0; i < lines.size() && pages.size() < MAX_PAGES; i += LINES_PER_PAGE) {

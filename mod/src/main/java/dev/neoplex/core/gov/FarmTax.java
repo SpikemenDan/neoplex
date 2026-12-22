@@ -91,6 +91,7 @@ public final class FarmTax {
             d.taxDue.put(e.getKey(), e.getValue() - owed);
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             var ch = Payments.chargeWithDebt(server, e.getKey(), p, owed, Treasury.TAX);
+            if (ch.toDebt() > 0) dev.neoplex.core.rules.StatusService.startDebtCountdown(server, e.getKey(), "your farm tax");
             total += owed;
             if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Farm tax for yesterday: " + Economies.fmt(owed)
                     + (ch.toDebt() > 0 ? ". " + Economies.fmt(ch.toDebt()) + " of it became debt." : ".")));

@@ -51,7 +51,11 @@ public final class AtmService {
         return Opac.isSafeZone(level, pos) ? Config.ATM_FEE_MAX_SAFE.get() : Config.ATM_FEE_MAX.get();
     }
 
-    private static final double[] FEE_STEPS = {0, 0.01, 0.02, 0.03, 0.05, 0.10};
+    private static double[] feeSteps() {
+        return Config.ATM_FEE_STEPS.get().stream().mapToDouble(x -> {
+            try { return Double.parseDouble(x.trim()) / 100.0; } catch (NumberFormatException e) { return -1; }
+        }).filter(x -> x >= 0).sorted().toArray();
+    }
 
     public static boolean isAtm(BlockState s) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(s.getBlock());
@@ -89,7 +93,7 @@ public final class AtmService {
     public static void cycleFee(ServerPlayer p, PPData.Atm a, ServerLevel level, BlockPos pos) {
         double max = feeCap(level, pos);
         double next = 0;
-        for (double f : FEE_STEPS) if (f > a.fee + 1e-9 && f <= max + 1e-9) { next = f; break; }
+        for (double f : feeSteps()) if (f > a.fee + 1e-9 && f <= max + 1e-9) { next = f; break; }
         a.fee = next;
         PPData.get(p.getServer()).setDirty();
         p.displayClientMessage(Component.literal(String.format(Locale.ROOT, "ATM fee set to %.0f%%.", next * 100)), true);
@@ -228,7 +232,7 @@ public final class AtmService {
 
     public static boolean isOwnerOrGov(MinecraftServer server, PPData.Atm a, ServerPlayer p) {
         if (a.owner != null) return a.owner.equals(p.getUUID());
-        return p.hasPermissions(2) || Government.has(server, p.getUUID(), Role.TREASURER, Role.MINISTER, Role.PRESIDENT)
+        return p.hasPermissions(2) || Government.can(server, p.getUUID(), Role.Perm.BANK)
                 || PPData.get(server).employees.containsKey(p.getUUID());
     }
 
@@ -239,33 +243,58 @@ public final class AtmService {
         return false;
     }
 
-    /** A non-owner broke or opened a drawer: alarm, combat tag, a price on their head, court log. */
-    public static void robbery(ServerPlayer robber, ServerLevel level, BlockPos atmPos, long value) {
+    /** Drawers a robber has open: what was in them when opened, so the bounty is set on what they actually take. */
+    private static final java.util.Map<UUID, Object[]> OPEN_DRAWERS = new java.util.HashMap<>();
+
+    /** A robber opened a drawer: alarm and fight tag now, the bounty when they close it, on the coins taken. */
+    public static void robberyOpened(ServerPlayer robber, ServerLevel level, BlockPos atmPos, String drawerKey, boolean alarm) {
+        long value = drawerValue(robber.getServer(), drawerKey);
+        if (alarm) robbery(robber, level, atmPos, value, 0);
+        OPEN_DRAWERS.put(robber.getUUID(), new Object[]{level, atmPos, drawerKey, value});
+    }
+
+    /** Called when the robber closes any container. */
+    public static void robberyClosed(ServerPlayer robber) {
+        Object[] o = OPEN_DRAWERS.remove(robber.getUUID());
+        if (o == null) return;
+        long before = (Long) o[3];
+        long taken = Math.max(0, before - drawerValue(robber.getServer(), (String) o[2]));
+        if (taken > 0) robbery(robber, (ServerLevel) o[0], (BlockPos) o[1], -1, taken);
+    }
+
+    /**
+     * A non-owner robbed a drawer. value >= 0: alarm, combat tag and court log (value = coins in the drawer).
+     * taken > 0: a bounty of robberyBountyShare of the coins actually taken.
+     */
+    public static void robbery(ServerPlayer robber, ServerLevel level, BlockPos atmPos, long value, long taken) {
         MinecraftServer server = robber.getServer();
         PPData d = PPData.get(server);
         PPData.Atm a = atm(server, Warehouse.key(level, atmPos));
         String where = atmPos.getX() + " " + atmPos.getY() + " " + atmPos.getZ();
         String name = robber.getGameProfile().getName();
+        if (value >= 0) {
         Component alarm = Component.literal("[Alarm] " + name + " is robbing " + (a.owner == null ? "a government" : "your")
                 + " ATM at " + where + " (" + Economies.fmt(value) + " in the drawer).").withStyle(ChatFormatting.RED);
         if (a.owner != null) {
             ServerPlayer o = server.getPlayerList().getPlayer(a.owner);
             if (o != null && o != robber) o.sendSystemMessage(alarm);
         }
-        for (UUID s : Government.holders(server, Role.SHERIFF)) {
+        for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
             ServerPlayer sp = server.getPlayerList().getPlayer(s);
             if (sp != null && sp != robber) sp.sendSystemMessage(alarm);
         }
         CombatTracker.tag(robber.getUUID(), Config.ROBBERY_TAG_SECONDS.get());
-        long reward = Math.round(value * Config.ROBBERY_BOUNTY_SHARE.get());
+        Warehouse.log(server, "[robbery] " + name + " robbed ATM " + Warehouse.key(level, atmPos) + " owner "
+                + (a.owner == null ? "government" : d.player(a.owner).lastName) + " drawer " + value);
+        }
+        long reward = Math.round(taken * Config.ROBBERY_BOUNTY_SHARE.get());
         if (reward > 0) {
             d.wanted.merge(robber.getUUID(), reward, Long::sum);
             d.setDirty();
             server.getPlayerList().broadcastSystemMessage(Component.literal("Wanted: " + name + " robbed an ATM near " + atmPos.getX() + " " + atmPos.getZ()
                     + ". Kill them for " + Economies.fmt(d.wanted.get(robber.getUUID())) + ".").withStyle(dev.neoplex.core.Theme.ACCENT), false);
+            Warehouse.log(server, "[robbery] " + name + " took " + taken + " from ATM " + Warehouse.key(level, atmPos) + ", bounty " + reward);
         }
-        Warehouse.log(server, "[robbery] " + name + " robbed ATM " + Warehouse.key(level, atmPos) + " owner "
-                + (a.owner == null ? "government" : d.player(a.owner).lastName) + " drawer " + value);
     }
 
     /** On any player death: pays a robber's bounty to a non-teammate killer. */
