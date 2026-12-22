@@ -26,9 +26,11 @@ public final class CombatTracker {
      * or null if it isn't one player's side hitting another's (wild mobs, own recruits, self-damage).
      */
     public static UUID[] sides(DamageSource source, net.minecraft.world.entity.Entity victim) {
-        UUID v = Owners.of(victim);
+        // Attacker first: most damage (falls, fire, mobs hitting mobs) has no owned attacker, so the victim lookup is skipped.
         UUID a = Owners.of(source.getEntity());
-        if (v == null || a == null || v.equals(a)) return null;
+        if (a == null) return null;
+        UUID v = Owners.of(victim);
+        if (v == null || v.equals(a)) return null;
         return new UUID[]{v, a};
     }
 

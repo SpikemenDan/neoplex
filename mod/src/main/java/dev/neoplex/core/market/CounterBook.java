@@ -108,6 +108,8 @@ public final class CounterBook {
     private static void refreshLectern(MinecraftServer server, String name, LecternBlockEntity lectern) {
         ItemStack book = lectern.getBook().copy();
         write(server, name, book);
+        // Only touch the lectern when the pages changed, so unchanged books send no block updates.
+        if (java.util.Objects.equals(book.get(DataComponents.WRITTEN_BOOK_CONTENT), lectern.getBook().get(DataComponents.WRITTEN_BOOK_CONTENT))) return;
         lectern.setBook(book);
         lectern.setChanged();
     }
@@ -115,7 +117,7 @@ public final class CounterBook {
     private static void write(MinecraftServer server, String name, ItemStack book) {
         PPData.Counter c = PPData.get(server).counters.get(name);
         if (c.kind.equals("bank")) { writeBank(server, name, book); return; }
-        Warehouse.refresh(server);
+        Warehouse.refreshIfOlder(server, 100);
         List<Filterable<Component>> pages = new ArrayList<>();
         int pct = Warehouse.slotsTotal() == 0 ? 0 : 100 * Warehouse.slotsUsed() / Warehouse.slotsTotal();
         String status = !Warehouse.isOpen() ? "CLOSED (no warehouse)" : c.intake == null ? "Not buying (no intake)" : "Open";

@@ -539,6 +539,11 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   m = await run(B, '/pp', /Zone:/);
   check('the repossessed chunk is no longer safe', m && /Zone: plunder/.test(m), m);
 
+  let p0 = log.length; cmd('ppadmin perf'); await sleep(800);
+  const perf = log.slice(p0).join('\n');
+  console.log('PERF ' + perf.replace(/\n/g, ' | '));
+  const avg = /([0-9.]+) ms per tick on average/.exec(perf);
+  check('Neoplex Core costs under 0.5 ms per tick on average', avg && parseFloat(avg[1]) < 0.5, avg && avg[0]);
   finish();
 })().catch(e => { check('harness', false, e.stack); finish(); });
 

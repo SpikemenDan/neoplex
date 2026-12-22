@@ -60,7 +60,7 @@ public final class CounterMenu extends ChestMenu {
         display.clearContent();
         PPData.Counter c = counter();
         if (c == null) { player.closeContainer(); return; }
-        Warehouse.refresh(server);
+        Warehouse.refreshIfOlder(server, 20);
         display.setItem(HELP, icon(new ItemStack(Items.BOOK), "How this counter works", ChatFormatting.YELLOW,
                 "Buy: click an item below.",
                 "  Left = 1, right = 8, shift = 64.",

@@ -154,6 +154,15 @@ public final class Commands {
                             c.getSource().sendSuccess(() -> Component.literal("Bounty cleared."), true);
                             return 1;
                         })))
+                .then(literal("perf").executes(c -> {
+                            c.getSource().sendSystemMessage(Component.literal(Perf.report()));
+                            return 1;
+                        })
+                        .then(literal("reset").executes(c -> {
+                            Perf.reset();
+                            c.getSource().sendSuccess(() -> Component.literal("Neoplex Core timings reset."), true);
+                            return 1;
+                        })))
                 .then(literal("landfee").then(literal("bill").executes(c -> {
                     long t = dev.neoplex.core.land.PlundererLand.bill(c.getSource().getServer());
                     c.getSource().sendSuccess(() -> Component.literal("Billed Plunderer land fees: " + Economies.fmt(t) + "."), true);
