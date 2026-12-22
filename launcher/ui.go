@@ -303,7 +303,7 @@ func (u *ui) top(gtx layout.Context, v view) layout.Dimensions {
 		})
 	}
 	kids := []layout.FlexChild{
-		layout.Rigid(u.title), gap(14),
+		layout.Rigid(u.text(38, font.Bold, ink, "Neoplex")), gap(14),
 		layout.Rigid(u.text(17, font.SemiBold, tone, title)),
 	}
 	if body != "" {
