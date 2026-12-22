@@ -566,6 +566,23 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('walking into wild land shows Rogue Zone', titles.some(t => /Rogue Zone/.test(t)), titles.join(' | '));
   check("walking into a named land shows its name", titles.some(t => /Alice Town/.test(t)), titles.join(' | '));
 
+  // No food from villagers: new trades and trades a villager already had
+  cmd('execute in minecraft:overworld run tp Alice 700 -60 700');
+  cmd('summon minecraft:villager 702 -60 700 {NoAI:1b,Tags:["vf"],VillagerData:{profession:"minecraft:farmer",level:5,type:"minecraft:plains"}}');
+  cmd('summon minecraft:villager 700 -60 702 {NoAI:1b,Tags:["vo"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Offers:{Recipes:[{buy:{id:"minecraft:emerald",count:1},sell:{id:"minecraft:bread",count:6},maxUses:16},{buy:{id:"minecraft:wheat",count:20},sell:{id:"minecraft:emerald",count:1},maxUses:16}]}}');
+  await sleep(2500);
+  for (const [tag, label] of [['vf', 'a new farmer sells no food'], ['vo', "a villager's old food trades are removed"]]) {
+    const v = Object.values(A.entities).find(en => en.name === 'villager' && en.position.distanceTo(A.entity.position) < 5 && (tag === 'vf' ? en.position.x > 701 : en.position.z > 701));
+    let sells = 'no window';
+    if (v) {
+      try {
+        const w = await Promise.race([A.openVillager(v), sleep(5000).then(() => null)]);
+        if (w) { sells = w.trades.map(t => t.outputItem && t.outputItem.name).join(','); A.closeWindow(w); }
+      } catch (err) { sells = 'error ' + err.message; }
+    }
+    check(label, sells !== 'no window' && !/bread|pie|cookie|cake|golden_carrot|stew/.test(sells) && sells.length > 0, sells);
+  }
+
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);
   const perf = log.slice(p0).join('\n');
   console.log('PERF ' + perf.replace(/\n/g, ' | '));
