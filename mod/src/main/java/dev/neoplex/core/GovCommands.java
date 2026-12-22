@@ -106,7 +106,7 @@ public final class GovCommands {
                 .then(literal("propose").requires(role(Role.ECONOMIST))
                         .then(argument("setting", StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(
-                                        java.util.stream.Stream.concat(Policy.settings().keySet().stream(), java.util.stream.Stream.of(Policy.STOP, Policy.RESUME, Policy.PRINT)), b))
+                                        java.util.stream.Stream.concat(Policy.settings().keySet().stream(), Policy.ACTIONS.stream()), b))
                                 .then(argument("value", StringArgumentType.greedyString()).executes(GovCommands::propose))))
                 .then(literal("vote").then(argument("id", IntegerArgumentType.integer(1))
                         .then(literal("yes").executes(c -> vote(c, true)))
@@ -250,7 +250,7 @@ public final class GovCommands {
     private static int settings(CommandContext<CommandSourceStack> c) {
         StringBuilder b = new StringBuilder("Settings the Economist can propose:");
         Policy.settings().forEach((k, v) -> b.append(' ').append(k).append('=').append(v.get()).append(','));
-        b.append(" plus stopBuying <item>, resumeBuying <item>, printMoney <amount>.");
+        b.append(" plus stopBuying <item>, resumeBuying <item>, printMoney <amount>, targetPrice <item> <spurs|auto>, targetSupply <item> <amount|auto>.");
         return say(c, b.toString());
     }
 

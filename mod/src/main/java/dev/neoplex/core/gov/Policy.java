@@ -7,6 +7,7 @@ import dev.neoplex.core.data.Status;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Treasury;
 import dev.neoplex.core.market.Warehouse;
+import dev.neoplex.core.rules.ItemTargets;
 import dev.neoplex.core.rules.VoteMath;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -29,10 +30,13 @@ import java.util.UUID;
 /**
  * /handle: the Economist proposes a change to a rate or price, the server announces it, and Protected players who
  * were Protected when it was made vote for 24 hours. It passes with a yes majority and a quorum. Everything is logged
- * to the court log. Besides plain settings there are three actions: stopBuying, resumeBuying and printMoney.
+ * to the court log. Besides plain settings there are five actions: stopBuying, resumeBuying,
+ * printMoney, and targetPrice and targetSupply for one item ("minecraft:gunpowder 3", or "auto" to reset).
  */
 public final class Policy {
-    public static final String STOP = "stopBuying", RESUME = "resumeBuying", PRINT = "printMoney";
+    public static final String STOP = "stopBuying", RESUME = "resumeBuying", PRINT = "printMoney",
+            TARGET_PRICE = "targetPrice", TARGET_SUPPLY = "targetSupply";
+    public static final List<String> ACTIONS = List.of(STOP, RESUME, PRINT, TARGET_PRICE, TARGET_SUPPLY);
     private static Map<String, ModConfigSpec.ConfigValue<?>> settings;
 
     /** Every number or on/off setting in neoplexcore-server.toml, by its camelCase name. */
@@ -68,6 +72,15 @@ public final class Policy {
             ResourceLocation id = ResourceLocation.tryParse(value);
             return id != null && BuiltInRegistries.ITEM.containsKey(id) ? null : "Unknown item " + value + ".";
         }
+        if (isTarget(setting)) {
+            String[] p = value.trim().split("\\s+");
+            if (p.length != 2) return "Use: " + setting + " <item> <number or auto>.";
+            ResourceLocation id = ResourceLocation.tryParse(p[0]);
+            if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) return "Unknown item " + p[0] + ".";
+            if (!Warehouse.rawGood(id.toString())) return "The government doesn't trade " + id + ", so it has no target.";
+            try { ItemTargets.number(p[1]); return null; }
+            catch (IllegalArgumentException e) { return "Use a number above 0 (at most 1,000,000,000), or auto."; }
+        }
         if (setting.equalsIgnoreCase(PRINT)) {
             try { return Long.parseLong(value) > 0 ? null : "Amount must be positive."; }
             catch (NumberFormatException e) { return "Amount must be a whole number."; }
@@ -80,6 +93,10 @@ public final class Policy {
         } catch (IllegalArgumentException e) {
             return e.getMessage();
         }
+    }
+
+    private static boolean isTarget(String setting) {
+        return setting.equalsIgnoreCase(TARGET_PRICE) || setting.equalsIgnoreCase(TARGET_SUPPLY);
     }
 
     private static Object parse(ModConfigSpec.ConfigValue<?> v, String value) {
@@ -108,7 +125,11 @@ public final class Policy {
         }
     }
 
-    public static String current(String setting) {
+    public static String current(String setting, String value) {
+        if (isTarget(setting)) {
+            String id = ResourceLocation.parse(value.trim().split("\\s+")[0]).toString();
+            return ItemTargets.text(setting.equalsIgnoreCase(TARGET_PRICE) ? Warehouse.targetPrice(id) : Math.rint(Warehouse.target(id)));
+        }
         if (setting.equalsIgnoreCase(STOP) || setting.equalsIgnoreCase(RESUME) || setting.equalsIgnoreCase(PRINT)) return "-";
         var v = settings().get(setting);
         return v == null ? "?" : String.valueOf(v.get());
@@ -123,6 +144,14 @@ public final class Policy {
         if (setting.equalsIgnoreCase(PRINT)) {
             Treasury.print(server, Long.parseLong(value), "vote: " + who);
             Government.announce(server, Economies.fmt(Long.parseLong(value)) + " of new money was printed into the treasury.");
+            return;
+        }
+        if (isTarget(setting)) {
+            String[] p = value.trim().split("\\s+");
+            Config.ITEM_TARGETS.set(ItemTargets.with(Config.ITEM_TARGETS.get(), ResourceLocation.parse(p[0]).toString(),
+                    setting.equalsIgnoreCase(TARGET_PRICE), ItemTargets.number(p[1])));
+            Config.ITEM_TARGETS.save();
+            Warehouse.log(server, "[handle] " + setting + " " + value + " (" + who + ")");
             return;
         }
         ModConfigSpec.ConfigValue v = settings().get(setting);
@@ -157,7 +186,7 @@ public final class Policy {
         t.putInt("id", id);
         t.putString("setting", setting);
         t.putString("value", value);
-        t.putString("old", current(setting));
+        t.putString("old", current(setting, value));
         t.putString("by", byName);
         t.putLong("created", now);
         t.putLong("ends", now + Config.VOTE_HOURS.get() * 3_600_000L);
@@ -181,6 +210,10 @@ public final class Policy {
         if (s.equalsIgnoreCase(STOP)) return "stop buying " + v;
         if (s.equalsIgnoreCase(RESUME)) return "buy " + v + " again";
         if (s.equalsIgnoreCase(PRINT)) return "print " + v + " spurs into the treasury";
+        if (isTarget(s)) {
+            String[] p = v.trim().split("\\s+");
+            return "set the target " + (s.equalsIgnoreCase(TARGET_PRICE) ? "price" : "supply") + " of " + p[0] + " from " + t.getString("old") + " to " + p[1];
+        }
         return "set " + s + " from " + t.getString("old") + " to " + v;
     }
 

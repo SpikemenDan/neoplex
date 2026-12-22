@@ -25,12 +25,12 @@ start in `world/serverconfig/neoplexcore-server.toml` and reload when the file i
 | `/pp debt pay <amount>` | everyone | Pay off debt |
 | right-click a certified bank book on a lectern | everyone | Bank menu: balance, debt, credit left, interest, deposit and withdraw coins, pay off debt, choose cash-first or bank-first payments. There is no /bank command |
 | `/trade <player>`, `/trade accept\|deny <player>` | everyone | Trade window: items plus bank money, market value shown, both must accept |
-| `/price` | everyone | Government price, stock and base value of the held item |
+| `/price` | everyone | Government price, stock and target price of the held item (crafted items: base value only) |
 | place a bank terminal (bought, not craftable) with a chest or vault under it | everyone | Your ATM: others use their accounts there and pay your fee. Sneak-right-click to set the fee (up to 10% in plunder zones, 3% on claimed land) |
-| right-click a certified market book on a lectern | everyone | Government market: shift-click a stack to sell, click shelf items to buy |
+| right-click a certified market book on a lectern | everyone | Government market (raw materials only): shift-click a stack to sell, click shelf items to buy |
 | `/gov`, `/gov index`, `/gov tax` | everyone | Government roster, price index and wage, your farm tax so far today |
 | `/handle`, `/handle list`, `/handle settings`, `/handle vote <id> yes\|no` | everyone (votes: Protected) | Open proposals, history, settings, vote |
-| `/handle propose <setting> <value>` | Economist | Propose a change; also `stopBuying`, `resumeBuying <item>`, `printMoney <amount>` |
+| `/handle propose <setting> <value>` | Economist | Propose a change; also `stopBuying`, `resumeBuying <item>`, `printMoney <amount>`, `targetPrice <item> <spurs\|auto>`, `targetSupply <item> <amount\|auto>` |
 | `/gov hire\|fire <player>` | ministers, President | Government employees (paid per active hour) |
 | `/gov pay <player> <amount> <reason>`, `/gov treasury` | Treasurer | Pay from the treasury, treasury report |
 | `/gov fine <player> <amount> <reason>`, `/gov bounty <player>` | Sheriff (fines: justices too) | Fines go to the treasury, unpaid becomes debt |
@@ -60,9 +60,9 @@ Claiming itself still uses Open Parties and Claims (`/oclaims claim` or its map 
 
 ## Tests
 
-* Unit tests: `./gradlew test` (17: penalty, land, stock prices, votes and pay, base values, history, charts).
+* Unit tests: `./gradlew test` (21: penalty, land, stock prices, votes and pay, base values, history, charts).
 * Bot test: `e2e/test.js` starts a minimal server (NeoForge + Open Parties and Claims + this jar, ledger
-  economy) and drives two bot players through 87 checks: claims and refunds, safe-zone PvP, grace period,
+  economy) and drives two bot players through 134 checks: claims and refunds, safe-zone PvP, grace period,
   combat logging, status switching, Protected deaths, the bank menu, the government market and treasury, roles and votes, farm tax, service fees, bounty, Nether warrants,
   sidebar, trading, prices, charts and the economy menu.
   `cd e2e && npm install && node test.js /path/to/test-server`.
