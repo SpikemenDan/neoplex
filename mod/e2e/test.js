@@ -206,14 +206,25 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
   // Employees move stock from the intake to the shelf
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
-  cmd('give Bob minecraft:bread 1'); cmd('item replace block 303 -61 301 container.1 with minecraft:bread 4'); await sleep(800);
+  cmd('item replace block 303 -61 301 container.1 with minecraft:beef 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:bread 4'); await sleep(800);
   cw = await openCounter(B);
   if (cw) {
     check('shelf items are listed', cw.slots[9] && cw.slots[9].name === 'iron_ingot', cw.slots[9] && cw.slots[9].name);
     B.chatLog.length = 0;
     await B.clickWindow(9, 0, 0); // buy 1
     m = await said(B, /Bought|can't|sold out/);
+    check('crafted goods on a shelf are not for sale', cw.slots[10] && cw.slots[10].name === 'beef' && (!cw.slots[11] || cw.slots[11].name !== 'bread'), cw.slots.slice(9, 13).map(i => i && i.name).join(','));
     check('players buy from the shelf at the same price', m && /Bought 1 Iron Ingot for 8/.test(m), m);
+    B.closeWindow(cw); await sleep(500);
+  }
+  cmd('give Bob minecraft:iron_block 1'); await sleep(500);
+  cw = await openCounter(B);
+  if (cw) {
+    const block = cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_block');
+    B.chatLog.length = 0;
+    await B.clickWindow(block, 0, 1);
+    m = await said(B, /Sold|only trades/);
+    check('the government refuses crafted goods', m && /only trades raw materials/.test(m), m);
     B.closeWindow(cw); await sleep(500);
   }
   cmd('ppadmin market stop minecraft:iron_ingot'); await sleep(500);
@@ -243,7 +254,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
   const auditOut = log.slice(n0, n0 + 4).join(' | ');
-  check('audit catches stock put on a shelf outside the market (bread +4) and iron matches', /minecraft:bread: \+4/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
+  check('audit catches stock put on a shelf outside the market (beef +4), ignores crafted food, and iron matches', /minecraft:beef: \+4/.test(auditOut) && !/bread/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
   cmd('clear Bob');
 
   // Bounty
@@ -336,7 +347,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('clear Alice'); cmd('give Alice minecraft:diamond_block 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'diamond_block').slot - 36);
   m = await run(A, '/price', /diamond_block/);
-  check('untraded items get a base value from recipes', m && /Base value 605/.test(m), m);
+  check('crafted items show a base value but no government price', m && /Base value 605/.test(m) && /players set this price/.test(m), m);
   cmd('clear Alice'); cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(A, '/chart 7d', /Chart:/);
@@ -402,6 +413,19 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('ppadmin tax bill');
   m = await said(A, /Farm tax for yesterday: \d/);
   check('daily tax bill charges the claim owner', !!m, A.chatLog.join(' | '));
+
+  // Per-item targets (proposal #3; gunpowder starts at a target supply of 20,000)
+  A.chatLog.length = 0;
+  m = await run(A, '/handle propose targetSupply minecraft:iron_block 500', /doesn't trade|Proposal/);
+  check('crafted items have no targets', m && /doesn't trade minecraft:iron_block/.test(m), m);
+  m = await run(A, '/handle propose targetPrice minecraft:gunpowder 3', /Proposal/);
+  check('the economist proposes a target price for one item', m && /set the target price of minecraft:gunpowder from 2 to 3/.test(m), m);
+  cmd('ppadmin handle 3 true'); await sleep(500);
+  cmd('clear Alice'); cmd('give Alice minecraft:gunpowder 1'); await sleep(500);
+  A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'gunpowder').slot - 36);
+  m = await run(A, '/price', /gunpowder:/);
+  check('the new target price applies and the target supply is kept', m && /gunpowder: 6\.0 each/.test(m) && /of a normal 20000\. Target price 3\.0/.test(m), m);
+  cmd('clear Alice');
 
   // Service areas: fees and bans for Plunderers inside safe zones
   cmd('gov service add gate service 0 -61 12 3 -57 15');

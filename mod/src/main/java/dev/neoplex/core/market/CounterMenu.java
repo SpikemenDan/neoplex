@@ -95,7 +95,8 @@ public final class CounterMenu extends ChestMenu {
         }
         if (page > 0) display.setItem(PREV, icon(new ItemStack(Items.ARROW), "Previous page", ChatFormatting.GRAY));
         display.setItem(SELL_INFO, icon(new ItemStack(Items.HOPPER), "Sell: shift-click a stack in your inventory", ChatFormatting.GOLD,
-                "Only plain, stackable, undamaged items.",
+                "Raw materials only (ores, crops, wood, drops).",
+                "Crafted goods are for players to sell.",
                 "Check a price first with /price."));
         if (page + 1 < pages) display.setItem(NEXT, icon(new ItemStack(Items.ARROW), "Next page", ChatFormatting.GRAY));
         broadcastChanges();

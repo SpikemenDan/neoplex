@@ -7,7 +7,9 @@ import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.NumismaticsEconomy;
 import dev.neoplex.core.economy.Payments;
 import dev.neoplex.core.economy.Treasury;
+import dev.neoplex.core.rules.ItemTargets;
 import dev.neoplex.core.rules.StockMath;
+import dev.neoplex.core.rules.ValueSolver;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -156,34 +158,55 @@ public final class Warehouse {
     public static int slotsUsed() { return slotsUsed; }
     public static int slotsTotal() { return slotsTotal; }
 
-    /** Only plain, stackable, undamaged items that hold nothing else; never money itself. */
+    private static List<? extends String> goodsFrom;
+    private static final Map<String, Boolean> GOODS = new HashMap<>();
+
+    /** Whether the government market deals in this item at all (config rawGoods). Everything else is left to players. */
+    public static boolean rawGood(String id) {
+        List<? extends String> list = Config.RAW_GOODS.get();
+        if (list != goodsFrom) {
+            GOODS.clear();
+            goodsFrom = list;
+        }
+        return GOODS.computeIfAbsent(id, k -> ValueSolver.listed(list, k));
+    }
+
+    /** Only raw goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
     public static boolean tradable(ItemStack s) {
         if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged() || !s.getComponentsPatch().isEmpty()) return false;
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
         if (dev.neoplex.core.DisabledItems.disabled(s)) return false;
         String id = PriceBook.id(s);
-        return !NumismaticsEconomy.COINS.containsKey(id);
+        return rawGood(id) && !NumismaticsEconomy.COINS.containsKey(id);
     }
 
     public static boolean bought(String id) {
         return !Config.NOT_BOUGHT.get().contains(id);
     }
 
+    /** What one unit costs at normal stock: set by vote for this item, else its base value. */
+    public static double targetPrice(String id) {
+        Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).price();
+        return v != null ? v : BaseValues.of(id);
+    }
+
+    /** The stock that counts as normal: set by vote for this item, else worked out from its target price. */
     public static double target(String id) {
-        return StockMath.target(BaseValues.of(id), Config.TARGET_STOCK_VALUE.get(), Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
+        Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).supply();
+        return v != null ? v : StockMath.target(targetPrice(id), Config.TARGET_STOCK_VALUE.get(), Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
     }
 
     /** The government price of one unit right now (the only price the mod shows). */
     public static double price(String id) {
-        return StockMath.price(BaseValues.of(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id));
+        return StockMath.price(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id));
     }
 
     public static long sellQuote(String id, long n) {
-        return StockMath.payout(StockMath.sellValue(BaseValues.of(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n));
+        return StockMath.payout(StockMath.sellValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n));
     }
 
     public static long buyQuote(String id, long n, boolean food) {
-        double exact = StockMath.buyValue(BaseValues.of(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n);
+        double exact = StockMath.buyValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n);
         if (food) exact *= 1 + Config.FOOD_SURCHARGE.get();
         return StockMath.charge(exact);
     }
@@ -211,6 +234,7 @@ public final class Warehouse {
         if (stack.isEmpty()) return Component.literal("Nothing to sell.");
         String id = PriceBook.id(stack);
         String name = stack.getHoverName().getString();
+        if (!rawGood(id)) return Component.literal("The government only trades raw materials, so it doesn't buy " + name + ". Sell it to players.");
         if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
         if (!bought(id)) return Component.literal("The government isn't buying " + name + " right now.");
         refresh(server);
@@ -330,6 +354,7 @@ public final class Warehouse {
         ids.addAll(stock.keySet());
         int tol = Config.AUDIT_TOLERANCE.get();
         for (String id : ids) {
+            if (!rawGood(id)) { d.auditStrikes.remove(id); continue; } // no longer traded, so no longer counted
             long gap = stock(id) - d.expectedStock.getOrDefault(id, 0L);
             if (gap != 0) gaps.put(id, gap);
             if (Math.abs(gap) > tol) {
