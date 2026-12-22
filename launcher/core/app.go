@@ -26,9 +26,12 @@ const (
 type Settings struct {
 	Optional []string `json:"optional"` // IDs of the optional mods that are on
 	MemoryMB int      `json:"memoryMB"`
+
+	GameDir      string `json:"gameDir,omitempty"`      // "" until the player confirms one
+	MinecraftDir string `json:"minecraftDir,omitempty"` // "" for the usual place
 }
 
-// App holds the folders. Nothing outside DataDir and MinecraftDir is touched.
+// App holds the folders. Nothing outside DataDir, MinecraftDir and GameDir is touched.
 type App struct {
 	DataDir      string
 	MinecraftDir string
@@ -66,19 +69,32 @@ func New(icon string) (*App, error) {
 	if b, err := os.ReadFile(a.settingsPath()); err == nil {
 		_ = json.Unmarshal(b, &a.Settings)
 	}
+	if a.Settings.MinecraftDir != "" {
+		a.MinecraftDir = a.Settings.MinecraftDir
+	}
 	if a.Settings.MemoryMB < 2048 || a.Settings.MemoryMB > 32768 {
 		a.Settings.MemoryMB = SuggestMemory(totalMemoryMB())
 	}
+	a.adoptOldInstall()
 	return a, nil
 }
 
-// GameDir sits inside .minecraft on purpose. The Microsoft Store edition of the
-// Minecraft Launcher may redirect what the game writes elsewhere in AppData to
-// a private copy that disappears when the launcher is uninstalled.
-func (a *App) GameDir() string      { return filepath.Join(a.MinecraftDir, "neoplex") }
+// adoptOldInstall keeps installs made by test versions, which had their list
+// of files in DataDir.
+func (a *App) adoptOldInstall() {
+	old := filepath.Join(a.DataDir, "installed.json")
+	if _, err := os.Stat(old); err != nil {
+		return
+	}
+	if _, err := os.Stat(a.GameDir()); err == nil && os.Rename(old, a.statePath()) == nil {
+		a.Settings.GameDir = a.GameDir()
+		_ = a.SaveSettings()
+	}
+}
+
 func (a *App) LogPath() string      { return filepath.Join(a.DataDir, "launcher.log") }
 func (a *App) settingsPath() string { return filepath.Join(a.DataDir, "settings.json") }
-func (a *App) statePath() string    { return filepath.Join(a.DataDir, "installed.json") }
+func (a *App) statePath() string    { return filepath.Join(a.GameDir(), stateName) }
 func (a *App) markerPath() string   { return filepath.Join(a.DataDir, "neoforge.json") }
 func (a *App) cacheDir() string     { return filepath.Join(a.DataDir, "cache") }
 
@@ -130,6 +146,9 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 		}
 		return "", errNoProfiles()
 	}
+	if err := CheckGameDir(a.GameDir()); err != nil {
+		return "", err
+	}
 	report(Progress{Step: "Checking for updates"})
 	pack, err := a.FetchPack(ctx)
 	if err != nil {
@@ -144,11 +163,8 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 	}
 	a.Log("pack %s, neoforge %s, optional %q, memory %d", pack.Version, pack.NeoForge, a.Settings.Optional, a.Settings.MemoryMB)
 
-	if verify {
-		os.Remove(a.markerPath())
-	}
-	if !neoReady(a.MinecraftDir, pack.NeoForge, a.markerPath()) {
-		if err := a.installNeoForge(ctx, pack.NeoForge, report); err != nil {
+	if verify || !neoReady(a.MinecraftDir, pack.NeoForge, a.markerPath()) {
+		if err := a.installNeoForge(ctx, pack.NeoForge, verify, report); err != nil {
 			return "", explain("NeoForge couldn't be installed.", err)
 		}
 	}

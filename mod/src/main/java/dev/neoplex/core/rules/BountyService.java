@@ -28,13 +28,15 @@ public final class BountyService {
         PPData d = PPData.get(server);
         if (d.bountyTarget == null) {
             long today = LocalDate.now().toEpochDay();
-            if (d.bountyLastStartDay != today && server.getPlayerCount() >= Config.BOUNTY_MIN_ONLINE.get()) {
+            int startedToday = d.extra.getLong("bountyDay") == today ? d.extra.getInt("bountiesToday") : 0;
+            if (startedToday < Config.BOUNTIES_PER_DAY.get() && server.getPlayerCount() >= Config.BOUNTY_MIN_ONLINE.get()) {
                 start(server, null);
             }
             return;
         }
         ServerPlayer target = server.getPlayerList().getPlayer(d.bountyTarget);
         if (target == null) return; // paused while offline
+        if (ZoneService.inSafeZone(target)) return; // only time spent in a Rogue Zone counts
         d.bountyTicksLeft -= 20;
         d.setDirty();
         if (d.bountyTicksLeft <= 0) {
@@ -65,7 +67,10 @@ public final class BountyService {
         }
         d.bountyTarget = target.getUUID();
         d.bountyTicksLeft = Config.BOUNTY_SURVIVE_MINUTES.get() * 1200;
-        d.bountyLastStartDay = LocalDate.now().toEpochDay();
+        long day = LocalDate.now().toEpochDay();
+        if (d.extra.getLong("bountyDay") != day) { d.extra.putLong("bountyDay", day); d.extra.putInt("bountiesToday", 0); }
+        d.extra.putInt("bountiesToday", d.extra.getInt("bountiesToday") + 1);
+        d.bountyLastStartDay = day;
         d.bountyPastTargets.add(target.getUUID());
         d.setDirty();
         broadcast(server, "Daily bounty: " + target.getGameProfile().getName() + ". Kill them within "
@@ -103,7 +108,7 @@ public final class BountyService {
     }
 
     private static void broadcast(MinecraftServer server, String text) {
-        server.getPlayerList().broadcastSystemMessage(Component.literal(text).withStyle(ChatFormatting.GOLD), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal(text).withStyle(dev.neoplex.core.Theme.ACCENT), false);
     }
 
     private BountyService() {}

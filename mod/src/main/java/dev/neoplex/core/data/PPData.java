@@ -59,6 +59,10 @@ public final class PPData extends SavedData {
     /** ATMs by position key: owner (null = government) and fee. Robbers with a price on their head. */
     public final Map<String, Atm> atms = new java.util.TreeMap<>();
     public final Map<UUID, Long> wanted = new HashMap<>();
+    /** Small newer state (terms, payment limits, road passes), saved as-is. */
+    public CompoundTag extra = new CompoundTag();
+
+    public PPData() { dev.neoplex.core.gov.Role.clearCustom(); }
 
     public static final class Atm {
         public UUID owner;
@@ -158,6 +162,8 @@ public final class PPData extends SavedData {
         CompoundTag wt = new CompoundTag();
         wanted.forEach((u, v) -> wt.putLong(u.toString(), v));
         tag.put("wanted", wt);
+        extra.put("customRoles", dev.neoplex.core.gov.Role.saveCustom());
+        tag.put("extra", extra);
         CompoundTag ex = new CompoundTag();
         expectedStock.forEach(ex::putLong);
         tag.put("expectedStock", ex);
@@ -260,6 +266,8 @@ public final class PPData extends SavedData {
         }
         CompoundTag wt = tag.getCompound("wanted");
         for (String k : wt.getAllKeys()) d.wanted.put(UUID.fromString(k), wt.getLong(k));
+        d.extra = tag.getCompound("extra");
+        dev.neoplex.core.gov.Role.loadCustom(d.extra.getCompound("customRoles"));
         CompoundTag ex = tag.getCompound("expectedStock");
         for (String k : ex.getAllKeys()) d.expectedStock.put(k, ex.getLong(k));
         CompoundTag rl = tag.getCompound("roles");

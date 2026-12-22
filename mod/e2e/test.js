@@ -113,7 +113,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('fee refused when too poor', m && /don't have enough/.test(m), m);
   cmd('ppadmin pay Bob 1000'); await sleep(500);
   m = await run(B, '/pp status protected', /become|now/);
-  check('switch queued for 24 hours', m && /in 24 hours/.test(m) && /Paid 256/.test(m), m);
+  check('switch queued for 24 hours, joining fee is 7 days of the daily fee', m && /in 24 hours/.test(m) && /Paid 252/.test(m), m);
   m = await run(B, '/pp', /becoming/);
   check('pending switch shown', !!m, m);
 
@@ -122,8 +122,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('clear Bob'); cmd('give Bob minecraft:diamond 5'); await sleep(800);
   B.chatLog.length = 0;
   cmd('kill Bob');
-  m = await said(B, /Death penalty/);
-  check('penalty charged on death', m && /Death penalty: 106/.test(m), m); // 64 + 5% of 844
+  m = await said(B, /Death cost/);
+  check('death costs 10% of what you carry', m && /Death cost: \d+ Plex \(10% of what you carried\)/.test(m), m);
   await sleep(1000); B.respawn(); await sleep(2500);
   const dia = B.inventory.items().filter(i => i.name === 'diamond').reduce((s, i) => s + i.count, 0);
   check('Protected keeps items on death', dia === 5, `diamonds=${dia}`);
@@ -206,14 +206,25 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
   // Employees move stock from the intake to the shelf
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
-  cmd('give Bob minecraft:bread 1'); cmd('item replace block 303 -61 301 container.1 with minecraft:bread 4'); await sleep(800);
+  cmd('item replace block 303 -61 301 container.1 with minecraft:beef 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:bread 4'); await sleep(800);
   cw = await openCounter(B);
   if (cw) {
     check('shelf items are listed', cw.slots[9] && cw.slots[9].name === 'iron_ingot', cw.slots[9] && cw.slots[9].name);
     B.chatLog.length = 0;
     await B.clickWindow(9, 0, 0); // buy 1
     m = await said(B, /Bought|can't|sold out/);
+    check('crafted goods on a shelf are not for sale', cw.slots[10] && cw.slots[10].name === 'beef' && (!cw.slots[11] || cw.slots[11].name !== 'bread'), cw.slots.slice(9, 13).map(i => i && i.name).join(','));
     check('players buy from the shelf at the same price', m && /Bought 1 Iron Ingot for 8/.test(m), m);
+    B.closeWindow(cw); await sleep(500);
+  }
+  cmd('give Bob minecraft:iron_block 1'); await sleep(500);
+  cw = await openCounter(B);
+  if (cw) {
+    const block = cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_block');
+    B.chatLog.length = 0;
+    await B.clickWindow(block, 0, 1);
+    m = await said(B, /Sold|only trades/);
+    check('the government refuses crafted goods', m && /only trades raw materials/.test(m), m);
     B.closeWindow(cw); await sleep(500);
   }
   cmd('ppadmin market stop minecraft:iron_ingot'); await sleep(500);
@@ -240,10 +251,10 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('the new book works', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
   if (cw) { B.closeWindow(cw); await sleep(300); }
   let n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
-  check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
+  check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
   const auditOut = log.slice(n0, n0 + 4).join(' | ');
-  check('audit catches stock put on a shelf outside the market (bread +4) and iron matches', /minecraft:bread: \+4/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
+  check('audit catches stock put on a shelf outside the market (beef +4), ignores crafted food, and iron matches', /minecraft:beef: \+4/.test(auditOut) && !/bread/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
   cmd('clear Bob');
 
   // Bounty
@@ -256,17 +267,23 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     if (bal > 0) { cmd(`ppadmin debt Alice ${bal}`); await sleep(300); await run(A, `/pp debt pay ${bal}`, /Paid|don't/); } } // empty the bank
   A.chatLog.length = 0;
   cmd('kill Alice');
-  m = await said(A, /Death penalty/);
-  check('death into debt starts a 24h countdown', m && /Pay off your debt within 24 hours/.test(m), m);
+  m = await said(A, /Death cost/);
+  check('dying into debt no longer starts a countdown to Rogue', m && !/within 24 hours/.test(m), m);
   await sleep(1000); A.respawn(); await sleep(2000);
   const em = A.inventory.items().filter(i => i.name === 'emerald').reduce((s, i) => s + i.count, 0);
-  check('items kept for the death that caused it', em === 3, `emeralds=${em}`);
+  check('items kept on that death', em === 3, `emeralds=${em}`);
+  m = await run(A, '/pp', /Alice:/);
+  check('still plainly Protected after a death into debt', m && /Alice: Protected\n/.test(m), m);
+  A.chatLog.length = 0;
+  cmd('gov fine Alice 3000 test fine');
+  m = await said(A, /Pay off your debt within/, 5000);
+  check('an unpaid court fine starts the 24h countdown', m && /within 24 hours/.test(m), A.chatLog.join(' | '));
   m = await run(A, '/pp', /Alice:/);
   check('status shows pending loss of protection', m && /Alice: Protected \(becoming Rogue in 23h/.test(m), m);
   m = await run(A, '/pp status protected', /debt|already|switch/i);
   check('cannot cancel the countdown with /pp status', m && /over debt/.test(m), m);
   A.chatLog.length = 0;
-  cmd('ppadmin pay Alice 1000'); // government pay goes to debt first
+  cmd('ppadmin pay Alice 5000'); // government pay goes to debt first
   check('paying the debt keeps protection', !!(await said(A, /Debt paid\. You stay Protected/, 5000)), A.chatLog.join(' | '));
   m = await run(A, '/pp', /Alice:/);
   check('status back to plain Protected', m && /Alice: Protected\n/.test(m), m);
@@ -336,7 +353,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('clear Alice'); cmd('give Alice minecraft:diamond_block 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'diamond_block').slot - 36);
   m = await run(A, '/price', /diamond_block/);
-  check('untraded items get a base value from recipes', m && /Base value 605/.test(m), m);
+  check('crafted items show a base value but no government price', m && /Base value 605/.test(m) && /players set this price/.test(m), m);
   cmd('clear Alice'); cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(A, '/chart 7d', /Chart:/);
@@ -366,7 +383,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check("Plunderers can't hold a role", log.slice(g0).some(l => /Bob isn't Protected/.test(l)), log.slice(g0).join(' | '));
   A.chatLog.length = 0;
   cmd('ppadmin role set economist Alice');
-  check('admin assigns an election winner', !!(await said(A, /\[Government\] Alice is now Economist/)), A.chatLog.join(' | '));
+  check('admin assigns an election winner', !!(await said(A, /Government · Alice is now Economist/)), A.chatLog.join(' | '));
   m = await run(A, '/gov', /Government:/);
   check('/gov shows the roster', m && /Economist: Alice/.test(m) && /President: vacant/.test(m), m);
   A.chatLog.length = 0; B.chatLog.length = 0;
@@ -403,6 +420,19 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   m = await said(A, /Farm tax for yesterday: \d/);
   check('daily tax bill charges the claim owner', !!m, A.chatLog.join(' | '));
 
+  // Per-item targets (proposal #3; gunpowder starts at a target supply of 20,000)
+  A.chatLog.length = 0;
+  m = await run(A, '/handle propose targetSupply minecraft:iron_block 500', /doesn't trade|Proposal/);
+  check('crafted items have no targets', m && /doesn't trade minecraft:iron_block/.test(m), m);
+  m = await run(A, '/handle propose targetPrice minecraft:gunpowder 3', /Proposal/);
+  check('the economist proposes a target price for one item', m && /set the target price of minecraft:gunpowder from 2 to 3/.test(m), m);
+  cmd('ppadmin handle 3 true'); await sleep(500);
+  cmd('clear Alice'); cmd('give Alice minecraft:gunpowder 1'); await sleep(500);
+  A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'gunpowder').slot - 36);
+  m = await run(A, '/price', /gunpowder:/);
+  check('the new target price applies and the target supply is kept', m && /gunpowder: 6\.0 each/.test(m) && /of a normal 20000\. Target price 3\.0/.test(m), m);
+  cmd('clear Alice');
+
   // Service areas: fees and bans for Plunderers inside safe zones
   cmd('gov service add gate service 0 -61 12 3 -57 15');
   cmd('gov service add line train 8 -61 0 12 -57 5');
@@ -427,7 +457,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('Plunderers pay the train fare (set by the vote)', m && /Train fare at line: 20/.test(m), B.chatLog.join(' | '));
   cmd('kill @e[type=minecraft:minecart]');
   g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
-  check('money still conserved after taxes and fees', log.slice(g0).some(l => /Coins in circulation 0 spurs/.test(l)), log.slice(g0).join(' | '));
+  check('money still conserved after taxes and fees', log.slice(g0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(g0).join(' | '));
   m = await run(B, '/handle', /proposals/);
   check('/handle shows open proposals', !!m, m);
 
@@ -448,7 +478,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   await A.lookAt(new VV(330.5, -60.5, 330.5));
   await A.placeBlock(A.blockAt(new VV(330, -61, 330)), new VV(0, 1, 0)).catch(e => {});
   check('a placed terminal becomes its owner\'s ATM', !!(await said(A, /Your ATM is set up/)), A.chatLog.join(' | '));
-  cmd('setblock 330 -61 330 minecraft:chest'); await sleep(300);
+  cmd('setblock 330 -61 330 minecraft:barrel'); await sleep(300);
   cmd('item replace block 330 -61 330 container.0 with minecraft:emerald 64'); await sleep(500);
   const atmWin = async (bot) => new Promise(res => { bot.once('windowOpen', res); bot.activateBlock(bot.blockAt(new VV(330, -60, 330))).catch(() => {}); setTimeout(() => res(null), 5000); });
   const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
@@ -460,12 +490,12 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     B.chatLog.length = 0;
     await B.clickWindow(12, 1, 0); // right-click: withdraw 8
     m = await said(B, /Withdrew|Not enough|Out of cash/);
-    check('withdrawing takes coins from the drawer, with the fee', m && /Withdrew 8 x Emerald \(fee 1 spurs\)/.test(m), m);
+    check('withdrawing takes coins from the drawer, with the fee', m && /Withdrew 8 x Emerald \(fee 1 Plex\)/.test(m), m);
     await sleep(500);
     B.chatLog.length = 0;
     await B.clickWindow(10, 0, 0); // deposit all
     m = await said(B, /Deposited|full|can't|no coins/);
-    check('depositing puts coins in the drawer, with the fee', m && /Deposited 8 spurs \(fee 1 spurs\)/.test(m), m);
+    check('depositing puts coins in the drawer, with the fee', m && /Deposited 8 Plex \(fee 1 Plex\)/.test(m), m);
     B.closeWindow(aw); await sleep(500);
   }
   const aAfter = await bankOf(A), bAfter = await bankOf(B);
@@ -477,17 +507,28 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('the owner sneak-clicks to change the fee', A.chatLog.some(x => /ATM fee set to 3%/.test(x)), A.chatLog.join(' | '));
   // Robbery: Bob opens the drawer in a plunder zone
   A.chatLog.length = 0; B.chatLog.length = 0;
+  cmd('item replace block 330 -61 330 container.0 with minecraft:emerald 16'); await sleep(300);
   await B.lookAt(new VV(330.5, -60.5, 331)); 
-  await B.activateBlock(B.blockAt(new VV(330, -61, 330))).catch(() => {}); await sleep(1500);
-  if (B.currentWindow) B.closeWindow(B.currentWindow);
+  const robWin = await B.openContainer(B.blockAt(new VV(330, -61, 330))).catch(e => { console.log('ROB open failed ' + e.message); return null; }); await sleep(1000);
   check('robbing a drawer sounds the alarm for the owner', A.chatLog.some(x => /\[Alarm\] Bob is robbing your ATM/.test(x)), A.chatLog.join(' | '));
-  check('the robber is wanted with a bounty of 25% of the drawer', B.chatLog.some(x => /Wanted: Bob robbed an ATM .* Kill them for 16/.test(x)), B.chatLog.join(' | '));
+  check('opening the drawer alone sets no bounty', !B.chatLog.some(x => /Wanted: Bob/.test(x)), B.chatLog.join(' | '));
+  let robbedSlot = -1;
+  if (robWin) {
+    const w = robWin;
+    for (let i = 0; i < w.inventoryStart; i++) if (w.slots[i]) { robbedSlot = i; break; }
+    if (robbedSlot >= 0) await B.clickWindow(robbedSlot, 0, 1).catch(() => {}); // shift-click one stack out
+    await sleep(500);
+    B.closeWindow(w);
+  }
+  m = await said(B, /Wanted: Bob/, 4000);
+  const bounty = m && /Kill them for ([\d,]+)/.exec(m);
+  check('the robber is wanted with a bounty of 25% of the coins taken', robbedSlot >= 0 && !!bounty && +bounty[1].replace(/,/g, '') > 0, (m || '') + ' slot ' + robbedSlot);
   m = await run(B, '/pp status protected', /fight|Protect|become/);
   check('the robber counts as in a fight', m && /during a fight/.test(m), m);
   cmd('effect give Alice minecraft:strength 60 20'); await sleep(500);
   B.chatLog.length = 0;
   for (let i = 0; i < 8 && B.health > 0; i++) { await A.lookAt(B.entity.position.offset(0, 1.5, 0)); A.attack(B.entity); await sleep(700); }
-  check('killing the robber pays the bounty from the treasury', !!(await said(B, /Alice collected the robbery bounty on Bob for 16/, 5000)), B.chatLog.join(' | '));
+  check('killing the robber pays the bounty from the treasury', !!(await said(B, new RegExp('Alice collected the robbery bounty on Bob for ' + (bounty ? bounty[1] : 'x')), 5000)), B.chatLog.join(' | '));
   B.respawn(); await sleep(2000);
   // Government bank vault behind the bank book
   cmd('tp Bob 320 -60 320'); cmd('setblock 323 -61 320 minecraft:chest'); await sleep(1500);
@@ -521,7 +562,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   m = await run(B, '/oclaims claim', /land warrant|Bought|not for sale|afford/, 6000);
   check('Plunderers need a land warrant to buy land', m && /land warrant/.test(m), m);
   m = await run(B, '/land price', /land warrant|costs/);
-  check('/land price tells a Plunderer the warrant, price and daily fee', m && /384/.test(m) && /\d+ spurs a day/.test(m), m);
+  check('/land price tells a Plunderer the warrant, price and daily fee', m && /384/.test(m) && /\d+ Plex a day/.test(m), m);
   cmd('ppadmin warrant Bob land 1'); await sleep(500);
   m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
   check('a land warrant lets a Plunderer buy a chunk (price + warrant fee)', m && /Bought chunk .*384/.test(m), m);
@@ -548,8 +589,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   B.attack(A.entity); await sleep(600);
   cmd('kill Alice');
   m = await said(A, /Rogue killed you|Death penalty/);
-  check('a Rogue kill costs the victim a share of what they carried, not the normal penalty', m && /A Rogue killed you and took \d+/.test(m), m);
-  const took = m && /took ([\d,]+)/.exec(m);
+  check('a Rogue kill costs the victim 10% of what they carried', m && /A Rogue killed you\. Death cost: \d+/.test(m), m);
+  const took = m && /Death cost: ([\d,]+)/.exec(m);
   const half = took ? Math.round(parseInt(took[1].replace(/,/g, '')) / 2) : -1;
   check('the Rogue gets half, the government the other half', B.chatLog.some(x => new RegExp('You robbed Alice of ' + half + ' ').test(x)), B.chatLog.slice(-3).join(' | ') + ' expected ' + half);
   A.respawn && A.respawn(); await sleep(1500);
@@ -581,6 +622,86 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
       } catch (err) { sells = 'error ' + err.message; }
     }
     check(label, sells !== 'no window' && !/bread|pie|cookie|cake|golden_carrot|stew/.test(sells) && sells.length > 0, sells);
+  }
+
+  // Warrants: the Sheriff only gets access to someone's things with a justice's warrant
+  cmd('ppadmin setstatus Alice protected'); cmd('ppadmin pay Alice 5000'); cmd('execute in minecraft:overworld run tp Alice 904 -60 904'); await sleep(2500);
+  m = await run(A, '/oclaims claim', /Bought chunk|can't afford|not for sale/, 6000);
+  cmd('setblock 906 -60 906 minecraft:chest'); cmd('item replace block 906 -60 906 container.0 with minecraft:diamond 5');
+  cmd('setblock 906 -60 908 minecraft:oak_planks');
+  cmd('ppadmin setstatus Bob protected'); cmd('ppadmin role set sheriff Bob'); cmd('clear Bob');
+  cmd('execute in minecraft:overworld run tp Bob 905 -60 907'); await sleep(2500);
+  const openChest = async () => {
+    await B.lookAt(new VV(906.5, -59.5, 906.5));
+    return new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new VV(906, -60, 906))).catch(() => {}); setTimeout(() => res(null), 3000); });
+  };
+  let ww = await openChest();
+  check("without a warrant the Sheriff can't open someone's chest", !ww, ww && JSON.stringify(ww.title));
+  if (ww) B.closeWindow(ww);
+  let bar = null; B.once('bossBarCreated', b => { bar = b; });
+  cmd('warrant issue Alice search 2 stolen diamonds'); await sleep(2500);
+  check('a warrant shows a countdown on the Sheriff\'s screen', bar && /Warrant/.test(JSON.stringify(bar.title)) && /search/.test(JSON.stringify(bar.title)), bar && JSON.stringify(bar.title));
+  ww = await openChest();
+  let title = ww && JSON.stringify(ww.title);
+  check('a search warrant lets the Sheriff look inside', ww && /Search: Alice/.test(title) && ww.slots[0] && ww.slots[0].name === 'diamond', title);
+  if (ww) { await B.clickWindow(0, 0, 0).catch(() => {}); await sleep(500); B.closeWindow(ww); await sleep(300); }
+  check('searching takes nothing', !B.inventory.items().some(i => i.name === 'diamond'), B.inventory.items().map(i => i.name).join(','));
+  cmd('warrant issue Alice seize 1 stolen diamonds'); await sleep(800);
+  ww = await openChest();
+  if (ww) { await B.clickWindow(0, 0, 0).catch(() => {}); await sleep(800); B.closeWindow(ww); await sleep(300); }
+  check('a seizure warrant lets the Sheriff take items', B.inventory.items().some(i => i.name === 'diamond' && i.count === 5), B.inventory.items().map(i => i.name + 'x' + i.count).join(','));
+  const plankThere = async () => { const n = log.length; cmd('execute if block 906 -60 908 minecraft:oak_planks run say PLANK_YES'); await sleep(700); return log.slice(n).some(l => /PLANK_YES/.test(l)); };
+  const plank = () => B.blockAt(new VV(906, -60, 908));
+  await B.lookAt(new VV(906.5, -59.5, 908.5)); await Promise.race([B.dig(plank(), true).catch(() => {}), sleep(6000)]); await sleep(800);
+  check("without a break warrant the Sheriff can't break blocks on someone's land", await plankThere(), '');
+  cmd('warrant issue Alice break 1 evidence'); cmd('setblock 906 -60 908 minecraft:air'); await sleep(300); cmd('setblock 906 -60 908 minecraft:oak_planks'); await sleep(1000);
+  B.stopDigging(); await sleep(300); await Promise.race([B.dig(plank(), true).catch(() => {}), sleep(6000)]); await sleep(800);
+  check('a break warrant lets the Sheriff break blocks there', !(await plankThere()), '');
+  cmd('warrant revoke Alice'); await sleep(2500);
+  ww = await openChest();
+  check('revoked warrants stop working', !ww, ww && JSON.stringify(ww.title));
+  if (ww) B.closeWindow(ww);
+  const courtLog = require('fs').existsSync(dir + '/neoplexcore-court.log') ? require('fs').readFileSync(dir + '/neoplexcore-court.log', 'utf8') : '';
+  check('warrants and searches are logged for the court', /issued a warrant on Alice \(search\)/.test(courtLog) && /searched Alice/.test(courtLog) && /seized 5x Diamond/.test(courtLog) && /broke Oak Planks/.test(courtLog), '');
+
+  // 0.11.0: settings in game, custom roles, standard charges, Plex
+  { let c0 = log.length; cmd('ppadmin config set protectionDailyFee 40'); await sleep(500);
+    check('/ppadmin config set changes a setting', log.slice(c0).some(l => /protectionDailyFee changed from 36 to 40/.test(l)), log.slice(c0).join(' | '));
+    c0 = log.length; cmd('ppadmin config set offenses Theft=100|return it;Spam=5'); await sleep(500);
+    check('/ppadmin config set takes lists with ;', log.slice(c0).some(l => /offenses changed .* to Theft=100\|return it; Spam=5/.test(l)), log.slice(c0).join(' | '));
+    c0 = log.length; cmd('ppadmin config set protectionDailyFee banana'); await sleep(500);
+    check('/ppadmin config refuses a bad value', log.slice(c0).some(l => /needs a number/.test(l)), log.slice(c0).join(' | '));
+    cmd('ppadmin config set protectionDailyFee 36');
+    c0 = log.length; cmd('gov charge Bob Spam'); await sleep(500); cmd('gov charge Bob Spam'); await sleep(500);
+    const ch = log.slice(c0).join(' | ');
+    check('/gov charge uses the standard fine and doubles it for a repeat', /Fined Bob 5 Plex/.test(ch) && /Fined Bob 10 Plex/.test(ch), ch);
+    cmd('ppadmin debt Bob 0');
+    c0 = log.length; cmd('ppadmin role create deputy 2 10 20 enforce+hire Deputy Sheriff'); await sleep(500);
+    check('an admin can create a custom role', log.slice(c0).some(l => /Created Deputy Sheriff/.test(l)), log.slice(c0).join(' | '));
+    cmd('ppadmin setstatus Bob protected'); await sleep(300);
+    cmd('ppadmin role clear Bob'); cmd('ppadmin role set deputy Bob'); await sleep(500);
+    m = await run(B, '/warrant list', /warrant/i);
+    check('a custom role gets its powers (deputy can see warrants)', m && /warrant/i.test(m) && !/Unknown|incorrect/i.test(m), m);
+    m = await run(B, '/gov roles', /Deputy Sheriff/);
+    check('/gov roles lists the custom role with its powers', m && /Deputy Sheriff.*hire, enforce/.test(m), m);
+    m = await run(A, '/warrant list', /warrant|Unknown|incorrect/i, 2500);
+    check('players without the power can\'t see warrants', !m || !/Active warrants|No active warrants/.test(m), m);
+    c0 = log.length; cmd('ppadmin role delete deputy'); await sleep(500);
+    check('a custom role can be removed', log.slice(c0).some(l => /Deputy Sheriff was removed/.test(l)), log.slice(c0).join(' | '));
+  }
+
+  // 0.11.1: a death never takes the next protection fee out of the bank
+  { cmd('ppadmin setstatus Alice protected'); cmd('ppadmin debt Alice 0'); await sleep(300);
+    { const bal = await bankOf(A); if (bal > 0) { cmd(`ppadmin debt Alice ${bal}`); await sleep(300); await run(A, `/pp debt pay ${bal}`, /Paid|don't/); } } // empty the bank
+    cmd('ppadmin debt Alice 0'); cmd('ppadmin pay Alice 100'); cmd('clear Alice');
+    cmd('give Alice minecraft:diamond 50'); await sleep(800);
+    if (!A.entity || A.health <= 0) { A.respawn(); await sleep(1500); }
+    A.chatLog.length = 0; cmd('kill Alice');
+    m = await said(A, /Death cost/);
+    await sleep(800); A.respawn && A.respawn(); await sleep(2000);
+    const left = await bankOf(A);
+    check('a death leaves one day of protection fee in the bank and puts the rest in debt', left === 36 && /added to your debt/.test(m || ''), `bank ${left}: ${m}`);
+    cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   }
 
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);

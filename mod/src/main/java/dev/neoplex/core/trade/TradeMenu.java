@@ -75,7 +75,7 @@ public final class TradeMenu extends AbstractContainerMenu {
     void refresh() {
         int other = 1 - side;
         display.clearContent();
-        ItemStack pane = named(new ItemStack(Items.GRAY_STAINED_GLASS_PANE), " ", ChatFormatting.GRAY);
+        ItemStack pane = named(new ItemStack(Items.ORANGE_STAINED_GLASS_PANE), " ", ChatFormatting.GRAY);
         for (int i = 0; i < 54; i++) if (!isMyOfferSlot(i)) display.setItem(i, pane.copy());
         // Their offer, view only.
         for (int idx = 0; idx < 16; idx++) {
@@ -126,7 +126,7 @@ public final class TradeMenu extends AbstractContainerMenu {
     }
 
     private static ItemStack named(ItemStack s, String name, ChatFormatting color, String... lore) {
-        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(color).withStyle(st -> st.withItalic(false)));
+        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(dev.neoplex.core.Theme.style(color)).withStyle(st -> st.withItalic(false)));
         if (lore.length > 0) {
             List<Component> lines = new ArrayList<>();
             for (String l : lore) lines.add(Component.literal(l).withStyle(ChatFormatting.GRAY).withStyle(st -> st.withItalic(false)));

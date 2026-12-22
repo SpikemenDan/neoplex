@@ -15,7 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
  * Same rules for every cause of death.
  * Protected: pays a penalty from net worth (bank first, then carried coins, the rest becomes debt) and keeps
  *   items and XP. The inventory is cleared before Ragdoll Corpse sees it, so no corpse spawns, and it is given
- *   back on respawn. The penalty money vanishes.
+ *   back on respawn. The money goes to the treasury.
  * Plunderer: nothing here. Items and carried coins drop into a lootable corpse; the bank is untouched.
  */
 public final class DeathService {
@@ -26,23 +26,23 @@ public final class DeathService {
         PlayerRecord r = data.player(player.getUUID());
         if (r.status != Status.PROTECTED) return;
 
-        // Killed by a Rogue (not a teammate): instead of the normal penalty, the victim pays a share of what they
-        // carry, and the Rogue gets whatever was actually paid. Debt never creates money for the killer.
+        // Every Protected death costs a share of what the player carries, paid bank first. A Rogue killer who isn't a
+        // teammate gets part of what was actually paid (debt never creates money for the killer); the rest goes to
+        // the treasury. The old flat / net-worth parts stay as settings (0 by default).
         ServerPlayer rogue = killer == null ? null : server.getPlayerList().getPlayer(killer);
-        boolean rogueKill = rogue != null && rogue != player && Config.ROGUE_KILL_PERCENT.get() > 0
+        boolean rogueKill = rogue != null && rogue != player
                 && data.player(killer).status == Status.PLUNDERER && !dev.neoplex.core.opac.Opac.sameParty(server, killer, player.getUUID());
-        long penalty;
+        long worth = Config.PENALTY_COUNTS_CASH.get() ? Economies.get().netWorth(player) : Economies.get().bank(player.getUUID());
+        long carriedPart = Math.round(carriedValue(player) * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
+        long penalty = carriedPart + PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), 0);
+        if (Config.PENALTY_CAP.get() > 0) penalty = Math.min(penalty, Config.PENALTY_CAP.get());
+        // Leave the next protection fee in the bank (the rest becomes debt), so a death never makes someone a Rogue.
+        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY, ProtectionFee.reserve());
+        r.diedSinceFee = true;
         if (rogueKill) {
-            penalty = Math.round(carriedValue(player) * Config.ROGUE_KILL_PERCENT.get() / 100.0);
-        } else {
-            long worth = Config.PENALTY_COUNTS_CASH.get() ? Economies.get().netWorth(player) : Economies.get().bank(player.getUUID());
-            penalty = PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), Config.PENALTY_CAP.get());
-        }
-        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY);
-        if (rogueKill) {
-            long paid = Math.round((c.fromBank() + c.fromCarried()) * Config.ROGUE_KILL_KILLER_SHARE.get()); // the rest stays with the treasury
+            long paid = Math.round((c.fromBank() + c.fromCarried()) * Config.ROGUE_KILL_KILLER_SHARE.get());
             long got = paid > 0 ? dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, paid) : 0;
-            rogue.sendSystemMessage(Component.literal("You robbed " + player.getGameProfile().getName() + " of " + Economies.fmt(got) + "."));
+            rogue.sendSystemMessage(dev.neoplex.core.Theme.msg("You robbed " + player.getGameProfile().getName() + " of " + Economies.fmt(got) + "."));
         }
 
         // Keep everything that is left (coins used for the penalty are already gone).
@@ -50,9 +50,12 @@ public final class DeathService {
         player.getInventory().clearContent();
         if (Config.PROTECTED_KEEP_XP.get()) {
             r.keptXp = player.totalExperience;
+            r.keptLevel = player.experienceLevel;
+            r.keptProgress = player.experienceProgress;
         }
-        String msg = rogueKill ? "A Rogue killed you and took " + Economies.fmt(penalty) + " (" + Config.ROGUE_KILL_PERCENT.get().intValue() + "% of what you carried)."
-                : "Death penalty: " + Economies.fmt(penalty) + ".";
+        String pct = new java.text.DecimalFormat("0.##").format(Config.DEATH_CARRIED_PERCENT.get());
+        String msg = (rogueKill ? "A Rogue killed you. " : "") + "Death cost: " + Economies.fmt(penalty)
+                + (carriedPart == penalty ? " (" + pct + "% of what you carried)." : ".");
         if (c.toDebt() > 0) msg += " You couldn't cover " + Economies.fmt(c.toDebt()) + ", so it was added to your debt.";
         if (c.toDebt() > 0 && Config.DEBT_REVOKES_PROTECTION.get() && r.debt > Config.DEBT_REVOKE_THRESHOLD.get()) {
             int hours = Config.DEBT_GRACE_HOURS.get();
@@ -69,7 +72,7 @@ public final class DeathService {
             }
         }
         data.setDirty();
-        player.sendSystemMessage(Component.literal(msg));
+        player.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
     }
 
     /** Value of what a player carries: coins at face value plus every other item at its base value. */
@@ -101,8 +104,15 @@ public final class DeathService {
             player.getInventory().load(r.keptInventory);
             r.keptInventory = null;
         }
-        if (r.keptXp >= 0) {
-            player.giveExperiencePoints(r.keptXp); // a respawned player starts at 0 XP
+        if (r.keptLevel >= 0) { // level and bar exactly as they were (totalExperience isn't reliable after enchanting)
+            player.setExperienceLevels(r.keptLevel);
+            player.experienceProgress = r.keptProgress;
+            player.totalExperience = Math.max(0, r.keptXp);
+            player.setExperiencePoints((int) Math.floor(r.keptProgress * player.getXpNeededForNextLevel()));
+            r.keptLevel = -1;
+            r.keptXp = -1;
+        } else if (r.keptXp >= 0) {
+            player.giveExperiencePoints(r.keptXp);
             r.keptXp = -1;
         }
         player.inventoryMenu.broadcastChanges();

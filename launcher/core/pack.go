@@ -375,10 +375,20 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 		return res, err
 	}
 
+	if err := st.save(statePath); err != nil { // the folder is ours from here on
+		return res, err
+	}
 	for _, f := range todo {
 		dest, _ := safeJoin(gameDir, f.Path)
 		if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 			return res, err
+		}
+		if _, ours := st.Files[f.Path]; !ours {
+			if _, err := os.Lstat(dest); err == nil {
+				if err := setAside(dest); err != nil {
+					return res, inUse(err)
+				}
+			}
 		}
 		if err := copyFile(filepath.Join(tmpDir, strings.ToLower(f.Sum)), dest); err != nil {
 			_ = st.save(statePath)

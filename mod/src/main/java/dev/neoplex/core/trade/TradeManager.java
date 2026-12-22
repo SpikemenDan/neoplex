@@ -29,7 +29,7 @@ public final class TradeManager {
         }
         REQUESTS.put(to.getUUID(), new Request(from.getUUID(), System.currentTimeMillis() + Config.TRADE_REQUEST_SECONDS.get() * 1000L));
         String name = from.getGameProfile().getName();
-        to.sendSystemMessage(Component.literal(name + " wants to trade. ").withStyle(ChatFormatting.GOLD)
+        to.sendSystemMessage(dev.neoplex.core.Theme.msg(name + " wants to trade. ").withStyle(dev.neoplex.core.Theme.ACCENT)
                 .append(Component.literal("[Accept]").withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true)
                         .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/trade accept " + name))
                         .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("/trade accept " + name)))))
@@ -58,7 +58,7 @@ public final class TradeManager {
     public static Component deny(ServerPlayer me, ServerPlayer from) {
         Request r = REQUESTS.remove(me.getUUID());
         if (r != null && r.from.equals(from.getUUID())) {
-            from.sendSystemMessage(Component.literal(me.getGameProfile().getName() + " declined your trade."));
+            from.sendSystemMessage(dev.neoplex.core.Theme.msg(me.getGameProfile().getName() + " declined your trade."));
         }
         return Component.literal("Trade declined.");
     }

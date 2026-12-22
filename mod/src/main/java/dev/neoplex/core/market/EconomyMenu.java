@@ -125,7 +125,7 @@ public final class EconomyMenu extends ChestMenu {
     }
 
     private static ItemStack icon(ItemStack s, String name, ChatFormatting color, String... lore) {
-        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(color).withStyle(st -> st.withItalic(false)));
+        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(dev.neoplex.core.Theme.style(color)).withStyle(st -> st.withItalic(false)));
         List<Component> lines = new ArrayList<>();
         for (String l : lore) lines.add(Component.literal(l).withStyle(ChatFormatting.GRAY).withStyle(st -> st.withItalic(false)));
         if (!lines.isEmpty()) s.set(DataComponents.LORE, new ItemLore(lines));
