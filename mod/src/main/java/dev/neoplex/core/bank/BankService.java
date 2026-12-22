@@ -69,13 +69,13 @@ public final class BankService {
                 long before = r.debt;
                 for (long i = 0; i < days; i++) r.debt += (long) Math.ceil(r.debt * rate);
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                if (p != null) p.sendSystemMessage(Component.literal("Interest of " + Economies.fmt(r.debt - before) + " was added to your debt."));
+                if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Interest of " + Economies.fmt(r.debt - before) + " was added to your debt."));
             }
             if (Config.AUTO_REPAY_FROM_BANK.get()) {
                 long paid = repayFromBank(server, e.getKey(), r.debt);
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
                 if (paid > 0 && p != null) {
-                    p.sendSystemMessage(Component.literal(Economies.fmt(paid) + " from your bank paid off debt. Debt left: " + Economies.fmt(r.debt) + "."));
+                    p.sendSystemMessage(dev.neoplex.core.Theme.msg(Economies.fmt(paid) + " from your bank paid off debt. Debt left: " + Economies.fmt(r.debt) + "."));
                 }
             }
         }

@@ -108,7 +108,7 @@ public final class BankMenu extends ChestMenu {
 
     private static ItemStack icon(Item item, String name, ChatFormatting color, String... lore) {
         ItemStack s = new ItemStack(item);
-        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(color).withStyle(st -> st.withItalic(false)));
+        s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(dev.neoplex.core.Theme.style(color)).withStyle(st -> st.withItalic(false)));
         List<Component> lines = new ArrayList<>();
         for (String l : lore) {
             MutableComponent c = Component.literal(l).withStyle(ChatFormatting.GRAY).withStyle(st -> st.withItalic(false));

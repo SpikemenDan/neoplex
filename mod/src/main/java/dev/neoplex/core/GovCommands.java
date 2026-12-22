@@ -134,7 +134,7 @@ public final class GovCommands {
     }
 
     private static int say(CommandContext<CommandSourceStack> c, String msg) {
-        c.getSource().sendSuccess(() -> Component.literal(msg), false);
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg(msg), false);
         return 1;
     }
 
@@ -205,7 +205,7 @@ public final class GovCommands {
         ServerPlayer target = server.getPlayerList().getPlayer(g.getId());
         var ch = Payments.chargeWithDebt(server, g.getId(), target, n, Treasury.PENALTY);
         Warehouse.log(server, "[court] " + c.getSource().getTextName() + " fined " + g.getName() + " " + n + ": " + why);
-        if (target != null) target.sendSystemMessage(Component.literal("You were fined " + Economies.fmt(n) + ": " + why + "."));
+        if (target != null) target.sendSystemMessage(dev.neoplex.core.Theme.msg("You were fined " + Economies.fmt(n) + ": " + why + "."));
         return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? " (" + Economies.fmt(ch.toDebt()) + " became debt)." : "."));
     }
 

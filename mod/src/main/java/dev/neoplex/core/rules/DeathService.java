@@ -42,7 +42,7 @@ public final class DeathService {
         if (rogueKill) {
             long paid = Math.round((c.fromBank() + c.fromCarried()) * Config.ROGUE_KILL_KILLER_SHARE.get()); // the rest stays with the treasury
             long got = paid > 0 ? dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, paid) : 0;
-            rogue.sendSystemMessage(Component.literal("You robbed " + player.getGameProfile().getName() + " of " + Economies.fmt(got) + "."));
+            rogue.sendSystemMessage(dev.neoplex.core.Theme.msg("You robbed " + player.getGameProfile().getName() + " of " + Economies.fmt(got) + "."));
         }
 
         // Keep everything that is left (coins used for the penalty are already gone).
@@ -69,7 +69,7 @@ public final class DeathService {
             }
         }
         data.setDirty();
-        player.sendSystemMessage(Component.literal(msg));
+        player.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
     }
 
     /** Value of what a player carries: coins at face value plus every other item at its base value. */

@@ -68,7 +68,7 @@ public final class StatusService {
                 r.pendingStatus = null;
                 data.setDirty();
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                if (p != null) p.sendSystemMessage(Component.literal("Debt paid. You stay Protected."));
+                if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Debt paid. You stay Protected."));
                 continue;
             }
             if (r.pendingStatus == null || now < r.switchAtMillis) continue;
@@ -79,7 +79,7 @@ public final class StatusService {
             r.debtRevocation = false;
             data.setDirty();
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-            if (p != null) p.sendSystemMessage(Component.literal("You are now " + r.status.pretty() + "."));
+            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You are now " + r.status.pretty() + "."));
             dev.neoplex.core.gov.Government.onStatusChanged(server, e.getKey(), r.status);
             dev.neoplex.core.land.PlundererLand.onStatusChanged(server, e.getKey(), r.status);
         }

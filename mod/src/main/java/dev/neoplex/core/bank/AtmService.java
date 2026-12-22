@@ -80,7 +80,7 @@ public final class AtmService {
         d.atms.put(Warehouse.key(level, pos), new PPData.Atm(p.getUUID(), fee));
         d.setDirty();
         boolean safe = Opac.isSafeZone(level, pos);
-        p.sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+        p.sendSystemMessage(dev.neoplex.core.Theme.msg(String.format(Locale.ROOT,
                 "Your ATM is set up. Put a chest or vault under it and fill it with coins: that's the cash drawer. Fee %.0f%% (up to %.0f%% here%s). Sneak-right-click it to change the fee.",
                 fee * 100, feeCap(level, pos) * 100, safe ? ", 10% of fees are tax, and it can't be robbed" : ", no tax, but it can be robbed")));
     }
@@ -262,7 +262,7 @@ public final class AtmService {
             d.wanted.merge(robber.getUUID(), reward, Long::sum);
             d.setDirty();
             server.getPlayerList().broadcastSystemMessage(Component.literal("Wanted: " + name + " robbed an ATM near " + atmPos.getX() + " " + atmPos.getZ()
-                    + ". Kill them for " + Economies.fmt(d.wanted.get(robber.getUUID())) + ".").withStyle(ChatFormatting.GOLD), false);
+                    + ". Kill them for " + Economies.fmt(d.wanted.get(robber.getUUID())) + ".").withStyle(dev.neoplex.core.Theme.ACCENT), false);
         }
         Warehouse.log(server, "[robbery] " + name + " robbed ATM " + Warehouse.key(level, atmPos) + " owner "
                 + (a.owner == null ? "government" : d.player(a.owner).lastName) + " drawer " + value);
@@ -278,7 +278,7 @@ public final class AtmService {
         long paid = Treasury.payOut(server, Treasury.BOUNTY, killer, reward);
         ServerPlayer k = server.getPlayerList().getPlayer(killer);
         server.getPlayerList().broadcastSystemMessage(Component.literal((k != null ? k.getGameProfile().getName() : "Someone")
-                + " collected the robbery bounty on " + victim.getGameProfile().getName() + " for " + Economies.fmt(paid) + ".").withStyle(ChatFormatting.GOLD), false);
+                + " collected the robbery bounty on " + victim.getGameProfile().getName() + " for " + Economies.fmt(paid) + ".").withStyle(dev.neoplex.core.Theme.ACCENT), false);
     }
 
     /** Removes the government-only items' recipes (bank terminals). */
