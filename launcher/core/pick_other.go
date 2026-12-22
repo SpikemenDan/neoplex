@@ -10,13 +10,8 @@ import (
 	"strings"
 )
 
-// PickFolder shows the system's folder window, which can also make new
-// folders. It returns "" if the player cancels.
-func PickFolder(title, start string) (string, error) {
-	cmd := exec.Command("zenity", "--file-selection", "--directory", "--title", title, "--filename", start+"/")
-	if runtime.GOOS == "darwin" {
-		// The texts go in as arguments, so nothing in them can run as script.
-		script := `on run argv
+// pickScript gets its texts as arguments, so nothing in them can run as script.
+const pickScript = `on run argv
 	activate
 	try
 		set f to choose folder with prompt (item 1 of argv) default location (POSIX file (item 2 of argv)) with invisibles
@@ -25,10 +20,16 @@ func PickFolder(title, start string) (string, error) {
 	end try
 	return POSIX path of f
 end run`
+
+// PickFolder shows the system's folder window, which can also make new
+// folders. It returns "" if the player cancels.
+func PickFolder(title, start string) (string, error) {
+	cmd := exec.Command("zenity", "--file-selection", "--directory", "--title", title, "--filename", start+"/")
+	if runtime.GOOS == "darwin" {
 		if _, err := os.Stat(start); err != nil {
 			start, _ = os.UserHomeDir()
 		}
-		cmd = exec.Command("osascript", "-e", script, title, start)
+		cmd = exec.Command("osascript", "-e", pickScript, title, start)
 	}
 	out, err := cmd.Output()
 	var exit *exec.ExitError
