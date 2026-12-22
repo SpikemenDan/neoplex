@@ -6,9 +6,9 @@
 
   // Same maths as LandMath.price in Neoplex Core, with the starting values
   const price = () => {
-    const own = +$("own").value, mates = +$("mates").value;
-    $("ownv").textContent = own; $("matesv").textContent = mates;
-    let p = 128 * 1.05 ** own * (1 - Math.min(2 * mates, 30) / 100);
+    const own = +$("own").value;
+    $("ownv").textContent = own;
+    let p = 128 * 1.05 ** own;
     if ($("loot").checked) p *= 3;
     const total = Math.round(p) + ($("rogue").checked ? 256 : 0);
     $("price").textContent = fmt(total);
