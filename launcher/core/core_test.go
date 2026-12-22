@@ -87,7 +87,7 @@ func TestSync(t *testing.T) {
 			t.Fatalf("%s = %q, want %q", rel, b, want)
 		}
 	}
-	far, vox := "Far Hills: far.", "Voxy (A + B): far."
+	far, vox := "Far Hills: far.", "Big Set (A + B): far."
 	f.publish("1", entry{"a.jar", "a1", ""}, entry{"b.jar", "b1", ""}, entry{"dh.jar", "dh", far}, entry{"v1.jar", "v1", vox}, entry{"v2.jar", "v2", vox})
 
 	if r := sync(nil, false); r.Downloaded != 3 {
@@ -98,10 +98,10 @@ func TestSync(t *testing.T) {
 		t.Fatalf("second run changed %+v", r)
 	}
 
-	sync([]string{"voxy"}, false)
+	sync([]string{"big set"}, false)
 	has("mods/v1.jar", "v1")
 	has("mods/v2.jar", "v2")
-	sync([]string{"voxy", "far hills"}, false)
+	sync([]string{"big set", "far hills"}, false)
 	has("mods/v1.jar", "v1")
 	has("mods/dh.jar", "dh")
 	sync([]string{"far hills"}, false)
