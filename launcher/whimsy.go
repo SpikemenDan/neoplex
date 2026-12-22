@@ -8,40 +8,12 @@ import (
 	"time"
 
 	"gioui.org/f32"
-	"gioui.org/font"
 	"gioui.org/gesture"
-	"gioui.org/io/pointer"
-	"gioui.org/io/semantic"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
-	"gioui.org/widget"
-	"gioui.org/widget/material"
 )
-
-// splashes sit next to the title, like the ones on Minecraft's title screen.
-// Keep them short, and true to how the server works.
-var splashes = []string{
-	"Taxes included!",
-	"See you in court!",
-	"Vote for someone!",
-	"Mind the Rogues!",
-	"Cook your own lunch!",
-	"All aboard!",
-	"Coins go clink!",
-	"Buy land early!",
-	"Blame the economist!",
-	"Pay your debts!",
-	"Airships, probably!",
-	"Order in the court!",
-	"Claim it first!",
-	"Now 100% orange!",
-	"Bring a bodyguard!",
-	"Cows can't vote!",
-	"Read the rules!",
-	"Click me again!",
-}
 
 // errands pass the time while files download.
 var errands = []string{
@@ -57,22 +29,6 @@ var errands = []string{
 	"Hiding the President's snacks",
 	"Untangling the conveyor belts",
 	"Practicing the court voice",
-}
-
-// splashFor returns the line to show: a greeting on special days, until the
-// player clicks past it.
-func splashFor(day time.Time, n int, clicked bool) string {
-	if !clicked {
-		switch m, d := day.Month(), day.Day(); {
-		case m == time.December && d >= 24 && d <= 26:
-			return "Happy holidays!"
-		case m == time.January && d == 1:
-			return "Happy new year!"
-		case m == time.October && d == 31:
-			return "Spooky taxes!"
-		}
-	}
-	return splashes[n%len(splashes)]
 }
 
 const frame = 33 * time.Millisecond
@@ -91,9 +47,7 @@ type whimsy struct {
 	still   bool // the player asked their system for less motion
 	focused bool // the drifting embers rest while another window is in use
 
-	splash  widget.Clickable
-	n       int
-	clicked bool
+	n int // where the errands start
 
 	clock  time.Duration // runs only while the embers move
 	last   time.Time
@@ -103,48 +57,10 @@ type whimsy struct {
 }
 
 func newWhimsy(still bool) *whimsy {
-	return &whimsy{still: still, focused: true, n: rand.IntN(len(splashes))}
+	return &whimsy{still: still, focused: true, n: rand.IntN(len(errands))}
 }
 
 func (w *whimsy) moving() bool { return w.focused && !w.still }
-
-// title is the name with a tilted splash after it. Click it for another.
-func (u *ui) title(gtx layout.Context) layout.Dimensions {
-	w := u.whimsy
-	gtx.Constraints.Min = image.Point{}
-	if w.splash.Clicked(gtx) {
-		w.n, w.clicked = w.n+1, true
-	}
-	d := u.text(38, font.Bold, ink, "Neoplex")(gtx)
-	room := gtx.Constraints.Max.X - d.Size.X - gtx.Dp(10)
-	if room < gtx.Dp(90) {
-		return d
-	}
-	m := op.Record(gtx.Ops)
-	sgtx := gtx
-	sgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(400), gtx.Dp(40))}
-	s := w.splash.Layout(sgtx, func(gtx layout.Context) layout.Dimensions {
-		semantic.Button.Add(gtx.Ops)
-		l := material.Label(u.th, 16, splashFor(gtx.Now, w.n, w.clicked))
-		l.Color, l.Font.Weight, l.MaxLines = orangeText, font.Bold, 1
-		d := l.Layout(gtx)
-		defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
-		pointer.CursorPointer.Add(gtx.Ops)
-		return d
-	})
-	call := m.Stop()
-
-	scale := min(1, float32(room)*.96/float32(s.Size.X))
-	if w.moving() {
-		scale *= 1 - .035*float32(1+math.Sin(w.clock.Seconds()*4))/2
-	}
-	half := layout.FPt(s.Size).Mul(.5)
-	at := f32.Pt(float32(d.Size.X+gtx.Dp(10))+float32(room)/2, float32(d.Size.Y)*.5)
-	t := f32.AffineId().Offset(half.Mul(-1)).Scale(f32.Point{}, f32.Pt(scale, scale)).Rotate(f32.Point{}, -.12).Offset(at)
-	defer op.Affine(t).Push(gtx.Ops).Pop()
-	call.Add(gtx.Ops)
-	return d
-}
 
 func (w *whimsy) errand(now time.Time) string {
 	return errands[(int(now.Unix()/4)+w.n)%len(errands)] + "…"
