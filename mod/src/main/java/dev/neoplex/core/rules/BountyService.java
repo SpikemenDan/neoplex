@@ -103,7 +103,7 @@ public final class BountyService {
     }
 
     private static void broadcast(MinecraftServer server, String text) {
-        server.getPlayerList().broadcastSystemMessage(Component.literal(text).withStyle(ChatFormatting.GOLD), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal(text).withStyle(dev.neoplex.core.Theme.ACCENT), false);
     }
 
     private BountyService() {}

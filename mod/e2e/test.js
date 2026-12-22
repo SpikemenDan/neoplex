@@ -366,7 +366,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check("Plunderers can't hold a role", log.slice(g0).some(l => /Bob isn't Protected/.test(l)), log.slice(g0).join(' | '));
   A.chatLog.length = 0;
   cmd('ppadmin role set economist Alice');
-  check('admin assigns an election winner', !!(await said(A, /\[Government\] Alice is now Economist/)), A.chatLog.join(' | '));
+  check('admin assigns an election winner', !!(await said(A, /Government · Alice is now Economist/)), A.chatLog.join(' | '));
   m = await run(A, '/gov', /Government:/);
   check('/gov shows the roster', m && /Economist: Alice/.test(m) && /President: vacant/.test(m), m);
   A.chatLog.length = 0; B.chatLog.length = 0;

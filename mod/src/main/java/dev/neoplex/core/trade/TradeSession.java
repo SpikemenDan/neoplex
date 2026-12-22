@@ -92,7 +92,7 @@ public final class TradeSession {
         for (int i = 0; i < 2; i++) {
             if (eco.bank(players[i].getUUID()) < money[i]) {
                 accepted[0] = accepted[1] = false;
-                for (ServerPlayer p : players) p.sendSystemMessage(Component.literal(players[i].getGameProfile().getName() + " no longer has the money they offered."));
+                for (ServerPlayer p : players) p.sendSystemMessage(dev.neoplex.core.Theme.msg(players[i].getGameProfile().getName() + " no longer has the money they offered."));
                 refreshAll();
                 return;
             }
@@ -116,7 +116,7 @@ public final class TradeSession {
         dev.neoplex.core.economy.Treasury.flow(players[0].getServer(), dev.neoplex.core.economy.Treasury.TRADE, money[0] + money[1]);
         giveAll(players[1], from0);
         giveAll(players[0], from1);
-        for (ServerPlayer p : players) p.sendSystemMessage(Component.literal(gift ? "Gift sent." : "Trade complete."));
+        for (ServerPlayer p : players) p.sendSystemMessage(dev.neoplex.core.Theme.msg(gift ? "Gift sent." : "Trade complete."));
         finish();
     }
 
@@ -146,7 +146,7 @@ public final class TradeSession {
         if (done) return;
         done = true;
         for (int i = 0; i < 2; i++) giveAll(players[i], drain(offers[i]));
-        for (ServerPlayer p : players) p.sendSystemMessage(Component.literal("Trade cancelled" + (reason == null ? "." : ": " + reason)));
+        for (ServerPlayer p : players) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Trade cancelled" + (reason == null ? "." : ": " + reason)));
         finish();
     }
 

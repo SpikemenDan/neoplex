@@ -49,7 +49,7 @@ public final class DisabledItems {
                 removed = true;
             }
         }
-        if (removed) p.sendSystemMessage(Component.literal("A disabled item was removed from your inventory."));
+        if (removed) p.sendSystemMessage(dev.neoplex.core.Theme.msg("A disabled item was removed from your inventory."));
     }
 
     public static void onJoin(EntityJoinLevelEvent e) {

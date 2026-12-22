@@ -122,7 +122,7 @@ public final class Government {
                 r.paidHours++;
                 long wage = wageNow(server);
                 long paid = Treasury.payOut(server, Treasury.WAGES, id, wage);
-                p.sendSystemMessage(Component.literal(paid > 0 ? "Government wage: " + Economies.fmt(paid) + " for an hour's work."
+                p.sendSystemMessage(dev.neoplex.core.Theme.msg(paid > 0 ? "Government wage: " + Economies.fmt(paid) + " for an hour's work."
                         : "The treasury couldn't pay your wage this hour."));
             }
         }
@@ -135,7 +135,7 @@ public final class Government {
     }
 
     public static void announce(MinecraftServer server, String msg) {
-        server.getPlayerList().broadcastSystemMessage(Component.literal("[Government] " + msg).withStyle(ChatFormatting.AQUA), false);
+        server.getPlayerList().broadcastSystemMessage(dev.neoplex.core.Theme.msg("").append(dev.neoplex.core.Theme.accent("Government · ")).append(Component.literal(msg)), false);
     }
 
     private Government() {}

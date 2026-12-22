@@ -31,7 +31,7 @@ public final class BalanceSidebar {
     private static final String OBJ = "neoplex_money";
     private static final Scoreboard DUMMY = new Scoreboard();
     private static final Objective OBJECTIVE = new Objective(DUMMY, OBJ, ObjectiveCriteria.DUMMY,
-            Component.literal("Neoplex").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+            Component.literal("Neoplex").withStyle(dev.neoplex.core.Theme.ACCENT.withBold(true)),
             ObjectiveCriteria.RenderType.INTEGER, false, BlankFormat.INSTANCE);
     private static final Map<UUID, String> LAST = new HashMap<>();
 
@@ -56,7 +56,7 @@ public final class BalanceSidebar {
             }
             LAST.put(p.getUUID(), key);
             line(p, "a", 4, Component.literal(status).withStyle(r.status.name().equals("PROTECTED") ? ChatFormatting.GREEN : ChatFormatting.RED));
-            line(p, "b", 3, Component.literal(bank).withStyle(ChatFormatting.YELLOW));
+            line(p, "b", 3, Component.literal(bank).withStyle(dev.neoplex.core.Theme.ACCENT));
             line(p, "c", 2, Component.literal(carried).withStyle(ChatFormatting.WHITE));
             if (!debt.isEmpty()) line(p, "d", 1, Component.literal(debt).withStyle(ChatFormatting.RED));
             else p.connection.send(new ClientboundResetScorePacket("d", OBJ));

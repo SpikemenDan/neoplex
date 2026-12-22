@@ -57,7 +57,7 @@ public final class PlundererLand {
                 String taken = repossessOne(server, id);
                 if (taken != null) msg += " Your debt is over the limit, so the government took back chunk " + taken + ".";
             }
-            if (p != null) p.sendSystemMessage(Component.literal(msg));
+            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
         }
         d.setDirty();
         if (total > 0) Warehouse.log(server, "[land] Rogue land fees billed " + total);
@@ -89,7 +89,7 @@ public final class PlundererLand {
         int chunks = Opac.ownedChunks(server, id);
         ServerPlayer p = server.getPlayerList().getPlayer(id);
         if (chunks <= 0 || p == null) return;
-        p.sendSystemMessage(Component.literal("Your " + chunks + " chunk(s) stay safe, but Rogue land costs "
+        p.sendSystemMessage(dev.neoplex.core.Theme.msg("Your " + chunks + " chunk(s) stay safe, but Rogue land costs "
                 + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk ("
                 + Economies.fmt(LandRules.plundererFee(server) * chunks) + " a day for you)."));
     }
