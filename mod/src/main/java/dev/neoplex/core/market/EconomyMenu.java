@@ -58,7 +58,7 @@ public final class EconomyMenu extends ChestMenu {
     /** Items the warehouse holds (most valuable stock first), then items with price history. */
     static List<String> listItems(MinecraftServer server) {
         PPData d = PPData.get(server);
-        Warehouse.refresh(server);
+        Warehouse.refreshIfOlder(server, 20);
         List<String> held = new ArrayList<>(Warehouse.allStock().keySet());
         held.sort((a, b) -> Double.compare(Warehouse.stock(b) * Warehouse.price(b), Warehouse.stock(a) * Warehouse.price(a)));
         Set<String> all = new LinkedHashSet<>(held);

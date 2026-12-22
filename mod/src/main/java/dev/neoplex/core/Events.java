@@ -33,6 +33,11 @@ public final class Events {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onIncomingDamage(LivingIncomingDamageEvent e) {
+        long t = System.nanoTime();
+        try { onIncomingDamageImpl(e); } finally { Perf.add("incomingDamage", t); }
+    }
+
+    private static void onIncomingDamageImpl(LivingIncomingDamageEvent e) {
         // Players and what they own (hired recruits, tamed animals) follow the same safe-zone rules.
         UUID[] sides = CombatTracker.sides(e.getSource(), e.getEntity());
         if (sides == null) return;
@@ -41,6 +46,11 @@ public final class Events {
 
     @SubscribeEvent
     public static void onDamageDealt(LivingDamageEvent.Post e) {
+        long t = System.nanoTime();
+        try { onDamageDealtImpl(e); } finally { Perf.add("damageDealt", t); }
+    }
+
+    private static void onDamageDealtImpl(LivingDamageEvent.Post e) {
         if (e.getNewDamage() <= 0) return;
         UUID[] sides = CombatTracker.sides(e.getSource(), e.getEntity());
         if (sides == null) return;
@@ -56,6 +66,11 @@ public final class Events {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        long t = System.nanoTime();
+        try { onRightClickBlockImpl(e); } finally { Perf.add("rightClickBlock", t); }
+    }
+
+    private static void onRightClickBlockImpl(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         var level = p.serverLevel();
         var state = level.getBlockState(e.getPos());
@@ -133,12 +148,22 @@ public final class Events {
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void onBlockDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
+        long t = System.nanoTime();
+        try { onBlockDropsImpl(e); } finally { Perf.add("blockDrops", t); }
+    }
+
+    private static void onBlockDropsImpl(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
         if (e.isCanceled()) return;
         dev.neoplex.core.gov.FarmTax.crops(e.getLevel(), e.getPos(), e.getState(), e.getDrops());
     }
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void onMobDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        long t = System.nanoTime();
+        try { onMobDropsImpl(e); } finally { Perf.add("mobDrops", t); }
+    }
+
+    private static void onMobDropsImpl(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
         if (e.isCanceled() || e.getEntity() instanceof net.minecraft.world.entity.player.Player) return;
         if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel lvl)) return;
         dev.neoplex.core.gov.FarmTax.mobDrops(lvl, e.getEntity().blockPosition(), e.getDrops());
@@ -194,6 +219,11 @@ public final class Events {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post e) {
+        long t = System.nanoTime();
+        try { onPlayerTickImpl(e); } finally { Perf.add("playerTick", t); }
+    }
+
+    private static void onPlayerTickImpl(PlayerTickEvent.Post e) {
         if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0) ZoneService.tick(p);
     }
 
@@ -201,21 +231,21 @@ public final class Events {
     public static void onServerTick(ServerTickEvent.Post e) {
         var server = e.getServer();
         if (server.getTickCount() % 20 != 0) return;
-        StatusService.applyDue(server);
-        BountyService.tick(server);
-        dev.neoplex.core.hud.BalanceSidebar.tick(server);
-        dev.neoplex.core.market.Warehouse.tick(server);
-        dev.neoplex.core.gov.Services.tick(server);
+        Perf.run("StatusService", () -> StatusService.applyDue(server));
+        Perf.run("BountyService", () -> BountyService.tick(server));
+        Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
+        Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
+        Perf.run("Services", () -> dev.neoplex.core.gov.Services.tick(server));
         if (server.getTickCount() % 1200 == 0) {
-            BankService.tick(server);
-            dev.neoplex.core.market.PriceHistory.tick(server);
-            dev.neoplex.core.gov.Government.minute(server);
-            dev.neoplex.core.gov.Policy.tick(server);
-            dev.neoplex.core.gov.PriceIndex.tick(server);
-            dev.neoplex.core.gov.FarmTax.tick(server);
-            dev.neoplex.core.land.PlundererLand.tick(server);
-            dev.neoplex.core.market.CounterBook.tick(server);
-            dev.neoplex.core.hud.NetWorthBoard.tick(server);
+            Perf.run("BankService", () -> BankService.tick(server));
+            Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
+            Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
+            Perf.run("Policy", () -> dev.neoplex.core.gov.Policy.tick(server));
+            Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
+            Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
+            Perf.run("PlundererLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
+            Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
+            Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
         }
     }
 
@@ -223,6 +253,11 @@ public final class Events {
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        long t = System.nanoTime();
+        try { onPlaceImpl(e); } finally { Perf.add("place", t); }
+    }
+
+    private static void onPlaceImpl(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !AtmService.isAtm(e.getPlacedBlock())) return;
         if (Config.TERMINALS_GOVERNMENT_ONLY.get() && !p.hasPermissions(2)) {
             e.setCanceled(true);
@@ -237,6 +272,11 @@ public final class Events {
     /** Breaking an ATM or its drawer that isn't yours is a robbery. LOWEST: claim protection gets its say first. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent e) {
+        long t = System.nanoTime();
+        try { onBreakImpl(e); } finally { Perf.add("break", t); }
+    }
+
+    private static void onBreakImpl(BlockEvent.BreakEvent e) {
         if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel level)) return;
         var pos = e.getPos();
         if (AtmService.isGovernmentCash(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, pos))

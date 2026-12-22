@@ -27,6 +27,7 @@ public final class NeoplexCore {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         NeoForge.EVENT_BUS.register(Events.class);
         NeoForge.EVENT_BUS.register(Commands.class);
+        CuriosCompat.register();
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStarted);
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
     }

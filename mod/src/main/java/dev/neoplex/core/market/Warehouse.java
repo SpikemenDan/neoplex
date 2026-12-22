@@ -141,6 +141,11 @@ public final class Warehouse {
         lastRefresh = server.getTickCount();
     }
 
+    /** Re-counts only if the last count is older than {@code ticks}. For screens and books, where a second-old count is fine. */
+    public static void refreshIfOlder(MinecraftServer server, int ticks) {
+        if (lastRefresh < 0 || server.getTickCount() - lastRefresh >= ticks) refresh(server);
+    }
+
     public static void tick(MinecraftServer server) {
         if (lastRefresh < 0 || server.getTickCount() - lastRefresh >= Config.STOCK_REFRESH_SECONDS.get() * 20L) refresh(server);
     }
