@@ -6,9 +6,9 @@
 
   // Same maths as LandMath.price in Neoplex Core, with the starting values
   const price = () => {
-    const own = +$("own").value, mates = +$("mates").value;
-    $("ownv").textContent = own; $("matesv").textContent = mates;
-    let p = 128 * 1.05 ** own * (1 - Math.min(2 * mates, 30) / 100);
+    const own = +$("own").value;
+    $("ownv").textContent = own;
+    let p = 128 * 1.05 ** own;
     if ($("loot").checked) p *= 3;
     const total = Math.round(p) + ($("rogue").checked ? 256 : 0);
     $("price").textContent = fmt(total);
@@ -57,18 +57,86 @@
 
   }
 
+  const phone = matchMedia("(max-width: 640px)"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Mod list: closed groups on phones, and searching opens the ones that match
+  const groups = [...document.querySelectorAll(".mods details")];
+  if (phone.matches) groups.forEach((g, i) => { g.open = i === 0; });
   $("q")?.addEventListener("input", () => {
     const q = $("q").value.trim().toLowerCase();
     let any = false;
-    for (const s of document.querySelectorAll(".mods section")) {
-      const whole = s.querySelector("h3").textContent.toLowerCase().includes(q);
+    groups.forEach((g, i) => {
+      const whole = g.querySelector("h2").textContent.toLowerCase().includes(q);
       let hit = false;
-      for (const li of s.querySelectorAll("li")) {
+      for (const li of g.querySelectorAll("li")) {
         li.hidden = !(whole || li.textContent.toLowerCase().includes(q));
         hit ||= !li.hidden;
       }
-      s.hidden = !hit; any ||= hit;
-    }
+      g.hidden = !hit; any ||= hit;
+      g.open = q ? hit : !phone.matches || i === 0;
+    });
     $("none").hidden = any;
   });
+
+  // Two-way switches (Windows or Mac, Protected or Rogue). Phones show one side, wider screens show both
+  for (const s of document.querySelectorAll(".switch")) {
+    const buttons = [...s.children];
+    const show = id => buttons.forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.show === id);
+      $(b.dataset.show).classList.toggle("off", b.dataset.show !== id);
+    });
+    s.hidden = false;
+    s.addEventListener("click", e => { if (e.target.dataset.show) show(e.target.dataset.show); });
+    show(buttons.some(b => b.dataset.show === "mac") && /Mac|iPhone|iPad/.test(navigator.userAgent) ? "mac" : buttons[0].dataset.show);
+  }
+
+  // How long ago the pack changed
+  if ($("ago")) {
+    const h = Math.round((Date.now() - new Date(document.querySelector("time").dateTime)) / 36e5), d = Math.round(h / 24);
+    const say = (n, unit) => new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(-n, unit);
+    $("ago").textContent = h < 1 ? "just now" : h < 36 ? say(h, "hour") : say(d, "day");
+  }
+
+  if (!still) {
+    // Fade things in as they scroll into view, and count the big numbers up
+    const seen = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target); e.target.classList.add("in");
+      const b = e.target.querySelector(".nums b"), m = b?.textContent.match(/^(\D*)([\d,]+)(.*)$/);
+      if (m) for (const n of e.target.querySelectorAll(".nums b")) count(n);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    const count = b => {
+      const [, pre, num, post] = b.textContent.match(/^(\D*)([\d,]+)(.*)$/), to = +num.replace(/,/g, ""), t0 = performance.now();
+      const step = t => {
+        const k = Math.min(1, Math.max(0, (t - t0) / 900));
+        b.textContent = pre + fmt(Math.round(to * (1 - (1 - k) ** 3))) + post;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    for (const el of document.querySelectorAll(".numbox, .cols > div, .os article, .sides article, .roles li, .cmds section, .land > *, .credits section")) {
+      el.classList.add("rise"); el.style.setProperty("--d", [...el.parentNode.children].indexOf(el) % 6 * 70 + "ms"); seen.observe(el);
+    }
+
+    // Embers drifting over the main picture
+    const c = $("embers");
+    if (c) {
+      const g = c.getContext("2d"), dots = Array.from({ length: phone.matches ? 26 : 60 }, () => ({ x: Math.random(), y: Math.random(), s: 2 + Math.random() * 4, v: .02 + Math.random() * .05, p: Math.random() * 7 }));
+      let on = false, last = 0;
+      const draw = t => {
+        if (!on) return;
+        const dt = Math.min(.05, (t - last) / 1000), W = c.clientWidth, H = c.clientHeight; last = t;
+        if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+        g.clearRect(0, 0, W, H);
+        for (const d of dots) {
+          d.y -= d.v * dt; if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); }
+          g.globalAlpha = Math.min(1, d.y * 2.2) * (.55 + .35 * Math.sin(t / 500 + d.p));
+          g.fillStyle = d.p > 3.5 ? "#ff9a4d" : "#ffd3b5";
+          g.fillRect(d.x * W + Math.sin(t / 1600 + d.p) * 18, d.y * H, d.s, d.s);
+        }
+        requestAnimationFrame(draw);
+      };
+      new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = performance.now(); requestAnimationFrame(draw); } }).observe(c);
+    }
+  }
 }
