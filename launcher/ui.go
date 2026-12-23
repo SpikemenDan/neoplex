@@ -578,14 +578,10 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	}
 	on := slices.Contains(u.l.core.Settings.Optional, o.ID)
 	size := gtx.Constraints.Max
-	if w.info.Hovered() || gtx.Focused(&w.info) {
-		m := op.Record(gtx.Ops)
-		u.tip(gtx, o.Detail)
-		op.Defer(gtx.Ops, m.Stop())
-	}
-	return layout.Center.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+	var row int
+	d := layout.Center.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 		gtx.Constraints.Max = size
-		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 				return focusRing(gtx, &w.check, func(gtx layout.Context) layout.Dimensions {
 					return w.check.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
@@ -612,19 +608,31 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 				})
 			}),
 		)
+		row = d.Size.X
+		return d
 	})
+	if w.info.Hovered() || gtx.Focused(&w.info) {
+		m := op.Record(gtx.Ops)
+		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(17))/2)
+		op.Defer(gtx.Ops, m.Stop()) // over the footer
+	}
+	return d
 }
 
-// tip is a small dark note just below the option, pointing up at it.
-func (u *ui) tip(gtx layout.Context, s string) {
+// tip is a small dark note just below the option, pointing up at x.
+func (u *ui) tip(gtx layout.Context, s string, x int) {
 	m := op.Record(gtx.Ops)
 	tgtx := gtx
-	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Constraints.Max.X, gtx.Dp(100))}
-	d := layout.Inset{Top: 4, Bottom: 5, Left: 10, Right: 10}.Layout(tgtx, u.text(12, font.Normal, white, s))
+	tgtx.Constraints = layout.Constraints{Min: image.Pt(gtx.Constraints.Max.X, 0), Max: image.Pt(gtx.Constraints.Max.X, gtx.Dp(100))}
+	d := layout.Inset{Top: 4, Bottom: 5, Left: 10, Right: 10}.Layout(tgtx, func(gtx layout.Context) layout.Dimensions {
+		l := material.Label(u.th, 12, s)
+		l.Color, l.Alignment = white, text.Middle
+		return l.Layout(gtx)
+	})
 	call := m.Stop()
-	defer op.Offset(image.Pt((gtx.Constraints.Max.X-d.Size.X)/2, gtx.Constraints.Max.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
+	defer op.Offset(image.Pt(0, gtx.Constraints.Max.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
 	paint.FillShape(gtx.Ops, ink, clip.UniformRRect(image.Rectangle{Max: d.Size}, gtx.Dp(5)).Op(gtx.Ops))
-	mid, h := float32(d.Size.X)/2, float32(gtx.Dp(5))
+	mid, h := float32(x), float32(gtx.Dp(5))
 	var p clip.Path
 	p.Begin(gtx.Ops)
 	p.MoveTo(f32.Pt(mid-h, 0))
