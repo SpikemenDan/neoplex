@@ -211,14 +211,14 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
   // Employees move stock from the intake to the shelf
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
-  cmd('item replace block 303 -61 301 container.1 with minecraft:beef 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:bread 4'); await sleep(800);
+  cmd('item replace block 303 -61 301 container.1 with minecraft:beef 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
   cw = await openCounter(B);
   if (cw) {
     check('shelf items are listed', cw.slots[9] && cw.slots[9].name === 'iron_ingot', cw.slots[9] && cw.slots[9].name);
     B.chatLog.length = 0;
     await B.clickWindow(9, 0, 0); // buy 1
     m = await said(B, /Bought|can't|sold out/);
-    check('crafted goods on a shelf are not for sale', cw.slots[10] && cw.slots[10].name === 'beef' && (!cw.slots[11] || cw.slots[11].name !== 'bread'), cw.slots.slice(9, 13).map(i => i && i.name).join(','));
+    check('crafted goods on a shelf are not for sale', cw.slots[10] && cw.slots[10].name === 'beef' && (!cw.slots[11] || cw.slots[11].name !== 'oak_planks'), cw.slots.slice(9, 13).map(i => i && i.name).join(','));
     check('players buy from the shelf at the same price', m && /Bought 1 Iron Ingot for 8/.test(m), m);
     B.closeWindow(cw); await sleep(500);
   }
@@ -259,7 +259,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
   const auditOut = log.slice(n0, n0 + 4).join(' | ');
-  check('audit catches stock put on a shelf outside the market (beef +4), ignores crafted food, and iron matches', /minecraft:beef: \+4/.test(auditOut) && !/bread/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
+  check('audit catches stock put on a shelf outside the market (beef +4), ignores crafted goods, and iron matches', /minecraft:beef: \+4/.test(auditOut) && !/oak_planks/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
   // Shipping to the Mainland: daily shipment, a player's dock at a trade port, commission
   cmd('item replace block 303 -61 301 container.5 with minecraft:iron_ingot 60'); await sleep(500);
   n0 = log.length; cmd('ppadmin shipday'); await sleep(1000);
@@ -304,6 +304,38 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await said(B, /receipt/i, 4000);
   for (const w of [B.currentWindow]) if (w) B.closeWindow(w);
   check('a copied receipt pays nothing', m && /already cashed\. It's worthless/.test(m) && (await bankOf(B)) === bBank1, m);
+  cmd('clear Bob');
+
+  // Farmer's market: crops, food and drinks at stock prices; seeds and saplings imported from the Mainland
+  cmd('tp Bob 310 -60 300'); await sleep(1500);
+  cmd('setblock 312 -60 300 minecraft:lectern'); cmd('setblock 312 -61 301 minecraft:chest'); cmd('setblock 313 -61 301 minecraft:chest'); await sleep(500);
+  cmd('give Bob minecraft:writable_book 1'); await sleep(800);
+  B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
+  cmd('execute as Bob run ppadmin counter farmbook farm'); await sleep(800);
+  cmd('ppadmin counter intake farm 312 -61 301'); cmd('ppadmin counter shelf farm 313 -61 301'); await sleep(500);
+  await B.lookAt(new V(312.5, -59.5, 300.5)); await B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); await sleep(1000);
+  cmd('give Bob minecraft:bread 4'); cmd('give Bob minecraft:rotten_flesh 2'); await sleep(800);
+  { const fw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
+    check("the farmer's market book opens the farmer's market", !!fw && /Farmer's market/.test(JSON.stringify(fw.title)), fw && JSON.stringify(fw.title));
+    if (fw) {
+      B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1);
+      m = await said(B, /Sold|doesn't|can't|full/);
+      check("the farmer's market buys cooked food at its stock price", m && /Sold 4 Bread for \d+/.test(m), m);
+      B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rotten_flesh'), 0, 1);
+      m = await said(B, /Sold|doesn't|can't/);
+      check("it doesn't buy rotten flesh", m && /only buys crops, food and drinks/.test(m), m);
+      const seeds = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'wheat_seeds');
+      B.chatLog.length = 0;
+      if (seeds >= 0) await B.clickWindow(seeds, 1, 0);
+      m = await said(B, /Bought|afford/);
+      check('seeds are imported from the Mainland and never run out', seeds >= 0 && m && /Bought 8 Wheat Seeds from the Mainland for \d+/.test(m), m + ' slot ' + seeds);
+      B.closeWindow(fw); await sleep(500);
+    }
+  }
+  n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+  check("money still adds up after the farmer's market (import money leaves the server)", log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   cmd('clear Bob');
 
   // Bounty

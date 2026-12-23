@@ -14,9 +14,12 @@ import java.util.Map;
 public final class ValueSolver {
 
     /** One recipe: makes {@code count} of {@code output}; each slot lists the items that can fill it. */
-    public record Recipe(String id, String output, int count, List<List<String>> slots, double extraCost) {
+    public record Recipe(String id, String output, int count, List<List<String>> slots, double extraCost, double extraMarkup) {
+        public Recipe(String id, String output, int count, List<List<String>> slots, double extraCost) {
+            this(id, output, count, slots, extraCost, 0);
+        }
         public Recipe(String output, int count, List<List<String>> slots, double extraCost) {
-            this("", output, count, slots, extraCost);
+            this("", output, count, slots, extraCost, 0);
         }
     }
 
@@ -44,7 +47,7 @@ public final class ValueSolver {
                     cost += best;
                 }
                 if (!known) continue;
-                double unit = Math.min(cap, cost * (1 + markup) / r.count());
+                double unit = Math.min(cap, cost * (1 + markup + r.extraMarkup()) / r.count());
                 Double old = v.get(r.output());
                 if (old == null || unit < old - 1e-9) {
                     v.put(r.output(), unit);

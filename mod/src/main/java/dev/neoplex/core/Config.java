@@ -89,7 +89,8 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
+    public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
     public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
@@ -262,6 +263,22 @@ public final class Config {
         TARGET_STOCK_MAX = b.comment("Largest target stock for any item").defineInRange("targetStockMax", 16384.0, 1.0, 1e9);
         FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
                 .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
+        FARM_GOODS = b.comment("The farmer's market buys and sells every food and drink (anything with a food component) and every crop",
+                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component).",
+                        "'*' matches anything and a leading '-' takes items back out.")
+                .defineListAllowEmpty("farmGoods", List.of("minecraft:cake", "*:*cake", "*:*_pie", "*:*wheel*", "minecraft:sugar_cane",
+                        "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
+                        "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-minecraft:pufferfish",
+                        "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
+        DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
+                        "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
+        FARM_IMPORTS = b.comment("What the farmer's market sells from the Mainland, never runs out of, and never buys back. The money",
+                        "leaves the server (it pays the Mainland), so nothing is created.")
+                .defineListAllowEmpty("farmImports", List.of("*:*_seeds", "*:*_seed", "-*:*_seeds_block", "*:*_sapling", "minecraft:bone_meal",
+                        "*:*fertilizer*", "*:*fertiliser*"),
+                        () -> "", o -> o instanceof String);
+        IMPORT_PRICE_MULTIPLIER = b.comment("Mainland imports cost this many times their base value (always above the highest market price, so nobody",
+                        "can buy an import and sell it to the market for a profit)").defineInRange("importPriceMultiplier", 3.0, 0.0, 1000.0);
         RAW_GOODS = b.comment("The only items the government market buys and sells: raw materials, not things players craft.",
                         "'*' matches anything and a leading '-' takes items back out. Metals trade as ingots only, so nobody can",
                         "profit by turning one form into another. Bank terminals are here because the government is their only source.")
@@ -331,6 +348,12 @@ public final class Config {
                 .defineListAllowEmpty("ignoredRecipeTypes", List.of("create:splashing", "create:crushing", "create:milling", "create:haunting",
                         "create:sequenced_assembly", "createdieselgenerators:compression_molding",
                         "createdieselgenerators:basin_fermenting", "createdieselgenerators:hammering"), () -> "", o -> o instanceof String);
+        COOKING_MARKUP = b.comment("A dish is worth its ingredients plus craftMarkup plus this share, for the cooking").defineInRange("cookingMarkup", 0.0, 0.0, 10.0);
+        CROP_VALUES = b.comment("Starting base values for whole item tags, used for crops and raw foods that baseValues doesn't list:",
+                        "\"tag=value\". Modded crops get a value this way, so dishes made from them can be priced from their recipes.")
+                .defineListAllowEmpty("tagBaseValues", List.of("c:crops=0.5", "c:mushrooms=0.5", "c:foods/vegetable=0.5", "c:foods/fruit=0.5",
+                        "c:foods/berry=0.25", "c:foods/raw_meat=1", "c:foods/raw_fish=1", "c:foods/raw_meats=1", "c:foods/raw_fishes=1"),
+                        () -> "", o -> o instanceof String);
         CRAFT_MARKUP = b.comment("A crafted item is worth its ingredients plus this share, for the work").defineInRange("craftMarkup", 0.05, 0.0, 10.0);
         RARITY_VALUES = b.comment("Base value of items with no listed value and no recipe, by rarity: common, uncommon, rare, epic")
                 .defineList("rarityValues", List.of(1.0, 16.0, 64.0, 256.0), () -> 1.0, o -> o instanceof Double d && d >= 0);

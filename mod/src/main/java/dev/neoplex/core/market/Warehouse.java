@@ -15,6 +15,7 @@ import dev.neoplex.core.rules.ValueSolver;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -173,12 +174,68 @@ public final class Warehouse {
         return GOODS.computeIfAbsent(id, k -> ValueSolver.listed(list, k));
     }
 
-    /** Only raw goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
+    private static List<? extends String> farmFrom, importsFrom;
+    private static final Map<String, Boolean> FARM = new HashMap<>(), IMPORTS = new HashMap<>();
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> CROPS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("c:crops"));
+
+    /** Whether the farmer's market deals in this item: food and drink, crops, and the farmGoods list (minus its '-' entries). */
+    public static boolean farmGood(String id) {
+        List<? extends String> list = Config.FARM_GOODS.get();
+        if (list != farmFrom) { FARM.clear(); farmFrom = list; }
+        return FARM.computeIfAbsent(id, k -> {
+            boolean excluded = list.stream().anyMatch(p -> p.startsWith("-") && ValueSolver.glob(p.substring(1), k));
+            if (excluded || importGood(k)) return false;
+            if (ValueSolver.listed(list, k)) return true;
+            net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(k));
+            if (item == null || item == net.minecraft.world.item.Items.AIR) return false;
+            ItemStack s = new ItemStack(item);
+            return s.has(DataComponents.FOOD) || s.is(CROPS);
+        });
+    }
+
+    /** What the farmer's market imports from the Mainland (seeds, saplings, fertilizer): sold, never bought. */
+    public static boolean importGood(String id) {
+        List<? extends String> list = Config.FARM_IMPORTS.get();
+        if (list != importsFrom) { IMPORTS.clear(); importsFrom = list; }
+        return IMPORTS.computeIfAbsent(id, k -> ValueSolver.listed(list, k) && BuiltInRegistries.ITEM.containsKey(ResourceLocation.tryParse(k)));
+    }
+
+    /** Every import the farmer's market offers, sorted. */
+    public static List<String> imports() {
+        List<String> out = new ArrayList<>();
+        for (ResourceLocation k : BuiltInRegistries.ITEM.keySet()) if (importGood(k.toString())) out.add(k.toString());
+        java.util.Collections.sort(out);
+        return out;
+    }
+
+    /** Price of one import: always above the highest market price, so an import can't be sold on at a profit. */
+    public static long importPrice(String id, long n) {
+        double mult = Math.max(Config.IMPORT_PRICE_MULTIPLIER.get(), Config.EMPTY_PRICE_MULTIPLIER.get() + 0.5);
+        return (long) Math.ceil(n * BaseValues.of(id) * mult - 1e-9);
+    }
+
+    /** A dish or drink: a farmer's market good that isn't a crop or a raw good. */
+    public static boolean dish(String id) {
+        if (!farmGood(id) || rawGood(id)) return false;
+        net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id));
+        return item != null && !new ItemStack(item).is(CROPS);
+    }
+
+    /** Traded by either market. */
+    public static boolean traded(String id) { return rawGood(id) || farmGood(id); }
+
+    /** Whether a counter of this kind deals in the item: market = raw goods, farm = food and crops. */
+    public static boolean dealsIn(PPData.Counter c, String id) {
+        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id);
+    }
+
+    /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
     public static boolean tradable(ItemStack s) {
         if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged() || !s.getComponentsPatch().isEmpty()) return false;
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
         String id = PriceBook.id(s);
-        return rawGood(id) && !NumismaticsEconomy.COINS.containsKey(id);
+        return traded(id) && !NumismaticsEconomy.COINS.containsKey(id);
     }
 
     public static boolean bought(String id) {
@@ -203,7 +260,8 @@ public final class Warehouse {
     /** The stock that counts as normal: set by vote for this item, else worked out from its target price. */
     public static double target(String id) {
         Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).supply();
-        double base = v != null ? v : StockMath.target(targetPrice(id) / level(), Config.TARGET_STOCK_VALUE.get(), Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
+        double value = Config.TARGET_STOCK_VALUE.get() * (dish(id) ? Config.DISH_STOCK_SHARE.get() : 1.0); // a dish's normal stock is smaller
+        double base = v != null ? v : StockMath.target(targetPrice(id) / level(), value, Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
         return base * stockFactor();
     }
 
@@ -245,8 +303,12 @@ public final class Warehouse {
         if (stack.isEmpty()) return Component.literal("Nothing to sell.");
         String id = PriceBook.id(stack);
         String name = stack.getHoverName().getString();
-        if (!rawGood(id)) return Component.literal("The government only trades raw materials, so it doesn't buy " + name + ". Sell it to players.");
+        boolean farm = "farm".equals(counter.kind);
+        if (farm && importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
+        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys crops, food and drinks, so it doesn't buy " + name + "."
+                : "The government market only trades raw materials, so it doesn't buy " + name + "." + (farmGood(id) ? " Try the farmer's market." : " Sell it to players."));
         if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
+        if (farm && dish(id) && !BaseValues.derived(id)) return Component.literal("The farmer's market can't price " + name + " from a recipe, so it doesn't buy it.");
         if (!bought(id)) return Component.literal("The government isn't buying " + name + " right now.");
         refresh(server);
         if (!open) return Component.literal("The market is closed: no warehouse vaults are registered or loaded.");
@@ -302,11 +364,29 @@ public final class Warehouse {
             ItemStack st = h.getStackInSlot(i);
             if (st.isEmpty() || !tradable(st)) continue;
             String id = PriceBook.id(st);
+            if (!dealsIn(counter, id)) continue; // food sits on the farmer's market's shelves, raw goods on the market's
             ItemStack acc = out.get(id);
             if (acc == null) out.put(id, st.copy());
             else acc.grow(st.getCount());
         }
         return out;
+    }
+
+    /** Buys Mainland imports at the farmer's market. The money leaves the server (it pays the Mainland). */
+    public static Component buyImport(ServerPlayer player, PPData.Counter counter, String id, int n) {
+        MinecraftServer server = player.getServer();
+        if (!"farm".equals(counter.kind) || !importGood(id)) return Component.literal("That isn't sold here.");
+        net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        long worth = Economies.get().netWorth(player);
+        long cost = importPrice(id, n);
+        while (n > 0 && cost > worth) { n--; cost = importPrice(id, n); }
+        if (n <= 0) return Component.literal("You can't afford that.");
+        Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS);
+        ItemStack got = new ItemStack(item, n);
+        String name = got.getHoverName().getString();
+        if (!player.getInventory().add(got)) player.drop(got, false);
+        log(server, player.getGameProfile().getName() + " bought " + n + " " + id + " (Mainland import) for " + cost);
+        return Component.literal("Bought " + n + " " + name + " from " + Config.MAINLAND_NAME.get() + " for " + Economies.fmt(cost) + ".");
     }
 
     public static Component buy(ServerPlayer player, PPData.Counter counter, String id, int n) {
@@ -420,7 +500,7 @@ public final class Warehouse {
         ids.addAll(stock.keySet());
         int tol = Config.AUDIT_TOLERANCE.get();
         for (String id : ids) {
-            if (!rawGood(id)) { d.auditStrikes.remove(id); continue; } // no longer traded, so no longer counted
+            if (!traded(id)) { d.auditStrikes.remove(id); continue; } // no longer traded, so no longer counted
             long gap = stock(id) - d.expectedStock.getOrDefault(id, 0L);
             if (gap < 0) gap = Math.min(0, gap + Shipping.remaining(server, id)); // loaded for today's shipment, on its way to a dock
             if (gap != 0) gaps.put(id, gap);

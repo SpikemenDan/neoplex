@@ -17,8 +17,12 @@ import java.util.List;
  * rolled, and any food trade a merchant already has is removed when a player opens it.
  */
 public final class FoodTrades {
+    /** Items a data pack puts in this tag are never sold by villagers or traders either (e.g. cheese wheels, which are blocks). */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> NO_SALES = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("neoplexcore", "no_villager_sales"));
+
     static boolean isFood(ItemStack s) {
-        return !s.isEmpty() && (s.has(DataComponents.FOOD) || s.getItem() == net.minecraft.world.item.Items.CAKE);
+        return !s.isEmpty() && (s.has(DataComponents.FOOD) || s.getItem() == net.minecraft.world.item.Items.CAKE || s.is(NO_SALES));
     }
 
     private static VillagerTrades.ItemListing wrap(VillagerTrades.ItemListing l) {

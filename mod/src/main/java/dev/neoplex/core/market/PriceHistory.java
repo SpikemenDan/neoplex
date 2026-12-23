@@ -77,7 +77,7 @@ public final class PriceHistory {
         int n = 0;
         for (String id : dev.neoplex.core.Config.INDEX_BASKET.get()) {
             double base = BaseValues.of(id);
-            if (base <= 0 || !Warehouse.rawGood(id) || Warehouse.stock(id) <= 0) continue;
+            if (base <= 0 || !Warehouse.traded(id) || Warehouse.stock(id) <= 0) continue;
             sum += PriceBook.unitValue(server, id) / base;
             n++;
         }

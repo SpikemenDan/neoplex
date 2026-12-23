@@ -121,8 +121,9 @@ public final class CounterBook {
         List<Filterable<Component>> pages = new ArrayList<>();
         int pct = Warehouse.slotsTotal() == 0 ? 0 : 100 * Warehouse.slotsUsed() / Warehouse.slotsTotal();
         String status = !Warehouse.isOpen() ? "CLOSED (no warehouse)" : c.intake == null ? "Not buying (no intake)" : "Open";
+        boolean farm = "farm".equals(c.kind);
         pages.add(Filterable.passThrough(Component.literal(
-                "Government Market\n" + name + "\n\n"
+                (farm ? "Farmer's Market\n" : "Government Market\n") + name + "\n\n"
                         + "Status: " + status + "\n"
                         + "Warehouse " + pct + "% full\n"
                         + "Treasury " + Economies.fmt(Treasury.balance(server)) + "\n\n"
@@ -143,11 +144,24 @@ public final class CounterBook {
             for (int j = i; j < Math.min(lines.size(), i + LINES_PER_PAGE); j++) b.append(lines.get(j)).append('\n');
             pages.add(Filterable.passThrough(Component.literal(b.toString())));
         }
+        if (farm) {
+            List<String> imp = new ArrayList<>();
+            for (String id : Warehouse.imports()) {
+                String n = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id))).getHoverName().getString();
+                if (n.length() > 16) n = n.substring(0, 15) + ".";
+                imp.add(n + ": " + Economies.fmt(Warehouse.importPrice(id, 1)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), ""));
+            }
+            for (int i = 0; i < imp.size() && pages.size() < MAX_PAGES - 1; i += LINES_PER_PAGE) {
+                StringBuilder b = new StringBuilder(i == 0 ? "From " + dev.neoplex.core.Config.MAINLAND_NAME.get() + "\n" : "");
+                for (int j = i; j < Math.min(imp.size(), i + LINES_PER_PAGE); j++) b.append(imp.get(j)).append('\n');
+                pages.add(Filterable.passThrough(Component.literal(b.toString())));
+            }
+        }
         String time = String.format(Locale.ROOT, "%tR UTC", System.currentTimeMillis());
         pages.add(Filterable.passThrough(Component.literal("Updated " + time + ".\n\nThis is a certified government book. Copies don't work.")));
         book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-                Filterable.passThrough("Market: " + name), "Government", 0, pages, true));
-        book.set(DataComponents.CUSTOM_NAME, Component.literal("Government Market: " + name));
+                Filterable.passThrough((farm ? "Farm: " : "Market: ") + name), "Government", 0, pages, true));
+        book.set(DataComponents.CUSTOM_NAME, Component.literal((farm ? "Farmer's Market: " : "Government Market: ") + name));
     }
 
     private static void writeBank(MinecraftServer server, String name, ItemStack book) {
