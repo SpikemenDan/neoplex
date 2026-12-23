@@ -131,7 +131,7 @@
         for (const d of dots) {
           d.y -= d.v * dt; if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); }
           g.globalAlpha = Math.min(1, d.y * 2.2) * (.55 + .35 * Math.sin(t / 500 + d.p));
-          g.fillStyle = d.p > 3.5 ? "#ff9a4d" : "#ffd3b5";
+          g.fillStyle = d.p > 3.5 ? "#f5b52e" : "#f9dd9f";
           g.fillRect(d.x * W + Math.sin(t / 1600 + d.p) * 18, d.y * H, d.s, d.s);
         }
         requestAnimationFrame(draw);
