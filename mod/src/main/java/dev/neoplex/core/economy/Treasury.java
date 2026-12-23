@@ -35,8 +35,9 @@ public final class Treasury {
     public static final String TRADE = "trade";                 // player to player (not a treasury flow)
     public static final String HAULING = "hauling";             // new money: pay for delivering shipments to a trade port
     public static final String SHIPPING = "shipping";           // new money: the government's share of goods shipped to the Mainland
-    public static final String PROTECTION = "protection";       // removed: the pact with the Ferryman (joining and daily fees)
-    public static final String DEATH = "death";                 // removed: the Ferryman's toll
+    public static final String DONATION = "donation";           // in: gifts to the government
+    public static final String PROTECTION = "protection";       // removed: insurance (joining and daily fees)
+    public static final String DEATH = "death";                 // removed: the recovery fee on a Settler's death
 
     /** Categories whose money leaves the economy instead of reaching the treasury. */
     public static boolean disappears(String category) {
@@ -113,7 +114,7 @@ public final class Treasury {
     public static long createForGovernment(MinecraftServer server, long amount) {
         if (amount <= 0) return 0;
         PPData d = PPData.get(server);
-        long room = Math.max(0, savingsLimit(server) - d.treasury);
+        long room = Math.max(0, savingsLimit(server) - d.treasury); // applied when a receipt is cashed
         long n = Math.min(amount, room);
         if (n <= 0) return 0;
         d.treasury += n;

@@ -25,7 +25,7 @@ public final class Role {
     public enum Perm {
         HIRE("hire", "hire and pay employees"),
         TREASURY("treasury", "see the treasury"),
-        PAY("pay", "pay players from the treasury"),
+        PAY("pay", "(no longer used: nobody can take money out of the treasury)"),
         WAREHOUSE("warehouse", "run the warehouse and market counters"),
         SERVICES("services", "mark trains, roads, docks and other service areas"),
         BANK("bank", "certify bank books"),
@@ -46,8 +46,8 @@ public final class Role {
 
     public static final Role PRESIDENT = builtIn("PRESIDENT", "President", 1, "Leads the government, breaks tie votes, holds the emergency override",
             Perm.TREASURY, Perm.LAND_WARRANTS, Perm.SERVICES, Perm.WAREHOUSE, Perm.BANK);
-    public static final Role ECONOMIST = builtIn("ECONOMIST", "Economist", 1, "Proposes rates and prices with /handle", Perm.TREASURY, Perm.PROPOSE);
-    public static final Role TREASURER = builtIn("TREASURER", "Treasurer", 1, "Runs the treasury and approves government spending", Perm.TREASURY, Perm.PAY, Perm.BANK);
+    public static final Role ECONOMIST = builtIn("ECONOMIST", "Economist", 1, "Changes rates and prices with /handle, using an economy warrant from a justice", Perm.TREASURY, Perm.PROPOSE);
+    public static final Role TREASURER = builtIn("TREASURER", "Treasurer", 1, "Runs the treasury and the government bank", Perm.TREASURY, Perm.BANK);
     public static final Role MINISTER = builtIn("MINISTER", "Infrastructure Minister", 1, "Runs the warehouse, counters, trains and roads; hires employees",
             Perm.LAND_WARRANTS, Perm.SERVICES, Perm.WAREHOUSE, Perm.BANK);
     public static final Role SHERIFF = builtIn("SHERIFF", "Sheriff", 1, "Starts bounties and carries out court warrants", Perm.ENFORCE);

@@ -105,29 +105,5 @@ public final class LandNames {
         return Component.literal("This land is now called " + name + ".");
     }
 
-    /** /land section: moves the chunk you stand in into a separately named section (created if new). */
-    public static Component section(ServerPlayer p, String name) {
-        var server = p.getServer();
-        var mgr = Opac.api(server).getServerClaimsManager();
-        var dim = p.serverLevel().dimension().location();
-        var pos = p.chunkPosition();
-        IPlayerChunkClaimAPI claim = mgr.get(dim, pos);
-        if (claim == null || !claim.getPlayerId().equals(p.getUUID())) return Component.literal("Stand in your own land to make a section.");
-        IPlayerConfigAPI main = Opac.api(server).getPlayerConfigs().getLoadedConfig(p.getUUID());
-        String id = name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_]", "_");
-        if (id.length() > 16) id = id.substring(0, 16);
-        if (id.isEmpty()) return Component.literal("Pick a name with letters or numbers.");
-        IPlayerConfigAPI sub = main.getSubConfig(id);
-        if (sub == null) {
-            if (main.getSubCount() >= main.getSubConfigLimit()) return Component.literal("You have the most named sections allowed.");
-            sub = main.createSubConfig(id);
-            if (sub == null) return Component.literal("Couldn't create that section.");
-        }
-        sub.tryToSet(PlayerConfigOptions.CLAIMS_NAME, name);
-        mgr.claim(dim, p.getUUID(), sub.getSubIndex(), pos.x, pos.z, claim.isForceloadable());
-        LAST.remove(p.getUUID());
-        return Component.literal("This chunk is now part of " + name + ". Run it in other chunks to add them.");
-    }
-
     private LandNames() {}
 }

@@ -133,16 +133,7 @@ public final class Services {
                                     : "You need " + Economies.fmt(fee) + " for a pass to use " + name + "."));
                         }
                     }
-                    default -> {
-                        if (was.contains(name) || rule.equals(FREE)) break;
-                        if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("You're not insured, so entry to " + name + " costs " + Economies.fmt(fee) + "."));
-                        } else {
-                            pushed = true;
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Only insured players can enter " + name + "."
-                                    : "You need " + Economies.fmt(fee) + " to enter " + name + "."));
-                        }
-                    }
+                    default -> { } // other areas just mark a place: no entry fee (user 2026-12-23, players handle it)
                 }
             }
             if (pushed) {

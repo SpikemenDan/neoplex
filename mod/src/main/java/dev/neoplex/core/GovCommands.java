@@ -65,13 +65,9 @@ public final class GovCommands {
                 .then(literal("fire").requires(hirer())
                         .then(argument("player", GameProfileArgument.gameProfile()).executes(GovCommands::fire)))
                 .then(literal("treasury").requires(perm(Role.Perm.TREASURY)).executes(MarketCommands::treasury))
-                .then(literal("pay").requires(perm(Role.Perm.PAY))
-                        .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", LongArgumentType.longArg(1))
-                                .then(argument("reason", StringArgumentType.greedyString()).executes(GovCommands::pay)))))
+                // Officials can never take money out of the treasury (user 2026-12-23); anyone can give to it.
+                .then(literal("donate").then(argument("amount", LongArgumentType.longArg(1)).executes(GovCommands::donate)))
                 .then(literal("roles").executes(c -> say(c, rolesInfo(c.getSource().getServer()))))
-                .then(literal("reverse").requires(perm(Role.Perm.COURT))
-                        .then(argument("id", IntegerArgumentType.integer(1)).executes(c ->
-                                say(c, Policy.reverse(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "id"), "Justice " + c.getSource().getTextName())))))
                 .then(literal("fine").requires(perm(Role.Perm.COURT))
                         .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", LongArgumentType.longArg(1))
                                 .then(argument("reason", StringArgumentType.greedyString()).executes(GovCommands::fine)))))
@@ -90,10 +86,6 @@ public final class GovCommands {
                                 // Nether and End claim warrants are the government's choice too (user 2026-12-23)
                                 .then(argument("dimension", net.minecraft.commands.arguments.DimensionArgument.dimension())
                                         .then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantWarrant)))))
-                .then(literal("override").requires(role(Role.PRESIDENT))
-                        .then(argument("id", IntegerArgumentType.integer(1)).then(argument("pass", BoolArgumentType.bool()).executes(c ->
-                                say(c, Policy.force(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "id"), BoolArgumentType.getBool(c, "pass"),
-                                        "President " + c.getSource().getTextName()))))))
                 .then(literal("tax").executes(c -> {
                     var p = c.getSource().getPlayerOrException();
                     return say(c, String.format(java.util.Locale.ROOT, "Farm tax taken from your land today: %d item(s), straight into the government's market vaults. Crops %.0f%%, mob drops %.0f%%. It keeps the courts, roads and market running.",
@@ -123,17 +115,25 @@ public final class GovCommands {
                 .then(MarketCommands.counterNode().requires(perm(Role.Perm.WAREHOUSE)))
                 .then(MarketCommands.bankNode().requires(perm(Role.Perm.BANK))));
 
+        // Settings change only with an economy warrant from a justice (user 2026-12-23); votes happen outside the game.
         d.register(literal("handle").executes(c -> list(c, true))
                 .then(literal("list").executes(c -> list(c, false)))
                 .then(literal("settings").executes(GovCommands::settings))
-                .then(literal("propose").requires(perm(Role.Perm.PROPOSE))
-                        .then(argument("setting", StringArgumentType.word())
+                .then(literal("issue").requires(perm(Role.Perm.COURT))
+                        .then(argument("player", GameProfileArgument.gameProfile()).then(argument("setting", StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(
                                         java.util.stream.Stream.concat(Policy.settings().keySet().stream(), Policy.ACTIONS.stream()), b))
-                                .then(argument("value", StringArgumentType.greedyString()).executes(GovCommands::propose))))
-                .then(literal("vote").then(argument("id", IntegerArgumentType.integer(1))
-                        .then(literal("yes").executes(c -> vote(c, true)))
-                        .then(literal("no").executes(c -> vote(c, false))))));
+                                .then(argument("value", StringArgumentType.greedyString()).executes(c -> {
+                                    GameProfile g = one(c);
+                                    return say(c, Policy.issue(c.getSource().getServer(), c.getSource().getTextName(), g.getId(), g.getName(),
+                                            StringArgumentType.getString(c, "setting"), StringArgumentType.getString(c, "value").trim(), "court order"));
+                                })))))
+                .then(literal("use").then(argument("id", IntegerArgumentType.integer(1)).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    return say(c, Policy.use(c.getSource().getServer(), p.getUUID(), p.getGameProfile().getName(), IntegerArgumentType.getInteger(c, "id")));
+                })))
+                .then(literal("revoke").requires(perm(Role.Perm.COURT)).then(argument("id", IntegerArgumentType.integer(1)).executes(c ->
+                        say(c, Policy.revoke(c.getSource().getServer(), c.getSource().getTextName(), IntegerArgumentType.getInteger(c, "id")))))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
                 .then(literal("role")
@@ -159,9 +159,6 @@ public final class GovCommands {
                             boolean ok = Government.remove(c.getSource().getServer(), g.getId(), "removed by an admin");
                             return say(c, ok ? g.getName() + " no longer holds a role." : g.getName() + " holds no role.");
                         }))))
-                .then(literal("handle").then(argument("id", IntegerArgumentType.integer(1)).then(argument("pass", BoolArgumentType.bool()).executes(c ->
-                        say(c, Policy.force(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "id"), BoolArgumentType.getBool(c, "pass"),
-                                "admin " + c.getSource().getTextName()))))))
                 .then(literal("econday").executes(c -> say(c, dev.neoplex.core.market.EconomyDaily.newDay(c.getSource().getServer(), dev.neoplex.core.market.PriceHistory.dayNow()))))
                 .then(literal("index").executes(c -> {
                     int n = PriceIndex.applyRecruits(c.getSource().getServer());
@@ -186,10 +183,7 @@ public final class GovCommands {
         for (Role r : Role.values()) {
             var ids = Government.holders(server, r);
             b.append("\n ").append(r.pretty).append(": ");
-            b.append(ids.isEmpty() ? "vacant" : String.join(", ", ids.stream().map(u -> {
-                Long left = Government.termDaysLeft(server, u);
-                return d.player(u).lastName + (left == null ? "" : left < 0 ? " (term over)" : " (" + left + "d left)");
-            }).toList()));
+            b.append(ids.isEmpty() ? "vacant" : String.join(", ", ids.stream().map(u -> d.player(u).lastName).toList()));
         }
         if (!d.employees.isEmpty()) {
             b.append("\n Employees: ").append(String.join(", ", d.employees.keySet().stream().map(u -> d.player(u).lastName).toList()));
@@ -202,8 +196,7 @@ public final class GovCommands {
         StringBuilder b = new StringBuilder("Government roles:");
         for (Role r : Role.values()) {
             b.append("\n ").append(r.pretty).append(" (").append(r.name().toLowerCase()).append(r.custom ? ", custom" : "").append("): ")
-                    .append(Government.seats(r)).append(" seat(s), ").append(r.custom ? r.customTermDays : Government.termDays(PPData.get(server), r, System.currentTimeMillis()))
-                    .append("-day terms, pay ").append(Economies.fmt(Government.roleWage(server, r))).append(" an hour. Powers: ")
+                    .append(Government.seats(r)).append(" seat(s), pay ").append(Economies.fmt(Government.roleWage(server, r))).append(" an hour. Powers: ")
                     .append(r.permList()).append(Government.canHire(r) && !r.can(Role.Perm.HIRE) ? ", hire" : "");
         }
         b.append("\n Powers you can give a custom role: ").append(String.join(", ", Arrays.stream(Role.Perm.values()).map(p -> p.id).toList()))
@@ -304,27 +297,17 @@ public final class GovCommands {
         return say(c, ok ? g.getName() + " is no longer employed." : g.getName() + " isn't an employee.");
     }
 
-    private static int pay(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        GameProfile g = one(c);
+    /** Gives bank money to the treasury. It can't be undone. */
+    private static int donate(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
         long n = LongArgumentType.getLong(c, "amount");
-        String why = StringArgumentType.getString(c, "reason");
         MinecraftServer server = c.getSource().getServer();
-        ServerPlayer payer = c.getSource().getPlayer();
-        PPData d = PPData.get(server);
-        if (payer != null && !payer.hasPermissions(2)) {
-            if (payer.getUUID().equals(g.getId())) return say(c, "You can't pay yourself from the treasury.");
-            long today = java.time.LocalDate.now().toEpochDay();
-            if (d.extra.getLong("govPayDay") != today) { d.extra.putLong("govPayDay", today); d.extra.putLong("govPaidToday", 0); }
-            long limit = Config.GOV_PAY_DAILY_LIMIT.get();
-            long used = d.extra.getLong("govPaidToday");
-            if (limit > 0 && used + n > limit)
-                return say(c, "That's over today's limit for treasury payments: " + Economies.fmt(Math.max(0, limit - used)) + " left today.");
-        }
-        long paid = Treasury.payOut(server, Treasury.ADMIN_PAY, g.getId(), n);
-        if (payer != null && !payer.hasPermissions(2)) { d.extra.putLong("govPaidToday", d.extra.getLong("govPaidToday") + paid); d.setDirty(); }
-        if (paid > 0) Government.announce(server, c.getSource().getTextName() + " paid " + g.getName() + " " + Economies.fmt(paid) + " from the treasury: " + why);
-        Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " paid " + g.getName() + " " + paid + ": " + why);
-        return say(c, "Paid " + g.getName() + " " + Economies.fmt(paid) + " from the treasury" + (paid < n ? " (the treasury couldn't cover all of it)." : "."));
+        if (Economies.get().bank(p.getUUID()) < n) return say(c, "You don't have " + Economies.fmt(n) + " in your bank.");
+        long got = Economies.get().withdrawBank(p.getUUID(), n);
+        Treasury.receive(server, Treasury.DONATION, got);
+        Government.announce(server, p.getGameProfile().getName() + " donated " + Economies.fmt(got) + " to the government.");
+        Warehouse.log(server, "[gov] " + p.getGameProfile().getName() + " donated " + got);
+        return say(c, "Donated " + Economies.fmt(got) + " to the government. Thank you. Donations can't be taken back.");
     }
 
     private static int fine(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -377,29 +360,15 @@ public final class GovCommands {
 
     private static int list(CommandContext<CommandSourceStack> c, boolean openOnly) {
         var lines = Policy.list(c.getSource().getServer(), openOnly);
-        return say(c, lines.isEmpty() ? (openOnly ? "No open proposals. /handle list shows past ones." : "No proposals yet.")
-                : (openOnly ? "Open proposals:\n " : "Proposals:\n ") + String.join("\n ", lines));
+        return say(c, lines.isEmpty() ? (openOnly ? "No unused economy warrants. /handle list shows all of them." : "No economy warrants yet.")
+                : (openOnly ? "Unused economy warrants:\n " : "Economy warrants:\n ") + String.join("\n ", lines));
     }
 
     private static int settings(CommandContext<CommandSourceStack> c) {
-        StringBuilder b = new StringBuilder("Settings the Economist can propose:");
+        StringBuilder b = new StringBuilder("Settings an economy warrant can change:");
         Policy.settings().forEach((k, v) -> b.append(' ').append(k).append('=').append(v.get()).append(','));
         b.append(" plus stopBuying <item>, resumeBuying <item>, targetPrice <item> <price|auto>, targetSupply <item> <amount|auto>.");
         return say(c, b.toString());
-    }
-
-    private static int propose(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
-        String setting = StringArgumentType.getString(c, "setting"), value = StringArgumentType.getString(c, "value").trim();
-        String err = Policy.validate(setting, value);
-        if (err != null) return say(c, err);
-        Policy.propose(c.getSource().getServer(), p.getUUID(), p.getGameProfile().getName(), setting, value);
-        return 1;
-    }
-
-    private static int vote(CommandContext<CommandSourceStack> c, boolean yes) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
-        return say(c, Policy.vote(c.getSource().getServer(), p.getUUID(), IntegerArgumentType.getInteger(c, "id"), yes));
     }
 
     private GovCommands() {}

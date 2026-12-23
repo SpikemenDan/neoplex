@@ -104,5 +104,26 @@ public final class AeroCompat {
         return world != null && !Opac.isSafeZone(sl, world);
     }
 
+    /**
+     * Removes the AeroClaims claim of the ship at pos, the way AeroClaims' own admin unclaim does (release the
+     * owner's claim and forceload slots, then drop the claim). Returns the old owner, or null if there was none.
+     */
+    public static UUID unclaim(ServerLevel level, BlockPos pos) {
+        UUID owner = shipOwner(level, pos);
+        if (owner == null) return null;
+        try {
+            Object claim = getClaimAt.invoke(null, level, pos);
+            BlockPos center = (BlockPos) claim.getClass().getMethod("getCenter").invoke(claim);
+            Class<?> acm = Class.forName("com.mapter.aeroclaims.claim.AeroClaimManager");
+            acm.getMethod("releaseAllClaimsForBlock", ServerLevel.class, UUID.class, BlockPos.class).invoke(null, level, owner, center);
+            acm.getMethod("releaseAllForceloadsForBlock", ServerLevel.class, UUID.class, BlockPos.class).invoke(null, level, owner, center);
+            Class.forName("com.mapter.aeroclaims.claim.ClaimManager").getMethod("removeClaim", ServerLevel.class, BlockPos.class).invoke(null, level, center);
+            return owner;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            dev.neoplex.core.NeoplexCore.LOGGER.warn("Couldn't remove a ship claim at {}", pos, e);
+            return null;
+        }
+    }
+
     private AeroCompat() {}
 }

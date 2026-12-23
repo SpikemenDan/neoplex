@@ -311,5 +311,31 @@ public final class Law {
                 + " owned by " + dev.neoplex.core.land.LandNames.ownerName(p.getServer(), owner) + " (warrant)");
     }
 
+    /**
+     * /warrant unclaim: the Sheriff, holding a move warrant on the ship's owner, removes the AeroClaims claim of the
+     * ship they're looking at, in a Safe Zone only. They can then claim it themselves until the owner pays (players
+     * handle the impound; user 2026-12-23). Logged for the court.
+     */
+    public static String unclaimShip(ServerPlayer p) {
+        if (!isSheriff(p)) return "Only the Sheriff can do that.";
+        var hit = p.pick(6.0, 0, false);
+        if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK)
+            return "Look at the ship you want to take.";
+        BlockPos pos = bh.getBlockPos();
+        ServerLevel level = p.serverLevel();
+        UUID owner = AeroCompat.shipOwner(level, pos);
+        if (owner == null) return "That isn't a claimed ship.";
+        BlockPos world = AeroCompat.worldPos(level, pos);
+        if (world == null || !dev.neoplex.core.opac.Opac.isSafeZone(level, world)) return "This only works on ships in a Safe Zone.";
+        if (!allowed(p, owner, "move")) return "You need an active move warrant on " + dev.neoplex.core.land.LandNames.ownerName(p.getServer(), owner) + " for that.";
+        if (AeroCompat.unclaim(level, pos) == null) return "Couldn't remove the ship's claim.";
+        String ownerName = dev.neoplex.core.land.LandNames.ownerName(p.getServer(), owner);
+        Warehouse.log(p.getServer(), "[court] Sheriff " + p.getGameProfile().getName() + " removed the claim on " + ownerName
+                + "'s ship at " + (world.getX() + " " + world.getY() + " " + world.getZ()) + " (move warrant)");
+        ServerPlayer o = p.getServer().getPlayerList().getPlayer(owner);
+        if (o != null) o.sendSystemMessage(dev.neoplex.core.Theme.msg("The Sheriff took your ship at " + world.getX() + " " + world.getZ() + " under a court warrant."));
+        return "The ship's claim is removed. Break its claim block and place your own to hold it.";
+    }
+
     private Law() {}
 }

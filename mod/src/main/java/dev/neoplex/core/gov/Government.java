@@ -162,54 +162,6 @@ public final class Government {
         d.extra.put("termNotified", notified);
     }
 
-    public static int termDays(PPData d, Role r, long since) {
-        int first = Config.FIRST_MONTH_TERM_DAYS.get();
-        if (first > 0 && d.extra.contains("govStart") && since - d.extra.getLong("govStart") < 30L * 86_400_000L) return first;
-        if (r.custom) return r.customTermDays;
-        return lookup(Config.TERM_DAYS.get(), r.name(), Config.TERM_DAYS_DEFAULT.get());
-    }
-
-    /** Days left in a holder's term (negative once it's over), or null if unknown. */
-    public static Long termDaysLeft(MinecraftServer server, UUID id) {
-        PPData d = PPData.get(server);
-        Role r = roleOf(server, id);
-        CompoundTag since = d.extra.getCompound("roleSince");
-        if (r == null || !since.contains(id.toString())) return null;
-        long start = since.getLong(id.toString());
-        long end = start + termDays(d, r, start) * 86_400_000L;
-        return Math.floorDiv(end - System.currentTimeMillis(), 86_400_000L);
-    }
-
-    /** Once a minute: announces ended terms once, reminds admins, and vacates the seat if configured. */
-    static void termTick(MinecraftServer server) {
-        PPData d = PPData.get(server);
-        CompoundTag since = d.extra.getCompound("roleSince");
-        CompoundTag notified = d.extra.getCompound("termNotified");
-        long now = System.currentTimeMillis();
-        for (var e : new ArrayList<>(d.roles.entrySet())) {
-            Role r = Role.parse(e.getKey());
-            if (r == null) continue;
-            for (UUID id : new ArrayList<>(e.getValue())) {
-                if (!since.contains(id.toString())) { startTerm(d, id); d.setDirty(); continue; } // holders from before terms existed
-                long start = since.getLong(id.toString());
-                if (now < start + termDays(d, r, start) * 86_400_000L || notified.contains(id.toString())) continue;
-                notified.putBoolean(id.toString(), true);
-                d.extra.put("termNotified", notified);
-                d.setDirty();
-                String name = d.player(id).lastName;
-                if (Config.VACATE_ON_TERM_END.get()) {
-                    remove(server, id, "term ended");
-                } else {
-                    announce(server, name + "'s term as " + r.pretty + " has ended. They stay in office until the next election winner is assigned.");
-                }
-                for (ServerPlayer op : server.getPlayerList().getPlayers())
-                    if (op.hasPermissions(2)) op.sendSystemMessage(dev.neoplex.core.Theme.msg("Admin: hold an election for " + r.pretty
-                            + " and assign the winner with /ppadmin role set " + r.name().toLowerCase(java.util.Locale.ROOT) + " <player>."));
-                Warehouse.log(server, "[gov] term ended: " + name + " (" + r.pretty + ")");
-            }
-        }
-    }
-
     // ---- Employees ----
 
     public static String hire(MinecraftServer server, UUID boss, UUID id, String name) {
@@ -237,7 +189,6 @@ public final class Government {
 
     /** Once a minute: counts active minutes (online and moved recently) and pays a wage for each full hour. */
     public static void minute(MinecraftServer server) {
-        termTick(server);
         PPData d = PPData.get(server);
         long now = System.currentTimeMillis();
         long today = now / 86_400_000L;

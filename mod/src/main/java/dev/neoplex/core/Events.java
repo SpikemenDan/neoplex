@@ -73,7 +73,6 @@ public final class Events {
     private static void onRightClickBlockImpl(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         var level = p.serverLevel();
-        if (HandmadeFood.blocksUse(p, level, e.getPos())) { e.setCanceled(true); return; } // deployers can't cook
         if (dev.neoplex.core.gov.Law.trySearch(p, e.getPos())) { e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS); return; }
         var state = level.getBlockState(e.getPos());
         if (AtmService.isAtm(state)) {
@@ -116,6 +115,8 @@ public final class Events {
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         if (dev.neoplex.core.market.CounterBook.isBank(p.getServer(), counter)) {
+            String cashed = dev.neoplex.core.market.Shipping.cash(p); // holding a shipping receipt: cash it
+            if (cashed != null) { p.sendSystemMessage(dev.neoplex.core.Theme.msg(cashed)); return; }
             var c = PPData.get(p.getServer()).counters.get(counter);
             BankMenu.open(p, c.intake != null ? AtmService.Context.government(c.intake, "Government bank: " + counter) : AtmService.Context.PLAIN);
         }
@@ -236,7 +237,6 @@ public final class Events {
 
     private static void onPlayerTickImpl(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        DisabledItems.tick(p);
         if (p.tickCount % 10 == 0) {
             ZoneService.tick(p);
             dev.neoplex.core.land.LandNames.tick(p);
@@ -245,7 +245,6 @@ public final class Events {
 
     @SubscribeEvent
     public static void onEntityJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
-        DisabledItems.onJoin(e);
     }
 
     @SubscribeEvent
@@ -263,7 +262,6 @@ public final class Events {
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
             Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
             Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
-            Perf.run("Policy", () -> dev.neoplex.core.gov.Policy.tick(server));
             Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
             Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
             Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));

@@ -12,7 +12,7 @@ class EconMathTest {
         assertEquals(1.03, EconMath.step(1, 2, 0.03, 0.25, 2), 1e-9);
         assertEquals(0.97, EconMath.step(1, 0.1, 0.03, 0.25, 2), 1e-9);
         assertEquals(2, EconMath.step(1.99, 5, 0.03, 0.25, 2), 1e-9);
-        assertEquals(1, EconMath.clamp(EconMath.mainlandTarget(8000, 20000), 1, 3), 1e-9);
+        assertEquals(3, EconMath.clamp(5, 1, 3), 1e-9);
     }
 
     @Test

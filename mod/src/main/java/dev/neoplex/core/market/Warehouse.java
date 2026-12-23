@@ -177,7 +177,6 @@ public final class Warehouse {
     public static boolean tradable(ItemStack s) {
         if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged() || !s.getComponentsPatch().isEmpty()) return false;
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
-        if (dev.neoplex.core.DisabledItems.disabled(s)) return false;
         String id = PriceBook.id(s);
         return rawGood(id) && !NumismaticsEconomy.COINS.containsKey(id);
     }
@@ -423,6 +422,7 @@ public final class Warehouse {
         for (String id : ids) {
             if (!rawGood(id)) { d.auditStrikes.remove(id); continue; } // no longer traded, so no longer counted
             long gap = stock(id) - d.expectedStock.getOrDefault(id, 0L);
+            if (gap < 0) gap = Math.min(0, gap + Shipping.remaining(server, id)); // loaded for today's shipment, on its way to a dock
             if (gap != 0) gaps.put(id, gap);
             if (Math.abs(gap) > tol) {
                 int strikes = d.auditStrikes.merge(id, 1, Integer::sum);

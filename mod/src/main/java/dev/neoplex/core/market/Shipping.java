@@ -114,6 +114,22 @@ public final class Shipping {
 
     // ---- The daily shipment ----
 
+    /** How much of today's shipment of this item hasn't reached a dock yet. */
+    public static long remaining(MinecraftServer server, String id) {
+        return Math.max(0, sub(server, "manifest").getLong(id));
+    }
+
+    /** The government's share of shipping receipts not cashed yet: counted as its money for the Mainland rate and savings limit. */
+    public static long pendingGovernment(MinecraftServer server) {
+        CompoundTag all = sub(server, "receipts");
+        long n = 0;
+        for (String k : all.getAllKeys()) {
+            CompoundTag r = all.getCompound(k);
+            if (!r.getBoolean("paid")) n += Math.max(0, r.getLong("value") - r.getLong("commission"));
+        }
+        return n;
+    }
+
     public static Map<String, Long> manifest(MinecraftServer server) {
         Map<String, Long> m = new TreeMap<>();
         CompoundTag t = sub(server, "manifest");
@@ -141,18 +157,26 @@ public final class Shipping {
     }
 
     /** Ships what wasn't delivered, from the market at half price, all to the government. Returns items removed. */
+    /** What the Mainland pays for n of an item: a fixed price, never tied to stock or the treasury (user 2026-12-23). */
+    public static long mainlandValue(String id, long n) {
+        return (long) Math.floor(n * Warehouse.targetPrice(id) * Config.MAINLAND_PRICE_MULTIPLIER.get());
+    }
+
     private static long autoShip(MinecraftServer server) {
         long total = 0, value = 0;
-        double mainland = EconomyDaily.mainlandRate(server);
         for (Map.Entry<String, Long> e : manifest(server).entrySet()) {
             Warehouse.refresh(server);
             long before = Warehouse.stock(e.getKey());
+            // Goods already taken out of the vaults for the shipment (still on their way to a dock) aren't taken twice:
+            // they leave the market's books now, and the rest ships from the vaults.
+            long missing = Math.max(0, PPData.get(server).expectedStock.getOrDefault(e.getKey(), 0L) - before);
+            long inTransit = Math.min(missing, e.getValue());
+            if (inTransit > 0) Warehouse.stockMoved(server, e.getKey(), -inTransit);
             long n = 0;
-            for (ItemStack s : Warehouse.extract(server, e.getKey(), e.getValue())) n += s.getCount();
+            if (e.getValue() - inTransit > 0) for (ItemStack s : Warehouse.extract(server, e.getKey(), e.getValue() - inTransit)) n += s.getCount();
             if (n <= 0) continue;
-            // Valued as if sold at the stock they were taken from, at the Mainland rate; the Mainland's own traders pay half.
-            value += (long) Math.floor(dev.neoplex.core.rules.StockMath.sellValue(Warehouse.targetPrice(e.getKey()), Warehouse.target(e.getKey()),
-                    Config.EMPTY_PRICE_MULTIPLIER.get(), before - n, n) * mainland * Config.AUTO_SHIP_SHARE.get());
+            // The Mainland's own traders pay half of the fixed price.
+            value += (long) Math.floor(mainlandValue(e.getKey(), n) * Config.AUTO_SHIP_SHARE.get());
             Warehouse.stockMoved(server, e.getKey(), -n);
             total += n;
         }
@@ -221,7 +245,6 @@ public final class Shipping {
         if (docks.isEmpty()) return;
         CompoundTag manifest = sub(server, "manifest");
         if (manifest.isEmpty()) return;
-        double mainland = EconomyDaily.mainlandRate(server);
         CompoundTag ports = sub(server, "ports");
         for (String key : new ArrayList<>(docks.getAllKeys())) {
             CompoundTag dock = docks.getCompound(key);
@@ -244,24 +267,96 @@ public final class Shipping {
                 int n = h.extractItem(i, (int) Math.min(want, st.getCount()), false).getCount();
                 if (n <= 0) continue;
                 manifest.putLong(id, want - n);
-                value += (long) Math.floor(Warehouse.sellQuote(id, n) * mainland);
+                value += mainlandValue(id, n);
                 items += n;
                 Warehouse.stockMoved(server, id, -n); // goods taken from the market vaults for shipping aren't theft
                 lines.add(n + " " + name);
             }
             if (items == 0) continue;
+            // No money yet: the Mainland pays with a receipt, cashed at the government bank (user 2026-12-23).
             long commission = ShipMath.pay(value, rate);
-            UUID owner = dock.getUUID("owner");
-            Treasury.create(server, Treasury.HAULING, owner, commission);
-            long gov = Treasury.createForGovernment(server, value - commission);
+            ItemStack receipt = newReceipt(server, value, commission, port);
+            ItemStack left = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, receipt, false);
+            if (!left.isEmpty()) { // dock full: drop the receipt on top of it
+                ServerLevel lvl = Warehouse.level(server, key);
+                BlockPos at = Warehouse.pos(key);
+                if (lvl != null) net.minecraft.world.Containers.dropItemStack(lvl, at.getX() + 0.5, at.getY() + 1.2, at.getZ() + 0.5, left);
+            }
             PPData.get(server).setDirty();
             Warehouse.log(server, "[shipping] " + dock.getString("name") + "'s dock at " + port + " shipped " + items + " item(s) worth " + value
-                    + "; commission " + commission + ", government " + gov);
+                    + "; receipt " + receiptId(receipt) + " (commission " + commission + ")");
+            UUID owner = dock.getUUID("owner");
             ServerPlayer p = server.getPlayerList().getPlayer(owner);
             if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Your dock at " + port + " shipped " + String.join(", ", lines) + " to "
-                    + Config.MAINLAND_NAME.get() + ". Your commission (" + pct(rate) + "): " + Economies.fmt(commission)
-                    + ". The government earned " + Economies.fmt(gov) + "."));
+                    + Config.MAINLAND_NAME.get() + ". A shipping receipt worth " + Economies.fmt(value) + " is in the dock. Cash it at the government bank: "
+                    + "whoever hands it in gets the commission (" + pct(rate) + ", " + Economies.fmt(commission) + ")."));
         }
+    }
+
+    // ---- Shipping receipts ----
+
+    private static final String RECEIPT_KEY = "neoplexReceipt";
+
+    private static ItemStack newReceipt(MinecraftServer server, long value, long commission, String port) {
+        CompoundTag all = sub(server, "receipts");
+        long id = root(server).getLong("nextReceipt") + 1;
+        root(server).putLong("nextReceipt", id);
+        CompoundTag t = new CompoundTag();
+        t.putLong("value", value);
+        t.putLong("commission", commission);
+        t.putString("port", port);
+        t.putLong("day", PriceHistory.dayNow());
+        all.put(Long.toString(id), t);
+        ItemStack st = new ItemStack(net.minecraft.world.item.Items.PAPER);
+        CompoundTag data = new CompoundTag();
+        data.putLong(RECEIPT_KEY, id);
+        data.putString("neoplexReceiptToken", root(server).getString("token").isEmpty() ? token(server) : root(server).getString("token"));
+        st.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(data));
+        st.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Shipping receipt #" + id + ": " + Economies.fmt(value))
+                .withStyle(s -> s.withItalic(false).withColor(0xF26B1D)));
+        st.set(net.minecraft.core.component.DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(
+                net.minecraft.network.chat.Component.literal("Paid by " + Config.MAINLAND_NAME.get() + " for goods shipped at " + port).withStyle(net.minecraft.ChatFormatting.GRAY),
+                net.minecraft.network.chat.Component.literal("Cash it at a government bank. Whoever hands it in").withStyle(net.minecraft.ChatFormatting.GRAY),
+                net.minecraft.network.chat.Component.literal("gets the commission: " + Economies.fmt(commission)).withStyle(net.minecraft.ChatFormatting.GRAY))));
+        return st;
+    }
+
+    /** A random token per world, so a receipt made with commands in another world doesn't cash here. */
+    private static String token(MinecraftServer server) {
+        String t = UUID.randomUUID().toString();
+        root(server).putString("token", t);
+        PPData.get(server).setDirty();
+        return t;
+    }
+
+    public static long receiptId(ItemStack st) {
+        var cd = st.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        if (cd == null || !st.is(net.minecraft.world.item.Items.PAPER)) return 0;
+        CompoundTag t = cd.copyTag();
+        return t.contains(RECEIPT_KEY) ? t.getLong(RECEIPT_KEY) : 0;
+    }
+
+    /** Cashes the receipt in the player's main hand at a government bank. Returns a message, or null if it isn't a receipt. */
+    public static String cash(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        ItemStack st = p.getMainHandItem();
+        long id = receiptId(st);
+        if (id == 0) return null;
+        CompoundTag tag = st.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag();
+        CompoundTag all = sub(server, "receipts");
+        CompoundTag r = all.getCompound(Long.toString(id));
+        if (r.isEmpty() || !tag.getString("neoplexReceiptToken").equals(root(server).getString("token"))) return "This receipt isn't one the Mainland issued. It's worthless.";
+        if (r.getBoolean("paid")) { st.shrink(1); return "Receipt #" + id + " was already cashed. It's worthless."; }
+        long value = r.getLong("value"), commission = Math.min(value, r.getLong("commission"));
+        r.putBoolean("paid", true);
+        r.putString("by", p.getGameProfile().getName());
+        st.shrink(1);
+        Treasury.create(server, Treasury.HAULING, p.getUUID(), commission);
+        long gov = Treasury.createForGovernment(server, value - commission);
+        PPData.get(server).setDirty();
+        Warehouse.log(server, "[shipping] " + p.getGameProfile().getName() + " cashed receipt #" + id + ": commission " + commission + ", government " + gov);
+        return "Cashed receipt #" + id + ". Your commission: " + Economies.fmt(commission) + " (into your bank). The government earned " + Economies.fmt(gov)
+                + (gov < value - commission ? " (its savings are full, so the rest wasn't paid)." : ".");
     }
 
     public static String status(ServerPlayer p) {
