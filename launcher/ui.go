@@ -206,9 +206,7 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 				l.Color, l.LineHeightScale = white, 1
 				return l.Layout(gtx)
 			}),
-			layout.Rigid(u.text(18, white, "NeoForge "+u.minecraft()+" Server")),
-			gap(2),
-			layout.Rigid(u.text(13, white, "The civilization in Minecraft")))
+			layout.Rigid(u.text(18, white, "NeoForge "+u.minecraft()+" Server")))
 	})
 	return layout.Dimensions{Size: size}
 }
