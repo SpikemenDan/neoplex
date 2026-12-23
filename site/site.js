@@ -94,7 +94,7 @@
   if ($("ago")) {
     const h = Math.round((Date.now() - new Date(document.querySelector("time").dateTime)) / 36e5), d = Math.round(h / 24);
     const say = (n, unit) => new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(-n, unit);
-    $("ago").textContent = h < 1 ? "just now" : h < 36 ? say(h, "hour") : say(d, "day");
+    $("ago").textContent = `(${h < 1 ? "just now" : h < 36 ? say(h, "hour") : say(d, "day")})`;
   }
 
   if (!still) {
@@ -131,7 +131,7 @@
         for (const d of dots) {
           d.y -= d.v * dt; if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); }
           g.globalAlpha = Math.min(1, d.y * 2.2) * (.55 + .35 * Math.sin(t / 500 + d.p));
-          g.fillStyle = d.p > 3.5 ? "#f5b52e" : "#f9dd9f";
+          g.fillStyle = d.p > 3.5 ? "#ff8559" : "#ffd0bd";
           g.fillRect(d.x * W + Math.sin(t / 1600 + d.p) * 18, d.y * H, d.s, d.s);
         }
         requestAnimationFrame(draw);
