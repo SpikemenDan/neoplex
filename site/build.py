@@ -101,7 +101,7 @@ for name, (meta, body) in pages.items():
     nav = "".join(f'<a href="{names[0]}.html"{" aria-current=true" if name in names else ""}>{tab}</a>' for tab, names in TABS)
     title = meta["title"] if name == "index" else meta["title"] + " | Neoplex"
     page = layout
-    for k, v in {"NAV": nav, "BODY": body, "TITLE": title, "DESCRIPTION": esc(meta["description"]), **values}.items():
+    for k, v in {"NAV": nav, "HEADER": "over home" if name == "index" else "over" if "banner" in meta else "", "BODY": body, "TITLE": title, "DESCRIPTION": esc(meta["description"]), **values}.items():
         page = page.replace("{{" + k + "}}", v)
     page = re.sub(r"\{\{img:([\w-]+)\|([^}]*)\}\}", picture, page)
     if name == "404":  # served at any address, so its links can't be relative
