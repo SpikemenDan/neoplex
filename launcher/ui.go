@@ -49,7 +49,7 @@ var (
 	white      = rgb(0xFFFFFF)
 	ink        = rgb(0x231C17)
 	muted      = rgb(0x6E635B)
-	line       = rgb(0xF1EBDD)
+	line       = rgb(0xEFEDEA)
 	orange     = rgb(0xE69F00) // fills only, with ink on top: white is too faint on it
 	orangeText = rgb(0x8A5F00)
 	red        = rgb(0xB3261E)
@@ -386,9 +386,9 @@ func (u *ui) mainButton(s screen) layout.Widget {
 	return func(gtx layout.Context) layout.Dimensions {
 		b := material.ButtonLayout(u.th, s.click)
 		b.CornerRadius = 8
-		size := unit.Sp(44)
+		size := unit.Sp(46)
 		if len(s.label) > 6 {
-			size = 27
+			size = 23
 		}
 		if s.quiet {
 			b.Background, size = line, 30
@@ -398,7 +398,7 @@ func (u *ui) mainButton(s screen) layout.Widget {
 				semantic.LabelOp(s.label).Add(gtx.Ops)
 				return layout.UniformInset(14).Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 					l := material.Label(u.th, size, s.label)
-					l.Font.Weight, l.Alignment, l.LineHeightScale = font.Bold, text.Middle, 1.1
+					l.Font.Typeface, l.Alignment, l.LineHeightScale = "Bungee", text.Middle, 1.1
 					return l.Layout(gtx)
 				})
 			})
@@ -417,7 +417,7 @@ func (u *ui) path(gtx layout.Context) layout.Dimensions {
 				layout.Rigid(layout.Spacer{Width: 8}.Layout),
 				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 					gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(18), gtx.Dp(18)))
-					return u.pencil.Layout(gtx, orangeText)
+					return u.pencil.Layout(gtx, ink)
 				}))
 			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 			pointer.CursorPointer.Add(gtx.Ops)
@@ -553,14 +553,14 @@ func box(gtx layout.Context, on bool) layout.Dimensions {
 		paint.FillShape(gtx.Ops, muted, clip.Stroke{Path: r.Path(gtx.Ops), Width: float32(gtx.Dp(2))}.Op())
 		return layout.Dimensions{Size: image.Pt(d, d)}
 	}
-	paint.FillShape(gtx.Ops, orange, r.Op(gtx.Ops))
+	paint.FillShape(gtx.Ops, ink, r.Op(gtx.Ops))
 	f := float32(d)
 	var p clip.Path
 	p.Begin(gtx.Ops)
 	p.MoveTo(f32.Pt(.24*f, .52*f))
 	p.LineTo(f32.Pt(.43*f, .70*f))
 	p.LineTo(f32.Pt(.77*f, .32*f))
-	paint.FillShape(gtx.Ops, ink, clip.Stroke{Path: p.End(), Width: .13 * f}.Op())
+	paint.FillShape(gtx.Ops, white, clip.Stroke{Path: p.End(), Width: .13 * f}.Op())
 	return layout.Dimensions{Size: image.Pt(d, d)}
 }
 
