@@ -60,7 +60,7 @@ public final class BankService {
         PPData d = PPData.get(server);
         long today = LocalDate.now().toEpochDay();
         if (d.lastInterestDay < 0) d.lastInterestDay = today;
-        double rate = Config.INTEREST_PERCENT_PER_DAY.get() / 100.0;
+        double rate = 0; // debt never grows (user 2026-12-23)
         boolean newDay = today > d.lastInterestDay;
         for (Map.Entry<UUID, PlayerRecord> e : d.players.entrySet()) {
             PlayerRecord r = e.getValue();

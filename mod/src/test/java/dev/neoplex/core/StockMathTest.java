@@ -83,4 +83,13 @@ class StockMathTest {
         var v = ValueSolver.solve(seeds, java.util.List.of(tea), 0.05, 10, 1e9, null, java.util.Map.of("m:milk_bucket", "m:bucket"));
         assertEquals((0.25 + 0.5) * 1.05, v.get("m:tea"), 1e-9);
     }
+
+    @Test
+    void cuttingMeatDoesNotDoubleItsValue() {
+        var start = java.util.Map.of("m:beef", 1.0, "m:minced_beef", 1.0); // both from a tag
+        var cut = new ValueSolver.Recipe("cut", "m:minced_beef", 2, java.util.List.of(java.util.List.of("m:beef")), 0);
+        var v = ValueSolver.solve(java.util.Map.of(), start, java.util.List.of(cut), 0.05, 10, 1e9, null, java.util.Map.of());
+        assertEquals(0.525, v.get("m:minced_beef"), 1e-9);
+        assertEquals(1.0, v.get("m:beef"), 1e-9);
+    }
 }

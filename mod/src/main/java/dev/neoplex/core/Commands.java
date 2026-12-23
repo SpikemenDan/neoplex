@@ -86,22 +86,7 @@ public final class Commands {
         for (String r : new String[]{"24h", "7d", "all"}) {
             chart.then(literal(r).executes(c -> chartHeld(c, r)));
         }
-        var chartEconomy = literal("economy").executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.ECONOMY, "Economy index", "24h"));
-        var chartVolume = literal("volume").executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.VOLUME, "Money traded", "24h"));
-        var chartItem = argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext()))
-                .executes(c -> chartItem(c, "24h"));
-        for (String r : new String[]{"24h", "7d", "all"}) {
-            chartEconomy.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.ECONOMY, "Economy index", r)));
-            chartVolume.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.VOLUME, "Money traded", r)));
-            chartItem.then(literal(r).executes(c -> chartItem(c, r)));
-        }
-        var chartMoney = literal("money").executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.MONEY + "treasury", "Treasury", "24h"));
-        for (String what : new String[]{"treasury", "banks", "coins", "debt"}) {
-            var w = literal(what).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.MONEY + what, cap(what), "24h"));
-            for (String r : new String[]{"24h", "7d", "all"}) w.then(literal(r).executes(c -> chartKey(c, dev.neoplex.core.market.PriceHistory.MONEY + what, cap(what), r)));
-            chartMoney.then(w);
-        }
-        d.register(chart.then(chartEconomy).then(chartVolume).then(chartMoney).then(literal("item").then(chartItem)));
+        d.register(chart);
 
         d.register(literal("land").then(literal("price").executes(Commands::landPrice))
                 .then(literal("name").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
@@ -131,9 +116,21 @@ public final class Commands {
                         }))));
 
         d.register(literal("bounty").executes(c -> {
-            c.getSource().sendSystemMessage(BountyService.describe(c.getSource().getServer()));
-            return 1;
-        }));
+                    c.getSource().sendSystemMessage(BountyService.describe(c.getSource().getServer()));
+                    for (String line : dev.neoplex.core.rules.PlacedBounties.describe(c.getSource().getServer())) c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(line));
+                    return 1;
+                })
+                // Players place bounties paid up front from their bank (user 2026-12-23); the money is held until a kill claims it
+                .then(literal("place").then(argument("player", EntityArgument.player()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(dev.neoplex.core.rules.PlacedBounties.placeByPlayer(c.getSource().getServer(),
+                            c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player"), com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount"))));
+                    return 1;
+                }))))
+                .then(literal("cancel").then(argument("player", EntityArgument.player()).executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(dev.neoplex.core.rules.PlacedBounties.cancel(c.getSource().getServer(),
+                            c.getSource().getPlayerOrException().getUUID(), false, EntityArgument.getPlayer(c, "player").getUUID())));
+                    return 1;
+                }))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
                 .then(literal("owner").executes(c -> {
@@ -367,7 +364,7 @@ public final class Commands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         var held = p.getMainHandItem();
         if (held.isEmpty() || held.is(net.minecraft.world.item.Items.FILLED_MAP)) {
-            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Hold an item to chart its price, or use /chart item <item>, /chart economy or /economy."));
+            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Hold an item to chart its price, or open /economy and click an item."));
             return 0;
         }
         dev.neoplex.core.market.ChartMap.show(p, dev.neoplex.core.market.PriceBook.id(held), held.getItem().getDescription().getString(),
@@ -375,20 +372,6 @@ public final class Commands {
         return 1;
     }
 
-    private static int chartItem(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String range) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(c, "item").getItem();
-        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
-        dev.neoplex.core.market.ChartMap.show(c.getSource().getPlayerOrException(), id, item.getDescription().getString(),
-                dev.neoplex.core.market.ChartMap.Range.parse(range));
-        return 1;
-    }
 
-    private static int chartKey(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String key, String name, String range) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        dev.neoplex.core.market.ChartMap.show(c.getSource().getPlayerOrException(), key, name, dev.neoplex.core.market.ChartMap.Range.parse(range));
-        return 1;
-    }
 
-    private static String cap(String s) {
-        return switch (s) { case "banks" -> "Money in banks"; case "coins" -> "Coins in circulation"; case "debt" -> "Debt owed"; default -> "Treasury"; };
-    }
 }

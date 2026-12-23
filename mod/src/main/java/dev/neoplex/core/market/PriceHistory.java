@@ -48,6 +48,7 @@ public final class PriceHistory {
         put(d, ECONOMY, index(server));
         recordMoney(server);
         Warehouse.audit(server, true);
+        dev.neoplex.core.rules.PlacedBounties.expire(server);
         d.setDirty();
     }
 

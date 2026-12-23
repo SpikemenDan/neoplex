@@ -18,7 +18,6 @@ import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Policy;
 import dev.neoplex.core.gov.PriceIndex;
 import dev.neoplex.core.gov.Role;
-import dev.neoplex.core.gov.Services;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.rules.BountyService;
@@ -75,11 +74,13 @@ public final class GovCommands {
                         .then(literal("pause").then(argument("hours", IntegerArgumentType.integer(1, 720)).executes(c ->
                                 say(c, BountyService.pause(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "hours"), c.getSource().getTextName())))))
                         .then(literal("resume").executes(c -> say(c, BountyService.pause(c.getSource().getServer(), 0, c.getSource().getTextName()))))
-                        .then(argument("player", EntityArgument.player()).executes(c -> {
-                            ServerPlayer t = BountyService.start(c.getSource().getServer(), EntityArgument.getPlayer(c, "player"));
-                            Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " set a bounty on " + (t == null ? "?" : t.getGameProfile().getName()));
-                            return say(c, t == null ? "Couldn't start a bounty." : "Bounty set on " + t.getGameProfile().getName() + ".");
-                        })))
+                        .then(literal("cancel").then(argument("player", EntityArgument.player()).executes(c -> say(c,
+                                dev.neoplex.core.rules.PlacedBounties.cancel(c.getSource().getServer(), null, true, EntityArgument.getPlayer(c, "player").getUUID())))))
+                        .then(argument("player", EntityArgument.player()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> say(c,
+                                dev.neoplex.core.rules.PlacedBounties.placeByGovernment(c.getSource().getServer(), c.getSource().getTextName(),
+                                        c.getSource().getPlayerOrException().getUUID(), EntityArgument.getPlayer(c, "player"),
+                                        com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount"))))))
+                        )
                 .then(literal("warrant").requires(perm(Role.Perm.LAND_WARRANTS))
                         .then(argument("player", EntityArgument.player()).then(literal("land")
                                 .then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantLandWarrant)))
@@ -91,26 +92,6 @@ public final class GovCommands {
                     return say(c, String.format(java.util.Locale.ROOT, "Farm tax taken from your land today: %d item(s), straight into the government's market vaults. Crops %.0f%%, mob drops %.0f%%. It keeps the courts, roads and market running.",
                             dev.neoplex.core.gov.FarmTax.takenToday(c.getSource().getServer(), p.getUUID()), Config.TAX_CROPS.get() * 100, Config.TAX_MOBS.get() * 100));
                 }))
-                .then(literal("service").requires(perm(Role.Perm.SERVICES))
-                        .then(literal("add").then(argument("name", StringArgumentType.word()).then(argument("type", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.TRAIN, Services.ROAD, Services.SERVICE}, b))
-                                .then(argument("from", BlockPosArgument.blockPos()).then(argument("to", BlockPosArgument.blockPos()).executes(GovCommands::serviceAdd))))))
-                        .then(literal("rule").then(argument("name", StringArgumentType.word()).then(argument("status", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"settler", "drifter"}, b))
-                                .then(argument("rule", StringArgumentType.word())
-                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{Services.FREE, Services.PAY, Services.BANNED}, b))
-                                        .executes(GovCommands::serviceRule)))))
-                        .then(literal("fee").then(argument("name", StringArgumentType.word()).then(argument("amount", LongArgumentType.longArg(-1))
-                                .executes(c -> serviceEdit(c, t -> t.putLong("fee", LongArgumentType.getLong(c, "amount")))))))
-                        .then(literal("remove").then(argument("name", StringArgumentType.word()).executes(c -> {
-                            boolean ok = PPData.get(c.getSource().getServer()).services.remove(StringArgumentType.getString(c, "name")) != null;
-                            PPData.get(c.getSource().getServer()).setDirty();
-                            return say(c, ok ? "Service area removed." : "No such service area.");
-                        })))
-                        .then(literal("list").executes(c -> {
-                            var all = PPData.get(c.getSource().getServer()).services.values();
-                            return say(c, all.isEmpty() ? "No service areas." : "Service areas:\n " + String.join("\n ", all.stream().map(Services::describe).toList()));
-                        })))
                 .then(MarketCommands.warehouseNode().requires(perm(Role.Perm.WAREHOUSE)))
                 .then(MarketCommands.counterNode().requires(perm(Role.Perm.WAREHOUSE)))
                 .then(MarketCommands.bankNode().requires(perm(Role.Perm.BANK))));
@@ -324,39 +305,8 @@ public final class GovCommands {
         return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? " (" + Economies.fmt(ch.toDebt()) + " became debt)." : "."));
     }
 
-    private static int serviceAdd(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        String name = StringArgumentType.getString(c, "name"), type = StringArgumentType.getString(c, "type");
-        if (!type.equals(Services.TRAIN) && !type.equals(Services.ROAD) && !type.equals(Services.SERVICE))
-            return say(c, "Type must be train, road or service.");
-        BlockPos from = BlockPosArgument.getLoadedBlockPos(c, "from"), to = BlockPosArgument.getLoadedBlockPos(c, "to");
-        var t = Services.create(name, type, c.getSource().getLevel(), from, to);
-        PPData d = PPData.get(c.getSource().getServer());
-        d.services.put(name, t);
-        d.setDirty();
-        Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " added service area " + Services.describe(t));
-        return say(c, "Service area added: " + Services.describe(t) + ". Fees only apply where it's inside a safe zone.");
-    }
 
-    private static int serviceRule(CommandContext<CommandSourceStack> c) {
-        String rule = StringArgumentType.getString(c, "rule");
-        String st = StringArgumentType.getString(c, "status");
-        if (st.equals("settler")) st = "protected";
-        if (st.equals("rogue") || st.equals("drifter")) st = "plunderer"; // saved key stays "plunderer"
-        if (!st.equals("protected") && !st.equals("plunderer")) return say(c, "Status must be settler or drifter.");
-        final String key = st;
-        if (!rule.equals(Services.FREE) && !rule.equals(Services.PAY) && !rule.equals(Services.BANNED)) return say(c, "Rule must be free, pay or banned.");
-        return serviceEdit(c, t -> t.putString(key, rule));
-    }
 
-    private static int serviceEdit(CommandContext<CommandSourceStack> c, java.util.function.Consumer<net.minecraft.nbt.CompoundTag> edit) {
-        PPData d = PPData.get(c.getSource().getServer());
-        var t = d.services.get(StringArgumentType.getString(c, "name"));
-        if (t == null) return say(c, "No such service area.");
-        edit.accept(t);
-        d.setDirty();
-        Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " changed service area " + Services.describe(t));
-        return say(c, Services.describe(t));
-    }
 
     private static int list(CommandContext<CommandSourceStack> c, boolean openOnly) {
         var lines = Policy.list(c.getSource().getServer(), openOnly);

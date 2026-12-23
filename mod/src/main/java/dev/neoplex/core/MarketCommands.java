@@ -244,7 +244,7 @@ public final class MarketCommands {
         long[] m = Treasury.positions(server);
         PPData d = PPData.get(server);
         String msg = "Treasury " + Economies.fmt(m[0]) + ". Banks " + Economies.fmt(m[1]) + ". Coins in circulation " + Economies.fmt(m[2])
-                + ". Debt owed " + Economies.fmt(m[3]) + ". Money issued " + Economies.fmt(d.issued) + "."
+                + ". Held for bounties " + Economies.fmt(m[4]) + ". Debt owed " + Economies.fmt(m[3]) + ". Money issued " + Economies.fmt(d.issued) + "."
                 + (m[2] < 0 ? " WARNING: more money exists than was ever issued." : "")
                 + "\nLast 7 days: bought from players " + Economies.fmt(Treasury.flowTotal(server, Treasury.GOV_PURCHASE, 7))
                 + ", sold to players " + Economies.fmt(Treasury.flowTotal(server, Treasury.GOV_SALE, 7))

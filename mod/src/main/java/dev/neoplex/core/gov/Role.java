@@ -27,7 +27,6 @@ public final class Role {
         TREASURY("treasury", "see the treasury"),
         PAY("pay", "(no longer used: nobody can take money out of the treasury)"),
         WAREHOUSE("warehouse", "run the warehouse and market counters"),
-        SERVICES("services", "mark trains, roads, docks and other service areas"),
         BANK("bank", "certify bank books"),
         LAND_WARRANTS("landwarrants", "give Drifters land warrants"),
         COURT("court", "charge and fine players, issue and revoke Sheriff warrants, reverse overrides"),
@@ -45,11 +44,11 @@ public final class Role {
     }
 
     public static final Role PRESIDENT = builtIn("PRESIDENT", "President", 1, "Leads the government, breaks tie votes, holds the emergency override",
-            Perm.TREASURY, Perm.LAND_WARRANTS, Perm.SERVICES, Perm.WAREHOUSE, Perm.BANK);
+            Perm.TREASURY, Perm.LAND_WARRANTS, Perm.WAREHOUSE, Perm.BANK);
     public static final Role ECONOMIST = builtIn("ECONOMIST", "Economist", 1, "Changes rates and prices with /handle, using an economy warrant from a justice", Perm.TREASURY, Perm.PROPOSE);
     public static final Role TREASURER = builtIn("TREASURER", "Treasurer", 1, "Runs the treasury and the government bank", Perm.TREASURY, Perm.BANK);
     public static final Role MINISTER = builtIn("MINISTER", "Infrastructure Minister", 1, "Runs the warehouse, counters, trains and roads; hires employees",
-            Perm.LAND_WARRANTS, Perm.SERVICES, Perm.WAREHOUSE, Perm.BANK);
+            Perm.LAND_WARRANTS, Perm.WAREHOUSE, Perm.BANK);
     public static final Role SHERIFF = builtIn("SHERIFF", "Sheriff", 1, "Starts bounties and carries out court warrants", Perm.ENFORCE);
     public static final Role JUSTICE = builtIn("JUSTICE", "Supreme Court justice", 3, "Hears cases, sets fines, issues warrants and can reverse an override", Perm.COURT);
 

@@ -36,7 +36,14 @@ public final class ValueSolver {
     /** As above; {@code remainders} maps an ingredient to what the recipe gives back (a bucket for a milk bucket), which doesn't count toward the cost. */
     public static Map<String, Double> solve(Map<String, Double> seeds, List<Recipe> recipes, double markup, int maxPasses, double cap,
                                             Map<String, String> via, Map<String, String> remainders) {
-        Map<String, Double> v = new HashMap<>(seeds);
+        return solve(seeds, Map.of(), recipes, markup, maxPasses, cap, via, remainders);
+    }
+
+    /** As above; {@code starting} values (from tags) are used until a recipe gives a lower one (meat cut into two pieces). */
+    public static Map<String, Double> solve(Map<String, Double> seeds, Map<String, Double> starting, List<Recipe> recipes, double markup, int maxPasses, double cap,
+                                            Map<String, String> via, Map<String, String> remainders) {
+        Map<String, Double> v = new HashMap<>(starting);
+        v.putAll(seeds);
         for (int pass = 0; pass < maxPasses; pass++) {
             boolean changed = false;
             for (Recipe r : recipes) {

@@ -21,7 +21,7 @@ public final class Payments {
 
     /** Land and insurance are paid from the bank only (user 2026-12-23); other bills use the bank first, then coins. */
     public static boolean bankOnly(String category) {
-        return Treasury.LAND.equals(category) || Treasury.PROTECTION.equals(category);
+        return Treasury.LAND.equals(category) || Treasury.PROTECTION.equals(category) || Treasury.BOUNTY_HELD.equals(category);
     }
 
     public static boolean canAfford(MinecraftServer server, ServerPlayer player, long amount, String category) {

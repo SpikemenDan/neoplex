@@ -32,7 +32,8 @@ public final class BaseValues {
         List<String> ids = new ArrayList<>();
         for (ResourceLocation k : BuiltInRegistries.ITEM.keySet()) ids.add(k.toString());
         Map<String, Double> seeds = new HashMap<>(ValueSolver.seeds(Config.BASE_VALUES.get(), ids));
-        int fromTags = seedTags(seeds);
+        Map<String, Double> starting = new HashMap<>();
+        int fromTags = seedTags(seeds, starting);
 
         List<ValueSolver.Recipe> recipes = new ArrayList<>();
         java.util.Set<String> ignored = new java.util.HashSet<>(Config.IGNORED_RECIPE_TYPES.get());
@@ -75,9 +76,10 @@ public final class BaseValues {
             }
         }
         Map<String, String> via = new HashMap<>();
-        Map<String, Double> solved = ValueSolver.solve(seeds, recipes, Config.CRAFT_MARKUP.get(), 40, 1e9, via, remainders);
+        Map<String, Double> solved = ValueSolver.solve(seeds, starting, recipes, Config.CRAFT_MARKUP.get(), 40, 1e9, via, remainders);
         solved.replaceAll((k, v) -> seeds.containsKey(k) ? v : Math.max(0.01, v)); // nothing made is free
         for (String id : seeds.keySet()) via.put(id, "config");
+        for (String id : starting.keySet()) via.putIfAbsent(id, "tag");
         values = new HashMap<>(solved);
         sources = via;
         NeoplexCore.LOGGER.info("Base values: {} items priced from {} raw values ({} from tags) and {} recipes ({} skipped), the rest by rarity, in {} ms",
@@ -85,7 +87,7 @@ public final class BaseValues {
     }
 
     /** Adds tagBaseValues for items no baseValues entry covers (modded crops and raw foods). Returns how many. */
-    private static int seedTags(Map<String, Double> seeds) {
+    private static int seedTags(Map<String, Double> seeds, Map<String, Double> starting) {
         int n = 0;
         for (String line : Config.CROP_VALUES.get()) {
             String[] kv = line.split("=", 2);
@@ -98,7 +100,7 @@ public final class BaseValues {
             if (set.isEmpty()) continue;
             for (var holder : set.get()) {
                 String id = BuiltInRegistries.ITEM.getKey(holder.value()).toString();
-                if (seeds.putIfAbsent(id, v) == null) n++;
+                if (!seeds.containsKey(id) && starting.putIfAbsent(id, v) == null) n++;
             }
         }
         return n;

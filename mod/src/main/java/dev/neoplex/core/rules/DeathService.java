@@ -28,14 +28,11 @@ public final class DeathService {
 
         // Every Protected death costs a share of what the player carries, paid bank first. A Rogue killer who isn't a
         // teammate gets part of what was actually paid (debt never creates money for the killer); the rest goes to
-        // the treasury. The old flat / net-worth parts stay as settings (0 by default).
+        // the treasury.
         ServerPlayer rogue = killer == null ? null : server.getPlayerList().getPlayer(killer);
         boolean rogueKill = rogue != null && rogue != player
                 && data.player(killer).status == Status.PLUNDERER && !dev.neoplex.core.opac.Opac.sameParty(server, killer, player.getUUID());
-        long worth = Config.PENALTY_COUNTS_CASH.get() ? Economies.get().netWorth(player) : Economies.get().bank(player.getUUID());
-        long carriedPart = Math.round(carriedValue(player) * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
-        long penalty = carriedPart + PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), 0);
-        if (Config.PENALTY_CAP.get() > 0) penalty = Math.min(penalty, Config.PENALTY_CAP.get());
+        long penalty = Math.round(carriedValue(player) * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
         // Leave the next protection fee in the bank (the rest becomes debt), so a death never makes someone a Rogue.
         Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.DEATH, ProtectionFee.reserve());
         r.diedSinceFee = true;
@@ -56,7 +53,7 @@ public final class DeathService {
         }
         String pct = new java.text.DecimalFormat("0.##").format(Config.DEATH_CARRIED_PERCENT.get());
         String msg = (rogueKill ? "A Drifter killed you and grabbed part of the fee. " : "") + "Your insurance kicked in: the government recovered your items and shipped them back to you. Recovery fee: "
-                + Economies.fmt(penalty) + (carriedPart == penalty ? " (" + pct + "% of what you carried)." : ".");
+                + Economies.fmt(penalty) + " (" + pct + "% of what you carried).";
         if (c.toDebt() > 0) msg += " You couldn't cover " + Economies.fmt(c.toDebt()) + ", so it was added to your debt.";
         if (c.toDebt() > 0 && Config.DEBT_REVOKES_PROTECTION.get() && r.debt > Config.DEBT_REVOKE_THRESHOLD.get()) {
             int hours = Config.DEBT_GRACE_HOURS.get();

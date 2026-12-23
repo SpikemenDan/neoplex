@@ -79,14 +79,9 @@ public final class BankMenu extends ChestMenu {
                 "Carried coins: " + Economies.fmt(eco.carried(player))));
         display.setItem(DEBT, icon(Items.REDSTONE, "Debt: " + Economies.fmt(r.debt), r.debt > 0 ? ChatFormatting.RED : ChatFormatting.GREEN,
                 Config.AUTO_REPAY_FROM_BANK.get() ? "Money in your bank pays it off automatically" : "Pay it off below"));
-        if (Config.CREDIT_LIMIT.get() > 0) display.setItem(CREDIT, icon(Items.PAPER, "Credit left: " + Economies.fmt(Math.max(0, Config.CREDIT_LIMIT.get() - r.debt)), ChatFormatting.AQUA,
-                "Limit " + Economies.fmt(Config.CREDIT_LIMIT.get()),
-                "Card purchases go on credit when your balance runs short"));
-        else display.setItem(CREDIT, icon(Items.PAPER, "Cards spend what's in your bank", ChatFormatting.AQUA,
+        display.setItem(CREDIT, icon(Items.PAPER, "Cards spend what's in your bank", ChatFormatting.AQUA,
                 "No buying on credit: debt only comes from required bills"));
-        if (Config.INTEREST_PERCENT_PER_DAY.get() > 0) display.setItem(INTEREST, icon(Items.CLOCK, "Interest: " + Config.INTEREST_PERCENT_PER_DAY.get() + "% a day", ChatFormatting.YELLOW,
-                "Charged on debt once a day"));
-        else display.setItem(INTEREST, icon(Items.CLOCK, "No interest", ChatFormatting.YELLOW, "Debt never grows"));
+        display.setItem(INTEREST, icon(Items.CLOCK, "No interest", ChatFormatting.YELLOW, "Debt never grows"));
 
         if (!coinIds.isEmpty()) {
             display.setItem(DEPOSIT, icon(Items.HOPPER, "Deposit all coins", ChatFormatting.GREEN,
