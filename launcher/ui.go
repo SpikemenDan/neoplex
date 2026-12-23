@@ -116,7 +116,6 @@ func (u *ui) snapshot() view {
 
 const (
 	margin       = unit.Dp(36)
-	textLeft     = unit.Dp(60) // all text on the left starts here; icons hang before it
 	barHeight    = unit.Dp(172)
 	mainWidth    = unit.Dp(232)
 	mainHeight   = unit.Dp(120) // taller than the bar allows, so it overlaps the picture
@@ -158,8 +157,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		right.Max.Y -= (n - 1) * gtx.Dp(optionHeight)
 	}
 	right.Min.Y = right.Max.Y - gtx.Dp(mainHeight)
-	left := gtx.Dp(textLeft)
-	at(image.Rect(left, size.Y-bar+gtx.Dp(18), right.Min.X-gtx.Dp(24), size.Y), func(gtx layout.Context) layout.Dimensions {
+	at(image.Rect(m, size.Y-bar+gtx.Dp(18), right.Min.X-gtx.Dp(24), size.Y), func(gtx layout.Context) layout.Dimensions {
 		return u.status(gtx, v, s)
 	})
 	at(right, u.mainButton(s))
@@ -171,7 +169,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 			})
 		}
 	}
-	at(image.Rect(left, size.Y-gtx.Dp(38), size.X-m, size.Y), func(gtx layout.Context) layout.Dimensions {
+	at(image.Rect(m, size.Y-gtx.Dp(38), size.X-m, size.Y), func(gtx layout.Context) layout.Dimensions {
 		gtx.Constraints.Min.Y = 0
 		return u.footer(gtx, v)
 	})
@@ -201,7 +199,7 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 
 	u.whimsy.overlay(gtx, size)
 	gtx.Constraints.Min = image.Point{}
-	layout.Inset{Left: textLeft, Top: 22}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+	layout.Inset{Left: margin, Top: 22}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 				l := material.Label(u.th, 80, "NEOPLEX")
@@ -410,19 +408,17 @@ func (u *ui) mainButton(s screen) layout.Widget {
 
 // path is the folder in use. Clicking it or the pencil picks another.
 func (u *ui) path(gtx layout.Context) layout.Dimensions {
-	return hang(gtx, folderIcon, func(gtx layout.Context) layout.Dimensions {
-		return focusRing(gtx, &u.gameDir, func(gtx layout.Context) layout.Dimensions {
-			return u.gameDir.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-				semantic.Button.Add(gtx.Ops)
-				semantic.DescriptionOp("Change the Neoplex folder").Add(gtx.Ops)
-				d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-					layout.Rigid(u.text(14, ink, shortPath(u.l.core.GameDir()))),
-					layout.Rigid(layout.Spacer{Width: 8}.Layout),
-					layout.Rigid(blocks(pencilIcon, 18, ink)))
-				defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
-				pointer.CursorPointer.Add(gtx.Ops)
-				return d
-			})
+	return focusRing(gtx, &u.gameDir, func(gtx layout.Context) layout.Dimensions {
+		return u.gameDir.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+			semantic.Button.Add(gtx.Ops)
+			semantic.DescriptionOp("Change the Neoplex folder").Add(gtx.Ops)
+			d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Rigid(u.text(14, ink, shortPath(u.l.core.GameDir()))),
+				layout.Rigid(layout.Spacer{Width: 8}.Layout),
+				layout.Rigid(blocks(pencilIcon, 18, ink)))
+			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
+			pointer.CursorPointer.Add(gtx.Ops)
+			return d
 		})
 	})
 }
@@ -486,31 +482,29 @@ func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	if v.picking {
 		gtx = gtx.Disabled()
 	}
-	return hang(gtx, chipIcon, func(gtx layout.Context) layout.Dimensions {
-		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-			layout.Rigid(u.text(14, ink, "Memory")),
-			layout.Rigid(layout.Spacer{Width: 14}.Layout),
-			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-				m := op.Record(gtx.Ops)
-				d := func(gtx layout.Context) layout.Dimensions {
-					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-						layout.Rigid(u.step(&u.less, minusIcon, "Less memory")),
-						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-							gtx.Constraints.Min.X = gtx.Dp(60)
-							l := material.Label(u.th, 14, fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024))
-							l.Alignment = text.Middle
-							return l.Layout(gtx)
-						}),
-						layout.Rigid(u.step(&u.more, plusIcon, "More memory")),
-					)
-				}(gtx)
-				call := m.Stop()
-				paint.FillShape(gtx.Ops, line, clip.Rect{Max: d.Size}.Op())
-				call.Add(gtx.Ops)
-				return d
-			}),
-		)
-	})
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		layout.Rigid(u.text(14, ink, "Memory")),
+		layout.Rigid(layout.Spacer{Width: 14}.Layout),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			m := op.Record(gtx.Ops)
+			d := func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(u.step(&u.less, minusIcon, "Less memory")),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						gtx.Constraints.Min.X = gtx.Dp(60)
+						l := material.Label(u.th, 14, fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024))
+						l.Alignment = text.Middle
+						return l.Layout(gtx)
+					}),
+					layout.Rigid(u.step(&u.more, plusIcon, "More memory")),
+				)
+			}(gtx)
+			call := m.Stop()
+			paint.FillShape(gtx.Ops, line, clip.Rect{Max: d.Size}.Op())
+			call.Add(gtx.Ops)
+			return d
+		}),
+	)
 }
 
 // step is a square button at either end of the memory box.

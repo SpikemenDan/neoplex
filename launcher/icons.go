@@ -5,7 +5,6 @@ import (
 	"image/color"
 
 	"gioui.org/layout"
-	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
 	"gioui.org/unit"
@@ -13,26 +12,6 @@ import (
 
 // Blocky icons to go with the font. Each # is one square.
 var (
-	folderIcon = []string{
-		"####.....",
-		"#########",
-		".........",
-		"#########",
-		"#########",
-		"#########",
-		"#########",
-	}
-	chipIcon = []string{
-		"..#.#.#..",
-		".#######.",
-		"##.....##",
-		".#.###.#.",
-		"##.###.##",
-		".#.###.#.",
-		"##.....##",
-		".#######.",
-		"..#.#.#..",
-	}
 	pencilIcon = []string{
 		".....##..",
 		"....#.##.",
@@ -90,12 +69,4 @@ func blocks(icon []string, size unit.Dp, c color.NRGBA) layout.Widget {
 		}
 		return layout.Dimensions{Size: image.Pt(full, full)}
 	}
-}
-
-// hang puts an icon to the left of w without moving w.
-func hang(gtx layout.Context, icon []string, w layout.Widget) layout.Dimensions {
-	d := w(gtx)
-	defer op.Offset(image.Pt(-gtx.Dp(26), (d.Size.Y-gtx.Dp(18))/2)).Push(gtx.Ops).Pop()
-	blocks(icon, 18, ink)(gtx)
-	return d
 }
