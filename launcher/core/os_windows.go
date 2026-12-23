@@ -114,9 +114,15 @@ func totalMemoryMB() int {
 
 // SingleInstance reports whether this is the only running copy.
 func SingleInstance() bool {
-	_, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("NeoplexLauncher"))
+	var err error
+	instance, err = windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("NeoplexLauncher"))
 	return err != windows.ERROR_ALREADY_EXISTS
 }
+
+var instance windows.Handle
+
+// releaseInstance lets another copy start while this one closes.
+func releaseInstance() { _ = windows.CloseHandle(instance) }
 
 // ReducedMotion reports whether the player turned animations off in Windows.
 func ReducedMotion() bool {

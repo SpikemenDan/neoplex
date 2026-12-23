@@ -22,6 +22,9 @@ const (
 
 	// OpenLauncherAction is a UserError.URL that opens the Minecraft Launcher.
 	OpenLauncherAction = "action:open-launcher"
+
+	// UpdatedArg tells a new version that an update started it.
+	UpdatedArg = "--updated"
 )
 
 // Settings are the player's choices.

@@ -255,8 +255,8 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		u.l.start(true)
 		busy = true
 	}
-	if u.cancel.Clicked(gtx) && v.phase == working && u.l.stop != nil {
-		u.l.stop()
+	if u.cancel.Clicked(gtx) && v.phase == working {
+		u.l.cancel()
 	}
 	if u.action.Clicked(gtx) && v.err != nil && v.err.URL != "" {
 		u.l.open(v.err.URL)

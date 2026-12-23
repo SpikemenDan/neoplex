@@ -68,6 +68,27 @@ jobs:
           Get-Content $log
           # A working click starts the install, which logs the pack version.
           if (-not (Select-String -Path $log -Pattern " pack " -SimpleMatch)) { throw "Clicking Play did nothing" }
+      - name: Update an old version to the released one
+        shell: pwsh
+        run: |
+          # The same app, but calling itself 1.0.0, has to become the latest release.
+          mkdir old | Out-Null
+          Copy-Item dist/Neoplex-Launcher.exe dist/keep.exe
+          $env:LAUNCHER_VERSION = "1.0.0"; bash ./build-windows.sh
+          Move-Item dist/Neoplex-Launcher.exe old/
+          Move-Item dist/keep.exe dist/Neoplex-Launcher.exe
+          $latest = (Split-Path -Leaf (curl.exe -sI https://github.com/${{ github.repository }}/releases/latest | Select-String "^location: (.*)").Matches.Groups[1].Value.Trim()) -replace "launcher-v"
+          $log = "$env:APPDATA/Neoplex/launcher.log"
+          Remove-Item $log
+          Start-Process old/Neoplex-Launcher.exe
+          foreach ($i in 1..45) { Start-Sleep 2; if (Select-String -Path $log -Pattern "Neoplex Launcher $latest" -SimpleMatch -ErrorAction Ignore) { break } }
+          Start-Sleep 5
+          Get-Content $log; Get-ChildItem old
+          $now = (Get-Item old/Neoplex-Launcher.exe).VersionInfo.ProductVersion
+          $open = @(Get-Process Neoplex-Launcher -ErrorAction Ignore)
+          $open | Stop-Process
+          if ($now -ne $latest) { throw "Still version $now, not $latest" }
+          if ($open.Count -ne 1) { throw "$($open.Count) copies are open after the update" }
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -101,6 +122,25 @@ jobs:
           pgrep -f "Neoplex Launcher.app" || { echo "The app closed by itself"; exit 1; }
           screencapture -x dist/window-mac.png || true
           rm -rf "dist/Neoplex Launcher.app"
+      - name: Update an old version to the released one
+        run: |
+          # The same app, but calling itself 1.0.0, has to become the latest release.
+          pkill -f "Neoplex Launcher.app" || true
+          mv dist/Neoplex-Launcher-Mac.zip /tmp/keep.zip
+          LAUNCHER_VERSION=1.0.0 ./build-mac.sh
+          app="/Applications/Neoplex Launcher.app"
+          mv "dist/Neoplex Launcher.app" /Applications/ && mv /tmp/keep.zip dist/Neoplex-Launcher-Mac.zip
+          latest=$(curl -sI https://github.com/${{ github.repository }}/releases/latest | tr -d '\r' | sed -n 's|^location: .*/launcher-v||p')
+          log="$HOME/Library/Application Support/Neoplex/launcher.log"
+          rm "$log"
+          open "$app"
+          for i in $(seq 45); do sleep 2; grep -q "Neoplex Launcher $latest" "$log" && break; done
+          sleep 5
+          cat "$log"; ls -la /Applications | grep -i neoplex
+          now=$(defaults read "$app/Contents/Info" CFBundleShortVersionString)
+          [ "$now" = "$latest" ] || { echo "Still version $now, not $latest"; exit 1; }
+          codesign --verify --strict "$app"
+          [ "$(pgrep -f "$app" | wc -l)" -eq 1 ] || { echo "Not exactly one copy is open"; exit 1; }
       - uses: actions/upload-artifact@v7
         if: always()
         with:
