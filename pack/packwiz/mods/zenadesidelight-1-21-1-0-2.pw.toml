@@ -1,0 +1,12 @@
+name = "zenadesidelight-1.21.1-0.2"
+filename = "zenadesidelight-1.21.1-0.2.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/wjfcAXkh/versions/E787UKJb/zenadesidelight-1.21.1-0.2.jar"
+hash-format = "sha1"
+hash = "c2ab2993bad1501ff0cc2b03648d0b401406b7fe"
+
+[update.modrinth]
+mod-id = "wjfcAXkh"
+version = "E787UKJb"

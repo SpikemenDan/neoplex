@@ -9,6 +9,7 @@ cf={'WI-Zoom-1.6-MC1.21.1-NeoForge.jar':'https://mediafilez.forgecdn.net/files/6
  'sta-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10309/927/sta-0.7.1.jar',
  'ruminate-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10248/201/ruminate-0.7.1.jar'}
 extra=[
+ dict(name='zenadesidelight-1.21.1-0.2.jar',sha1='c2ab2993bad1501ff0cc2b03648d0b401406b7fe',url='https://cdn.modrinth.com/data/wjfcAXkh/versions/E787UKJb/zenadesidelight-1.21.1-0.2.jar',project='wjfcAXkh',version='E787UKJb',path='mods/x'),
  dict(name='fzzy_config-0.7.7+fix1+1.21+neoforge.jar',sha1='aa04a2ddbce2f50b21d667d2f3e589f9e043e472',url='https://cdn.modrinth.com/data/hYykXjDp/versions/jRuOkBAG/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar',project='hYykXjDp',version='jRuOkBAG',path='mods/x'),
  dict(name='immersive_paintings-neoforge-1.21.1-0.8.2.jar',sha1='b3e38ffcba8c639c2ac08074b6ddf7698f26cba4',url='https://cdn.modrinth.com/data/6txNkua3/versions/8fksg6yl/immersive_paintings-neoforge-1.21.1-0.8.2.jar',project='6txNkua3',version='8fksg6yl',path='mods/x'),
  dict(name='kotlinforforge-5.13.0-all.jar',sha1='b1d5563f4e3db9ec4a4a2b371560aa171d6de237',url='https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar',project='ordsPcFz',version='9ZlVvei8',path='mods/x'),
@@ -49,5 +50,5 @@ for f,c in {'config/sta-visuals-prompt-seen':'','config/vista-client.toml':'[gen
     it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(c.encode()).hexdigest())}\npreserve = true\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
-open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.23"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.24"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
 print(len(idx),'mod files')

@@ -461,6 +461,11 @@ hash = "2f9b8c4d27dfda04db6f3f01487276c800f5ccf7c6328eaa40953408bc4dbd64"
 metafile = true
 
 [[files]]
+file = "mods/zenadesidelight-1-21-1-0-2.pw.toml"
+hash = "9c640b6876daef7c98efc4a65b81fe408e260d3fbb850efacf526da3bce5cacf"
+metafile = true
+
+[[files]]
 file = "options.txt"
 hash = "4763aed4543964ea91fdbbbcde3c5957487c441273839aff62c492909133a64c"
 preserve = true
