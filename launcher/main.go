@@ -43,6 +43,7 @@ type model struct {
 	installed string
 	latest    string // pack version online, "" while unknown
 	options   []core.Option
+	minecraft string // the game version
 	newer     string // newer launcher version, if any
 	pick      *picked
 	picking   bool // the folder window is open
@@ -81,8 +82,8 @@ func main() {
 	}
 	c.Log("Neoplex Launcher %s", version)
 	l := &launcher{core: c, win: new(app.Window)}
-	l.m.installed = c.InstalledVersion()
-	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(640), unit.Dp(560)))
+	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
+	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(860), unit.Dp(480)))
 	go l.checkOnline()
 	go func() {
 		if err := l.run(); err != nil {
@@ -117,7 +118,7 @@ func (l *launcher) checkOnline() {
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 	defer cancel()
 	if p, err := l.core.FetchPack(ctx); err == nil {
-		l.update(func(m *model) { m.latest, m.options = p.Version, p.Options })
+		l.update(func(m *model) { m.latest, m.options, m.minecraft = p.Version, p.Options, p.Minecraft })
 	} else {
 		l.core.Log("startup check: %v", err)
 	}

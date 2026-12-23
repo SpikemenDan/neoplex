@@ -61,7 +61,7 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 - Try an unpublished pack: set `NEOPLEX_PACK_URL` to another branch's `pack.toml` before starting the app.
 - Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release. Players see "Get launcher x.y.z" in the app. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
 - The lines shown while installing are a list at the top of `whimsy.go`. Animations rest while another window is in use, and stay off if the player turned them off in Windows or macOS.
-- Icon: `python3 assets/icon.py`. `assets/village.jpg` is a screenshot taken in the pack.
+- Icon: `python3 assets/icon.py`.
 
 ### What the Pack Must Keep
 
@@ -69,6 +69,8 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 - `preserve = true` files are only written if they're missing.
 - Optional mods show as checkboxes, off by default. Files with the same option description share one checkbox, named by the text before the colon. Voxy is hidden on Macs, because it needs OpenGL 4.6 and macOS stops at 4.1.
 
-### Font
+### Picture and Fonts
 
-Barlow, under the SIL Open Font License (`assets/Barlow-OFL.txt`).
+- `assets/harbor.jpg` is Novigrad, a harbor city, from the gallery of [Noble Shaders](https://modrinth.com/shader/noble) by BelmuTM (GPL-3.0-only). It's the same picture as on the website's main page.
+- Bungee, under the SIL Open Font License (`assets/Bungee-OFL.txt`).
+- The small icons are drawn in `icons.go`.

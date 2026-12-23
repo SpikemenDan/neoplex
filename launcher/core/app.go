@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -206,6 +208,19 @@ func errNoLauncher() error {
 		Label: "Get Minecraft Launcher", URL: DownloadURL}
 }
 
+// newerThan compares versions such as 1.10.0 and 1.9.2.
+func newerThan(a, b string) bool {
+	parts := func(v string) []int {
+		var n []int
+		for _, p := range strings.Split(v, ".") {
+			i, _ := strconv.Atoi(p)
+			n = append(n, i)
+		}
+		return n
+	}
+	return slices.Compare(parts(a), parts(b)) > 0
+}
+
 // NewerLauncher returns the latest released version if it isn't this one.
 func NewerLauncher(ctx context.Context, current string) string {
 	c := *client
@@ -221,7 +236,7 @@ func NewerLauncher(ctx context.Context, current string) string {
 	}
 	res.Body.Close()
 	_, v, ok := strings.Cut(res.Header.Get("Location"), "/tag/"+tagPrefix)
-	if !ok || v == current || !versionRE.MatchString(v) {
+	if !ok || !versionRE.MatchString(v) || !newerThan(v, current) {
 		return ""
 	}
 	return v

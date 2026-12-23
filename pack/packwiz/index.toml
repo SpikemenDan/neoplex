@@ -187,7 +187,7 @@ metafile = true
 
 [[files]]
 file = "mods/forgified-fabric-api-0-116-15-2-3-6-1-21-1.pw.toml"
-hash = "d1ad2d44471fe130b5c2515671130c8dcf9d9a43e36bee1a5c7d2cdb29035080"
+hash = "5b462271c869a2a71387d62a29fd7cc86536974ffd2de3a94dec04986e4c80fb"
 metafile = true
 
 [[files]]
@@ -347,7 +347,7 @@ metafile = true
 
 [[files]]
 file = "mods/roxy-1-21-1-neoforge-0-4-2-1.pw.toml"
-hash = "c139b65ab2949662abcf18b91f32d11f369c0fcd4772b329663b3ab88f3337f7"
+hash = "51e76da09bc9ad84b71904df1ab1f55cd11651d501fb5ab4932f73c1901ac15d"
 metafile = true
 
 [[files]]
@@ -422,7 +422,7 @@ metafile = true
 
 [[files]]
 file = "mods/voxy-0-2-16-beta-1-21-11.pw.toml"
-hash = "72ede65c12b38aaf525679a46df45fd3cb82b7cd3e5c4b5cf4329a0d11a5728f"
+hash = "062d10709dfefe3defbca71c3975f8a28ca92d4f33e4df893716764dfde040d8"
 metafile = true
 
 [[files]]
