@@ -18,8 +18,7 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<String> CURRENCY_NAME;
 
     // Bank and credit
-    public static final ModConfigSpec.LongValue CREDIT_LIMIT, LAND_REPOSSESS_DEBT;
-    public static final ModConfigSpec.DoubleValue INTEREST_PERCENT_PER_DAY;
+    public static final ModConfigSpec.LongValue LAND_REPOSSESS_DEBT;
     public static final ModConfigSpec.BooleanValue AUTO_REPAY_FROM_BANK;
     public static final ModConfigSpec.IntValue TERMINAL_RANGE;
     public static final ModConfigSpec.BooleanValue TERMINALS_GOVERNMENT_ONLY;
@@ -36,14 +35,9 @@ public final class Config {
     // Status
     public static final ModConfigSpec.ConfigValue<String> DEFAULT_STATUS;
     public static final ModConfigSpec.IntValue SWITCH_DELAY_HOURS;
-    public static final ModConfigSpec.LongValue PROTECTION_FEE;
 
     // Death penalty (Protected only)
-    public static final ModConfigSpec.LongValue PENALTY_FLAT;
-    public static final ModConfigSpec.DoubleValue PENALTY_PERCENT;
-    public static final ModConfigSpec.LongValue PENALTY_CAP;
     public static final ModConfigSpec.BooleanValue PROTECTED_KEEP_XP;
-    public static final ModConfigSpec.BooleanValue PENALTY_COUNTS_CASH;
     public static final ModConfigSpec.BooleanValue DEBT_REVOKES_PROTECTION;
     public static final ModConfigSpec.LongValue DEBT_REVOKE_THRESHOLD;
     public static final ModConfigSpec.IntValue DEBT_GRACE_HOURS;
@@ -79,7 +73,8 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue BOUNTY_ENABLED;
     public static final ModConfigSpec.IntValue BOUNTY_MIN_ONLINE;
     public static final ModConfigSpec.IntValue BOUNTY_SURVIVE_MINUTES;
-    public static final ModConfigSpec.LongValue BOUNTY_KILL_REWARD;
+    public static final ModConfigSpec.LongValue BOUNTY_KILL_REWARD, PLACED_BOUNTY_MIN, GOV_BOUNTY_DAILY_MAX;
+    public static final ModConfigSpec.IntValue PLACED_BOUNTY_HOURS;
     public static final ModConfigSpec.LongValue BOUNTY_SURVIVAL_REWARD;
 
     // Market
@@ -117,12 +112,7 @@ public final class Config {
     // Farm tax
     public static final ModConfigSpec.DoubleValue TAX_CROPS;
     public static final ModConfigSpec.DoubleValue TAX_MOBS;
-    public static final ModConfigSpec.DoubleValue TAX_ANIMALS;
     // Government services
-    public static final ModConfigSpec.LongValue TRAIN_FARE;
-    public static final ModConfigSpec.LongValue ROAD_PASS;
-    public static final ModConfigSpec.IntValue ROAD_PASS_MINUTES;
-    public static final ModConfigSpec.LongValue SERVICE_FEE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BASE_VALUES;
     public static final ModConfigSpec.DoubleValue CRAFT_MARKUP;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> IGNORED_RECIPE_TYPES;
@@ -168,9 +158,6 @@ public final class Config {
         b.pop();
 
         b.push("bank");
-        CREDIT_LIMIT = b.comment("How far into debt a Numismatics card or vendor purchase may go. 0 = no buying on credit: debt only comes from required bills (user 2026-12-23).")
-                .defineInRange("creditLimit", 0L, 0L, Integer.MAX_VALUE);
-        INTEREST_PERCENT_PER_DAY = b.comment("Interest added to debt once per real day (server time zone). 0 = debt never grows (user 2026-12-23).").defineInRange("interestPercentPerDay", 0.0, 0.0, 100.0);
         LAND_REPOSSESS_DEBT = b.comment("A Drifter whose debt is over this when land fees are billed loses one chunk a day (no refund)").defineInRange("landRepossessDebt", 1024L, 0L, Long.MAX_VALUE);
         AUTO_REPAY_FROM_BANK = b.comment("Money in a player's bank pays off their debt automatically (checked every minute)").define("autoRepayFromBank", true);
         TERMINAL_RANGE = b.comment("/bank can deposit or withdraw coins only within this many blocks of a Numismatics bank terminal. 0 = anywhere.")
@@ -194,15 +181,9 @@ public final class Config {
         b.push("status");
         DEFAULT_STATUS = b.comment("Status for new players: PLUNDERER or PROTECTED").define("defaultStatus", "PLUNDERER");
         SWITCH_DELAY_HOURS = b.comment("Real-time hours before a status switch takes effect").defineInRange("switchDelayHours", 24, 0, 24 * 14);
-        PROTECTION_FEE = b.comment("Charged when a player requests the switch to Settler (placeholder, undecided)")
-                .defineInRange("protectionFee", 256L, 0L, Long.MAX_VALUE);
         b.pop();
 
         b.push("deathPenalty");
-        PENALTY_FLAT = b.comment("Flat part of a Settler's death penalty").defineInRange("flat", 0L, 0L, Long.MAX_VALUE);
-        PENALTY_PERCENT = b.comment("Percent of net worth (bank + carried coins) added to the penalty").defineInRange("percentOfNetWorth", 0.0, 0.0, 100.0);
-        PENALTY_CAP = b.comment("Maximum penalty per death, 0 = no cap").defineInRange("cap", 0L, 0L, Long.MAX_VALUE);
-        PENALTY_COUNTS_CASH = b.comment("Count carried coins in net worth for the penalty percent (false = bank balance only)").define("penaltyCountsCash", false);
         PROTECTED_KEEP_XP = b.comment("Settlers also keep their XP").define("protectedKeepXp", true);
         DEBT_REVOKES_PROTECTION = b.comment("A Settler whose death penalty leaves them in debt loses protection (they keep that death's items)")
                 .define("debtRevokesProtection", false);
@@ -248,6 +229,9 @@ public final class Config {
         BOUNTY_MIN_ONLINE = b.comment("Players online before a bounty starts").defineInRange("minOnline", 3, 2, 100);
         BOUNTY_SURVIVE_MINUTES = b.comment("Online minutes the target must survive. The timer pauses while they are offline.").defineInRange("surviveMinutes", 60, 1, 24 * 60);
         BOUNTY_KILL_REWARD = b.comment("Paid to the killer (placeholder, undecided)").defineInRange("killReward", 512L, 0L, Long.MAX_VALUE);
+        PLACED_BOUNTY_MIN = b.comment("Smallest bounty a player or the government can place (paid up front and held until claimed)").defineInRange("placedMin", 16L, 1L, Long.MAX_VALUE);
+        PLACED_BOUNTY_HOURS = b.comment("Hours a placed bounty stays up; unclaimed, its money goes back to whoever paid").defineInRange("placedHours", 72, 1, 24 * 30);
+        GOV_BOUNTY_DAILY_MAX = b.comment("Most the treasury can put into bounties each day").defineInRange("govDailyMax", 512L, 0L, Long.MAX_VALUE);
         BOUNTY_SURVIVAL_REWARD = b.comment("Paid to a target who survives (placeholder, undecided)").defineInRange("survivalReward", 256L, 0L, Long.MAX_VALUE);
         b.pop();
 
@@ -391,14 +375,6 @@ public final class Config {
         b.push("farmTax");
         TAX_CROPS = b.comment("Share of crops harvested on players' claims taken as goods into the government storehouse").defineInRange("crops", 0.05, 0.0, 1.0);
         TAX_MOBS = b.comment("Share of mob drops from kills on players' claims taken into the storehouse").defineInRange("mobDrops", 0.10, 0.0, 1.0);
-        TAX_ANIMALS = b.comment("Share of animal products (wool from shearing) on players' claims taken into the storehouse").defineInRange("animalProducts", 0.05, 0.0, 1.0);
-        b.pop();
-
-        b.push("services");
-        TRAIN_FARE = b.comment("Drifter fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
-        ROAD_PASS = b.comment("Drifter pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
-        ROAD_PASS_MINUTES = b.comment("How long a road pass lasts").defineInRange("roadPassMinutes", 60, 1, 24 * 60);
-        SERVICE_FEE = b.comment("Drifter fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
         b.pop();
 
         b.push("trading");

@@ -27,19 +27,20 @@ public final class StatusService {
         if (CombatTracker.isTagged(player.getUUID())) {
             return Component.literal("You can't change status during a fight.");
         }
-        if (r.pendingStatus == target) {
-            return Component.literal("You're already switching to " + target.pretty() + ".");
+        if (r.debtRevocation) {
+            return Component.literal("You're losing protection over debt. Pay it off to keep it.");
         }
         if (r.status == target && r.pendingStatus == null) {
             return Component.literal("You're already " + target.pretty() + ".");
         }
-        if (r.debtRevocation) {
-            return Component.literal("You're losing protection over debt. Pay it off to keep it.");
-        }
-        if (r.status == target) { // switching back: just cancel the queued switch
+        if (r.pendingStatus != null && (r.pendingStatus == target || r.status == target)) { // asking again, or switching back: cancel
+            Status stay = r.status;
+            long refund = r.pendingFeePaid;
             r.pendingStatus = null;
+            r.pendingFeePaid = 0;
             data.setDirty();
-            return Component.literal("Switch cancelled. You stay " + target.pretty() + ".");
+            if (refund > 0) dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.REFUND, player.getUUID(), refund);
+            return Component.literal("Switch cancelled. You stay " + stay.pretty() + "." + (refund > 0 ? " Your " + Economies.fmt(refund) + " joining fee is back in your bank." : ""));
         }
         long fee = target == Status.PROTECTED ? ProtectionFee.joinFee() : 0;
         if (!Payments.tryCharge(server, player, fee, dev.neoplex.core.economy.Treasury.PROTECTION)) {
@@ -47,6 +48,7 @@ public final class StatusService {
         }
         int hours = Config.SWITCH_DELAY_HOURS.get();
         r.pendingStatus = target;
+        r.pendingFeePaid = fee;
         r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
         data.setDirty();
         String paid = fee > 0 ? " Paid " + Economies.fmt(fee) + "." : "";
@@ -77,6 +79,7 @@ public final class StatusService {
             r.status = r.pendingStatus;
             if (r.status == Status.PROTECTED) ProtectionFee.onBecameProtected(r);
             r.pendingStatus = null;
+            r.pendingFeePaid = 0;
             r.debtRevocation = false;
             data.setDirty();
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
@@ -92,6 +95,7 @@ public final class StatusService {
         if (s == Status.PROTECTED && r.status != Status.PROTECTED) ProtectionFee.onBecameProtected(r);
         r.status = s;
         r.pendingStatus = null;
+        r.pendingFeePaid = 0;
         r.debtRevocation = false;
         data.setDirty();
         dev.neoplex.core.gov.Government.onStatusChanged(server, id, s);

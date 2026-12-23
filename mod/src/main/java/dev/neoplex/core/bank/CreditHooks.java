@@ -17,10 +17,7 @@ public final class CreditHooks {
     public static long creditLeft(UUID player) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return 0;
-        PPData d = PPData.get(server);
-        long debt = d.player(player).debt;
-        // Credit is lent from the treasury, so it can never be more than the treasury holds.
-        return Math.max(0, Math.min(Config.CREDIT_LIMIT.get() - debt, d.treasury));
+        return 0; // no buying on credit: cards spend only what's in the bank (user 2026-12-23)
     }
 
     public static void addCreditDebt(UUID player, long amount) {

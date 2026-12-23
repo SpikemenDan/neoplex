@@ -227,7 +227,7 @@ public final class Warehouse {
 
     /** Whether a counter of this kind deals in the item: market = raw goods, farm = food and crops. */
     public static boolean dealsIn(PPData.Counter c, String id) {
-        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id);
+        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id) && !farmGood(id); // food belongs to the farmer's market
     }
 
     /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */

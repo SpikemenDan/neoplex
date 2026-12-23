@@ -9,6 +9,7 @@ public final class PlayerRecord {
     public Status status;
     public Status pendingStatus;      // null when no switch is queued
     public long switchAtMillis;       // wall-clock time the queued switch takes effect
+    public long pendingFeePaid;       // joining fee paid for the queued switch, refunded if it is cancelled
     public boolean cashFirst;         // pay with carried coins before the bank (player preference, set at a bank)
     public boolean debtRevocation;    // the queued switch to Plunderer is because of death debt (cancelled once it's paid)
     public long debt;                 // spurs owed to the government
@@ -49,6 +50,7 @@ public final class PlayerRecord {
             t.putString("pending", pendingStatus.name());
             t.putLong("switchAt", switchAtMillis);
             t.putBoolean("debtRevocation", debtRevocation);
+            if (pendingFeePaid > 0) t.putLong("pendingFee", pendingFeePaid);
         }
         t.putBoolean("cashFirst", cashFirst);
         t.putInt("owedHours", owedHours);
@@ -80,6 +82,7 @@ public final class PlayerRecord {
             r.pendingStatus = Status.parse(t.getString("pending"), null);
             r.switchAtMillis = t.getLong("switchAt");
             r.debtRevocation = t.getBoolean("debtRevocation");
+            r.pendingFeePaid = t.getLong("pendingFee");
         }
         r.cashFirst = t.getBoolean("cashFirst");
         r.owedHours = t.getInt("owedHours");

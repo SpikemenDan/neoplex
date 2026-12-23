@@ -14,7 +14,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 ## Rules
 
 ### Settlers and Drifters
-* New players start as Drifters. Insurance (becoming a Settler) costs 252 to join (`protectionJoinDays` 7 × `protectionDailyFee` 36), then 36 a day, only on days you log in. Insurance is paid from the bank only, with a warning when the bank can't cover tomorrow; can't pay and you become a Drifter. Switching takes 24 real hours and can't start during a fight.
+* New players start as Drifters. Insurance (becoming a Settler) costs 252 to join (`protectionJoinDays` 7 × `protectionDailyFee` 36), then 36 a day, only on days you log in. Insurance is paid from the bank only, with a warning when the bank can't cover tomorrow; can't pay and you become a Drifter. Switching takes 24 real hours and can't start during a fight. Running the same `/pp status` again, or asking to switch back, cancels a waiting switch and refunds the joining fee.
 * PvP is blocked when either player is in a Safe Zone. Leaving one gives a 5 s grace period. Logging out within 15 s of a hit counts as a death. Owned mobs (recruits, tamed animals) follow their owner's rules.
 * **Settler death:** the government recovers your items and ships them back. The recovery fee is 10% of what you carried (items at base value plus coins, `deathCarriedPercent`), from the bank first, never taking the next day's insurance; the rest becomes debt. Debt from dying never makes anyone a Drifter. If a Drifter who isn't a teammate made the kill, they get half of what was paid (`rogueKillKillerShare`); the rest disappears.
 * **Drifter death:** items and carried coins drop into a lootable corpse. The bank is never touched.
@@ -30,14 +30,14 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 ### Money
 * Money is Numismatics coins or a bank balance. Coins turn into bank money and back at the **government bank** (a certified bank book on a lectern) or at a player's ATM. The government bank is the mint: deposits go into its vault (or are melted if it's full) and withdrawals come from the vault or are minted, so it always works and the treasury is never involved.
-* **New money** comes only from shipping to the Mainland and the daily bounty. **Money disappears** when spent on land, Drifter land fees, insurance and recovery fees. Fines, fares, warrant fees and ATM tax go to the treasury.
-* Bills: insurance and land from the bank only; everything else from the bank first, then coins. An unpaid bill becomes debt. Debt never grows and there's no buying on credit (`creditLimit` 0, `interestPercentPerDay` 0); cards only spend what's in the bank. Money in the bank pays debt every minute, leaving one day's insurance untouched.
+* **New money** comes only from shipping to the Mainland and the daily bounty. **Money disappears** when spent on land, Drifter land fees, insurance and recovery fees. Fines, warrant fees and ATM tax go to the treasury. Placed bounties are held apart until claimed or refunded.
+* Bills: insurance and land from the bank only; everything else from the bank first, then coins. An unpaid bill becomes debt. Debt never grows and there's no buying on credit; cards only spend what's in the bank. Money in the bank pays debt every minute, leaving one day's insurance untouched.
 * `/ppadmin treasury` shows the treasury, banks, debt and coins in circulation, which must equal everything created minus everything removed.
 * The `networth` scoreboard objective holds each player's bank balance, for a Create Display Link leaderboard. Each player's sidebar shows only their own status, bank, carried coins and debt.
 
 ### The government market
-* The government buys and sells **raw materials only** (`rawGoods`; metals as ingots only). Players use a **certified market book** on a lectern (`/gov counter book <name>` turns a held Book and Quill into one): shift-click to sell into the intake chest or buy from the shelf. There are no buy or sell commands.
-* Price comes from stock alone: 2 × base × T ÷ (T + stock), where T is the normal stock, so an empty market pays twice base and there's no floor. Buying and selling use the same unit-by-unit price, so flipping gains nothing. Normal stock grows with active players (`normalStockPlayers` 20, between ×0.4 and ×5; active = 3 hours in the last 7 days). Any item can have its own target price and supply (`itemTargets`). Food sold by the government costs 20% more.
+* The government buys and sells **raw materials only** (`rawGoods`; metals as ingots only), never food or crops, which go to the farmer's market. Players use a **certified market book** on a lectern (`/gov counter book <name>` turns a held Book and Quill into one): shift-click to sell into the intake chest or buy from the shelf. There are no buy or sell commands.
+* Price comes from stock alone: 2 × base × T ÷ (T + stock), where T is the normal stock, so an empty market pays twice base and there's no floor. Buying and selling use the same unit-by-unit price, so flipping gains nothing. Normal stock grows with active players (`normalStockPlayers` 20, between ×0.4 and ×5; active = 3 hours in the last 7 days). Any item can have its own target price and supply (`itemTargets`).
 * The warehouse is a set of registered vaults, counted every 5 s. When it's full, sales to the government pause. An hourly audit compares counted stock with the books and flags gaps (theft); goods loaded for shipping aren't flagged.
 * Every item has a base value: about 180 set in `baseValues`, about 2,000 worked out from recipes (ingredients plus 5%), the rest by rarity. `/price` shows the held item; `/ppadmin values export` writes them all to a CSV.
 * Farm tax on player land is taken as goods into the market vaults: crops 5%, mob drops 10%. `/gov tax` shows today's count.
@@ -66,12 +66,12 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 * **Settings changes need a court document:** a justice runs `/handle issue <player> <setting> <value>`, and that player runs `/handle use <id>` once. Both are announced and logged; `/handle revoke <id>` cancels one. `handleLocked` lists settings no warrant can change. The daily bounty is permanent.
 * Justices fine with `/gov fine <player> <amount> <reason>`; amounts come from the Neoplex Constitution, not the mod.
 * **Sheriff warrants** are the Sheriff's only powers. A justice runs `/warrant issue <player> <move,search,seize,break|all> [hours] <reason>` (24 h by default, up to 168 h). Move = use the controls and fuel parts of that player's ships; search = look into their containers; seize = take items; break = break their blocks. With a move warrant, `/warrant unclaim` while looking at that player's ship in a Safe Zone removes its AeroClaims claim, so the Sheriff can claim it until the owner pays. A boss bar counts down each warrant, and everything goes to the court log (`neoplexcore-court.log`).
-* **Service areas** (`/gov service add <name> train|road|service <from> <to>`): inside Safe Zones, uninsured riders pay the train fare (16) or a road pass (32 for an hour), or can be banned (`/gov service rule`). Plain service areas just mark a place.
-* **Daily bounty:** one a day on a random online player, with no repeats until everyone has had one. The timer only runs in the Rogue Lands. A non-teammate kill pays 512, surviving pays 256. The Sheriff can pause it for up to 72 hours (`/gov bounty pause`, `resume`).
+* **Daily bounty:** one a day on a random online player, with no repeats until everyone has had one. The timer only runs in the Rogue Lands. A non-teammate kill pays 512, surviving pays 256. The Sheriff can pause it for up to 72 hours (`/gov bounty pause`, `resume`). The daily bounty is the only one paid in new money (from the Mainland).
+* **Placed bounties** are paid up front and held until claimed: a player uses `/bounty place <player> <amount>` (from the bank only), the Sheriff `/gov bounty <player> <amount>` (from the treasury, at most `govDailyMax` 512 a day, announced and logged). Smallest 16 (`placedMin`). A kill claims everything placed on the target, except by the placer, the placer's party or the target's party. Unclaimed after `placedHours` (72), the money goes back to whoever paid; placers can cancel their own (`/bounty cancel`, `/gov bounty cancel`), but not while the target is in a fight. `/bounty` lists them.
 
 ### Trading and charts
 * `/trade <player>` opens a shared chest window with both offers, bank money buttons and each side's market value. Both must accept, and any change clears the accepts. A one-sided offer reads "Accept gift". Trades are logged.
-* `/economy` opens a menu with the economy index, money traded and every item's value and 24 h change; `/chart [24h|7d|all]` and `/chart item|economy|volume|money` draw charts on a map item.
+* `/economy` opens a menu with the economy index, money traded and every item's value and 24 h change; `/chart [24h|7d|all]` draws the held item's price on a map item, and clicking an item in `/economy` charts it.
 
 ## Villager Recruits (pack mod, both sides)
 
@@ -87,14 +87,14 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 | `land` | The OPAC claim listener (pricing, refusals, warrants), Drifter land fees and land names. |
 | `bank` | The bank menu, ATMs and the Numismatics card mixin. |
 | `market` | Warehouse, counters, base values, price history, charts, the economy menu, the daily economy and shipping. |
-| `gov` | Roles, government, economy warrants (`Policy`), Sheriff warrants (`Law`), farm tax, service areas and the price index. |
+| `gov` | Roles, government, economy warrants (`Policy`), Sheriff warrants (`Law`), farm tax and the price index. |
 | `trade`, `hud` | `/trade` and the sidebar. |
 | `AeroCompat` and mixins | AeroClaims, OPAC and Numismatics hooks. |
 
 ## Tested
 
-* 26 unit tests: land price maths, stock-based prices (flipping and splitting gain nothing), shipping pay, base values from recipes, price history and chart drawing.
-* A two-player bot test passes 170 of 170 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, train fares and bans, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
+* 27 unit tests: land price maths, stock-based prices (flipping and splitting gain nothing), shipping pay, base values from recipes, price history and chart drawing.
+* A two-player bot test passes 174 of 174 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, placed bounties, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
 * The full server pack boots with it, and `/ppadmin selftest credit` passes against the installed Numismatics.
 * On the full pack, base values come out for about 2,000 items from 6,700 recipes in about 0.2 s.
 

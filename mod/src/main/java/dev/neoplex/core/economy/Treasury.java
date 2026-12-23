@@ -22,6 +22,7 @@ public final class Treasury {
     public static final String GOV_SALE = "gov_sale";           // in: government sells to players
     public static final String WAGES = "wages";                 // out
     public static final String BOUNTY = "bounty";               // out
+    public static final String BOUNTY_HELD = "bounty_held";     // held: placed bounties, paid up front and kept until claimed or refunded
     public static final String REFUND = "refund";               // out: land refunds
     public static final String ADMIN_PAY = "admin_pay";         // out
     public static final String CREDIT_LENT = "credit_lent";     // out: card purchases on credit
@@ -207,8 +208,9 @@ public final class Treasury {
         long banks = Economies.get().totalBanks(server);
         long debt = 0;
         for (PlayerRecord r : d.players.values()) debt += r.debt;
-        long coins = d.issued - removed(server) - d.treasury - banks;
-        return new long[]{d.treasury, banks, coins, debt};
+        long held = dev.neoplex.core.rules.PlacedBounties.held(server);
+        long coins = d.issued - removed(server) - d.treasury - banks - held;
+        return new long[]{d.treasury, banks, coins, debt, held};
     }
 
     private Treasury() {}
