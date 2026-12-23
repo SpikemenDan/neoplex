@@ -254,7 +254,7 @@ public final class Config {
                 .defineListAllowEmpty("disabledItems", List.of(), () -> "", o -> o instanceof String);
         HANDMADE_STATIONS = b.comment("Block entity ids of cooking stations machines can't touch (/ppadmin automation stations lists the pack's)")
                 .defineListAllowEmpty("handmadeStations", List.of("farmersdelight:cooking_pot", "farmersdelight:cutting_board", "farmersdelight:skillet", "farmersdelight:stove",
-                        "ends_delight:end_stove", "minersdelight:copper_pot", "mynethersdelight:nether_stove", "mynethersdelight:blazier", "ubesdelight:baking_mat_bamboo", "minecraft:smoker"), () -> "", o -> o instanceof String);
+                        "ends_delight:end_stove", "minersdelight:copper_pot", "mynethersdelight:nether_stove", "mynethersdelight:blazier", "ubesdelight:baking_mat_bamboo", "zenadesidelight:tandoor_be", "minecraft:smoker"), () -> "", o -> o instanceof String);
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
         PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Rogues need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
         PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Rogue buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
