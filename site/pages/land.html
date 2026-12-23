@@ -2,34 +2,15 @@ title: Land
 nav: Land
 description: How buying land works on Neoplex, with a price calculator.
 banner: farm | An orange farmhouse behind a pumpkin field
-lead: Stand in a chunk to see its price, then claim it with <code>/oclaims claim</code>. Every chunk you own makes the next one 5% pricier.
+lead: Stand in a chunk and type <code>/oclaims claim</code>. Each chunk you own makes the next one 5% pricier.
 ---
-<div class="numbox"><dl class="nums"><div><dd><b>128</b> Plex</dd><dt>Your first chunk</dt></div><div><dd><b>+5%</b></dd><dt>For every chunk you own</dt></div><div><dd><b>50%</b> Back</dd><dt>When you return land</dt></div></dl></div>
-<section class="band ">
+<section class="band">
+  <h2>Try It</h2>
   <div class="land">
-    <div>
-      <ul>
-        <li>You can only claim the chunk you're standing in, and its price shows only there.</li>
-        <li>The price depends only on how many chunks you own yourself. Being in a team doesn't change it, and each chunk belongs to whoever bought it.</li>
-        <li>Villages and temples cost three times as much while they have unopened loot.</li>
-        <li>Giving land back refunds 50%.</li>
-        <li>The Nether and the End need a warrant from a server admin, at 1,024 per chunk on top of the price.</li>
-        <li>Strongholds can never be claimed.</li>
-        <li>The Overworld ends 8,000 blocks from the center.</li>
-        <li>Farming your land is taxed, and Rogues pay a daily fee. See <a href="fees.html#taxes">land and farm taxes</a>.</li>
-        <li>Name your land with <code>/land name</code>. Players see the name when they walk in.</li>
-      </ul>
-    </div>
-    <div class="mapside">
     <div class="mapbox">
-    <div id="map" role="group" aria-label="Example land map. Select a chunk to claim it or give it back."></div>
-    <p id="told" aria-live="polite">This map is just an example. Click a chunk to claim it. Your next one costs 180 Plex.</p>
-  </div>
+      <div id="map" role="group" aria-label="Example land map. Select a chunk to claim it or give it back."></div>
+      <p id="told" aria-live="polite">Click a chunk to claim it. Your next one costs 180 Plex.</p>
     </div>
-  </div>
-</section>
-<section class="band tint">
-  <div class="land mid">
     <form id="calc">
       <h3>What Will My Next Chunk Cost?</h3>
       <label for="own">Chunks you own <output id="ownv">9</output></label><input type="range" id="own" min="0" max="80" value="9">
@@ -38,6 +19,31 @@ lead: Stand in a chunk to see its price, then claim it with <code>/oclaims claim
       <p class="price" aria-live="polite"><b id="price">199</b> Plex</p>
       <p id="note">You'd get 100 back if you returned it.</p>
     </form>
-    <div class="wide">{{img:town|A walled village under a cliff}}</div>
+  </div>
+  <div class="acc">
+    <details name="topic" id="buying">
+      <summary><h2>Buying</h2><span>128 for your first chunk</span></summary>
+      <div class="fold"><div>
+<ul><li>You can only claim the chunk you're standing in, and only see its price there.</li><li>Only your own chunks raise your price. Being in a team doesn't change it.</li><li>Each chunk belongs to whoever bought it.</li><li>Name your land with <code>/land name</code>. Players see it when they walk in.</li></ul>
+      </div></div>
+    </details>
+    <details name="topic" id="selling">
+      <summary><h2>Giving It Back</h2><span>50% back</span></summary>
+      <div class="fold"><div>
+<p>You get half of what you paid.</p>
+      </div></div>
+    </details>
+    <details name="topic" id="special">
+      <summary><h2>Special Land</h2><span>Villages, the Nether and the End</span></summary>
+      <div class="fold"><div>
+<ul><li>Villages and temples cost three times as much while they have unopened loot.</li><li>The Nether and the End need a warrant from a server admin, at 1,024 more per chunk.</li><li>Strongholds can never be claimed.</li><li>The Overworld ends 8,000 blocks from the center.</li></ul>
+      </div></div>
+    </details>
+    <details name="topic" id="taxes">
+      <summary><h2>Taxes</h2><span>On farms and Rogue land</span></summary>
+      <div class="fold"><div>
+<p>Farming your land is taxed, and Rogues pay a daily fee.</p><p class="go"><a href="fees.html#taxes">See the taxes</a></p>
+      </div></div>
+    </details>
   </div>
 </section>
