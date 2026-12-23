@@ -36,11 +36,14 @@ public final class CounterMenu extends ChestMenu {
     private final SimpleContainer display;
     private final String counterName;
     private List<String> ids = List.of();
+    private java.util.Set<String> importIds = java.util.Set.of();
     private int page;
 
     public static void open(ServerPlayer player, String counterName) {
+        PPData.Counter c = PPData.get(player.getServer()).counters.get(counterName);
+        boolean farm = c != null && "farm".equals(c.kind);
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CounterMenu(id, inv, (ServerPlayer) p, counterName, new SimpleContainer(54)),
-                Component.literal("Government market: " + counterName)));
+                Component.literal((farm ? "Farmer's market: " : "Government market: ") + counterName)));
     }
 
     private CounterMenu(int id, Inventory inv, ServerPlayer player, String counterName, SimpleContainer display) {
@@ -76,14 +79,26 @@ public final class CounterMenu extends ChestMenu {
                 c.shelf == null ? "This counter can't sell (no shelf)" : "This counter sells what's on its shelf"));
         display.setItem(CLOSE, icon(new ItemStack(Items.BARRIER), "Close", ChatFormatting.GRAY));
 
+        boolean farm = "farm".equals(c.kind);
         Map<String, ItemStack> shelf = Warehouse.shelf(server, c);
         ids = new ArrayList<>(shelf.keySet());
+        java.util.Set<String> imp = new java.util.HashSet<>();
+        if (farm) for (String id : Warehouse.imports()) if (!shelf.containsKey(id)) { ids.add(id); imp.add(id); }
+        importIds = imp;
         int pages = Math.max(1, (ids.size() + PER_PAGE - 1) / PER_PAGE);
         page = Math.min(page, pages - 1);
         for (int i = 0; i < PER_PAGE; i++) {
             int k = page * PER_PAGE + i;
             if (k >= ids.size()) break;
             String id = ids.get(k);
+            if (importIds.contains(id)) {
+                ItemStack s = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)));
+                display.setItem(FIRST + i, icon(s, s.getHoverName().getString(), ChatFormatting.WHITE,
+                        "Imported from " + dev.neoplex.core.Config.MAINLAND_NAME.get() + ": never runs out",
+                        "Buy 1: " + Economies.fmt(Warehouse.importPrice(id, 1)) + "   Buy 8: " + Economies.fmt(Warehouse.importPrice(id, 8)),
+                        "Left: buy 1   Right: buy 8   Shift: buy 64"));
+                continue;
+            }
             ItemStack sample = shelf.get(id);
             boolean food = sample.has(DataComponents.FOOD);
             ItemStack show = sample.copyWithCount(Math.min(64, Math.max(1, sample.getCount())));
@@ -94,10 +109,15 @@ public final class CounterMenu extends ChestMenu {
                     "Left: buy 1   Right: buy 8   Shift: buy 64"));
         }
         if (page > 0) display.setItem(PREV, icon(new ItemStack(Items.ARROW), "Previous page", ChatFormatting.GRAY));
-        display.setItem(SELL_INFO, icon(new ItemStack(Items.HOPPER), "Sell: shift-click a stack in your inventory", ChatFormatting.GOLD,
-                "Raw materials only (ores, crops, wood, drops).",
-                "Crafted goods are for players to sell.",
-                "Check a price first with /price."));
+        display.setItem(SELL_INFO, farm
+                ? icon(new ItemStack(Items.HOPPER), "Sell: shift-click a stack in your inventory", ChatFormatting.GOLD,
+                        "Crops, food and drinks.",
+                        "Prices follow supply and demand.",
+                        "Check a price first with /price.")
+                : icon(new ItemStack(Items.HOPPER), "Sell: shift-click a stack in your inventory", ChatFormatting.GOLD,
+                        "Raw materials only (ores, wood, drops).",
+                        "Food goes to the farmer's market.",
+                        "Check a price first with /price."));
         if (page + 1 < pages) display.setItem(NEXT, icon(new ItemStack(Items.ARROW), "Next page", ChatFormatting.GRAY));
         broadcastChanges();
     }
@@ -137,7 +157,8 @@ public final class CounterMenu extends ChestMenu {
                 int k = page * PER_PAGE + slot - FIRST;
                 if (k < ids.size()) {
                     int n = type == ClickType.QUICK_MOVE ? 64 : button == 1 ? 8 : 1;
-                    player.sendSystemMessage(Warehouse.buy(player, c, ids.get(k), n));
+                    String id = ids.get(k);
+                    player.sendSystemMessage(importIds.contains(id) ? Warehouse.buyImport(player, c, id, n) : Warehouse.buy(player, c, id, n));
                     refresh();
                 }
             }

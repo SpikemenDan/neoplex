@@ -79,7 +79,7 @@ public final class Policy {
             if (p.length != 2) return "Use: " + setting + " <item> <number or auto>.";
             ResourceLocation id = ResourceLocation.tryParse(p[0]);
             if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) return "Unknown item " + p[0] + ".";
-            if (!Warehouse.rawGood(id.toString())) return "The government doesn't trade " + id + ", so it has no target.";
+            if (!Warehouse.traded(id.toString())) return "The government doesn't trade " + id + ", so it has no target.";
             try { ItemTargets.number(p[1]); return null; }
             catch (IllegalArgumentException e) { return "Use a number above 0 (at most 1,000,000,000), or auto."; }
         }
