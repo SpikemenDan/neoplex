@@ -91,6 +91,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
     public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
@@ -270,6 +271,9 @@ public final class Config {
                         "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-minecraft:pufferfish",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
+        RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
+                        "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
+                .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
         DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
                         "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
         FARM_IMPORTS = b.comment("What the farmer's market sells from the Mainland, never runs out of, and never buys back. The money",
@@ -342,7 +346,13 @@ public final class Config {
                         "minecraft:salmon=1", "minecraft:milk_bucket=12", "minecraft:water_bucket=11", "minecraft:lava_bucket=12",
                         "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32", "minecraft:name_tag=16", "minecraft:saddle=24",
                         "numismatics:spur=1", "numismatics:bevel=8", "numismatics:sprocket=16", "numismatics:cog=64",
-                        "numismatics:crown=512", "numismatics:sun=4096"), () -> "", o -> o instanceof String s && s.contains("="));
+                        "numismatics:crown=512", "numismatics:sun=4096",
+                        // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)
+                        "meadow:wooden_*milk_bucket=0.75", "meadow:wooden_water_bucket=0.25",
+                        "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
+                        "bakery:*_cake_slice=0.75", "bakery:chocolate_gateau_slice=0.9", "bakery:apple_pie_slice=0.75", "bakery:bundt_cake_slice=0.75",
+                        "bakery:chocolate_tart_slice=0.75", "bakery:glowberry_pie_slice=0.75", "bakery:linzer_tart_slice=0.75", "bakery:pudding_slice=0.5",
+                        "bakery:*_cupcake=0.8", "bakery:*_glazed_cookie=0.4", "bakery:jam_roll=1.5", "bakery:cornet=0.3"), () -> "", o -> o instanceof String s && s.contains("="));
         IGNORED_RECIPE_TYPES = b.comment("Recipe types left out when working out base values, because their output is random or",
                         "their ingredient list doesn't show the whole cost (washing, crushing, sequenced assembly, molds, fermenting)")
                 .defineListAllowEmpty("ignoredRecipeTypes", List.of("create:splashing", "create:crushing", "create:milling", "create:haunting",

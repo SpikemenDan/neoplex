@@ -37,6 +37,11 @@ public final class BaseValues {
         List<ValueSolver.Recipe> recipes = new ArrayList<>();
         java.util.Set<String> ignored = new java.util.HashSet<>(Config.IGNORED_RECIPE_TYPES.get());
         int skipped = 0;
+        Map<String, Double> typeCosts = new HashMap<>(); // ingredients a recipe doesn't list, like juice poured into a wine barrel
+        for (String line : Config.RECIPE_TYPE_COSTS.get()) {
+            String[] kv = line.split("=", 2);
+            try { if (kv.length == 2) typeCosts.put(kv[0].trim(), Double.parseDouble(kv[1].trim())); } catch (NumberFormatException e) { }
+        }
         for (RecipeHolder<?> h : server.getRecipeManager().getRecipes()) {
             try {
                 Recipe<?> r = h.value();
@@ -54,14 +59,23 @@ public final class BaseValues {
                     if (!opts.isEmpty()) slots.add(opts);
                 }
                 double extra = r instanceof AbstractCookingRecipe ? 0.125 : 0; // fuel: an eighth of a coal
+                if (type != null) extra += typeCosts.getOrDefault(type.toString(), 0.0);
                 double cooking = Warehouse.farmGood(PriceBook.id(out)) ? Config.COOKING_MARKUP.get() : 0; // dishes pay for the cooking
                 recipes.add(new ValueSolver.Recipe(h.id().toString(), PriceBook.id(out), out.getCount(), slots, extra, cooking));
             } catch (Throwable t) {
                 skipped++;
             }
         }
+        Map<String, String> remainders = new HashMap<>(); // a milk bucket gives its bucket back
+        for (var item : BuiltInRegistries.ITEM) {
+            try {
+                ItemStack back = new ItemStack(item).getCraftingRemainingItem();
+                if (!back.isEmpty() && back.getItem() != item) remainders.put(BuiltInRegistries.ITEM.getKey(item).toString(), PriceBook.id(back));
+            } catch (Throwable skip) {
+            }
+        }
         Map<String, String> via = new HashMap<>();
-        Map<String, Double> solved = ValueSolver.solve(seeds, recipes, Config.CRAFT_MARKUP.get(), 40, 1e9, via);
+        Map<String, Double> solved = ValueSolver.solve(seeds, recipes, Config.CRAFT_MARKUP.get(), 40, 1e9, via, remainders);
         solved.replaceAll((k, v) -> seeds.containsKey(k) ? v : Math.max(0.01, v)); // nothing made is free
         for (String id : seeds.keySet()) via.put(id, "config");
         values = new HashMap<>(solved);
