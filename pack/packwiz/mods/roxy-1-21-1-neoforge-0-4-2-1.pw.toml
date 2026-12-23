@@ -10,7 +10,7 @@ hash = "708a946046f3a95154166b87c4f08c576bf216fb"
 [option]
 optional = true
 default = false
-description = "Voxy: see much farther. Needs a strong PC."
+description = "Voxy: Lets you see much farther into the distance. It needs a strong PC to run smoothly."
 
 [update.modrinth]
 mod-id = "Ap78bKTp"

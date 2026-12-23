@@ -59,7 +59,7 @@ jobs:
           [Win.Api]::GetWindowRect($p.MainWindowHandle, $r) | Out-Null
           [Win.Api]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
           # Middle of the Play button, measured from the bottom right so the title bar's height doesn't matter.
-          [Win.Api]::SetCursorPos($r[2] - 160, $r[3] - 130) | Out-Null
+          [Win.Api]::SetCursorPos($r[2] - 160, $r[3] - 144) | Out-Null
           Start-Sleep 1
           [Win.Api]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Api]::mouse_event(4, 0, 0, 0, 0)
           Start-Sleep 3

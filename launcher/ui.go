@@ -50,7 +50,7 @@ var (
 	ink       = rgb(0x231C17)
 	muted     = rgb(0x6E635B)
 	line      = rgb(0xEFEDEA)
-	coral     = rgb(0xFF8559) // fills only, with ink on top: white is too faint on it
+	coral     = rgb(0xFF8559) // the main button and the progress bar
 	coralText = rgb(0xB0401A)
 	red       = rgb(0xB3261E)
 )
@@ -71,11 +71,12 @@ type ui struct {
 	update     widget.Clickable
 	repair     widget.Clickable
 	less, more widget.Clickable
-	optional   map[string]*widget.Clickable
+	optional   map[string]*optionWidgets
 	gameDir    widget.Clickable
 	mcDir      widget.Clickable
 	openMC     widget.Clickable
 	pencil     *widget.Icon
+	info       *widget.Icon
 	links      []*link
 	whimsy     *whimsy
 }
@@ -105,7 +106,11 @@ func newUI(l *launcher) *ui {
 	if err != nil {
 		panic(err)
 	}
-	return &ui{l: l, th: th, whimsy: newWhimsy(core.ReducedMotion()), pencil: pencil, photo: paint.NewImageOp(img), optional: map[string]*widget.Clickable{},
+	info, err := widget.NewIcon(icons.ActionInfoOutline)
+	if err != nil {
+		panic(err)
+	}
+	return &ui{l: l, th: th, info: info, whimsy: newWhimsy(core.ReducedMotion()), pencil: pencil, photo: paint.NewImageOp(img), optional: map[string]*optionWidgets{},
 		links: []*link{
 			{label: "Open folder", target: l.core.GameDir},
 			{label: "Log", target: l.core.LogPath},
@@ -121,6 +126,13 @@ type view struct {
 	picking                        bool
 }
 
+// minecraft is the game version, which the pack names once it's been read.
+func (u *ui) minecraft() string {
+	u.l.m.mu.Lock()
+	defer u.l.m.mu.Unlock()
+	return u.l.m.minecraft
+}
+
 func (u *ui) snapshot() view {
 	m := &u.l.m
 	m.mu.Lock()
@@ -129,11 +141,12 @@ func (u *ui) snapshot() view {
 }
 
 const (
-	margin     = unit.Dp(36)
-	barHeight  = unit.Dp(160)
-	mainWidth  = unit.Dp(232)
-	mainHeight = unit.Dp(132) // taller than the bar allows, so it overlaps the picture
-	mainBottom = unit.Dp(56)
+	margin       = unit.Dp(36)
+	barHeight    = unit.Dp(172)
+	mainWidth    = unit.Dp(232)
+	mainHeight   = unit.Dp(120) // taller than the bar allows, so it overlaps the picture
+	optionHeight = unit.Dp(26)
+	mainBottom   = unit.Dp(76) // the optional mods and the footer go below
 )
 
 // layout is the picture with the name on it, a white bar below, and the main
@@ -155,7 +168,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 	size := gtx.Constraints.Max
 	bar := gtx.Dp(barHeight)
 	if n := len(v.options); n > 1 {
-		bar += (n - 1) * gtx.Dp(44)
+		bar += (n - 1) * gtx.Dp(optionHeight)
 	}
 	m := gtx.Dp(margin)
 	at := func(r image.Rectangle, w layout.Widget) {
@@ -165,22 +178,27 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		w(gtx)
 	}
 	at(image.Rect(0, 0, size.X, size.Y-bar), u.picture)
-	top := size.Y - bar + gtx.Dp(18)
-	mid := image.Rect(size.X-m-gtx.Dp(mainWidth+24+252), top, size.X-m-gtx.Dp(mainWidth+24), size.Y)
-	left := image.Rect(m, top, mid.Min.X-gtx.Dp(12), size.Y)
-	if s.wide {
-		left.Max.X = mid.Max.X
+	right := image.Rect(size.X-m-gtx.Dp(mainWidth), 0, size.X-m, size.Y-gtx.Dp(mainBottom))
+	if n := len(v.options); n > 1 {
+		right.Max.Y -= (n - 1) * gtx.Dp(optionHeight)
 	}
-	at(left, func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) })
+	right.Min.Y = right.Max.Y - gtx.Dp(mainHeight)
+	at(image.Rect(m, size.Y-bar+gtx.Dp(18), right.Min.X-gtx.Dp(24), size.Y), func(gtx layout.Context) layout.Dimensions {
+		return u.status(gtx, v, s)
+	})
+	at(right, u.mainButton(s))
 	if !s.wide {
-		at(mid, func(gtx layout.Context) layout.Dimensions { return u.settings(gtx, v) })
+		for i, o := range v.options {
+			y := right.Max.Y + gtx.Dp(7) + i*gtx.Dp(optionHeight)
+			at(image.Rect(right.Min.X, y, right.Max.X, y+gtx.Dp(optionHeight)), func(gtx layout.Context) layout.Dimensions {
+				return u.option(gtx, v, o)
+			})
+		}
 	}
 	at(image.Rect(m, size.Y-gtx.Dp(38), size.X-m, size.Y), func(gtx layout.Context) layout.Dimensions {
 		gtx.Constraints.Min.Y = 0
 		return u.footer(gtx, v)
 	})
-	y := size.Y - gtx.Dp(mainBottom)
-	at(image.Rect(size.X-m-gtx.Dp(mainWidth), y-gtx.Dp(mainHeight), size.X-m, y), u.mainButton(s))
 	return layout.Dimensions{Size: size}
 }
 
@@ -214,7 +232,9 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 				l.Font.Typeface, l.Color, l.LineHeightScale = "Bungee", white, 1
 				return l.Layout(gtx)
 			}),
-			layout.Rigid(u.text(19, font.SemiBold, white, "The civilization in Minecraft")))
+			layout.Rigid(u.text(21, font.SemiBold, white, "NeoForge "+u.minecraft()+" Server")),
+			gap(2),
+			layout.Rigid(u.text(16, font.Normal, white, "The civilization in Minecraft")))
 	})
 	return layout.Dimensions{Size: size}
 }
@@ -266,8 +286,8 @@ func (u *ui) handle(gtx layout.Context, v view) {
 	if u.more.Clicked(gtx) && !busy && s.MemoryMB < 16384 {
 		s.MemoryMB += 1024
 	}
-	for id, c := range u.optional {
-		if !c.Clicked(gtx) || busy {
+	for id, w := range u.optional {
+		if !w.check.Clicked(gtx) || busy {
 			continue
 		}
 		changed = true
@@ -303,7 +323,7 @@ type screen struct {
 	quiet       bool // the main button is gray
 	second      *widget.Clickable
 	secondLabel string
-	wide        bool // no settings, so the text gets their room
+	wide        bool // no settings on screen
 }
 
 func (u *ui) screen(gtx layout.Context, v view) screen {
@@ -317,13 +337,9 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		case v.latest != "" && v.latest != v.installed:
 			s.title, s.label = "Version "+v.latest+" is out", "Update and play"
 			s.body = "You have " + v.installed + "."
-		case v.latest != "":
-			s.title = "Version " + v.installed + ", up to date"
-		default:
-			s.title = "Version " + v.installed
 		}
 		if v.note != "" {
-			s.body = v.note
+			s.title, s.body = v.note, ""
 		}
 	case working:
 		s.title, s.body, s.wide = v.progress.Step, u.whimsy.errand(gtx.Now), true
@@ -367,7 +383,10 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 // status says what's happening, on the left of the bar.
 func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	gtx.Constraints.Min = image.Point{}
-	kids := []layout.FlexChild{layout.Rigid(u.text(18, font.SemiBold, s.tone, s.title))}
+	var kids []layout.FlexChild
+	if s.title != "" {
+		kids = append(kids, layout.Rigid(u.text(18, font.SemiBold, s.tone, s.title)))
+	}
 	if s.body != "" {
 		kids = append(kids, gap(2), layout.Rigid(u.text(15, font.Normal, muted, s.body)))
 	}
@@ -377,7 +396,10 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	case s.second != nil:
 		kids = append(kids, gap(8), layout.Rigid(u.button(s.second, s.secondLabel, line, ink, 15, 6, 14)))
 	default:
-		kids = append(kids, gap(8), layout.Rigid(u.path))
+		if s.title != "" {
+			kids = append(kids, gap(8))
+		}
+		kids = append(kids, layout.Rigid(u.path), gap(10), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.memory(gtx, v) }))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
@@ -399,6 +421,9 @@ func (u *ui) mainButton(s screen) layout.Widget {
 				return layout.UniformInset(14).Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 					l := material.Label(u.th, size, s.label)
 					l.Font.Typeface, l.Alignment, l.LineHeightScale = "Bungee", text.Middle, 1.1
+					if !s.quiet {
+						l.Color = white
+					}
 					return l.Layout(gtx)
 				})
 			})
@@ -480,33 +505,22 @@ func (u *ui) bar(gtx layout.Context, p core.Progress) layout.Dimensions {
 	return layout.Dimensions{Size: size}
 }
 
-func (u *ui) settings(gtx layout.Context, v view) layout.Dimensions {
-	gtx.Constraints.Min.Y = 0
-	s := u.l.core.Settings
+func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	if v.picking {
 		gtx = gtx.Disabled()
 	}
-	var kids []layout.FlexChild
-	if len(v.options) > 0 {
-		for _, o := range v.options {
-			kids = append(kids, layout.Rigid(u.checkbox(o, slices.Contains(s.Optional, o.ID))))
-		}
-		kids = append(kids, gap(8))
-	}
-	kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-			layout.Flexed(1, u.text(16, font.SemiBold, ink, "Memory")),
-			layout.Rigid(u.step(&u.less, "−", "Less memory")),
-			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-				gtx.Constraints.Min.X = gtx.Dp(68)
-				l := material.Label(u.th, 16, fmt.Sprintf("%d GB", s.MemoryMB/1024))
-				l.Alignment = text.Middle
-				return l.Layout(gtx)
-			}),
-			layout.Rigid(u.step(&u.more, "+", "More memory")),
-		)
-	}))
-	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		layout.Rigid(u.text(16, font.SemiBold, ink, "Memory")),
+		layout.Rigid(layout.Spacer{Width: 14}.Layout),
+		layout.Rigid(u.step(&u.less, "−", "Less memory")),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			gtx.Constraints.Min.X = gtx.Dp(62)
+			l := material.Label(u.th, 16, fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024))
+			l.Alignment = text.Middle
+			return l.Layout(gtx)
+		}),
+		layout.Rigid(u.step(&u.more, "+", "More memory")),
+	)
 }
 
 func (u *ui) step(c *widget.Clickable, sign, desc string) layout.Widget {
@@ -517,39 +531,73 @@ func (u *ui) step(c *widget.Clickable, sign, desc string) layout.Widget {
 	}
 }
 
-func (u *ui) checkbox(o core.Option, on bool) layout.Widget {
-	c := u.optional[o.ID]
-	if c == nil {
-		c = new(widget.Clickable)
-		u.optional[o.ID] = c
+type optionWidgets struct{ check, info widget.Clickable }
+
+// option is a checkbox for an optional mod, centered under the main button.
+// Its info icon explains the mod while the pointer or keyboard is on it.
+func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions {
+	w := u.optional[o.ID]
+	if w == nil {
+		w = new(optionWidgets)
+		u.optional[o.ID] = w
 	}
-	return func(gtx layout.Context) layout.Dimensions {
-		return focusRing(gtx, c, func(gtx layout.Context) layout.Dimensions {
-			return c.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-				semantic.CheckBox.Add(gtx.Ops)
-				semantic.SelectedOp(on).Add(gtx.Ops)
-				gtx.Constraints.Min.X = gtx.Constraints.Max.X
-				return layout.Inset{Bottom: 5}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-						layout.Rigid(func(gtx layout.Context) layout.Dimensions { return box(gtx, on) }),
-						layout.Rigid(layout.Spacer{Width: 10}.Layout),
-						layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-							return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
-								layout.Rigid(u.text(16, font.SemiBold, ink, o.Label)),
-								layout.Rigid(u.text(12.5, font.Normal, muted, o.Detail)))
-						}),
-					)
+	if v.picking {
+		gtx = gtx.Disabled()
+	}
+	on := slices.Contains(u.l.core.Settings.Optional, o.ID)
+	size := gtx.Constraints.Max
+	if w.info.Hovered() || gtx.Focused(&w.info) {
+		u.tip(gtx, o.Detail)
+	}
+	return layout.Center.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		gtx.Constraints.Max = size
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return focusRing(gtx, &w.check, func(gtx layout.Context) layout.Dimensions {
+					return w.check.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+						semantic.CheckBox.Add(gtx.Ops)
+						semantic.SelectedOp(on).Add(gtx.Ops)
+						d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+							layout.Rigid(func(gtx layout.Context) layout.Dimensions { return box(gtx, on) }),
+							layout.Rigid(layout.Spacer{Width: 7}.Layout),
+							layout.Rigid(u.text(14, font.SemiBold, ink, "Play with "+o.Label)))
+						defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
+						pointer.CursorPointer.Add(gtx.Ops)
+						return d
+					})
 				})
-			})
-		})
-	}
+			}),
+			layout.Rigid(layout.Spacer{Width: 6}.Layout),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return focusRing(gtx, &w.info, func(gtx layout.Context) layout.Dimensions {
+					return w.info.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+						semantic.DescriptionOp(o.Detail).Add(gtx.Ops)
+						gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(17), gtx.Dp(17)))
+						return u.info.Layout(gtx, muted)
+					})
+				})
+			}),
+		)
+	})
+}
+
+// tip is a dark note to the left of the optional mods, where nothing is covered.
+func (u *ui) tip(gtx layout.Context, s string) {
+	m := op.Record(gtx.Ops)
+	tgtx := gtx
+	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(270), gtx.Dp(200))}
+	d := layout.Inset{Top: 9, Bottom: 10, Left: 13, Right: 13}.Layout(tgtx, u.text(14, font.Normal, white, s))
+	call := m.Stop()
+	defer op.Offset(image.Pt(-d.Size.X-gtx.Dp(2), gtx.Constraints.Max.Y-d.Size.Y)).Push(gtx.Ops).Pop()
+	paint.FillShape(gtx.Ops, ink, clip.UniformRRect(image.Rectangle{Max: d.Size}, gtx.Dp(6)).Op(gtx.Ops))
+	call.Add(gtx.Ops)
 }
 
 func box(gtx layout.Context, on bool) layout.Dimensions {
-	d := gtx.Dp(20)
-	r := clip.UniformRRect(image.Rect(0, 0, d, d), gtx.Dp(4))
+	d := gtx.Dp(16)
+	r := clip.UniformRRect(image.Rect(0, 0, d, d), gtx.Dp(3))
 	if !on {
-		r = clip.UniformRRect(image.Rect(1, 1, d-1, d-1), gtx.Dp(4))
+		r = clip.UniformRRect(image.Rect(1, 1, d-1, d-1), gtx.Dp(3))
 		paint.FillShape(gtx.Ops, muted, clip.Stroke{Path: r.Path(gtx.Ops), Width: float32(gtx.Dp(2))}.Op())
 		return layout.Dimensions{Size: image.Pt(d, d)}
 	}
@@ -557,9 +605,9 @@ func box(gtx layout.Context, on bool) layout.Dimensions {
 	f := float32(d)
 	var p clip.Path
 	p.Begin(gtx.Ops)
-	p.MoveTo(f32.Pt(.24*f, .52*f))
-	p.LineTo(f32.Pt(.43*f, .70*f))
-	p.LineTo(f32.Pt(.77*f, .32*f))
+	p.MoveTo(f32.Pt(.24*f, .51*f))
+	p.LineTo(f32.Pt(.42*f, .69*f))
+	p.LineTo(f32.Pt(.76*f, .33*f))
 	paint.FillShape(gtx.Ops, white, clip.Stroke{Path: p.End(), Width: .13 * f}.Op())
 	return layout.Dimensions{Size: image.Pt(d, d)}
 }
@@ -594,13 +642,19 @@ func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 	}
 	if v.newer != "" {
 		add(&u.update, "New launcher "+v.newer, coralText)
-	} else {
-		kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-			l := material.Label(u.th, 14, version)
-			l.Color, l.Alignment = muted, text.End
-			gtx.Constraints.Min.X = gtx.Constraints.Max.X
-			return l.Layout(gtx)
-		}))
 	}
+	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+		show := v.installed
+		if show == "" {
+			show = v.latest
+		}
+		if show == "" {
+			return layout.Dimensions{Size: gtx.Constraints.Min}
+		}
+		l := material.Label(u.th, 14, "Version "+show)
+		l.Color, l.Alignment = muted, text.End
+		gtx.Constraints.Min.X = gtx.Constraints.Max.X
+		return l.Layout(gtx)
+	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }
