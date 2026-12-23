@@ -42,8 +42,8 @@ public final class StatusService {
             return Component.literal("Switch cancelled. You stay " + target.pretty() + ".");
         }
         long fee = target == Status.PROTECTED ? ProtectionFee.joinFee() : 0;
-        if (!Payments.tryCharge(server, player, fee, dev.neoplex.core.economy.Treasury.FEES)) {
-            return Component.literal("Protection costs " + Economies.fmt(fee) + " to join, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day. You don't have enough.");
+        if (!Payments.tryCharge(server, player, fee, dev.neoplex.core.economy.Treasury.PROTECTION)) {
+            return Component.literal("Insurance costs " + Economies.fmt(fee) + " to join, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day, paid from your bank. Your bank doesn't have enough.");
         }
         int hours = Config.SWITCH_DELAY_HOURS.get();
         r.pendingStatus = target;
@@ -68,7 +68,7 @@ public final class StatusService {
                 r.pendingStatus = null;
                 data.setDirty();
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Debt paid. You stay Protected."));
+                if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Debt paid. You stay insured."));
                 continue;
             }
             if (r.pendingStatus == null || now < r.switchAtMillis) continue;
@@ -111,14 +111,14 @@ public final class StatusService {
         ServerPlayer p = server.getPlayerList().getPlayer(id);
         if (hours == 0) {
             forceSet(server, id, Status.PLUNDERER);
-            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ", so you are now a Rogue."));
+            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ", so you are now a Drifter."));
             return;
         }
         r.pendingStatus = Status.PLUNDERER;
         r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
         r.debtRevocation = true;
         data.setDirty();
-        if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ". Pay off your debt within " + hours + " hours or you become a Rogue."));
+        if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ". Pay off your debt within " + hours + " hours or you become a Drifter."));
     }
 
     private StatusService() {}

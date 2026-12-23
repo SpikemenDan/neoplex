@@ -29,7 +29,7 @@ public final class Role {
         WAREHOUSE("warehouse", "run the warehouse and market counters"),
         SERVICES("services", "mark trains, roads, docks and other service areas"),
         BANK("bank", "certify bank books"),
-        LAND_WARRANTS("landwarrants", "give Rogues land warrants"),
+        LAND_WARRANTS("landwarrants", "give Drifters land warrants"),
         COURT("court", "charge and fine players, issue and revoke Sheriff warrants, reverse overrides"),
         ENFORCE("enforce", "start bounties, get robbery alarms and use Sheriff warrants"),
         PROPOSE("propose", "propose /handle changes");

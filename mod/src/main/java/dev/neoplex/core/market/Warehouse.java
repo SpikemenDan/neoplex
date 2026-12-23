@@ -3,6 +3,8 @@ package dev.neoplex.core.market;
 import dev.neoplex.core.Config;
 import dev.neoplex.core.NeoplexCore;
 import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.data.PlayerRecord;
+import dev.neoplex.core.rules.EconMath;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.NumismaticsEconomy;
 import dev.neoplex.core.economy.Payments;
@@ -187,13 +189,23 @@ public final class Warehouse {
     /** What one unit costs at normal stock: set by vote for this item, else its base value. */
     public static double targetPrice(String id) {
         Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).price();
-        return v != null ? v : BaseValues.of(id);
+        return (v != null ? v : BaseValues.of(id)) * level();
+    }
+
+    /** The price level (one multiplier on every market price) and normal-stock factor, set once a day. */
+    /** Prices depend only on base value and stock (the price level was dropped, user 2026-12-23). */
+    private static double level() { return 1.0; }
+
+    private static double stockFactor() {
+        var s = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        return s == null ? 1.0 : EconomyDaily.stockFactor(s);
     }
 
     /** The stock that counts as normal: set by vote for this item, else worked out from its target price. */
     public static double target(String id) {
         Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).supply();
-        return v != null ? v : StockMath.target(targetPrice(id), Config.TARGET_STOCK_VALUE.get(), Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
+        double base = v != null ? v : StockMath.target(targetPrice(id) / level(), Config.TARGET_STOCK_VALUE.get(), Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
+        return base * stockFactor();
     }
 
     /** The government price of one unit right now (the only price the mod shows). */
@@ -256,12 +268,13 @@ public final class Warehouse {
         while (k > 0 && sellQuote(id, k) > treasury) k--;
         if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
 
-        long pay = sellQuote(id, k);
+        long full = sellQuote(id, k);
         ItemStack moved = stack.copyWithCount(k);
         ItemStack left = ItemHandlerHelper.insertItemStacked(intake, moved, false);
         int stored = k - left.getCount();
-        if (stored < k) { pay = sellQuote(id, stored); k = stored; }
+        if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
+        long pay = full;
         long credited = Treasury.payOut(server, Treasury.GOV_PURCHASE, player.getUUID(), pay);
         afterTrade(server, id, k, pay);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
@@ -328,6 +341,60 @@ public final class Warehouse {
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
                 + (food ? " (includes the food surcharge)" : "") + ".");
+    }
+
+    /** Takes up to n of an item out of the vaults, then intakes, then shelves. Returns what was taken (not merged). */
+    public static List<ItemStack> extract(MinecraftServer server, String id, long n) {
+        PPData d = PPData.get(server);
+        List<String> order = new ArrayList<>(d.vaults);
+        for (PPData.Counter c : d.counters.values()) if (!"bank".equals(c.kind) && c.intake != null) order.add(c.intake);
+        for (PPData.Counter c : d.counters.values()) if (!"bank".equals(c.kind) && c.shelf != null) order.add(c.shelf);
+        return extractFrom(server, order, id, n);
+    }
+
+    /** Takes up to n of an item out of the given storage, in order. */
+    public static List<ItemStack> extractFrom(MinecraftServer server, List<String> keys, String id, long n) {
+        List<ItemStack> out = new ArrayList<>();
+        Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        long left = n;
+        for (String k : keys) {
+            IItemHandler h = handler(server, k);
+            if (h == null || !seen.add(h)) continue;
+            for (int i = 0; i < h.getSlots() && left > 0; i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (st.isEmpty() || !tradable(st) || !PriceBook.id(st).equals(id)) continue;
+                ItemStack ex = h.extractItem(i, (int) Math.min(left, st.getMaxStackSize()), false);
+                if (ex.isEmpty()) continue;
+                left -= ex.getCount();
+                out.add(ex);
+                i--; // the slot may still hold more
+            }
+            if (left <= 0) break;
+        }
+        return out;
+    }
+
+    /** Puts items straight into the vaults (farm tax goods). Returns how many went in; nothing if there's no room. */
+    public static int depositToVaults(MinecraftServer server, ItemStack stack) {
+        PPData d = PPData.get(server);
+        Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        ItemStack rest = stack.copy();
+        for (String k : d.vaults) {
+            IItemHandler h = handler(server, k);
+            if (h == null || !seen.add(h)) continue;
+            rest = ItemHandlerHelper.insertItemStacked(h, rest, false);
+            if (rest.isEmpty()) break;
+        }
+        return stack.getCount() - rest.getCount();
+    }
+
+    /** Records stock leaving or entering by something other than a trade (shipping), so the theft audit stays right. */
+    public static void stockMoved(MinecraftServer server, String id, long change) {
+        PPData d = PPData.get(server);
+        d.expectedStock.merge(id, change, Long::sum);
+        d.setDirty();
+        refresh(server);
+        PriceHistory.note(server, id);
     }
 
     private static void afterTrade(MinecraftServer server, String id, long change, long money) {

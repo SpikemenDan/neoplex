@@ -10,9 +10,10 @@ import net.minecraft.server.MinecraftServer;
 import java.util.UUID;
 
 /**
- * The government's money. Money is conserved: the government only pays out what it has collected, so every spur
- * is in the treasury, a bank account or someone's pocket. The only way new money appears is printing (by vote or
- * an admin), and every payment is logged with a category so the money cycle can be charted.
+ * The government's money. The government is the market: it buys from and sells to players with this money, and only
+ * pays out what it holds. New money arrives only from the Mainland (shipping to a trade port) and as the daily
+ * bounty; land, protection fees, and death costs leave the economy. Every movement is logged with a
+ * category, and the money check compares all money with everything created minus everything removed.
  */
 public final class Treasury {
 
@@ -25,13 +26,28 @@ public final class Treasury {
     public static final String ADMIN_PAY = "admin_pay";         // out
     public static final String CREDIT_LENT = "credit_lent";     // out: card purchases on credit
     public static final String BANKING = "banking";             // in/out: coins in and out of the government bank vault
-    public static final String FEES = "fees";                   // in: protection fee, fares, passes
+    public static final String FEES = "fees";                   // in: fares, passes, ATM fee tax
     public static final String LAND = "land";                   // in: land and warrants
     public static final String TAX = "tax";                     // in: farm tax
     public static final String PENALTY = "penalty";             // in: death penalties and court fines
     public static final String DEBT_REPAID = "debt_repaid";     // in
     public static final String PRINTED = "printed";             // new money
     public static final String TRADE = "trade";                 // player to player (not a treasury flow)
+    public static final String HAULING = "hauling";             // new money: pay for delivering shipments to a trade port
+    public static final String SHIPPING = "shipping";           // new money: the government's share of goods shipped to the Mainland
+    public static final String PROTECTION = "protection";       // removed: the pact with the Ferryman (joining and daily fees)
+    public static final String DEATH = "death";                 // removed: the Ferryman's toll
+
+    /** Categories whose money leaves the economy instead of reaching the treasury. */
+    public static boolean disappears(String category) {
+        return LAND.equals(category) || PROTECTION.equals(category) || DEATH.equals(category);
+    }
+
+    public static long removed(MinecraftServer server) { return PPData.get(server).extra.getLong("removed"); }
+
+    private static void remove(PPData d, long amount) {
+        d.extra.putLong("removed", d.extra.getLong("removed") + amount);
+    }
 
     /** Gives the treasury its starting money the first time the world runs. */
     public static void init(MinecraftServer server) {
@@ -54,7 +70,8 @@ public final class Treasury {
     public static void receive(MinecraftServer server, String category, long amount) {
         if (amount <= 0) return;
         PPData d = PPData.get(server);
-        d.treasury += amount;
+        if (disappears(category)) remove(d, amount);
+        else d.treasury += amount;
         flow(server, category, amount);
         d.setDirty();
     }
@@ -76,6 +93,7 @@ public final class Treasury {
             r.debt -= toDebt;
             rest -= toDebt;
             flow(server, DEBT_REPAID, toDebt);
+            vanishRepaid(server, r, toDebt);
         }
         d.treasury -= rest;
         if (rest > 0) Economies.get().depositBank(player, rest);
@@ -84,12 +102,59 @@ public final class Treasury {
         return paid;
     }
 
+    
+    /** The most the government may hold before Mainland shipping stops paying it: per active player, counting at least a minimum. */
+    public static long savingsLimit(MinecraftServer server) {
+        int active = Math.max(Config.SAVINGS_MIN_PLAYERS.get(), dev.neoplex.core.market.EconomyDaily.activePlayers(server));
+        return Config.SAVINGS_PER_PLAYER.get() * active;
+    }
+
+    /** New money from the Mainland for the government, up to the savings limit. Returns what was created. */
+    public static long createForGovernment(MinecraftServer server, long amount) {
+        if (amount <= 0) return 0;
+        PPData d = PPData.get(server);
+        long room = Math.max(0, savingsLimit(server) - d.treasury);
+        long n = Math.min(amount, room);
+        if (n <= 0) return 0;
+        d.treasury += n;
+        d.issued += n;
+        flow(server, SHIPPING, n);
+        d.setDirty();
+        return n;
+    }
+
+    /** New money for a player (hauling commission, the daily bounty, land refunds). Never from the treasury. */
+    public static void create(MinecraftServer server, String category, UUID player, long amount) {
+        if (amount <= 0) return;
+        PPData d = PPData.get(server);
+        d.issued += amount;
+        Economies.get().depositBank(player, amount);
+        flow(server, category, amount);
+        d.setDirty();
+    }
+
+    /**
+     * After {@code paid} of a player's debt reached the treasury: the part that came from death costs or insurance
+     * disappears (it pays the Mainland couriers), the rest stays with the government (fines, fees, card credit).
+     */
+    public static void vanishRepaid(MinecraftServer server, PlayerRecord r, long paid) {
+        long n = Math.min(Math.max(0, paid), r.vanishDebt);
+        if (n <= 0) return;
+        PPData d = PPData.get(server);
+        r.vanishDebt -= n;
+        d.treasury -= n;
+        remove(d, n);
+        flow(server, DEATH, n);
+        d.setDirty();
+    }
+
     /** Debt settled from money that is already the government's (no money moves). */
     public static long settleDebt(MinecraftServer server, UUID player, long amount) {
         PPData d = PPData.get(server);
         PlayerRecord r = d.player(player);
         long n = Math.min(r.debt, Math.max(0, amount));
         r.debt -= n;
+        r.vanishDebt = Math.min(r.vanishDebt, r.debt);
         d.setDirty();
         return n;
     }
@@ -140,7 +205,7 @@ public final class Treasury {
         long banks = Economies.get().totalBanks(server);
         long debt = 0;
         for (PlayerRecord r : d.players.values()) debt += r.debt;
-        long coins = d.issued - d.treasury - banks;
+        long coins = d.issued - removed(server) - d.treasury - banks;
         return new long[]{d.treasury, banks, coins, debt};
     }
 

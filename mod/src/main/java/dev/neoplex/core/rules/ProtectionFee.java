@@ -48,32 +48,33 @@ public final class ProtectionFee {
             r.feeDay = today;
             d.setDirty();
             boolean paid;
-            if (p != null) paid = Payments.tryCharge(server, p, fee, Treasury.FEES);
+            if (p != null) paid = Payments.tryCharge(server, p, fee, Treasury.PROTECTION);
             else if (Economies.get().bank(e.getKey()) >= fee) {
                 Economies.get().withdrawBank(e.getKey(), fee);
-                Treasury.receive(server, Treasury.FEES, fee);
+                Treasury.receive(server, Treasury.PROTECTION, fee);
                 paid = true;
             } else paid = false;
             if (!paid && r.diedSinceFee) { // a death left them short: this one fee becomes debt instead of costing protection
                 r.diedSinceFee = false;
                 r.debt += fee;
+                r.vanishDebt += fee;
                 d.setDirty();
-                Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the protection fee after a death; " + fee + " added to debt");
-                if (p != null) p.sendSystemMessage(Theme.msg("You couldn't pay today's protection fee of " + Economies.fmt(fee)
-                        + " after your death, so it was added to your debt. Next time you can't pay, you become a Rogue."));
+                Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the insurance after a death; " + fee + " added to debt");
+                if (p != null) p.sendSystemMessage(Theme.msg("You couldn't pay today's insurance of " + Economies.fmt(fee)
+                        + " after your death, so it was added to your debt. Next time you can't pay, you become a Drifter."));
                 continue;
             }
             if (paid) r.diedSinceFee = false;
             if (!paid) {
                 StatusService.forceSet(server, e.getKey(), Status.PLUNDERER);
-                Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the protection fee and became a Rogue");
-                if (p != null) p.sendSystemMessage(Theme.msg("You couldn't pay today's protection fee of " + Economies.fmt(fee) + ", so you are now a Rogue."));
+                Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the insurance and became a Drifter");
+                if (p != null) p.sendSystemMessage(Theme.msg("You couldn't pay today's insurance of " + Economies.fmt(fee) + ", so you are now a Drifter."));
                 continue;
             }
             if (p != null) {
-                long left = Economies.get().bank(e.getKey()) + Economies.get().carried(p);
-                p.sendSystemMessage(Theme.msg("Protection fee: " + Economies.fmt(fee) + " for today."
-                        + (left < fee ? " You can't afford tomorrow's fee yet. If you can't pay it, you become a Rogue." : "")));
+                long left = Economies.get().bank(e.getKey());
+                p.sendSystemMessage(Theme.msg("Insurance: " + Economies.fmt(fee) + " for today, paid from your bank."
+                        + (left < fee ? " Your bank can't cover tomorrow's insurance yet: deposit coins at a bank, or you become a Drifter." : "")));
             }
         }
     }

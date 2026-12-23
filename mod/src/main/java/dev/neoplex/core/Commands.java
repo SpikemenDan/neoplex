@@ -51,7 +51,9 @@ public final class Commands {
                 .then(literal("status")
                         .then(literal("protected").executes(c -> requestStatus(c, Status.PROTECTED)))
                         .then(literal("rogue").executes(c -> requestStatus(c, Status.PLUNDERER)))
-                        .then(literal("plunderer").executes(c -> requestStatus(c, Status.PLUNDERER))))
+                        .then(literal("plunderer").executes(c -> requestStatus(c, Status.PLUNDERER)))
+                        .then(literal("settler").executes(c -> requestStatus(c, Status.PROTECTED)))
+                        .then(literal("drifter").executes(c -> requestStatus(c, Status.PLUNDERER))))
                 .then(literal("debt").then(literal("pay")
                         .then(argument("amount", LongArgumentType.longArg(1)).executes(Commands::payDebt)))));
 
@@ -73,6 +75,7 @@ public final class Commands {
         MarketCommands.register(d, e.getBuildContext());
         GovCommands.register(d);
         ConfigCommands.register(d);
+        ShipCommands.register(d);
 
         d.register(literal("economy").executes(c -> {
             dev.neoplex.core.market.EconomyMenu.open(c.getSource().getPlayerOrException());
@@ -130,9 +133,6 @@ public final class Commands {
                             return say(c, dev.neoplex.core.gov.Law.revoke(c.getSource().getServer(), c.getSource().getTextName(), g.getId(), g.getName()));
                         }))));
 
-        d.register(literal("impound").executes(c -> say(c, "Impounded ships are locked until their owner pays " + Economies.fmt(Config.IMPOUND_FEE.get()) + " with /impound pay."))
-                .then(literal("pay").executes(c -> say(c, dev.neoplex.core.gov.Law.pay(c.getSource().getPlayerOrException())))));
-
         d.register(literal("bounty").executes(c -> {
             c.getSource().sendSystemMessage(BountyService.describe(c.getSource().getServer()));
             return 1;
@@ -171,7 +171,9 @@ public final class Commands {
                 .then(literal("setstatus").then(argument("player", EntityArgument.player())
                         .then(literal("protected").executes(c -> forceStatus(c, Status.PROTECTED)))
                         .then(literal("rogue").executes(c -> forceStatus(c, Status.PLUNDERER)))
-                        .then(literal("plunderer").executes(c -> forceStatus(c, Status.PLUNDERER)))))
+                        .then(literal("plunderer").executes(c -> forceStatus(c, Status.PLUNDERER)))
+                        .then(literal("settler").executes(c -> forceStatus(c, Status.PROTECTED)))
+                        .then(literal("drifter").executes(c -> forceStatus(c, Status.PLUNDERER)))))
                 .then(literal("warrant").then(argument("player", EntityArgument.player())
                         .then(literal("land").then(argument("chunks", IntegerArgumentType.integer(0)).executes(Commands::grantLandWarrant)))
                         .then(argument("dimension", DimensionArgument.dimension())
@@ -217,7 +219,7 @@ public final class Commands {
                         })))
                 .then(literal("landfee").then(literal("bill").executes(c -> {
                     long t = dev.neoplex.core.land.PlundererLand.bill(c.getSource().getServer());
-                    c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Billed Rogue land fees: " + Economies.fmt(t) + "."), true);
+                    c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Billed Drifter land fees: " + Economies.fmt(t) + "."), true);
                     return 1;
                 })))
                 .then(literal("selftest").then(literal("credit").executes(c -> {
@@ -263,7 +265,7 @@ public final class Commands {
         sb.append("\nBank: ").append(Economies.fmt(eco.bank(p.getUUID())))
           .append("  Carried: ").append(Economies.fmt(eco.carried(p)))
           .append("  Debt: ").append(Economies.fmt(r.debt));
-        sb.append("\nZone: ").append(ZoneService.inSafeZone(p) ? "safe" : "Rogue Zone");
+        sb.append("\nZone: ").append(ZoneService.inSafeZone(p) ? "safe" : "Rogue Lands");
         src.sendSystemMessage(dev.neoplex.core.Theme.msg(sb.toString()));
         return 1;
     }
@@ -289,6 +291,7 @@ public final class Commands {
             return 0;
         }
         r.debt -= amount;
+        dev.neoplex.core.economy.Treasury.vanishRepaid(server, r, amount);
         d.setDirty();
         c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Paid " + Economies.fmt(amount) + ". Debt left: " + Economies.fmt(r.debt) + "."));
         return 1;
@@ -306,7 +309,7 @@ public final class Commands {
         }
         LandRules.Verdict verdict = LandRules.check(server, p.getUUID(), level, cp.x, cp.z);
         if (verdict == LandRules.Verdict.NEEDS_LAND_WARRANT) {
-            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Rogues need a land warrant from the government to buy land. With one, this chunk would cost "
+            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Drifters need a land warrant from the government to buy land. With one, this chunk would cost "
                     + Economies.fmt(LandRules.price(server, p.getUUID(), level, cp.x, cp.z)) + " plus " + Economies.fmt(LandRules.plundererFee(server)) + " a day."));
             return 0;
         }
@@ -316,7 +319,7 @@ public final class Commands {
         }
         long price = LandRules.price(server, p.getUUID(), level, cp.x, cp.z);
         String extra = StatusService.status(server, p.getUUID()) == Status.PLUNDERER
-                ? " Rogue land also costs " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk." : "";
+                ? " Drifter land also costs " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk." : "";
         c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("This chunk costs " + Economies.fmt(price) + " for you." + extra));
         return 1;
     }
@@ -328,7 +331,7 @@ public final class Commands {
         return 1;
     }
 
-    private static int grantWarrant(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+    static int grantWarrant(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         String dim = DimensionArgument.getDimension(c, "dimension").dimension().location().toString();
         int chunks = IntegerArgumentType.getInteger(c, "chunks");
@@ -346,9 +349,9 @@ public final class Commands {
         d.warrants.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(LandRules.LAND_WARRANT, chunks);
         d.setDirty();
         dev.neoplex.core.market.Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " gave " + p.getGameProfile().getName() + " a land warrant for " + chunks + " chunks");
-        p.sendSystemMessage(dev.neoplex.core.Theme.msg("You have a land warrant: you may buy " + chunks + " chunk(s) as a Rogue. Rogue land costs "
+        p.sendSystemMessage(dev.neoplex.core.Theme.msg("You have a land warrant: you may buy " + chunks + " chunk(s) as a Drifter. Drifter land costs "
                 + Economies.fmt(LandRules.plundererFee(c.getSource().getServer())) + " a day per chunk."));
-        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Land warrant: " + p.getGameProfile().getName() + " may buy " + chunks + " chunks as a Rogue."), true);
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Land warrant: " + p.getGameProfile().getName() + " may buy " + chunks + " chunks as a Drifter."), true);
         return 1;
     }
 
@@ -357,6 +360,7 @@ public final class Commands {
         long amount = LongArgumentType.getLong(c, "amount");
         PPData d = PPData.get(c.getSource().getServer());
         d.player(p.getUUID()).debt = amount;
+        d.player(p.getUUID()).vanishDebt = Math.min(d.player(p.getUUID()).vanishDebt, amount);
         d.setDirty();
         c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg(p.getGameProfile().getName() + "'s debt set to " + Economies.fmt(amount) + "."), true);
         return 1;

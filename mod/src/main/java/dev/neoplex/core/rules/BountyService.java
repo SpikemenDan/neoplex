@@ -42,7 +42,7 @@ public final class BountyService {
         d.setDirty();
         if (d.bountyTicksLeft <= 0) {
             long reward = Config.BOUNTY_SURVIVAL_REWARD.get();
-            dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.BOUNTY, target.getUUID(), reward);
+            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.BOUNTY, target.getUUID(), reward); // the Mainland nobles pay: new money
             broadcast(server, target.getGameProfile().getName() + " survived the bounty and earns " + Economies.fmt(reward) + ".");
             d.bountyTarget = null;
         }
@@ -103,7 +103,7 @@ public final class BountyService {
         if (!victim.getUUID().equals(d.bountyTarget) || killer == null) return;
         if (Opac.sameParty(server, killer, victim.getUUID())) return; // teammates can't claim; bounty stays up
         long reward = Config.BOUNTY_KILL_REWARD.get();
-        dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, reward);
+        dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, reward);
         ServerPlayer k = server.getPlayerList().getPlayer(killer);
         String name = k != null ? k.getGameProfile().getName() : "Someone";
         broadcast(server, name + " claimed the bounty on " + victim.getGameProfile().getName() + " for " + Economies.fmt(reward) + ".");

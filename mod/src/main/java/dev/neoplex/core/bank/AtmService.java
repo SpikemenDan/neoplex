@@ -205,7 +205,7 @@ public final class AtmService {
         n = Math.min(n, have);
         long amount = (long) value * n;
         long fee = feeOn(c, amount);
-        if (Economies.get().bank(p.getUUID()) < amount + fee) return "Not enough money in your account (" + Economies.fmt(amount + fee) + " with the fee).";
+        if (Economies.get().bank(p.getUUID()) < amount + fee) return "Not enough money in your account (" + Economies.fmt(amount + fee) + " with the fees).";
         int left = n;
         for (int i = 0; i < h.getSlots() && left > 0; i++) {
             if (!h.getStackInSlot(i).is(item)) continue;
@@ -219,7 +219,8 @@ public final class AtmService {
         String coinName = stack.getHoverName().getString();
         if (!p.getInventory().add(stack)) p.drop(stack, false);
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " withdrew " + amount + " at " + c.drawer() + " fee " + fee);
-        return "Withdrew " + got + " x " + coinName + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")." : ".");
+        return "Withdrew " + got + " x " + coinName + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")" : "")
+                + ".";
     }
 
     // ---- Robbery ----

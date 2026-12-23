@@ -12,6 +12,7 @@ public final class PlayerRecord {
     public boolean cashFirst;         // pay with carried coins before the bank (player preference, set at a bank)
     public boolean debtRevocation;    // the queued switch to Plunderer is because of death debt (cancelled once it's paid)
     public long debt;                 // spurs owed to the government
+    public long vanishDebt;           // part of debt from death costs or insurance: it disappears when repaid
     public long ledgerBalance;        // bank balance when the built-in ledger backend is used
     public ListTag keptInventory;     // Protected death: items held until respawn (null = none)
     public int keptXp = -1;           // Protected death: total XP held until respawn
@@ -26,6 +27,16 @@ public final class PlayerRecord {
     public int keptLevel = -1;        // Protected death: XP level held until respawn
     public float keptProgress;        // Protected death: XP bar progress held until respawn
     public long feeDay = -1;          // epoch day the protection fee was last charged
+    public final java.util.TreeMap<Long, Integer> activeMinutes = new java.util.TreeMap<>(); // epoch day -> active (not AFK) minutes, last 8 days
+    public long lastCarried;          // coins carried when last seen (for the price level's average balance)
+
+    public int activeToday(long today) { return activeMinutes.getOrDefault(today, 0); }
+
+    public int activeLastDays(long today, int days) {
+        int sum = 0;
+        for (var e : activeMinutes.entrySet()) if (e.getKey() > today - days) sum += e.getValue();
+        return sum;
+    }
 
     public PlayerRecord(Status status) {
         this.status = status;
@@ -46,6 +57,7 @@ public final class PlayerRecord {
         t.putFloat("keptProgress", keptProgress);
         t.putLong("feeDay", feeDay);
         t.putLong("debt", debt);
+        t.putLong("vanishDebt", vanishDebt);
         t.putLong("ledger", ledgerBalance);
         if (keptInventory != null) t.put("keptInv", keptInventory);
         t.putInt("keptXp", keptXp);
@@ -55,6 +67,10 @@ public final class PlayerRecord {
         t.putLong("workDay", workDay);
         t.putInt("workMinutes", workMinutes);
         t.putInt("paidHours", paidHours);
+        CompoundTag act = new CompoundTag();
+        activeMinutes.forEach((d, m) -> act.putInt(Long.toString(d), m));
+        t.put("active", act);
+        t.putLong("lastCarried", lastCarried);
         return t;
     }
 
@@ -72,6 +88,7 @@ public final class PlayerRecord {
         r.keptProgress = t.getFloat("keptProgress");
         r.feeDay = t.contains("feeDay") ? t.getLong("feeDay") : -1;
         r.debt = t.getLong("debt");
+        r.vanishDebt = Math.min(r.debt, t.getLong("vanishDebt"));
         r.ledgerBalance = t.getLong("ledger");
         if (t.contains("keptInv", Tag.TAG_LIST)) r.keptInventory = t.getList("keptInv", Tag.TAG_COMPOUND);
         r.keptXp = t.contains("keptXp") ? t.getInt("keptXp") : -1;
@@ -81,6 +98,9 @@ public final class PlayerRecord {
         r.workDay = t.contains("workDay") ? t.getLong("workDay") : -1;
         r.workMinutes = t.getInt("workMinutes");
         r.paidHours = t.getInt("paidHours");
+        CompoundTag act = t.getCompound("active");
+        for (String k : act.getAllKeys()) { try { r.activeMinutes.put(Long.parseLong(k), act.getInt(k)); } catch (NumberFormatException ignored) {} }
+        r.lastCarried = t.getLong("lastCarried");
         return r;
     }
 }

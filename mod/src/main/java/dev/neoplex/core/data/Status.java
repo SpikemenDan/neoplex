@@ -12,6 +12,6 @@ public enum Status {
     }
 
     public String pretty() {
-        return this == PROTECTED ? "Protected" : "Rogue";
+        return this == PROTECTED ? "Settler" : "Drifter";
     }
 }

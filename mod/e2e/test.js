@@ -48,6 +48,9 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   await sleep(1500);
   cmd('gamerule doImmediateRespawn false');
   cmd('tp Alice 8 -60 8'); cmd('tp Bob 9 -60 8');
+  cmd('ppadmin config set activeMinHours 0'); await sleep(1500); // bots haven't played 3 hours this week
+  cmd('ppadmin config set salesLimitPerHour 1000000'); await sleep(1500);
+  cmd('ppadmin config set salesLimitMax 1000000'); await sleep(2500);
   cmd('ppadmin pay Alice 1000'); cmd('ppadmin pay Bob 100');
   await sleep(1000);
 
@@ -90,7 +93,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('tp Alice 200 -60 200'); cmd('tp Bob 201 -60 200');
   await sleep(7000);
   m = await run(A, '/pp', /Zone:/);
-  check('wilderness is a plunder zone', m && /Zone: Rogue Zone/.test(m), m);
+  check('wilderness is a plunder zone', m && /Zone: Rogue Lands/.test(m), m);
   hp = A.health;
   B.attack(A.entity); await sleep(800);
   check('PvP damage in plunder zone', A.health < hp, `health ${hp} -> ${A.health}`);
@@ -109,8 +112,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
 
   // Status switch with fee and delay
   await sleep(16000); // let Bob's combat tag expire
-  m = await run(B, '/pp status protected', /Protection costs|become|now/);
-  check('fee refused when too poor', m && /don't have enough/.test(m), m);
+  m = await run(B, '/pp status protected', /Insurance costs|become|now/);
+  check('fee refused when too poor', m && /have enough/.test(m), m);
   cmd('ppadmin pay Bob 1000'); await sleep(500);
   m = await run(B, '/pp status protected', /become|now/);
   check('switch queued for 24 hours, joining fee is 7 days of the daily fee', m && /in 24 hours/.test(m) && /Paid 252/.test(m), m);
@@ -122,8 +125,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('clear Bob'); cmd('give Bob minecraft:diamond 5'); await sleep(800);
   B.chatLog.length = 0;
   cmd('kill Bob');
-  m = await said(B, /Death cost/);
-  check('death costs 10% of what you carry', m && /Death cost: \d+ Plex \(10% of what you carried\)/.test(m), m);
+  m = await said(B, /Recovery fee/);
+  check('death costs 10% of what you carry', m && /Recovery fee: \d+ Plex \(10% of what you carried\)/.test(m), m);
   await sleep(1000); B.respawn(); await sleep(2500);
   const dia = B.inventory.items().filter(i => i.name === 'diamond').reduce((s, i) => s + i.count, 0);
   check('Protected keeps items on death', dia === 5, `diamonds=${dia}`);
@@ -153,7 +156,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   if (win) {
     const label = i => { const it = win.slots[i]; return it ? JSON.stringify(it.customName || it.nbt || it.components || it.name) : ''; };
     check('menu shows debt', /Debt: 100/.test(label(3)), label(3));
-    check('menu shows credit left', /Credit left: 924/.test(label(5)), label(5));
+    check('menu says cards spend only what is in the bank (no credit)', /spend what/.test(label(5)), label(5));
     check('menu shows the payment order', /Pay with: bank first/.test(label(19)), label(19));
     B.chatLog.length = 0;
     await B.clickWindow(19, 0, 0);
@@ -255,6 +258,29 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
   const auditOut = log.slice(n0, n0 + 4).join(' | ');
   check('audit catches stock put on a shelf outside the market (beef +4), ignores crafted food, and iron matches', /minecraft:beef: \+4/.test(auditOut) && !/bread/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
+  // Shipping to the Mainland: daily shipment, a player's dock at a trade port, commission
+  cmd('item replace block 303 -61 301 container.5 with minecraft:iron_ingot 60'); await sleep(500);
+  n0 = log.length; cmd('ppadmin shipday'); await sleep(1000);
+  check('the daily shipment is set from market stock', log.slice(n0).some(l => /set a new shipment of [1-9]/.test(l)), log.slice(n0).join(' | '));
+  m = await run(B, '/ship', /shipment/);
+  check('/ship shows today\'s shipment', m && /Iron_ingot|iron_ingot/.test(m), m);
+  cmd('tp Bob 9000 -60 300'); await sleep(3000);
+  B.chatLog.length = 0; n0 = log.length; cmd('execute as Bob at Bob run ppadmin port add farport 16'); await sleep(800);
+  check('an admin marks a trade port, farther ports pay more', B.chatLog.concat(log.slice(n0)).some(l => /Trade port farport set here .*pays 11/.test(l)), B.chatLog.concat(log.slice(n0)).join(' | '));
+  cmd('setblock 9002 -60 300 minecraft:barrel'); await sleep(300);
+  n0 = log.length; cmd('gov dock add Bob 9002 -60 300'); await sleep(600);
+  check('the government gives a player a dock at the port', log.slice(n0).some(l => /Bob now has a dock at farport/.test(l)), log.slice(n0).join(' | '));
+  // Players haul the goods themselves (here: taken off the market shelf and unloaded into the dock)
+  cmd('item replace block 303 -61 301 container.5 with minecraft:iron_ingot 54');
+  cmd('item replace block 9002 -60 300 container.0 with minecraft:iron_ingot 6'); cmd('item replace block 9002 -60 300 container.1 with minecraft:dirt 5'); await sleep(500);
+  B.chatLog.length = 0; cmd('ppadmin shipdocks');
+  m = await said(B, /Your dock at farport shipped/, 4000);
+  check('goods unloaded at a dock ship: the dock owner gets the commission, the government the rest', m && /shipped 6 Iron Ingot/.test(m) && /commission \(11%\): \d/.test(m) && /government earned \d/.test(m), B.chatLog.join(' | '));
+  n0 = log.length; cmd('data get block 9002 -60 300 Items'); await sleep(500);
+  check('goods not on the shipment stay in the dock', log.slice(n0).some(l => /dirt/.test(l) && !/iron_ingot/.test(l)), log.slice(n0).join(' | '));
+  cmd('tp Bob 300 -60 300'); await sleep(3000);
+  n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+  check('money still adds up after shipping', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   cmd('clear Bob');
 
   // Bounty
@@ -267,26 +293,26 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     if (bal > 0) { cmd(`ppadmin debt Alice ${bal}`); await sleep(300); await run(A, `/pp debt pay ${bal}`, /Paid|don't/); } } // empty the bank
   A.chatLog.length = 0;
   cmd('kill Alice');
-  m = await said(A, /Death cost/);
+  m = await said(A, /Recovery fee/);
   check('dying into debt no longer starts a countdown to Rogue', m && !/within 24 hours/.test(m), m);
   await sleep(1000); A.respawn(); await sleep(2000);
   const em = A.inventory.items().filter(i => i.name === 'emerald').reduce((s, i) => s + i.count, 0);
   check('items kept on that death', em === 3, `emeralds=${em}`);
   m = await run(A, '/pp', /Alice:/);
-  check('still plainly Protected after a death into debt', m && /Alice: Protected\n/.test(m), m);
+  check('still plainly Protected after a death into debt', m && /Alice: Settler\n/.test(m), m);
   A.chatLog.length = 0;
   cmd('gov fine Alice 3000 test fine');
   m = await said(A, /Pay off your debt within/, 5000);
   check('an unpaid court fine starts the 24h countdown', m && /within 24 hours/.test(m), A.chatLog.join(' | '));
   m = await run(A, '/pp', /Alice:/);
-  check('status shows pending loss of protection', m && /Alice: Protected \(becoming Rogue in 23h/.test(m), m);
+  check('status shows pending loss of protection', m && /Alice: Settler \(becoming Drifter in 23h/.test(m), m);
   m = await run(A, '/pp status protected', /debt|already|switch/i);
   check('cannot cancel the countdown with /pp status', m && /over debt/.test(m), m);
   A.chatLog.length = 0;
   cmd('ppadmin pay Alice 5000'); // government pay goes to debt first
-  check('paying the debt keeps protection', !!(await said(A, /Debt paid\. You stay Protected/, 5000)), A.chatLog.join(' | '));
+  check('paying the debt keeps protection', !!(await said(A, /Debt paid\. You stay insured/, 5000)), A.chatLog.join(' | '));
   m = await run(A, '/pp', /Alice:/);
-  check('status back to plain Protected', m && /Alice: Protected\n/.test(m), m);
+  check('status back to plain Protected', m && /Alice: Settler\n/.test(m), m);
   cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   cmd('tp Alice 400 -60 400'); cmd('tp Bob 401 -60 400');
   cmd('effect give Bob minecraft:strength 120 20');
@@ -380,7 +406,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('ppadmin setstatus Bob plunderer'); await sleep(300);
   let g0 = log.length;
   cmd('ppadmin role set economist Bob'); await sleep(800);
-  check("Plunderers can't hold a role", log.slice(g0).some(l => /Bob isn't Protected/.test(l)), log.slice(g0).join(' | '));
+  check('Drifters can hold a role too', log.slice(g0).some(l => /Bob is now Economist|Bob.*Economist/.test(l)) && !log.slice(g0).some(l => /isn't Protected|isn't a Settler/.test(l)), log.slice(g0).join(' | '));
+  cmd('ppadmin role clear Bob'); await sleep(300);
   A.chatLog.length = 0;
   cmd('ppadmin role set economist Alice');
   check('admin assigns an election winner', !!(await said(A, /Government · Alice is now Economist/)), A.chatLog.join(' | '));
@@ -397,7 +424,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   m = await run(A, '/handle vote 1 yes', /Voted|vote/);
   check('Protected players vote', m && /Voted yes on #1\. Now 1 yes, 0 no \(3 votes needed\)/.test(m), m);
   m = await run(B, '/handle vote 1 yes', /vote/);
-  check("Plunderers can't vote", m && /Only Protected players can vote/.test(m), m);
+  check('Drifters vote too', m && /Voted yes on #1\. Now 2 yes/.test(m), m);
   m = await run(B, '/handle propose trainFare 1', /Unknown|incorrect|permission/i);
   check('only the Economist can propose', !!m, m);
   B.chatLog.length = 0;
@@ -414,16 +441,15 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('setblock 10 -61 10 minecraft:farmland'); cmd('setblock 10 -60 10 minecraft:wheat[age=7]'); await sleep(300);
   cmd('setblock 10 -60 10 minecraft:air destroy'); await sleep(500);
   m = await run(A, '/gov tax', /Farm tax/);
-  check('harvested crops on a claim are taxed', m && !/today: 0\.00 /.test(m), m);
+  check('/gov tax shows the goods taken from your land', m && /taken from your land today: \d+ item/.test(m), m);
   A.chat('/handle propose taxMobs 1.0'); await sleep(500);
   cmd('ppadmin handle 2 true'); await sleep(500);
   for (let i = 0; i < 6; i++) cmd('summon minecraft:cow 12 -60 12');
   await sleep(500); cmd('kill @e[type=minecraft:cow]'); await sleep(1000);
   cmd('summon minecraft:cow 200 -60 200'); await sleep(300); cmd('kill @e[type=minecraft:cow]'); await sleep(500);
-  A.chatLog.length = 0;
-  cmd('ppadmin tax bill');
-  m = await said(A, /Farm tax for yesterday: \d/);
-  check('daily tax bill charges the claim owner', !!m, A.chatLog.join(' | '));
+  m = await run(A, '/gov tax', /Farm tax/);
+  const cowTax = m && /today: (\d+) item/.exec(m);
+  check('mob drops on a claim are taxed in goods too', cowTax && +cowTax[1] >= 3, m);
 
   // Per-item targets (proposal #3; gunpowder starts at a target supply of 20,000)
   A.chatLog.length = 0;
@@ -443,14 +469,14 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('gov service add line train 8 -61 0 12 -57 5');
   cmd('tp Bob 6 -60 6'); await sleep(2000);
   B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
-  m = await said(B, /Entry fee for gate|You need/, 4000);
-  check('Plunderers pay to enter a service area', m && /Entry fee for gate: 32/.test(m), B.chatLog.join(' | '));
+  m = await said(B, /entry to gate|You need/, 4000);
+  check('Plunderers pay to enter a service area', m && /not insured, so entry to gate costs 32/.test(m), B.chatLog.join(' | '));
   A.chatLog.length = 0; cmd('tp Alice 2 -60 14'); await sleep(2000);
   check('Protected enter for free', !A.chatLog.some(x => /gate/.test(x)), A.chatLog.join(' | '));
   cmd('gov service rule gate plunderer banned');
   cmd('tp Bob 6 -60 6'); await sleep(2000);
   B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
-  m = await said(B, /aren't allowed/, 4000);
+  m = await said(B, /Only insured players/, 4000);
   await sleep(500);
   const bp = B.entity.position;
   check('banned Plunderers are pushed back out', !!m && !(bp.x < 4 && bp.z >= 12), `${m} at ${bp.x.toFixed(1)},${bp.z.toFixed(1)}`);
@@ -458,8 +484,8 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('summon minecraft:minecart 10 -60 2'); cmd('tp Bob 10 -60 2'); await sleep(500);
   B.chatLog.length = 0;
   cmd('ride Bob mount @e[type=minecraft:minecart,limit=1,sort=nearest]');
-  m = await said(B, /Train fare|fare/, 4000);
-  check('Plunderers pay the train fare (set by the vote)', m && /Train fare at line: 20/.test(m), B.chatLog.join(' | '));
+  m = await said(B, /train fare|fare/, 4000);
+  check('Plunderers pay the train fare (set by the vote)', m && /train fare at line is 20/.test(m), B.chatLog.join(' | '));
   cmd('kill @e[type=minecraft:minecart]');
   g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
   check('money still conserved after taxes and fees', log.slice(g0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(g0).join(' | '));
@@ -578,13 +604,13 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   cmd('ppadmin setstatus Alice plunderer'); await sleep(800);
   check('a Protected player who turns Plunderer keeps their land and is told the fee', A.chatLog.some(x => /stay safe.*a day per chunk/.test(x)), A.chatLog.slice(-4).join(' | '));
   cmd('ppadmin landfee bill'); await sleep(800);
-  check('Plunderer land pays the daily fee', B.chatLog.some(x => /Rogue land fee for 1 chunk\(s\)/.test(x)), B.chatLog.slice(-4).join(' | '));
-  check('converted land pays the fee too', A.chatLog.some(x => /Rogue land fee for \d+ chunk\(s\)/.test(x)), A.chatLog.slice(-4).join(' | '));
+  check('Plunderer land pays the daily fee', B.chatLog.some(x => /Drifter land fee for 1 chunk\(s\)/.test(x)), B.chatLog.slice(-4).join(' | '));
+  check('converted land pays the fee too', A.chatLog.some(x => /Drifter land fee for \d+ chunk\(s\)/.test(x)), A.chatLog.slice(-4).join(' | '));
   cmd('ppadmin debt Bob 5000'); B.chatLog.length = 0; await sleep(300);
   cmd('ppadmin landfee bill'); await sleep(800);
   check('debt over the limit makes the government take back a chunk', B.chatLog.some(x => /took back chunk/.test(x)), B.chatLog.slice(-4).join(' | '));
   m = await run(B, '/pp', /Zone:/);
-  check('the repossessed chunk is no longer safe', m && /Zone: Rogue Zone/.test(m), m);
+  check('the repossessed chunk is no longer safe', m && /Zone: Rogue Lands/.test(m), m);
 
   // Rogue kills a Protected player: the victim pays 10% of what they carry, the Rogue gets it
   cmd('ppadmin setstatus Alice protected'); cmd('ppadmin setstatus Bob rogue'); cmd('ppadmin pay Alice 500');
@@ -593,9 +619,9 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   await sleep(7000); A.chatLog.length = 0; B.chatLog.length = 0;
   B.attack(A.entity); await sleep(600);
   cmd('kill Alice');
-  m = await said(A, /Rogue killed you|Death penalty/);
-  check('a Rogue kill costs the victim 10% of what they carried', m && /A Rogue killed you\. Death cost: \d+/.test(m), m);
-  const took = m && /Death cost: ([\d,]+)/.exec(m);
+  m = await said(A, /Drifter killed you|Recovery fee/);
+  check('a Rogue kill costs the victim 10% of what they carried', m && /A Drifter killed you and grabbed part of the fee\..*Recovery fee: \d+/.test(m), m);
+  const took = m && /Recovery fee: ([\d,]+)/.exec(m);
   const half = took ? Math.round(parseInt(took[1].replace(/,/g, '')) / 2) : -1;
   check('the Rogue gets half, the government the other half', B.chatLog.some(x => new RegExp('You robbed Alice of ' + half + ' ').test(x)), B.chatLog.slice(-3).join(' | ') + ' expected ' + half);
   A.respawn && A.respawn(); await sleep(1500);
@@ -609,7 +635,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   A.on('title', (t) => titles.push(typeof t === 'string' ? t : JSON.stringify(t)));
   cmd('tp Alice 440 -60 408'); await sleep(1500);
   cmd('tp Alice 408 -60 408'); await sleep(1500);
-  check('walking into wild land shows Rogue Zone', titles.some(t => /Rogue Zone/.test(t)), titles.join(' | '));
+  check('walking into wild land shows Rogue Zone', titles.some(t => /Rogue Lands/.test(t)), titles.join(' | '));
   check("walking into a named land shows its name", titles.some(t => /Alice Town/.test(t)), titles.join(' | '));
 
   // No food from villagers: new trades and trades a villager already had
@@ -672,14 +698,14 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   // 0.11.0: settings in game, custom roles, standard charges, Plex
   { let c0 = log.length; cmd('ppadmin config set protectionDailyFee 40'); await sleep(2500); // let the config file save and reload settle
     check('/ppadmin config set changes a setting', log.slice(c0).some(l => /protectionDailyFee changed from 36 to 40/.test(l)), log.slice(c0).join(' | '));
-    c0 = log.length; cmd('ppadmin config set offenses Theft=100|return it;Spam=5'); await sleep(500);
-    check('/ppadmin config set takes lists with ;', log.slice(c0).some(l => /offenses changed .* to Theft=100\|return it; Spam=5/.test(l)), log.slice(c0).join(' | '));
+    c0 = log.length; cmd('ppadmin config set atmFeeSteps 0;5;10'); await sleep(1500);
+    check('/ppadmin config set takes lists with ;', log.slice(c0).some(l => /atmFeeSteps changed .* to 0; 5; 10/.test(l)), log.slice(c0).join(' | '));
     c0 = log.length; cmd('ppadmin config set protectionDailyFee banana'); await sleep(500);
     check('/ppadmin config refuses a bad value', log.slice(c0).some(l => /needs a number/.test(l)), log.slice(c0).join(' | '));
     cmd('ppadmin config set protectionDailyFee 36');
-    c0 = log.length; cmd('gov charge Bob Spam'); await sleep(500); cmd('gov charge Bob Spam'); await sleep(500);
+    c0 = log.length; cmd('gov fine Bob 5 Spam in chat'); await sleep(500);
     const ch = log.slice(c0).join(' | ');
-    check('/gov charge uses the standard fine and doubles it for a repeat', /Fined Bob 5 Plex/.test(ch) && /Fined Bob 10 Plex/.test(ch), ch);
+    check('a justice fines any amount with a reason (no fixed fine list)', /Fined Bob 5 Plex/.test(ch), ch);
     cmd('ppadmin debt Bob 0');
     c0 = log.length; cmd('ppadmin role create deputy 2 10 20 enforce+hire Deputy Sheriff'); await sleep(500);
     check('an admin can create a custom role', log.slice(c0).some(l => /Created Deputy Sheriff/.test(l)), log.slice(c0).join(' | '));
@@ -702,7 +728,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
     cmd('give Alice minecraft:diamond 50'); await sleep(800);
     if (!A.entity || A.health <= 0) { A.respawn(); await sleep(1500); }
     A.chatLog.length = 0; cmd('kill Alice');
-    m = await said(A, /Death cost/);
+    m = await said(A, /Recovery fee/);
     await sleep(800); A.respawn && A.respawn(); await sleep(2000);
     const left = await bankOf(A);
     check('a death leaves one day of protection fee in the bank and puts the rest in debt', left === 36 && /added to your debt/.test(m || ''), `bank ${left}: ${m}`);

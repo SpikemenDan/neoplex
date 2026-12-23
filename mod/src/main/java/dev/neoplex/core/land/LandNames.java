@@ -20,7 +20,7 @@ import java.util.UUID;
 
 /**
  * Names of lands and a title when a player walks into a different one. A "land" is one owner's claims that share a
- * name (an Open Parties and Claims sub-config). Wilderness is always just "Rogue Zone", so strongholds, buffers and
+ * name (an Open Parties and Claims sub-config). Wilderness is always just "Rogue Lands", so strongholds, buffers and
  * decoy chunks look exactly like any other wild chunk.
  */
 public final class LandNames {
@@ -35,7 +35,7 @@ public final class LandNames {
         if (key.equals(was)) return;
         Component title, subtitle;
         if (claim == null) {
-            title = Component.literal("Rogue Zone").withStyle(ChatFormatting.RED);
+            title = Component.literal("Rogue Lands").withStyle(ChatFormatting.RED);
             subtitle = Component.literal("Unclaimed").withStyle(ChatFormatting.GRAY).append(Component.literal(" · ").withStyle(dev.neoplex.core.Theme.ACCENT)).append(Component.literal("anything goes").withStyle(ChatFormatting.GRAY));
         } else {
             title = Component.literal(name(p.getServer(), claim)).withStyle(ChatFormatting.WHITE);

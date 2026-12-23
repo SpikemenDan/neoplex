@@ -18,7 +18,7 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<String> CURRENCY_NAME;
 
     // Bank and credit
-    public static final ModConfigSpec.LongValue CREDIT_LIMIT;
+    public static final ModConfigSpec.LongValue CREDIT_LIMIT, LAND_REPOSSESS_DEBT;
     public static final ModConfigSpec.DoubleValue INTEREST_PERCENT_PER_DAY;
     public static final ModConfigSpec.BooleanValue AUTO_REPAY_FROM_BANK;
     public static final ModConfigSpec.IntValue TERMINAL_RANGE;
@@ -65,7 +65,6 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue LAND_TITLES;
     public static final ModConfigSpec.BooleanValue NO_FOOD_TRADES;
     public static final ModConfigSpec.BooleanValue ROGUE_SHIPS_UNPROTECTED;
-    public static final ModConfigSpec.LongValue IMPOUND_FEE;
     public static final ModConfigSpec.IntValue WARRANT_DEFAULT_HOURS;
     public static final ModConfigSpec.IntValue WARRANT_MAX_HOURS;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
@@ -158,15 +157,21 @@ public final class Config {
     public static final ModConfigSpec.LongValue GOV_PAY_DAILY_LIMIT;
     public static final ModConfigSpec.IntValue BOUNTIES_PER_DAY;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ATM_FEE_STEPS;
-    public static final ModConfigSpec.IntValue IMPOUND_UNLOCK_MINUTES;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> OFFENSES;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDLE_LOCKED;
     public static final ModConfigSpec.BooleanValue CLAIM_ONLY_WHERE_STANDING;
     public static final ModConfigSpec.IntValue DECOY_GROUP_SIZE;
     public static final ModConfigSpec.BooleanValue GOV_LAND_ACCESS;
-    public static final ModConfigSpec.DoubleValue REPEAT_OFFENSE_MULTIPLIER;
     public static final ModConfigSpec.IntValue ROBBERY_BOUNTIES_PER_DAY;
     public static final ModConfigSpec.IntValue BOUNTY_PAUSE_MAX_HOURS;
+    // Economy v2: money and shipping (design doc "Next version: money and shipping", approved 2026-12-23)
+    public static final ModConfigSpec.IntValue ACTIVE_MIN_HOURS;
+    public static final ModConfigSpec.DoubleValue NORMAL_STOCK_PLAYERS, NORMAL_STOCK_MIN, NORMAL_STOCK_MAX;
+    public static final ModConfigSpec.LongValue SAVINGS_PER_PLAYER;
+    public static final ModConfigSpec.IntValue SAVINGS_MIN_PLAYERS;
+    public static final ModConfigSpec.DoubleValue MAINLAND_RATE_DAILY, MAINLAND_RATE_MAX, AUTO_SHIP_SHARE;
+    public static final ModConfigSpec.ConfigValue<String> MAINLAND_NAME;
+    public static final ModConfigSpec.DoubleValue SHIP_DAILY_SHARE, HAUL_PAY_MIN, HAUL_PAY_MAX;
+    public static final ModConfigSpec.IntValue LAUNCH_BORDER, PORT_RETIRE_DAYS, PORT_RADIUS;
     public static final ModConfigSpec.LongValue ROBBERY_BOUNTY_MAX;
 
     static {
@@ -180,9 +185,10 @@ public final class Config {
         b.pop();
 
         b.push("bank");
-        CREDIT_LIMIT = b.comment("How far into debt a Numismatics card or vendor purchase may go. Debt from death penalties counts against it. 0 = no credit.")
-                .defineInRange("creditLimit", 1024L, 0L, Integer.MAX_VALUE);
-        INTEREST_PERCENT_PER_DAY = b.comment("Interest added to debt once per real day (server time zone)").defineInRange("interestPercentPerDay", 1.0, 0.0, 100.0);
+        CREDIT_LIMIT = b.comment("How far into debt a Numismatics card or vendor purchase may go. 0 = no buying on credit: debt only comes from required bills (user 2026-12-23).")
+                .defineInRange("creditLimit", 0L, 0L, Integer.MAX_VALUE);
+        INTEREST_PERCENT_PER_DAY = b.comment("Interest added to debt once per real day (server time zone). 0 = debt never grows (user 2026-12-23).").defineInRange("interestPercentPerDay", 0.0, 0.0, 100.0);
+        LAND_REPOSSESS_DEBT = b.comment("A Drifter whose debt is over this when land fees are billed loses one chunk a day (no refund)").defineInRange("landRepossessDebt", 1024L, 0L, Long.MAX_VALUE);
         AUTO_REPAY_FROM_BANK = b.comment("Money in a player's bank pays off their debt automatically (checked every minute)").define("autoRepayFromBank", true);
         TERMINAL_RANGE = b.comment("/bank can deposit or withdraw coins only within this many blocks of a Numismatics bank terminal. 0 = anywhere.")
                 .defineInRange("terminalRange", 8, 0, 64);
@@ -193,10 +199,10 @@ public final class Config {
         ATM_BLOCKS = b.comment("Blocks that work as ATMs when placed (the container directly below is the cash drawer)")
                 .defineListAllowEmpty("atmBlocks", List.of("numismatics:bank_terminal"), () -> "", o -> o instanceof String);
         ATM_FEE = b.comment("Default fee on ATM deposits and withdrawals, paid to the ATM's owner").defineInRange("atmFee", 0.02, 0.0, 1.0);
-        ATM_FEE_MAX = b.comment("Highest fee an owner can set in a Rogue Zone").defineInRange("atmFeeMax", 0.10, 0.0, 1.0);
-        ATM_FEE_MAX_SAFE = b.comment("Highest fee an owner can set on claimed land (safe zone)").defineInRange("atmFeeMaxSafe", 0.03, 0.0, 1.0);
+        ATM_FEE_MAX = b.comment("Highest fee an owner can set in the Rogue Lands (1 = no cap, the default: owners compete)").defineInRange("atmFeeMax", 1.0, 0.0, 1.0);
+        ATM_FEE_MAX_SAFE = b.comment("Highest fee an owner can set in Safe Zones (1 = no cap, the default)").defineInRange("atmFeeMaxSafe", 1.0, 0.0, 1.0);
         ATM_FEE_MIN = b.comment("Smallest fee in currency units when the fee isn't 0%").defineInRange("atmFeeMin", 1L, 0L, 1_000_000L);
-        ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (Rogue Zone ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
+        ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (Rogue Lands ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
         ROBBERY_BOUNTY_SHARE = b.comment("A robber gets a bounty of this share of what the drawer held, paid by the treasury").defineInRange("robberyBountyShare", 0.25, 0.0, 10.0);
         ROBBERY_TAG_SECONDS = b.comment("A robber counts as in a fight for this long (logging out kills them)").defineInRange("robberyTagSeconds", 60, 0, 3600);
         LEDGER_TEST_COINS = b.comment("Only for the ledger backend (tests): items that act as coins, as id=value")
@@ -206,17 +212,17 @@ public final class Config {
         b.push("status");
         DEFAULT_STATUS = b.comment("Status for new players: PLUNDERER or PROTECTED").define("defaultStatus", "PLUNDERER");
         SWITCH_DELAY_HOURS = b.comment("Real-time hours before a status switch takes effect").defineInRange("switchDelayHours", 24, 0, 24 * 14);
-        PROTECTION_FEE = b.comment("Charged when a player requests the switch to Protected (placeholder, undecided)")
+        PROTECTION_FEE = b.comment("Charged when a player requests the switch to Settler (placeholder, undecided)")
                 .defineInRange("protectionFee", 256L, 0L, Long.MAX_VALUE);
         b.pop();
 
         b.push("deathPenalty");
-        PENALTY_FLAT = b.comment("Flat part of a Protected player's death penalty").defineInRange("flat", 0L, 0L, Long.MAX_VALUE);
+        PENALTY_FLAT = b.comment("Flat part of a Settler's death penalty").defineInRange("flat", 0L, 0L, Long.MAX_VALUE);
         PENALTY_PERCENT = b.comment("Percent of net worth (bank + carried coins) added to the penalty").defineInRange("percentOfNetWorth", 0.0, 0.0, 100.0);
         PENALTY_CAP = b.comment("Maximum penalty per death, 0 = no cap").defineInRange("cap", 0L, 0L, Long.MAX_VALUE);
         PENALTY_COUNTS_CASH = b.comment("Count carried coins in net worth for the penalty percent (false = bank balance only)").define("penaltyCountsCash", false);
-        PROTECTED_KEEP_XP = b.comment("Protected players also keep their XP").define("protectedKeepXp", true);
-        DEBT_REVOKES_PROTECTION = b.comment("A Protected player whose death penalty leaves them in debt loses protection (they keep that death's items)")
+        PROTECTED_KEEP_XP = b.comment("Settlers also keep their XP").define("protectedKeepXp", true);
+        DEBT_REVOKES_PROTECTION = b.comment("A Settler whose death penalty leaves them in debt loses protection (they keep that death's items)")
                 .define("debtRevokesProtection", false);
         DEBT_GRACE_HOURS = b.comment("Hours to pay the debt off before protection is lost. Paying in time keeps protection. 0 = instantly.")
                 .defineInRange("debtGraceHours", 24, 0, 24 * 14);
@@ -237,11 +243,10 @@ public final class Config {
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")
                 .defineListAllowEmpty("warrantDimensions", List.of("minecraft:the_nether", "minecraft:the_end"), () -> "", o -> o instanceof String);
         WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 1024L, 0L, Long.MAX_VALUE);
-        ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in a Rogue Zone (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
-        IMPOUND_FEE = b.comment("Fee a ship's owner pays to get it out of an impound area (goes to the treasury)").defineInRange("impoundFee", 256L, 0L, 1_000_000L);
+        ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in the Rogue Lands (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
         WARRANT_DEFAULT_HOURS = b.comment("How long a warrant lasts when the justice doesn't say").defineInRange("warrantDefaultHours", 24, 1, 720);
         WARRANT_MAX_HOURS = b.comment("Longest warrant a justice can issue").defineInRange("warrantMaxHours", 168, 1, 720);
-        ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Rogue kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
+        ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Drifter kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
         NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
         HANDMADE_FOOD = b.comment("Off by default (user 2026-12-23: too harsh). true: Create funnels, chutes, arms and deployers can't use cooking stations, Create food recipes are removed and fans can't cook food").define("handmadeFood", false);
@@ -256,10 +261,10 @@ public final class Config {
                 .defineListAllowEmpty("handmadeStations", List.of("farmersdelight:cooking_pot", "farmersdelight:cutting_board", "farmersdelight:skillet", "farmersdelight:stove",
                         "ends_delight:end_stove", "minersdelight:copper_pot", "mynethersdelight:nether_stove", "mynethersdelight:blazier", "ubesdelight:baking_mat_bamboo", "zenadesidelight:tandoor_be", "minecraft:smoker"), () -> "", o -> o instanceof String);
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
-        PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Rogues need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
-        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Rogue buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Rogue (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 32L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_REPOSSESS = b.comment("When a Rogue's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
+        PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Drifters need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
+        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 32L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
                 .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold"), () -> "", o -> o instanceof String);
         STRUCTURE_BUFFER_CHUNKS = b.comment("Also refuse this many chunks around those structures, so the edge cannot be mapped").defineInRange("structureBufferChunks", 2, 0, 16);
@@ -276,8 +281,8 @@ public final class Config {
         b.pop();
 
         b.push("market");
-        STARTING_TREASURY = b.comment("Money the treasury starts with on a new world. After that money is only moved, never created,",
-                        "except by a printing vote or an admin.").defineInRange("startingTreasury", 50_000L, 0L, Long.MAX_VALUE);
+        STARTING_TREASURY = b.comment("Money the treasury starts with on a new world. After that, new money only comes from shipping to the Mainland,",
+                        "so the market can buy from the first players.").defineInRange("startingTreasury", 8_000L, 0L, Long.MAX_VALUE);
         PAY_DEBT_FIRST = b.comment("Government payments settle the player's debt before reaching their bank").define("paysDebtFirst", true);
         EMPTY_PRICE_MULTIPLIER = b.comment("Price of an item when the warehouse holds none, as a multiple of its base value.",
                         "At the target stock the price is the base value; above it the price keeps falling toward zero (no floor).")
@@ -367,7 +372,7 @@ public final class Config {
         WAGE_MAX_HOURS = b.comment("Paid hours per employee per day").defineInRange("wageMaxHoursPerDay", 8, 0, 24);
         AFK_MINUTES = b.comment("Minutes without moving before a player stops counting as active").defineInRange("afkMinutes", 5, 1, 60);
         VOTE_HOURS = b.comment("How long a /handle proposal stays open for votes").defineInRange("voteHours", 24, 1, 24 * 14);
-        QUORUM_SHARE = b.comment("Share of Protected players active in the last activeDays who must vote").defineInRange("quorumShare", 0.25, 0.0, 1.0);
+        QUORUM_SHARE = b.comment("Share of eligible voters (anyone with activeMinHours played in the last 7 days) who must vote").defineInRange("quorumShare", 0.25, 0.0, 1.0);
         QUORUM_MIN = b.comment("Never fewer votes than this").defineInRange("quorumMin", 3, 1, 1000);
         ACTIVE_DAYS = b.comment("A player counts as active if seen within this many days").defineInRange("activeDays", 7, 1, 90);
         b.pop();
@@ -386,16 +391,16 @@ public final class Config {
         b.pop();
 
         b.push("farmTax");
-        TAX_CROPS = b.comment("Daily tax on crops harvested on claimed land, as a share of their base value").defineInRange("crops", 0.05, 0.0, 1.0);
-        TAX_MOBS = b.comment("Tax on mob drops from kills on claimed land").defineInRange("mobDrops", 0.10, 0.0, 1.0);
-        TAX_ANIMALS = b.comment("Tax on animal products (wool, milk) on claimed land").defineInRange("animalProducts", 0.05, 0.0, 1.0);
+        TAX_CROPS = b.comment("Share of crops harvested on players' claims taken as goods into the government storehouse").defineInRange("crops", 0.05, 0.0, 1.0);
+        TAX_MOBS = b.comment("Share of mob drops from kills on players' claims taken into the storehouse").defineInRange("mobDrops", 0.10, 0.0, 1.0);
+        TAX_ANIMALS = b.comment("Share of animal products (wool from shearing) on players' claims taken into the storehouse").defineInRange("animalProducts", 0.05, 0.0, 1.0);
         b.pop();
 
         b.push("services");
-        TRAIN_FARE = b.comment("Rogue fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
-        ROAD_PASS = b.comment("Rogue pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
+        TRAIN_FARE = b.comment("Drifter fare per ride on a government train").defineInRange("trainFare", 16L, 0L, 1_000_000L);
+        ROAD_PASS = b.comment("Drifter pass for a government road or ice road").defineInRange("roadPass", 32L, 0L, 1_000_000L);
         ROAD_PASS_MINUTES = b.comment("How long a road pass lasts").defineInRange("roadPassMinutes", 60, 1, 24 * 60);
-        SERVICE_FEE = b.comment("Rogue fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
+        SERVICE_FEE = b.comment("Drifter fee per entry to another government service").defineInRange("serviceFee", 32L, 0L, 1_000_000L);
         b.pop();
 
         b.push("trading");
@@ -409,24 +414,19 @@ public final class Config {
         b.pop();
 
         b.push("protection_fee");
-        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Protected. If a Protected player can't pay it from bank plus coins, they become a Rogue.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
-        PROTECTION_JOIN_DAYS = b.comment("The one-time fee to become Protected is this many days of the daily fee").defineInRange("protectionJoinDays", 7, 0, 365);
+        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Settler. If a Settler can't pay it from bank plus coins, they become a Drifter.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
+        PROTECTION_JOIN_DAYS = b.comment("The one-time fee to become Settler is this many days of the daily fee").defineInRange("protectionJoinDays", 7, 0, 365);
         PROTECTION_CHARGE_LOGIN_DAYS_ONLY = b.comment("Charge the daily fee only for days the player logs in (false = every day, offline too, from the bank)").define("protectionChargeLoginDaysOnly", true);
-        PROTECTION_RESERVE_DAYS = b.comment("Automatic debt repayment leaves this many days of the protection fee in a Protected player's bank").defineInRange("protectionReserveDays", 1L, 0L, 30L);
+        PROTECTION_RESERVE_DAYS = b.comment("Automatic debt repayment leaves this many days of the insurance in a Settler's bank").defineInRange("protectionReserveDays", 1L, 0L, 30L);
         b.pop();
 
         b.push("death_cost");
-        DEATH_CARRIED_PERCENT = b.comment("Every Protected death costs this percent of what the player carries (items at base value, coins at face value), bank first. A Rogue killer who isn't a teammate gets rogueKillKillerShare of it; the rest goes to the treasury.").defineInRange("deathCarriedPercent", 10.0, 0.0, 100.0);
+        DEATH_CARRIED_PERCENT = b.comment("Every Settler death costs this percent of what the player carries (items at base value, coins at face value), bank first. A Drifter killer who isn't a teammate gets rogueKillKillerShare of it; the rest goes to the treasury.").defineInRange("deathCarriedPercent", 10.0, 0.0, 100.0);
         b.pop();
 
         b.push("court");
-        FINES_REVOKE_PROTECTION = b.comment("Unpaid court fines and taxes that become debt start a countdown to becoming a Rogue (paying the debt stops it)").define("finesRevokeProtection", true);
-        FINES_GRACE_HOURS = b.comment("Hours to pay an unpaid fine or tax before becoming a Rogue").defineInRange("finesGraceHours", 24, 0, 24 * 14);
-        OFFENSES = b.comment("Standard offenses a justice can charge with /gov charge <player> <offense>: \"Name=fine\" or \"Name=fine|what else they must do\"")
-                .defineListAllowEmpty("offenses", List.of("Theft=128|return the stolen items", "Griefing=256|repair the damage", "Trap kill in a safe zone=512"),
-                        () -> "", o -> o instanceof String);
-        REPEAT_OFFENSE_MULTIPLIER = b.comment("Each earlier conviction for the same offense multiplies its fine by this (2 = double for a repeat)")
-                .defineInRange("repeatOffenseMultiplier", 2.0, 1.0, 10.0);
+        FINES_REVOKE_PROTECTION = b.comment("Unpaid court fines and taxes that become debt start a countdown to becoming a Drifter (paying the debt stops it)").define("finesRevokeProtection", true);
+        FINES_GRACE_HOURS = b.comment("Hours to pay an unpaid fine or tax before becoming a Drifter").defineInRange("finesGraceHours", 24, 0, 24 * 14);
         b.pop();
 
         b.push("government_terms");
@@ -439,14 +439,32 @@ public final class Config {
         FIRST_MONTH_TERM_DAYS = b.comment("Term length for every role during the government's first 30 days. 0 = no special first month").defineInRange("firstMonthTermDays", 7, 0, 365);
         VACATE_ON_TERM_END = b.comment("When a term ends the seat becomes vacant (false = the holder stays until an admin assigns the next winner)").define("vacateOnTermEnd", false);
         VOTE_MAJORITY = b.comment("Share of yes votes (of yes + no) a proposal needs to pass. 0.5 = more yes than no").defineInRange("voteMajority", 0.5, 0.0, 1.0);
-        GOV_PAY_DAILY_LIMIT = b.comment("Most the Treasurer can pay out with /gov pay per day (0 = no limit). Payments are announced and can't go to the payer.").defineInRange("govPayDailyLimit", 2048L, 0L, Long.MAX_VALUE);
+        GOV_PAY_DAILY_LIMIT = b.comment("Most the Treasurer can pay out with /gov pay per day (0 = no limit, the default). Payments are announced and can't go to the payer.").defineInRange("govPayDailyLimit", 0L, 0L, Long.MAX_VALUE);
+        b.pop();
+
+        b.push("economy_v2");
+        ACTIVE_MIN_HOURS = b.comment("Active hours in the last 7 days for a Settler to count as active").defineInRange("activeMinHours", 3, 0, 168);
+        NORMAL_STOCK_PLAYERS = b.comment("Normal stock = target supply x (active players / this)").defineInRange("normalStockPlayers", 20.0, 1.0, 1000.0);
+        NORMAL_STOCK_MIN = b.comment("Lowest normal-stock multiplier").defineInRange("normalStockMin", 0.4, 0.01, 1.0);
+        NORMAL_STOCK_MAX = b.comment("Highest normal-stock multiplier").defineInRange("normalStockMax", 5.0, 1.0, 100.0);
+        SAVINGS_PER_PLAYER = b.comment("Government savings limit per active player: at or above it, the Mainland pays the government nothing for shipments").defineInRange("savingsPerPlayer", 1000L, 0L, Long.MAX_VALUE);
+        SAVINGS_MIN_PLAYERS = b.comment("The savings limit counts at least this many active players").defineInRange("savingsMinPlayers", 8, 0, 10_000);
+        MAINLAND_RATE_DAILY = b.comment("Most the Mainland rate moves in a day (0.10 = 10%)").defineInRange("mainlandRateDailyChange", 0.10, 0.0, 1.0);
+        MAINLAND_RATE_MAX = b.comment("Highest Mainland rate (it never goes below 1)").defineInRange("mainlandRateMax", 3.0, 1.0, 100.0);
+        AUTO_SHIP_SHARE = b.comment("Share of the value the government gets for goods nobody hauled (they ship by themselves)").defineInRange("autoShipShare", 0.5, 0.0, 1.0);
+        MAINLAND_NAME = b.comment("Story name of the outside world beyond the border").define("mainlandName", "the Mainland");
+        SHIP_DAILY_SHARE = b.comment("Share of each item's market stock shipped to the outside market each day").defineInRange("dailyShipmentShare", 0.10, 0.0, 1.0);
+        HAUL_PAY_MIN = b.comment("Hauling pay (and the government-shipment commission) at the launch border").defineInRange("haulPayMin", 0.10, 0.0, 1.0);
+        HAUL_PAY_MAX = b.comment("Hauling pay at most, for ports further out").defineInRange("haulPayMax", 0.20, 0.0, 1.0);
+        LAUNCH_BORDER = b.comment("World border radius at launch; ports at this distance pay haulPayMin, further out pays more").defineInRange("launchBorder", 8000, 1, 30_000_000);
+        PORT_RETIRE_DAYS = b.comment("Days a retired trade port keeps working").defineInRange("portRetireDays", 7, 0, 365);
+        PORT_RADIUS = b.comment("Default radius of a trade port").defineInRange("portRadius", 16, 1, 512);
         b.pop();
 
         b.push("misc_rules");
         CURRENCY_SINGULAR = b.comment("Currency name for an amount of exactly 1").define("currencySingular", "Plex");
         BOUNTIES_PER_DAY = b.comment("Daily bounties started per real day").defineInRange("bountiesPerDay", 1, 0, 24);
-        ATM_FEE_STEPS = b.comment("ATM fee choices in percent, in order, for sneak-right-clicking an ATM").defineListAllowEmpty("atmFeeSteps", List.of("0", "1", "2", "3", "5", "10"), () -> "", o -> o instanceof String);
-        IMPOUND_UNLOCK_MINUTES = b.comment("Minutes an impounded ship stays unlocked after its owner pays").defineInRange("impoundUnlockMinutes", 30, 1, 24 * 60);
+        ATM_FEE_STEPS = b.comment("ATM fee choices in percent, in order, for sneak-right-clicking an ATM").defineListAllowEmpty("atmFeeSteps", List.of("0", "1", "2", "3", "5", "10", "15", "20", "25"), () -> "", o -> o instanceof String);
         CLAIM_ONLY_WHERE_STANDING = b.comment("Land can only be claimed in the chunk the player stands in (stops map probing and area claims)").define("claimOnlyWhereStanding", true);
         DECOY_GROUP_SIZE = b.comment("Decoy refused chunks come in square groups this wide, like a stronghold's buffer").defineInRange("decoyGroupSize", 3, 1, 9);
         GOV_LAND_ACCESS = b.comment("Officials and government employees can build and open containers on government land (server claims) without op").define("govLandAccess", true);
