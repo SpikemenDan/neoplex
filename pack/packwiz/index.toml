@@ -21,11 +21,6 @@ hash = "15808cfa3859254554631ed8a43bd222b66d74d8fff8577bc630291345a43599"
 metafile = true
 
 [[files]]
-file = "mods/alexsmobs-2-3-0-neoforge-1-21-1.pw.toml"
-hash = "f87aa72c1f7c9ac0dccde4140aaf6850578c8a1b5c475fa462fb05340770d185"
-metafile = true
-
-[[files]]
 file = "mods/appleskin-neoforge-mc1-21-3-0-9.pw.toml"
 hash = "7f4da2b516eabf6ede893d47bc44e59b670e82d10f3cf189250ff4443cb76c58"
 metafile = true
@@ -38,11 +33,6 @@ metafile = true
 [[files]]
 file = "mods/cgs-aeronautics-compat-1-1-0.pw.toml"
 hash = "10dadf201c8cb2e0f1496905bab1b88205acc2fdc5de71dd2623e1cc34d26edf"
-metafile = true
-
-[[files]]
-file = "mods/codxlib-1-6-1-neoforge-1-21-1.pw.toml"
-hash = "e46a18fcbae812f00d61f8bc79c1ec54ea229c209b2cc155a275eb01ce7f6d7e"
 metafile = true
 
 [[files]]
@@ -293,6 +283,11 @@ metafile = true
 [[files]]
 file = "mods/mynethersdelight-1-21-1-1-10-4-1.pw.toml"
 hash = "c7dbaf94432ea0ad10e303ad77085c153a62c283d740c4ca38dc4c6a34af301e"
+metafile = true
+
+[[files]]
+file = "mods/naturalist-2-0-7-neoforge-1-21-1.pw.toml"
+hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
