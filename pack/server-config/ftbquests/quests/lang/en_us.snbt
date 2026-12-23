@@ -121,6 +121,10 @@
 		"Wear the full hazmat set near a reactor."
 	]
 	"quest.19E14C80AD841D7B.title": "Stay Safe"
+	"quest.1B800F996D413D75.quest_desc": [
+		"The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth."
+	]
+	"quest.1B800F996D413D75.title": "Sell Something"
 	"quest.1BC5E4E45AEAF768.quest_desc": [
 		"Knives cut food and give straw when you cut grass."
 	]
@@ -145,10 +149,18 @@
 		"You will want water breathing."
 	]
 	"quest.1D6F6B6BCCBEE3C7.title": "Ocean Monument"
+	"quest.1ECF19707DD27E97.quest_desc": [
+		"You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day."
+	]
+	"quest.1ECF19707DD27E97.title": "Settler or Drifter"
 	"quest.3016F272D762F46A.quest_desc": [
 		"Helps heavy ships fly steady."
 	]
 	"quest.3016F272D762F46A.title": "Flight Computer"
+	"quest.30E6A9BCE5E12D4C.quest_desc": [
+		"Everyone can vote and run for office, Drifters too. Votes happen outside the game."
+	]
+	"quest.30E6A9BCE5E12D4C.title": "Have Your Say"
 	"quest.31495545431A60FF.quest_desc": [
 		"Rapid fire, if you have the nails."
 	]
@@ -185,6 +197,10 @@
 		"They keep the reactor calm. Please use them."
 	]
 	"quest.365F58E029BFDBA7.title": "Control Rods"
+	"quest.36840558D3872914.quest_desc": [
+		"Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams."
+	]
+	"quest.36840558D3872914.title": "Claim Your Land"
 	"quest.3708469E12D42319.quest_desc": [
 		"Blaze rods are in here."
 	]
@@ -389,6 +405,10 @@
 		"Move items around your factory."
 	]
 	"quest.5E4B5D15C2B085E8.title": "Belts"
+	"quest.5EA529A0672C5097.quest_desc": [
+		"Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance."
+	]
+	"quest.5EA529A0672C5097.title": "Visit the Bank"
 	"quest.5EF2097280C196CA.quest_desc": [
 		"One cutting board works for every food mod here. Use a knife on the food you place on it."
 	]

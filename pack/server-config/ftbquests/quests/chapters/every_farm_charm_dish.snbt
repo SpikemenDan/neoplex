@@ -364,28 +364,6 @@
 			y: 4.5d
 		}
 		{
-			id: "5FAB717589745BD9"
-			rewards: [
-				{
-					id: "180F827068C02159"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "39651907803C7705"
-					item: {
-						count: 1
-						id: "farm_and_charm:onion_soup"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
 			id: "1016918D9BEA6B2E"
 			rewards: [
 				{
@@ -404,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -426,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -448,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -470,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -492,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -514,7 +492,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 6.0d
 		}
 		{
@@ -536,7 +514,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 6.0d
 		}
 		{
@@ -558,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "1D96B5D47E5B0124"
@@ -580,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -602,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -624,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -646,7 +624,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 7.5d
 		}
 		{
@@ -668,7 +646,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 7.5d
 		}
 		{
@@ -689,7 +667,6 @@
 				"761BBB82FA2B1754"
 				"76BD274A2A4D1D90"
 				"33A8F22CBC5B36B5"
-				"5FAB717589745BD9"
 				"1016918D9BEA6B2E"
 				"382496211DF71508"
 				"7C8084E5ACEAC90D"

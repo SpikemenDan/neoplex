@@ -166,28 +166,6 @@
 			y: 3.0d
 		}
 		{
-			id: "54D3A9A15013F8F8"
-			rewards: [
-				{
-					id: "1A00DD45AE92A05C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "352476D478E25D88"
-					item: {
-						count: 1
-						id: "brewery:dumplings"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
 			id: "79CB3D4AD4458E33"
 			rewards: [
 				{
@@ -206,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "3AA8D0FF510A8345"
@@ -228,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -250,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -272,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -294,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -316,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -338,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -360,7 +338,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 4.5d
 		}
 		{
@@ -382,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "558AAC2BAEA5CF90"
@@ -404,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -426,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -448,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -470,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -492,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -514,7 +492,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 6.0d
 		}
 		{
@@ -526,7 +504,6 @@
 				"1838EC68F3437A35"
 				"78C59DF0E846915F"
 				"15DFAD7562FAB140"
-				"54D3A9A15013F8F8"
 				"79CB3D4AD4458E33"
 				"3AA8D0FF510A8345"
 				"5549A86691793E6E"

@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 OFF = [{"type": "neoforge:false"}]
 FD = "farmersdelight:"
 FC = "farm_and_charm:"
@@ -32,7 +32,29 @@ MERGE = {
     FC + "butter": ["zenadesidelight:butter"],
     "ubesdelight:garlic": ["zenadesidelight:garlic"],
     "ubesdelight:ginger": ["zenadesidelight:ginger"],
+    "ubesdelight:garlic_crate": ["zenadesidelight:garlic_crate"],
+    "ubesdelight:ginger_crate": ["zenadesidelight:ginger_crate"],
+    FD + "onion_soup": [FC + "onion_soup"],
+    FD + "rotten_tomato": [FC + "rotten_tomato"],
+    FD + "apple_pie": ["bakery:apple_pie"],
+    FD + "apple_pie_slice": ["bakery:apple_pie_slice"],
+    FD + "dumplings": ["brewery:dumplings"],
+    "brewery:mashed_potatoes": ["moredelight:mashed_potatoes"],
+    "brewery:potato_salad": ["moredelight:potato_salad"],
+    "bakery:toast": ["moredelight:toast"],
+    "bakery:chocolate_box": ["candlelight:chocolate_box"],
+    "minersdelight:tentacles": ["oceansdelight:tentacles"],
+    "aquaculture:piranha": ["naturalist:piranha"],
+    "createbigcannons:steel_ingot": ["cgs:steel_ingot", "sta:steel_ingot"],
+    "createbigcannons:steel_block": ["cgs:steel_block"],
+    "createbigcannons:steel_scrap": ["cgs:steel_nugget"],
+    "cgs:steel_sheet": ["sta:steel_sheet"],
+    "ends_delight:end_stove": ["candlelight:end_stove"],
+    **{f"{FD}{wood}_cabinet": [f"candlelight:{wood}_cabinet"] for wood in (
+        "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped")},
 }
+# Left apart although they share a name: rope (hops only climb Farm & Charm's, tomatoes only Farmer's
+# Delight's), dog food (the pet bowl only takes Farm & Charm's) and stuffed squid (Ocean's Delight's is raw, Miner's Delight's is a finished feast).
 MERGED = {old: new for new, olds in MERGE.items() for old in olds}
 
 # Stations replaced by Farmer's Delight's cooking pot, skillet and cutting board.
@@ -46,6 +68,10 @@ REMOVED = [
 # already cook. Only the recipes for its own ingredients and dishes move over.
 MEADOW_POT = ["rennet", "grain_milk", "amethyst_milk", "alpine_salt_from_calcite",
               "alpine_salt_from_limestone", "roasted_buffalo_ham", "ham_cheese", "leather"]
+
+# One beef cuts into two minced beef, so cooking each into a steak would double it. They cook into patties.
+MINCED_STEAK = ["cooking/cooked_beef_from_minced_beef_smelting", "cooking/cooked_beef_from_minced_beef_smoking",
+                "cooking/cooked_minced_beef_campfire_cooking"]
 
 EXTRA_INGREDIENT = {
     FC + "chicken_nest": [{"item": "minecraft:stick"}],  # three wheat is bread
@@ -208,6 +234,10 @@ def convert_recipes(mods):
             })
         elif str(kind).endswith("crafting_shaped") and r.get("result", {}).get("id") in REMOVED:
             put(where, off(r))
+        elif ns == "farm_and_charm" and path in MINCED_STEAK:
+            put(where, off(r))
+        elif ns == "candlelight" and f"{ns}:{path}" in MERGED:  # the kept cabinet or stove has its own recipe
+            put(where, off(r))
 
 
 def swap(value, table):
@@ -299,7 +329,8 @@ def main(mod_folder, output):
         put(f"sereneseasons/tags/block/{season}_crops.json", tag(blocks))
 
     deps = ["farmersdelight", "farm_and_charm", "candlelight", "bakery", "brewery", "vinery",
-            "herbalbrews", "meadow", "sereneseasons", "ubesdelight", "zenadesidelight", "oneenoughitem"]
+            "herbalbrews", "meadow", "sereneseasons", "ubesdelight", "zenadesidelight", "moredelight", "minersdelight",
+            "oceansdelight", "ends_delight", "createbigcannons", "cgs", "sta", "naturalist", "aquaculture", "oneenoughitem"]
     toml = f'''modLoader = "lowcodefml"
 loaderVersion = "[1,)"
 license = "All Rights Reserved"

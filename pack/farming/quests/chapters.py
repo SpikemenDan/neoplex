@@ -10,6 +10,11 @@ CHAPTERS = [
     # ---------------------------------------------------------------- Start Here
     ("Start Here", "Getting Started", "minecraft:grass_block", [
         ("Welcome to Neoplex", "check", 1, "Quests are optional. They show you what each mod does and give you a few useful items. They never pay Plex."),
+        ("Settler or Drifter", "check", 1, "You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day."),
+        ("Claim Your Land", "check", 1, "Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams."),
+        ("Visit the Bank", "check", 1, "Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance."),
+        ("Sell Something", "check", 1, "The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth."),
+        ("Have Your Say", "check", 1, "Everyone can vote and run for office, Drifters too. Votes happen outside the game."),
         ("Your First Tools", "minecraft:stone_pickaxe", 1, "Mine some stone and make a pickaxe.", "minecraft:torch", 16),
         ("Carry More", "sophisticatedbackpacks:backpack", 1, "Craft a backpack. Wear it on your back so your hands stay free.", "minecraft:string", 8),
         ("Bigger Backpack", "sophisticatedbackpacks:iron_backpack", 1, "Upgrade it with metal for more slots. Look up copper, iron, gold and diamond in the recipe list.", "minecraft:leather", 4),
@@ -179,7 +184,7 @@ COLLECTIONS = [
     ("Every Farm & Charm Dish", "farm_and_charm:goulash", "Cook every Farm & Charm dish.", "farm_and_charm", """
         strawberry_tea nettle_tea ribwort_tea oat_pancake roasted_corn potato_with_roast_meat
         baked_lamb_ham farmers_breakfast stuffed_chicken stuffed_rabbit grandmothers_strawberry_cake farmers_bread
-        farmer_salad goulash simple_tomato_soup barley_soup onion_soup potato_soup pasta_with_onion_sauce corn_grits
+        farmer_salad goulash simple_tomato_soup barley_soup potato_soup pasta_with_onion_sauce corn_grits
         oatmeal_with_strawberries sausage_with_oat_patty lamb_with_corn beef_patty_with_vegetables
         barley_patties_with_potatoes bacon_with_eggs chicken_wrapped_in_bacon cooked_salmon cooked_cod roasted_chicken
         """, "farm_and_charm:scarecrow"),
@@ -192,14 +197,14 @@ COLLECTIONS = [
         """, "candlelight:typewriter_gold"),
     ("Every Bakery Treat", "bakery:croissant", "Bake everything from the Bakery.", "bakery", """
         crusty_bread bread braided_bread bun baguette toast croissant waffle misslilitu_biscuit jam_roll cornet
-        sandwich vegetable_sandwich grilled_salmon_sandwich grilled_bacon_sandwich bread_with_jam apple_pie
+        sandwich vegetable_sandwich grilled_salmon_sandwich grilled_bacon_sandwich bread_with_jam
         glowberry_tart chocolate_tart linzer_tart bundt_cake pudding strawberry_cake sweetberry_cake chocolate_cake
         chocolate_gateau strawberry_cupcake sweetberry_cupcake apple_cupcake strawberry_glazed_cookie
         sweetberry_glazed_cookie chocolate_glazed_cookie chocolate_truffle strawberry_jam sweetberry_jam apple_jam
         glowberry_jam chocolate_jam
         """, "bakery:cake_display"),
     ("Every Beer, Whiskey and Pub Meal", "brewery:beer_haley", "Brew and cook everything from the Brewery.", "brewery", """
-        sausage pretzel pork_knuckle fried_chicken half_chicken mashed_potatoes potato_salad dumplings beer_wheat
+        sausage pretzel pork_knuckle fried_chicken half_chicken mashed_potatoes potato_salad beer_wheat
         beer_hops beer_barley beer_oat beer_nettle beer_haley whiskey_maggoallan whiskey_carrasconlabel
         whiskey_lilitusinglemalt whiskey_jojannik whiskey_cristelwalker whiskey_ak whiskey_highland_hearth
         whiskey_jamesons_malt whiskey_smokey_reverie

@@ -30,9 +30,114 @@
 			y: 0.0d
 		}
 		{
-			id: "52A81A535D1BE337"
+			id: "1ECF19707DD27E97"
 			dependencies: [
 				"3D24CA268B83DAF0"
+			]
+			rewards: [
+				{
+					id: "51B9EF442E8BF451"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3FFE3020C0A0A5E2"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "36840558D3872914"
+			dependencies: [
+				"1ECF19707DD27E97"
+			]
+			rewards: [
+				{
+					id: "5AED658F2D2E763A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3A28541368C90218"
+					type: "checkmark"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "5EA529A0672C5097"
+			dependencies: [
+				"36840558D3872914"
+			]
+			rewards: [
+				{
+					id: "1D8CA40D4A75AFF2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "38BCA77B587E55B2"
+					type: "checkmark"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "1B800F996D413D75"
+			dependencies: [
+				"5EA529A0672C5097"
+			]
+			rewards: [
+				{
+					id: "388A43F92B384EC8"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1831D6B9B287AF1A"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "30E6A9BCE5E12D4C"
+			dependencies: [
+				"1B800F996D413D75"
+			]
+			rewards: [
+				{
+					id: "796D8348FC385E29"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "55691FD8168265C7"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "52A81A535D1BE337"
+			dependencies: [
+				"30E6A9BCE5E12D4C"
 			]
 			rewards: [
 				{
@@ -60,8 +165,8 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: 0.0d
+			x: 6.0d
+			y: 2.0d
 		}
 		{
 			id: "55A13FFBC25736CD"
@@ -95,7 +200,7 @@
 				}
 			]
 			x: 4.0d
-			y: 0.0d
+			y: 2.0d
 		}
 		{
 			id: "32C0D81A49B531EA"
@@ -128,8 +233,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 0.0d
+			x: 2.0d
+			y: 2.0d
 		}
 		{
 			id: "50510E702B8F0B7A"
@@ -161,8 +266,8 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 0.0d
+			x: 0.0d
+			y: 2.0d
 		}
 		{
 			id: "1BC5E4E45AEAF768"
@@ -195,8 +300,8 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 2.0d
+			x: 0.0d
+			y: 4.0d
 		}
 	]
 }
