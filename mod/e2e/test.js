@@ -268,7 +268,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('/ship shows today\'s shipment', m && /Iron_ingot|iron_ingot/.test(m), m);
   cmd('tp Bob 9000 -60 300'); await sleep(3000);
   B.chatLog.length = 0; n0 = log.length; cmd('execute as Bob at Bob run ppadmin port add farport 16'); await sleep(800);
-  check('an admin marks a trade port, farther ports pay more', B.chatLog.concat(log.slice(n0)).some(l => /Trade port farport set here .*pays 11/.test(l)), B.chatLog.concat(log.slice(n0)).join(' | '));
+  check('an admin marks a trade port, farther ports pay more', B.chatLog.concat(log.slice(n0)).some(l => /Trade port farport set here .*pays 21/.test(l)), B.chatLog.concat(log.slice(n0)).join(' | '));
   cmd('setblock 9002 -60 300 minecraft:barrel'); await sleep(300);
   n0 = log.length; cmd('gov dock add Bob 9002 -60 300'); await sleep(600);
   check('the government gives a player a dock at the port', log.slice(n0).some(l => /Bob now has a dock at farport/.test(l)), log.slice(n0).join(' | '));
@@ -277,9 +277,9 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('item replace block 9002 -60 300 container.0 with minecraft:iron_ingot 6'); cmd('item replace block 9002 -60 300 container.1 with minecraft:dirt 5'); await sleep(500);
   B.chatLog.length = 0; cmd('ppadmin shipdocks');
   m = await said(B, /Your dock at farport shipped/, 4000);
-  const rv = m && /receipt worth ([\d,]+) Plex is in the dock.*\(11%, ([\d,]+) Plex\)/.exec(m);
+  const rv = m && /receipt worth ([\d,]+) Plex is in the dock.*\(21%, ([\d,]+) Plex\)/.exec(m);
   const rValue = rv ? +rv[1].replace(/,/g, '') : -1, rComm = rv ? +rv[2].replace(/,/g, '') : -1;
-  check('goods unloaded at a dock ship and leave a receipt (no money yet)', m && /shipped 6 Iron Ingot/.test(m) && rValue > 0 && rComm === Math.floor(rValue * 0.11), B.chatLog.join(' | '));
+  check('goods unloaded at a dock ship and leave a receipt (no money yet)', m && /shipped 6 Iron Ingot/.test(m) && rValue > 0 && rComm === Math.floor(rValue * 0.21), B.chatLog.join(' | '));
   n0 = log.length; cmd('data get block 9002 -60 300 Items'); await sleep(500);
   check('goods not on the shipment stay in the dock, next to the receipt', log.slice(n0).some(l => /dirt/.test(l) && !/iron_ingot/.test(l) && /paper/.test(l)), log.slice(n0).join(' | '));
   n0 = log.length; cmd('ppadmin treasury'); await sleep(800);

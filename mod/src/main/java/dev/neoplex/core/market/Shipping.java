@@ -156,11 +156,18 @@ public final class Shipping {
         return "Shipped " + shipped + " undelivered item(s) automatically and set a new shipment of " + items + " item type(s).";
     }
 
-    /** Ships what wasn't delivered, from the market at half price, all to the government. Returns items removed. */
-    /** What the Mainland pays for n of an item: a fixed price, never tied to stock or the treasury (user 2026-12-23). */
-    public static long mainlandValue(String id, long n) {
-        return (long) Math.floor(n * Warehouse.targetPrice(id) * Config.MAINLAND_PRICE_MULTIPLIER.get());
+    /**
+     * What the Mainland pays for n of an item taken from a market holding {@code stock} of it (cargo on its way counts
+     * as stock, so loading a train doesn't raise the price): a share of the current market price, falling step by step
+     * like a sale. The Mainland is where extra stock goes, so it pays less than the market (user 2026-12-23).
+     */
+    public static long mainlandValue(String id, long n, long stock) {
+        double v = dev.neoplex.core.rules.StockMath.sellValue(Warehouse.targetPrice(id), Warehouse.target(id),
+                Config.EMPTY_PRICE_MULTIPLIER.get(), Math.max(0, stock - n), n);
+        return (long) Math.floor(dev.neoplex.core.rules.StockMath.payout(v) * Config.MAINLAND_PRICE_SHARE.get());
     }
+
+    /** Ships what wasn't delivered, from the market at half price, all to the government. Returns items removed. */
 
     private static long autoShip(MinecraftServer server) {
         long total = 0, value = 0;
@@ -169,14 +176,15 @@ public final class Shipping {
             long before = Warehouse.stock(e.getKey());
             // Goods already taken out of the vaults for the shipment (still on their way to a dock) aren't taken twice:
             // they leave the market's books now, and the rest ships from the vaults.
-            long missing = Math.max(0, PPData.get(server).expectedStock.getOrDefault(e.getKey(), 0L) - before);
+            long booked = PPData.get(server).expectedStock.getOrDefault(e.getKey(), 0L);
+            long missing = Math.max(0, booked - before);
             long inTransit = Math.min(missing, e.getValue());
             if (inTransit > 0) Warehouse.stockMoved(server, e.getKey(), -inTransit);
             long n = 0;
             if (e.getValue() - inTransit > 0) for (ItemStack s : Warehouse.extract(server, e.getKey(), e.getValue() - inTransit)) n += s.getCount();
             if (n <= 0) continue;
-            // The Mainland's own traders pay half of the fixed price.
-            value += (long) Math.floor(mainlandValue(e.getKey(), n) * Config.AUTO_SHIP_SHARE.get());
+            // Valued at the stock the goods were taken from; the Mainland's own traders pay half.
+            value += (long) Math.floor(mainlandValue(e.getKey(), n, Math.max(before, booked)) * Config.AUTO_SHIP_SHARE.get());
             Warehouse.stockMoved(server, e.getKey(), -n);
             total += n;
         }
@@ -267,7 +275,7 @@ public final class Shipping {
                 int n = h.extractItem(i, (int) Math.min(want, st.getCount()), false).getCount();
                 if (n <= 0) continue;
                 manifest.putLong(id, want - n);
-                value += mainlandValue(id, n);
+                value += mainlandValue(id, n, Math.max(Warehouse.stock(id), PPData.get(server).expectedStock.getOrDefault(id, 0L)));
                 items += n;
                 Warehouse.stockMoved(server, id, -n); // goods taken from the market vaults for shipping aren't theft
                 lines.add(n + " " + name);

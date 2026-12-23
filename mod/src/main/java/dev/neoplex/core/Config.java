@@ -150,7 +150,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue NORMAL_STOCK_PLAYERS, NORMAL_STOCK_MIN, NORMAL_STOCK_MAX;
     public static final ModConfigSpec.LongValue SAVINGS_PER_PLAYER;
     public static final ModConfigSpec.IntValue SAVINGS_MIN_PLAYERS;
-    public static final ModConfigSpec.DoubleValue AUTO_SHIP_SHARE, MAINLAND_PRICE_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue AUTO_SHIP_SHARE, MAINLAND_PRICE_SHARE;
     public static final ModConfigSpec.ConfigValue<String> MAINLAND_NAME;
     public static final ModConfigSpec.DoubleValue SHIP_DAILY_SHARE, HAUL_PAY_MIN, HAUL_PAY_MAX;
     public static final ModConfigSpec.IntValue LAUNCH_BORDER, PORT_RETIRE_DAYS, PORT_RADIUS;
@@ -408,12 +408,12 @@ public final class Config {
         NORMAL_STOCK_MAX = b.comment("Highest normal-stock multiplier").defineInRange("normalStockMax", 5.0, 1.0, 100.0);
         SAVINGS_PER_PLAYER = b.comment("Government savings limit per active player: at or above it, the Mainland pays the government nothing for shipments").defineInRange("savingsPerPlayer", 1000L, 0L, Long.MAX_VALUE);
         SAVINGS_MIN_PLAYERS = b.comment("The savings limit counts at least this many active players").defineInRange("savingsMinPlayers", 8, 0, 10_000);
-        MAINLAND_PRICE_MULTIPLIER = b.comment("The Mainland pays a fixed price: count x the item's base value (its target price if it has one) x this. Never moves with stock or the treasury.").defineInRange("mainlandPriceMultiplier", 1.0, 0.0, 100.0);
+        MAINLAND_PRICE_SHARE = b.comment("The Mainland takes extra stock off the market and pays this share of the current market price for it (falling step by step like a sale). Never depends on the treasury.").defineInRange("mainlandPriceShare", 0.75, 0.0, 10.0);
         AUTO_SHIP_SHARE = b.comment("Share of the value the government gets for goods nobody hauled (they ship by themselves)").defineInRange("autoShipShare", 0.5, 0.0, 1.0);
         MAINLAND_NAME = b.comment("Story name of the outside world beyond the border").define("mainlandName", "the Mainland");
         SHIP_DAILY_SHARE = b.comment("Share of each item's market stock shipped to the outside market each day").defineInRange("dailyShipmentShare", 0.10, 0.0, 1.0);
-        HAUL_PAY_MIN = b.comment("Hauling pay (and the government-shipment commission) at the launch border").defineInRange("haulPayMin", 0.10, 0.0, 1.0);
-        HAUL_PAY_MAX = b.comment("Hauling pay at most, for ports further out").defineInRange("haulPayMax", 0.20, 0.0, 1.0);
+        HAUL_PAY_MIN = b.comment("Hauling pay (and the government-shipment commission) at the launch border").defineInRange("haulPayMin", 0.20, 0.0, 1.0);
+        HAUL_PAY_MAX = b.comment("Hauling pay at most, for ports further out").defineInRange("haulPayMax", 0.30, 0.0, 1.0);
         LAUNCH_BORDER = b.comment("World border radius at launch; ports at this distance pay haulPayMin, further out pays more").defineInRange("launchBorder", 8000, 1, 30_000_000);
         PORT_RETIRE_DAYS = b.comment("Days a retired trade port keeps working").defineInRange("portRetireDays", 7, 0, 365);
         PORT_RADIUS = b.comment("Default radius of a trade port").defineInRange("portRadius", 16, 1, 512);
