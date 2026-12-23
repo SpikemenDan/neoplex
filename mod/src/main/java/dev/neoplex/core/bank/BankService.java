@@ -49,6 +49,7 @@ public final class BankService {
         if (paid > 0) {
             r.debt -= paid;
             dev.neoplex.core.economy.Treasury.receive(server, dev.neoplex.core.economy.Treasury.DEBT_REPAID, paid);
+            dev.neoplex.core.economy.Treasury.vanishRepaid(server, r, paid);
             d.setDirty();
         }
         return paid;

@@ -84,10 +84,7 @@ public final class Policy {
             try { ItemTargets.number(p[1]); return null; }
             catch (IllegalArgumentException e) { return "Use a number above 0 (at most 1,000,000,000), or auto."; }
         }
-        if (setting.equalsIgnoreCase(PRINT)) {
-            try { return Long.parseLong(value) > 0 ? null : "Amount must be positive."; }
-            catch (NumberFormatException e) { return "Amount must be a whole number."; }
-        }
+        if (setting.equalsIgnoreCase(PRINT)) return "Printing money was removed: new money only comes from shipping to " + Config.MAINLAND_NAME.get() + ". Only an admin can add money.";
         var v = settings().get(setting);
         if (v == null) return "Unknown setting " + setting + ". Use /handle settings to list them.";
         if (PERMANENT.stream().anyMatch(x -> x.equalsIgnoreCase(setting))) return setting + " is a permanent rule and can't be changed by a vote.";
@@ -176,10 +173,14 @@ public final class Policy {
 
     // ---- Proposals ----
 
+    /** Everyone votes, Settlers and Drifters alike, if they played at least activeMinHours in the last 7 days (keeps idle alts out). */
+    public static boolean canVote(PlayerRecord r) {
+        return r.activeLastDays(dev.neoplex.core.market.PriceHistory.dayNow(), 7) >= Config.ACTIVE_MIN_HOURS.get() * 60;
+    }
+
     public static int activeProtected(MinecraftServer server) {
-        long since = System.currentTimeMillis() - Config.ACTIVE_DAYS.get() * 86_400_000L;
         int n = 0;
-        for (PlayerRecord r : PPData.get(server).players.values()) if (r.status == Status.PROTECTED && r.lastSeen >= since) n++;
+        for (PlayerRecord r : PPData.get(server).players.values()) if (canVote(r)) n++;
         return n;
     }
 
@@ -197,7 +198,7 @@ public final class Policy {
         t.putLong("ends", now + Config.VOTE_HOURS.get() * 3_600_000L);
         t.putString("state", "open");
         ListTag eligible = new ListTag();
-        d.players.forEach((u, r) -> { if (r.status == Status.PROTECTED) eligible.add(StringTag.valueOf(u.toString())); });
+        d.players.forEach((u, r) -> { if (canVote(r)) eligible.add(StringTag.valueOf(u.toString())); });
         t.put("eligible", eligible);
         t.put("yes", new ListTag());
         t.put("no", new ListTag());
@@ -205,7 +206,7 @@ public final class Policy {
         d.proposals.add(t);
         d.setDirty();
         Government.announce(server, "Proposal #" + id + " by " + byName + ": " + describe(t)
-                + ". Protected players vote with /handle vote " + id + " yes|no within " + Config.VOTE_HOURS.get() + " hours.");
+                + ". Settlers vote with /handle vote " + id + " yes|no within " + Config.VOTE_HOURS.get() + " hours.");
         Warehouse.log(server, "[handle] proposal #" + id + " by " + byName + ": " + describe(t));
         return t;
     }
@@ -241,8 +242,7 @@ public final class Policy {
         CompoundTag t = find(server, id);
         if (t == null) return "No proposal #" + id + ".";
         if (!t.getString("state").equals("open")) return "Proposal #" + id + " is closed (" + t.getString("state") + ").";
-        if (PPData.get(server).player(voter).status != Status.PROTECTED) return "Only Protected players can vote.";
-        if (!contains(t.getList("eligible", Tag.TAG_STRING), voter)) return "Only players who were Protected when #" + id + " was proposed can vote on it.";
+        if (!contains(t.getList("eligible", Tag.TAG_STRING), voter)) return "Only players with " + Config.ACTIVE_MIN_HOURS.get() + " hours played in the 7 days before #" + id + " was proposed can vote on it.";
         ListTag ys = t.getList("yes", Tag.TAG_STRING), ns = t.getList("no", Tag.TAG_STRING);
         removeFrom(ys, voter);
         removeFrom(ns, voter);

@@ -268,6 +268,9 @@ public final class Events {
             Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
             Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
             Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
+            Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
+            Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
+            Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
             Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
         }
     }

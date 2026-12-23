@@ -37,11 +37,12 @@ public final class DeathService {
         long penalty = carriedPart + PenaltyMath.penalty(worth, Config.PENALTY_FLAT.get(), Config.PENALTY_PERCENT.get(), 0);
         if (Config.PENALTY_CAP.get() > 0) penalty = Math.min(penalty, Config.PENALTY_CAP.get());
         // Leave the next protection fee in the bank (the rest becomes debt), so a death never makes someone a Rogue.
-        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.PENALTY, ProtectionFee.reserve());
+        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.DEATH, ProtectionFee.reserve());
         r.diedSinceFee = true;
         if (rogueKill) {
             long paid = Math.round((c.fromBank() + c.fromCarried()) * Config.ROGUE_KILL_KILLER_SHARE.get());
-            long got = paid > 0 ? dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, paid) : 0;
+            long got = Math.max(0, paid); // the killer grabs part of the recovery fee before the couriers take it (the rest leaves the economy)
+            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, got);
             rogue.sendSystemMessage(dev.neoplex.core.Theme.msg("You robbed " + player.getGameProfile().getName() + " of " + Economies.fmt(got) + "."));
         }
 
@@ -54,8 +55,8 @@ public final class DeathService {
             r.keptProgress = player.experienceProgress;
         }
         String pct = new java.text.DecimalFormat("0.##").format(Config.DEATH_CARRIED_PERCENT.get());
-        String msg = (rogueKill ? "A Rogue killed you. " : "") + "Death cost: " + Economies.fmt(penalty)
-                + (carriedPart == penalty ? " (" + pct + "% of what you carried)." : ".");
+        String msg = (rogueKill ? "A Drifter killed you and grabbed part of the fee. " : "") + "Your insurance kicked in: the government recovered your items and shipped them back to you. Recovery fee: "
+                + Economies.fmt(penalty) + (carriedPart == penalty ? " (" + pct + "% of what you carried)." : ".");
         if (c.toDebt() > 0) msg += " You couldn't cover " + Economies.fmt(c.toDebt()) + ", so it was added to your debt.";
         if (c.toDebt() > 0 && Config.DEBT_REVOKES_PROTECTION.get() && r.debt > Config.DEBT_REVOKE_THRESHOLD.get()) {
             int hours = Config.DEBT_GRACE_HOURS.get();
@@ -63,12 +64,12 @@ public final class DeathService {
                 r.status = Status.PLUNDERER;
                 r.pendingStatus = null;
                 r.debtRevocation = false;
-                msg += " You can't afford protection, so you are now a Rogue.";
+                msg += " You can't afford insurance, so you are now a Drifter.";
             } else if (!r.debtRevocation) {
                 r.pendingStatus = Status.PLUNDERER;
                 r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
                 r.debtRevocation = true;
-                msg += " Pay off your debt within " + hours + " hours or you become a Rogue.";
+                msg += " Pay off your debt within " + hours + " hours or you become a Drifter.";
             }
         }
         data.setDirty();

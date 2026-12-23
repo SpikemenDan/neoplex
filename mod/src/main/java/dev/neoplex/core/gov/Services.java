@@ -75,7 +75,7 @@ public final class Services {
     }
 
     public static String describe(CompoundTag t) {
-        return String.format(Locale.ROOT, "%s (%s) %d %d %d to %d %d %d, fee %s, Protected %s, Rogues %s",
+        return String.format(Locale.ROOT, "%s (%s) %d %d %d to %d %d %d, fee %s, Settler %s, Drifters %s",
                 t.getString("name"), t.getString("type"), t.getInt("x1"), t.getInt("y1"), t.getInt("z1"),
                 t.getInt("x2"), t.getInt("y2"), t.getInt("z2"), Economies.fmt(fee(t)), t.getString("protected"), t.getString("plunderer"));
     }
@@ -108,10 +108,10 @@ public final class Services {
                         if (riding.contains(name) || rule.equals(FREE)) { riding.add(name); break; }
                         if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
                             riding.add(name);
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Train fare at " + name + ": " + Economies.fmt(fee) + "."));
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("You're not insured, so the train fare at " + name + " is " + Economies.fmt(fee) + "."));
                         } else {
                             p.stopRiding();
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Rogues can't ride the " + name + " line."
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Only insured players can ride the " + name + " line."
                                     : "You can't afford the " + Economies.fmt(fee) + " fare for " + name + "."));
                         }
                     }
@@ -125,21 +125,21 @@ public final class Services {
                             passes.getAllKeys().removeIf(k -> passes.getLong(k) < now);
                             d.extra.put("roadPasses", passes);
                             d.setDirty();
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Road pass for " + name + ": " + Economies.fmt(fee) + ", good for "
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("You're not insured, so a road pass for " + name + " costs " + Economies.fmt(fee) + ", good for "
                                     + Config.ROAD_PASS_MINUTES.get() + " minutes."));
                         } else {
                             pushed = true;
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Rogues can't use " + name + "."
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Only insured players can use " + name + "."
                                     : "You need " + Economies.fmt(fee) + " for a pass to use " + name + "."));
                         }
                     }
                     default -> {
                         if (was.contains(name) || rule.equals(FREE)) break;
                         if (rule.equals(PAY) && Payments.tryCharge(server, p, fee, Treasury.FEES)) {
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Entry fee for " + name + ": " + Economies.fmt(fee) + "."));
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg("You're not insured, so entry to " + name + " costs " + Economies.fmt(fee) + "."));
                         } else {
                             pushed = true;
-                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Rogues aren't allowed in " + name + "."
+                            p.sendSystemMessage(dev.neoplex.core.Theme.msg(rule.equals(BANNED) ? "Only insured players can enter " + name + "."
                                     : "You need " + Economies.fmt(fee) + " to enter " + name + "."));
                         }
                     }

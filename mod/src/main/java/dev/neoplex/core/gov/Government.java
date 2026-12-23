@@ -88,7 +88,6 @@ public final class Government {
     /** Admin assigns an election winner. Returns an error message or null. */
     public static String assign(MinecraftServer server, Role role, UUID id, String name) {
         PPData d = PPData.get(server);
-        if (d.player(id).status != Status.PROTECTED) return name + " isn't Protected. Only Protected players can hold a role.";
         Role current = roleOf(server, id);
         if (current != null && current != role) return name + " already holds " + current.pretty + ". One role per person.";
         List<UUID> ids = d.roles.computeIfAbsent(role.name(), k -> new ArrayList<>());
@@ -118,16 +117,9 @@ public final class Government {
 
     /** Called whenever a player's status changes. */
     public static void onStatusChanged(MinecraftServer server, UUID id, Status now) {
-        if (now == Status.PROTECTED) return;
-        remove(server, id, "became a Rogue");
-        PPData d = PPData.get(server);
-        if (d.employees.remove(id) != null) { // government jobs are for Protected players only
-            d.setDirty();
-            Warehouse.log(server, "[gov] " + d.player(id).lastName + " lost their government job (became a Rogue)");
-            ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You lost your government job: only Protected players can work for the government."));
-        }
+        // Everyone can hold office and government jobs, Settlers and Drifters alike (user 2026-12-23), so nothing changes.
     }
+
 
     // ---- Config-driven role rules ----
 
@@ -226,7 +218,6 @@ public final class Government {
         if (r == null) return "Only the government can hire.";
         if (roleOf(server, id) != null) return name + " already holds an elected role.";
         if (!canHire(r)) return r.pretty + " can't hire employees.";
-        if (d.player(id).status != Status.PROTECTED) return name + " isn't Protected. Only Protected players can work for the government.";
         d.employees.put(id, r.name());
         d.setDirty();
         Warehouse.log(server, "[gov] " + d.player(boss).lastName + " (" + r.pretty + ") hired " + name);
@@ -257,6 +248,11 @@ public final class Government {
             Vec3 pos = p.position(), last = LAST_POS.put(id, pos);
             if (last == null || last.distanceToSqr(pos) > 1) LAST_MOVE.put(id, now);
             boolean active = now - LAST_MOVE.getOrDefault(id, now) < Config.AFK_MINUTES.get() * 60_000L;
+            if (active && !p.isSpectator()) { // played time: daily sales limit and who counts as active for the price level
+                r.activeMinutes.merge(today, 1, Integer::sum);
+                while (!r.activeMinutes.isEmpty() && r.activeMinutes.firstKey() < today - 8) r.activeMinutes.pollFirstEntry();
+            }
+            r.lastCarried = dev.neoplex.core.economy.Economies.get().carried(p);
             Role official = roleOf(server, id);
             boolean employee = d.employees.containsKey(id);
             if ((official == null && !employee) || !active) continue;

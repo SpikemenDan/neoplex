@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.UUID;
 
-/** Charging rules shared by death penalties, fees, land and warrants. Everything charged goes to the treasury. */
+/** Charging rules shared by death penalties, fees, land and warrants. Charged money goes to the treasury, or disappears for land, protection, death and hoarding (see Treasury). */
 public final class Payments {
 
     /** Result of a charge: what came from the bank, from carried coins, and what became debt. */
@@ -17,6 +17,15 @@ public final class Payments {
     /** True if the player can pay now without going into debt. */
     public static boolean canAfford(MinecraftServer server, ServerPlayer player, long amount) {
         return Economies.get().netWorth(player) >= amount;
+    }
+
+    /** Land and insurance are paid from the bank only (user 2026-12-23); other bills use the bank first, then coins. */
+    public static boolean bankOnly(String category) {
+        return Treasury.LAND.equals(category) || Treasury.PROTECTION.equals(category);
+    }
+
+    public static boolean canAfford(MinecraftServer server, ServerPlayer player, long amount, String category) {
+        return bankOnly(category) ? Economies.get().bank(player.getUUID()) >= amount : canAfford(server, player, amount);
     }
 
     /**
@@ -30,6 +39,7 @@ public final class Payments {
     /** Same, but never takes the last keepInBank from the bank: what can't be covered otherwise becomes debt. */
     public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category, long keepInBank) {
         Economy eco = Economies.get();
+        if (bankOnly(category)) onlineOrNull = null; // never takes carried coins
         boolean cashFirst = onlineOrNull != null && PPData.get(server).player(id).cashFirst;
         long usableBank = Math.max(0, eco.bank(id) - Math.max(0, keepInBank));
         long bank, carried;
@@ -45,6 +55,7 @@ public final class Payments {
         if (shortfall > 0) {
             PPData d = PPData.get(server);
             d.player(id).debt += shortfall;
+            if (Treasury.disappears(category)) d.player(id).vanishDebt += shortfall; // repaid later, it disappears too
             d.setDirty();
         }
         return new Charge(bank, carried, Math.max(0, shortfall));
@@ -53,7 +64,7 @@ public final class Payments {
     /** Charge only if fully affordable. Returns false and takes nothing otherwise. */
     public static boolean tryCharge(MinecraftServer server, ServerPlayer player, long amount, String category) {
         if (amount <= 0) return true;
-        if (!canAfford(server, player, amount)) return false;
+        if (!canAfford(server, player, amount, category)) return false;
         chargeWithDebt(server, player.getUUID(), player, amount, category);
         return true;
     }

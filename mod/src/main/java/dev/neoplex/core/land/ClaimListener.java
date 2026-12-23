@@ -56,14 +56,14 @@ public final class ClaimListener implements IClaimActionListenerAPI {
         LandRules.Verdict v = LandRules.check(server, playerId, level, cx, cz);
         if (v == LandRules.Verdict.NEEDS_LAND_WARRANT) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
-                    Component.literal("Rogues need a land warrant from the government to buy land."));
+                    Component.literal("Drifters need a land warrant from the government to buy land."));
         }
         if (v != LandRules.Verdict.OK) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
                     Component.literal(Config.REFUSAL_MESSAGE.get()));
         }
         long price = LandRules.price(server, playerId, level, cx, cz);
-        if (!Payments.canAfford(server, player, price)) {
+        if (!Payments.canAfford(server, player, price, dev.neoplex.core.economy.Treasury.LAND)) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
                     Component.literal("You can't afford this chunk: it costs " + Economies.fmt(price) + "."));
         }
@@ -99,7 +99,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             Long paid = data.landPaid.remove(key);
             if (paid == null) return;
             long refund = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
-            dev.neoplex.core.economy.Treasury.payOut(server, dev.neoplex.core.economy.Treasury.REFUND, playerId, refund);
+            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.REFUND, playerId, refund); // the ward returns half the offering: new money, never more than was paid
             data.setDirty();
             ServerPlayer player = server.getPlayerList().getPlayer(playerId);
             if (player != null && refund > 0) {

@@ -26,6 +26,15 @@ public final class CreditSelfTest {
         try {
             check(out, "mixin applied", acc instanceof BalanceAccess);
             acc.deposit(100);
+            if (limit <= 0) { // no buying on credit (the default): cards spend only what's in the bank
+                check(out, "card limit is the balance", acc.getMaxWithdrawal() == 100);
+                check(out, "purchase of 150 with 100 refused", !acc.deduct(150, new ReasonHolder()) && data.player(id).debt == 0);
+                check(out, "purchase of 60 with 100 goes through", acc.deduct(60, new ReasonHolder()) && acc.getBalance() == 40);
+                check(out, "no debt from card purchases", data.player(id).debt == 0);
+                acc.deposit(10);
+                check(out, "coin withdrawals never go below 0", !acc.deduct(80, false));
+                return out;
+            }
             check(out, "card limit includes credit", acc.getMaxWithdrawal() == (int) Math.min(Integer.MAX_VALUE, 100 + limit));
             boolean paid = acc.deduct(150, new ReasonHolder());
             check(out, "purchase of 150 with 100 goes through", paid);

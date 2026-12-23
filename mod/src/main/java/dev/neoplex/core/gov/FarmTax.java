@@ -22,13 +22,16 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Collection;
+import net.minecraft.nbt.CompoundTag;
+import java.util.UUID;
 import java.util.Map;
 import java.util.UUID;
 
 /**
- * Farm tax on claimed land (safe zones). Harvested crops and animal products are taxed at 5% of base value and mob
- * drops at 10%, charged to the owner of the claim where they were produced. Tax builds up during the day and is
- * billed once a day; anything the owner can't pay becomes debt. Plunder zones aren't taxed.
+ * Farm tax on players' claims (safe zones), taken as goods: a share of harvested crops (5%) and mob drops (10%) goes
+ * straight from the drops into the government's market vaults, with fractions carried over, so the market has stock
+ * to sell. Nobody is billed money, so the tax shrinks when prices are low. If the vaults are full, nothing is taken.
+ * Rogue Zones and government land aren't taxed.
  */
 public final class FarmTax {
 
@@ -39,70 +42,64 @@ public final class FarmTax {
                 || b instanceof BambooStalkBlock || b == Blocks.MELON || b == Blocks.PUMPKIN;
     }
 
-    static double value(Collection<ItemStack> items) {
-        double v = 0;
-        for (ItemStack st : items) if (!st.isEmpty()) v += BaseValues.of(BuiltInRegistries.ITEM.getKey(st.getItem()).toString()) * st.getCount();
-        return v;
-    }
-
-    static double valueOfEntities(Collection<ItemEntity> drops) {
-        return value(drops.stream().map(ItemEntity::getItem).toList());
-    }
-
-    /** Adds tax for something produced at pos, if it's on a player's claim. */
-    public static void accrue(ServerLevel level, BlockPos pos, double value, double rate) {
-        if (value <= 0 || rate <= 0) return;
+    /** Takes the government's share of drops produced at pos, if it's on a player's claim. */
+    public static void take(ServerLevel level, BlockPos pos, Collection<ItemEntity> drops, double rate) {
+        if (rate <= 0 || drops.isEmpty()) return;
         UUID owner = Opac.owner(level, pos);
-        PPData d = PPData.get(level.getServer());
+        MinecraftServer server = level.getServer();
+        PPData d = PPData.get(server);
         if (owner == null || !d.players.containsKey(owner)) return; // wilderness or server/government claims
-        d.taxDue.merge(owner, value * rate, Double::sum);
+        if (d.vaults.isEmpty()) return;
+        CompoundTag frac = d.extra.getCompound("taxFrac");
+        long taken = 0;
+        for (ItemEntity e : drops) {
+            ItemStack st = e.getItem();
+            if (st.isEmpty() || !Warehouse.tradable(st)) continue;
+            String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+            String key = owner + "|" + id;
+            double total = st.getCount() * rate + frac.getDouble(key);
+            int want = (int) Math.min(st.getCount(), Math.floor(total + 1e-9));
+            if (want <= 0) { frac.putDouble(key, total); continue; }
+            int in = Warehouse.depositToVaults(server, st.copyWithCount(want));
+            frac.putDouble(key, in < want ? frac.getDouble(key) : total - want); // full vaults: nothing taken, nothing owed
+            if (in <= 0) continue;
+            st.shrink(in);
+            e.setItem(st);
+            Warehouse.stockMoved(server, id, in);
+            taken += in;
+        }
+        d.extra.put("taxFrac", frac);
+        if (taken > 0) {
+            CompoundTag t = d.extra.getCompound("taxTaken");
+            long today = PriceHistory.dayNow();
+            if (t.getLong("day") != today) { t = new CompoundTag(); t.putLong("day", today); }
+            t.putLong(owner.toString(), t.getLong(owner.toString()) + taken);
+            d.extra.put("taxTaken", t);
+        }
         d.setDirty();
     }
 
     public static void crops(ServerLevel level, BlockPos pos, BlockState state, Collection<ItemEntity> drops) {
-        if (isCrop(state)) accrue(level, pos, valueOfEntities(drops), Config.TAX_CROPS.get());
+        if (isCrop(state)) take(level, pos, drops, Config.TAX_CROPS.get());
     }
 
     public static void mobDrops(ServerLevel level, BlockPos pos, Collection<ItemEntity> drops) {
-        accrue(level, pos, valueOfEntities(drops), Config.TAX_MOBS.get());
+        take(level, pos, drops, Config.TAX_MOBS.get());
     }
 
-    public static void animalProduct(ServerLevel level, BlockPos pos, ItemStack product) {
-        accrue(level, pos, value(java.util.List.of(product)), Config.TAX_ANIMALS.get());
-    }
+    /** Animal products from interactions (milk) aren't drops, so there's nothing to take: kept for the event hook. */
+    public static void animalProduct(ServerLevel level, BlockPos pos, ItemStack product) {}
 
-    /** Once a minute: sends the daily bill when the day changes. */
+    /** Once a minute: clears any money tax still owed from before farm tax became goods. */
     public static void tick(MinecraftServer server) {
         PPData d = PPData.get(server);
-        long today = PriceHistory.dayNow();
-        if (d.lastTaxDay == today) return;
-        boolean first = d.lastTaxDay < 0;
-        d.lastTaxDay = today;
-        d.setDirty();
-        if (!first) bill(server);
+        if (!d.taxDue.isEmpty()) { d.taxDue.clear(); d.setDirty(); }
     }
 
-    public static long bill(MinecraftServer server) {
-        PPData d = PPData.get(server);
-        long total = 0;
-        for (Map.Entry<UUID, Double> e : new java.util.ArrayList<>(d.taxDue.entrySet())) {
-            long owed = (long) Math.floor(e.getValue());
-            if (owed <= 0) continue;
-            d.taxDue.put(e.getKey(), e.getValue() - owed);
-            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-            var ch = Payments.chargeWithDebt(server, e.getKey(), p, owed, Treasury.TAX);
-            if (ch.toDebt() > 0) dev.neoplex.core.rules.StatusService.startDebtCountdown(server, e.getKey(), "your farm tax");
-            total += owed;
-            if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Farm tax for yesterday: " + Economies.fmt(owed)
-                    + (ch.toDebt() > 0 ? ". " + Economies.fmt(ch.toDebt()) + " of it became debt." : ".")));
-        }
-        d.setDirty();
-        if (total > 0) Warehouse.log(server, "[tax] billed " + total);
-        return total;
-    }
-
-    public static double due(MinecraftServer server, UUID id) {
-        return PPData.get(server).taxDue.getOrDefault(id, 0.0);
+    /** Items taken from this player's land today. */
+    public static long takenToday(MinecraftServer server, UUID id) {
+        CompoundTag t = PPData.get(server).extra.getCompound("taxTaken");
+        return t.getLong("day") == PriceHistory.dayNow() ? t.getLong(id.toString()) : 0;
     }
 
     private FarmTax() {}

@@ -36,14 +36,13 @@ import java.util.UUID;
  * permissions it grants (move, search, seize, break) and how long it lasts. Without one the Sheriff is like anyone else.
  * <ul>
  *   <li>move: use the controls and fuel parts of the player's claimed ships (not their storage), to fly them away,
- *   for example to an impound lot.</li>
+ *   for example to a government lot.</li>
  *   <li>search: look inside the player's containers, on their land and ships, without taking anything.</li>
  *   <li>seize: take items out of those containers.</li>
  *   <li>break: break blocks on the player's land and ships.</li>
  * </ul>
  * Every warrant, search, seizure and break is written to the court log, and the Sheriff sees a countdown boss bar.
- * Impound: a claimed ship parked in an impound area can't be used or broken by anyone but the Sheriff until its
- * owner pays the impound fee (/impound pay), which unlocks it for 30 minutes.
+ * Impounding isn't enforced by the mod: players do it with AeroClaims claims.
  */
 public final class Law {
     /** Warrant permissions. Stored on the named player in PPData.warrants as "neoplexcore:w_<perm>" = expiry (epoch minutes). */
@@ -288,77 +287,11 @@ public final class Law {
                 && b.getZ() >= t.getInt("z1") && b.getZ() <= t.getInt("z2");
     }
 
-    /** Owner of an impounded ship that has no AeroClaims claim. */
-    public static final UUID NO_OWNER = new UUID(0, 0);
-
     /**
-     * The owner of the ship at pos if that ship sits in an impound area, else null. Unclaimed ships in an impound lot
-     * return NO_OWNER: they're locked for everyone but the Sheriff. Claimed ones are recorded so the owner can pay.
+     * Impound lots were dropped (user 2026-12-23): an admin removes a ship's AeroClaims claim and the Sheriff claims it
+     * until the owner pays. Saved impound data in old worlds is simply ignored. Kept so the mixins still link.
      */
-    public static UUID impoundedOwner(ServerLevel level, BlockPos pos) {
-        PPData d = PPData.get(level.getServer());
-        if (d.services.values().stream().noneMatch(t -> Services.IMPOUND.equals(t.getString("type")))) return null;
-        if (!AeroCompat.isShip(level, pos)) return null;
-        BlockPos world = AeroCompat.worldPos(level, pos);
-        if (world == null) return null;
-        boolean inLot = false;
-        for (CompoundTag t : d.services.values())
-            if (Services.IMPOUND.equals(t.getString("type")) && contains(t, level, world)) { inLot = true; break; }
-        if (!inLot) return null;
-        UUID owner = AeroCompat.shipOwner(level, pos);
-        if (owner == null) return NO_OWNER;
-        String ship = AeroCompat.shipId(level, pos);
-        if (ship != null) { // owner + when it was last seen in the lot; /impound pay only counts ships seen there recently
-            CompoundTag imp = d.extra.getCompound("impounded");
-            CompoundTag e = new CompoundTag();
-            e.putString("owner", owner.toString());
-            e.putLong("seen", System.currentTimeMillis());
-            imp.put(ship, e);
-            d.extra.put("impounded", imp);
-            d.setDirty();
-        }
-        return owner;
-    }
-
-    /** True when this player is locked out of the ship block at pos because it's impounded and unpaid. */
-    public static boolean lockedOut(ServerPlayer p, BlockPos pos) {
-        UUID owner = impoundedOwner(p.serverLevel(), pos);
-        if (owner == null || isSheriff(p)) return false;
-        if (owner.equals(NO_OWNER)) {
-            p.sendSystemMessage(Theme.msg("This ship is impounded and has no registered owner. Ask the Sheriff."));
-            return true;
-        }
-        String ship = AeroCompat.shipId(p.serverLevel(), pos);
-        long pass = ship == null ? 0 : PPData.get(p.getServer()).extra.getCompound("impoundPasses").getLong(ship);
-        if (pass > System.currentTimeMillis() && (owner.equals(p.getUUID()) || Opac.sameParty(p.getServer(), owner, p.getUUID()))) return false;
-        p.sendSystemMessage(Theme.msg(owner.equals(p.getUUID())
-                ? "Your ship is impounded. Pay " + Economies.fmt(Config.IMPOUND_FEE.get()) + " with /impound pay to take it back."
-                : "This ship is impounded."));
-        return true;
-    }
-
-    /** Pays the fee for each of the player's impounded ships that isn't already unlocked; unlocks each for impoundUnlockMinutes. */
-    public static String pay(ServerPlayer p) {
-        PPData d = PPData.get(p.getServer());
-        CompoundTag imp = d.extra.getCompound("impounded"), passes = d.extra.getCompound("impoundPasses");
-        long now = System.currentTimeMillis();
-        java.util.List<String> mine = new java.util.ArrayList<>();
-        imp.getAllKeys().removeIf(k -> imp.getCompound(k).getLong("seen") < now - 15 * 60_000L); // moved out or long gone
-        for (String ship : imp.getAllKeys())
-            if (imp.getCompound(ship).getString("owner").equals(p.getUUID().toString()) && passes.getLong(ship) <= now) mine.add(ship);
-        if (mine.isEmpty()) return "None of your ships was seen in an impound lot in the last 15 minutes. If one is there, right-click it first.";
-        long fee = Config.IMPOUND_FEE.get() * mine.size();
-        if (!Payments.tryCharge(p.getServer(), p, fee, Treasury.FEES))
-            return "You need " + Economies.fmt(fee) + " to pay the impound fee for " + mine.size() + " ship(s).";
-        int minutes = Config.IMPOUND_UNLOCK_MINUTES.get();
-        for (String ship : mine) { passes.putLong(ship, now + minutes * 60_000L); imp.remove(ship); }
-        passes.getAllKeys().removeIf(k -> passes.getLong(k) < now);
-        d.extra.put("impoundPasses", passes);
-        d.extra.put("impounded", imp);
-        d.setDirty();
-        Warehouse.log(p.getServer(), "[gov] " + p.getGameProfile().getName() + " paid the impound fee " + fee + " for " + mine.size() + " ship(s)");
-        return "Paid " + Economies.fmt(fee) + ". " + (mine.size() == 1 ? "Your ship is" : "Your " + mine.size() + " ships are") + " unlocked for " + minutes + " minutes, so fly out.";
-    }
+    public static boolean lockedOut(ServerPlayer p, BlockPos pos) { return false; }
 
     /** Sheriff with a move warrant on the ship's owner may use its controls and fuel parts (not its storage). */
     public static boolean mayUseShip(ServerPlayer p, BlockPos pos) {

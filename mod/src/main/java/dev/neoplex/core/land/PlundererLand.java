@@ -51,16 +51,16 @@ public final class PlundererLand {
             long owed = fee * chunks;
             var ch = Payments.chargeWithDebt(server, id, p, owed, Treasury.LAND);
             total += owed;
-            String msg = "Rogue land fee for " + chunks + " chunk(s): " + Economies.fmt(owed)
+            String msg = "Drifter land fee for " + chunks + " chunk(s): " + Economies.fmt(owed)
                     + (ch.toDebt() > 0 ? ". " + Economies.fmt(ch.toDebt()) + " of it became debt." : ".");
-            if (Config.PLUNDERER_LAND_REPOSSESS.get() && d.player(id).debt > Config.CREDIT_LIMIT.get()) {
+            if (Config.PLUNDERER_LAND_REPOSSESS.get() && d.player(id).debt > Config.LAND_REPOSSESS_DEBT.get()) {
                 String taken = repossessOne(server, id);
                 if (taken != null) msg += " Your debt is over the limit, so the government took back chunk " + taken + ".";
             }
             if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
         }
         d.setDirty();
-        if (total > 0) Warehouse.log(server, "[land] Rogue land fees billed " + total);
+        if (total > 0) Warehouse.log(server, "[land] Drifter land fees billed " + total);
         return total;
     }
 
@@ -89,7 +89,7 @@ public final class PlundererLand {
         int chunks = Opac.ownedChunks(server, id);
         ServerPlayer p = server.getPlayerList().getPlayer(id);
         if (chunks <= 0 || p == null) return;
-        p.sendSystemMessage(dev.neoplex.core.Theme.msg("Your " + chunks + " chunk(s) stay safe, but Rogue land costs "
+        p.sendSystemMessage(dev.neoplex.core.Theme.msg("Your " + chunks + " chunk(s) stay safe, but Drifter land costs "
                 + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk ("
                 + Economies.fmt(LandRules.plundererFee(server) * chunks) + " a day for you)."));
     }

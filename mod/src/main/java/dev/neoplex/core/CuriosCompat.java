@@ -42,9 +42,9 @@ public final class CuriosCompat {
                 }
             });
             active = true;
-            LOG.info("Neoplex Core: Protected players keep their Curios slots (backpacks) on death");
+            LOG.info("Neoplex Core: Settlers keep their Curios slots (backpacks) on death");
         } catch (ReflectiveOperationException | ClassCastException ex) {
-            LOG.error("Neoplex Core: Curios is loaded but its drop rules couldn't be hooked; Protected players will drop Curios items", ex);
+            LOG.error("Neoplex Core: Curios is loaded but its drop rules couldn't be hooked; Settlers will drop Curios items", ex);
         }
     }
 
