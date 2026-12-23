@@ -21,7 +21,7 @@ public final class CreditSelfTest {
         List<String> out = new ArrayList<>();
         UUID id = UUID.randomUUID();
         PPData data = PPData.get(server);
-        long limit = Config.CREDIT_LIMIT.get();
+        long limit = 0; // no buying on credit
         BankAccount acc = Numismatics.BANK.getOrCreateAccount(id, BankAccount.Type.PLAYER);
         try {
             check(out, "mixin applied", acc instanceof BalanceAccess);

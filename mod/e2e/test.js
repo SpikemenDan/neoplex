@@ -121,6 +121,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('switch queued for 24 hours, joining fee is 7 days of the daily fee', m && /in 24 hours/.test(m) && /Paid 252/.test(m), m);
   m = await run(B, '/pp', /becoming/);
   check('pending switch shown', !!m, m);
+  m = await run(B, '/pp status protected', /cancelled|already/);
+  check('asking again cancels the switch and refunds the joining fee', m && /Switch cancelled/.test(m) && /252 Plex joining fee is back/.test(m), m);
+  m = await run(B, '/pp status protected', /become|now/);
+  check('the switch can be queued again', m && /Paid 252/.test(m), m);
 
   // Protected death keeps items and charges penalty
   cmd('ppadmin setstatus Bob protected');
@@ -211,14 +215,14 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
   // Employees move stock from the intake to the shelf
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
-  cmd('item replace block 303 -61 301 container.1 with minecraft:beef 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
+  cmd('item replace block 303 -61 301 container.1 with minecraft:coal 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
   cw = await openCounter(B);
   if (cw) {
     check('shelf items are listed', cw.slots[9] && cw.slots[9].name === 'iron_ingot', cw.slots[9] && cw.slots[9].name);
     B.chatLog.length = 0;
     await B.clickWindow(9, 0, 0); // buy 1
     m = await said(B, /Bought|can't|sold out/);
-    check('crafted goods on a shelf are not for sale', cw.slots[10] && cw.slots[10].name === 'beef' && (!cw.slots[11] || cw.slots[11].name !== 'oak_planks'), cw.slots.slice(9, 13).map(i => i && i.name).join(','));
+    check('crafted goods on a shelf are not for sale', cw.slots[10] && cw.slots[10].name === 'coal' && (!cw.slots[11] || cw.slots[11].name !== 'oak_planks'), cw.slots.slice(9, 13).map(i => i && i.name).join(','));
     check('players buy from the shelf at the same price', m && /Bought 1 Iron Ingot for 8/.test(m), m);
     B.closeWindow(cw); await sleep(500);
   }
@@ -259,7 +263,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
   const auditOut = log.slice(n0, n0 + 4).join(' | ');
-  check('audit catches stock put on a shelf outside the market (beef +4), ignores crafted goods, and iron matches', /minecraft:beef: \+4/.test(auditOut) && !/oak_planks/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
+  check('audit catches stock put on a shelf outside the market (coal +4), ignores crafted goods, and iron matches', /minecraft:coal: \+4/.test(auditOut) && !/oak_planks/.test(auditOut) && !/iron_ingot/.test(auditOut), auditOut);
   // Shipping to the Mainland: daily shipment, a player's dock at a trade port, commission
   cmd('item replace block 303 -61 301 container.5 with minecraft:iron_ingot 60'); await sleep(500);
   n0 = log.length; cmd('ppadmin shipday'); await sleep(1000);
@@ -372,11 +376,19 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('tp Alice 400 -60 400'); cmd('tp Bob 401 -60 400');
   cmd('effect give Bob minecraft:strength 120 20');
   await sleep(7000);
+  cmd('ppadmin pay Bob 200'); await sleep(500);
+  m = await run(B, '/bounty place Alice 100', /Bounty placed|bank|least/);
+  check('a player places a bounty, paid up front from their bank', m && /Bounty placed/.test(m), m);
+  m = await run(A, '/bounty', /Placed bounty/);
+  check('/bounty lists placed bounties', m && /Placed bounty on Alice: 100/.test(m), m);
+  { const h0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+    check('held bounty money is counted on its own', log.slice(h0).some(l => /Held for bounties 100 Plex/.test(l) && /Coins in circulation 0 Plex/.test(l)), log.slice(h0).join(' | ')); }
   B.chatLog.length = 0;
   cmd('ppadmin bounty start Alice');
   check('bounty announced', !!(await said(B, /Daily bounty: Alice/)), B.chatLog.join(' | '));
   for (let i = 0; i < 6 && A.health > 0; i++) { B.attack(A.entity); await sleep(700); }
   check('bounty kill pays killer', !!(await said(B, /Bob claimed the bounty on Alice for 512/, 5000)), B.chatLog.slice(-4).join(' | '));
+  check('whoever placed a bounty cannot claim it', !B.chatLog.some(x => /in bounties on Alice/.test(x)), B.chatLog.slice(-4).join(' | '));
 
   // Unclaim refund
   A.respawn(); await sleep(1500);
@@ -388,6 +400,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   const sb = Object.values(B.scoreboards || {}).find(o => o.name === 'neoplex_money');
   const sbText = sb ? JSON.stringify(sb.items.map(i => i.displayName && i.displayName.toString())) : 'none';
   check('sidebar shows own bank balance', sb && /Bank:/.test(sbText), sbText);
+  m = await run(B, '/bounty cancel Alice', /cancelled|No bounty|fight/);
+  check('cancelling a bounty refunds it in full', m && /Bounty cancelled; 100 Plex refunded/.test(m), m);
   A.chatLog.length = 0;
   B.chat('/trade Alice');
   check('trade request reaches the other player', !!(await said(A, /Bob wants to trade/)), A.chatLog.join(' | '));
@@ -441,8 +455,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('/chart draws the held item', m && /Chart: Iron Ingot \(7 days\)/.test(m), m);
   await sleep(500);
   check('chart map handed over', A.inventory.items().some(i => i.name === 'filled_map'), A.inventory.items().map(i => i.name).join(','));
-  m = await run(A, '/chart economy all', /Chart:/);
-  check('/chart economy works', m && /Economy index \(all time\)/.test(m), m);
+  m = await run(A, '/chart all', /Chart:/);
+  check('/chart with a range works', m && /Iron Ingot \(all time\)/.test(m), m);
   const maps = A.inventory.items().filter(i => i.name === 'filled_map').length;
   check('charts reuse one map', maps === 1, `maps=${maps}`);
   const ew = await new Promise(res => { A.once('windowOpen', res); A.chat('/economy'); setTimeout(() => res(null), 5000); });
@@ -474,17 +488,17 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     const t = log.slice(c0).join(' | ');
     check('the bounty can be paused for a while, within the limit, and resumed', /Bounty paused for 2 hour/.test(t) && /at most 72 hours/.test(t) && /running again/.test(t), t); }
   A.chatLog.length = 0; B.chatLog.length = 0;
-  cmd('handle issue Alice trainFare 20');
-  check('a justice\'s economy warrant is announced to everyone', !!(await said(B, /issued economy warrant #1: Alice may set trainFare to 20/)), B.chatLog.join(' | '));
+  cmd('handle issue Alice placedBountyMin 20');
+  check('a justice\'s economy warrant is announced to everyone', !!(await said(B, /issued economy warrant #1: Alice may set placedBountyMin to 20/)), B.chatLog.join(' | '));
   m = await run(B, '/handle use 1', /isn't yours|warrant/);
   check('only the named player can use an economy warrant', m && /isn't yours/.test(m), m);
   B.chatLog.length = 0;
   m = await run(A, '/handle use 1', /Done|warrant/);
-  check('the Economist uses the warrant to change the setting', m && /trainFare is now 20/.test(m) && !!(await said(B, /used economy warrant #1: trainFare is now 20 \(was 16\)/)), m + ' | ' + B.chatLog.join(' | '));
+  check('the Economist uses the warrant to change the setting', m && /placedBountyMin is now 20/.test(m) && !!(await said(B, /used economy warrant #1: placedBountyMin is now 20 \(was 16\)/)), m + ' | ' + B.chatLog.join(' | '));
   m = await run(A, '/handle use 1', /already|warrant/);
   check('an economy warrant works only once', m && /already used/.test(m), m);
   m = await run(A, '/handle list', /warrants/);
-  check('/handle list keeps the record', m && /#1/.test(m) && /trainFare/.test(m), m);
+  check('/handle list keeps the record', m && /#1/.test(m) && /placedBountyMin/.test(m), m);
   m = await run(A, '/gov pay Bob 10', /Unknown|incorrect/i);
   check('officials can\'t pay government money out', !!m, m);
   m = await run(A, '/gov donate 5', /Donat|enough/);
@@ -520,22 +534,6 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('the new target price applies and the target supply is kept', m && /gunpowder: 6\.0 each/.test(m) && /of a normal 20000\. Target price 3\.0/.test(m), m);
   cmd('clear Alice');
 
-  // Service areas: fees and bans for Plunderers inside safe zones
-  cmd('gov service add gate service 0 -61 12 3 -57 15');
-  cmd('gov service add line train 8 -61 0 12 -57 5');
-  cmd('tp Bob 6 -60 6'); await sleep(2000);
-  B.chatLog.length = 0; cmd('tp Bob 1 -60 13');
-  await sleep(2500);
-  check('plain service areas charge no entry fee (players run them)', !B.chatLog.some(x => /gate/.test(x)), B.chatLog.join(' | '));
-  A.chatLog.length = 0; cmd('tp Alice 2 -60 14'); await sleep(2000);
-  check('Protected enter for free', !A.chatLog.some(x => /gate/.test(x)), A.chatLog.join(' | '));
-  cmd('tp Bob 10 -60 8'); await sleep(1500);
-  cmd('summon minecraft:minecart 10 -60 2'); cmd('tp Bob 10 -60 2'); await sleep(500);
-  B.chatLog.length = 0;
-  cmd('ride Bob mount @e[type=minecraft:minecart,limit=1,sort=nearest]');
-  m = await said(B, /train fare|fare/, 4000);
-  check('Plunderers pay the train fare (set by the vote)', m && /train fare at line is 20/.test(m), B.chatLog.join(' | '));
-  cmd('kill @e[type=minecraft:minecart]');
   g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
   check('money still conserved after taxes and fees', log.slice(g0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(g0).join(' | '));
   m = await run(B, '/handle', /warrants/);

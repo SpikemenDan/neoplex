@@ -135,6 +135,7 @@ public final class Events {
         dev.neoplex.core.trade.TradeManager.cancelFor(player.getUUID(), player.getGameProfile().getName() + " died"); // items back first
         DeathService.onDeath(player, killer);
         BountyService.onDeath(server, player, killer);
+        dev.neoplex.core.rules.PlacedBounties.onDeath(server, player, killer);
         AtmService.onDeath(server, player, killer);
         CombatTracker.clear(player.getUUID());
     }
@@ -210,7 +211,6 @@ public final class Events {
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
         PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
         dev.neoplex.core.gov.Government.forget(p.getUUID());
-        dev.neoplex.core.gov.Services.forget(p.getUUID());
         if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
             p.getServer().getPlayerList().broadcastSystemMessage(
                     Component.literal(p.getGameProfile().getName() + " logged out during a fight and died.").withStyle(ChatFormatting.RED), false);
@@ -219,7 +219,6 @@ public final class Events {
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
         PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
         dev.neoplex.core.gov.Government.forget(p.getUUID());
-        dev.neoplex.core.gov.Services.forget(p.getUUID());
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
         dev.neoplex.core.land.LandNames.forget(p.getUUID());
@@ -255,7 +254,6 @@ public final class Events {
         Perf.run("BountyService", () -> BountyService.tick(server));
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
         Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
-        Perf.run("Services", () -> dev.neoplex.core.gov.Services.tick(server));
         Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
         if (server.getTickCount() % 1200 == 0) {
             Perf.run("BankService", () -> BankService.tick(server));
