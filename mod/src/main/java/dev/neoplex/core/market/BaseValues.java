@@ -31,7 +31,8 @@ public final class BaseValues {
         long t0 = System.currentTimeMillis();
         List<String> ids = new ArrayList<>();
         for (ResourceLocation k : BuiltInRegistries.ITEM.keySet()) ids.add(k.toString());
-        Map<String, Double> seeds = ValueSolver.seeds(Config.BASE_VALUES.get(), ids);
+        Map<String, Double> seeds = new HashMap<>(ValueSolver.seeds(Config.BASE_VALUES.get(), ids));
+        int fromTags = seedTags(seeds);
 
         List<ValueSolver.Recipe> recipes = new ArrayList<>();
         java.util.Set<String> ignored = new java.util.HashSet<>(Config.IGNORED_RECIPE_TYPES.get());
@@ -53,7 +54,8 @@ public final class BaseValues {
                     if (!opts.isEmpty()) slots.add(opts);
                 }
                 double extra = r instanceof AbstractCookingRecipe ? 0.125 : 0; // fuel: an eighth of a coal
-                recipes.add(new ValueSolver.Recipe(h.id().toString(), PriceBook.id(out), out.getCount(), slots, extra));
+                double cooking = Warehouse.farmGood(PriceBook.id(out)) ? Config.COOKING_MARKUP.get() : 0; // dishes pay for the cooking
+                recipes.add(new ValueSolver.Recipe(h.id().toString(), PriceBook.id(out), out.getCount(), slots, extra, cooking));
             } catch (Throwable t) {
                 skipped++;
             }
@@ -64,8 +66,28 @@ public final class BaseValues {
         for (String id : seeds.keySet()) via.put(id, "config");
         values = new HashMap<>(solved);
         sources = via;
-        NeoplexCore.LOGGER.info("Base values: {} items priced from {} raw values and {} recipes ({} skipped), the rest by rarity, in {} ms",
-                solved.size(), seeds.size(), recipes.size(), skipped, System.currentTimeMillis() - t0);
+        NeoplexCore.LOGGER.info("Base values: {} items priced from {} raw values ({} from tags) and {} recipes ({} skipped), the rest by rarity, in {} ms",
+                solved.size(), seeds.size(), fromTags, recipes.size(), skipped, System.currentTimeMillis() - t0);
+    }
+
+    /** Adds tagBaseValues for items no baseValues entry covers (modded crops and raw foods). Returns how many. */
+    private static int seedTags(Map<String, Double> seeds) {
+        int n = 0;
+        for (String line : Config.CROP_VALUES.get()) {
+            String[] kv = line.split("=", 2);
+            if (kv.length != 2) continue;
+            double v;
+            try { v = Double.parseDouble(kv[1].trim()); } catch (NumberFormatException e) { continue; }
+            ResourceLocation tag = ResourceLocation.tryParse(kv[0].trim().replaceFirst("^#", ""));
+            if (tag == null) continue;
+            var set = BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, tag));
+            if (set.isEmpty()) continue;
+            for (var holder : set.get()) {
+                String id = BuiltInRegistries.ITEM.getKey(holder.value()).toString();
+                if (seeds.putIfAbsent(id, v) == null) n++;
+            }
+        }
+        return n;
     }
 
     /** Ingredient fields of recipes whose getIngredients() is empty (vanilla smithing recipes). */

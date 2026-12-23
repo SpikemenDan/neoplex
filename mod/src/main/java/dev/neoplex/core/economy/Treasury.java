@@ -38,10 +38,11 @@ public final class Treasury {
     public static final String DONATION = "donation";           // in: gifts to the government
     public static final String PROTECTION = "protection";       // removed: insurance (joining and daily fees)
     public static final String DEATH = "death";                 // removed: the recovery fee on a Settler's death
+    public static final String IMPORTS = "imports";             // removed: seeds, saplings and fertilizer bought from the Mainland
 
     /** Categories whose money leaves the economy instead of reaching the treasury. */
     public static boolean disappears(String category) {
-        return LAND.equals(category) || PROTECTION.equals(category) || DEATH.equals(category);
+        return LAND.equals(category) || PROTECTION.equals(category) || DEATH.equals(category) || IMPORTS.equals(category);
     }
 
     public static long removed(MinecraftServer server) { return PPData.get(server).extra.getLong("removed"); }

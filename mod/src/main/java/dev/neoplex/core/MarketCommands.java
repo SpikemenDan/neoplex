@@ -108,6 +108,13 @@ public final class MarketCommands {
                                     + ". Put it on a lectern, then set the intake and shelf chests. Any older book for this counter no longer works."), true);
                             return 1;
                         })))
+                        .then(literal("farmbook").then(argument("name", StringArgumentType.word()).executes(c -> {
+                            String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name"), "farm");
+                            if (err != null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg(err)); return 0; }
+                            c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Certified farmer's market book for counter " + StringArgumentType.getString(c, "name")
+                                    + ". Put it on a lectern, then set the intake and shelf chests. Any older book for this counter no longer works."), true);
+                            return 1;
+                        })))
                         .then(literal("intake").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
                                 .executes(c -> counterSet(c, "intake")))))
                         .then(literal("shelf").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
@@ -123,8 +130,13 @@ public final class MarketCommands {
         String id = PriceBook.id(held);
         Warehouse.refresh(c.getSource().getServer());
         boolean food = held.has(DataComponents.FOOD);
-        if (!Warehouse.rawGood(id)) {
-            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the government only trades raw materials, so players set this price. Base value "
+        if (Warehouse.importGood(id)) {
+            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the farmer's market imports this from " + dev.neoplex.core.Config.MAINLAND_NAME.get()
+                    + " for " + Economies.fmt(Warehouse.importPrice(id, 1)) + " each. It doesn't buy it back."));
+            return 1;
+        }
+        if (!Warehouse.traded(id)) {
+            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the government only trades raw materials, crops and food, so players set this price. Base value "
                     + PriceBook.fmtUnit(BaseValues.of(id)) + "."));
             return 1;
         }
