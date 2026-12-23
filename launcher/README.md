@@ -72,4 +72,5 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 ### Picture and Fonts
 
 - `assets/harbor.jpg` is Novigrad, a harbor city, from the gallery of [Noble Shaders](https://modrinth.com/shader/noble) by BelmuTM (GPL-3.0-only). It's the same picture as on the website's main page.
-- Bungee (`assets/Bungee-OFL.txt`) and Exo 2 (`assets/Exo2-OFL.txt`), both under the SIL Open Font License.
+- Bungee, under the SIL Open Font License (`assets/Bungee-OFL.txt`).
+- The small icons are drawn as squares in `icons.go`.
