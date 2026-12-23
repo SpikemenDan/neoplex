@@ -107,10 +107,6 @@ public final class Commands {
                 .then(literal("name").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
                     c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
                     return 1;
-                })))
-                .then(literal("section").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
-                    c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.section(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
-                    return 1;
                 }))));
 
         java.util.function.Predicate<net.minecraft.commands.CommandSourceStack> lawman = s -> s.hasPermission(2) || (s.getPlayer() != null
@@ -126,6 +122,7 @@ public final class Commands {
                                         .then(argument("hours", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
                                                 .then(argument("reason", StringArgumentType.greedyString()).executes(c -> warrantIssue(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "hours")))))
                                         .then(argument("reason", StringArgumentType.greedyString()).executes(c -> warrantIssue(c, Config.WARRANT_DEFAULT_HOURS.get()))))))
+                .then(literal("unclaim").executes(c -> say(c, dev.neoplex.core.gov.Law.unclaimShip(c.getSource().getPlayerOrException()))))
                 .then(literal("revoke").requires(s -> s.hasPermission(2) || (s.getPlayer() != null
                                 && dev.neoplex.core.gov.Government.can(s.getServer(), s.getPlayer().getUUID(), dev.neoplex.core.gov.Role.Perm.COURT)))
                         .then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> {
@@ -189,23 +186,6 @@ public final class Commands {
                         .then(literal("clear").executes(c -> {
                             BountyService.clear(c.getSource().getServer());
                             c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Bounty cleared."), true);
-                            return 1;
-                        })))
-                .then(literal("automation")
-                        .then(literal("stations").executes(c -> {
-                            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Delight block entities:\n  " + String.join("\n  ", HandmadeFood.delightTypes())));
-                            return 1;
-                        }))
-                        .then(literal("probe").then(argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
-                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos");
-                            var h = c.getSource().getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, net.minecraft.core.Direction.UP);
-                            String fan = HandmadeFood.fanCooks(c.getSource().getLevel());
-                            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Machine view of " + pos.toShortString() + ": " + (h == null ? "no inventory" : h.getSlots() + " slots") + ". Fan smoking raw beef: " + fan));
-                            return 1;
-                        })))
-                        .then(literal("reload").executes(c -> {
-                            int n = HandmadeFood.reload();
-                            c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Machines are blocked from " + n + " cooking station type(s)."), true);
                             return 1;
                         })))
                 .then(literal("perf").executes(c -> {

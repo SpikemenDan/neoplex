@@ -30,7 +30,6 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue ATM_FEE_MAX_SAFE;
     public static final ModConfigSpec.LongValue ATM_FEE_MIN;
     public static final ModConfigSpec.DoubleValue ATM_TAX_SHARE;
-    public static final ModConfigSpec.DoubleValue ROBBERY_BOUNTY_SHARE;
     public static final ModConfigSpec.IntValue ROBBERY_TAG_SECONDS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> LEDGER_TEST_COINS;
 
@@ -61,18 +60,12 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WARRANT_DIMENSIONS;
     public static final ModConfigSpec.LongValue WARRANT_PRICE_PER_CHUNK;
     public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_NEEDS_WARRANT;
-    public static final ModConfigSpec.BooleanValue HANDMADE_FOOD;
     public static final ModConfigSpec.BooleanValue LAND_TITLES;
     public static final ModConfigSpec.BooleanValue NO_FOOD_TRADES;
     public static final ModConfigSpec.BooleanValue ROGUE_SHIPS_UNPROTECTED;
     public static final ModConfigSpec.IntValue WARRANT_DEFAULT_HOURS;
     public static final ModConfigSpec.IntValue WARRANT_MAX_HOURS;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
-    public static final ModConfigSpec.BooleanValue HANDMADE_ALLOW_HOPPERS;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDMADE_MACHINE_RECIPE_TYPES;
-    public static final ModConfigSpec.BooleanValue HANDMADE_NO_FAN_COOKING;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_ITEMS;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDMADE_STATIONS;
     public static final ModConfigSpec.BooleanValue LAND_COMPOUND;
     public static final ModConfigSpec.LongValue PLUNDERER_WARRANT_PRICE_PER_CHUNK;
     public static final ModConfigSpec.LongValue PLUNDERER_LAND_FEE_PER_CHUNK;
@@ -114,10 +107,6 @@ public final class Config {
     public static final ModConfigSpec.LongValue WAGE_BASE;
     public static final ModConfigSpec.IntValue WAGE_MAX_HOURS;
     public static final ModConfigSpec.IntValue AFK_MINUTES;
-    public static final ModConfigSpec.IntValue VOTE_HOURS;
-    public static final ModConfigSpec.DoubleValue QUORUM_SHARE;
-    public static final ModConfigSpec.IntValue QUORUM_MIN;
-    public static final ModConfigSpec.IntValue ACTIVE_DAYS;
     // Price index
     public static final ModConfigSpec.ConfigValue<List<? extends String>> INDEX_BASKET;
     public static final ModConfigSpec.IntValue INDEX_AVERAGE_DAYS;
@@ -149,30 +138,22 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ROLE_SEATS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HIRING_ROLES;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ROLE_WAGES;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> TERM_DAYS;
-    public static final ModConfigSpec.IntValue TERM_DAYS_DEFAULT;
-    public static final ModConfigSpec.IntValue FIRST_MONTH_TERM_DAYS;
-    public static final ModConfigSpec.BooleanValue VACATE_ON_TERM_END;
-    public static final ModConfigSpec.DoubleValue VOTE_MAJORITY;
-    public static final ModConfigSpec.LongValue GOV_PAY_DAILY_LIMIT;
     public static final ModConfigSpec.IntValue BOUNTIES_PER_DAY;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ATM_FEE_STEPS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HANDLE_LOCKED;
     public static final ModConfigSpec.BooleanValue CLAIM_ONLY_WHERE_STANDING;
     public static final ModConfigSpec.IntValue DECOY_GROUP_SIZE;
     public static final ModConfigSpec.BooleanValue GOV_LAND_ACCESS;
-    public static final ModConfigSpec.IntValue ROBBERY_BOUNTIES_PER_DAY;
     public static final ModConfigSpec.IntValue BOUNTY_PAUSE_MAX_HOURS;
     // Economy v2: money and shipping (design doc "Next version: money and shipping", approved 2026-12-23)
     public static final ModConfigSpec.IntValue ACTIVE_MIN_HOURS;
     public static final ModConfigSpec.DoubleValue NORMAL_STOCK_PLAYERS, NORMAL_STOCK_MIN, NORMAL_STOCK_MAX;
     public static final ModConfigSpec.LongValue SAVINGS_PER_PLAYER;
     public static final ModConfigSpec.IntValue SAVINGS_MIN_PLAYERS;
-    public static final ModConfigSpec.DoubleValue MAINLAND_RATE_DAILY, MAINLAND_RATE_MAX, AUTO_SHIP_SHARE;
+    public static final ModConfigSpec.DoubleValue AUTO_SHIP_SHARE, MAINLAND_PRICE_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<String> MAINLAND_NAME;
     public static final ModConfigSpec.DoubleValue SHIP_DAILY_SHARE, HAUL_PAY_MIN, HAUL_PAY_MAX;
     public static final ModConfigSpec.IntValue LAUNCH_BORDER, PORT_RETIRE_DAYS, PORT_RADIUS;
-    public static final ModConfigSpec.LongValue ROBBERY_BOUNTY_MAX;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -203,7 +184,6 @@ public final class Config {
         ATM_FEE_MAX_SAFE = b.comment("Highest fee an owner can set in Safe Zones (1 = no cap, the default)").defineInRange("atmFeeMaxSafe", 1.0, 0.0, 1.0);
         ATM_FEE_MIN = b.comment("Smallest fee in currency units when the fee isn't 0%").defineInRange("atmFeeMin", 1L, 0L, 1_000_000L);
         ATM_TAX_SHARE = b.comment("Share of each safe-zone ATM fee that goes to the treasury as tax (Rogue Lands ATMs pay none)").defineInRange("atmTaxShare", 0.10, 0.0, 1.0);
-        ROBBERY_BOUNTY_SHARE = b.comment("A robber gets a bounty of this share of what the drawer held, paid by the treasury").defineInRange("robberyBountyShare", 0.25, 0.0, 10.0);
         ROBBERY_TAG_SECONDS = b.comment("A robber counts as in a fight for this long (logging out kills them)").defineInRange("robberyTagSeconds", 60, 0, 3600);
         LEDGER_TEST_COINS = b.comment("Only for the ledger backend (tests): items that act as coins, as id=value")
                 .defineListAllowEmpty("ledgerTestCoins", List.of(), () -> "", o -> o instanceof String);
@@ -249,17 +229,6 @@ public final class Config {
         ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Drifter kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
         NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
-        HANDMADE_FOOD = b.comment("Off by default (user 2026-12-23: too harsh). true: Create funnels, chutes, arms and deployers can't use cooking stations, Create food recipes are removed and fans can't cook food").define("handmadeFood", false);
-        HANDMADE_ALLOW_HOPPERS = b.comment("Vanilla hoppers may still feed and empty cooking stations").define("allowHoppers", true);
-        HANDMADE_MACHINE_RECIPE_TYPES = b.comment("Machine recipe types whose food-making recipes are removed (any recipe here that makes food)")
-                .defineListAllowEmpty("machineFoodRecipeTypes", List.of("create:mixing", "create:compacting", "create:filling", "create:emptying", "create:milling", "create:crushing",
-                        "create:pressing", "create:deploying", "create:item_application", "create:sequenced_assembly", "create:cutting", "create:haunting", "create:splashing"), () -> "", o -> o instanceof String);
-        HANDMADE_NO_FAN_COOKING = b.comment("Create encased fans can't smoke or blast food").define("noFanCooking", true);
-        DISABLED_ITEMS = b.comment("Items that are removed wherever they show up (inventories, dropped items, item frames). Off by default; add minecraft:elytra to also stop all gliding.")
-                .defineListAllowEmpty("disabledItems", List.of(), () -> "", o -> o instanceof String);
-        HANDMADE_STATIONS = b.comment("Block entity ids of cooking stations machines can't touch (/ppadmin automation stations lists the pack's)")
-                .defineListAllowEmpty("handmadeStations", List.of("farmersdelight:cooking_pot", "farmersdelight:cutting_board", "farmersdelight:skillet", "farmersdelight:stove",
-                        "ends_delight:end_stove", "minersdelight:copper_pot", "mynethersdelight:nether_stove", "mynethersdelight:blazier", "ubesdelight:baking_mat_bamboo", "zenadesidelight:tandoor_be", "minecraft:smoker"), () -> "", o -> o instanceof String);
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
         PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Drifters need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
         PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
@@ -371,10 +340,6 @@ public final class Config {
         WAGE_BASE = b.comment("Government employee wage per active hour at price index 100 (scaled by the index)").defineInRange("wageBase", 48L, 0L, 1_000_000L);
         WAGE_MAX_HOURS = b.comment("Paid hours per employee per day").defineInRange("wageMaxHoursPerDay", 8, 0, 24);
         AFK_MINUTES = b.comment("Minutes without moving before a player stops counting as active").defineInRange("afkMinutes", 5, 1, 60);
-        VOTE_HOURS = b.comment("How long a /handle proposal stays open for votes").defineInRange("voteHours", 24, 1, 24 * 14);
-        QUORUM_SHARE = b.comment("Share of eligible voters (anyone with activeMinHours played in the last 7 days) who must vote").defineInRange("quorumShare", 0.25, 0.0, 1.0);
-        QUORUM_MIN = b.comment("Never fewer votes than this").defineInRange("quorumMin", 3, 1, 1000);
-        ACTIVE_DAYS = b.comment("A player counts as active if seen within this many days").defineInRange("activeDays", 7, 1, 90);
         b.pop();
 
         b.push("priceIndex");
@@ -434,12 +399,6 @@ public final class Config {
         HIRING_ROLES = b.comment("Roles that can hire government employees").defineListAllowEmpty("hiringRoles", List.of("PRESIDENT", "MINISTER", "TREASURER", "SHERIFF"), () -> "", o -> o instanceof String);
         ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=amount\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
                 List.of("PRESIDENT=96", "ECONOMIST=72", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
-        TERM_DAYS = b.comment("Term length per role in days: \"ROLE=days\"").defineListAllowEmpty("termDays", List.of("JUSTICE=28"), () -> "", o -> o instanceof String);
-        TERM_DAYS_DEFAULT = b.comment("Term length for roles not in termDays").defineInRange("termDaysDefault", 14, 1, 365);
-        FIRST_MONTH_TERM_DAYS = b.comment("Term length for every role during the government's first 30 days. 0 = no special first month").defineInRange("firstMonthTermDays", 7, 0, 365);
-        VACATE_ON_TERM_END = b.comment("When a term ends the seat becomes vacant (false = the holder stays until an admin assigns the next winner)").define("vacateOnTermEnd", false);
-        VOTE_MAJORITY = b.comment("Share of yes votes (of yes + no) a proposal needs to pass. 0.5 = more yes than no").defineInRange("voteMajority", 0.5, 0.0, 1.0);
-        GOV_PAY_DAILY_LIMIT = b.comment("Most the Treasurer can pay out with /gov pay per day (0 = no limit, the default). Payments are announced and can't go to the payer.").defineInRange("govPayDailyLimit", 0L, 0L, Long.MAX_VALUE);
         b.pop();
 
         b.push("economy_v2");
@@ -449,8 +408,7 @@ public final class Config {
         NORMAL_STOCK_MAX = b.comment("Highest normal-stock multiplier").defineInRange("normalStockMax", 5.0, 1.0, 100.0);
         SAVINGS_PER_PLAYER = b.comment("Government savings limit per active player: at or above it, the Mainland pays the government nothing for shipments").defineInRange("savingsPerPlayer", 1000L, 0L, Long.MAX_VALUE);
         SAVINGS_MIN_PLAYERS = b.comment("The savings limit counts at least this many active players").defineInRange("savingsMinPlayers", 8, 0, 10_000);
-        MAINLAND_RATE_DAILY = b.comment("Most the Mainland rate moves in a day (0.10 = 10%)").defineInRange("mainlandRateDailyChange", 0.10, 0.0, 1.0);
-        MAINLAND_RATE_MAX = b.comment("Highest Mainland rate (it never goes below 1)").defineInRange("mainlandRateMax", 3.0, 1.0, 100.0);
+        MAINLAND_PRICE_MULTIPLIER = b.comment("The Mainland pays a fixed price: count x the item's base value (its target price if it has one) x this. Never moves with stock or the treasury.").defineInRange("mainlandPriceMultiplier", 1.0, 0.0, 100.0);
         AUTO_SHIP_SHARE = b.comment("Share of the value the government gets for goods nobody hauled (they ship by themselves)").defineInRange("autoShipShare", 0.5, 0.0, 1.0);
         MAINLAND_NAME = b.comment("Story name of the outside world beyond the border").define("mainlandName", "the Mainland");
         SHIP_DAILY_SHARE = b.comment("Share of each item's market stock shipped to the outside market each day").defineInRange("dailyShipmentShare", 0.10, 0.0, 1.0);
@@ -468,9 +426,7 @@ public final class Config {
         CLAIM_ONLY_WHERE_STANDING = b.comment("Land can only be claimed in the chunk the player stands in (stops map probing and area claims)").define("claimOnlyWhereStanding", true);
         DECOY_GROUP_SIZE = b.comment("Decoy refused chunks come in square groups this wide, like a stronghold's buffer").defineInRange("decoyGroupSize", 3, 1, 9);
         GOV_LAND_ACCESS = b.comment("Officials and government employees can build and open containers on government land (server claims) without op").define("govLandAccess", true);
-        ROBBERY_BOUNTIES_PER_DAY = b.comment("Most treasury-paid robbery bounties per robber, and per ATM owner, each day").defineInRange("robberyBountiesPerDay", 1, 0, 100);
         BOUNTY_PAUSE_MAX_HOURS = b.comment("The daily bounty is permanent, but the Sheriff can pause it with /gov bounty pause <hours>, up to this many hours at a time").defineInRange("bountyPauseMaxHours", 72, 0, 720);
-        ROBBERY_BOUNTY_MAX = b.comment("Largest robbery bounty the treasury pays").defineInRange("robberyBountyMax", 512L, 0L, 1_000_000_000L);
         HANDLE_LOCKED = b.comment("Settings /handle votes can't change (admins still can with /ppadmin config)").defineListAllowEmpty("handleLocked",
                 List.of("handleLocked", "bountyEnabled", "bountiesPerDay", "currencyName", "currencySingular", "roleSeats", "hiringRoles", "termDays", "termDaysDefault", "firstMonthTermDays", "vacateOnTermEnd", "warrantMaxHours"), () -> "", o -> o instanceof String);
         b.pop();

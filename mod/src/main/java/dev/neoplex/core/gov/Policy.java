@@ -8,7 +8,6 @@ import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Treasury;
 import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.rules.ItemTargets;
-import dev.neoplex.core.rules.VoteMath;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -28,15 +27,15 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 /**
- * /handle: the Economist proposes a change to a rate or price, the server announces it, and Protected players who
- * were Protected when it was made vote for 24 hours. It passes with a yes majority and a quorum. Everything is logged
- * to the court log. Besides plain settings there are five actions: stopBuying, resumeBuying,
- * printMoney, and targetPrice and targetSupply for one item ("minecraft:gunpowder 3", or "auto" to reset).
+ * /handle: rates and prices change only with an economy warrant, a court document a justice issues to one player for
+ * one setting and value, used once (voting happens outside the game). Everything is logged to the court log. Besides
+ * plain settings there are four actions: stopBuying, resumeBuying, and targetPrice and targetSupply for one item
+ * ("minecraft:gunpowder 3", or "auto" to reset).
  */
 public final class Policy {
-    public static final String STOP = "stopBuying", RESUME = "resumeBuying", PRINT = "printMoney",
+    public static final String STOP = "stopBuying", RESUME = "resumeBuying", PRINT = "printMoney", // printMoney: always refused
             TARGET_PRICE = "targetPrice", TARGET_SUPPLY = "targetSupply";
-    public static final List<String> ACTIONS = List.of(STOP, RESUME, PRINT, TARGET_PRICE, TARGET_SUPPLY);
+    public static final List<String> ACTIONS = List.of(STOP, RESUME, TARGET_PRICE, TARGET_SUPPLY);
     private static Map<String, ModConfigSpec.ConfigValue<?>> settings;
 
     /** Every number or on/off setting in neoplexcore-server.toml, by its camelCase name. */
@@ -87,7 +86,7 @@ public final class Policy {
         if (setting.equalsIgnoreCase(PRINT)) return "Printing money was removed: new money only comes from shipping to " + Config.MAINLAND_NAME.get() + ". Only an admin can add money.";
         var v = settings().get(setting);
         if (v == null) return "Unknown setting " + setting + ". Use /handle settings to list them.";
-        if (PERMANENT.stream().anyMatch(x -> x.equalsIgnoreCase(setting))) return setting + " is a permanent rule and can't be changed by a vote.";
+        if (PERMANENT.stream().anyMatch(x -> x.equalsIgnoreCase(setting))) return setting + " is a permanent rule and can't be changed.";
         if (Config.HANDLE_LOCKED.get().stream().anyMatch(x -> x.trim().equalsIgnoreCase(setting))) return setting + " can't be changed by a vote.";
         try {
             parse(v, value);
@@ -173,155 +172,82 @@ public final class Policy {
 
     // ---- Proposals ----
 
-    /** Everyone votes, Settlers and Drifters alike, if they played at least activeMinHours in the last 7 days (keeps idle alts out). */
-    public static boolean canVote(PlayerRecord r) {
-        return r.activeLastDays(dev.neoplex.core.market.PriceHistory.dayNow(), 7) >= Config.ACTIVE_MIN_HOURS.get() * 60;
-    }
+    // ---- Economy warrants (user 2026-12-23): voting happens outside the game; a justice's document lets the
+    // Economist change one setting once. Everything is logged for the court. ----
 
-    public static int activeProtected(MinecraftServer server) {
-        int n = 0;
-        for (PlayerRecord r : PPData.get(server).players.values()) if (canVote(r)) n++;
-        return n;
-    }
-
-    public static CompoundTag propose(MinecraftServer server, UUID by, String byName, String setting, String value) {
+    private static ListTag warrants(MinecraftServer server) {
         PPData d = PPData.get(server);
-        CompoundTag t = new CompoundTag();
+        if (!d.extra.contains("econWarrants")) d.extra.put("econWarrants", new ListTag());
+        return d.extra.getList("econWarrants", Tag.TAG_COMPOUND);
+    }
+
+    /** A justice issues an economy warrant to one player for one setting and value. Returns a message. */
+    public static String issue(MinecraftServer server, String justice, UUID to, String toName, String setting, String value, String reason) {
+        String err = validate(setting, value);
+        if (err != null) return err;
+        PPData d = PPData.get(server);
         int id = ++d.nextProposalId;
-        long now = System.currentTimeMillis();
+        CompoundTag t = new CompoundTag();
         t.putInt("id", id);
+        t.putUUID("to", to);
+        t.putString("toName", toName);
         t.putString("setting", setting);
         t.putString("value", value);
-        t.putString("old", current(setting, value));
-        t.putString("by", byName);
-        t.putLong("created", now);
-        t.putLong("ends", now + Config.VOTE_HOURS.get() * 3_600_000L);
-        t.putString("state", "open");
-        ListTag eligible = new ListTag();
-        d.players.forEach((u, r) -> { if (canVote(r)) eligible.add(StringTag.valueOf(u.toString())); });
-        t.put("eligible", eligible);
-        t.put("yes", new ListTag());
-        t.put("no", new ListTag());
-        t.putInt("quorum", VoteMath.quorum(activeProtected(server), Config.QUORUM_SHARE.get(), Config.QUORUM_MIN.get()));
-        d.proposals.add(t);
+        t.putString("by", justice);
+        t.putString("reason", reason);
+        t.putLong("at", System.currentTimeMillis());
+        warrants(server).add(t);
         d.setDirty();
-        Government.announce(server, "Proposal #" + id + " by " + byName + ": " + describe(t)
-                + ". Settlers vote with /handle vote " + id + " yes|no within " + Config.VOTE_HOURS.get() + " hours.");
-        Warehouse.log(server, "[handle] proposal #" + id + " by " + byName + ": " + describe(t));
-        return t;
+        Warehouse.log(server, "[court] Justice " + justice + " issued economy warrant #" + id + " to " + toName + ": set " + setting + " to " + value + " (" + reason + ")");
+        Government.announce(server, "Justice " + justice + " issued economy warrant #" + id + ": " + toName + " may set " + setting + " to " + value + ".");
+        return "Issued economy warrant #" + id + " to " + toName + ".";
     }
 
-    public static String describe(CompoundTag t) {
-        String s = t.getString("setting"), v = t.getString("value");
-        if (s.equalsIgnoreCase(STOP)) return "stop buying " + v;
-        if (s.equalsIgnoreCase(RESUME)) return "buy " + v + " again";
-        if (s.equalsIgnoreCase(PRINT)) return "print " + v + " " + Config.CURRENCY_NAME.get() + " into the treasury";
-        if (isTarget(s)) {
-            String[] p = v.trim().split("\\s+");
-            return "set the target " + (s.equalsIgnoreCase(TARGET_PRICE) ? "price" : "supply") + " of " + p[0] + " from " + t.getString("old") + " to " + p[1];
+    /** The holder uses their warrant: the change applies once and the warrant is spent. */
+    public static String use(MinecraftServer server, UUID who, String whoName, int id) {
+        ListTag list = warrants(server);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag t = list.getCompound(i);
+            if (t.getInt("id") != id) continue;
+            if (!t.getUUID("to").equals(who)) return "Economy warrant #" + id + " isn't yours.";
+            if (t.getBoolean("used")) return "Economy warrant #" + id + " was already used.";
+            String setting = t.getString("setting"), value = t.getString("value");
+            String err = validate(setting, value); // the setting may have been locked since
+            if (err != null) return err;
+            String old = current(setting, value);
+            apply(server, setting, value, whoName + " (economy warrant #" + id + ")");
+            t.putBoolean("used", true);
+            t.putLong("usedAt", System.currentTimeMillis());
+            PPData.get(server).setDirty();
+            Warehouse.log(server, "[court] " + whoName + " used economy warrant #" + id + ": " + setting + " " + old + " -> " + value);
+            Government.announce(server, whoName + " used economy warrant #" + id + ": " + setting + " is now " + value + " (was " + old + ").");
+            return "Done: " + setting + " is now " + value + ".";
         }
-        return "set " + s + " from " + t.getString("old") + " to " + v;
+        return "No economy warrant #" + id + ".";
     }
 
-    public static CompoundTag find(MinecraftServer server, int id) {
-        for (CompoundTag t : PPData.get(server).proposals) if (t.getInt("id") == id) return t;
-        return null;
+    public static String revoke(MinecraftServer server, String justice, int id) {
+        ListTag list = warrants(server);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag t = list.getCompound(i);
+            if (t.getInt("id") != id || t.getBoolean("used")) continue;
+            list.remove(i);
+            PPData.get(server).setDirty();
+            Warehouse.log(server, "[court] Justice " + justice + " revoked economy warrant #" + id);
+            return "Revoked economy warrant #" + id + ".";
+        }
+        return "No unused economy warrant #" + id + ".";
     }
 
-    private static boolean contains(ListTag l, UUID id) {
-        for (Tag x : l) if (x.getAsString().equals(id.toString())) return true;
-        return false;
-    }
-
-    private static void removeFrom(ListTag l, UUID id) {
-        l.removeIf(x -> x.getAsString().equals(id.toString()));
-    }
-
-    /** Returns a message for the voter. */
-    public static String vote(MinecraftServer server, UUID voter, int id, boolean yes) {
-        CompoundTag t = find(server, id);
-        if (t == null) return "No proposal #" + id + ".";
-        if (!t.getString("state").equals("open")) return "Proposal #" + id + " is closed (" + t.getString("state") + ").";
-        if (!contains(t.getList("eligible", Tag.TAG_STRING), voter)) return "Only players with " + Config.ACTIVE_MIN_HOURS.get() + " hours played in the 7 days before #" + id + " was proposed can vote on it.";
-        ListTag ys = t.getList("yes", Tag.TAG_STRING), ns = t.getList("no", Tag.TAG_STRING);
-        removeFrom(ys, voter);
-        removeFrom(ns, voter);
-        (yes ? ys : ns).add(StringTag.valueOf(voter.toString()));
-        t.put("yes", ys);
-        t.put("no", ns);
-        PPData.get(server).setDirty();
-        return "Voted " + (yes ? "yes" : "no") + " on #" + id + ". Now " + ys.size() + " yes, " + ns.size() + " no (" + t.getInt("quorum") + " votes needed).";
-    }
-
-    /** Once a minute: closes proposals whose voting time is over. */
-    public static void tick(MinecraftServer server) {
-        long now = System.currentTimeMillis();
-        for (CompoundTag t : new ArrayList<>(PPData.get(server).proposals))
-            if (t.getString("state").equals("open") && now >= t.getLong("ends")) close(server, t);
-    }
-
-    public static void close(MinecraftServer server, CompoundTag t) {
-        ListTag ys = t.getList("yes", Tag.TAG_STRING), ns = t.getList("no", Tag.TAG_STRING);
-        int pres = -1;
-        for (UUID p : Government.holders(server, Role.PRESIDENT)) pres = contains(ys, p) ? 1 : contains(ns, p) ? 0 : pres;
-        int r = VoteMath.result(ys.size(), ns.size(), t.getInt("quorum"), pres, Config.VOTE_MAJORITY.get());
-        String state = r == 1 ? "passed" : r == 0 ? "failed" : "no quorum";
-        t.putString("state", state);
-        PPData.get(server).setDirty();
-        String line = "Proposal #" + t.getInt("id") + " (" + describe(t) + ") " + state + ": " + ys.size() + " yes, " + ns.size() + " no.";
-        Government.announce(server, line);
-        Warehouse.log(server, "[handle] " + line);
-        if (r == 1) apply(server, t.getString("setting"), t.getString("value"), "proposal #" + t.getInt("id"));
-    }
-
-    /** Admin or President override: passes or rejects a proposal now. Logged for the court. */
-    public static String force(MinecraftServer server, int id, boolean pass, String who) {
-        CompoundTag t = find(server, id);
-        if (t == null) return "No proposal #" + id + ".";
-        if (!t.getString("state").equals("open")) return "Proposal #" + id + " is already closed.";
-        if (pass && t.getString("setting").equalsIgnoreCase(PRINT)) return "Printing money needs a vote. It can't be forced through.";
-        t.putString("state", pass ? "forced through" : "vetoed");
-        PPData.get(server).setDirty();
-        String line = "Proposal #" + id + " (" + describe(t) + ") was " + (pass ? "forced through" : "vetoed") + " by " + who + ".";
-        Government.announce(server, line);
-        Warehouse.log(server, "[handle] OVERRIDE " + line);
-        if (pass) apply(server, t.getString("setting"), t.getString("value"), who + " override");
-        return line;
-    }
-
-    /** A Supreme Court justice reverses an override: a forced-through change is put back, a veto reopens the vote. */
-    public static String reverse(MinecraftServer server, int id, String who) {
-        CompoundTag t = find(server, id);
-        if (t == null) return "No proposal #" + id + ".";
-        String state = t.getString("state"), setting = t.getString("setting"), value = t.getString("value");
-        if (state.equals("vetoed")) {
-            t.putString("state", "open");
-            t.putLong("ends", System.currentTimeMillis() + Config.VOTE_HOURS.get() * 3_600_000L);
-        } else if (state.equals("forced through")) {
-            String old = t.getString("old");
-            if (setting.equalsIgnoreCase(STOP)) apply(server, RESUME, value, who + " reversal");
-            else if (setting.equalsIgnoreCase(RESUME)) apply(server, STOP, value, who + " reversal");
-            else if (isTarget(setting)) apply(server, setting, value.trim().split("\\s+")[0] + " " + old, who + " reversal");
-            else if (!old.isEmpty() && !old.equals("?") && !old.equals("-")) apply(server, setting, old, who + " reversal");
-            t.putString("state", "reversed");
-        } else return "Only an override (forced through or vetoed) can be reversed.";
-        PPData.get(server).setDirty();
-        String line = "Proposal #" + id + " (" + describe(t) + "): the override was reversed by " + who + ".";
-        Government.announce(server, line);
-        Warehouse.log(server, "[court] " + line);
-        return line;
-    }
-
+    /** Unused warrants, or all of them. */
     public static List<String> list(MinecraftServer server, boolean openOnly) {
         List<String> out = new ArrayList<>();
-        List<CompoundTag> all = PPData.get(server).proposals;
-        for (int i = all.size() - 1; i >= 0 && out.size() < 10; i--) {
-            CompoundTag t = all.get(i);
-            boolean open = t.getString("state").equals("open");
-            if (openOnly && !open) continue;
-            String time = open ? ", " + Math.max(0, (t.getLong("ends") - System.currentTimeMillis()) / 60_000) + " min left" : "";
-            out.add("#" + t.getInt("id") + " " + describe(t) + " [" + t.getString("state") + time + "] "
-                    + t.getList("yes", Tag.TAG_STRING).size() + " yes / " + t.getList("no", Tag.TAG_STRING).size() + " no, needs " + t.getInt("quorum"));
+        ListTag list = warrants(server);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag t = list.getCompound(i);
+            if (openOnly && t.getBoolean("used")) continue;
+            out.add("#" + t.getInt("id") + " " + t.getString("toName") + ": set " + t.getString("setting") + " to " + t.getString("value")
+                    + " (Justice " + t.getString("by") + ", " + t.getString("reason") + ")" + (t.getBoolean("used") ? ", used" : ""));
         }
         return out;
     }
