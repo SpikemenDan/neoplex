@@ -244,7 +244,7 @@ public final class Config {
         ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Rogue kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
         NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
-        HANDMADE_FOOD = b.comment("All food is handmade: Create funnels, chutes, arms and deployers can't use cooking stations").define("handmadeFood", true);
+        HANDMADE_FOOD = b.comment("Off by default (user 2026-12-23: too harsh). true: Create funnels, chutes, arms and deployers can't use cooking stations, Create food recipes are removed and fans can't cook food").define("handmadeFood", false);
         HANDMADE_ALLOW_HOPPERS = b.comment("Vanilla hoppers may still feed and empty cooking stations").define("allowHoppers", true);
         HANDMADE_MACHINE_RECIPE_TYPES = b.comment("Machine recipe types whose food-making recipes are removed (any recipe here that makes food)")
                 .defineListAllowEmpty("machineFoodRecipeTypes", List.of("create:mixing", "create:compacting", "create:filling", "create:emptying", "create:milling", "create:crushing",
