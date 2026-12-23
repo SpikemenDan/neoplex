@@ -16,15 +16,15 @@
   const cells = [...map.querySelectorAll("button")];
   const paint = () => cells.forEach((c, i) => {
     c.className = mine.has(i) ? "mine" : owner(i) ? "theirs" : VILLAGE.includes(i) ? "loot" : "";
-    c.setAttribute("aria-label", `Chunk ${i % W + 1}, ${Math.floor(i / W) + 1}: ${mine.has(i) ? "yours" : owner(i) || (VILLAGE.includes(i) ? "village, unclaimed" : "Rogue Zone")}`);
+    c.setAttribute("aria-label", `Chunk ${i % W + 1}, ${Math.floor(i / W) + 1}: ${mine.has(i) ? "yours" : owner(i) || (VILLAGE.includes(i) ? "village, unclaimed" : "Rogue Lands")}`);
   });
   paint();
   map.addEventListener("click", e => {
     const c = e.target.closest("button"); if (!c) return;
     const i = +c.dataset.i, o = owner(i);
     if (o) return void ($("told").textContent = `${o} already owns that chunk.`);
-    if (mine.delete(i)) $("told").textContent = "You gave that chunk back. It's a Rogue Zone again.";
-    else { mine.add(i); $("told").textContent = "That chunk is yours now. It's a safe zone, and your next one will cost more."; }
+    if (mine.delete(i)) $("told").textContent = "You gave that chunk back. It's part of the Rogue Lands again.";
+    else { mine.add(i); $("told").textContent = "That chunk is yours now. It's a safe zone, and the land will ask more for your next one."; }
     paint();
   });
   map.addEventListener("keydown", e => {
