@@ -1,0 +1,202 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "getting_started"
+	group: "522308E8B78762C5"
+	icon: {
+		count: 1
+		id: "minecraft:grass_block"
+	}
+	id: "3876A2005017FAD6"
+	order_index: 0
+	quest_links: []
+	quests: [
+		{
+			id: "3D24CA268B83DAF0"
+			rewards: [
+				{
+					id: "16CE0062D50FE651"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "397906413374E23B"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "52A81A535D1BE337"
+			dependencies: [
+				"3D24CA268B83DAF0"
+			]
+			rewards: [
+				{
+					id: "5554FD765AB8AA2D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "315E5087C94704FE"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "56B563CEC1AC2948"
+					item: {
+						count: 1
+						id: "minecraft:stone_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "55A13FFBC25736CD"
+			dependencies: [
+				"52A81A535D1BE337"
+			]
+			rewards: [
+				{
+					id: "7E3DC06C93F2492A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "775A1D0BB205FD04"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "591F6DFC1345E9A6"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:backpack"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "32C0D81A49B531EA"
+			dependencies: [
+				"55A13FFBC25736CD"
+			]
+			rewards: [
+				{
+					id: "17BC24E0DB12E247"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1C8641C1BE29C0C8"
+					count: 4
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5E8C8E73CC9A3CB3"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:iron_backpack"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "50510E702B8F0B7A"
+			dependencies: [
+				"32C0D81A49B531EA"
+			]
+			rewards: [
+				{
+					id: "529C65030EECC18A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1BD6DED360A114BF"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:upgrade_base"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "18BAE977B2CDDC47"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:pickup_upgrade"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "1BC5E4E45AEAF768"
+			dependencies: [
+				"50510E702B8F0B7A"
+			]
+			rewards: [
+				{
+					id: "7AB049156A530E0F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "34AFD912C0747412"
+					count: 8
+					item: {
+						count: 1
+						id: "farmersdelight:straw"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1C63922A4669366B"
+					item: {
+						count: 1
+						id: "farmersdelight:flint_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+	]
+}

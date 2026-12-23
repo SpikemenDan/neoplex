@@ -1,0 +1,12 @@
+name = "letsdo-herbalbrews-neoforge-1.1.4"
+filename = "letsdo-herbalbrews-neoforge-1.1.4.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Eh11TaTm/versions/kGYbyn9P/letsdo-herbalbrews-neoforge-1.1.4.jar"
+hash-format = "sha1"
+hash = "22cddc92a7bca8d9816de608355a8329566e44cb"
+
+[update.modrinth]
+mod-id = "Eh11TaTm"
+version = "kGYbyn9P"

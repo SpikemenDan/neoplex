@@ -1,0 +1,215 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fishing"
+	group: "1E6C6138406674A6"
+	icon: {
+		count: 1
+		id: "aquaculture:tuna"
+	}
+	id: "58C94366496D6891"
+	order_index: 9
+	quest_links: []
+	quests: [
+		{
+			id: "5C2FE99A9B2556F7"
+			rewards: [
+				{
+					id: "305CE40A87F09B80"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "32CE3D493ECE1256"
+					item: {
+						count: 1
+						id: "handson_fishing:cork_float"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7C89FA49C055CED2"
+					item: {
+						count: 1
+						id: "handson_fishing:rod"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "70275F37622B0957"
+			dependencies: [
+				"5C2FE99A9B2556F7"
+			]
+			rewards: [
+				{
+					id: "179A11067B2A2FFD"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "535B2EE6C35B31EE"
+					count: 8
+					item: {
+						count: 1
+						id: "aquaculture:worm"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7BCC2421F68BF614"
+					count: 4L
+					item: {
+						count: 1
+						id: "aquaculture:worm"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "355189B0FDCC314A"
+			dependencies: [
+				"70275F37622B0957"
+			]
+			rewards: [
+				{
+					id: "751AE58FF42FBB6B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "16399DD7CD258752"
+					count: 9
+					item: {
+						count: 1
+						id: "minecraft:iron_nugget"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "31E04F8D76BE3C52"
+					item: {
+						count: 1
+						id: "aquaculture:iron_fillet_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "3EE0EF8C5ACB6A75"
+			dependencies: [
+				"355189B0FDCC314A"
+			]
+			rewards: [
+				{
+					id: "5D05A72B348EBB65"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1A4D6D70114690A5"
+					item: {
+						count: 1
+						id: "aquaculture:fishing_line"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5FEC182F4C8D1409"
+					item: {
+						count: 1
+						id: "aquaculture:iron_hook"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "1D0BA659B6794CE4"
+			dependencies: [
+				"3EE0EF8C5ACB6A75"
+			]
+			rewards: [
+				{
+					id: "71C0ACDEFA658ECB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7F36377580D8F27A"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:dried_kelp"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3E0AA83B9678F157"
+					item: {
+						count: 1
+						id: "aquaculture:sushi"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "1BFEB222EF44CD17"
+			dependencies: [
+				"1D0BA659B6794CE4"
+			]
+			rewards: [
+				{
+					id: "132A89D6DBFA7C87"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5A5BACCCEF073BAF"
+					count: 8
+					item: {
+						count: 1
+						id: "aquaculture:worm"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "70A2FD5ADCCA379D"
+					item: {
+						count: 1
+						id: "aquaculture:oak_fish_mount"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+	]
+}

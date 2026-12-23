@@ -1,0 +1,135 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "eat_different_foods"
+	group: "522308E8B78762C5"
+	icon: {
+		count: 1
+		id: "minecraft:golden_carrot"
+	}
+	id: "7701755D6FF39FDD"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			id: "3983B34E2DA32783"
+			rewards: [
+				{
+					id: "5952A441002AA1EB"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1348EA634177BEDE"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5A9124B676FB75E0"
+			dependencies: [
+				"3983B34E2DA32783"
+			]
+			rewards: [
+				{
+					id: "5D720FEFA065D897"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5E0AB47E13AE9336"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:wheat_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "146AB922E35CC8FB"
+					item: {
+						count: 1
+						id: "solonion:food_book"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "78AF58F86912E55A"
+			dependencies: [
+				"5A9124B676FB75E0"
+			]
+			rewards: [
+				{
+					id: "56ACE5ADC15AC9CF"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5254196FCC2000FC"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "735462B9471F878A"
+					item: {
+						count: 1
+						id: "solonion:lunchbag"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "38AA025A31C484E4"
+			dependencies: [
+				"78AF58F86912E55A"
+			]
+			rewards: [
+				{
+					id: "35ACE74E2D1B82D7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "532CBB797E2F3022"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5EF476FA9B911ACA"
+					item: {
+						count: 1
+						id: "solonion:lunchbox"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+}
