@@ -1,5 +1,11 @@
 {
   "types": ["Create and Tech", "Airships and Trains", "Combat", "Food", "Building", "Mobs and Loot", "World", "Maps and Comfort", "Social", "Claims", "Performance", "Libraries"],
+  "curseforge": {
+    "sta": "https://www.curseforge.com/minecraft/mc-mods/create-split-the-atom",
+    "ruminate": "https://www.curseforge.com/minecraft/mc-mods/ruminate",
+    "cgs-aeronautics-compat": "https://www.curseforge.com/minecraft/mc-mods/create-gunsmithing-aeronautics-combat",
+    "WI-Zoom": "https://www.curseforge.com/minecraft/mc-mods/wi-zoom"
+  },
   "mods": {
     "zi3Fnfmc": ["Etched", "Building", "Make your own music discs and play them for everyone nearby"],
     "6txNkua3": ["Immersive Paintings", "Building", "Turn your own pictures into paintings"],

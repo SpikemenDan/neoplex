@@ -20,7 +20,7 @@ DOWNLOADS = {
     "MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip"),
 }
 
-TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money", "fees"]), ("Guide", ["commands", "mods"])]
+TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods"])]
 
 HERE = Path(__file__).parent
 ap = argparse.ArgumentParser()
@@ -42,7 +42,9 @@ for f in sorted((pack_dir / "mods").glob("*.pw.toml")):
         print("Not in mods.json:", t["filename"], modrinth)
         name, kind, rest = re.split(r"[-_]\d", t["filename"])[0], "New in the Pack", []
     desc, optional = (rest + ["", ""])[:2]
-    label = f'<a href="https://modrinth.com/mod/{modrinth}">{esc(name)}</a>' if modrinth else f"<b>{esc(name)}</b>"
+    link = f"https://modrinth.com/mod/{modrinth}" if modrinth else info["curseforge"].get(key)
+    assert link, f"no mod page for {t['filename']}: add it to \"curseforge\" in mods.json"
+    label = f'<a href="{link}">{esc(name)}</a>'
     groups[kind].append((name, label, desc, optional))
 
 libs = groups.pop("Libraries")
@@ -52,7 +54,7 @@ for kind, mods in groups.items():
     items = "".join(f'<li>{l}{" <em>optional</em>" if o else ""}{f"<span>{esc(d)}</span>" if d else ""}</li>' for _, l, d, o in mods)
     out.append(f"<details open><summary><h2>{esc(kind)}</h2><span>{len(mods)}</span></summary><ul>{items}</ul></details>")
 
-buttons = {k: f'<a class="btn" href="{esc(url)}">Download for {os}</a>' if url else f'<p class="soon">The {os} Launcher Is Coming Soon</p>'
+buttons = {k: f'<a class="btn" href="{esc(url)}">Download for {os}</a>' if url else f'<p class="soon">{os} Is Coming Soon</p>'
            for k, (os, url) in DOWNLOADS.items()}
 count = sum(map(len, groups.values())) + len(libs)
 
@@ -99,7 +101,7 @@ for name, (meta, body) in pages.items():
     nav = "".join(f'<a href="{names[0]}.html"{" aria-current=true" if name in names else ""}>{tab}</a>' for tab, names in TABS)
     title = meta["title"] if name == "index" else meta["title"] + " | Neoplex"
     page = layout
-    for k, v in {"NAV": nav, "BODY": body, "TITLE": title, "DESCRIPTION": esc(meta["description"]), **values}.items():
+    for k, v in {"NAV": nav, "HEADER": "over home" if name == "index" else "over" if "banner" in meta else "", "BODY": body, "TITLE": title, "DESCRIPTION": esc(meta["description"]), **values}.items():
         page = page.replace("{{" + k + "}}", v)
     page = re.sub(r"\{\{img:([\w-]+)\|([^}]*)\}\}", picture, page)
     if name == "404":  # served at any address, so its links can't be relative

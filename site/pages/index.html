@@ -3,7 +3,7 @@ description: A private modded Minecraft server with safe zones, Rogue Zones, an 
 ---
 <section class="hero">
   <picture><source media="(max-width: 700px)" srcset="img/hero-m.webp" width="633" height="1017"><img src="img/hero.webp" width="1920" height="1017" alt="A Minecraft harbor city with a tall ship, orange roofs and a castle tower" fetchpriority="high"></picture>
-  <div><h1>NEOPLEX</h1><p>The Civilization in Minecraft</p></div>
+  <div><h1>NEOPLEX</h1><p>NeoForge {{MC}} Server</p></div>
   <canvas id="embers" aria-hidden="true"></canvas>
   <a class="btn" href="#install">Install Neoplex</a>
 </section>
@@ -11,52 +11,51 @@ description: A private modded Minecraft server with safe zones, Rogue Zones, an 
 <section class="band" id="install">
   <div class="top">
     <h2>Install Neoplex</h2>
-    <dl class="facts live"><div><dt>Current Version</dt><dd>{{VERSION}}</dd></div><div><dt>Last Updated</dt><dd><time datetime="{{UPDATED_ISO}}">{{UPDATED}}</time><small id="ago"></small></dd></div><div><dt>Minecraft</dt><dd>{{MC}}</dd></div></dl>
+    <p class="ver">Version {{VERSION}}</p>
   </div>
-  <p>First, open the <a href="https://www.minecraft.net/download">official Minecraft Launcher</a> once, sign in and close it. To update your mods later, just run the Neoplex launcher again. It always gets the version shown here.</p>
+  <p class="intro">Sign in to the <a href="https://www.minecraft.net/download">Minecraft Launcher</a> once, close it, then download Neoplex.</p>
   <div class="switch" role="group" aria-label="Your computer" hidden><button type="button" data-show="windows">Windows</button><button type="button" data-show="mac">Mac</button></div>
   <div class="os">
     <article id="windows">
       <h3>Windows</h3>
       {{WINDOWS}}
-      <ol>
-        <li>Open <b>Neoplex-Launcher.exe</b> from your Downloads folder.</li>
-        <li>Neoplex goes in its own folder, shown above the button. Click the pencil to pick another. Your own mods folder is never changed.</li>
-        <li>Press <b>Install and play</b> and wait for the mods to download.</li>
-        <li>The Minecraft Launcher opens. Press <b>Play</b> there, with the <b>Neoplex</b> profile selected.</li>
+      <ol class="steps">
+        <li><b>Open It</b><span>Find <b>Neoplex-Launcher.exe</b> in Downloads.</span></li>
+        <li><b>Choose a Folder</b><span>Keep the one shown, or click the pencil.</span></li>
+        <li><b>Install</b><span>Press <b>Install and play</b> and wait.</span></li>
+        <li><b>Play</b><span>Pick the <b>Neoplex</b> profile and press <b>Play</b>.</span></li>
       </ol>
       <details>
-        <summary>If It Says "Windows protected your PC"</summary>
-      <ol>
-        <li>Click <b>More info</b>.</li>
-        <li>Click <b>Run anyway</b>.</li>
-      </ol>
+        <summary>If Windows Blocks It</summary>
+        <ol>
+          <li>Click <b>More info</b>.</li>
+          <li>Click <b>Run anyway</b>.</li>
+        </ol>
       </details>
     </article>
     <article id="mac">
       <h3>Mac</h3>
       {{MAC}}
-      <ol>
-        <li>Open the downloaded zip and drag <b>Neoplex Launcher</b> into your Applications folder, then open it there.</li>
-        <li>Neoplex goes in its own folder, shown above the button. Click the pencil to pick another. Your own mods folder is never changed.</li>
-        <li>Press <b>Install and play</b> and wait for the mods to download.</li>
-        <li>The Minecraft Launcher opens. Press <b>Play</b> there, with the <b>Neoplex</b> profile selected.</li>
+      <ol class="steps">
+        <li><b>Open It</b><span>Unzip it, drag it to <b>Applications</b>, open it there.</span></li>
+        <li><b>Choose a Folder</b><span>Keep the one shown, or click the pencil.</span></li>
+        <li><b>Install</b><span>Press <b>Install and play</b> and wait.</span></li>
+        <li><b>Play</b><span>Pick the <b>Neoplex</b> profile and press <b>Play</b>.</span></li>
       </ol>
       <details>
-        <summary>If Your Mac Blocks It as an Unidentified Developer</summary>
-      <ol>
-        <li>Click <b>Done</b>. Don't click Move to Trash.</li>
-        <li>Open <b>System Settings</b> (System Preferences on macOS 12), then <b>Privacy &amp; Security</b>.</li>
-        <li>Scroll down to Security and click <b>Open Anyway</b> next to Neoplex Launcher. The button stays for about an hour after you try to open the app. If it's gone, open the app again.</li>
-        <li>Confirm that you want to open it and enter your Mac password. You only do this once.</li>
-      </ol>
+        <summary>If Your Mac Blocks It</summary>
+        <ol>
+          <li>Click <b>Done</b>. Don't click Move to Trash.</li>
+          <li>Open <b>System Settings</b> (System Preferences on macOS 12), then <b>Privacy &amp; Security</b>.</li>
+          <li>Scroll down to Security and click <b>Open Anyway</b> next to Neoplex Launcher. The button stays for about an hour after you try to open the app. If it's gone, open the app again.</li>
+          <li>Confirm that you want to open it and enter your Mac password. You only do this once.</li>
+        </ol>
       </details>
     </article>
   </div>
-  <p class="why">You may see these warnings because Neoplex is a small private project without a paid Microsoft or Apple developer certificate. Only do this for a launcher you downloaded from this site.</p>
-  <div class="cols need">
-    <div><h3>Before You Install</h3><p>You need Minecraft: Java Edition. Signing in to the Minecraft Launcher first lets the Neoplex launcher find your Minecraft folder. The Neoplex launcher never asks for your login.</p></div>
-    <div><h3>To Get In</h3><p>Neoplex is invite-only. Send the host your Minecraft username, then add the server address they give you under Multiplayer. Please don't share the address.</p></div>
-    <div><h3>What Your Computer Needs</h3><p>Up to 500 MB for the first download, and 6 GB of memory for the game, or 8 GB with shaders. Macs need macOS 12 or later. Leave the optional mods off on a weaker computer.</p></div>
-  </div>
+  <dl class="need">
+    <div><dt>You Need</dt><dd>Minecraft: Java Edition, and 6 GB of memory for the game</dd></div>
+    <div><dt>To Join</dt><dd>Send the host your username, and they'll send you the address</dd></div>
+    <div><dt>To Update</dt><dd>Just open Neoplex again</dd></div>
+  </dl>
 </section>
