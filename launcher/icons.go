@@ -3,6 +3,7 @@ package main
 import (
 	"image"
 	"image/color"
+	"math"
 
 	"gioui.org/f32"
 	"gioui.org/layout"
@@ -51,9 +52,23 @@ func blocks(icon []string, size unit.Dp, c color.NRGBA) layout.Widget {
 	}
 }
 
-// shape fills a polygon with corners given in Dp.
-func shape(gtx layout.Context, c color.NRGBA, corners ...f32.Point) {
-	scale := gtx.Metric.PxPerDp
+// centered makes room for an icon that is centered on the capitals of text of
+// the given size, when both are in a row aligned on the baseline. draw gets
+// the side of the icon in pixels, which is at most one less than asked for, so
+// that the space above and below comes out even at every display scale.
+func centered(size unit.Dp, text unit.Sp, draw func(gtx layout.Context, d int)) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		capitals := int(math.Round(0.72 * float64(gtx.Metric.PxPerSp) * float64(text)))
+		d := gtx.Dp(size)
+		d -= (d - capitals) & 1
+		draw(gtx, d)
+		return layout.Dimensions{Size: image.Pt(d, d), Baseline: (d - capitals) / 2}
+	}
+}
+
+// shape fills a polygon. Its corners are for an icon that is 20 wide.
+func shape(gtx layout.Context, d int, corners ...f32.Point) {
+	scale := float32(d) / 20
 	var p clip.Path
 	p.Begin(gtx.Ops)
 	p.MoveTo(corners[0].Mul(scale))
@@ -61,29 +76,33 @@ func shape(gtx layout.Context, c color.NRGBA, corners ...f32.Point) {
 		p.LineTo(q.Mul(scale))
 	}
 	p.Close()
-	paint.FillShape(gtx.Ops, c, clip.Outline{Path: p.End()}.Op())
+	paint.FillShape(gtx.Ops, ink, clip.Outline{Path: p.End()}.Op())
 }
 
-// pencil points to the bottom left and has a coral eraser.
-func pencil(gtx layout.Context) layout.Dimensions {
+// pencil points to the bottom left. It is all one color, because with a light
+// eraser it looks lower than the text.
+func pencil(gtx layout.Context, d int) {
 	// at is a point along the pencil from its tip, and to one side of it.
 	at := func(along, side float32) f32.Point {
 		const d = 0.7071
-		return f32.Pt(1.22+(along+side)*d, 16.78+(side-along)*d)
+		return f32.Pt((along+side)*d, 20+(side-along)*d)
 	}
-	const half = 3
-	shape(gtx, ink, at(0, 0), at(5, -half), at(14, -half), at(14, half), at(5, half))
-	shape(gtx, coral, at(15.5, -half), at(19, -half), at(19, half), at(15.5, half))
-	return layout.Dimensions{Size: image.Pt(gtx.Dp(18), gtx.Dp(18))}
+	const half, end = 4, 24.28
+	shape(gtx, d, at(0, 0), at(6, -half), at(17, -half), at(17, half), at(6, half))
+	shape(gtx, d, at(19, -half), at(end, -half), at(end, half), at(19, half))
 }
 
-// info is a white i on a dark square, the same size as the checkbox.
-func info(gtx layout.Context) layout.Dimensions {
-	r := func(c color.NRGBA, x0, y0, x1, y1 unit.Dp) {
-		paint.FillShape(gtx.Ops, c, clip.Rect(image.Rect(gtx.Dp(x0), gtx.Dp(y0), gtx.Dp(x1), gtx.Dp(y1))).Op())
+// info is a white i on a dark square.
+func info(gtx layout.Context, d int) {
+	fill := func(c color.NRGBA, r image.Rectangle) { paint.FillShape(gtx.Ops, c, clip.Rect(r).Op()) }
+	fill(ink, image.Rect(0, 0, d, d))
+	// Whole pixels keep the i sharp, and the same space on both sides keeps
+	// it in the middle.
+	n := (d + 2) / 5
+	if (d-n)%2 != 0 {
+		n++
 	}
-	r(ink, 0, 0, 20, 20)
-	r(white, 8, 4, 12, 7)
-	r(white, 8, 9, 12, 16)
-	return layout.Dimensions{Size: image.Pt(gtx.Dp(20), gtx.Dp(20))}
+	x, top := (d-n)/2, (d+3)/6
+	fill(white, image.Rect(x, top, x+n, top+n))
+	fill(white, image.Rect(x, top+n+max(1, n/2), x+n, d-top))
 }

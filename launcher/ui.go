@@ -412,10 +412,10 @@ func (u *ui) path(gtx layout.Context) layout.Dimensions {
 		return u.gameDir.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 			semantic.Button.Add(gtx.Ops)
 			semantic.DescriptionOp("Change the Neoplex folder").Add(gtx.Ops)
-			d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
 				layout.Rigid(u.text(14, ink, shortPath(u.l.core.GameDir()))),
 				layout.Rigid(layout.Spacer{Width: 8}.Layout),
-				layout.Rigid(pencil))
+				layout.Rigid(centered(14, 14, pencil)))
 			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 			pointer.CursorPointer.Add(gtx.Ops)
 			return d
@@ -545,14 +545,14 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	var row int
 	d := layout.Center.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 		gtx.Constraints.Max = size
-		d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 				return focusRing(gtx, &w.check, func(gtx layout.Context) layout.Dimensions {
 					return w.check.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 						semantic.CheckBox.Add(gtx.Ops)
 						semantic.SelectedOp(on).Add(gtx.Ops)
-						d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-							layout.Rigid(func(gtx layout.Context) layout.Dimensions { return box(gtx, on) }),
+						d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+							layout.Rigid(centered(20, 13, func(gtx layout.Context, d int) { box(gtx, d, on) })),
 							layout.Rigid(layout.Spacer{Width: 7}.Layout),
 							layout.Rigid(u.text(13, ink, "Play with "+o.Label)))
 						defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
@@ -566,7 +566,7 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 				return focusRing(gtx, &w.info, func(gtx layout.Context) layout.Dimensions {
 					return w.info.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 						semantic.DescriptionOp(o.Detail).Add(gtx.Ops)
-						return info(gtx)
+						return centered(14, 13, info)(gtx)
 					})
 				})
 			}),
@@ -576,7 +576,7 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	})
 	if w.info.Hovered() || gtx.Focused(&w.info) {
 		m := op.Record(gtx.Ops)
-		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(20))/2)
+		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(14))/2)
 		op.Defer(gtx.Ops, m.Stop()) // over the footer
 	}
 	return d
@@ -608,13 +608,13 @@ func (u *ui) tip(gtx layout.Context, s string, x int) {
 }
 
 // box is a checkbox: coral with a thick white check when it's on.
-func box(gtx layout.Context, on bool) layout.Dimensions {
-	d, edge := gtx.Dp(20), gtx.Dp(2)
+func box(gtx layout.Context, d int, on bool) {
+	edge := gtx.Dp(2)
 	size := image.Pt(d, d)
 	if !on {
 		paint.FillShape(gtx.Ops, ink, clip.Rect{Max: size}.Op())
 		paint.FillShape(gtx.Ops, white, clip.Rect{Min: image.Pt(edge, edge), Max: size.Sub(image.Pt(edge, edge))}.Op())
-		return layout.Dimensions{Size: size}
+		return
 	}
 	paint.FillShape(gtx.Ops, coral, clip.Rect{Max: size}.Op())
 	u := float32(d) / 20
@@ -626,7 +626,6 @@ func box(gtx layout.Context, on bool) layout.Dimensions {
 	}
 	p.Close()
 	paint.FillShape(gtx.Ops, white, clip.Outline{Path: p.End()}.Op())
-	return layout.Dimensions{Size: size}
 }
 
 func (u *ui) textButton(gtx layout.Context, c *widget.Clickable, label string, col color.NRGBA) layout.Dimensions {
