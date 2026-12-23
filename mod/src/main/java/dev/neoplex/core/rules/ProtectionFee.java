@@ -42,6 +42,7 @@ public final class ProtectionFee {
             PlayerRecord r = e.getValue();
             if (r.status != Status.PROTECTED || r.feeDay == today) continue;
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p != null && p.isSpectator()) p = null; // offline-mode login screen (MixAuth spectator) or an admin: not a day played
             if (p == null && loginOnly) continue;
             if (r.feeDay < 0) { r.feeDay = today; d.setDirty(); continue; } // just became Protected: the joining fee covers today
             r.feeDay = today;

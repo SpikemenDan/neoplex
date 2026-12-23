@@ -122,6 +122,9 @@ public final class GovCommands {
                         .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", LongArgumentType.longArg(1))
                                 .then(argument("reason", StringArgumentType.greedyString()).executes(GovCommands::fine)))))
                 .then(literal("bounty").requires(perm(Role.Perm.ENFORCE))
+                        .then(literal("pause").then(argument("hours", IntegerArgumentType.integer(1, 720)).executes(c ->
+                                say(c, BountyService.pause(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "hours"), c.getSource().getTextName())))))
+                        .then(literal("resume").executes(c -> say(c, BountyService.pause(c.getSource().getServer(), 0, c.getSource().getTextName()))))
                         .then(argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer t = BountyService.start(c.getSource().getServer(), EntityArgument.getPlayer(c, "player"));
                             Warehouse.log(c.getSource().getServer(), "[gov] " + c.getSource().getTextName() + " set a bounty on " + (t == null ? "?" : t.getGameProfile().getName()));

@@ -26,6 +26,7 @@ public final class BountyService {
     public static void tick(MinecraftServer server) {
         if (!Config.BOUNTY_ENABLED.get()) return;
         PPData d = PPData.get(server);
+        if (d.extra.getLong("bountyPausedUntil") > System.currentTimeMillis()) return; // paused: no new bounty, the running timer waits
         if (d.bountyTarget == null) {
             long today = LocalDate.now().toEpochDay();
             int startedToday = d.extra.getLong("bountyDay") == today ? d.extra.getInt("bountiesToday") : 0;
@@ -35,7 +36,7 @@ public final class BountyService {
             return;
         }
         ServerPlayer target = server.getPlayerList().getPlayer(d.bountyTarget);
-        if (target == null) return; // paused while offline
+        if (target == null || target.isSpectator()) return; // paused while offline or waiting to log in (offline-mode login screen)
         if (ZoneService.inSafeZone(target)) return; // only time spent in a Rogue Zone counts
         d.bountyTicksLeft -= 20;
         d.setDirty();
@@ -45,6 +46,24 @@ public final class BountyService {
             broadcast(server, target.getGameProfile().getName() + " survived the bounty and earns " + Economies.fmt(reward) + ".");
             d.bountyTarget = null;
         }
+    }
+
+    /** The Sheriff (or an admin) pauses the daily bounty for a while, up to bountyPauseMaxHours. 0 resumes it. */
+    public static String pause(MinecraftServer server, int hours, String who) {
+        PPData d = PPData.get(server);
+        if (hours <= 0) {
+            d.extra.remove("bountyPausedUntil");
+            d.setDirty();
+            broadcast(server, "The daily bounty is back on (" + who + ").");
+            return "The daily bounty is running again.";
+        }
+        int max = Config.BOUNTY_PAUSE_MAX_HOURS.get();
+        if (hours > max) return "The bounty can be paused for at most " + max + " hours at a time.";
+        d.extra.putLong("bountyPausedUntil", System.currentTimeMillis() + hours * 3_600_000L);
+        d.setDirty();
+        broadcast(server, "The daily bounty is paused for " + hours + " hour(s) (" + who + ").");
+        dev.neoplex.core.market.Warehouse.log(server, "[gov] " + who + " paused the bounty for " + hours + "h");
+        return "Bounty paused for " + hours + " hour(s). It starts again by itself.";
     }
 
     /** Starts a bounty now. A null target means pick at random. Returns the target, or null if nobody qualifies. */
