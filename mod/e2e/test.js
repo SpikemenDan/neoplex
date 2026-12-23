@@ -386,6 +386,11 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('admin assigns an election winner', !!(await said(A, /Government · Alice is now Economist/)), A.chatLog.join(' | '));
   m = await run(A, '/gov', /Government:/);
   check('/gov shows the roster', m && /Economist: Alice/.test(m) && /President: vacant/.test(m), m);
+  m = await run(A, '/handle propose bountyEnabled false', /permanent|Proposal/);
+  check('the daily bounty is permanent and can\'t be voted off', m && /permanent rule/.test(m), m);
+  { const c0 = log.length; cmd('gov bounty pause 2'); await sleep(500); cmd('gov bounty pause 100'); await sleep(500); cmd('gov bounty resume'); await sleep(500);
+    const t = log.slice(c0).join(' | ');
+    check('the bounty can be paused for a while, within the limit, and resumed', /Bounty paused for 2 hour/.test(t) && /at most 72 hours/.test(t) && /running again/.test(t), t); }
   A.chatLog.length = 0; B.chatLog.length = 0;
   A.chat('/handle propose trainFare 20');
   check('a proposal is announced to everyone', !!(await said(B, /Proposal #1 by Alice: set trainFare from 16 to 20/)), B.chatLog.join(' | '));
@@ -665,7 +670,7 @@ async function run(b, c, re, ms) { b.chatLog.length = 0; b.chat(c); return said(
   check('warrants and searches are logged for the court', /issued a warrant on Alice \(search\)/.test(courtLog) && /searched Alice/.test(courtLog) && /seized 5x Diamond/.test(courtLog) && /broke Oak Planks/.test(courtLog), '');
 
   // 0.11.0: settings in game, custom roles, standard charges, Plex
-  { let c0 = log.length; cmd('ppadmin config set protectionDailyFee 40'); await sleep(500);
+  { let c0 = log.length; cmd('ppadmin config set protectionDailyFee 40'); await sleep(2500); // let the config file save and reload settle
     check('/ppadmin config set changes a setting', log.slice(c0).some(l => /protectionDailyFee changed from 36 to 40/.test(l)), log.slice(c0).join(' | '));
     c0 = log.length; cmd('ppadmin config set offenses Theft=100|return it;Spam=5'); await sleep(500);
     check('/ppadmin config set takes lists with ;', log.slice(c0).some(l => /offenses changed .* to Theft=100\|return it; Spam=5/.test(l)), log.slice(c0).join(' | '));

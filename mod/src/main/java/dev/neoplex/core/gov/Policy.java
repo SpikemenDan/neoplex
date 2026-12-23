@@ -40,6 +40,9 @@ public final class Policy {
     private static Map<String, ModConfigSpec.ConfigValue<?>> settings;
 
     /** Every number or on/off setting in neoplexcore-server.toml, by its camelCase name. */
+    /** Permanent rules (user 2026-12-23): the daily random bounty can never be voted off, whatever handleLocked says. */
+    public static final List<String> PERMANENT = List.of("bountyEnabled", "bountiesPerDay");
+
     public static Map<String, ModConfigSpec.ConfigValue<?>> settings() {
         if (settings != null) return settings;
         Map<String, ModConfigSpec.ConfigValue<?>> m = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
@@ -87,6 +90,7 @@ public final class Policy {
         }
         var v = settings().get(setting);
         if (v == null) return "Unknown setting " + setting + ". Use /handle settings to list them.";
+        if (PERMANENT.stream().anyMatch(x -> x.equalsIgnoreCase(setting))) return setting + " is a permanent rule and can't be changed by a vote.";
         if (Config.HANDLE_LOCKED.get().stream().anyMatch(x -> x.trim().equalsIgnoreCase(setting))) return setting + " can't be changed by a vote.";
         try {
             parse(v, value);
