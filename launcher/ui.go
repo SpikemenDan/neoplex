@@ -7,6 +7,7 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
+	"math"
 	"path/filepath"
 	"slices"
 	"time"
@@ -115,6 +116,8 @@ func (u *ui) snapshot() view {
 }
 
 const (
+	season       = "2" // raised after the title
+	seasonSize   = unit.Sp(33.6)
 	margin       = unit.Dp(36)
 	barHeight    = unit.Dp(172)
 	mainWidth    = unit.Dp(232)
@@ -207,7 +210,20 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 				// Letters have a little room before them, which grows with their
 				// size. Take it back, so the N lines up with the small text.
 				defer op.Offset(image.Pt(-gtx.Sp(4.5), 0)).Push(gtx.Ops).Pop()
-				return l.Layout(gtx)
+				d := l.Layout(gtx)
+				// The season, raised like an exponent: its top is level with the
+				// top of the title. Capitals are 0.72 of the text size.
+				n := material.Label(u.th, seasonSize, season)
+				n.Color, n.LineHeightScale = white, 1
+				m := op.Record(gtx.Ops)
+				nd := n.Layout(gtx)
+				c := m.Stop()
+				top := func(d layout.Dimensions, size unit.Sp) int {
+					return d.Size.Y - d.Baseline - int(math.Round(0.72*float64(gtx.Metric.PxPerSp)*float64(size)))
+				}
+				defer op.Offset(image.Pt(d.Size.X, top(d, 80)-top(nd, seasonSize))).Push(gtx.Ops).Pop()
+				c.Add(gtx.Ops)
+				return d
 			}),
 			layout.Rigid(u.text(18, white, "NeoForge "+u.minecraft()+" Server")))
 	})
