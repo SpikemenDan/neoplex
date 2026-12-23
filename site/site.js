@@ -90,6 +90,13 @@
     show(buttons.some(b => b.dataset.show === "mac") && /Mac|iPhone|iPad/.test(navigator.userAgent) ? "mac" : buttons[0].dataset.show);
   }
 
+  // The tab bar lies on the picture at the top, and turns white once you scroll past it
+  const bar = document.querySelector(".over"), top = document.querySelector(".hero, .banner");
+  if (bar && top) {
+    const paint = () => bar.classList.toggle("solid", top.getBoundingClientRect().bottom < bar.offsetHeight + 8);
+    addEventListener("scroll", paint, { passive: true }); addEventListener("resize", paint); paint();
+  }
+
   // How long ago the pack changed
   if ($("ago")) {
     const h = Math.round((Date.now() - new Date(document.querySelector("time").dateTime)) / 36e5), d = Math.round(h / 24);
