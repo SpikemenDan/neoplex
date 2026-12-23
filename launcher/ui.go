@@ -415,7 +415,7 @@ func (u *ui) path(gtx layout.Context) layout.Dimensions {
 			d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 				layout.Rigid(u.text(14, ink, shortPath(u.l.core.GameDir()))),
 				layout.Rigid(layout.Spacer{Width: 8}.Layout),
-				layout.Rigid(blocks(pencilIcon, 18, ink)))
+				layout.Rigid(pencil))
 			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 			pointer.CursorPointer.Add(gtx.Ops)
 			return d
@@ -554,7 +554,7 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 						d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 							layout.Rigid(func(gtx layout.Context) layout.Dimensions { return box(gtx, on) }),
 							layout.Rigid(layout.Spacer{Width: 7}.Layout),
-							layout.Rigid(u.text(12, ink, "Play with "+o.Label)))
+							layout.Rigid(u.text(13, ink, "Play with "+o.Label)))
 						defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 						pointer.CursorPointer.Add(gtx.Ops)
 						return d
@@ -566,7 +566,7 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 				return focusRing(gtx, &w.info, func(gtx layout.Context) layout.Dimensions {
 					return w.info.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 						semantic.DescriptionOp(o.Detail).Add(gtx.Ops)
-						return blocks(infoIcon, 18, muted)(gtx)
+						return info(gtx)
 					})
 				})
 			}),
@@ -576,7 +576,7 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	})
 	if w.info.Hovered() || gtx.Focused(&w.info) {
 		m := op.Record(gtx.Ops)
-		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(18))/2)
+		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(20))/2)
 		op.Defer(gtx.Ops, m.Stop()) // over the footer
 	}
 	return d

@@ -73,4 +73,4 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 
 - `assets/harbor.jpg` is Novigrad, a harbor city, from the gallery of [Noble Shaders](https://modrinth.com/shader/noble) by BelmuTM (GPL-3.0-only). It's the same picture as on the website's main page.
 - Bungee, under the SIL Open Font License (`assets/Bungee-OFL.txt`).
-- The small icons are drawn as squares in `icons.go`.
+- The small icons are drawn in `icons.go`.
