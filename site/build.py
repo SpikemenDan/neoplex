@@ -20,7 +20,7 @@ DOWNLOADS = {
     "MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip"),
 }
 
-TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money", "fees"]), ("Guide", ["commands", "mods"])]
+TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods"])]
 
 HERE = Path(__file__).parent
 ap = argparse.ArgumentParser()
