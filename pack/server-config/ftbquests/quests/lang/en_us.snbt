@@ -97,6 +97,10 @@
 		"Display Delight lets you place meals on plates."
 	]
 	"quest.16C6354486149B71.title": "Show It Off"
+	"quest.175C9486578D16FF.quest_desc": [
+		"Eat straight from it. It picks the food that fills you the most."
+	]
+	"quest.175C9486578D16FF.title": "Wicker Basket"
 	"quest.1775380230494EB7.quest_desc": [
 		"A dish to impress a date."
 	]
@@ -189,18 +193,10 @@
 		"It heats pots and pans and cooks on top."
 	]
 	"quest.3854E4AF8A4EADA6.title": "Stove"
-	"quest.38AA025A31C484E4.quest_desc": [
-		"A bigger lunch bag."
-	]
-	"quest.38AA025A31C484E4.title": "Lunchbox"
 	"quest.39564E558108A8EF.quest_desc": [
 		"See who is coming."
 	]
 	"quest.39564E558108A8EF.title": "Radar"
-	"quest.3983B34E2DA32783.quest_desc": [
-		"Every 4 different foods in your last 40 meals give you 1 extra heart, up to 10. Dying resets it. Drinks don't count."
-	]
-	"quest.3983B34E2DA32783.title": "Variety Gives Hearts"
 	"quest.3A1B015E5BC63AEF.quest_desc": [
 		"Add milk and rennet, then crank it down."
 	]
@@ -321,6 +317,10 @@
 		"Makes metal sheets."
 	]
 	"quest.58EA50B9DF1868FA.title": "Press"
+	"quest.5985B361F35F652C.quest_desc": [
+		"It shows what you have eaten lately."
+	]
+	"quest.5985B361F35F652C.title": "Food History Book"
 	"quest.59B01328EBF09D2B.quest_desc": [
 		"Melt cheese and dip bread in it with friends."
 	]
@@ -337,10 +337,6 @@
 		"Hops climb ropes. Dry your barley for beer."
 	]
 	"quest.5A5BE2A4D6676FA4.title": "Grow Hops"
-	"quest.5A9124B676FB75E0.quest_desc": [
-		"It shows what you have eaten and how close the next heart is."
-	]
-	"quest.5A9124B676FB75E0.title": "Food Book"
 	"quest.5A975F3954DE2FB4.quest_desc": [
 		"Split the Atom adds nuclear power. Check for radiation first."
 	]
@@ -433,6 +429,10 @@
 		"There are many kinds of village out here."
 	]
 	"quest.7501F4CD231B8615.title": "Find a Village"
+	"quest.750A0582B36B96D1.quest_desc": [
+		"The same food fills you less each time it comes up in your last 5 meals. Hover over a food to see how much. Drinks don't count."
+	]
+	"quest.750A0582B36B96D1.title": "Mix It Up"
 	"quest.758409A7CE7B9322.quest_desc": [
 		"Cook every Farmer's Delight meal. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
@@ -470,7 +470,7 @@
 	]
 	"quest.7872706A25B8F955.title": "Dress Up"
 	"quest.78AF58F86912E55A.quest_desc": [
-		"Fill it with different foods and eat from it. It picks one you haven't had lately."
+		"Fill it with different foods and take it with you."
 	]
 	"quest.78AF58F86912E55A.title": "Pack a Lunch"
 	"quest.78D5CD36A89A0B1F.quest_desc": [

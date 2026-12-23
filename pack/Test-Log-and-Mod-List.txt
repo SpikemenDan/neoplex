@@ -308,8 +308,8 @@ packwiz update test 0.1.19 -> 0.1.20: 89 -> 88 jars, removed jars deleted, nothi
 Server zip 104 jars, player zip 81 jars (+ optional 6).
 
 == v0.1.26 draft (2026-12-23) ==
-Added (both sides): Let's Do Farm & Charm, Candlelight, Bakery, Brewery, Vinery, HerbalBrews, Meadow; Serene Seasons; Spice of Life: Onion; One Enough Item; FTB Quests; Aquaculture 2; Hands-On Fishing; Hands-On Let's Do. Libraries: Let's Do Foundation, Architectury, GlitchCore, CreativeCore, OELib, FTB Library, FTB Teams. Diegesis beta.28 -> beta.29. Server only: neoplex-farming 1.0.0 (pack/farming).
+Added (both sides): Let's Do Farm & Charm, Candlelight, Bakery, Brewery, Vinery, HerbalBrews, Meadow; Serene Seasons; Spice of Life: Classic Edition; One Enough Item; FTB Quests; Aquaculture 2; Hands-On Fishing; Hands-On Let's Do. Libraries: Let's Do Foundation, Architectury, GlitchCore, OELib, FTB Library, FTB Teams. Diegesis beta.28 -> beta.29. Server only: neoplex-farming 1.0.0 (pack/farming).
 Server boot passed (Done 7.2s, no new errors). LuckPerms left out: its library host is blocked in the test container.
 Checked with console commands: 34 of 34 moved pot recipes cook in Farmer's Delight's pot, 20 of 20 moved board recipes craft on a crafter, merged items turn into the kept one, 28 quest chapters and 368 quests load.
-Not tested: a player joining, the client, cutting board recipes by hand, crop growth by season, hearts from food, fishing.
-Player pack: 113 files.
+Not tested: a player joining, the client, cutting board recipes by hand, crop growth by season, repeated food filling less, fishing.
+Player pack: 112 files.

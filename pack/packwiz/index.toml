@@ -121,11 +121,6 @@ hash = "46f62bba14e8ad73fb7369d46149e1677c1cd76b081dcf9dc8e179c39ce22105"
 metafile = true
 
 [[files]]
-file = "mods/creativecore-neoforge-v2-13-59-mc1-21-1.pw.toml"
-hash = "1afcd2cecb36d26ba61e58a47c94c9a29f45b6399508ba53b4ab0bdf665436b1"
-metafile = true
-
-[[files]]
 file = "mods/curios-neoforge-9-6-1-1-21-1.pw.toml"
 hash = "feea52a01eefcbc2d9c229838454d82447e2743b72febf9eac510d25177439c3"
 metafile = true
@@ -481,11 +476,6 @@ hash = "e57460dc83512718611c45dab6fab52c5e058ca09e651dbf57d3220b1ae1bc7f"
 metafile = true
 
 [[files]]
-file = "mods/spice-of-life-onion-neoforge-v1-5-7-mc1-21-1.pw.toml"
-hash = "704892372384eabf4b93563d94d13ceaf54623b6a9ae7a6b12559dbd292b6d8c"
-metafile = true
-
-[[files]]
 file = "mods/sta-0-7-1.pw.toml"
 hash = "8dfa8e4a0fc85e71aac9027412a467b1db490e0eb8e84f81b9d16b095e075436"
 metafile = true
@@ -579,3 +569,8 @@ preserve = true
 file = "config/vista-client.toml"
 hash = "656e3376e07ec64ec72f7bbbc0f646b131fcde00a9b9bafd2cf8c514861122f0"
 preserve = true
+
+[[files]]
+file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
+hash = "3eba800592210d3413d1d7111dce41474938d73f9329e7410bb8196cf0cf8fae"
+metafile = true

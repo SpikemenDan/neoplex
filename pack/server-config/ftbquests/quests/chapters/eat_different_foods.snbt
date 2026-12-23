@@ -12,17 +12,17 @@
 	quest_links: []
 	quests: [
 		{
-			id: "3983B34E2DA32783"
+			id: "750A0582B36B96D1"
 			rewards: [
 				{
-					id: "5952A441002AA1EB"
+					id: "7266B63C0583DD2C"
 					type: "xp"
 					xp: 25
 				}
 			]
 			tasks: [
 				{
-					id: "1348EA634177BEDE"
+					id: "3746413EEC66C658"
 					type: "checkmark"
 				}
 			]
@@ -30,18 +30,18 @@
 			y: 0.0d
 		}
 		{
-			id: "5A9124B676FB75E0"
+			id: "5985B361F35F652C"
 			dependencies: [
-				"3983B34E2DA32783"
+				"750A0582B36B96D1"
 			]
 			rewards: [
 				{
-					id: "5D720FEFA065D897"
+					id: "528DBA18F1A96F47"
 					type: "xp"
 					xp: 25
 				}
 				{
-					id: "5E0AB47E13AE9336"
+					id: "78E987DE66E70FB1"
 					count: 8
 					item: {
 						count: 1
@@ -52,10 +52,10 @@
 			]
 			tasks: [
 				{
-					id: "146AB922E35CC8FB"
+					id: "10FEDDA3C35783EC"
 					item: {
 						count: 1
-						id: "solonion:food_book"
+						id: "solclassic:food_history_book"
 					}
 					type: "item"
 				}
@@ -66,7 +66,7 @@
 		{
 			id: "78AF58F86912E55A"
 			dependencies: [
-				"5A9124B676FB75E0"
+				"5985B361F35F652C"
 			]
 			rewards: [
 				{
@@ -89,7 +89,7 @@
 					id: "735462B9471F878A"
 					item: {
 						count: 1
-						id: "solonion:lunchbag"
+						id: "solclassic:basket"
 					}
 					type: "item"
 				}
@@ -98,18 +98,18 @@
 			y: 0.0d
 		}
 		{
-			id: "38AA025A31C484E4"
+			id: "175C9486578D16FF"
 			dependencies: [
 				"78AF58F86912E55A"
 			]
 			rewards: [
 				{
-					id: "35ACE74E2D1B82D7"
+					id: "12E39264253CDC03"
 					type: "xp"
 					xp: 25
 				}
 				{
-					id: "532CBB797E2F3022"
+					id: "175D0EC3F732DA33"
 					count: 2
 					item: {
 						count: 1
@@ -120,10 +120,10 @@
 			]
 			tasks: [
 				{
-					id: "5EF476FA9B911ACA"
+					id: "131D4EB75A2CF7EF"
 					item: {
 						count: 1
-						id: "solonion:lunchbox"
+						id: "solclassic:wicker_basket"
 					}
 					type: "item"
 				}

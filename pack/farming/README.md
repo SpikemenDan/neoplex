@@ -13,6 +13,6 @@ What ties the farming mods together. Everything here runs on the server; players
 
 Run `build.py` again after updating Farmer's Delight or a Let's Do mod.
 
-Settings are in `server-config/`: `solonion.json` (every 4 different foods in the last 40 is a heart, up to 10; drinks don't count),
+Settings are in `server-config/`: `solclassic-server.toml` (a food repeated in the last 5 meals fills less, never nothing; drinks don't count),
 `sereneseasons/seasons.toml` (3 real days per season), trophy banners without effects, and fish that stack.
 Quest files go in the server's `config/ftbquests/quests/`.

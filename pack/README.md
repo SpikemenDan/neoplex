@@ -7,7 +7,7 @@ The current pack is v0.1.20 (player set: 88 jars, including Essential, Villager 
 * `packwiz-gen.py`: the script that wrote `packwiz/` from the tested player jars (needs the unpacked player zip and its Modrinth lookup; see the top of the file).
 * `Test-Log-and-Mod-List.txt`: every test boot and the exact jar list per version.
 * `CurseForge-Only-Mods.md`: jars that aren't on Modrinth.
-* `server-config/`: config overrides shipped in the server zip (no NPC food sales, corpse lifetime, Recruits, extra hearts, seasons, the quest book).
+* `server-config/`: config overrides shipped in the server zip (no NPC food sales, corpse lifetime, Recruits, repeated food, seasons, the quest book).
 * `farming/`: the script for the server's farming datapack and the text of the quest book.
 
 ## How the auto-update works

@@ -17,10 +17,10 @@ CHAPTERS = [
         ("A Good Knife", "farmersdelight:flint_knife", 1, "Knives cut food and give straw when you cut grass.", "farmersdelight:straw", 8),
     ]),
     ("Start Here", "Eat Different Foods", "minecraft:golden_carrot", [
-        ("Variety Gives Hearts", "check", 1, "Every 4 different foods in your last 40 meals give you 1 extra heart, up to 10. Dying resets it. Drinks don't count."),
-        ("Food Book", "solonion:food_book", 1, "It shows what you have eaten and how close the next heart is.", "minecraft:wheat_seeds", 8),
-        ("Pack a Lunch", "solonion:lunchbag", 1, "Fill it with different foods and eat from it. It picks one you haven't had lately.", "minecraft:paper", 8),
-        ("Lunchbox", "solonion:lunchbox", 1, "A bigger lunch bag.", "minecraft:gold_ingot", 2),
+        ("Mix It Up", "check", 1, "The same food fills you less each time it comes up in your last 5 meals. Hover over a food to see how much. Drinks don't count."),
+        ("Food History Book", "solclassic:food_history_book", 1, "It shows what you have eaten lately.", "minecraft:wheat_seeds", 8),
+        ("Pack a Lunch", "solclassic:basket", 1, "Fill it with different foods and take it with you.", "minecraft:paper", 8),
+        ("Wicker Basket", "solclassic:wicker_basket", 1, "Eat straight from it. It picks the food that fills you the most.", "minecraft:gold_ingot", 2),
     ]),
 
     # ---------------------------------------------------------- Farming and Food
