@@ -415,7 +415,7 @@ func (u *ui) path(gtx layout.Context) layout.Dimensions {
 			d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
 				layout.Rigid(u.text(14, ink, shortPath(u.l.core.GameDir()))),
 				layout.Rigid(layout.Spacer{Width: 8}.Layout),
-				layout.Rigid(centered(14, 14, pencil)))
+				layout.Rigid(centered(16, 14, pencil)))
 			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 			pointer.CursorPointer.Add(gtx.Ops)
 			return d
@@ -561,12 +561,13 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 					})
 				})
 			}),
-			layout.Rigid(layout.Spacer{Width: 6}.Layout),
+			layout.Rigid(layout.Spacer{Width: 3}.Layout),
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 				return focusRing(gtx, &w.info, func(gtx layout.Context) layout.Dimensions {
 					return w.info.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 						semantic.DescriptionOp(o.Detail).Add(gtx.Ops)
-						return centered(14, 13, info)(gtx)
+						// The room around it makes it easier to point at.
+						return layout.UniformInset(4).Layout(gtx, centered(10, 13, info))
 					})
 				})
 			}),
@@ -576,7 +577,7 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	})
 	if w.info.Hovered() || gtx.Focused(&w.info) {
 		m := op.Record(gtx.Ops)
-		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(14))/2)
+		u.tip(gtx, o.Detail, (size.X+row-gtx.Dp(18))/2)
 		op.Defer(gtx.Ops, m.Stop()) // over the footer
 	}
 	return d

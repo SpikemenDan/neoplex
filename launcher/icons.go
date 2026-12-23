@@ -7,6 +7,7 @@ import (
 
 	"gioui.org/f32"
 	"gioui.org/layout"
+	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
 	"gioui.org/unit"
@@ -67,7 +68,7 @@ func centered(size unit.Dp, text unit.Sp, draw func(gtx layout.Context, d int)) 
 }
 
 // shape fills a polygon. Its corners are for an icon that is 20 wide.
-func shape(gtx layout.Context, d int, corners ...f32.Point) {
+func shape(gtx layout.Context, d int, c color.NRGBA, corners ...f32.Point) {
 	scale := float32(d) / 20
 	var p clip.Path
 	p.Begin(gtx.Ops)
@@ -76,20 +77,22 @@ func shape(gtx layout.Context, d int, corners ...f32.Point) {
 		p.LineTo(q.Mul(scale))
 	}
 	p.Close()
-	paint.FillShape(gtx.Ops, ink, clip.Outline{Path: p.End()}.Op())
+	paint.FillShape(gtx.Ops, c, clip.Outline{Path: p.End()}.Op())
 }
 
-// pencil points to the bottom left. It is all one color, because with a light
-// eraser it looks lower than the text.
+// pencil points to the bottom left and has a coral eraser.
 func pencil(gtx layout.Context, d int) {
+	// The dark end is heavier than the eraser, so the pencil looks too low
+	// when its edges are centered. This centers its weight instead.
+	defer op.Offset(image.Pt(0, -int(math.Round(0.1*float64(d))))).Push(gtx.Ops).Pop()
 	// at is a point along the pencil from its tip, and to one side of it.
 	at := func(along, side float32) f32.Point {
 		const d = 0.7071
 		return f32.Pt((along+side)*d, 20+(side-along)*d)
 	}
-	const half, end = 4, 24.28
-	shape(gtx, d, at(0, 0), at(6, -half), at(17, -half), at(17, half), at(6, half))
-	shape(gtx, d, at(19, -half), at(end, -half), at(end, half), at(19, half))
+	const half, end = 3.9, 24.38
+	shape(gtx, d, ink, at(0, 0), at(6.4, -half), at(17.8, -half), at(17.8, half), at(6.4, half))
+	shape(gtx, d, coral, at(19.8, -half), at(end, -half), at(end, half), at(19.8, half))
 }
 
 // info is a white i on a dark square.
@@ -102,7 +105,8 @@ func info(gtx layout.Context, d int) {
 	if (d-n)%2 != 0 {
 		n++
 	}
-	x, top := (d-n)/2, (d+3)/6
-	fill(white, image.Rect(x, top, x+n, top+n))
-	fill(white, image.Rect(x, top+n+max(1, n/2), x+n, d-top))
+	part := func(share float64, least int) int { return max(least, int(math.Round(share*float64(d)))) }
+	x, top, dot, gap := (d-n)/2, part(0.13, 1), part(0.17, 2), part(0.08, 1)
+	fill(white, image.Rect(x, top, x+n, top+dot))
+	fill(white, image.Rect(x, top+dot+gap, x+n, d-top))
 }
