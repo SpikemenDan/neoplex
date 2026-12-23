@@ -6,21 +6,29 @@
 	"chapter.1BCB51F45FF71CC2.title": "Every Tea and Coffee"
 	"chapter.1BD88D46392C54A5.title": "Every Farmer's Delight Meal"
 	"chapter.1BFC6EF378EE6EE5.title": "Dinner by Candlelight"
+	"chapter.1DDBCCD838916293.title": "Every End's Delight Meal"
 	"chapter.1DE7D932463453C4.title": "Create: First Machines"
 	"chapter.330CC529725A3C39.title": "Every Farm & Charm Dish"
 	"chapter.3876A2005017FAD6.title": "Getting Started"
+	"chapter.39F69AA848511BFF.title": "Every Ocean's Delight Meal"
+	"chapter.3A51B01AE174D029.title": "Every Miner's Delight Meal"
+	"chapter.3B5640F58ADA6EB5.title": "Every Nether's Delight Meal"
 	"chapter.3C5AADE83A9B4F7D.title": "Wildlife"
+	"chapter.50B0AC6AED1D8BF3.title": "Every More Delight Meal"
 	"chapter.51167009C71232DE.title": "Every Beer, Whiskey and Pub Meal"
 	"chapter.515AE70F7E8084A5.title": "Every Bakery Treat"
 	"chapter.52F9A06E6F19C9FD.title": "Wine, Beer and Tea"
+	"chapter.55224F0D8E2ED7B0.title": "Every Ube's Delight Dish"
 	"chapter.567405537709B8A9.title": "More Create Parts"
 	"chapter.58C94366496D6891.title": "Fishing"
 	"chapter.5A0F2103405B3CC9.title": "Weapons and Radar"
 	"chapter.5AD1354E3994E7D3.title": "Art, Music and Film"
 	"chapter.5ADB78B50E49A757.title": "Seasons and Crops"
+	"chapter.5B89A10FD1D2D3FD.title": "Recruits"
 	"chapter.5F1B17493D9434E0.title": "Explore"
 	"chapter.72E35BDA87CCD4CD.title": "Trains"
 	"chapter.72E6CDB8399F55DC.title": "Every Fish"
+	"chapter.75D4764A23BD0558.title": "Every Desi Delight Dish"
 	"chapter.75FA07BAB5C6BBBF.title": "Meadow and Cheese"
 	"chapter.7701755D6FF39FDD.title": "Eat Different Foods"
 	"chapter.77867BAE7F4DD408.title": "Bakery and Sweets"
@@ -81,6 +89,10 @@
 		"Build your train on the track next to it."
 	]
 	"quest.14F155BDD5805DA8.title": "Train Station"
+	"quest.15911BFCE8DCB770.quest_desc": [
+		"Cook every meal from the End. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.15911BFCE8DCB770.title": "Every End's Delight Meal"
 	"quest.15BF5F7A6788FB53.quest_desc": [
 		"A home for your chickens."
 	]
@@ -121,6 +133,10 @@
 		"Wear the full hazmat set near a reactor."
 	]
 	"quest.19E14C80AD841D7B.title": "Stay Safe"
+	"quest.1A6DAF9768EA9B81.quest_desc": [
+		"Cook every More Delight meal. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.1A6DAF9768EA9B81.title": "Every More Delight Meal"
 	"quest.1B800F996D413D75.quest_desc": [
 		"The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth."
 	]
@@ -129,6 +145,10 @@
 		"Knives cut food and give straw when you cut grass."
 	]
 	"quest.1BC5E4E45AEAF768.title": "A Good Knife"
+	"quest.1BD81AACF3E044B9.quest_desc": [
+		"Cook every Filipino dish from Ube's Delight. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.1BD81AACF3E044B9.title": "Every Ube's Delight Dish"
 	"quest.1BFEB222EF44CD17.quest_desc": [
 		"Put your best catch on the wall."
 	]
@@ -181,6 +201,10 @@
 		"Create Deco has catwalks, lamps and sheet metal."
 	]
 	"quest.35221E9132FC6BFE.title": "Catwalks"
+	"quest.3528A0AFC7D10A52.quest_desc": [
+		"Cook every Desi Delight dish. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.3528A0AFC7D10A52.title": "Every Desi Delight Dish"
 	"quest.353AB8C0CCA0FE99.quest_desc": [
 		"Plant rice in shallow water."
 	]
@@ -241,6 +265,10 @@
 		"Finds the next train to where you want to go."
 	]
 	"quest.3D6A826163B5AAC4.title": "Navigator"
+	"quest.3EA8A30526D8C4CB.quest_desc": [
+		"Cook every meal from My Nether's Delight. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.3EA8A30526D8C4CB.title": "Every Nether's Delight Meal"
 	"quest.3EE0EF8C5ACB6A75.quest_desc": [
 		"Each hook changes how you fish. Look them all up."
 	]
@@ -325,6 +353,10 @@
 		"Catch every Aquaculture fish. Many only live in certain places. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
 	"quest.5765EDD9D9344A44.title": "Every Fish"
+	"quest.582F7FC0724B5F18.quest_desc": [
+		"Give your recruits better weapons, armor and food."
+	]
+	"quest.582F7FC0724B5F18.title": "Arm Them"
 	"quest.58E3BE01F0D871B3.quest_desc": [
 		"Watch your step."
 	]
@@ -353,6 +385,10 @@
 		"Hops climb ropes. Dry your barley for beer."
 	]
 	"quest.5A5BE2A4D6676FA4.title": "Grow Hops"
+	"quest.5A8BCD2BB57F4CCC.quest_desc": [
+		"Villager recruits show up around villages. Talk to one and pay in coins to hire it."
+	]
+	"quest.5A8BCD2BB57F4CCC.title": "Hire a Recruit"
 	"quest.5A975F3954DE2FB4.quest_desc": [
 		"Split the Atom adds nuclear power. Check for radiation first."
 	]
@@ -361,6 +397,10 @@
 		"It turns apples into mash. Stomp grapes in a fermentation pot or press them for juice."
 	]
 	"quest.5B2182C8E3E601E3.title": "Press the Grapes"
+	"quest.5B9A3F6C16B5657E.quest_desc": [
+		"Recruits want regular pay. Without it their morale drops."
+	]
+	"quest.5B9A3F6C16B5657E.title": "Pay Your People"
 	"quest.5C2FE99A9B2556F7.quest_desc": [
 		"Craft it from three sticks. Hold it and press Shift and right click to fit a reel, line, float and hook."
 	]
@@ -373,6 +413,10 @@
 		"Bring a friend."
 	]
 	"quest.5C5E7CCA25D8DB4E.title": "Zombie Dungeon"
+	"quest.5C616BDCD0724EE8.quest_desc": [
+		"Cook everything you can find in a cave. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.5C616BDCD0724EE8.title": "Every Miner's Delight Meal"
 	"quest.5C98E24CCCBA86A7.quest_desc": [
 		"Ducks live near water."
 	]
@@ -469,6 +513,10 @@
 		"Cook every Farm & Charm dish. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
 	"quest.7692ECC803294A14.title": "Every Farm & Charm Dish"
+	"quest.76B2296B67B590DA.quest_desc": [
+		"Cook every meal from the sea. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.76B2296B67B590DA.title": "Every Ocean's Delight Meal"
 	"quest.773F5A6F969004C2.quest_desc": [
 		"Crops under a glass roof grow at full speed all year."
 	]

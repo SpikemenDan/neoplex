@@ -1,0 +1,993 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_nether_s_delight_meal"
+	group: "5A03679255F0C2CA"
+	icon: {
+		count: 1
+		id: "mynethersdelight:hot_wings"
+	}
+	id: "3B5640F58ADA6EB5"
+	order_index: 32
+	quest_links: []
+	quests: [
+		{
+			id: "184B5AD9730CC95D"
+			rewards: [
+				{
+					id: "7C082B54323DEB0B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "30262034DA0E7BDB"
+					item: {
+						count: 1
+						id: "mynethersdelight:boiled_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "5CD312B9D76CC530"
+			rewards: [
+				{
+					id: "1355DF93A0A43D24"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "13C3F0CF7AABD127"
+					item: {
+						count: 1
+						id: "mynethersdelight:deviled_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "136E8FDEE85D1E51"
+			rewards: [
+				{
+					id: "13124D057F1CFEBD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3577D2527EC1B3D9"
+					item: {
+						count: 1
+						id: "mynethersdelight:scotch_eggs"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "77B3A042833D095F"
+			rewards: [
+				{
+					id: "33576739DBC3C939"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "73FAFD7A1D0C7937"
+					item: {
+						count: 1
+						id: "mynethersdelight:egg_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "35343B6F00435A7B"
+			rewards: [
+				{
+					id: "1DFF3EEB451B25C4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7077C027DEA24609"
+					item: {
+						count: 1
+						id: "mynethersdelight:bleeding_tartar"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "5AE7F1E93533A54C"
+			rewards: [
+				{
+					id: "331D403545754725"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "399FE83C56452360"
+					item: {
+						count: 1
+						id: "mynethersdelight:strider_with_grilled_fungus"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "328E91C4A086BA59"
+			rewards: [
+				{
+					id: "7D2D91E7987274FB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "52F20E6E31F7FCC5"
+					item: {
+						count: 1
+						id: "mynethersdelight:strider_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "393D7B40E28E18C2"
+			rewards: [
+				{
+					id: "1044111BA9850B11"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7307D03B2A1F7CC3"
+					item: {
+						count: 1
+						id: "mynethersdelight:crimson_stroganoff"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "18B310532A6B4CBC"
+			rewards: [
+				{
+					id: "3BC869A04E0BD639"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7068CEEE75CDE6B8"
+					item: {
+						count: 1
+						id: "mynethersdelight:plate_of_striderloaf"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5952B7E907D9E10C"
+			rewards: [
+				{
+					id: "739E72756C3A413A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "59DBA6E6089E021A"
+					item: {
+						count: 1
+						id: "mynethersdelight:roasted_sausage"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "54FD9D672C98A5D3"
+			rewards: [
+				{
+					id: "3C95E706D6EBF484"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "71B08560FAEE2432"
+					item: {
+						count: 1
+						id: "mynethersdelight:hotdog"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "1C3CB001F10567C1"
+			rewards: [
+				{
+					id: "369570805FE34DB3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7C0A16AE56CF1A08"
+					item: {
+						count: 1
+						id: "mynethersdelight:hotdog_with_mixed_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3E51301CF2D88A3D"
+			rewards: [
+				{
+					id: "579174301EE3B65B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "56E81C71BB5C54FB"
+					item: {
+						count: 1
+						id: "mynethersdelight:hotdog_with_nether_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "133D17D6E491DD10"
+			rewards: [
+				{
+					id: "32FEA8850AB46945"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "78FE177811A97C26"
+					item: {
+						count: 1
+						id: "mynethersdelight:sausage_and_potatoes"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "1710A67EA2A986C9"
+			rewards: [
+				{
+					id: "5A217B20382B4CAE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3A76F3217A6661F6"
+					item: {
+						count: 1
+						id: "mynethersdelight:breakfast_sampler"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "74BE22265053671D"
+			rewards: [
+				{
+					id: "5318CDC9A99E11EE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F231A5928BC76EA"
+					item: {
+						count: 1
+						id: "mynethersdelight:cooked_loin"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "745A140B7B1612DA"
+			rewards: [
+				{
+					id: "5A4541496AA57717"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "374F5ECC123B443A"
+					item: {
+						count: 1
+						id: "mynethersdelight:nether_burger"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "76D5C7248ED67E60"
+			rewards: [
+				{
+					id: "355E2CB95274F2CF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "358824F687C9D837"
+					item: {
+						count: 1
+						id: "mynethersdelight:blue_tenderloin_steak"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "594CFC8082361755"
+			rewards: [
+				{
+					id: "51304B4B875243FD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3D5824FFFB413DA3"
+					item: {
+						count: 1
+						id: "mynethersdelight:red_loin_on_a_stick"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "77AFA8C142B0A7A7"
+			rewards: [
+				{
+					id: "56B861D87410DE37"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "125928DE1E3D026F"
+					item: {
+						count: 1
+						id: "mynethersdelight:fried_hoglin_chop"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "51C7ED3C1316FC00"
+			rewards: [
+				{
+					id: "10C9D682E55ABCD0"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3EA8F53CE5A49DE3"
+					item: {
+						count: 1
+						id: "mynethersdelight:giant_takoyaki"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "1BE7333E2C5794C1"
+			rewards: [
+				{
+					id: "38BF70F0578C6A36"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "19421ADCCA84FFF1"
+					item: {
+						count: 1
+						id: "mynethersdelight:fries_ghasta"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "1C23B9EC3DC00E0E"
+			rewards: [
+				{
+					id: "359BAE33628D137A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3535BF01ED764AC4"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_noodle_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "3D0DD6114B532651"
+			rewards: [
+				{
+					id: "7B5ACEBBE2A76B50"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "13D876312CEF26DE"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_cotton"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "78A44A5AF365CAE7"
+			rewards: [
+				{
+					id: "36EEBF0631D972CA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1CF8DE4587AAAA81"
+					item: {
+						count: 1
+						id: "mynethersdelight:ghasmati"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "7F173B565AD55F8C"
+			rewards: [
+				{
+					id: "77EBB5033F3080D8"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "17B4181EFA66AF25"
+					item: {
+						count: 1
+						id: "mynethersdelight:ghast_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "37929287974143EA"
+			rewards: [
+				{
+					id: "5010B3E6859780FF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50FA5D1F7871DE20"
+					item: {
+						count: 1
+						id: "mynethersdelight:dried_ghast_with_milk"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "3E3488C287666F34"
+			rewards: [
+				{
+					id: "7C524E3FE5E1636A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7262B3BFDCD552AB"
+					item: {
+						count: 1
+						id: "mynethersdelight:sizzling_pudding"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "50BFC9BDF513BBD8"
+			rewards: [
+				{
+					id: "1D418F283D691528"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1832A6CA163E6EED"
+					item: {
+						count: 1
+						id: "mynethersdelight:tear_popsicle"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "356DCD5A54E27DB8"
+			rewards: [
+				{
+					id: "39B4E137808DD1BA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "11DB6C078D6AD28C"
+					item: {
+						count: 1
+						id: "mynethersdelight:plate_of_ghasta_with_cream"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "3EBC6DEC1D115875"
+			rewards: [
+				{
+					id: "3E9E1A8D0119A2E3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "75CD5290E386B9C6"
+					item: {
+						count: 1
+						id: "mynethersdelight:stuffed_pepper"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "13F5DDA0CED0B7A3"
+			rewards: [
+				{
+					id: "7ACD135B587CEDE5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3388454921CEF8DA"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_skewer"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "79E569D811E0508C"
+			rewards: [
+				{
+					id: "3FE6816EB248B58D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "15B21C9F264A5A0F"
+					item: {
+						count: 1
+						id: "mynethersdelight:chilidog"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "380D0B2A960F17B6"
+			rewards: [
+				{
+					id: "1AB85CC7907D58E7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3572615AE1F4FAC4"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_hoglin_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "3E01ED7D175B04B8"
+			rewards: [
+				{
+					id: "34D66C17025B09E7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "53C8A2B5F5EBCF7F"
+					item: {
+						count: 1
+						id: "mynethersdelight:hot_wings"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "5A4B88580118F5D6"
+			rewards: [
+				{
+					id: "1968096D8C132316"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "34083C2DC010F840"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_curry"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "57FB0DEFEA1E58CF"
+			rewards: [
+				{
+					id: "3C338FB7F9BC98A6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1ECD3F66E2B7A19C"
+					item: {
+						count: 1
+						id: "mynethersdelight:rock_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			id: "1D9D2189EE3A072B"
+			rewards: [
+				{
+					id: "1565E93FADA36B4A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1952381918F41BE0"
+					item: {
+						count: 1
+						id: "mynethersdelight:burnt_roll"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			id: "58CB84392B3694B9"
+			rewards: [
+				{
+					id: "13DE44A203C4290F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "17C019D2695787F9"
+					item: {
+						count: 1
+						id: "mynethersdelight:magma_cake_slice"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			id: "51C21A967BFFC64A"
+			rewards: [
+				{
+					id: "1756F04F88B0CED5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "104AB72BDEB7330C"
+					item: {
+						count: 1
+						id: "mynethersdelight:hot_cream_cone"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			id: "738A6495DCCC9510"
+			rewards: [
+				{
+					id: "76347B2ACBD02AEB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "572AAF13E4444F1B"
+					item: {
+						count: 1
+						id: "mynethersdelight:plate_of_stuffed_hoglin"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"184B5AD9730CC95D"
+				"5CD312B9D76CC530"
+				"136E8FDEE85D1E51"
+				"77B3A042833D095F"
+				"35343B6F00435A7B"
+				"5AE7F1E93533A54C"
+				"328E91C4A086BA59"
+				"393D7B40E28E18C2"
+				"18B310532A6B4CBC"
+				"5952B7E907D9E10C"
+				"54FD9D672C98A5D3"
+				"1C3CB001F10567C1"
+				"3E51301CF2D88A3D"
+				"133D17D6E491DD10"
+				"1710A67EA2A986C9"
+				"74BE22265053671D"
+				"745A140B7B1612DA"
+				"76D5C7248ED67E60"
+				"594CFC8082361755"
+				"77AFA8C142B0A7A7"
+				"51C7ED3C1316FC00"
+				"1BE7333E2C5794C1"
+				"1C23B9EC3DC00E0E"
+				"3D0DD6114B532651"
+				"78A44A5AF365CAE7"
+				"7F173B565AD55F8C"
+				"37929287974143EA"
+				"3E3488C287666F34"
+				"50BFC9BDF513BBD8"
+				"356DCD5A54E27DB8"
+				"3EBC6DEC1D115875"
+				"13F5DDA0CED0B7A3"
+				"79E569D811E0508C"
+				"380D0B2A960F17B6"
+				"3E01ED7D175B04B8"
+				"5A4B88580118F5D6"
+				"57FB0DEFEA1E58CF"
+				"1D9D2189EE3A072B"
+				"58CB84392B3694B9"
+				"51C21A967BFFC64A"
+				"738A6495DCCC9510"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "mynethersdelight:golden_trophy"
+			}
+			id: "3EA8A30526D8C4CB"
+			rewards: [
+				{
+					id: "7629665EE469D0C7"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1033F8951DE802BA"
+					item: {
+						count: 1
+						id: "mynethersdelight:golden_trophy"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "59C200D79B609333"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}
