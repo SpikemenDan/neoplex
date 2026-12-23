@@ -59,9 +59,9 @@
 
   const phone = matchMedia("(max-width: 640px)"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Mod list: closed groups on phones, and searching opens the ones that match
+  // Mod list: one group open to start, and searching opens the ones that match
   const groups = [...document.querySelectorAll(".mods details")];
-  if (phone.matches) groups.forEach((g, i) => { g.open = i === 0; });
+  groups.forEach((g, i) => { g.open = i === 0; });
   $("q")?.addEventListener("input", () => {
     const q = $("q").value.trim().toLowerCase();
     let any = false;
@@ -73,12 +73,19 @@
         hit ||= !li.hidden;
       }
       g.hidden = !hit; any ||= hit;
-      g.open = q ? hit : !phone.matches || i === 0;
+      g.open = q ? hit : i === 0;
     });
     $("none").hidden = any;
   });
 
-  // Two-way switches (Windows or Mac, Protected or Rogue). Phones show one side, wider screens show both
+  // A link to a topic opens it
+  const jump = () => {
+    const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (d?.matches?.("details")) { d.open = true; d.scrollIntoView(); }
+  };
+  addEventListener("hashchange", jump); jump();
+
+  // Two-way switches (Windows or Mac). Phones show one side, wider screens show both
   for (const s of document.querySelectorAll(".switch")) {
     const buttons = [...s.children];
     const show = id => buttons.forEach(b => {
@@ -109,19 +116,8 @@
     const seen = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       seen.unobserve(e.target); e.target.classList.add("in");
-      const b = e.target.querySelector(".nums b"), m = b?.textContent.match(/^(\D*)([\d,]+)(.*)$/);
-      if (m) for (const n of e.target.querySelectorAll(".nums b")) count(n);
     }), { rootMargin: "0px 0px -8% 0px" });
-    const count = b => {
-      const [, pre, num, post] = b.textContent.match(/^(\D*)([\d,]+)(.*)$/), to = +num.replace(/,/g, ""), t0 = performance.now();
-      const step = t => {
-        const k = Math.min(1, Math.max(0, (t - t0) / 900));
-        b.textContent = pre + fmt(Math.round(to * (1 - (1 - k) ** 3))) + post;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-    for (const el of document.querySelectorAll(".numbox, .cols > div, .os article, .sides article, .roles li, .cmds section, .land > *, .credits section")) {
+    for (const el of document.querySelectorAll(".acc > details, .vs tr, .os article, .need > div, .land > *, .credits section")) {
       el.classList.add("rise"); el.style.setProperty("--d", [...el.parentNode.children].indexOf(el) % 6 * 70 + "ms"); seen.observe(el);
     }
 
