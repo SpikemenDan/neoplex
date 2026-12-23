@@ -6,7 +6,7 @@ it. TABS below sets the tabs at the top; a tab with several pages shows them as 
 To swap a picture, replace its file in img/ and remove it from images.json (or change its credit there).
 
 The mod list comes from the pack's packwiz files, so it always matches the pack. Names and
-descriptions are in mods.json; a mod that isn't there yet is listed under "New in the Pack".
+descriptions are in mods.json; a mod that isn't there yet is listed under "More Mods".
 """
 import argparse, html, json, re, shutil, subprocess, tomllib
 from datetime import datetime, timezone
@@ -30,7 +30,7 @@ esc = html.escape
 
 pack = tomllib.loads((pack_dir / "pack.toml").read_text())
 info = json.loads((HERE / "mods.json").read_text())
-groups = {t: [] for t in info["types"] + ["New in the Pack"]}
+groups = {t: [] for t in info["types"] + ["More Mods"]}
 
 for f in sorted((pack_dir / "mods").glob("*.pw.toml")):
     t = tomllib.loads(f.read_text())
@@ -40,7 +40,7 @@ for f in sorted((pack_dir / "mods").glob("*.pw.toml")):
         name, kind, *rest = info["mods"][key]
     else:
         print("Not in mods.json:", t["filename"], modrinth)
-        name, kind, rest = re.split(r"[-_]\d", t["filename"])[0], "New in the Pack", []
+        name, kind, rest = re.split(r"[-_]\d", t["filename"])[0], "More Mods", []
     desc, optional = (rest + ["", ""])[:2]
     link = f"https://modrinth.com/mod/{modrinth}" if modrinth else info["curseforge"].get(key)
     assert link, f"no mod page for {t['filename']}: add it to \"curseforge\" in mods.json"
