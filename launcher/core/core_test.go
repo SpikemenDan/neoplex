@@ -299,3 +299,14 @@ func TestFindMinecraftDir(t *testing.T) {
 		}
 	}
 }
+
+func TestNewerThan(t *testing.T) {
+	for _, c := range []struct {
+		a, b string
+		want bool
+	}{{"1.0.1", "1.0.0", true}, {"1.0.1", "1.1.0", false}, {"1.1.0", "1.1.0", false}, {"1.10.0", "1.9.2", true}} {
+		if got := newerThan(c.a, c.b); got != c.want {
+			t.Errorf("newerThan(%s, %s) = %v", c.a, c.b, got)
+		}
+	}
+}

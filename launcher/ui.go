@@ -46,13 +46,13 @@ var (
 func rgb(v uint32) color.NRGBA { return color.NRGBA{uint8(v >> 16), uint8(v >> 8), uint8(v), 255} }
 
 var (
-	white      = rgb(0xFFFFFF)
-	ink        = rgb(0x231C17)
-	muted      = rgb(0x6E635B)
-	line       = rgb(0xEFEDEA)
-	orange     = rgb(0xE69F00) // fills only, with ink on top: white is too faint on it
-	orangeText = rgb(0x8A5F00)
-	red        = rgb(0xB3261E)
+	white     = rgb(0xFFFFFF)
+	ink       = rgb(0x231C17)
+	muted     = rgb(0x6E635B)
+	line      = rgb(0xEFEDEA)
+	coral     = rgb(0xFF8559) // fills only, with ink on top: white is too faint on it
+	coralText = rgb(0xB0401A)
+	red       = rgb(0xB3261E)
 )
 
 type link struct {
@@ -96,7 +96,7 @@ func newUI(l *launcher) *ui {
 	th := material.NewTheme()
 	th.Shaper = text.NewShaper(text.NoSystemFonts(), text.WithCollection(faces))
 	th.Face = "Exo 2"
-	th.Palette = material.Palette{Fg: ink, Bg: white, ContrastBg: orange, ContrastFg: ink}
+	th.Palette = material.Palette{Fg: ink, Bg: white, ContrastBg: coral, ContrastFg: ink}
 	img, err := jpeg.Decode(bytes.NewReader(photoJPG))
 	if err != nil {
 		panic(err)
@@ -476,7 +476,7 @@ func (u *ui) bar(gtx layout.Context, p core.Progress) layout.Dimensions {
 		to = from + w
 		gtx.Execute(op.InvalidateCmd{})
 	}
-	paint.FillShape(gtx.Ops, orange, clip.Rect{Min: image.Pt(from, 0), Max: image.Pt(to, size.Y)}.Op())
+	paint.FillShape(gtx.Ops, coral, clip.Rect{Min: image.Pt(from, 0), Max: image.Pt(to, size.Y)}.Op())
 	return layout.Dimensions{Size: size}
 }
 
@@ -593,7 +593,7 @@ func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 		add(&k.click, k.label, muted)
 	}
 	if v.newer != "" {
-		add(&u.update, "New launcher "+v.newer, orangeText)
+		add(&u.update, "New launcher "+v.newer, coralText)
 	} else {
 		kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
 			l := material.Label(u.th, 14, version)
