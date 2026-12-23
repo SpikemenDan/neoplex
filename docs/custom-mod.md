@@ -45,7 +45,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 ### The farmer's market
 * A second kind of counter, made with `/gov counter farmbook <name>`, works the same way but trades **crops, food and drinks** (anything with a food component, the `c:crops` tag, or `farmGoods`; rotten flesh, spider eyes, poisonous potatoes, pufferfish, plated display copies and creative items are refused). The government market doesn't take food.
-* Prices follow the same stock formula, item by item. A dish or drink is priced from its recipe (ingredients plus 5%, plus `cookingMarkup`, 0 by default); a dish with no recipe price isn't bought. Modded crops get a starting value from their tags (`tagBaseValues`).
+* Prices follow the same stock formula, item by item. A dish or drink is priced from its recipe (ingredients plus 5%, plus `cookingMarkup`, 0 by default); a bucket or bottle the recipe gives back doesn't count, and ingredients a recipe doesn't list (Vinery's juice) are added per recipe type (`recipeTypeCosts`). A dish with no recipe price isn't bought. Modded crops get a starting value from their tags (`tagBaseValues`).
 * Each dish or drink has a smaller normal stock than a raw good (`dishStockShare` 0.05, so 1/20); crops keep the full amount. The treasury pays, players can buy food back at the shelf price plus 20%, and leftovers ship to the Mainland with everything else.
 * It also sells seeds, saplings, bone meal and fertilizer imported from the Mainland (`farmImports`), which never run out. They cost `importPriceMultiplier` (3) × base value, always more than the market would ever pay for them, and that money leaves the server.
 
@@ -93,7 +93,7 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 
 ## Tested
 
-* 25 unit tests: land price maths, stock-based prices (flipping and splitting gain nothing), shipping pay, base values from recipes, price history and chart drawing.
+* 26 unit tests: land price maths, stock-based prices (flipping and splitting gain nothing), shipping pay, base values from recipes, price history and chart drawing.
 * A two-player bot test passes 170 of 170 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, train fares and bans, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
 * The full server pack boots with it, and `/ppadmin selftest credit` passes against the installed Numismatics.
 * On the full pack, base values come out for about 2,000 items from 6,700 recipes in about 0.2 s.

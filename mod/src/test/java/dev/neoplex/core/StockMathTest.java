@@ -75,4 +75,12 @@ class StockMathTest {
         double parts = StockMath.sellValue(4, 1024, 2, 100, 20) + StockMath.sellValue(4, 1024, 2, 120, 30);
         assertEquals(once, parts, 1e-9);
     }
+
+    @Test
+    void bucketsGivenBackDontCount() {
+        var seeds = java.util.Map.of("m:bucket", 12.0, "m:milk_bucket", 12.5, "m:berry", 0.25);
+        var tea = new ValueSolver.Recipe("tea", "m:tea", 1, java.util.List.of(java.util.List.of("m:berry"), java.util.List.of("m:milk_bucket")), 0);
+        var v = ValueSolver.solve(seeds, java.util.List.of(tea), 0.05, 10, 1e9, null, java.util.Map.of("m:milk_bucket", "m:bucket"));
+        assertEquals((0.25 + 0.5) * 1.05, v.get("m:tea"), 1e-9);
+    }
 }

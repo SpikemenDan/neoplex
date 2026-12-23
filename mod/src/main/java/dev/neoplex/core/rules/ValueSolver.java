@@ -30,6 +30,12 @@ public final class ValueSolver {
     /** As above; {@code via} (if not null) is filled with the recipe id each derived value came from. */
     public static Map<String, Double> solve(Map<String, Double> seeds, List<Recipe> recipes, double markup, int maxPasses, double cap,
                                             Map<String, String> via) {
+        return solve(seeds, recipes, markup, maxPasses, cap, via, Map.of());
+    }
+
+    /** As above; {@code remainders} maps an ingredient to what the recipe gives back (a bucket for a milk bucket), which doesn't count toward the cost. */
+    public static Map<String, Double> solve(Map<String, Double> seeds, List<Recipe> recipes, double markup, int maxPasses, double cap,
+                                            Map<String, String> via, Map<String, String> remainders) {
         Map<String, Double> v = new HashMap<>(seeds);
         for (int pass = 0; pass < maxPasses; pass++) {
             boolean changed = false;
@@ -41,7 +47,14 @@ public final class ValueSolver {
                     double best = Double.MAX_VALUE;
                     for (String id : slot) {
                         Double x = v.get(id);
-                        if (x != null && x < best) best = x;
+                        if (x == null) continue;
+                        String back = remainders.get(id);
+                        if (back != null) {
+                            Double b = v.get(back);
+                            if (b == null) continue; // can't tell what it's worth yet
+                            x = Math.max(0, x - b);
+                        }
+                        if (x < best) best = x;
                     }
                     if (best == Double.MAX_VALUE) { known = false; break; }
                     cost += best;
