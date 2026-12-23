@@ -1,0 +1,556 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_beer_whiskey_and_pub_meal"
+	group: "5A03679255F0C2CA"
+	icon: {
+		count: 1
+		id: "brewery:beer_haley"
+	}
+	id: "51167009C71232DE"
+	order_index: 22
+	quest_links: []
+	quests: [
+		{
+			id: "30AE2F53C01BB953"
+			rewards: [
+				{
+					id: "7727E1934AC15771"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "74B546104E8CAFF8"
+					item: {
+						count: 1
+						id: "brewery:sausage"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "56409BF592578339"
+			rewards: [
+				{
+					id: "18A1C03695EBE804"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5E871A76C41C3736"
+					item: {
+						count: 1
+						id: "brewery:pretzel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "3E509468F47759B8"
+			rewards: [
+				{
+					id: "34108591B089E7FF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7F19435E700675F4"
+					item: {
+						count: 1
+						id: "brewery:pork_knuckle"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "11173A239687220E"
+			rewards: [
+				{
+					id: "5B4AC5C174F54E0E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "36E28093FE40C6D7"
+					item: {
+						count: 1
+						id: "brewery:fried_chicken"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1838EC68F3437A35"
+			rewards: [
+				{
+					id: "158423E1678F87D6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7C5BAAA968257616"
+					item: {
+						count: 1
+						id: "brewery:half_chicken"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "78C59DF0E846915F"
+			rewards: [
+				{
+					id: "59A84ACC7813D327"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "36B5D1B86B67D246"
+					item: {
+						count: 1
+						id: "brewery:mashed_potatoes"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "15DFAD7562FAB140"
+			rewards: [
+				{
+					id: "364EE342B879F2A8"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "576BB17CA16A2D0C"
+					item: {
+						count: 1
+						id: "brewery:potato_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "79CB3D4AD4458E33"
+			rewards: [
+				{
+					id: "727C341448CB9C62"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "35D5FBB99B1D5B0F"
+					item: {
+						count: 1
+						id: "brewery:beer_wheat"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "3AA8D0FF510A8345"
+			rewards: [
+				{
+					id: "3CA51371DEA85064"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "713A5EF4C68B0C85"
+					item: {
+						count: 1
+						id: "brewery:beer_hops"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5549A86691793E6E"
+			rewards: [
+				{
+					id: "1715ADA16A83FFD5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "16E6521B25D98BC8"
+					item: {
+						count: 1
+						id: "brewery:beer_barley"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "7D8D0BD3E776C739"
+			rewards: [
+				{
+					id: "57DC4F0E69D769EE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5D023579271A1F24"
+					item: {
+						count: 1
+						id: "brewery:beer_oat"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "70E11543E6A26C67"
+			rewards: [
+				{
+					id: "7C3AE6A175B465A4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F36B5DC09C38FFB"
+					item: {
+						count: 1
+						id: "brewery:beer_nettle"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "5C2F385AC19C8E69"
+			rewards: [
+				{
+					id: "1627930EF939C193"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "58E2CDFDE08A09D0"
+					item: {
+						count: 1
+						id: "brewery:beer_haley"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "7E0ECBBA2BE9B70F"
+			rewards: [
+				{
+					id: "1DF0FCA57FC0672D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "386144BC965DE980"
+					item: {
+						count: 1
+						id: "brewery:whiskey_maggoallan"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "30AEFEC195D7DE1F"
+			rewards: [
+				{
+					id: "798FCD1A26B7FC16"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72A94D74F4E0A0A8"
+					item: {
+						count: 1
+						id: "brewery:whiskey_carrasconlabel"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "1B31FF5DCB8C4E45"
+			rewards: [
+				{
+					id: "1543033D14518416"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "753275E2A53AE117"
+					item: {
+						count: 1
+						id: "brewery:whiskey_lilitusinglemalt"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "558AAC2BAEA5CF90"
+			rewards: [
+				{
+					id: "5ADCF066EB5F3AAC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7E6D260FFB457122"
+					item: {
+						count: 1
+						id: "brewery:whiskey_jojannik"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "557EC74597EEB953"
+			rewards: [
+				{
+					id: "3D1A29358744A851"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "15FB1A1C0D4A6A89"
+					item: {
+						count: 1
+						id: "brewery:whiskey_cristelwalker"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "3484268FA3857DE1"
+			rewards: [
+				{
+					id: "56DCB094F4A32275"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "177A275D38834F3F"
+					item: {
+						count: 1
+						id: "brewery:whiskey_ak"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "1D9DDC2445591FB7"
+			rewards: [
+				{
+					id: "7A68782E7284C4F1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "717EBB5B339356CA"
+					item: {
+						count: 1
+						id: "brewery:whiskey_highland_hearth"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "33EF799D20C72403"
+			rewards: [
+				{
+					id: "3EA9854C2EA6C367"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7FD4474D9C63A192"
+					item: {
+						count: 1
+						id: "brewery:whiskey_jamesons_malt"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "3DAB09D0671AE6ED"
+			rewards: [
+				{
+					id: "7ED03537AEFBEF4A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1377EF51963DFBCF"
+					item: {
+						count: 1
+						id: "brewery:whiskey_smokey_reverie"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"30AE2F53C01BB953"
+				"56409BF592578339"
+				"3E509468F47759B8"
+				"11173A239687220E"
+				"1838EC68F3437A35"
+				"78C59DF0E846915F"
+				"15DFAD7562FAB140"
+				"79CB3D4AD4458E33"
+				"3AA8D0FF510A8345"
+				"5549A86691793E6E"
+				"7D8D0BD3E776C739"
+				"70E11543E6A26C67"
+				"5C2F385AC19C8E69"
+				"7E0ECBBA2BE9B70F"
+				"30AEFEC195D7DE1F"
+				"1B31FF5DCB8C4E45"
+				"558AAC2BAEA5CF90"
+				"557EC74597EEB953"
+				"3484268FA3857DE1"
+				"1D9DDC2445591FB7"
+				"33EF799D20C72403"
+				"3DAB09D0671AE6ED"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "brewery:brewfest_hat"
+			}
+			id: "565A754E4D0FFB93"
+			rewards: [
+				{
+					id: "1A2B730FE20CFFFB"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5D4AF9D1EEDE83C5"
+					item: {
+						count: 1
+						id: "brewery:brewfest_hat"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "56F6E5A197DD9FC4"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

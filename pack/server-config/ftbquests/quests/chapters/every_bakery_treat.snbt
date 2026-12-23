@@ -1,0 +1,901 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_bakery_treat"
+	group: "5A03679255F0C2CA"
+	icon: {
+		count: 1
+		id: "bakery:croissant"
+	}
+	id: "515AE70F7E8084A5"
+	order_index: 21
+	quest_links: []
+	quests: [
+		{
+			id: "729A8108A8236D7A"
+			rewards: [
+				{
+					id: "7228D869FE5F621D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F32D5D480E4CDCF"
+					item: {
+						count: 1
+						id: "bakery:crusty_bread"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "5F09F2F40C6A180C"
+			rewards: [
+				{
+					id: "5866826622DD5DAD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "527184F31E4380FA"
+					item: {
+						count: 1
+						id: "bakery:bread"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "12BBAEA2BEC3B289"
+			rewards: [
+				{
+					id: "5EE1F42A664089BB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "38D3A4BA0454732C"
+					item: {
+						count: 1
+						id: "bakery:braided_bread"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "735132F7C49B3BBD"
+			rewards: [
+				{
+					id: "72654D51F8C144C3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "13BC996174F72757"
+					item: {
+						count: 1
+						id: "bakery:bun"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "39EFE087376684C0"
+			rewards: [
+				{
+					id: "5B492726CCD2D7B1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3598F05E07430DF1"
+					item: {
+						count: 1
+						id: "bakery:baguette"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "5B0E5DB1348BA862"
+			rewards: [
+				{
+					id: "52683297C19D1D52"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1F171E1FC3D14710"
+					item: {
+						count: 1
+						id: "bakery:toast"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "388D175F331C347D"
+			rewards: [
+				{
+					id: "3AA23F0D24875380"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "79C5076AA7EE5CB5"
+					item: {
+						count: 1
+						id: "bakery:croissant"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "75AA21CDB3E2ACF0"
+			rewards: [
+				{
+					id: "7920F202AA413936"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1CF1A7AC529AEB87"
+					item: {
+						count: 1
+						id: "bakery:waffle"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "5B21E1EF84AB16FA"
+			rewards: [
+				{
+					id: "3E77D8E9E904FD40"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3FA3081AA56B41EA"
+					item: {
+						count: 1
+						id: "bakery:misslilitu_biscuit"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "737087F7356C1B51"
+			rewards: [
+				{
+					id: "5C062D2FC1262B35"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "318909BEF96C15BF"
+					item: {
+						count: 1
+						id: "bakery:jam_roll"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "7BEAB511928A0981"
+			rewards: [
+				{
+					id: "74E6F7AA4D9E79DA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "367C494569B5BBF8"
+					item: {
+						count: 1
+						id: "bakery:cornet"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "55DB33CC4A8DE913"
+			rewards: [
+				{
+					id: "3BFD4C0AD71C882F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "30451DFA237D5EE5"
+					item: {
+						count: 1
+						id: "bakery:sandwich"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "18152AFA04A51ED1"
+			rewards: [
+				{
+					id: "5F9D5F221D159694"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "70D80A9553495E79"
+					item: {
+						count: 1
+						id: "bakery:vegetable_sandwich"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "76DD1D801AD11BB5"
+			rewards: [
+				{
+					id: "51446743942DD7C6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7007EC98EA277E8A"
+					item: {
+						count: 1
+						id: "bakery:grilled_salmon_sandwich"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "13FA6070744048E9"
+			rewards: [
+				{
+					id: "163849BD29B42C2F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5983C0A1264D800F"
+					item: {
+						count: 1
+						id: "bakery:grilled_bacon_sandwich"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "142E0478F809CF33"
+			rewards: [
+				{
+					id: "397CE3B85E98EF80"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "345FD19514BCE2BA"
+					item: {
+						count: 1
+						id: "bakery:bread_with_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "5835E6DB813F623C"
+			rewards: [
+				{
+					id: "1793B065D808516F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3690417592FE4597"
+					item: {
+						count: 1
+						id: "bakery:glowberry_tart"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "59D99BE7A288F18C"
+			rewards: [
+				{
+					id: "1D4BFF439B3D270A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "33FA5D0A20DDFF72"
+					item: {
+						count: 1
+						id: "bakery:chocolate_tart"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "18954A818FEBBF46"
+			rewards: [
+				{
+					id: "7336CBA451B4EFF1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D0B9B10B9221775"
+					item: {
+						count: 1
+						id: "bakery:linzer_tart"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "5E4CE877F212ABEF"
+			rewards: [
+				{
+					id: "507EDF91FAA24180"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7A316766F8E14010"
+					item: {
+						count: 1
+						id: "bakery:bundt_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "35C47543DC3128B5"
+			rewards: [
+				{
+					id: "32CB2F68BDDB8DD8"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7C7EA18CD0FF9359"
+					item: {
+						count: 1
+						id: "bakery:pudding"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "3AA8395F555E1E65"
+			rewards: [
+				{
+					id: "5EC58FC12876D8B4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1585E839162308F0"
+					item: {
+						count: 1
+						id: "bakery:strawberry_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "56B2EBC080265936"
+			rewards: [
+				{
+					id: "79D803EF34E229C6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B1E1F77CA7E1396"
+					item: {
+						count: 1
+						id: "bakery:sweetberry_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "5CB3C523A1D7EC58"
+			rewards: [
+				{
+					id: "367566C8C0117F48"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D0EF3A30B5A2AE0"
+					item: {
+						count: 1
+						id: "bakery:chocolate_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "1222DAFDF636D179"
+			rewards: [
+				{
+					id: "5D4A73401236CF52"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5B54BE9D28B8815D"
+					item: {
+						count: 1
+						id: "bakery:chocolate_gateau"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "51E00D02BD10643B"
+			rewards: [
+				{
+					id: "7CA8891E2B53B5D2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "328747E5C3FEDBA6"
+					item: {
+						count: 1
+						id: "bakery:strawberry_cupcake"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "7FB651452B20A90E"
+			rewards: [
+				{
+					id: "70EED71051CB3CC7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "552E536B59269CC4"
+					item: {
+						count: 1
+						id: "bakery:sweetberry_cupcake"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "1F50CC4382D238C7"
+			rewards: [
+				{
+					id: "565C77A1FDF458D1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "135ACA0935E1D68C"
+					item: {
+						count: 1
+						id: "bakery:apple_cupcake"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "50902A8DB2CD8344"
+			rewards: [
+				{
+					id: "3F7A37964740EFC7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "31041B24D2A367A8"
+					item: {
+						count: 1
+						id: "bakery:strawberry_glazed_cookie"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "717AE3650D1308FD"
+			rewards: [
+				{
+					id: "18353E141D83EB1E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "32620713891091B3"
+					item: {
+						count: 1
+						id: "bakery:sweetberry_glazed_cookie"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "54D25AEB6CDF5837"
+			rewards: [
+				{
+					id: "710F6F95330F0674"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "334BEFA1FC0D677F"
+					item: {
+						count: 1
+						id: "bakery:chocolate_glazed_cookie"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "3A11368AF6330142"
+			rewards: [
+				{
+					id: "5A8310C5EE6BC6B2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "784412BFC5DCB569"
+					item: {
+						count: 1
+						id: "bakery:chocolate_truffle"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "3122E53E4C88D0F8"
+			rewards: [
+				{
+					id: "5950093DC2444C22"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "534B942B3A74EEAC"
+					item: {
+						count: 1
+						id: "bakery:strawberry_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "73FA22754A8AD8B9"
+			rewards: [
+				{
+					id: "7D4822ABFB369C70"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "77EB793C89956205"
+					item: {
+						count: 1
+						id: "bakery:sweetberry_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "76F49E53EF9461AA"
+			rewards: [
+				{
+					id: "728E268A7E899C0B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FE5DDAA64014FB1"
+					item: {
+						count: 1
+						id: "bakery:apple_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "5135F78B18BFD6F7"
+			rewards: [
+				{
+					id: "58F37F03AF835710"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5B77BA1454007580"
+					item: {
+						count: 1
+						id: "bakery:glowberry_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "151ECF7A1FE5ACD6"
+			rewards: [
+				{
+					id: "3A2BAEB51320E193"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7F82FCAD5539B37F"
+					item: {
+						count: 1
+						id: "bakery:chocolate_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"729A8108A8236D7A"
+				"5F09F2F40C6A180C"
+				"12BBAEA2BEC3B289"
+				"735132F7C49B3BBD"
+				"39EFE087376684C0"
+				"5B0E5DB1348BA862"
+				"388D175F331C347D"
+				"75AA21CDB3E2ACF0"
+				"5B21E1EF84AB16FA"
+				"737087F7356C1B51"
+				"7BEAB511928A0981"
+				"55DB33CC4A8DE913"
+				"18152AFA04A51ED1"
+				"76DD1D801AD11BB5"
+				"13FA6070744048E9"
+				"142E0478F809CF33"
+				"5835E6DB813F623C"
+				"59D99BE7A288F18C"
+				"18954A818FEBBF46"
+				"5E4CE877F212ABEF"
+				"35C47543DC3128B5"
+				"3AA8395F555E1E65"
+				"56B2EBC080265936"
+				"5CB3C523A1D7EC58"
+				"1222DAFDF636D179"
+				"51E00D02BD10643B"
+				"7FB651452B20A90E"
+				"1F50CC4382D238C7"
+				"50902A8DB2CD8344"
+				"717AE3650D1308FD"
+				"54D25AEB6CDF5837"
+				"3A11368AF6330142"
+				"3122E53E4C88D0F8"
+				"73FA22754A8AD8B9"
+				"76F49E53EF9461AA"
+				"5135F78B18BFD6F7"
+				"151ECF7A1FE5ACD6"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "bakery:cake_display"
+			}
+			id: "7F7D252760E42538"
+			rewards: [
+				{
+					id: "1AF6FDE6B94E9123"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "32C0B34BF7886FD2"
+					item: {
+						count: 1
+						id: "bakery:cake_display"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "70DDC485E84A6CB7"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

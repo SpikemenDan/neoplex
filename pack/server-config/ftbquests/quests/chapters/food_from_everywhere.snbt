@@ -1,0 +1,354 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "food_from_everywhere"
+	group: "1E6C6138406674A6"
+	icon: {
+		count: 1
+		id: "ubesdelight:halo_halo_feast"
+	}
+	id: "7D79E1C403A9CFCE"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			id: "7D95EE69BBA3305F"
+			rewards: [
+				{
+					id: "597FC401CFFEBBB7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "121CF360A9C75279"
+					count: 4
+					item: {
+						count: 1
+						id: "ubesdelight:lemongrass_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "128D027C2005A074"
+					count: 4L
+					item: {
+						count: 1
+						id: "ubesdelight:ube"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5D2E5B818B996AC2"
+			dependencies: [
+				"7D95EE69BBA3305F"
+			]
+			rewards: [
+				{
+					id: "77CA320B14400B62"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1B2B5E73E19139C0"
+					count: 4
+					item: {
+						count: 1
+						id: "ubesdelight:sugar_brown"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A0106AA9A235F0B"
+					item: {
+						count: 1
+						id: "ubesdelight:lumpia"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "5C5BB3EF6333AF43"
+			dependencies: [
+				"5D2E5B818B996AC2"
+			]
+			rewards: [
+				{
+					id: "7A1F1443D85EEC5E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7F5E8896A58E8D92"
+					count: 4
+					item: {
+						count: 1
+						id: "zenadesidelight:cumin"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "72213A0A48BEBF5C"
+					item: {
+						count: 1
+						id: "zenadesidelight:garam_masala"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "574FC6CFC14B7555"
+			dependencies: [
+				"5C5BB3EF6333AF43"
+			]
+			rewards: [
+				{
+					id: "1D9FAA3AA2312ABD"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "779F1A0B16E67194"
+					count: 4
+					item: {
+						count: 1
+						id: "zenadesidelight:chili_pepper_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3CFBCB929B9EC331"
+					item: {
+						count: 1
+						id: "zenadesidelight:butter_chicken"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "78E6D32C765DBED1"
+			dependencies: [
+				"574FC6CFC14B7555"
+			]
+			rewards: [
+				{
+					id: "338B2918315ECE05"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5E5E1C56B380A6C7"
+					count: 4
+					item: {
+						count: 1
+						id: "minersdelight:copper_cup"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1B81BA025051272D"
+					item: {
+						count: 1
+						id: "minersdelight:copper_pot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "16B4DB51D0F96922"
+			dependencies: [
+				"78E6D32C765DBED1"
+			]
+			rewards: [
+				{
+					id: "34A666A66528A1CE"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5AF4241656014F9F"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:kelp"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10FC6FCAA79AE06D"
+					item: {
+						count: 1
+						id: "oceansdelight:guardian_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "54A6B2B9B7F5B5D1"
+			dependencies: [
+				"16B4DB51D0F96922"
+			]
+			rewards: [
+				{
+					id: "38F0526119E59EFC"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "55CE8EA764326789"
+					count: 4
+					item: {
+						count: 1
+						id: "mynethersdelight:bullet_pepper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "30FBB4E8AD76C3DB"
+					count: 2L
+					item: {
+						count: 1
+						id: "mynethersdelight:hoglin_loin"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			id: "50E50B55BF006179"
+			dependencies: [
+				"54A6B2B9B7F5B5D1"
+			]
+			rewards: [
+				{
+					id: "3B2438BA81B6F210"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1ED330300FCFBB18"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:chorus_fruit"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1EE4B394446A758B"
+					item: {
+						count: 1
+						id: "ends_delight:shulker_meat"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			id: "79DCFB9E9075211A"
+			dependencies: [
+				"50E50B55BF006179"
+			]
+			rewards: [
+				{
+					id: "72255F014C11813D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "34283FDACD10B707"
+					count: 8
+					item: {
+						count: 1
+						id: "moredelight:bread_slice"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "32077A184E2CB926"
+					item: {
+						count: 1
+						id: "moredelight:toast_with_honey"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			id: "16C6354486149B71"
+			dependencies: [
+				"79DCFB9E9075211A"
+			]
+			rewards: [
+				{
+					id: "34FDC6FD9B0CB96D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7E8F35553BF697DE"
+					count: 4
+					item: {
+						count: 1
+						id: "minecraft:item_frame"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7C7DB3F7E21FB572"
+					item: {
+						count: 1
+						id: "displaydelight:food_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+	]
+}

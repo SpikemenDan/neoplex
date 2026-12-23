@@ -26,6 +26,16 @@ hash = "7f4da2b516eabf6ede893d47bc44e59b670e82d10f3cf189250ff4443cb76c58"
 metafile = true
 
 [[files]]
+file = "mods/aquaculture-1-21-1-2-7-22.pw.toml"
+hash = "be56376f6eda4a830220126aa7849bcebd7a086a75360db9a473c0b28c7cccf7"
+metafile = true
+
+[[files]]
+file = "mods/architectury-13-0-12-neoforge.pw.toml"
+hash = "7c87152f5c599585902d7f877b719a0ce8f2300ef70e22e171f4c3f8118b6bcd"
+metafile = true
+
+[[files]]
 file = "mods/balm-neoforge-1-21-1-21-0-68.pw.toml"
 hash = "8156adf377feda6b150424b848b0f420c36d3c15faac50a5d9b40e2c3cda8f65"
 metafile = true
@@ -121,8 +131,8 @@ hash = "8a38850ae4f19b23b17c1686345521cb7dfa04cd58523896f952421d6d6303c4"
 metafile = true
 
 [[files]]
-file = "mods/diegesis-neoforge-1-21-1-1-0-0-beta-28.pw.toml"
-hash = "bf7535ccd509c0392b37c182ae7f150e90bbb03dc6c57f7032ab54316ad1d468"
+file = "mods/diegesis-neoforge-1-21-1-1-0-0-beta-29.pw.toml"
+hash = "af46610c06abf74ce98fd855255b11e240e3ea0ac59ef1478d8f60c422ee2ec2"
 metafile = true
 
 [[files]]
@@ -181,6 +191,21 @@ hash = "5b462271c869a2a71387d62a29fd7cc86536974ffd2de3a94dec04986e4c80fb"
 metafile = true
 
 [[files]]
+file = "mods/ftb-library-neoforge-2101-1-37.pw.toml"
+hash = "3e6f0ac210e34622614fe121f2eb2f3091a689ec9370d017f5a9c736e4c0f0bc"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-neoforge-2101-1-28.pw.toml"
+hash = "bbffc5a5e053f76ffdebd5339bbc106419a3645ab12c68a456f7084020c09625"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-neoforge-2101-1-11.pw.toml"
+hash = "1cbc857b22ee15f15ef9f86a5740790b8a79497ad1af7f54af93d2f3c3b39d9b"
+metafile = true
+
+[[files]]
 file = "mods/fzzy-config-0-7-7-fix1-1-21-neoforge.pw.toml"
 hash = "4dd4833bad74ad7694698762ea1bdc2a16ad5c1175fbd6e690a5005faf210246"
 metafile = true
@@ -191,8 +216,23 @@ hash = "7a3aae90d70b5f13b3b13d477c8b7b97b23687b6354a17461bde0b1ffeb38887"
 metafile = true
 
 [[files]]
+file = "mods/glitchcore-neoforge-1-21-1-2-1-0-2.pw.toml"
+hash = "72d751f64457ebbf0ce66f0082dd94b0bbb62355b64741ec8b171b63470fd5e2"
+metafile = true
+
+[[files]]
 file = "mods/handson-delight-neoforge-1-21-1-1-10-1.pw.toml"
 hash = "960dc545a95d75dabe41fda1bef40256551f1a93b71bc188c648456fa42cf940"
+metafile = true
+
+[[files]]
+file = "mods/handson-fishing-neoforge-1-21-1-1-2-0.pw.toml"
+hash = "c27ada313aca594ae31033485a6377d9e17749a99016f3237630606a7032df63"
+metafile = true
+
+[[files]]
+file = "mods/handson-letsdo-neoforge-1-21-1-1-3-5.pw.toml"
+hash = "b697eb64718cc675d08b995643a57c510675562e7e13604683505c1ada9cc4de"
 metafile = true
 
 [[files]]
@@ -228,6 +268,46 @@ metafile = true
 [[files]]
 file = "mods/kotlinforforge-5-13-0-all.pw.toml"
 hash = "8181fa2bf0680b161f4639a1c49aa7bffeeecce9fcc86e0eb95afc3230538baf"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-bakery-neoforge-2-1-12.pw.toml"
+hash = "53ff5c21a65a9381a727ea9df4035f299d1212d229ce288ec419c44387ea8e1f"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-brewery-neoforge-2-1-15.pw.toml"
+hash = "5149dd04a8535771286b5257028ed1e66050dbf5d7c55b3fe61c384d0b1907c5"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-candlelight-neoforge-2-1-17.pw.toml"
+hash = "e9a53a907fea04311654230fa6fcabe05041ba1576b987a9b5f209de75091458"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-farm-and-charm-neoforge-1-1-31.pw.toml"
+hash = "a91fc4a100be1205741b6babe6c551a92a7c7902579d0ddc42b7f9ad7c383c37"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-foundation-neoforge-1-1-3.pw.toml"
+hash = "8ea963a1a025e55a4fbd2a72773a45cc48d081d85509f7d9e96d89bb6c95fdba"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-herbalbrews-neoforge-1-1-4.pw.toml"
+hash = "e70c5cff5c3ffcd9b0cf450eaa0e96c1dc2f109cfd1bc736f172900e00925e97"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-meadow-neoforge-1-4-13.pw.toml"
+hash = "c25094277e574a59449f828733e14d87d5527b627b414e56011ee98dc5104fa0"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-vinery-neoforge-1-5-7.pw.toml"
+hash = "5619d0c3fc7dda6575f2d99a6b10ab25fb282c8634e6f633b2c7e8868418def5"
 metafile = true
 
 [[files]]
@@ -311,6 +391,16 @@ hash = "323a9123f473c7eb87039459aa6676c5bbf600a3f6e3151bba45626fb9e69b2f"
 metafile = true
 
 [[files]]
+file = "mods/oelib-neoforge-1-21-1-0-2-3.pw.toml"
+hash = "69c571c6514833ffb82792b2383bf036014cd0c25fe3a421d09c995b9fc3cb5f"
+metafile = true
+
+[[files]]
+file = "mods/oneenoughitem-neoforge-1-21-1-1-0-8.pw.toml"
+hash = "046872cb0ad505ee16fca8dee03edc8b2bfba68b5b132d754274c6607ad7b071"
+metafile = true
+
+[[files]]
 file = "mods/open-parties-and-claims-neoforge-1-21-1-0-34-1.pw.toml"
 hash = "68188461bd9c8e60d3b6852d737b5b410a970370f247ab7405ed0ca285f91067"
 metafile = true
@@ -363,6 +453,11 @@ metafile = true
 [[files]]
 file = "mods/sablejade-1-3-0.pw.toml"
 hash = "b9a3c48a3d231d6fd1fc0edaf683be0062e1733b18e962a140974a70be138374"
+metafile = true
+
+[[files]]
+file = "mods/sereneseasons-neoforge-1-21-1-10-1-0-9.pw.toml"
+hash = "74d5cd24958f82a7a4bc640b11016b33bdd563421c38e7a4abf21dae806fd4fd"
 metafile = true
 
 [[files]]
@@ -474,3 +569,8 @@ preserve = true
 file = "config/vista-client.toml"
 hash = "656e3376e07ec64ec72f7bbbc0f646b131fcde00a9b9bafd2cf8c514861122f0"
 preserve = true
+
+[[files]]
+file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
+hash = "3eba800592210d3413d1d7111dce41474938d73f9329e7410bb8196cf0cf8fae"
+metafile = true

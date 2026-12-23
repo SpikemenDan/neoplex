@@ -1,0 +1,181 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "meadow_and_cheese"
+	group: "1E6C6138406674A6"
+	icon: {
+		count: 1
+		id: "meadow:cheese_wheel"
+	}
+	id: "75FA07BAB5C6BBBF"
+	order_index: 8
+	quest_links: []
+	quests: [
+		{
+			id: "1045722E7259F547"
+			rewards: [
+				{
+					id: "570B09D660B17789"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "56826D35E89621EA"
+					item: {
+						count: 1
+						id: "meadow:wooden_bucket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "56761885F4F7DA88"
+					count: 4L
+					item: {
+						count: 1
+						id: "meadow:alpine_salt"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5DDA4670CCFF3BDB"
+			dependencies: [
+				"1045722E7259F547"
+			]
+			rewards: [
+				{
+					id: "7E150756C3782E25"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "56A9BE8B01676D83"
+					count: 4
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A81C8F581832E1F"
+					item: {
+						count: 1
+						id: "meadow:rennet"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "3A1B015E5BC63AEF"
+			dependencies: [
+				"5DDA4670CCFF3BDB"
+			]
+			rewards: [
+				{
+					id: "3B0490BAAFE80AD4"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5D1B78635EBD5CED"
+					item: {
+						count: 1
+						id: "meadow:wooden_milk_bucket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "71E288EB0B1706A2"
+					item: {
+						count: 1
+						id: "meadow:cheese_form"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "5CFCA236A4A34F96"
+			dependencies: [
+				"3A1B015E5BC63AEF"
+			]
+			rewards: [
+				{
+					id: "36E7B21795EF55A2"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5EFA0B0F5F2CA95D"
+					count: 2
+					item: {
+						count: 1
+						id: "meadow:rennet"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1261C05AF6BB0A0A"
+					item: {
+						count: 1
+						id: "meadow:cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "59B01328EBF09D2B"
+			dependencies: [
+				"5CFCA236A4A34F96"
+			]
+			rewards: [
+				{
+					id: "3F7412EC3AE5DC72"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1E43327447A6F284"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "56F777A242C42D69"
+					item: {
+						count: 1
+						id: "meadow:fondue_pot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+}

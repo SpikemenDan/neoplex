@@ -1,0 +1,572 @@
+{
+	"chapter.10C704CFAEBB76E9.title": "Airships"
+	"chapter.180A4B4CE6084EFD.title": "The Kitchen"
+	"chapter.184DDF2F7C155B06.title": "Every Candlelight Dish"
+	"chapter.1B7171DF5FC6DFE9.title": "Fuel and Power"
+	"chapter.1BCB51F45FF71CC2.title": "Every Tea and Coffee"
+	"chapter.1BD88D46392C54A5.title": "Every Farmer's Delight Meal"
+	"chapter.1BFC6EF378EE6EE5.title": "Dinner by Candlelight"
+	"chapter.1DE7D932463453C4.title": "Create: First Machines"
+	"chapter.330CC529725A3C39.title": "Every Farm & Charm Dish"
+	"chapter.3876A2005017FAD6.title": "Getting Started"
+	"chapter.3C5AADE83A9B4F7D.title": "Wildlife"
+	"chapter.51167009C71232DE.title": "Every Beer, Whiskey and Pub Meal"
+	"chapter.515AE70F7E8084A5.title": "Every Bakery Treat"
+	"chapter.52F9A06E6F19C9FD.title": "Wine, Beer and Tea"
+	"chapter.567405537709B8A9.title": "More Create Parts"
+	"chapter.58C94366496D6891.title": "Fishing"
+	"chapter.5A0F2103405B3CC9.title": "Weapons and Radar"
+	"chapter.5AD1354E3994E7D3.title": "Art, Music and Film"
+	"chapter.5ADB78B50E49A757.title": "Seasons and Crops"
+	"chapter.5F1B17493D9434E0.title": "Explore"
+	"chapter.72E35BDA87CCD4CD.title": "Trains"
+	"chapter.72E6CDB8399F55DC.title": "Every Fish"
+	"chapter.75FA07BAB5C6BBBF.title": "Meadow and Cheese"
+	"chapter.7701755D6FF39FDD.title": "Eat Different Foods"
+	"chapter.77867BAE7F4DD408.title": "Bakery and Sweets"
+	"chapter.799F9F5DDDB5B7D3.title": "Every Cheese"
+	"chapter.7D79E1C403A9CFCE.title": "Food From Everywhere"
+	"chapter.7ED25D0BB366E0A8.title": "Every Wine"
+	"chapter_group.1328117EFB9A6308.title": "The World"
+	"chapter_group.1E6C6138406674A6.title": "Farming and Food"
+	"chapter_group.3EDFD0F0BE2AB36C.title": "Machines and Ships"
+	"chapter_group.522308E8B78762C5.title": "Start Here"
+	"chapter_group.5A03679255F0C2CA.title": "Collections"
+	"file.0000000000000001.title": "Neoplex Quests"
+	"quest.1045722E7259F547.quest_desc": [
+		"Mine it in meadows, or cook limestone in the pot."
+	]
+	"quest.1045722E7259F547.title": "Alpine Salt"
+	"quest.109A986CEFFE7D4C.quest_desc": [
+		"Cook every Candlelight dish. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.109A986CEFFE7D4C.title": "Every Candlelight Dish"
+	"quest.114BF705F9232A31.quest_desc": [
+		"Create: Gunsmithing guns are built from parts."
+	]
+	"quest.114BF705F9232A31.title": "Revolver"
+	"quest.1202D9E5885E7FB2.quest_desc": [
+		"Put a canvas on it to paint standing up."
+	]
+	"quest.1202D9E5885E7FB2.title": "Easel"
+	"quest.1283C692025C5C08.quest_desc": [
+		"Cocoa, sugar and milk in the pot."
+	]
+	"quest.1283C692025C5C08.title": "Chocolate"
+	"quest.12DBFEDB352CEDAC.quest_desc": [
+		"The start of many Candlelight dishes."
+	]
+	"quest.12DBFEDB352CEDAC.title": "Mozzarella"
+	"quest.133C4AE09030BF26.quest_desc": [
+		"Turn flowing water into rotation."
+	]
+	"quest.133C4AE09030BF26.title": "Water Power"
+	"quest.139A73E06F6EC4DB.quest_desc": [
+		"Joy of Painting lets you paint on canvas in the game."
+	]
+	"quest.139A73E06F6EC4DB.title": "Paint Your Own"
+	"quest.139FD8BCAC8499F8.quest_desc": [
+		"Watch it while it brews and react when it whistles or boils."
+	]
+	"quest.139FD8BCAC8499F8.title": "Brewing Station"
+	"quest.142A24DCE3056AC6.quest_desc": [
+		"Copper and zinc in a heated mixer."
+	]
+	"quest.142A24DCE3056AC6.title": "Brass"
+	"quest.14E911A380E4792A.quest_desc": [
+		"One pot cooks every pot meal in the game. Put it over a stove or campfire."
+	]
+	"quest.14E911A380E4792A.title": "Cooking Pot"
+	"quest.14F155BDD5805DA8.quest_desc": [
+		"Build your train on the track next to it."
+	]
+	"quest.14F155BDD5805DA8.title": "Train Station"
+	"quest.15BF5F7A6788FB53.quest_desc": [
+		"A home for your chickens."
+	]
+	"quest.15BF5F7A6788FB53.title": "Chicken Coop"
+	"quest.15F9430B4628B0C5.quest_desc": [
+		"Serious power for a serious factory."
+	]
+	"quest.15F9430B4628B0C5.title": "Steam Engine"
+	"quest.16B4DB51D0F96922.quest_desc": [
+		"Ocean's Delight cooks guardians, squid and more."
+	]
+	"quest.16B4DB51D0F96922.title": "From the Sea"
+	"quest.16C6354486149B71.quest_desc": [
+		"Display Delight lets you place meals on plates."
+	]
+	"quest.16C6354486149B71.title": "Show It Off"
+	"quest.175C9486578D16FF.quest_desc": [
+		"Eat straight from it. It picks the food that fills you the most."
+	]
+	"quest.175C9486578D16FF.title": "Wicker Basket"
+	"quest.1775380230494EB7.quest_desc": [
+		"A dish to impress a date."
+	]
+	"quest.1775380230494EB7.title": "Beef Wellington"
+	"quest.1776B275B52BEC64.quest_desc": [
+		"Fry food in your hand over a fire, or place it on a stove."
+	]
+	"quest.1776B275B52BEC64.title": "Skillet"
+	"quest.18EF112C22B2B193.quest_desc": [
+		"Heats the air in the envelope."
+	]
+	"quest.18EF112C22B2B193.title": "Burner"
+	"quest.19B8791AE1558296.quest_desc": [
+		"Burns fuel for rotation."
+	]
+	"quest.19B8791AE1558296.title": "Diesel Engine"
+	"quest.19E14C80AD841D7B.quest_desc": [
+		"Wear the full hazmat set near a reactor."
+	]
+	"quest.19E14C80AD841D7B.title": "Stay Safe"
+	"quest.1B800F996D413D75.quest_desc": [
+		"The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth."
+	]
+	"quest.1B800F996D413D75.title": "Sell Something"
+	"quest.1BC5E4E45AEAF768.quest_desc": [
+		"Knives cut food and give straw when you cut grass."
+	]
+	"quest.1BC5E4E45AEAF768.title": "A Good Knife"
+	"quest.1BFEB222EF44CD17.quest_desc": [
+		"Put your best catch on the wall."
+	]
+	"quest.1BFEB222EF44CD17.title": "Hang It Up"
+	"quest.1CDD2661F5BA982E.quest_desc": [
+		"Upload any picture and hang it at any size."
+	]
+	"quest.1CDD2661F5BA982E.title": "Pictures on the Wall"
+	"quest.1D0BA659B6794CE4.quest_desc": [
+		"Fresh from the water."
+	]
+	"quest.1D0BA659B6794CE4.title": "Sushi"
+	"quest.1D685821591D060F.quest_desc": [
+		"Wild crops grow around the world. Break them for food and seeds."
+	]
+	"quest.1D685821591D060F.title": "Find Wild Crops"
+	"quest.1D6F6B6BCCBEE3C7.quest_desc": [
+		"You will want water breathing."
+	]
+	"quest.1D6F6B6BCCBEE3C7.title": "Ocean Monument"
+	"quest.1ECF19707DD27E97.quest_desc": [
+		"You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day."
+	]
+	"quest.1ECF19707DD27E97.title": "Settler or Drifter"
+	"quest.3016F272D762F46A.quest_desc": [
+		"Helps heavy ships fly steady."
+	]
+	"quest.3016F272D762F46A.title": "Flight Computer"
+	"quest.30E6A9BCE5E12D4C.quest_desc": [
+		"Everyone can vote and run for office, Drifters too. Votes happen outside the game."
+	]
+	"quest.30E6A9BCE5E12D4C.title": "Have Your Say"
+	"quest.31495545431A60FF.quest_desc": [
+		"Rapid fire, if you have the nails."
+	]
+	"quest.31495545431A60FF.title": "Nailgun"
+	"quest.3225D019C5791BB1.quest_desc": [
+		"Look near flowers."
+	]
+	"quest.3225D019C5791BB1.title": "Catch a Butterfly"
+	"quest.3292B699B6F88AE5.quest_desc": [
+		"Aim and fire big cannons from here."
+	]
+	"quest.3292B699B6F88AE5.title": "Cannon Mount"
+	"quest.32C0D81A49B531EA.quest_desc": [
+		"Upgrade it with metal for more slots. Look up copper, iron, gold and diamond in the recipe list."
+	]
+	"quest.32C0D81A49B531EA.title": "Bigger Backpack"
+	"quest.35221E9132FC6BFE.quest_desc": [
+		"Create Deco has catwalks, lamps and sheet metal."
+	]
+	"quest.35221E9132FC6BFE.title": "Catwalks"
+	"quest.353AB8C0CCA0FE99.quest_desc": [
+		"Plant rice in shallow water."
+	]
+	"quest.353AB8C0CCA0FE99.title": "Grow Rice"
+	"quest.355189B0FDCC314A.quest_desc": [
+		"Cuts fish into fillets."
+	]
+	"quest.355189B0FDCC314A.title": "Fillet Knife"
+	"quest.35897B0A55C56F29.quest_desc": [
+		"Deer leave them behind."
+	]
+	"quest.35897B0A55C56F29.title": "Antler"
+	"quest.365F58E029BFDBA7.quest_desc": [
+		"They keep the reactor calm. Please use them."
+	]
+	"quest.365F58E029BFDBA7.title": "Control Rods"
+	"quest.36840558D3872914.quest_desc": [
+		"Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams."
+	]
+	"quest.36840558D3872914.title": "Claim Your Land"
+	"quest.3708469E12D42319.quest_desc": [
+		"Blaze rods are in here."
+	]
+	"quest.3708469E12D42319.title": "Nether Fortress"
+	"quest.3854E4AF8A4EADA6.quest_desc": [
+		"It heats pots and pans and cooks on top."
+	]
+	"quest.3854E4AF8A4EADA6.title": "Stove"
+	"quest.39564E558108A8EF.quest_desc": [
+		"See who is coming."
+	]
+	"quest.39564E558108A8EF.title": "Radar"
+	"quest.3A1B015E5BC63AEF.quest_desc": [
+		"Add milk and rennet, then crank it down."
+	]
+	"quest.3A1B015E5BC63AEF.title": "Cheese Press"
+	"quest.3A4F969168D22091.quest_desc": [
+		"Pump crude oil from the ground."
+	]
+	"quest.3A4F969168D22091.title": "Strike Oil"
+	"quest.3B412FD8817DC1D0.quest_desc": [
+		"Find wild coffee, dry the beans and brew it."
+	]
+	"quest.3B412FD8817DC1D0.title": "Coffee Break"
+	"quest.3B4E8BA7A432F769.quest_desc": [
+		"Loconautics adds real steam trains."
+	]
+	"quest.3B4E8BA7A432F769.title": "Steam Locomotive"
+	"quest.3C0662C489A383D0.quest_desc": [
+		"Juice turns into wine here. Wine gets better with age."
+	]
+	"quest.3C0662C489A383D0.title": "Ferment"
+	"quest.3D24CA268B83DAF0.quest_desc": [
+		"Quests are optional. They show you what each mod does and give you a few useful items. They never pay Plex."
+	]
+	"quest.3D24CA268B83DAF0.title": "Welcome to Neoplex"
+	"quest.3D6A826163B5AAC4.quest_desc": [
+		"Finds the next train to where you want to go."
+	]
+	"quest.3D6A826163B5AAC4.title": "Navigator"
+	"quest.3EE0EF8C5ACB6A75.quest_desc": [
+		"Each hook changes how you fish. Look them all up."
+	]
+	"quest.3EE0EF8C5ACB6A75.title": "Better Hooks"
+	"quest.3FF30AC7CC0DFC32.quest_desc": [
+		"Crops grow about 6 times slower out of season. Hover over seeds to see when they grow."
+	]
+	"quest.3FF30AC7CC0DFC32.title": "Know the Season"
+	"quest.501139A2F863CA3E.quest_desc": [
+		"Cheers."
+	]
+	"quest.501139A2F863CA3E.title": "First Wine"
+	"quest.50510E702B8F0B7A.quest_desc": [
+		"Upgrades go in the slots on the side of the backpack. This one puts items straight into it."
+	]
+	"quest.50510E702B8F0B7A.title": "Pick Things Up"
+	"quest.508D56994BE4D6B6.quest_desc": [
+		"The island has changed. Good luck."
+	]
+	"quest.508D56994BE4D6B6.title": "The End"
+	"quest.50E50B55BF006179.quest_desc": [
+		"End's Delight cooks shulkers and dragons."
+	]
+	"quest.50E50B55BF006179.title": "From the End"
+	"quest.529224F6F5C5F6DE.quest_desc": [
+		"Fertilizer helps crops along."
+	]
+	"quest.529224F6F5C5F6DE.title": "Better Soil"
+	"quest.52A6447BD42CA1E7.quest_desc": [
+		"Write a note, then seal it in an envelope."
+	]
+	"quest.52A6447BD42CA1E7.title": "Write a Letter"
+	"quest.52A81A535D1BE337.quest_desc": [
+		"Mine some stone and make a pickaxe."
+	]
+	"quest.52A81A535D1BE337.title": "Your First Tools"
+	"quest.5375301A8B84F7E6.quest_desc": [
+		"Create: Connected adds smaller, neater parts."
+	]
+	"quest.5375301A8B84F7E6.title": "Clever Gearboxes"
+	"quest.53EC96399B3E535A.quest_desc": [
+		"A sprinkler keeps the farmland around it wet."
+	]
+	"quest.53EC96399B3E535A.title": "Water Without Buckets"
+	"quest.543F470A56A5463B.quest_desc": [
+		"Build a silo to dry and store your crops."
+	]
+	"quest.543F470A56A5463B.title": "Bigger Harvests"
+	"quest.54A6B2B9B7F5B5D1.quest_desc": [
+		"My Nether's Delight turns hoglins and striders into dinner."
+	]
+	"quest.54A6B2B9B7F5B5D1.title": "From the Nether"
+	"quest.54DB00AEB7E26980.quest_desc": [
+		"It is much bigger than you remember."
+	]
+	"quest.54DB00AEB7E26980.title": "Desert Temple"
+	"quest.55A13FFBC25736CD.quest_desc": [
+		"Craft a backpack. Wear it on your back so your hands stay free."
+	]
+	"quest.55A13FFBC25736CD.title": "Carry More"
+	"quest.563A8345A916B15A.quest_desc": [
+		"Animals eat from the trough on their own."
+	]
+	"quest.563A8345A916B15A.title": "Feed the Animals"
+	"quest.565A754E4D0FFB93.quest_desc": [
+		"Brew and cook everything from the Brewery. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.565A754E4D0FFB93.title": "Every Beer, Whiskey and Pub Meal"
+	"quest.5677CFF62E0FF6BA.quest_desc": [
+		"Cook it in the pot. Most breads need it."
+	]
+	"quest.5677CFF62E0FF6BA.title": "Yeast"
+	"quest.569B3CB48785056A.quest_desc": [
+		"A machine hand that uses items for you."
+	]
+	"quest.569B3CB48785056A.title": "Deployer"
+	"quest.574FC6CFC14B7555.quest_desc": [
+		"A Desi Delight classic. Serve it with naan."
+	]
+	"quest.574FC6CFC14B7555.title": "Indian: Butter Chicken"
+	"quest.5765EDD9D9344A44.quest_desc": [
+		"Catch every Aquaculture fish. Many only live in certain places. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.5765EDD9D9344A44.title": "Every Fish"
+	"quest.58E3BE01F0D871B3.quest_desc": [
+		"Watch your step."
+	]
+	"quest.58E3BE01F0D871B3.title": "Jungle Temple"
+	"quest.58EA50B9DF1868FA.quest_desc": [
+		"Makes metal sheets."
+	]
+	"quest.58EA50B9DF1868FA.title": "Press"
+	"quest.5985B361F35F652C.quest_desc": [
+		"It shows what you have eaten lately."
+	]
+	"quest.5985B361F35F652C.title": "Food History Book"
+	"quest.59B01328EBF09D2B.quest_desc": [
+		"Melt cheese and dip bread in it with friends."
+	]
+	"quest.59B01328EBF09D2B.title": "Fondue Night"
+	"quest.59FC90D8EF366FEF.quest_desc": [
+		"Catches small animals like butterflies."
+	]
+	"quest.59FC90D8EF366FEF.title": "Capture Net"
+	"quest.5A06A8424C75FA6A.quest_desc": [
+		"Bake it in a stove."
+	]
+	"quest.5A06A8424C75FA6A.title": "Fresh Bread"
+	"quest.5A5BE2A4D6676FA4.quest_desc": [
+		"Hops climb ropes. Dry your barley for beer."
+	]
+	"quest.5A5BE2A4D6676FA4.title": "Grow Hops"
+	"quest.5A975F3954DE2FB4.quest_desc": [
+		"Split the Atom adds nuclear power. Check for radiation first."
+	]
+	"quest.5A975F3954DE2FB4.title": "Geiger Counter"
+	"quest.5B2182C8E3E601E3.quest_desc": [
+		"It turns apples into mash. Stomp grapes in a fermentation pot or press them for juice."
+	]
+	"quest.5B2182C8E3E601E3.title": "Press the Grapes"
+	"quest.5C2FE99A9B2556F7.quest_desc": [
+		"Craft it from three sticks. Hold it and press Shift and right click to fit a reel, line, float and hook."
+	]
+	"quest.5C2FE99A9B2556F7.title": "Rod Blank"
+	"quest.5C5BB3EF6333AF43.quest_desc": [
+		"Dry spices from Desi Delight and mix them."
+	]
+	"quest.5C5BB3EF6333AF43.title": "Indian: Spices"
+	"quest.5C5E7CCA25D8DB4E.quest_desc": [
+		"Bring a friend."
+	]
+	"quest.5C5E7CCA25D8DB4E.title": "Zombie Dungeon"
+	"quest.5C98E24CCCBA86A7.quest_desc": [
+		"Ducks live near water."
+	]
+	"quest.5C98E24CCCBA86A7.title": "Duck Eggs"
+	"quest.5CD8C4CD20922040.quest_desc": [
+		"Claimed ships can still be damaged and looted in the Rogue Lands."
+	]
+	"quest.5CD8C4CD20922040.title": "Claim Your Ship"
+	"quest.5CFCA236A4A34F96.quest_desc": [
+		"Different animals give different milk and cheese."
+	]
+	"quest.5CFCA236A4A34F96.title": "Say Cheese"
+	"quest.5D2E5B818B996AC2.quest_desc": [
+		"Crispy rolls from Ube's Delight."
+	]
+	"quest.5D2E5B818B996AC2.title": "Filipino: Lumpia"
+	"quest.5D65A89D0E5CB2D8.quest_desc": [
+		"Jam cooks in the pot with fruit and sugar."
+	]
+	"quest.5D65A89D0E5CB2D8.title": "Jam Session"
+	"quest.5D71B9DE4F0BA95F.quest_desc": [
+		"Press every Meadow cheese. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.5D71B9DE4F0BA95F.title": "Every Cheese"
+	"quest.5DDA4670CCFF3BDB.quest_desc": [
+		"Eggs and salt in the pot. Cheese needs it."
+	]
+	"quest.5DDA4670CCFF3BDB.title": "Rennet"
+	"quest.5E4B5D15C2B085E8.quest_desc": [
+		"Move items around your factory."
+	]
+	"quest.5E4B5D15C2B085E8.title": "Belts"
+	"quest.5EA529A0672C5097.quest_desc": [
+		"Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance."
+	]
+	"quest.5EA529A0672C5097.title": "Visit the Bank"
+	"quest.5EF2097280C196CA.quest_desc": [
+		"One cutting board works for every food mod here. Use a knife on the food you place on it."
+	]
+	"quest.5EF2097280C196CA.title": "Cutting Board"
+	"quest.5FC909CDF2CCE5E3.quest_desc": [
+		"Right click two pieces to join them."
+	]
+	"quest.5FC909CDF2CCE5E3.title": "Lay Some Track"
+	"quest.70275F37622B0957.quest_desc": [
+		"Fish swim up to good bait. Bread thrown on the water brings them too."
+	]
+	"quest.70275F37622B0957.title": "Bait"
+	"quest.718CD6B6CDD94DDE.quest_desc": [
+		"Saves power for later."
+	]
+	"quest.718CD6B6CDD94DDE.title": "Store Rotation"
+	"quest.71E20ABB26C21FD2.quest_desc": [
+		"Turn a music link into a disc."
+	]
+	"quest.71E20ABB26C21FD2.title": "Make a Record"
+	"quest.71F2B0D910ECA68F.quest_desc": [
+		"Mixes ingredients in a basin."
+	]
+	"quest.71F2B0D910ECA68F.title": "Mixer"
+	"quest.7259E5B5B7EB0B83.quest_desc": [
+		"New biomes, new ground, same heat."
+	]
+	"quest.7259E5B5B7EB0B83.title": "Into the Nether"
+	"quest.72EE174AB1179074.quest_desc": [
+		"Big meals keep you full for longer."
+	]
+	"quest.72EE174AB1179074.title": "A Real Meal"
+	"quest.73FDBD1BEED4DA11.quest_desc": [
+		"Aeroworks adds cockpit parts like yokes and throttles."
+	]
+	"quest.73FDBD1BEED4DA11.title": "Take the Wheel"
+	"quest.7501F4CD231B8615.quest_desc": [
+		"There are many kinds of village out here."
+	]
+	"quest.7501F4CD231B8615.title": "Find a Village"
+	"quest.750A0582B36B96D1.quest_desc": [
+		"The same food fills you less each time it comes up in your last 5 meals. Hover over a food to see how much. Drinks don't count."
+	]
+	"quest.750A0582B36B96D1.title": "Mix It Up"
+	"quest.758409A7CE7B9322.quest_desc": [
+		"Cook every Farmer's Delight meal. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.758409A7CE7B9322.title": "Every Farmer's Delight Meal"
+	"quest.75DDD1A762CD9FD4.quest_desc": [
+		"Pushes the ship where you point it."
+	]
+	"quest.75DDD1A762CD9FD4.title": "Propeller"
+	"quest.768D43EEC3BE829A.quest_desc": [
+		"Watch what your viewfinder sees."
+	]
+	"quest.768D43EEC3BE829A.title": "Television"
+	"quest.7692ECC803294A14.quest_desc": [
+		"Cook every Farm & Charm dish. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.7692ECC803294A14.title": "Every Farm & Charm Dish"
+	"quest.773F5A6F969004C2.quest_desc": [
+		"Crops under a glass roof grow at full speed all year."
+	]
+	"quest.773F5A6F969004C2.title": "Grow Anything"
+	"quest.774A7C38BD229C93.quest_desc": [
+		"For when propellers are too slow."
+	]
+	"quest.774A7C38BD229C93.title": "Thrusters"
+	"quest.77D0443DBE35247F.quest_desc": [
+		"Set plates, glasses and napkins on a table. Food eaten from a set table fills you more."
+	]
+	"quest.77D0443DBE35247F.title": "Set the Table"
+	"quest.77FC7AA97AA5647E.quest_desc": [
+		"Give it to a conductor so the train runs itself."
+	]
+	"quest.77FC7AA97AA5647E.title": "Timetable"
+	"quest.7872706A25B8F955.quest_desc": [
+		"Or make the suit. Dinner is better in style."
+	]
+	"quest.7872706A25B8F955.title": "Dress Up"
+	"quest.78AF58F86912E55A.quest_desc": [
+		"Fill it with different foods and take it with you."
+	]
+	"quest.78AF58F86912E55A.title": "Pack a Lunch"
+	"quest.78D5CD36A89A0B1F.quest_desc": [
+		"Hot air inside lifts the ship."
+	]
+	"quest.78D5CD36A89A0B1F.title": "Envelopes"
+	"quest.78E6D32C765DBED1.quest_desc": [
+		"Miner's Delight cooks cave food in cups."
+	]
+	"quest.78E6D32C765DBED1.title": "Mining Snacks"
+	"quest.79D7AD29D4993E1F.quest_desc": [
+		"Make every wine from the Vinery. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.79D7AD29D4993E1F.title": "Every Wine"
+	"quest.79DCFB9E9075211A.quest_desc": [
+		"More Delight adds quick toasts, pastas and rice bowls."
+	]
+	"quest.79DCFB9E9075211A.title": "Simple Sandwiches"
+	"quest.7A4B3A1541313B27.quest_desc": [
+		"Split crude oil into diesel and gasoline."
+	]
+	"quest.7A4B3A1541313B27.title": "Refine It"
+	"quest.7AC8497849EBA355.quest_desc": [
+		"The base of every Create machine. Hold W on an item to see how it works."
+	]
+	"quest.7AC8497849EBA355.title": "Andesite Alloy"
+	"quest.7B354480148B5A8D.quest_desc": [
+		"Take your discs with you."
+	]
+	"quest.7B354480148B5A8D.title": "Portable Music"
+	"quest.7B4656FF2CEB2723.quest_desc": [
+		"Copycats look like any block you put on them."
+	]
+	"quest.7B4656FF2CEB2723.title": "Hide the Machines"
+	"quest.7C5A2C5A3654CFE6.quest_desc": [
+		"Simple, heavy and loud."
+	]
+	"quest.7C5A2C5A3654CFE6.title": "Solid Shot"
+	"quest.7C66E6F220FFED3B.quest_desc": [
+		"Brew every HerbalBrews drink. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.7C66E6F220FFED3B.title": "Every Tea and Coffee"
+	"quest.7CDD2C89CFD2AA12.quest_desc": [
+		"Grape bushes grow in many biomes, each with its own kind."
+	]
+	"quest.7CDD2C89CFD2AA12.title": "Find Grapes"
+	"quest.7CF86BA07C640CC5.quest_desc": [
+		"Decorate blank cakes here."
+	]
+	"quest.7CF86BA07C640CC5.title": "Baker Station"
+	"quest.7D95EE69BBA3305F.quest_desc": [
+		"Find ube, garlic, ginger and lemongrass in the wild."
+	]
+	"quest.7D95EE69BBA3305F.title": "Filipino: Ube"
+	"quest.7D9A72F8C264138E.quest_desc": [
+		"Brews tea and coffee from HerbalBrews plants."
+	]
+	"quest.7D9A72F8C264138E.title": "Tea Kettle"
+	"quest.7DD5870D558D1ECF.quest_desc": [
+		"Turn the crank to mince meat. Also make a crafting bowl to stir dough and butter."
+	]
+	"quest.7DD5870D558D1ECF.title": "Mincer and Bowl"
+	"quest.7EF3FDCD12140A37.quest_desc": [
+		"Many Farm & Charm and Candlelight dishes are fried here."
+	]
+	"quest.7EF3FDCD12140A37.title": "Roaster"
+	"quest.7F15C532CABEF3BB.quest_desc": [
+		"Bread, pies and roasts from the Let's Do mods bake in this stove."
+	]
+	"quest.7F15C532CABEF3BB.title": "Baking Oven"
+	"quest.7F18D3E5DA974D0D.quest_desc": [
+		"Every player gets their own loot from chests in structures."
+	]
+	"quest.7F18D3E5DA974D0D.title": "Old Mineshaft"
+	"quest.7F7D252760E42538.quest_desc": [
+		"Bake everything from the Bakery. Having one in your inventory counts. The trophy is yours when the set is done."
+	]
+	"quest.7F7D252760E42538.title": "Every Bakery Treat"
+}

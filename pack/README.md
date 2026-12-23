@@ -7,7 +7,8 @@ The current pack is v0.1.20 (player set: 88 jars, including Essential, Villager 
 * `packwiz-gen.py`: the script that wrote `packwiz/` from the tested player jars (needs the unpacked player zip and its Modrinth lookup; see the top of the file).
 * `Test-Log-and-Mod-List.txt`: every test boot and the exact jar list per version.
 * `CurseForge-Only-Mods.md`: jars that aren't on Modrinth.
-* `server-config/`: config overrides shipped in the server zip (no NPC food sales, corpse lifetime, Recruits).
+* `server-config/`: config overrides shipped in the server zip (no NPC food sales, corpse lifetime, Recruits, repeated food, seasons, the quest book).
+* `farming/`: the script for the server's farming datapack and the text of the quest book.
 
 ## How the auto-update works
 
@@ -20,7 +21,7 @@ Everything that updates players reads
 Each optional mod is a checkbox in Neoplex Launcher, off by default. Files that belong together (Voxy, Roxy and Forgified Fabric API) share the exact same description, so they show as one checkbox. The text before the colon is the name. `options.txt` is marked `preserve = true`, so it only sets defaults (zoom on C) on a fresh install.
 
 No jar is stored here. Every mod file is downloaded from its official source: Modrinth's CDN, or CurseForge's CDN
-for the four CurseForge-only mods. That's why All Rights Reserved mods (Essential, Villager Recruits, the
+for the eight CurseForge-only mods. That's why All Rights Reserved mods (Essential, Villager Recruits, the
 Gunsmithing Aeronautics compat) can be in the pack: we only link to them, we don't redistribute them.
 
 ## Publishing an update

@@ -1,0 +1,12 @@
+name = "spiceoflife_classic-neoforge-2.16+1.21.1"
+filename = "spiceoflife_classic-neoforge-2.16+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Utos7Mlk/versions/Bla01Cw1/spiceoflife_classic-neoforge-2.16%2B1.21.1.jar"
+hash-format = "sha1"
+hash = "6a9c0e9b34fcf687a674d3ffc937f575b0af8060"
+
+[update.modrinth]
+mod-id = "Utos7Mlk"
+version = "Bla01Cw1"
