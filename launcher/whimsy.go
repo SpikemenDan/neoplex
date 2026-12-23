@@ -85,7 +85,7 @@ func (w *whimsy) launch(at time.Time, pos f32.Point) {
 	if len(w.bursts) > 12 {
 		return
 	}
-	cols := []color.NRGBA{orange, rgb(0xFFB27A), rgb(0xFFF3EA), rgb(0xFFD25E)}
+	cols := []color.NRGBA{orange, rgb(0xFFC94D), rgb(0xFFF6E0), rgb(0xFFDF8F)}
 	b := burst{at: at}
 	for range 46 {
 		a, v := rand.Float64()*2*math.Pi, 40+rand.Float64()*130

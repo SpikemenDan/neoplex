@@ -82,7 +82,7 @@ func main() {
 	c.Log("Neoplex Launcher %s", version)
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed = c.InstalledVersion()
-	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(640), unit.Dp(560)))
+	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(860), unit.Dp(480)))
 	go l.checkOnline()
 	go func() {
 		if err := l.run(); err != nil {
