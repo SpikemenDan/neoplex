@@ -1,46 +1,39 @@
 title: Laws and Government
 nav: Government
-description: How Neoplex is governed: elected roles, votes, jobs, fines and the Supreme Court.
+description: How Neoplex is governed: elected roles, votes, jobs and the Supreme Court.
 banner: fortress | A green-roofed castle on a grassy hill
 lead: Protected players elect the government. Become a Rogue and you lose your job.
 ---
 <section class="band">
   <div class="acc">
     <details name="topic" id="roles" open>
-      <summary><h2>Who Runs It</h2><span>Terms last 14 days, or 28 for justices</span></summary>
+      <summary><h2>Who Runs It</h2><span>Elected by players</span></summary>
       <div class="fold"><div>
-<dl class="who"><div><dt>President</dt><dd>Breaks ties, passes or blocks votes, grants Rogues land warrants</dd></div><div><dt>Economist</dt><dd>Proposes prices and settings</dd></div><div><dt>Treasurer</dt><dd>Runs the treasury</dd></div><div><dt>Infrastructure Minister</dt><dd>Runs the warehouse, counters, stations and roads, grants Rogues land warrants</dd></div><div><dt>Sheriff</dt><dd>Places bounties and carries out warrants</dd></div><div><dt>Supreme Court</dt><dd>Three justices who settle disputes, fine players and issue warrants</dd></div></dl>
-<p class="why">Terms are 7 days in the first month. New roles can be added.</p>
+<dl class="who"><div><dt>President</dt><dd>Breaks ties, passes or blocks votes, grants land warrants</dd></div><div><dt>Economist</dt><dd>Proposes prices and settings</dd></div><div><dt>Treasurer</dt><dd>Runs the treasury</dd></div><div><dt>Infrastructure Minister</dt><dd>Runs the warehouse, counters, stations and roads, grants land warrants</dd></div><div><dt>Sheriff</dt><dd>Places bounties and carries out warrants</dd></div><div><dt>Supreme Court</dt><dd>Justices who settle disputes, fine players and issue warrants</dd></div></dl>
       </div></div>
     </details>
     <details name="topic" id="votes">
-      <summary><h2>Votes</h2><span>Open for 24 hours</span></summary>
+      <summary><h2>Votes</h2><span>How the laws change</span></summary>
       <div class="fold pair">{{img:outpost|An orange outpost above savanna trees}}<div>
-<p>The numbers on this site are starting values. The Economist can propose changes to most of them, and Protected players vote.</p>
+<p>Laws and prices aren't set in stone. The Economist proposes a change, and Protected players vote on it.</p><p>That's why they aren't listed here. In the game, <code>/handle</code> shows what's being voted on.</p>
       </div></div>
     </details>
     <details name="topic" id="jobs">
-      <summary><h2>Jobs</h2><span>48 an hour</span></summary>
+      <summary><h2>Jobs</h2><span>Work for the government</span></summary>
       <div class="fold pair">{{img:factory|Railway sheds and industrial buildings}}<div>
-<ul><li>The President, Treasurer, Infrastructure Minister and Sheriff can hire you.</li><li>You earn 48 per active hour, for up to 8 hours a day.</li><li>Whoever hired you pays you. Officials are paid automatically.</li><li>Only Protected players can work for the government.</li></ul>
-      </div></div>
-    </details>
-    <details name="topic" id="services">
-      <summary><h2>Trains, Roads and Services</h2><span>Free for Protected players</span></summary>
-      <div class="fold pair">{{img:train|An orange train under a crane at night}}<div>
-<p>Protected players use them for free by default. Rogues pay.</p><p class="go"><a href="fees.html#services">What Rogues pay</a></p>
+<ul><li>Officials can hire you, and whoever hired you pays you.</li><li>Only Protected players can work for the government.</li></ul>
       </div></div>
     </details>
     <details name="topic" id="court">
       <summary><h2>The Supreme Court</h2><span>The only one that can fine you</span></summary>
       <div class="fold pair">{{img:towers|A stone castle with red roofs beside a river}}<div>
-<ul><li>Three justices decide what the server can't judge.</li><li>Block and chat logs are the evidence.</li><li>Fines double with each repeat. Pay within 24 hours or you become a Rogue.</li></ul><p class="go"><a href="fees.html#fines">See the fines</a></p>
+<ul><li>The justices decide what the server can't judge.</li><li>Block and chat logs are the evidence.</li><li>See the current fines in the game with <code>/gov offenses</code>.</li></ul>
       </div></div>
     </details>
     <details name="topic" id="warrants">
-      <summary><h2>Warrants</h2><span>24 hours, 7 days at most</span></summary>
+      <summary><h2>Warrants</h2><span>What the Sheriff needs first</span></summary>
       <div class="fold"><div>
-<p>In safe zones, the Sheriff can't touch your things without a warrant from a justice. Each one names one player, and a justice can end it early. Everything done with it is logged.</p><dl class="who"><div><dt>Move</dt><dd>Refuel and fly their ships, without opening storage</dd></div><div><dt>Search</dt><dd>Look in their chests, without taking anything</dd></div><div><dt>Seize</dt><dd>Take items from those chests</dd></div><div><dt>Break</dt><dd>Break blocks on their land and ships</dd></div></dl><p class="why">Ships taken to the impound lot stay locked until the owner <a href="fees.html#fines">pays the fee</a>.</p>
+<p>In safe zones, the Sheriff can't touch your things without a warrant from a justice. Each one names one player and runs out. Everything done with it is logged.</p><dl class="who"><div><dt>Move</dt><dd>Refuel and fly their ships, without opening storage</dd></div><div><dt>Search</dt><dd>Look in their chests, without taking anything</dd></div><div><dt>Seize</dt><dd>Take items from those chests</dd></div><div><dt>Break</dt><dd>Break blocks on their land and ships</dd></div></dl><p class="why">Ships taken to the impound lot stay locked until the owner pays with <code>/impound pay</code>.</p>
       </div></div>
     </details>
   </div>
