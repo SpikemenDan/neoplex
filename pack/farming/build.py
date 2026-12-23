@@ -264,6 +264,18 @@ def patch_advancements(mods):
             put(f"{ns}/advancement/{path}.json", new)
 
 
+# Crops and meat the mods leave out of the shared tags. Neoplex Core prices the market from those tags.
+CROPS = """
+vinery:red_grape vinery:white_grape vinery:cherry
+vinery:jungle_grapes_red vinery:jungle_grapes_white vinery:savanna_grapes_red vinery:savanna_grapes_white
+vinery:taiga_grapes_red vinery:taiga_grapes_white
+brewery:hops farm_and_charm:wild_nettle farm_and_charm:wild_ribwort
+herbalbrews:green_tea_leaf herbalbrews:coffee_beans herbalbrews:hibiscus herbalbrews:lavender_blossom
+herbalbrews:rooibos_leaf herbalbrews:yerba_mate_leaf
+herbalbrews:dried_green_tea herbalbrews:dried_black_tea herbalbrews:dried_oolong_tea
+""".split()
+
+
 def tag(values):
     return {"values": [{"id": v, "required": False} for v in values]}
 
@@ -279,6 +291,8 @@ def main(mod_folder, output):
         tag([f"meadow:{k}cheese_wheel" for k in ("", "sheep_", "grain_", "amethyst_", "buffalo_", "goat_", "warped_")]))
     put("oei/replacements/neoplex_farming.json",
         [{"matchItems": olds, "resultItems": new} for new, olds in MERGE.items()])
+    put("c/tags/item/crops.json", tag(CROPS))
+    put("c/tags/item/foods/raw_meat.json", tag(["meadow:raw_buffalo_meat"]))
     put("c/tags/item/hidden_from_recipe_viewers.json", tag(REMOVED))
     for season in (SPRING, SUMMER, AUTUMN, WINTER):
         blocks = [b for b, when in SEASONS.items() if season in when]

@@ -313,3 +313,4 @@ Server boot passed (Done 7.2s, no new errors). LuckPerms left out: its library h
 Checked with console commands: 34 of 34 moved pot recipes cook in Farmer's Delight's pot, 20 of 20 moved board recipes craft on a crafter, merged items turn into the kept one, 28 quest chapters and 368 quests load.
 Not tested: a player joining, the client, cutting board recipes by hand, crop growth by season, repeated food filling less, fishing.
 Player pack: 112 files.
+Food swap and Neoplex Core 0.14.0 boot together (Done 7.0s). Cheesemaker villagers sell no cheese (6 checked). neoplex-farming tags grapes, cherries, hops, tea leaves and coffee as crops, so the farmer's market can price wine, beer, tea and coffee.
