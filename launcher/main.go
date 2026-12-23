@@ -8,6 +8,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"os"
+	"slices"
 	"sync"
 	"time"
 
@@ -62,7 +63,7 @@ type launcher struct {
 	core *core.App
 	win  *app.Window
 	m    model
-	stop context.CancelFunc
+	stop context.CancelFunc // of the current work, under m.mu
 }
 
 func (l *launcher) update(f func(*model)) {
@@ -81,6 +82,7 @@ func main() {
 		panic(err)
 	}
 	c.Log("Neoplex Launcher %s", version)
+	go core.CleanUpUpdate()
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
 	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(860), unit.Dp(480)))
@@ -113,31 +115,72 @@ func (l *launcher) run() error {
 	}
 }
 
-// checkOnline fills in what's new without holding up the window.
+// checkOnline updates the launcher if there's a new one, then fills in what's
+// new in the pack, without holding up the window.
 func (l *launcher) checkOnline() {
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 	defer cancel()
+	if version != "dev" {
+		if v := core.NewerLauncher(ctx, version); v != "" {
+			l.updateSelf(v)
+			ctx, cancel = context.WithTimeout(context.Background(), 40*time.Second)
+			defer cancel()
+		}
+	}
 	if p, err := l.core.FetchPack(ctx); err == nil {
 		l.update(func(m *model) { m.latest, m.options, m.minecraft = p.Version, p.Options, p.Minecraft })
 	} else {
 		l.core.Log("startup check: %v", err)
 	}
-	if v := core.NewerLauncher(ctx, version); v != "" && version != "dev" {
-		l.update(func(m *model) { m.newer = v })
+}
+
+// updateSelf replaces this app with version v and closes it. If that can't be
+// done, the window shows a link to the download instead. It never interrupts
+// an install, and it doesn't try again right after an update, so a bad
+// release can't make the app restart forever.
+func (l *launcher) updateSelf(v string) {
+	if !slices.Contains(os.Args[1:], core.UpdatedArg) {
+		if ctx, ok := l.begin("Updating the launcher"); ok {
+			ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
+			defer cancel()
+			l.core.Log("updating the launcher from %s to %s", version, v)
+			err := l.core.UpdateSelf(ctx, v)
+			if err == nil {
+				os.Exit(0)
+			}
+			l.core.Log("launcher update: %v", err)
+			l.update(func(m *model) { m.phase = idle })
+		}
 	}
+	l.update(func(m *model) { m.newer = v })
+}
+
+// begin shows that work has started, unless something else is going on. The
+// Stop button cancels the context.
+func (l *launcher) begin(step string) (ctx context.Context, ok bool) {
+	ctx, cancel := context.WithCancel(context.Background())
+	l.update(func(m *model) {
+		if ok = m.phase != working && !m.picking; ok {
+			l.stop = cancel
+			m.phase, m.err, m.note = working, nil, ""
+			m.progress = core.Progress{Step: step}
+		}
+	})
+	if !ok {
+		cancel()
+	}
+	return ctx, ok
 }
 
 // start runs an install or update. After Play it opens the Minecraft
 // Launcher; after Repair it doesn't.
 func (l *launcher) start(repair bool) {
-	ctx, cancel := context.WithCancel(context.Background())
-	l.stop = cancel
-	l.update(func(m *model) {
-		m.phase, m.err, m.note = working, nil, ""
-		m.progress = core.Progress{Step: "Checking for updates"}
-	})
+	ctx, ok := l.begin("Checking for updates")
+	if !ok {
+		return
+	}
 	go func() {
-		defer cancel()
+		defer l.cancel()
 		note, err := l.core.Prepare(ctx, repair, func(p core.Progress) {
 			l.update(func(m *model) { m.progress = p })
 		})
@@ -164,6 +207,15 @@ func (l *launcher) start(repair bool) {
 func (l *launcher) play() {
 	if l.core.Settings.GameDir != "" || l.apply(&picked{exact: true, dir: l.core.GameDir()}) {
 		l.start(false)
+	}
+}
+
+// cancel stops the current work.
+func (l *launcher) cancel() {
+	l.m.mu.Lock()
+	defer l.m.mu.Unlock()
+	if l.stop != nil {
+		l.stop()
 	}
 }
 

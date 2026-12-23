@@ -2,7 +2,7 @@
 # Builds dist/Neoplex-Launcher-Mac.zip, for Apple silicon and Intel. Needs a Mac with Go and Xcode's tools.
 set -eu
 cd "$(dirname "$0")"
-V=$(cat VERSION)
+V=${LAUNCHER_VERSION:-$(cat VERSION)}
 APP="dist/Neoplex Launcher.app"
 export CGO_ENABLED=1 MACOSX_DEPLOYMENT_TARGET=12.0
 rm -rf "$APP" dist/tmp

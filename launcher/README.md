@@ -25,7 +25,7 @@ These are [Apple's own steps](https://support.apple.com/guide/mac-help/open-a-ma
 
 ## After That
 
-Start from Neoplex Launcher every time, and the mods stay up to date. It only downloads what changed.
+Start from Neoplex Launcher every time, and the mods stay up to date. It only downloads what changed. The launcher updates itself too: if there's a new version when you open it, it downloads that, closes and opens again.
 
 If something seems broken, press **Repair**. It checks every file and reinstalls NeoForge. **Log** opens the file to send to the host.
 
@@ -59,7 +59,7 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 - Build: `./build-windows.sh` works on any system with Go. `./build-mac.sh` needs a Mac with Xcode's tools. The apps land in `dist/`.
 - Test: `go test ./...`. `NEOPLEX_LIVE=1 go test ./core -run Live -v` installs the real pack into a temporary folder.
 - Try an unpublished pack: set `NEOPLEX_PACK_URL` to another branch's `pack.toml` before starting the app.
-- Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release. Players see "Get launcher x.y.z" in the app. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
+- Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release. The app updates itself the next time a player opens it (`core/selfupdate.go`), and shows a "New launcher" link if it can't. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
 - The lines shown while installing are a list at the top of `whimsy.go`. Animations rest while another window is in use, and stay off if the player turned them off in Windows or macOS.
 - Icon: `python3 assets/icon.py`.
 
