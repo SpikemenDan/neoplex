@@ -62,23 +62,22 @@ type link struct {
 }
 
 type ui struct {
-	l          *launcher
-	th         *material.Theme
-	photo      paint.ImageOp
-	play       widget.Clickable
-	cancel     widget.Clickable
-	action     widget.Clickable
-	update     widget.Clickable
-	repair     widget.Clickable
-	less, more widget.Clickable
-	optional   map[string]*optionWidgets
-	gameDir    widget.Clickable
-	mcDir      widget.Clickable
-	openMC     widget.Clickable
-	pencil     *widget.Icon
-	info       *widget.Icon
-	links      []*link
-	whimsy     *whimsy
+	l                                       *launcher
+	th                                      *material.Theme
+	photo                                   paint.ImageOp
+	play                                    widget.Clickable
+	cancel                                  widget.Clickable
+	action                                  widget.Clickable
+	update                                  widget.Clickable
+	repair                                  widget.Clickable
+	less, more                              widget.Clickable
+	optional                                map[string]*optionWidgets
+	gameDir                                 widget.Clickable
+	mcDir                                   widget.Clickable
+	openMC                                  widget.Clickable
+	pencil, info, folder, chip, minus, plus *widget.Icon
+	links                                   []*link
+	whimsy                                  *whimsy
 }
 
 func newUI(l *launcher) *ui {
@@ -102,15 +101,15 @@ func newUI(l *launcher) *ui {
 	if err != nil {
 		panic(err)
 	}
-	pencil, err := widget.NewIcon(icons.EditorModeEdit)
-	if err != nil {
-		panic(err)
+	icon := func(data []byte) *widget.Icon {
+		i, err := widget.NewIcon(data)
+		if err != nil {
+			panic(err)
+		}
+		return i
 	}
-	info, err := widget.NewIcon(icons.ActionInfoOutline)
-	if err != nil {
-		panic(err)
-	}
-	return &ui{l: l, th: th, info: info, whimsy: newWhimsy(core.ReducedMotion()), pencil: pencil, photo: paint.NewImageOp(img), optional: map[string]*optionWidgets{},
+	return &ui{l: l, th: th, info: icon(icons.ActionInfoOutline), pencil: icon(icons.EditorModeEdit), folder: icon(icons.FileFolder),
+		chip: icon(icons.HardwareMemory), minus: icon(icons.ContentRemove), plus: icon(icons.ContentAdd), whimsy: newWhimsy(core.ReducedMotion()), photo: paint.NewImageOp(img), optional: map[string]*optionWidgets{},
 		links: []*link{
 			{label: "Open folder", target: l.core.GameDir},
 			{label: "Log", target: l.core.LogPath},
@@ -438,12 +437,11 @@ func (u *ui) path(gtx layout.Context) layout.Dimensions {
 			semantic.Button.Add(gtx.Ops)
 			semantic.DescriptionOp("Change the Neoplex folder").Add(gtx.Ops)
 			d := layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Rigid(u.icon(u.folder, muted)),
+				layout.Rigid(layout.Spacer{Width: 8}.Layout),
 				layout.Rigid(u.text(16, font.SemiBold, ink, shortPath(u.l.core.GameDir()))),
 				layout.Rigid(layout.Spacer{Width: 8}.Layout),
-				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-					gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(18), gtx.Dp(18)))
-					return u.pencil.Layout(gtx, ink)
-				}))
+				layout.Rigid(u.icon(u.pencil, ink)))
 			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 			pointer.CursorPointer.Add(gtx.Ops)
 			return d
@@ -505,29 +503,63 @@ func (u *ui) bar(gtx layout.Context, p core.Progress) layout.Dimensions {
 	return layout.Dimensions{Size: size}
 }
 
+// memory is one rounded control with the amount between a minus and a plus.
 func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	if v.picking {
 		gtx = gtx.Disabled()
 	}
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		layout.Rigid(u.icon(u.chip, muted)),
+		layout.Rigid(layout.Spacer{Width: 8}.Layout),
 		layout.Rigid(u.text(16, font.SemiBold, ink, "Memory")),
 		layout.Rigid(layout.Spacer{Width: 14}.Layout),
-		layout.Rigid(u.step(&u.less, "−", "Less memory")),
 		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-			gtx.Constraints.Min.X = gtx.Dp(62)
-			l := material.Label(u.th, 16, fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024))
-			l.Alignment = text.Middle
-			return l.Layout(gtx)
+			m := op.Record(gtx.Ops)
+			d := layout.UniformInset(3).Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(u.step(&u.less, u.minus, "Less memory")),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						gtx.Constraints.Min.X = gtx.Dp(60)
+						l := material.Label(u.th, 15, fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024))
+						l.Alignment, l.Font.Weight = text.Middle, font.SemiBold
+						return l.Layout(gtx)
+					}),
+					layout.Rigid(u.step(&u.more, u.plus, "More memory")),
+				)
+			})
+			call := m.Stop()
+			paint.FillShape(gtx.Ops, line, clip.UniformRRect(image.Rectangle{Max: d.Size}, d.Size.Y/2).Op(gtx.Ops))
+			call.Add(gtx.Ops)
+			return d
 		}),
-		layout.Rigid(u.step(&u.more, "+", "More memory")),
 	)
 }
 
-func (u *ui) step(c *widget.Clickable, sign, desc string) layout.Widget {
+// step is a round white button inside the memory control.
+func (u *ui) step(c *widget.Clickable, i *widget.Icon, desc string) layout.Widget {
 	return func(gtx layout.Context) layout.Dimensions {
-		semantic.DescriptionOp(desc).Add(gtx.Ops)
-		gtx.Constraints.Min.X = 0
-		return u.button(c, sign, line, ink, 17, 4, 12)(gtx)
+		return c.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+			semantic.Button.Add(gtx.Ops)
+			semantic.DescriptionOp(desc).Add(gtx.Ops)
+			n := gtx.Dp(26)
+			circle := clip.Ellipse{Max: image.Pt(n, n)}
+			bg, fg := white, ink
+			if c.Hovered() || gtx.Focused(c) {
+				bg, fg = ink, white
+			}
+			paint.FillShape(gtx.Ops, bg, circle.Op(gtx.Ops))
+			defer circle.Push(gtx.Ops).Pop()
+			pointer.CursorPointer.Add(gtx.Ops)
+			gtx.Constraints = layout.Exact(image.Pt(n, n))
+			return layout.UniformInset(5).Layout(gtx, func(gtx layout.Context) layout.Dimensions { return i.Layout(gtx, fg) })
+		})
+	}
+}
+
+func (u *ui) icon(i *widget.Icon, c color.NRGBA) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(18), gtx.Dp(18)))
+		return i.Layout(gtx, c)
 	}
 }
 
@@ -547,7 +579,9 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	on := slices.Contains(u.l.core.Settings.Optional, o.ID)
 	size := gtx.Constraints.Max
 	if w.info.Hovered() || gtx.Focused(&w.info) {
+		m := op.Record(gtx.Ops)
 		u.tip(gtx, o.Detail)
+		op.Defer(gtx.Ops, m.Stop())
 	}
 	return layout.Center.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 		gtx.Constraints.Max = size
@@ -581,15 +615,23 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 	})
 }
 
-// tip is a dark note to the left of the optional mods, where nothing is covered.
+// tip is a small dark note just below the option, pointing up at it.
 func (u *ui) tip(gtx layout.Context, s string) {
 	m := op.Record(gtx.Ops)
 	tgtx := gtx
-	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(270), gtx.Dp(200))}
-	d := layout.Inset{Top: 9, Bottom: 10, Left: 13, Right: 13}.Layout(tgtx, u.text(14, font.Normal, white, s))
+	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Constraints.Max.X, gtx.Dp(100))}
+	d := layout.Inset{Top: 4, Bottom: 5, Left: 10, Right: 10}.Layout(tgtx, u.text(12, font.Normal, white, s))
 	call := m.Stop()
-	defer op.Offset(image.Pt(-d.Size.X-gtx.Dp(2), gtx.Constraints.Max.Y-d.Size.Y)).Push(gtx.Ops).Pop()
-	paint.FillShape(gtx.Ops, ink, clip.UniformRRect(image.Rectangle{Max: d.Size}, gtx.Dp(6)).Op(gtx.Ops))
+	defer op.Offset(image.Pt((gtx.Constraints.Max.X-d.Size.X)/2, gtx.Constraints.Max.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
+	paint.FillShape(gtx.Ops, ink, clip.UniformRRect(image.Rectangle{Max: d.Size}, gtx.Dp(5)).Op(gtx.Ops))
+	mid, h := float32(d.Size.X)/2, float32(gtx.Dp(5))
+	var p clip.Path
+	p.Begin(gtx.Ops)
+	p.MoveTo(f32.Pt(mid-h, 0))
+	p.LineTo(f32.Pt(mid, -h))
+	p.LineTo(f32.Pt(mid+h, 0))
+	p.Close()
+	paint.FillShape(gtx.Ops, ink, clip.Outline{Path: p.End()}.Op())
 	call.Add(gtx.Ops)
 }
 
@@ -619,7 +661,7 @@ func (u *ui) textButton(gtx layout.Context, c *widget.Clickable, label string, c
 			if c.Hovered() {
 				col = ink
 			}
-			d := layout.Inset{Top: 4, Bottom: 4}.Layout(gtx, u.text(14, font.Normal, col, label))
+			d := layout.Inset{Top: 4, Bottom: 4}.Layout(gtx, u.text(12, font.Normal, col, label))
 			defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
 			pointer.CursorPointer.Add(gtx.Ops)
 			return d
@@ -651,7 +693,7 @@ func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 		if show == "" {
 			return layout.Dimensions{Size: gtx.Constraints.Min}
 		}
-		l := material.Label(u.th, 14, "Version "+show)
+		l := material.Label(u.th, 12, "Version "+show)
 		l.Color, l.Alignment = muted, text.End
 		gtx.Constraints.Min.X = gtx.Constraints.Max.X
 		return l.Layout(gtx)

@@ -20,7 +20,7 @@ dict(name='etched-5.1.0.jar',sha1='0cc1f1d0bc5d9af3f9ffbb8ce166f5cc9b59ec89',url
  dict(name='recruits-1.21.1-1.15.2.jar',sha1='950b96c29619523c517133f01bc4a7347e9c050b',url='https://cdn.modrinth.com/data/WOg9lm4u/versions/IYZdzeH9/recruits-1.21.1-1.15.2.jar',project='WOg9lm4u',version='IYZdzeH9',path='mods/x')]
 skip={'DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar','Incendium_1.21.x_v5.4.4.jar','Nullscape_1.21.x_v1.2.14.jar'}
 opt={}
-voxy='Voxy: Lets you see much farther into the distance. It needs a strong PC to run smoothly.'
+voxy='Voxy: Longer view distance for strong PCs.'
 def q(s): return json.dumps(s)
 idx=[]
 for x in files+extra:
