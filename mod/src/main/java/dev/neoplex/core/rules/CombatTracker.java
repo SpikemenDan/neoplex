@@ -70,4 +70,11 @@ public final class CombatTracker {
     }
 
     private CombatTracker() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        LAST_HIT.clear();
+        LAST_ATTACK.clear();
+        TAGGED_UNTIL.clear();
+    }
 }

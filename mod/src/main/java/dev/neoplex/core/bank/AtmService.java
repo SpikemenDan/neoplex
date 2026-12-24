@@ -398,4 +398,10 @@ public final class AtmService {
     }
 
     private AtmService() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        OPEN_DRAWERS.clear();
+        SEEN.clear();
+    }
 }

@@ -1,8 +1,0 @@
-name = "sta-0.7.1"
-filename = "sta-0.7.1.jar"
-side = "both"
-
-[download]
-url = "https://mediafilez.forgecdn.net/files/10309/927/sta-0.7.1.jar"
-hash-format = "sha1"
-hash = "06f9c298b34c38c1b6d8c2efe9427d4a77ca3b1b"

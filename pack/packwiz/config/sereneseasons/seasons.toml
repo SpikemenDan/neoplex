@@ -1,0 +1,5 @@
+[time_settings]
+#3 real days per season (72 Minecraft days, 3 sub seasons each)
+starting_sub_season = 1
+sub_season_duration = 72
+progress_season_while_offline = true

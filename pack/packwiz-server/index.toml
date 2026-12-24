@@ -274,7 +274,7 @@ hash = "91d81fc8bb9b3b78a6e2626824118ee836691bdb56cac137bffd061e0b04c236"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fuel_and_power.snbt"
-hash = "6d19a87604e2301d57f82650d171428b226781fe863bd55aabc4da58b312df99"
+hash = "dce9d5db5294bbf82380228f6becbe0c0695515788abeae1790c359dad9cb763"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/getting_started.snbt"
@@ -334,7 +334,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "0eebdf0cc0a8c9e369478e61c8fda096b8378e5648fa09863a46004a5f69ccd9"
+hash = "9f86f004a404f580c35ec641e1c52035e210ddf9fe52756416216b83f23cb373"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -775,12 +775,12 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.17.0.jar"
-hash = "7623cc40b75dd7b09fbe5468ddf11408295867cc4da81c2f4bf4b5b04fc675c9"
+file = "mods/neoplex-core-0.18.0.jar"
+hash = "84c2c1b569f86711030a4589e88d93c767785054e34858c1aa5075155012a3bd"
 
 [[files]]
-file = "mods/neoplex-farming-1.1.0.jar"
-hash = "f44f7aa9d76501d0c6abb0594aa5ccf96af1d3e7c1c5e02095fe87f2da148505"
+file = "mods/neoplex-farming-1.1.1.jar"
+hash = "416b06eeed4461afe64a5b325a09b6f6e9561a6a673f175ec2e3b79b0371656c"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
@@ -853,11 +853,6 @@ hash = "2c373cd1b98338ddf778d491a995957afdb84598265996af214d54d708264298"
 metafile = true
 
 [[files]]
-file = "mods/ruminate-0-7-1.pw.toml"
-hash = "ffd09e50cb61495fc19d7de7d68bfd4ecbeeb40a37f3d7eaeac9d7ebdb1bbce0"
-metafile = true
-
-[[files]]
 file = "mods/sable-neoforge-1-21-1-2-0-7.pw.toml"
 hash = "b24c0873df5deb992f03cfee448d5c468b9226b62067cbb35fec2c4d0566945e"
 metafile = true
@@ -900,11 +895,6 @@ metafile = true
 [[files]]
 file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
 hash = "9a6708df8bf3e637d74fddb6ae63643ee4b211bc7105a1b3006ad42cb4af8f8b"
-metafile = true
-
-[[files]]
-file = "mods/sta-0-7-1.pw.toml"
-hash = "77c4606731a630477dc24ef68862a2a44414e1fe0c681210dbb1eb8a582648ff"
 metafile = true
 
 [[files]]

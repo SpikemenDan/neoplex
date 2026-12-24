@@ -3,7 +3,7 @@
 The current version is in `packwiz/pack.toml` (the player set includes Essential, Villager Recruits and Vista; the server zip lives in the Claude project).
 
 * `packwiz/`: the auto-updating player pack. Players' launchers read `packwiz/pack.toml` from this public repo on every Play.
-* `packwiz/config/`: first-run defaults for new installs only (preserve = true): the Split the Atom visuals prompt is marked as seen, and Vista's Iris and Veil warning screens are off.
+* `packwiz/config/`: first-run defaults for new installs only (preserve = true): Vista's Iris and Veil warning screens are off.
 * `packwiz-server/`: the same kind of pack for the server, which the Neoplex Server app installs from. Run `python3 pack/packwiz-server-gen.py <unpacked server zip>` after `packwiz/` or `server-config/` changes, or the server stays on the old version.
 * `packwiz-gen.py`: the script that wrote `packwiz/` from the tested player jars (needs the unpacked player zip and its Modrinth lookup; see the top of the file).
 * `Test-Log-and-Mod-List.txt`: every test boot and the exact jar list per version.
@@ -31,4 +31,4 @@ Gunsmithing Aeronautics compat) can be in the pack: we only link to them, we don
 2. Bump `version` in `packwiz/pack.toml`.
 3. Merge to `main`. Players get it the next time they press Play.
 
-Server-only mods (Neoplex Core, LuckPerms, YUNG's, Towns and Towers, Structory, etc.) are not in the player pack. They are in `packwiz-server/` and the server zip.
+Server-only mods, such as LuckPerms, are not in the player pack. They are in `packwiz-server/` and the server zip.

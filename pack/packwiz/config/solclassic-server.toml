@@ -1,0 +1,35 @@
+#Spice of Life: Classic Edition - Server Configuration
+#
+#NeoForge stores this config globally in the config/ directory.
+#This file is shared across all worlds.
+#To use different settings per world, copy this file to
+#saves/<world_name>/serverconfig/ and edit it there.
+[SolClassicSettings]
+	#Maximum number of food history entries to track
+	# Default: 100
+	# Range: 5 ~ 300
+	maxFoodHistorySize = 100
+	#Maximum number of food short history entries to track
+	# Default: 5
+	# Range: 1 ~ 100
+	maxShortFoodHistorySize = 5
+	#Long decay modifiers for food recovery
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	longFoodDecayModifiers = 0.0
+	#List of decay modifiers for food recovery, applied sequentially
+	shortFoodDecayModifiers = [1.0, 0.9, 0.75, 0.5, 0.05]
+	#List of food items that should not be tracked
+	foodBlacklist = ["brewery:beer_barley", "brewery:beer_haley", "brewery:beer_hops", "brewery:beer_nettle", "brewery:beer_oat", "brewery:beer_wheat", "brewery:whiskey_ak", "brewery:whiskey_carrasconlabel", "brewery:whiskey_cristelwalker", "brewery:whiskey_highland_hearth", "brewery:whiskey_jamesons_malt", "brewery:whiskey_jojannik", "brewery:whiskey_lilitusinglemalt", "brewery:whiskey_maggoallan", "brewery:whiskey_smokey_reverie", "create:builders_tea", "ends_delight:bubble_tea", "ends_delight:chorus_flower_tea", "ends_delight:chorus_fruit_milk_tea", "ends_delight:chorus_fruit_wine", "ends_delight:dragon_breath_soda", "ends_delight:liquid_dragon_egg", "farm_and_charm:nettle_tea", "farm_and_charm:nettle_tea_cup", "farm_and_charm:ribwort_tea", "farm_and_charm:ribwort_tea_cup", "farm_and_charm:strawberry_tea", "farm_and_charm:strawberry_tea_cup", "farmersdelight:apple_cider", "herbalbrews:black_tea", "herbalbrews:coffee", "herbalbrews:coffee_beans", "herbalbrews:dried_black_tea", "herbalbrews:dried_green_tea", "herbalbrews:dried_oolong_tea", "herbalbrews:green_tea", "herbalbrews:hibiscus_tea", "herbalbrews:lavender_tea", "herbalbrews:milk_coffee", "herbalbrews:oolong_tea", "herbalbrews:rooibos_leaf", "herbalbrews:rooibos_tea", "herbalbrews:tea_blossom", "herbalbrews:yerba_mate_leaf", "herbalbrews:yerba_mate_tea", "minecraft:dried_kelp", "mynethersdelight:tear_popsicle", "ubesdelight:condensed_milk_bottle", "ubesdelight:fish_sauce_bottle", "vinery:aegis_wine", "vinery:apple_cider", "vinery:apple_wine", "vinery:bolvar_wine", "vinery:bottle_mojang_noir", "vinery:chenet_wine", "vinery:cherry_wine", "vinery:chorus_wine", "vinery:clark_wine", "vinery:creepers_crush", "vinery:cristel_wine", "vinery:eiswein", "vinery:glowing_wine", "vinery:jellie_wine", "vinery:jo_special_mixture", "vinery:kelp_cider", "vinery:lilitu_wine", "vinery:magnetic_wine", "vinery:mead", "vinery:mellohi_wine", "vinery:noir_wine", "vinery:red_wine", "vinery:solaris_wine", "vinery:stal_wine", "vinery:strad_wine", "vinery:villagers_fright"]
+	#List of food items that cannot be put into the Basket / Wicker Basket. Items already inside can still be taken out.
+	basketBlacklist = []
+	#Enable Wicker Basket
+	enableWickerBasket = true
+	#Guarantee minimum 1 nutrition even when decay reduces it to 0. When false, fully decayed food gives no nutrition.
+	guaranteeMinimumNutrition = true
+	#Prevent eating food whose hunger recovery has decayed to 0 (e.g. golden apples eaten only for their effects)
+	preventEatingFullyDecayedFood = false
+	#Enable food decay tooltip on food items
+	enableTooltip = true
+	#Enable description tooltip on mod items (Wicker Basket, Food History Book)
+	enableItemDescription = true

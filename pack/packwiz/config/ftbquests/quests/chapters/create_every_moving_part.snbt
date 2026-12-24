@@ -1,0 +1,579 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "create_every_moving_part"
+	group: "3BD2F24793FE076E"
+	icon: {
+		count: 1
+		id: "create:large_cogwheel"
+	}
+	id: "331810916FB98378"
+	order_index: 36
+	quest_links: []
+	quests: [
+		{
+			id: "5B25D3360BEC82EE"
+			rewards: [
+				{
+					id: "7AB7A2946126C2B5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1731E93523B03032"
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "783C01803DA96A57"
+			rewards: [
+				{
+					id: "36B1B7A03547F509"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "125B98D07BE98F78"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "3B4E776F64F1A2B5"
+			rewards: [
+				{
+					id: "594329AFA50FEA00"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "59B481D1836FD899"
+					item: {
+						count: 1
+						id: "create:large_cogwheel"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "3E557E0DA1A1E188"
+			rewards: [
+				{
+					id: "1B6F73E7A304B501"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5321EAD59A5AC759"
+					item: {
+						count: 1
+						id: "create:gearbox"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "16A9F5C2A2C85AD2"
+			rewards: [
+				{
+					id: "5A19144CC9EC0EEA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3E99415E6584855F"
+					item: {
+						count: 1
+						id: "create:vertical_gearbox"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "38709C51D372B6D2"
+			rewards: [
+				{
+					id: "56F44DC4EC506CE3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "168204D9951C3531"
+					item: {
+						count: 1
+						id: "create:clutch"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "76656DC412E3122F"
+			rewards: [
+				{
+					id: "52449859B9BC0EB1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1ABFF338F38F1DDA"
+					item: {
+						count: 1
+						id: "create:gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "572B7BA9C6B0A963"
+			rewards: [
+				{
+					id: "134F34810F6F0CC4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72EE207D0A40A62E"
+					item: {
+						count: 1
+						id: "create:encased_chain_drive"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "3C9AC800EBB90B0D"
+			rewards: [
+				{
+					id: "37E641FF3425AA7D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50665FC8F798EF8A"
+					item: {
+						count: 1
+						id: "create:adjustable_chain_gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "340C10A7726FB403"
+			rewards: [
+				{
+					id: "199254D74EE85FFD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B828190EFB99AA4"
+					item: {
+						count: 1
+						id: "create:chain_conveyor"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "3D763BDFA7714F2D"
+			rewards: [
+				{
+					id: "59B63F74DCA2D295"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7BAB2734DC2B8DBB"
+					item: {
+						count: 1
+						id: "create:belt_connector"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "79F162E3CBDC506D"
+			rewards: [
+				{
+					id: "19146AC38E94CA1B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "162162FA5A5B1C84"
+					item: {
+						count: 1
+						id: "create:sequenced_gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "5912944D20310633"
+			rewards: [
+				{
+					id: "10C0E46058756A2C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "332A8D8DBCD6EA1F"
+					item: {
+						count: 1
+						id: "create:rotation_speed_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "1D1740AED04B8849"
+			rewards: [
+				{
+					id: "317B967F18F08077"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "589B83AF39134044"
+					item: {
+						count: 1
+						id: "create:speedometer"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "586B195C92D0BA6E"
+			rewards: [
+				{
+					id: "5A21106173219F50"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3B20A559661EE969"
+					item: {
+						count: 1
+						id: "create:stressometer"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "74BC3FED2C153071"
+			rewards: [
+				{
+					id: "56E027CBC1650DBD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "37EB86C70AD5A42A"
+					item: {
+						count: 1
+						id: "create:hand_crank"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "575A2BD3C40D7C08"
+			rewards: [
+				{
+					id: "320A544A62BEEDC3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "769F74B43042C6B7"
+					item: {
+						count: 1
+						id: "create:water_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "57C8C63C2ACB220E"
+			rewards: [
+				{
+					id: "10A94F459FF9D2DA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1A539163354DF811"
+					item: {
+						count: 1
+						id: "create:large_water_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "517B192BA65DCE41"
+			rewards: [
+				{
+					id: "7DD798D69ACFDB59"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F87C425BE377E3E"
+					item: {
+						count: 1
+						id: "create:windmill_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "53AA538C1270687D"
+			rewards: [
+				{
+					id: "10A7C9EF8FEAE529"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3BECC7E7A990F4C5"
+					item: {
+						count: 1
+						id: "create:steam_engine"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5FF4D6585FC46A74"
+			rewards: [
+				{
+					id: "779BE552B62E481F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5AD433642E6A6203"
+					item: {
+						count: 1
+						id: "create:flywheel"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "72A3A08CDEAF85B9"
+			rewards: [
+				{
+					id: "3F46326F6C1C5390"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "35A8DD866B4CC73C"
+					item: {
+						count: 1
+						id: "create:goggles"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "3C152BC9A5D67B91"
+			rewards: [
+				{
+					id: "11BAF601C16B9400"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "593A3AC88AE88BD9"
+					item: {
+						count: 1
+						id: "create:wrench"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5B25D3360BEC82EE"
+				"783C01803DA96A57"
+				"3B4E776F64F1A2B5"
+				"3E557E0DA1A1E188"
+				"16A9F5C2A2C85AD2"
+				"38709C51D372B6D2"
+				"76656DC412E3122F"
+				"572B7BA9C6B0A963"
+				"3C9AC800EBB90B0D"
+				"340C10A7726FB403"
+				"3D763BDFA7714F2D"
+				"79F162E3CBDC506D"
+				"5912944D20310633"
+				"1D1740AED04B8849"
+				"586B195C92D0BA6E"
+				"74BC3FED2C153071"
+				"575A2BD3C40D7C08"
+				"57C8C63C2ACB220E"
+				"517B192BA65DCE41"
+				"53AA538C1270687D"
+				"5FF4D6585FC46A74"
+				"72A3A08CDEAF85B9"
+				"3C152BC9A5D67B91"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:cuckoo_clock"
+			}
+			id: "7502B0F9E4C7876F"
+			rewards: [
+				{
+					id: "7F3E293F5FE8AEF3"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "53597959E73E9FAD"
+					item: {
+						count: 1
+						id: "create:cuckoo_clock"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "71E9B2D314F85DCF"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

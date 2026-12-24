@@ -28,7 +28,7 @@ public final class FoodTrades {
     private static VillagerTrades.ItemListing wrap(VillagerTrades.ItemListing l) {
         return (trader, random) -> {
             MerchantOffer o = l.getOffer(trader, random);
-            return o != null && Config.NO_FOOD_TRADES.get() && isFood(o.getResult()) ? null : o;
+            return o != null && Gate.on && Config.NO_FOOD_TRADES.get() && isFood(o.getResult()) ? null : o;
         };
     }
 
@@ -47,7 +47,7 @@ public final class FoodTrades {
 
     /** Before a player sees a merchant's offers, drop any food ones (villagers that existed before this rule). */
     public static void onInteract(PlayerInteractEvent.EntityInteract e) {
-        if (e.getLevel().isClientSide() || !Config.NO_FOOD_TRADES.get() || !(e.getTarget() instanceof AbstractVillager v)) return;
+        if (e.getLevel().isClientSide() || !Gate.on || !Config.NO_FOOD_TRADES.get() || !(e.getTarget() instanceof AbstractVillager v)) return;
         MerchantOffers offers = v.getOffers();
         offers.removeIf(o -> isFood(o.getResult()));
     }
