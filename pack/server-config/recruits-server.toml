@@ -413,7 +413,7 @@
 	#This feature is cleans up unnecessary Arrows from ground that are eating client and server performance.
 	#	(takes effect after restart)
 	#	default: true
-	AllowArrowCleaning = true
+	AllowArrowCleaning = false
 
 	#Async Settings
 	[Performance.Async]
