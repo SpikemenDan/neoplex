@@ -214,10 +214,6 @@
 		"Burns fuel for rotation."
 	]
 	"quest.19B8791AE1558296.title": "Diesel Engine"
-	"quest.19E14C80AD841D7B.quest_desc": [
-		"Wear the full hazmat set near a reactor."
-	]
-	"quest.19E14C80AD841D7B.title": "Stay Safe"
 	"quest.1A6DAF9768EA9B81.quest_desc": [
 		"Cook every More Delight meal. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
@@ -401,10 +397,6 @@
 	]
 	"quest.35897B0A55C56F29.title": "Antler"
 	"quest.3592C4786883C945.title": "Endermite x3"
-	"quest.365F58E029BFDBA7.quest_desc": [
-		"They keep the reactor calm. Please use them."
-	]
-	"quest.365F58E029BFDBA7.title": "Control Rods"
 	"quest.36840558D3872914.quest_desc": [
 		"Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams."
 	]
@@ -704,10 +696,6 @@
 		"Villager recruits show up around villages. Talk to one and pay in coins to hire it."
 	]
 	"quest.5A8BCD2BB57F4CCC.title": "Hire a Recruit"
-	"quest.5A975F3954DE2FB4.quest_desc": [
-		"Split the Atom adds nuclear power. Check for radiation first."
-	]
-	"quest.5A975F3954DE2FB4.title": "Geiger Counter"
 	"quest.5AC31B7D77EDE6E2.title": "Drowned x25"
 	"quest.5B1606E18B5BFC73.title": "Open 1,000 Chests"
 	"quest.5B2182C8E3E601E3.quest_desc": [

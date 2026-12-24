@@ -270,7 +270,7 @@ hash = "91d81fc8bb9b3b78a6e2626824118ee836691bdb56cac137bffd061e0b04c236"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fuel_and_power.snbt"
-hash = "6d19a87604e2301d57f82650d171428b226781fe863bd55aabc4da58b312df99"
+hash = "dce9d5db5294bbf82380228f6becbe0c0695515788abeae1790c359dad9cb763"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/getting_started.snbt"
@@ -330,7 +330,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "0eebdf0cc0a8c9e369478e61c8fda096b8378e5648fa09863a46004a5f69ccd9"
+hash = "d57c7a86ace72b1265f86d4e8f69c84942fe708b148f7f626acc5291fe87ecad"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -367,11 +367,6 @@ hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
 [[files]]
 file = "config/solclassic-server.toml"
 hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
-
-[[files]]
-file = "config/sta-visuals-prompt-seen"
-hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-preserve = true
 
 [[files]]
 file = "config/ubesdelight.json"
@@ -860,11 +855,6 @@ hash = "51e76da09bc9ad84b71904df1ab1f55cd11651d501fb5ab4932f73c1901ac15d"
 metafile = true
 
 [[files]]
-file = "mods/ruminate-0-7-1.pw.toml"
-hash = "9d29f8295be48bafa1fde154e62d4c506d436df41db5168e2b8167511e0f38f8"
-metafile = true
-
-[[files]]
 file = "mods/sable-neoforge-1-21-1-2-0-7.pw.toml"
 hash = "6e3cc2d9ddac75fa6d235337b0cae999b43e2957f88ae2cfef578fc1af5ffaec"
 metafile = true
@@ -902,11 +892,6 @@ metafile = true
 [[files]]
 file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
 hash = "3eba800592210d3413d1d7111dce41474938d73f9329e7410bb8196cf0cf8fae"
-metafile = true
-
-[[files]]
-file = "mods/sta-0-7-1.pw.toml"
-hash = "8dfa8e4a0fc85e71aac9027412a467b1db490e0eb8e84f81b9d16b095e075436"
 metafile = true
 
 [[files]]
