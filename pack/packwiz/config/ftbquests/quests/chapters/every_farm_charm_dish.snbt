@@ -1,0 +1,717 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_farm_charm_dish"
+	group: "3AAC59BB2C2944A8"
+	icon: {
+		count: 1
+		id: "farm_and_charm:goulash"
+	}
+	id: "330CC529725A3C39"
+	order_index: 20
+	quest_links: []
+	quests: [
+		{
+			id: "7976DB8A633E20D2"
+			rewards: [
+				{
+					id: "749EC8F269F04D46"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5450B98B69E1F9C8"
+					item: {
+						count: 1
+						id: "farm_and_charm:strawberry_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "7292A626C9405E06"
+			rewards: [
+				{
+					id: "380C27EF6B6587B6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50884A4559DB1D03"
+					item: {
+						count: 1
+						id: "farm_and_charm:nettle_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "77CDF4B261672629"
+			rewards: [
+				{
+					id: "5D67F5DF7111060F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "197C37FDCC81C05E"
+					item: {
+						count: 1
+						id: "farm_and_charm:ribwort_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "37F27A9CDECF8600"
+			rewards: [
+				{
+					id: "3D45847CF8C781A0"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3ED3387024253913"
+					item: {
+						count: 1
+						id: "farm_and_charm:oat_pancake"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "7DE06EAAAE0ED41E"
+			rewards: [
+				{
+					id: "50ACC4F77BA418A9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "76D1A4C269DA2695"
+					item: {
+						count: 1
+						id: "farm_and_charm:roasted_corn"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "1132B1360DA5C01C"
+			rewards: [
+				{
+					id: "3FB1B6B8F5BAA123"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1DE860D333B25391"
+					item: {
+						count: 1
+						id: "farm_and_charm:potato_with_roast_meat"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "7578432AFD371DA0"
+			rewards: [
+				{
+					id: "7E457071682C6574"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "173566AF525D9C2B"
+					item: {
+						count: 1
+						id: "farm_and_charm:baked_lamb_ham"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "77FAEC83C7A4128A"
+			rewards: [
+				{
+					id: "52E2D92088001EA9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3FA37A69792AF672"
+					item: {
+						count: 1
+						id: "farm_and_charm:farmers_breakfast"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "1465D1BCF7D7A059"
+			rewards: [
+				{
+					id: "1B346F9BA5847460"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "33178220893B48CA"
+					item: {
+						count: 1
+						id: "farm_and_charm:stuffed_chicken"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5AF3919F62E7272D"
+			rewards: [
+				{
+					id: "520BFA50910CA241"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B6CC5FEF1CC512D"
+					item: {
+						count: 1
+						id: "farm_and_charm:stuffed_rabbit"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "17A36438AE1C4AA6"
+			rewards: [
+				{
+					id: "7506716B7FBECA46"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7E5026C8CE1D9FEA"
+					item: {
+						count: 1
+						id: "farm_and_charm:grandmothers_strawberry_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "352ECE8B1BB5F424"
+			rewards: [
+				{
+					id: "7E84F0B7BFAB578B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "102078B17DCB0B0A"
+					item: {
+						count: 1
+						id: "farm_and_charm:farmers_bread"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3BB811BA94C080B4"
+			rewards: [
+				{
+					id: "110605143AACA442"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D61626B3995F965"
+					item: {
+						count: 1
+						id: "farm_and_charm:farmer_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "761BBB82FA2B1754"
+			rewards: [
+				{
+					id: "35F58FC7258C8ECD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3B627271344B46DB"
+					item: {
+						count: 1
+						id: "farm_and_charm:goulash"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "76BD274A2A4D1D90"
+			rewards: [
+				{
+					id: "7FB8A0A658360084"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "59005C801365C7CD"
+					item: {
+						count: 1
+						id: "farm_and_charm:simple_tomato_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "33A8F22CBC5B36B5"
+			rewards: [
+				{
+					id: "79AEC94DD0A9451C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "35E9272236D980C5"
+					item: {
+						count: 1
+						id: "farm_and_charm:barley_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "1016918D9BEA6B2E"
+			rewards: [
+				{
+					id: "3119ACA7C62FF781"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5AD1005AA0ED171F"
+					item: {
+						count: 1
+						id: "farm_and_charm:potato_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "382496211DF71508"
+			rewards: [
+				{
+					id: "77FEC7E4DBFB1D69"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3EF8687332E0E8AC"
+					item: {
+						count: 1
+						id: "farm_and_charm:pasta_with_onion_sauce"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "7C8084E5ACEAC90D"
+			rewards: [
+				{
+					id: "54FD6AD6BA91785B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7F87E07D429B91FA"
+					item: {
+						count: 1
+						id: "farm_and_charm:corn_grits"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "1826CF6EBF7B97EB"
+			rewards: [
+				{
+					id: "558385B87021BD50"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3E4D92380C992901"
+					item: {
+						count: 1
+						id: "farm_and_charm:oatmeal_with_strawberries"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "72EB6614B0571C4A"
+			rewards: [
+				{
+					id: "3C490F3CD4C322A9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D409B291CD7F18A"
+					item: {
+						count: 1
+						id: "farm_and_charm:sausage_with_oat_patty"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "50C5C4FFDC2F7FA5"
+			rewards: [
+				{
+					id: "7159FCA41B13A24B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "30F6F478E9FE5BA8"
+					item: {
+						count: 1
+						id: "farm_and_charm:lamb_with_corn"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "7A97D29BACDDFA65"
+			rewards: [
+				{
+					id: "56656B15FBFAE00E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3467902634AB241C"
+					item: {
+						count: 1
+						id: "farm_and_charm:beef_patty_with_vegetables"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "53A88B486F8DD829"
+			rewards: [
+				{
+					id: "5369BBCEF5D1FBF1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "12D2E2A89F123E08"
+					item: {
+						count: 1
+						id: "farm_and_charm:barley_patties_with_potatoes"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "1D96B5D47E5B0124"
+			rewards: [
+				{
+					id: "5EBF75F03514F9A7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "103788617D07CFA0"
+					item: {
+						count: 1
+						id: "farm_and_charm:bacon_with_eggs"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "12A3FB24F85BBC13"
+			rewards: [
+				{
+					id: "342036B69D6D1F52"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5158B2DC547F3925"
+					item: {
+						count: 1
+						id: "farm_and_charm:chicken_wrapped_in_bacon"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "5399873218F8B010"
+			rewards: [
+				{
+					id: "3F322088473EAB88"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "53F4B0A0D90B8DFD"
+					item: {
+						count: 1
+						id: "farm_and_charm:cooked_salmon"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "7C0F28B759F7C1F4"
+			rewards: [
+				{
+					id: "32AB6F1C5DAB4612"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "173791D2F1CB01FB"
+					item: {
+						count: 1
+						id: "farm_and_charm:cooked_cod"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "133FA5FBE35709BC"
+			rewards: [
+				{
+					id: "74FD8715BF51EA58"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "58F2CB075AF2F8BE"
+					item: {
+						count: 1
+						id: "farm_and_charm:roasted_chicken"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"7976DB8A633E20D2"
+				"7292A626C9405E06"
+				"77CDF4B261672629"
+				"37F27A9CDECF8600"
+				"7DE06EAAAE0ED41E"
+				"1132B1360DA5C01C"
+				"7578432AFD371DA0"
+				"77FAEC83C7A4128A"
+				"1465D1BCF7D7A059"
+				"5AF3919F62E7272D"
+				"17A36438AE1C4AA6"
+				"352ECE8B1BB5F424"
+				"3BB811BA94C080B4"
+				"761BBB82FA2B1754"
+				"76BD274A2A4D1D90"
+				"33A8F22CBC5B36B5"
+				"1016918D9BEA6B2E"
+				"382496211DF71508"
+				"7C8084E5ACEAC90D"
+				"1826CF6EBF7B97EB"
+				"72EB6614B0571C4A"
+				"50C5C4FFDC2F7FA5"
+				"7A97D29BACDDFA65"
+				"53A88B486F8DD829"
+				"1D96B5D47E5B0124"
+				"12A3FB24F85BBC13"
+				"5399873218F8B010"
+				"7C0F28B759F7C1F4"
+				"133FA5FBE35709BC"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "farm_and_charm:scarecrow"
+			}
+			id: "7692ECC803294A14"
+			rewards: [
+				{
+					id: "141A9D5AF21F715F"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7A68FAE89A03D50C"
+					item: {
+						count: 1
+						id: "farm_and_charm:scarecrow"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "3F10AACE25079C6A"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

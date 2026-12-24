@@ -1,0 +1,291 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "explore"
+	group: "1328117EFB9A6308"
+	icon: {
+		count: 1
+		id: "minecraft:filled_map"
+	}
+	id: "5F1B17493D9434E0"
+	order_index: 16
+	quest_links: []
+	quests: [
+		{
+			id: "7501F4CD231B8615"
+			rewards: [
+				{
+					id: "38A27D7BAF53B01A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5E488B7B0BF1BB96"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5F903BAE18B331D2"
+					type: "structure"
+					structure: "#minecraft:village"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "7F18D3E5DA974D0D"
+			dependencies: [
+				"7501F4CD231B8615"
+			]
+			rewards: [
+				{
+					id: "785C27EF5C5F3DB9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "31A014D2F3528A41"
+					count: 32
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "513B8EC1C7E2B248"
+					type: "structure"
+					structure: "#minecraft:mineshaft"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "5C5E7CCA25D8DB4E"
+			dependencies: [
+				"7F18D3E5DA974D0D"
+			]
+			rewards: [
+				{
+					id: "1BA6A0D9F4334C64"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "3AF181784EF15D74"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5938661CEC9FEDCC"
+					type: "structure"
+					structure: "betterdungeons:zombie_dungeon"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "54DB00AEB7E26980"
+			dependencies: [
+				"5C5E7CCA25D8DB4E"
+			]
+			rewards: [
+				{
+					id: "78005DE997A67DE7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "3218F350659F7866"
+					count: 4
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5129B7AE6EA780C6"
+					type: "structure"
+					structure: "betterdeserttemples:desert_temple"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "58E3BE01F0D871B3"
+			dependencies: [
+				"54DB00AEB7E26980"
+			]
+			rewards: [
+				{
+					id: "71334F258B5FA894"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7803C044CEF30ED5"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5A090C4AFD8C6DBB"
+					type: "structure"
+					structure: "betterjungletemples:jungle_temple"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "1D6F6B6BCCBEE3C7"
+			dependencies: [
+				"58E3BE01F0D871B3"
+			]
+			rewards: [
+				{
+					id: "7CCC403943B89838"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7C7F4CFC8E03CFAE"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:prismarine_shard"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "384DD18626D71CEE"
+					type: "structure"
+					structure: "betteroceanmonuments:ocean_monument"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "7259E5B5B7EB0B83"
+			dependencies: [
+				"1D6F6B6BCCBEE3C7"
+			]
+			rewards: [
+				{
+					id: "1363E1179AF8DD2F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1B138126F984C092"
+					count: 9
+					item: {
+						count: 1
+						id: "minecraft:gold_nugget"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "56BA39765C3E60DD"
+					type: "dimension"
+					dimension: "minecraft:the_nether"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			id: "3708469E12D42319"
+			dependencies: [
+				"7259E5B5B7EB0B83"
+			]
+			rewards: [
+				{
+					id: "78F796EE2C1B843D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7A70E11586BCA764"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:nether_wart"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1CA3937EE983E58E"
+					type: "structure"
+					structure: "betterfortresses:fortress"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			id: "508D56994BE4D6B6"
+			dependencies: [
+				"3708469E12D42319"
+			]
+			rewards: [
+				{
+					id: "3815A0D1C8E63585"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "744C3BAAA59584A6"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5FF2937DDF7DADC1"
+					type: "dimension"
+					dimension: "minecraft:the_end"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+	]
+}

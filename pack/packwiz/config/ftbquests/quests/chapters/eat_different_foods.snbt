@@ -1,0 +1,135 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "eat_different_foods"
+	group: "522308E8B78762C5"
+	icon: {
+		count: 1
+		id: "minecraft:golden_carrot"
+	}
+	id: "7701755D6FF39FDD"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			id: "750A0582B36B96D1"
+			rewards: [
+				{
+					id: "7266B63C0583DD2C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3746413EEC66C658"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5985B361F35F652C"
+			dependencies: [
+				"750A0582B36B96D1"
+			]
+			rewards: [
+				{
+					id: "528DBA18F1A96F47"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "78E987DE66E70FB1"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:wheat_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10FEDDA3C35783EC"
+					item: {
+						count: 1
+						id: "solclassic:food_history_book"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "78AF58F86912E55A"
+			dependencies: [
+				"5985B361F35F652C"
+			]
+			rewards: [
+				{
+					id: "56ACE5ADC15AC9CF"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5254196FCC2000FC"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "735462B9471F878A"
+					item: {
+						count: 1
+						id: "solclassic:basket"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "175C9486578D16FF"
+			dependencies: [
+				"78AF58F86912E55A"
+			]
+			rewards: [
+				{
+					id: "12E39264253CDC03"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "175D0EC3F732DA33"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "131D4EB75A2CF7EF"
+					item: {
+						count: 1
+						id: "solclassic:wicker_basket"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+}

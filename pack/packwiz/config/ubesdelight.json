@@ -1,0 +1,12 @@
+{
+  "enableUDCropCrates": true,
+  "farmersBuyUDCrops": false,
+  "wanderingTraderSellsUDItems": false,
+  "generateUDChestLoot": true,
+  "generateWildUbe": true,
+  "generateWildGarlic": true,
+  "generateWildGinger": true,
+  "generateWildLemongrass": true,
+  "bakingMatFortuneBonus": 0.1,
+  "isFoodEffectTooltip": true
+}

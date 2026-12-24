@@ -1,0 +1,257 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_tea_and_coffee"
+	group: "3AAC59BB2C2944A8"
+	icon: {
+		count: 1
+		id: "herbalbrews:green_tea"
+	}
+	id: "1BCB51F45FF71CC2"
+	order_index: 25
+	quest_links: []
+	quests: [
+		{
+			id: "19339588BF9A1D16"
+			rewards: [
+				{
+					id: "5133D6EC9F95373E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "79E8401BA4FD6C81"
+					item: {
+						count: 1
+						id: "herbalbrews:green_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "105B40554C53E33E"
+			rewards: [
+				{
+					id: "7669F9556BD3D471"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72578573A8B76D69"
+					item: {
+						count: 1
+						id: "herbalbrews:black_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "52FAE07BF19545DB"
+			rewards: [
+				{
+					id: "1EFCB6E90D5FBEE3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "741941B896BC3334"
+					item: {
+						count: 1
+						id: "herbalbrews:lavender_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "556A08F1914FC101"
+			rewards: [
+				{
+					id: "54C474C63D66BBC4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1CE6DF490FDBF5F7"
+					item: {
+						count: 1
+						id: "herbalbrews:yerba_mate_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "38BE046AC1AD2CA5"
+			rewards: [
+				{
+					id: "5B6F3D45657DB16B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3A9833B0C5744E7D"
+					item: {
+						count: 1
+						id: "herbalbrews:oolong_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "3FB34EF631DA50B3"
+			rewards: [
+				{
+					id: "388A9DD8307F548B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50F63A447FAE7249"
+					item: {
+						count: 1
+						id: "herbalbrews:rooibos_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "3C7E5285FBA741B4"
+			rewards: [
+				{
+					id: "3993929AE764253C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "38ECC44DD8ED1298"
+					item: {
+						count: 1
+						id: "herbalbrews:hibiscus_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "70B39AAB69E2EF78"
+			rewards: [
+				{
+					id: "5581EA66182629E6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5DF1741BEE84A47D"
+					item: {
+						count: 1
+						id: "herbalbrews:milk_coffee"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "3413F909CCB0E59E"
+			rewards: [
+				{
+					id: "7CD8FBC6CA7A85EC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5360F385D1F6A534"
+					item: {
+						count: 1
+						id: "herbalbrews:coffee"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"19339588BF9A1D16"
+				"105B40554C53E33E"
+				"52FAE07BF19545DB"
+				"556A08F1914FC101"
+				"38BE046AC1AD2CA5"
+				"3FB34EF631DA50B3"
+				"3C7E5285FBA741B4"
+				"70B39AAB69E2EF78"
+				"3413F909CCB0E59E"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "herbalbrews:top_hat"
+			}
+			id: "7C66E6F220FFED3B"
+			rewards: [
+				{
+					id: "575BDA4EACC5BC1A"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "3741F844FBB97A05"
+					item: {
+						count: 1
+						id: "herbalbrews:top_hat"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "5F5449F91B797321"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

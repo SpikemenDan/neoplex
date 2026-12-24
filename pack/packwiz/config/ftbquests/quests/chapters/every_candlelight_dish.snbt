@@ -1,0 +1,694 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_candlelight_dish"
+	group: "3AAC59BB2C2944A8"
+	icon: {
+		count: 1
+		id: "candlelight:lasagne"
+	}
+	id: "184DDF2F7C155B06"
+	order_index: 21
+	quest_links: []
+	quests: [
+		{
+			id: "3ABF9F5C4E45A5B8"
+			rewards: [
+				{
+					id: "586D15DBEE022818"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "156C7EEA669DB525"
+					item: {
+						count: 1
+						id: "candlelight:tomato_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "76E49C12F3380457"
+			rewards: [
+				{
+					id: "1EA94B0FB8087C4D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "14004068434ABA3B"
+					item: {
+						count: 1
+						id: "candlelight:mushroom_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "3D98478EC016B88C"
+			rewards: [
+				{
+					id: "114EEC3C34987991"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "32D805E9C55B335D"
+					item: {
+						count: 1
+						id: "candlelight:pasta_with_mozzarella"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "332F5CACDA4B4C82"
+			rewards: [
+				{
+					id: "1B408BE6A32A488A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7FE7A3127B4F3CC8"
+					item: {
+						count: 1
+						id: "candlelight:bolognese"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "31AA0EFD20F3DBAA"
+			rewards: [
+				{
+					id: "199AEA209D41187B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "32B77B1738481A86"
+					item: {
+						count: 1
+						id: "candlelight:beef_with_mushroom_in_wine_and_potatoes"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "168277525E6038BF"
+			rewards: [
+				{
+					id: "5473A37A7DA0346C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7093512CC492872D"
+					item: {
+						count: 1
+						id: "candlelight:pasta_with_bolognese"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "163458130717BE17"
+			rewards: [
+				{
+					id: "565EF6A4CFD9AFA4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "17850C8D1D0CB42C"
+					item: {
+						count: 1
+						id: "candlelight:roastbeef_with_glazed_carrots"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "11D1692F35C3CF84"
+			rewards: [
+				{
+					id: "5B58F5D3A26C7C03"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3C669341A518ABE1"
+					item: {
+						count: 1
+						id: "candlelight:roasted_lamb_with_lettuce"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "58A1F8907284DAC1"
+			rewards: [
+				{
+					id: "32CC5BAADDB4FEB2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7EEE3F8B2917E8B2"
+					item: {
+						count: 1
+						id: "candlelight:fillet_steak"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "76B2CA4C39C6381E"
+			rewards: [
+				{
+					id: "548C2B3ACCECF1FC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "32F5EC143886E633"
+					item: {
+						count: 1
+						id: "candlelight:tropical_fish_supreme"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "36E0E66E48366507"
+			rewards: [
+				{
+					id: "72FFDE9AC108E3F2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1FFB6AEDD76D87FC"
+					item: {
+						count: 1
+						id: "candlelight:chicken_alfredo"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "50BB7DB7464F7A93"
+			rewards: [
+				{
+					id: "7DB4830103F59A53"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3B242D5E9B6FA156"
+					item: {
+						count: 1
+						id: "candlelight:salmon_on_white_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "32DF2E1DF2B1E6B7"
+			rewards: [
+				{
+					id: "32DDA19C198126F3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5396CCFF9844C234"
+					item: {
+						count: 1
+						id: "candlelight:chicken_with_vegetables"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "579690BD517CD7F1"
+			rewards: [
+				{
+					id: "1FB66D1011897999"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "58929A297823A0C4"
+					item: {
+						count: 1
+						id: "candlelight:pork_ribs"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "7D112473D714B453"
+			rewards: [
+				{
+					id: "57C2F6F92C73D9E8"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "531EE21937AC7D14"
+					item: {
+						count: 1
+						id: "candlelight:lasagne"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "194D674FD5E2BFDE"
+			rewards: [
+				{
+					id: "7AFEFBD0310C5F42"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7566B011195203A4"
+					item: {
+						count: 1
+						id: "candlelight:beef_wellington"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "16ACFDED73A9039C"
+			rewards: [
+				{
+					id: "5E79966E3EBE7DCE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "37DD74199DD00820"
+					item: {
+						count: 1
+						id: "candlelight:mozzarella"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "5D230498A518DBBF"
+			rewards: [
+				{
+					id: "1463888AC3A330FA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72AAF62901E8F806"
+					item: {
+						count: 1
+						id: "candlelight:potroast"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "1F7E0AB2E69AAAB2"
+			rewards: [
+				{
+					id: "54534C388293B1FE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "178D24E46062AAE0"
+					item: {
+						count: 1
+						id: "candlelight:beetroot_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "72B59C285CA625CC"
+			rewards: [
+				{
+					id: "32D178434FBA6DC1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3627E1B966EFA02A"
+					item: {
+						count: 1
+						id: "candlelight:chicken_teriyaki"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "30B06E3BD2E5BA71"
+			rewards: [
+				{
+					id: "3A1341CD5C319DB4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "501254223AB76342"
+					item: {
+						count: 1
+						id: "candlelight:salad"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "719AC1EC7F1A9049"
+			rewards: [
+				{
+					id: "7009530CF679EC7D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "701E0BD0304F3894"
+					item: {
+						count: 1
+						id: "candlelight:beef_tartare"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "1CA27E04F55C5518"
+			rewards: [
+				{
+					id: "14C20550B0D96217"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1BBE9C07899D6951"
+					item: {
+						count: 1
+						id: "candlelight:pasta_with_lettuce"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "5EF64899CB35FF7D"
+			rewards: [
+				{
+					id: "7AD857DD8594A897"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "39B0EE9710AA2134"
+					item: {
+						count: 1
+						id: "candlelight:omelet"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "39255E2BE2EF8D1D"
+			rewards: [
+				{
+					id: "52FE3EFA12DF0C7D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "76DBEBA32F78C9E8"
+					item: {
+						count: 1
+						id: "candlelight:harvest_plate"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "19948B6EFD92040F"
+			rewards: [
+				{
+					id: "34D1AE1B94491C4F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "780BDA5A6E21D53C"
+					item: {
+						count: 1
+						id: "candlelight:chocolate_mousse"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "7CD8914BCA0B79FB"
+			rewards: [
+				{
+					id: "163DAC77B109A071"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "73AA51ADD70AB067"
+					item: {
+						count: 1
+						id: "candlelight:fresh_garden_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "50B9CC5FB0F41D32"
+			rewards: [
+				{
+					id: "597F48E53CDC7D53"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5919075B5B770A37"
+					item: {
+						count: 1
+						id: "candlelight:tomato_mozzarella_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"3ABF9F5C4E45A5B8"
+				"76E49C12F3380457"
+				"3D98478EC016B88C"
+				"332F5CACDA4B4C82"
+				"31AA0EFD20F3DBAA"
+				"168277525E6038BF"
+				"163458130717BE17"
+				"11D1692F35C3CF84"
+				"58A1F8907284DAC1"
+				"76B2CA4C39C6381E"
+				"36E0E66E48366507"
+				"50BB7DB7464F7A93"
+				"32DF2E1DF2B1E6B7"
+				"579690BD517CD7F1"
+				"7D112473D714B453"
+				"194D674FD5E2BFDE"
+				"16ACFDED73A9039C"
+				"5D230498A518DBBF"
+				"1F7E0AB2E69AAAB2"
+				"72B59C285CA625CC"
+				"30B06E3BD2E5BA71"
+				"719AC1EC7F1A9049"
+				"1CA27E04F55C5518"
+				"5EF64899CB35FF7D"
+				"39255E2BE2EF8D1D"
+				"19948B6EFD92040F"
+				"7CD8914BCA0B79FB"
+				"50B9CC5FB0F41D32"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "candlelight:typewriter_gold"
+			}
+			id: "109A986CEFFE7D4C"
+			rewards: [
+				{
+					id: "3ED00C9A313A5899"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "30A4DD8013962E99"
+					item: {
+						count: 1
+						id: "candlelight:typewriter_gold"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "786BAF1E4834580A"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

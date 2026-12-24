@@ -1,0 +1,280 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_cheese"
+	group: "3AAC59BB2C2944A8"
+	icon: {
+		count: 1
+		id: "meadow:buffalo_cheese_slice"
+	}
+	id: "799F9F5DDDB5B7D3"
+	order_index: 26
+	quest_links: []
+	quests: [
+		{
+			id: "7C5771926DB10A89"
+			rewards: [
+				{
+					id: "173C52A47B169942"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1ED75F8798EB5A23"
+					item: {
+						count: 1
+						id: "meadow:cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "380C88A61FD4DE55"
+			rewards: [
+				{
+					id: "38D7EA128580D62C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3AF88078BD0986B7"
+					item: {
+						count: 1
+						id: "meadow:sheep_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "3B25CABE9AA15479"
+			rewards: [
+				{
+					id: "75628AFC0CF56AA4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5BC8D7D92188783C"
+					item: {
+						count: 1
+						id: "meadow:grain_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "5EBA6C2D21DB7D9D"
+			rewards: [
+				{
+					id: "33BDE0D92045383A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "38EAD392F283510C"
+					item: {
+						count: 1
+						id: "meadow:amethyst_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "7990F38F78D7B725"
+			rewards: [
+				{
+					id: "7264278D65A78359"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7575F9AFC433EA32"
+					item: {
+						count: 1
+						id: "meadow:buffalo_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "3711EEDB008310F8"
+			rewards: [
+				{
+					id: "5C275C88E3167EE5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5B3477028E7C0075"
+					item: {
+						count: 1
+						id: "meadow:goat_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "50BA2C2205DFA1B5"
+			rewards: [
+				{
+					id: "79987227901565CB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3DB5D18F17FD4FC6"
+					item: {
+						count: 1
+						id: "meadow:warped_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "501C3057DAA7266F"
+			rewards: [
+				{
+					id: "3160BCFEC834F6CA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5DDCA3776F08E875"
+					item: {
+						count: 1
+						id: "meadow:cheese_sandwich"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "776B8AB952F21C9C"
+			rewards: [
+				{
+					id: "304C889B3CA2DFCA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1A6A862D1CEAADC2"
+					item: {
+						count: 1
+						id: "meadow:cheese_roll"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5FBFEE9A8A08B2D9"
+			rewards: [
+				{
+					id: "77BC096B1895CDC0"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "705B69C95F488C43"
+					item: {
+						count: 1
+						id: "meadow:sausage_with_cheese"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"7C5771926DB10A89"
+				"380C88A61FD4DE55"
+				"3B25CABE9AA15479"
+				"5EBA6C2D21DB7D9D"
+				"7990F38F78D7B725"
+				"3711EEDB008310F8"
+				"50BA2C2205DFA1B5"
+				"501C3057DAA7266F"
+				"776B8AB952F21C9C"
+				"5FBFEE9A8A08B2D9"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "meadow:camera"
+			}
+			id: "5D71B9DE4F0BA95F"
+			rewards: [
+				{
+					id: "707F9E2D27F78452"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7BF7BA1284446132"
+					item: {
+						count: 1
+						id: "meadow:camera"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "7654E6309C40ADBE"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}
