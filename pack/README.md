@@ -22,7 +22,7 @@ Everything that updates players reads
 Each optional mod is a checkbox in Neoplex Launcher, off by default. Files that belong together (Voxy, Roxy and Forgified Fabric API) share the exact same description, so they show as one checkbox. The text before the colon is the name. `options.txt` is marked `preserve = true`, so it only sets defaults (zoom on C) on a fresh install.
 
 No jar is stored here except our own (Neoplex Core, the farming datapack and the names). Every mod file is downloaded from its official source: Modrinth's CDN, or CurseForge's CDN
-for the eight CurseForge-only mods. That's why All Rights Reserved mods (Essential, Villager Recruits, the
+for the six CurseForge-only mods. That's why All Rights Reserved mods (Essential, Villager Recruits, the
 Gunsmithing Aeronautics compat) can be in the pack: we only link to them, we don't redistribute them.
 
 ## Publishing an update
