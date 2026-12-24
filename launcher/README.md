@@ -71,7 +71,7 @@ After the first time, a desktop also has it in the app menu. The terminal versio
 3. Read Minecraft's EULA and press **Accept and start**.
 4. Add the players, including yourself, because the whitelist is on. When the server is on, open **Console** and type `auth whitelist add ONLINE <name>` for someone who owns Minecraft, or `auth whitelist add OFFLINE <name>` for someone who doesn't.
 
-**Stop** saves the world first. **Console** shows what the server says and takes commands. **Start with the PC** opens the app and starts the server when you sign in to Windows or a Mac. Closing the window while the server is on asks first, and the PC doesn't go to sleep while it's on. 
+**Stop** saves the world first. **Console** shows what the server says and takes commands. **Start with the PC** opens the app and starts the server when you sign in to Windows or a Mac. Closing the window while the server is on asks first, and the PC doesn't go to sleep while it's on.
 
 On Linux, **Start with the PC** starts the server before anyone signs in, and the server keeps running when you close the window or the terminal. Opening the app again shows the same server. If Linux asks for permission first, run `sudo loginctl enable-linger $USER` once. It's a normal systemd service of your account: `systemctl --user status neoplex-server`.
 
