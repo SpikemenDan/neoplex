@@ -58,7 +58,7 @@ public final class StatusDisplay {
                 ClientConfig.MODE.set(next);
                 ClientConfig.SPEC.save();
                 var mc = Minecraft.getInstance();
-                if (mc.player != null) mc.player.displayClientMessage(Component.literal("Status display: " + next.name().toLowerCase()), true);
+                if (mc.player != null) mc.player.displayClientMessage(Component.literal("Status display: " + next.name().toLowerCase(java.util.Locale.ROOT)), true);
             }
         }
 
@@ -68,32 +68,38 @@ public final class StatusDisplay {
 
     static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.getDebugOverlay().showDebugScreen()) return;
+        if (mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
         ClientConfig.Mode mode = ClientConfig.MODE.get();
         if (mode == ClientConfig.Mode.HIDDEN) return;
         Font font = mc.font;
         StatusPayload s = ClientStatus.current;
-        String when = season(mc.level) + time(mc.level);
+        boolean overworld = mc.level.dimension() == Level.OVERWORLD; // seasons and the clock only mean something there
+        String when = overworld ? season(mc.level) + time(mc.level) : "";
 
         List<Component> lines = new ArrayList<>();
         int bar = CORAL;
         if (mode == ClientConfig.Mode.COMPACT) {
             if (s != null) {
                 lines.add(Component.literal(s.safe() ? "Safe" : "Rogue").withColor(s.safe() ? GREEN : RED)
-                        .append(Component.literal("  " + s.bank() + "  ").withColor(WHITE))
+                        .append(Component.literal("  " + s.bank() + (when.isEmpty() ? "" : "  ")).withColor(WHITE))
                         .append(Component.literal(when).withColor(GREY)));
-            } else lines.add(Component.literal(when).withColor(GREY));
+            } else if (!when.isEmpty()) lines.add(Component.literal(when).withColor(GREY));
         } else {
             if (s != null) {
                 String zone = s.safe() ? "Safe Zone" : "Rogue Lands";
                 Component first = Component.literal(zone).withColor(s.safe() ? GREEN : RED);
-                if (!s.place().equals(zone)) first = first.copy().append(Component.literal(" · " + s.place()).withColor(WHITE));
+                if (!s.place().equals(zone)) {
+                    String place = s.place();
+                    if (font.width(place) > 140) place = font.plainSubstrByWidth(place, 134) + "…";
+                    first = first.copy().append(Component.literal(" · " + place).withColor(WHITE));
+                }
                 lines.add(first);
                 lines.add(Component.literal(s.bank()).withColor(WHITE));
                 if (!s.debt().isEmpty()) lines.add(Component.literal("Debt " + s.debt()).withColor(RED));
             }
-            lines.add(Component.literal(when).withColor(GREY));
+            if (!when.isEmpty()) lines.add(Component.literal(when).withColor(GREY));
         }
+        if (lines.isEmpty()) return;
         if (s != null && !s.safe()) bar = RED;
 
         int pad = 4, lh = font.lineHeight + 2;
@@ -105,6 +111,7 @@ public final class StatusDisplay {
         ClientConfig.Corner c = ClientConfig.CORNER.get();
         int x = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT) ? ox : sw - boxW - ox;
         int y = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT) ? oy : sh - boxH - oy;
+        if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc); // stay below the potion effect icons
         g.fill(x, y, x + boxW, y + boxH, 0x80000000);
         g.fill(x, y, x + boxW, y + 1, bar);
         int ty = y + pad + 1;
@@ -114,19 +121,39 @@ public final class StatusDisplay {
         }
     }
 
+    /** Height the vanilla effect icons take in the top-right corner: beneficial row at the top, harmful row under it. */
+    static int effectRows(Minecraft mc) {
+        boolean good = false, bad = false;
+        for (var e : mc.player.getActiveEffects()) {
+            if (!e.showIcon()) continue;
+            if (e.getEffect().value().isBeneficial()) good = true; else bad = true;
+        }
+        return bad ? 52 : good ? 26 : 0;
+    }
+
     /** 0 ticks is 6:00 AM in Minecraft. */
     static String time(Level level) {
         long t = (level.getDayTime() + 6000) % 24000;
         int h = (int) (t / 1000), m = (int) ((t % 1000) * 60 / 1000);
         int h12 = h % 12 == 0 ? 12 : h % 12;
-        return String.format("%d:%02d %s", h12, m, h < 12 ? "AM" : "PM");
+        return String.format(java.util.Locale.ROOT, "%d:%02d %s", h12, m, h < 12 ? "AM" : "PM");
     }
 
     private static Method getState, getSubSeason;
     private static boolean seasonsLooked;
 
     /** "Early Summer · " from Serene Seasons, if it's installed; read by reflection so it isn't required. */
+    private static String seasonCache = "";
+    private static long seasonAt = Long.MIN_VALUE;
+
     static String season(ClientLevel level) {
+        long now = level.getGameTime();
+        if (Math.abs(now - seasonAt) < 20) return seasonCache; // once a second is plenty
+        seasonAt = now;
+        return seasonCache = readSeason(level);
+    }
+
+    private static String readSeason(ClientLevel level) {
         try {
             if (!seasonsLooked) {
                 seasonsLooked = true;
@@ -136,7 +163,7 @@ public final class StatusDisplay {
             }
             if (getState == null) return "";
             Object sub = getSubSeason.invoke(getState.invoke(null, level));
-            String[] parts = sub.toString().toLowerCase().split("_");
+            String[] parts = sub.toString().toLowerCase(java.util.Locale.ROOT).split("_");
             StringBuilder b = new StringBuilder();
             for (String p : parts) b.append(Character.toUpperCase(p.charAt(0))).append(p.substring(1)).append(' ');
             return b.toString().trim() + " · ";
