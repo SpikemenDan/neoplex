@@ -879,6 +879,11 @@ hash = "e57460dc83512718611c45dab6fab52c5e058ca09e651dbf57d3220b1ae1bc7f"
 metafile = true
 
 [[files]]
+file = "mods/sound-physics-remastered-neoforge-1-21-1-1-5-5.pw.toml"
+hash = "d54b66380cdb06c0e7b7a2de133eb32c8d11f527d48aacbfde15afaeff0f82d6"
+metafile = true
+
+[[files]]
 file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
 hash = "3eba800592210d3413d1d7111dce41474938d73f9329e7410bb8196cf0cf8fae"
 metafile = true

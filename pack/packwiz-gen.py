@@ -17,9 +17,10 @@ dict(name='etched-5.1.0.jar',sha1='0cc1f1d0bc5d9af3f9ffbb8ce166f5cc9b59ec89',url
  dict(name='Essential_1-5-3_neoforge_1-21-1.jar',sha1='5514529b137ac49aaa4fd10d26192a070f9a6b76',url='https://cdn.modrinth.com/data/k2ZPuTBm/versions/M4P8TCdl/Essential_1-5-3_neoforge_1-21-1.jar',project='k2ZPuTBm',version='M4P8TCdl',path='mods/x'),
  dict(name='vista-1.21.1-7.0.0-neoforge.jar',sha1='c7299e0b393256c69189c10756b98970ef0fafe1',url='https://cdn.modrinth.com/data/zuARv1N7/versions/5aCndswx/vista-1.21.1-7.0.0-neoforge.jar',project='zuARv1N7',version='5aCndswx',path='mods/x'),
  dict(name='moonlight-1.21.1-3.9.6-neoforge.jar',sha1='4b60db30bca9e3d032146256ba7553834997ec32',url='https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar',project='twkfQtEc',version='RPo9xKin',path='mods/x'),
+ dict(name='sound-physics-remastered-neoforge-1.21.1-1.5.5.jar',sha1='e6e44dad18ace04a0fe7579a54af65a983a9b7bb',url='https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar',project='qyVF9oeo',version='FzWntP3D',path='optional/Sound-Physics/x'),
  dict(name='recruits-1.21.1-1.15.2.jar',sha1='950b96c29619523c517133f01bc4a7347e9c050b',url='https://cdn.modrinth.com/data/WOg9lm4u/versions/IYZdzeH9/recruits-1.21.1-1.15.2.jar',project='WOg9lm4u',version='IYZdzeH9',path='mods/x')]
 skip={'DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar','Incendium_1.21.x_v5.4.4.jar','Nullscape_1.21.x_v1.2.14.jar'}
-opt={}
+opt={'sound-physics-remastered-neoforge-1.21.1-1.5.5.jar':'Sound Physics: Cave echoes and muffled sounds.'}
 voxy='Voxy: Longer view distance for strong PCs.'
 def q(s): return json.dumps(s)
 idx=[]
