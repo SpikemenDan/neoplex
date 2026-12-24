@@ -124,9 +124,6 @@ CHAPTERS = [
         ("Diesel Engine", "createdieselgenerators:diesel_engine", 1, "Burns fuel for rotation.", "createdieselgenerators:canister", 1),
         ("Strike Oil", "createdieselgenerators:pumpjack_bearing", 1, "Pump crude oil from the ground.", "create:fluid_pipe", 8),
         ("Refine It", "createdieselgenerators:distillation_controller", 1, "Split crude oil into diesel and gasoline.", "create:fluid_tank", 2),
-        ("Geiger Counter", "sta:geiger_counter", 1, "Split the Atom adds nuclear power. Check for radiation first.", "sta:dosimeter", 1),
-        ("Stay Safe", "sta:hazmat_suit", 1, "Wear the full hazmat set near a reactor.", "sta:decontamination_soap", 2),
-        ("Control Rods", "sta:control_rod", 1, "They keep the reactor calm. Please use them.", "create:brass_ingot", 4),
     ]),
     ("Machines and Ships", "Trains", "create:track", [
         ("Lay Some Track", "create:track", 32, "Right click two pieces to join them.", "create:track", 16),

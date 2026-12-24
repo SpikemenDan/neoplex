@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 OFF = [{"type": "neoforge:false"}]
 FD = "farmersdelight:"
 FC = "farm_and_charm:"
@@ -45,10 +45,9 @@ MERGE = {
     "bakery:chocolate_box": ["candlelight:chocolate_box"],
     "minersdelight:tentacles": ["oceansdelight:tentacles"],
     "aquaculture:piranha": ["naturalist:piranha"],
-    "createbigcannons:steel_ingot": ["cgs:steel_ingot", "sta:steel_ingot"],
+    "createbigcannons:steel_ingot": ["cgs:steel_ingot"],
     "createbigcannons:steel_block": ["cgs:steel_block"],
     "createbigcannons:steel_scrap": ["cgs:steel_nugget"],
-    "cgs:steel_sheet": ["sta:steel_sheet"],
     "ends_delight:end_stove": ["candlelight:end_stove"],
     **{f"{FD}{wood}_cabinet": [f"candlelight:{wood}_cabinet"] for wood in (
         "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped")},
@@ -330,7 +329,7 @@ def main(mod_folder, output):
 
     deps = ["farmersdelight", "farm_and_charm", "candlelight", "bakery", "brewery", "vinery",
             "herbalbrews", "meadow", "sereneseasons", "ubesdelight", "zenadesidelight", "moredelight", "minersdelight",
-            "oceansdelight", "ends_delight", "createbigcannons", "cgs", "sta", "naturalist", "aquaculture", "oneenoughitem"]
+            "oceansdelight", "ends_delight", "createbigcannons", "cgs", "naturalist", "aquaculture", "oneenoughitem"]
     toml = f'''modLoader = "lowcodefml"
 loaderVersion = "[1,)"
 license = "All Rights Reserved"
