@@ -38,15 +38,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 10.5d
+			height: 12.95d
 			id: "3DCC72C3AA2B5FCC"
 			image: "neoplexnames:textures/quests/bake_brew_and_dine_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 4.5d
+			width: 15.1667d
+			x: 6.5d
+			y: 5.55d
 		}
 		{
 			height: 1.6917d
@@ -57,7 +57,7 @@
 			rotation: 0.0d
 			width: 10.0722d
 			x: 4.8d
-			y: 10.7d
+			y: 14.0d
 		}
 		{
 			height: 0.875d
@@ -68,7 +68,7 @@
 			rotation: 0.0d
 			width: 7.9333d
 			x: 4.8d
-			y: 10.62d
+			y: 13.92d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -76,15 +76,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 8.5167d
+			height: 10.5d
 			id: "131EF09C512834E5"
 			image: "neoplexnames:textures/quests/bake_brew_and_dine_3.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 13.65d
+			width: 15.1667d
+			x: 6.5d
+			y: 17.8d
 		}
 		{
 			height: 1.6917d
@@ -95,7 +95,7 @@
 			rotation: 0.0d
 			width: 10.5389d
 			x: 5.0d
-			y: 19.0d
+			y: 25.2d
 		}
 		{
 			height: 0.875d
@@ -106,7 +106,7 @@
 			rotation: 0.0d
 			width: 8.4d
 			x: 5.0d
-			y: 18.92d
+			y: 25.12d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -114,15 +114,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 14.4667d
+			height: 17.85d
 			id: "787EC079A5B97B66"
 			image: "neoplexnames:textures/quests/bake_brew_and_dine_5.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 24.5d
+			width: 15.1667d
+			x: 6.5d
+			y: 32.15d
 		}
 		{
 			height: 1.6917d
@@ -133,7 +133,7 @@
 			rotation: 0.0d
 			width: 11.9389d
 			x: 5.6d
-			y: 32.4d
+			y: 42.7d
 		}
 		{
 			height: 0.875d
@@ -144,7 +144,7 @@
 			rotation: 0.0d
 			width: 9.8d
 			x: 5.6d
-			y: 32.32d
+			y: 42.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -152,26 +152,26 @@
 			text_v_align: "center"
 		}
 		{
-			height: 10.5d
+			height: 12.95d
 			id: "727ED7E31BED008A"
 			image: "neoplexnames:textures/quests/bake_brew_and_dine_7.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 36.2d
+			width: 15.1667d
+			x: 6.5d
+			y: 47.55d
 		}
 		{
-			height: 62.65d
+			height: 78.2833d
 			id: "5BD6D32312360988"
 			image: "neoplexnames:textures/quests/bake_brew_and_dine_8.png"
 			order: 0
 			position_locked: true
 			rotation: 0.0d
 			width: 39.6667d
-			x: 5.95d
-			y: 20.35d
+			x: 6.5d
+			y: 26.55d
 		}
 		{
 			height: 4.9d
@@ -179,10 +179,10 @@
 			image: "item:bakery:strawberry_cake_slice"
 			order: 1
 			position_locked: true
-			rotation: 10.185457848462882d
+			rotation: -6.051405318477006d
 			width: 4.9d
-			x: -3.25d
-			y: 20.2d
+			x: 16.2d
+			y: 28.1d
 		}
 		{
 			height: 4.9d
@@ -190,10 +190,10 @@
 			image: "item:bakery:croissant"
 			order: 1
 			position_locked: true
-			rotation: 12.636539466339752d
+			rotation: -13.827121650372355d
 			width: 4.9d
-			x: 14.95d
-			y: 21.6d
+			x: -3.4d
+			y: 26.0d
 		}
 		{
 			height: 4.9d
@@ -201,10 +201,10 @@
 			image: "item:vinery:chenet_wine"
 			order: 1
 			position_locked: true
-			rotation: 14.37242293542825d
+			rotation: -12.454288217705061d
 			width: 4.9d
-			x: 15.65d
-			y: 14.6d
+			x: 16.2d
+			y: 21.1d
 		}
 		{
 			height: 4.9d
@@ -212,10 +212,10 @@
 			image: "item:minecraft:cookie"
 			order: 1
 			position_locked: true
-			rotation: -8.76963162101261d
+			rotation: 11.845165388742036d
 			width: 4.9d
-			x: -3.25d
-			y: 13.9d
+			x: -3.4d
+			y: 32.3d
 		}
 		{
 			height: 4.9d
@@ -223,10 +223,10 @@
 			image: "item:minecraft:cake"
 			order: 1
 			position_locked: true
-			rotation: -12.889648641864838d
+			rotation: -8.542195251331567d
 			width: 4.9d
-			x: -1.85d
-			y: 24.4d
+			x: -3.4d
+			y: 19.7d
 		}
 		{
 			height: 0.1167d
@@ -236,7 +236,7 @@
 			position_locked: true
 			rotation: 0.0d
 			width: 0.1167d
-			x: 5.95d
+			x: 6.5d
 			y: 7.0d
 		}
 	]
@@ -246,8 +246,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5677CFF62E0FF6BA"
-			x: 1.75d
-			y: 5.475d
+			x: 2.0d
+			y: 6.675000000000001d
 			dependencies: [
 				"14E911A380E4792A"
 			]
@@ -296,8 +296,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5A06A8424C75FA6A"
-			x: 3.85d
-			y: 3.35d
+			x: 4.25d
+			y: 4.05d
 			dependencies: [
 				"5677CFF62E0FF6BA"
 				"7F15C532CABEF3BB"
@@ -345,8 +345,8 @@
 		{
 			icon_scale: 1.2d
 			id: "30546CB4518B4DD7"
-			x: 5.95d
-			y: 2.5d
+			x: 6.5d
+			y: 3.0d
 			dependencies: [
 				"5A06A8424C75FA6A"
 			]
@@ -392,8 +392,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5D65A89D0E5CB2D8"
-			x: 3.85d
-			y: 5.9d
+			x: 4.25d
+			y: 7.2d
 			dependencies: [
 				"5677CFF62E0FF6BA"
 			]
@@ -439,8 +439,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1283C692025C5C08"
-			x: 3.85d
-			y: 7.6d
+			x: 4.25d
+			y: 9.3d
 			dependencies: [
 				"5677CFF62E0FF6BA"
 			]
@@ -487,8 +487,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7CF86BA07C640CC5"
-			x: 5.95d
-			y: 5.9d
+			x: 6.5d
+			y: 7.2d
 			dependencies: [
 				"5D65A89D0E5CB2D8"
 			]
@@ -534,8 +534,8 @@
 		{
 			icon_scale: 1.2d
 			id: "14460BDC93834A3D"
-			x: 8.05d
-			y: 5.9d
+			x: 8.75d
+			y: 7.2d
 			dependencies: [
 				"7CF86BA07C640CC5"
 			]
@@ -581,8 +581,8 @@
 		{
 			icon_scale: 1.2d
 			id: "78E440C8B37A8555"
-			x: 10.15d
-			y: 5.9d
+			x: 11.0d
+			y: 7.2d
 			dependencies: [
 				"14460BDC93834A3D"
 				"1283C692025C5C08"
@@ -628,8 +628,8 @@
 		{
 			icon_scale: 1.2d
 			id: "328132E49D54D6ED"
-			x: 5.95d
-			y: 4.2d
+			x: 6.5d
+			y: 5.1d
 			dependencies: [
 				"5A06A8424C75FA6A"
 				"31D0C9424E447710"
@@ -677,8 +677,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1045722E7259F547"
-			x: 1.75d
-			y: 14.2d
+			x: 2.0d
+			y: 18.4d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -723,8 +723,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5DDA4670CCFF3BDB"
-			x: 3.85d
-			y: 14.2d
+			x: 4.25d
+			y: 18.4d
 			dependencies: [
 				"1045722E7259F547"
 				"14E911A380E4792A"
@@ -772,8 +772,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3A1B015E5BC63AEF"
-			x: 5.95d
-			y: 14.2d
+			x: 6.5d
+			y: 18.4d
 			dependencies: [
 				"5DDA4670CCFF3BDB"
 			]
@@ -818,8 +818,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5CFCA236A4A34F96"
-			x: 8.05d
-			y: 14.2d
+			x: 8.75d
+			y: 18.4d
 			dependencies: [
 				"3A1B015E5BC63AEF"
 			]
@@ -866,8 +866,8 @@
 		{
 			icon_scale: 1.2d
 			id: "59B01328EBF09D2B"
-			x: 10.15d
-			y: 12.5d
+			x: 11.0d
+			y: 16.3d
 			dependencies: [
 				"5CFCA236A4A34F96"
 			]
@@ -913,8 +913,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3D5568E029CD2268"
-			x: 10.15d
-			y: 14.2d
+			x: 11.0d
+			y: 18.4d
 			dependencies: [
 				"5CFCA236A4A34F96"
 			]
@@ -960,8 +960,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7C2692968BF2221E"
-			x: 10.15d
-			y: 15.9d
+			x: 11.0d
+			y: 20.5d
 			dependencies: [
 				"5CFCA236A4A34F96"
 			]
@@ -1007,8 +1007,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7CDD2C89CFD2AA12"
-			x: 1.75d
-			y: 21.650000000000002d
+			x: 2.0d
+			y: 28.55d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -1057,8 +1057,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5B2182C8E3E601E3"
-			x: 3.85d
-			y: 21.650000000000002d
+			x: 4.25d
+			y: 28.55d
 			dependencies: [
 				"7CDD2C89CFD2AA12"
 			]
@@ -1104,8 +1104,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3C0662C489A383D0"
-			x: 5.95d
-			y: 21.650000000000002d
+			x: 6.5d
+			y: 28.55d
 			dependencies: [
 				"5B2182C8E3E601E3"
 			]
@@ -1151,8 +1151,8 @@
 		{
 			icon_scale: 1.2d
 			id: "501139A2F863CA3E"
-			x: 8.05d
-			y: 21.650000000000002d
+			x: 8.75d
+			y: 28.55d
 			dependencies: [
 				"3C0662C489A383D0"
 			]
@@ -1199,8 +1199,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5548D7B3FB31E085"
-			x: 10.15d
-			y: 20.8d
+			x: 11.0d
+			y: 27.5d
 			dependencies: [
 				"501139A2F863CA3E"
 			]
@@ -1247,8 +1247,8 @@
 		{
 			icon_scale: 1.2d
 			id: "564EFEC45924410A"
-			x: 10.15d
-			y: 22.5d
+			x: 11.0d
+			y: 29.6d
 			dependencies: [
 				"501139A2F863CA3E"
 			]
@@ -1293,8 +1293,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5A5BE2A4D6676FA4"
-			x: 1.75d
-			y: 24.200000000000003d
+			x: 2.0d
+			y: 31.7d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -1343,8 +1343,8 @@
 		{
 			icon_scale: 1.2d
 			id: "139FD8BCAC8499F8"
-			x: 3.85d
-			y: 24.200000000000003d
+			x: 4.25d
+			y: 31.7d
 			dependencies: [
 				"5A5BE2A4D6676FA4"
 			]
@@ -1390,8 +1390,8 @@
 		{
 			icon_scale: 1.2d
 			id: "10D679D57C8F5101"
-			x: 5.95d
-			y: 24.200000000000003d
+			x: 6.5d
+			y: 31.7d
 			dependencies: [
 				"139FD8BCAC8499F8"
 			]
@@ -1437,8 +1437,8 @@
 		{
 			icon_scale: 1.2d
 			id: "15F449C82BD05B78"
-			x: 8.05d
-			y: 24.200000000000003d
+			x: 8.75d
+			y: 31.7d
 			dependencies: [
 				"10D679D57C8F5101"
 			]
@@ -1484,8 +1484,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7D9A72F8C264138E"
-			x: 1.75d
-			y: 27.6d
+			x: 2.0d
+			y: 35.9d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -1530,8 +1530,8 @@
 		{
 			icon_scale: 1.2d
 			id: "10DB89EA26332957"
-			x: 3.85d
-			y: 25.9d
+			x: 4.25d
+			y: 33.8d
 			dependencies: [
 				"7D9A72F8C264138E"
 			]
@@ -1577,8 +1577,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3B412FD8817DC1D0"
-			x: 3.85d
-			y: 27.6d
+			x: 4.25d
+			y: 35.9d
 			dependencies: [
 				"7D9A72F8C264138E"
 			]
@@ -1624,8 +1624,8 @@
 		{
 			icon_scale: 1.2d
 			id: "789BFEC4E2F711AF"
-			x: 3.85d
-			y: 29.3d
+			x: 4.25d
+			y: 38.0d
 			dependencies: [
 				"7D9A72F8C264138E"
 				"31D0C9424E447710"
@@ -1664,8 +1664,8 @@
 		{
 			icon_scale: 1.2d
 			id: "77D0443DBE35247F"
-			x: 1.75d
-			y: 37.175000000000004d
+			x: 2.0d
+			y: 48.675d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -1711,8 +1711,8 @@
 		{
 			icon_scale: 1.2d
 			id: "12DBFEDB352CEDAC"
-			x: 3.85d
-			y: 35.050000000000004d
+			x: 4.25d
+			y: 46.05d
 			dependencies: [
 				"77D0443DBE35247F"
 				"37A81E3BC4E59E73"
@@ -1759,8 +1759,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7312FEA9B1B250D6"
-			x: 5.95d
-			y: 35.050000000000004d
+			x: 6.5d
+			y: 46.05d
 			dependencies: [
 				"12DBFEDB352CEDAC"
 				"7EF3FDCD12140A37"
@@ -1808,8 +1808,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1775380230494EB7"
-			x: 8.05d
-			y: 34.2d
+			x: 8.75d
+			y: 45.0d
 			dependencies: [
 				"7312FEA9B1B250D6"
 			]
@@ -1855,8 +1855,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7872706A25B8F955"
-			x: 3.85d
-			y: 37.6d
+			x: 4.25d
+			y: 49.2d
 			dependencies: [
 				"77D0443DBE35247F"
 			]
@@ -1901,8 +1901,8 @@
 		{
 			icon_scale: 1.2d
 			id: "52A6447BD42CA1E7"
-			x: 3.85d
-			y: 39.300000000000004d
+			x: 4.25d
+			y: 51.3d
 			dependencies: [
 				"77D0443DBE35247F"
 			]
@@ -1948,8 +1948,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1C3382488D033E35"
-			x: 8.05d
-			y: 35.900000000000006d
+			x: 8.75d
+			y: 47.1d
 			dependencies: [
 				"7312FEA9B1B250D6"
 				"1B800F996D413D75"

@@ -38,15 +38,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 14.4667d
+			height: 17.85d
 			id: "5689C641445E7B4A"
 			image: "neoplexnames:textures/quests/farm_to_table_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 21.2333d
-			x: 9.1d
-			y: 6.2d
+			width: 23.0417d
+			x: 9.875d
+			y: 7.65d
 		}
 		{
 			height: 1.6917d
@@ -57,7 +57,7 @@
 			rotation: 0.0d
 			width: 7.2722d
 			x: 3.6d
-			y: 14.1d
+			y: 18.2d
 		}
 		{
 			height: 0.875d
@@ -68,7 +68,7 @@
 			rotation: 0.0d
 			width: 5.1333d
 			x: 3.6d
-			y: 14.02d
+			y: 18.12d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -76,15 +76,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 14.4667d
+			height: 17.85d
 			id: "356142DC40A770FF"
 			image: "neoplexnames:textures/quests/farm_to_table_3.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 21.2333d
-			x: 9.1d
-			y: 19.6d
+			width: 23.0417d
+			x: 9.875d
+			y: 25.15d
 		}
 		{
 			height: 1.6917d
@@ -95,7 +95,7 @@
 			rotation: 0.0d
 			width: 11.4722d
 			x: 5.4d
-			y: 27.5d
+			y: 35.7d
 		}
 		{
 			height: 0.875d
@@ -106,7 +106,7 @@
 			rotation: 0.0d
 			width: 9.3333d
 			x: 5.4d
-			y: 27.42d
+			y: 35.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -114,26 +114,26 @@
 			text_v_align: "center"
 		}
 		{
-			height: 14.4667d
+			height: 17.85d
 			id: "3EAD632C8D623A77"
 			image: "neoplexnames:textures/quests/farm_to_table_5.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 21.2333d
-			x: 9.1d
-			y: 33.0d
+			width: 23.0417d
+			x: 9.875d
+			y: 42.65d
 		}
 		{
-			height: 60.9d
+			height: 75.0167d
 			id: "3279239E8BE55678"
 			image: "neoplexnames:textures/quests/farm_to_table_6.png"
 			order: 0
 			position_locked: true
 			rotation: 0.0d
 			width: 39.6667d
-			x: 9.1d
-			y: 19.6d
+			x: 9.875d
+			y: 25.15d
 		}
 		{
 			height: 4.9d
@@ -141,10 +141,10 @@
 			image: "item:farm_and_charm:corn"
 			order: 1
 			position_locked: true
-			rotation: 13.026992038019948d
+			rotation: -14.554714006811356d
 			width: 4.9d
-			x: -2.9d
-			y: 19.5d
+			x: -3.525d
+			y: 23.9d
 		}
 		{
 			height: 4.9d
@@ -152,10 +152,10 @@
 			image: "item:farmersdelight:tomato"
 			order: 1
 			position_locked: true
-			rotation: 15.784642255567096d
+			rotation: 7.56416947061929d
 			width: 4.9d
-			x: 21.6d
-			y: 20.2d
+			x: 23.075d
+			y: 23.9d
 		}
 		{
 			height: 4.9d
@@ -163,10 +163,10 @@
 			image: "item:minecraft:golden_hoe"
 			order: 1
 			position_locked: true
-			rotation: -8.92651750664147d
+			rotation: 11.02401349267058d
 			width: 4.9d
-			x: -3.6d
-			y: 25.8d
+			x: 23.075d
+			y: 30.2d
 		}
 		{
 			height: 4.9d
@@ -174,10 +174,10 @@
 			image: "item:farm_and_charm:strawberry"
 			order: 1
 			position_locked: true
-			rotation: 15.55254695803981d
+			rotation: 12.930151169775513d
 			width: 4.9d
-			x: 21.6d
-			y: 13.9d
+			x: -3.525d
+			y: 30.9d
 		}
 		{
 			height: 4.9d
@@ -185,10 +185,10 @@
 			image: "item:minecraft:carrot"
 			order: 1
 			position_locked: true
-			rotation: 9.859452002027147d
+			rotation: 8.114480955809807d
 			width: 4.9d
-			x: -3.6d
-			y: 12.5d
+			x: 23.075d
+			y: 17.6d
 		}
 		{
 			height: 4.9d
@@ -196,10 +196,10 @@
 			image: "item:farmersdelight:skillet"
 			order: 1
 			position_locked: true
-			rotation: -10.907600989657677d
+			rotation: 6.437767222250622d
 			width: 4.9d
-			x: 21.6d
-			y: 26.5d
+			x: -3.525d
+			y: 17.6d
 		}
 		{
 			height: 0.1167d
@@ -209,7 +209,7 @@
 			position_locked: true
 			rotation: 0.0d
 			width: 0.1167d
-			x: 9.1d
+			x: 9.875d
 			y: 7.0d
 		}
 	]
@@ -219,8 +219,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3FF30AC7CC0DFC32"
-			x: 1.75d
-			y: 6.75d
+			x: 2.0d
+			y: 8.25d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -265,8 +265,8 @@
 		{
 			icon_scale: 1.2d
 			id: "56B0A1A2C330FC08"
-			x: 3.85d
-			y: 2.5d
+			x: 4.25d
+			y: 3.0d
 			dependencies: [
 				"3FF30AC7CC0DFC32"
 			]
@@ -313,8 +313,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1D685821591D060F"
-			x: 3.85d
-			y: 6.75d
+			x: 4.25d
+			y: 8.25d
 			dependencies: [
 				"3FF30AC7CC0DFC32"
 			]
@@ -362,8 +362,8 @@
 		{
 			icon_scale: 1.2d
 			id: "529224F6F5C5F6DE"
-			x: 5.95d
-			y: 4.2d
+			x: 6.5d
+			y: 5.1d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -410,8 +410,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7D294ED6C024F86C"
-			x: 8.05d
-			y: 4.2d
+			x: 8.75d
+			y: 5.1d
 			dependencies: [
 				"529224F6F5C5F6DE"
 			]
@@ -458,8 +458,8 @@
 		{
 			icon_scale: 1.2d
 			id: "53EC96399B3E535A"
-			x: 5.95d
-			y: 5.9d
+			x: 6.5d
+			y: 7.2d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -505,8 +505,8 @@
 		{
 			icon_scale: 1.2d
 			id: "572080D17D64D380"
-			x: 5.95d
-			y: 7.6d
+			x: 6.5d
+			y: 9.3d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -551,8 +551,8 @@
 		{
 			icon_scale: 1.2d
 			id: "543F470A56A5463B"
-			x: 5.95d
-			y: 9.3d
+			x: 6.5d
+			y: 11.4d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -598,8 +598,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5394B5321425BB77"
-			x: 8.05d
-			y: 9.3d
+			x: 8.75d
+			y: 11.4d
 			dependencies: [
 				"543F470A56A5463B"
 				"3D5F3F06CE3C7B34"
@@ -645,8 +645,8 @@
 		{
 			icon_scale: 1.2d
 			id: "15BF5F7A6788FB53"
-			x: 3.85d
-			y: 11.0d
+			x: 4.25d
+			y: 13.5d
 			dependencies: [
 				"3FF30AC7CC0DFC32"
 			]
@@ -692,8 +692,8 @@
 		{
 			icon_scale: 1.2d
 			id: "563A8345A916B15A"
-			x: 5.95d
-			y: 11.0d
+			x: 6.5d
+			y: 13.5d
 			dependencies: [
 				"15BF5F7A6788FB53"
 			]
@@ -739,8 +739,8 @@
 		{
 			icon_scale: 1.2d
 			id: "73DF403688200866"
-			x: 10.15d
-			y: 9.3d
+			x: 11.0d
+			y: 11.4d
 			dependencies: [
 				"5394B5321425BB77"
 			]
@@ -777,8 +777,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7422BFFD1E1E80BD"
-			x: 1.75d
-			y: 21.637500000000003d
+			x: 2.0d
+			y: 27.5875d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -823,8 +823,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5EF2097280C196CA"
-			x: 3.85d
-			y: 21.637500000000003d
+			x: 4.25d
+			y: 27.5875d
 			dependencies: [
 				"7422BFFD1E1E80BD"
 			]
@@ -871,8 +871,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3854E4AF8A4EADA6"
-			x: 5.95d
-			y: 18.875d
+			x: 6.5d
+			y: 24.175d
 			dependencies: [
 				"5EF2097280C196CA"
 			]
@@ -919,8 +919,8 @@
 		{
 			icon_scale: 1.2d
 			id: "14E911A380E4792A"
-			x: 8.05d
-			y: 16.75d
+			x: 8.75d
+			y: 21.55d
 			dependencies: [
 				"3854E4AF8A4EADA6"
 			]
@@ -967,8 +967,8 @@
 		{
 			icon_scale: 1.2d
 			id: "72EE174AB1179074"
-			x: 10.15d
-			y: 15.9d
+			x: 11.0d
+			y: 20.5d
 			dependencies: [
 				"14E911A380E4792A"
 			]
@@ -1014,8 +1014,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1B73C94A97BB14FB"
-			x: 12.25d
-			y: 15.9d
+			x: 13.25d
+			y: 20.5d
 			dependencies: [
 				"72EE174AB1179074"
 			]
@@ -1061,8 +1061,8 @@
 		{
 			icon_scale: 1.2d
 			id: "353AB8C0CCA0FE99"
-			x: 10.15d
-			y: 17.6d
+			x: 11.0d
+			y: 22.6d
 			dependencies: [
 				"14E911A380E4792A"
 			]
@@ -1109,8 +1109,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1776B275B52BEC64"
-			x: 8.05d
-			y: 19.3d
+			x: 8.75d
+			y: 24.7d
 			dependencies: [
 				"3854E4AF8A4EADA6"
 			]
@@ -1156,8 +1156,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7EF3FDCD12140A37"
-			x: 10.15d
-			y: 19.3d
+			x: 11.0d
+			y: 24.7d
 			dependencies: [
 				"1776B275B52BEC64"
 			]
@@ -1203,8 +1203,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7F15C532CABEF3BB"
-			x: 8.05d
-			y: 21.0d
+			x: 8.75d
+			y: 26.8d
 			dependencies: [
 				"3854E4AF8A4EADA6"
 			]
@@ -1250,8 +1250,8 @@
 		{
 			icon_scale: 1.2d
 			id: "37A81E3BC4E59E73"
-			x: 5.95d
-			y: 22.700000000000003d
+			x: 6.5d
+			y: 28.9d
 			dependencies: [
 				"5EF2097280C196CA"
 			]
@@ -1297,8 +1297,8 @@
 		{
 			icon_scale: 1.2d
 			id: "132A53616B6683E3"
-			x: 5.95d
-			y: 24.4d
+			x: 6.5d
+			y: 31.0d
 			dependencies: [
 				"5EF2097280C196CA"
 			]
@@ -1344,8 +1344,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1636F6A2E49102FC"
-			x: 10.15d
-			y: 33.55d
+			x: 11.0d
+			y: 43.25d
 			icon: {
 				count: 1
 				id: "ubesdelight:ube_cake"
@@ -1384,8 +1384,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7D95EE69BBA3305F"
-			x: 12.25d
-			y: 29.3d
+			x: 13.25d
+			y: 38.0d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1432,8 +1432,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5D2E5B818B996AC2"
-			x: 14.350000000000001d
-			y: 29.3d
+			x: 15.5d
+			y: 38.0d
 			dependencies: [
 				"7D95EE69BBA3305F"
 			]
@@ -1479,8 +1479,8 @@
 		{
 			icon_scale: 1.2d
 			id: "191CC563F4DCE619"
-			x: 16.450000000000003d
-			y: 29.3d
+			x: 17.75d
+			y: 38.0d
 			dependencies: [
 				"5D2E5B818B996AC2"
 			]
@@ -1526,8 +1526,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5C5BB3EF6333AF43"
-			x: 12.25d
-			y: 31.0d
+			x: 13.25d
+			y: 40.1d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1573,8 +1573,8 @@
 		{
 			icon_scale: 1.2d
 			id: "574FC6CFC14B7555"
-			x: 14.350000000000001d
-			y: 31.0d
+			x: 15.5d
+			y: 40.1d
 			dependencies: [
 				"5C5BB3EF6333AF43"
 			]
@@ -1620,8 +1620,8 @@
 		{
 			icon_scale: 1.2d
 			id: "30825D4E5CFE343A"
-			x: 16.450000000000003d
-			y: 31.0d
+			x: 17.75d
+			y: 40.1d
 			dependencies: [
 				"574FC6CFC14B7555"
 			]
@@ -1667,8 +1667,8 @@
 		{
 			icon_scale: 1.2d
 			id: "78E6D32C765DBED1"
-			x: 12.25d
-			y: 32.7d
+			x: 13.25d
+			y: 42.2d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1714,8 +1714,8 @@
 		{
 			icon_scale: 1.2d
 			id: "16B4DB51D0F96922"
-			x: 12.25d
-			y: 34.4d
+			x: 13.25d
+			y: 44.3d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1761,8 +1761,8 @@
 		{
 			icon_scale: 1.2d
 			id: "54A6B2B9B7F5B5D1"
-			x: 12.25d
-			y: 36.1d
+			x: 13.25d
+			y: 46.4d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1809,8 +1809,8 @@
 		{
 			icon_scale: 1.2d
 			id: "50E50B55BF006179"
-			x: 14.350000000000001d
-			y: 36.1d
+			x: 15.5d
+			y: 46.4d
 			dependencies: [
 				"54A6B2B9B7F5B5D1"
 			]
@@ -1858,8 +1858,8 @@
 		{
 			icon_scale: 1.2d
 			id: "79DCFB9E9075211A"
-			x: 12.25d
-			y: 37.8d
+			x: 13.25d
+			y: 48.5d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1905,8 +1905,8 @@
 		{
 			icon_scale: 1.2d
 			id: "16C6354486149B71"
-			x: 14.350000000000001d
-			y: 37.8d
+			x: 15.5d
+			y: 48.5d
 			dependencies: [
 				"79DCFB9E9075211A"
 			]

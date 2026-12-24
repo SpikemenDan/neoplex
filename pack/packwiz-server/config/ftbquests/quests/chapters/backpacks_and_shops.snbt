@@ -11,15 +11,15 @@
 	id: "16975F53E3CEC719"
 	images: [
 		{
-			height: 12.95d
+			height: 19.6d
 			id: "700BBEFBC9D85E03"
 			image: "neoplexnames:textures/quests/backpacks_and_shops_0.png"
 			order: 2
 			position_locked: true
 			rotation: -1.6d
-			width: 14.0d
-			x: 6.0d
-			y: 5.55d
+			width: 13.5333d
+			x: 5.8d
+			y: 8.4d
 		}
 		{
 			height: 0.875d
@@ -29,8 +29,8 @@
 			position_locked: true
 			rotation: -1.6d
 			width: 4.2d
-			x: 2.7714d
-			y: 0.9884d
+			x: 2.6917d
+			y: 0.9839d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -38,15 +38,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 6.8833d
+			height: 10.2667d
 			id: "10918ADDDA04B3FB"
 			image: "neoplexnames:textures/quests/backpacks_and_shops_1.png"
 			order: 2
 			position_locked: true
 			rotation: 1.8d
-			width: 14.0d
-			x: 19.9d
-			y: 2.95d
+			width: 13.5333d
+			x: 19.8d
+			y: 4.4d
 		}
 		{
 			height: 0.875d
@@ -56,8 +56,8 @@
 			position_locked: true
 			rotation: 1.8d
 			width: 5.1333d
-			x: 17.2657d
-			y: 0.8162d
+			x: 17.4112d
+			y: 0.8232d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -65,15 +65,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 28.1167d
+			height: 35.9333d
 			id: "58CADE7BD1C10E54"
 			image: "neoplexnames:textures/quests/backpacks_and_shops_2.png"
 			order: 0
 			position_locked: true
 			rotation: 0.0d
-			width: 45.3833d
-			x: 12.95d
-			y: 5.55d
+			width: 46.2d
+			x: 12.8d
+			y: 8.4d
 		}
 		{
 			height: 4.9d
@@ -81,10 +81,10 @@
 			image: "item:numismatics:sun"
 			order: 1
 			position_locked: true
-			rotation: 10.591995764840188d
+			rotation: 13.35600669201589d
 			width: 4.9d
-			x: 16.0d
-			y: 10.4d
+			x: 14.8d
+			y: 12.0d
 		}
 		{
 			height: 4.9d
@@ -92,10 +92,10 @@
 			image: "item:numismatics:cog"
 			order: 1
 			position_locked: true
-			rotation: -10.649126501194623d
+			rotation: -9.007234694674993d
 			width: 4.9d
-			x: 13.9d
-			y: -2.9d
+			x: 19.7d
+			y: 12.0d
 		}
 		{
 			height: 4.9d
@@ -103,10 +103,10 @@
 			image: "item:minecraft:emerald"
 			order: 1
 			position_locked: true
-			rotation: -6.223362353323631d
+			rotation: -7.470929979012955d
 			width: 4.9d
-			x: 9.7d
-			y: 14.6d
+			x: 16.9d
+			y: 17.6d
 		}
 		{
 			height: 4.9d
@@ -114,10 +114,10 @@
 			image: "item:minecraft:bundle"
 			order: 1
 			position_locked: true
-			rotation: 7.520333799713986d
+			rotation: -13.56633862833155d
 			width: 4.9d
-			x: 22.3d
-			y: 9.0d
+			x: 12.0d
+			y: -3.4d
 		}
 		{
 			height: 0.1167d
@@ -127,7 +127,7 @@
 			position_locked: true
 			rotation: 0.0d
 			width: 0.1167d
-			x: 12.95d
+			x: 12.8d
 			y: 7.0d
 		}
 	]
@@ -167,8 +167,8 @@
 				}
 			]
 			shape: "none"
-			x: 1.3806d
-			y: 3.128d
+			x: 1.6675d
+			y: 3.7136d
 		}
 		{
 			icon_scale: 1.3d
@@ -203,8 +203,8 @@
 				}
 			]
 			shape: "none"
-			x: 2.6801d
-			y: 3.0917d
+			x: 3.2669d
+			y: 3.6689d
 		}
 		{
 			icon_scale: 1.3d
@@ -239,8 +239,8 @@
 				}
 			]
 			shape: "none"
-			x: 3.9796d
-			y: 3.0554d
+			x: 4.8663d
+			y: 3.6242d
 		}
 		{
 			icon_scale: 1.3d
@@ -275,8 +275,8 @@
 				}
 			]
 			shape: "none"
-			x: 5.2791d
-			y: 3.0191d
+			x: 6.4657d
+			y: 3.5795d
 		}
 		{
 			icon_scale: 1.3d
@@ -311,8 +311,8 @@
 				}
 			]
 			shape: "none"
-			x: 6.5785d
-			y: 2.9828d
+			x: 8.065d
+			y: 3.5349d
 		}
 		{
 			icon_scale: 1.3d
@@ -347,8 +347,8 @@
 				}
 			]
 			shape: "none"
-			x: 7.878d
-			y: 2.9465d
+			x: 9.6644d
+			y: 3.4902d
 		}
 		{
 			icon_scale: 1.3d
@@ -383,8 +383,8 @@
 				}
 			]
 			shape: "none"
-			x: 9.1775d
-			y: 2.9102d
+			x: 1.7122d
+			y: 5.3129d
 		}
 		{
 			icon_scale: 1.3d
@@ -419,8 +419,8 @@
 				}
 			]
 			shape: "none"
-			x: 10.477d
-			y: 2.874d
+			x: 3.3116d
+			y: 5.2683d
 		}
 		{
 			icon_scale: 1.3d
@@ -455,8 +455,8 @@
 				}
 			]
 			shape: "none"
-			x: 1.4169d
-			y: 4.4275d
+			x: 4.911d
+			y: 5.2236d
 		}
 		{
 			icon_scale: 1.3d
@@ -491,8 +491,8 @@
 				}
 			]
 			shape: "none"
-			x: 2.7164d
-			y: 4.3912d
+			x: 6.5103d
+			y: 5.1789d
 		}
 		{
 			icon_scale: 1.3d
@@ -527,8 +527,8 @@
 				}
 			]
 			shape: "none"
-			x: 4.0159d
-			y: 4.3549d
+			x: 8.1097d
+			y: 5.1342d
 		}
 		{
 			icon_scale: 1.3d
@@ -563,8 +563,8 @@
 				}
 			]
 			shape: "none"
-			x: 5.3154d
-			y: 4.3186d
+			x: 9.7091d
+			y: 5.0896d
 		}
 		{
 			icon_scale: 1.3d
@@ -599,8 +599,8 @@
 				}
 			]
 			shape: "none"
-			x: 6.6148d
-			y: 4.2823d
+			x: 1.7569d
+			y: 6.9123d
 		}
 		{
 			icon_scale: 1.3d
@@ -635,8 +635,8 @@
 				}
 			]
 			shape: "none"
-			x: 7.9143d
-			y: 4.246d
+			x: 3.3563d
+			y: 6.8676d
 		}
 		{
 			icon_scale: 1.3d
@@ -671,8 +671,8 @@
 				}
 			]
 			shape: "none"
-			x: 9.2138d
-			y: 4.2097d
+			x: 4.9556d
+			y: 6.823d
 		}
 		{
 			icon_scale: 1.3d
@@ -707,8 +707,8 @@
 				}
 			]
 			shape: "none"
-			x: 10.5133d
-			y: 4.1734d
+			x: 6.555d
+			y: 6.7783d
 		}
 		{
 			icon_scale: 1.3d
@@ -743,8 +743,8 @@
 				}
 			]
 			shape: "none"
-			x: 1.4532d
-			y: 5.727d
+			x: 8.1544d
+			y: 6.7336d
 		}
 		{
 			icon_scale: 1.3d
@@ -779,8 +779,8 @@
 				}
 			]
 			shape: "none"
-			x: 2.7527d
-			y: 5.6907d
+			x: 9.7538d
+			y: 6.6889d
 		}
 		{
 			icon_scale: 1.3d
@@ -815,8 +815,8 @@
 				}
 			]
 			shape: "none"
-			x: 4.0522d
-			y: 5.6544d
+			x: 1.8016d
+			y: 8.5117d
 		}
 		{
 			icon_scale: 1.3d
@@ -851,8 +851,8 @@
 				}
 			]
 			shape: "none"
-			x: 5.3516d
-			y: 5.6181d
+			x: 3.4009d
+			y: 8.467d
 		}
 		{
 			icon_scale: 1.3d
@@ -887,8 +887,8 @@
 				}
 			]
 			shape: "none"
-			x: 6.6511d
-			y: 5.5818d
+			x: 5.0003d
+			y: 8.4223d
 		}
 		{
 			icon_scale: 1.3d
@@ -923,8 +923,8 @@
 				}
 			]
 			shape: "none"
-			x: 7.9506d
-			y: 5.5455d
+			x: 6.5997d
+			y: 8.3777d
 		}
 		{
 			icon_scale: 1.3d
@@ -959,8 +959,8 @@
 				}
 			]
 			shape: "none"
-			x: 9.2501d
-			y: 5.5092d
+			x: 8.1991d
+			y: 8.333d
 		}
 		{
 			icon_scale: 1.3d
@@ -995,8 +995,8 @@
 				}
 			]
 			shape: "none"
-			x: 10.5496d
-			y: 5.4729d
+			x: 9.7984d
+			y: 8.2883d
 		}
 		{
 			icon_scale: 1.3d
@@ -1031,8 +1031,8 @@
 				}
 			]
 			shape: "none"
-			x: 1.4895d
-			y: 7.0265d
+			x: 1.8462d
+			y: 10.1111d
 		}
 		{
 			icon_scale: 1.3d
@@ -1067,8 +1067,8 @@
 				}
 			]
 			shape: "none"
-			x: 2.789d
-			y: 6.9902d
+			x: 3.4456d
+			y: 10.0664d
 		}
 		{
 			icon_scale: 1.3d
@@ -1103,8 +1103,8 @@
 				}
 			]
 			shape: "none"
-			x: 4.0885d
-			y: 6.9539d
+			x: 5.045d
+			y: 10.0217d
 		}
 		{
 			icon_scale: 1.3d
@@ -1139,8 +1139,8 @@
 				}
 			]
 			shape: "none"
-			x: 5.3879d
-			y: 6.9176d
+			x: 6.6444d
+			y: 9.977d
 		}
 		{
 			icon_scale: 1.3d
@@ -1175,8 +1175,8 @@
 				}
 			]
 			shape: "none"
-			x: 6.6874d
-			y: 6.8813d
+			x: 8.2437d
+			y: 9.9324d
 		}
 		{
 			icon_scale: 1.3d
@@ -1211,8 +1211,8 @@
 				}
 			]
 			shape: "none"
-			x: 7.9869d
-			y: 6.845d
+			x: 9.8431d
+			y: 9.8877d
 		}
 		{
 			icon_scale: 1.3d
@@ -1247,8 +1247,8 @@
 				}
 			]
 			shape: "none"
-			x: 9.2864d
-			y: 6.8087d
+			x: 1.8909d
+			y: 11.7104d
 		}
 		{
 			icon_scale: 1.3d
@@ -1283,8 +1283,8 @@
 				}
 			]
 			shape: "none"
-			x: 10.5859d
-			y: 6.7724d
+			x: 3.4903d
+			y: 11.6658d
 		}
 		{
 			icon_scale: 1.3d
@@ -1319,8 +1319,8 @@
 				}
 			]
 			shape: "none"
-			x: 1.5258d
-			y: 8.326d
+			x: 5.0897d
+			y: 11.6211d
 		}
 		{
 			icon_scale: 1.3d
@@ -1355,8 +1355,8 @@
 				}
 			]
 			shape: "none"
-			x: 2.8253d
-			y: 8.2897d
+			x: 6.689d
+			y: 11.5764d
 		}
 		{
 			icon_scale: 1.3d
@@ -1391,8 +1391,8 @@
 				}
 			]
 			shape: "none"
-			x: 4.1248d
-			y: 8.2534d
+			x: 8.2884d
+			y: 11.5317d
 		}
 		{
 			icon_scale: 1.3d
@@ -1427,8 +1427,8 @@
 				}
 			]
 			shape: "none"
-			x: 5.4242d
-			y: 8.2171d
+			x: 9.8878d
+			y: 11.4871d
 		}
 		{
 			icon_scale: 1.3d
@@ -1463,8 +1463,8 @@
 				}
 			]
 			shape: "none"
-			x: 6.7237d
-			y: 8.1808d
+			x: 1.9356d
+			y: 13.3098d
 		}
 		{
 			icon_scale: 1.3d
@@ -1499,8 +1499,8 @@
 				}
 			]
 			shape: "none"
-			x: 8.0232d
-			y: 8.1445d
+			x: 3.535d
+			y: 13.2651d
 		}
 		{
 			icon_scale: 1.3d
@@ -1535,8 +1535,8 @@
 				}
 			]
 			shape: "none"
-			x: 9.3227d
-			y: 8.1082d
+			x: 5.1343d
+			y: 13.2205d
 		}
 		{
 			icon_scale: 1.3d
@@ -1571,8 +1571,8 @@
 				}
 			]
 			shape: "none"
-			x: 10.6222d
-			y: 8.0719d
+			x: 6.7337d
+			y: 13.1758d
 		}
 		{
 			icon_scale: 1.3d
@@ -1607,8 +1607,8 @@
 				}
 			]
 			shape: "none"
-			x: 1.5621d
-			y: 9.6255d
+			x: 8.3331d
+			y: 13.1311d
 		}
 		{
 			icon_scale: 1.3d
@@ -1643,8 +1643,8 @@
 				}
 			]
 			shape: "none"
-			x: 2.8616d
-			y: 9.5892d
+			x: 9.9325d
+			y: 13.0864d
 		}
 		{
 			icon_scale: 1.3d
@@ -1679,8 +1679,8 @@
 				}
 			]
 			shape: "none"
-			x: 4.1611d
-			y: 9.5529d
+			x: 1.9803d
+			y: 14.9092d
 		}
 		{
 			dependencies: [
@@ -1769,8 +1769,8 @@
 					type: "checkmark"
 				}
 			]
-			x: 10.2754d
-			y: 1.0289d
+			x: 9.7959d
+			y: 1.0356d
 		}
 		{
 			icon_scale: 1.3d
@@ -1805,8 +1805,8 @@
 				}
 			]
 			shape: "none"
-			x: 15.3507d
-			y: 2.8571d
+			x: 15.8271d
+			y: 3.4748d
 		}
 		{
 			icon_scale: 1.3d
@@ -1841,8 +1841,8 @@
 				}
 			]
 			shape: "none"
-			x: 16.65d
-			y: 2.8979d
+			x: 17.4263d
+			y: 3.525d
 		}
 		{
 			icon_scale: 1.3d
@@ -1877,8 +1877,8 @@
 				}
 			]
 			shape: "none"
-			x: 17.9494d
-			y: 2.9387d
+			x: 19.0255d
+			y: 3.5753d
 		}
 		{
 			icon_scale: 1.3d
@@ -1913,8 +1913,8 @@
 				}
 			]
 			shape: "none"
-			x: 19.2488d
-			y: 2.9796d
+			x: 20.6247d
+			y: 3.6255d
 		}
 		{
 			icon_scale: 1.3d
@@ -1949,8 +1949,8 @@
 				}
 			]
 			shape: "none"
-			x: 20.5481d
-			y: 3.0204d
+			x: 22.2239d
+			y: 3.6758d
 		}
 		{
 			icon_scale: 1.3d
@@ -1985,8 +1985,8 @@
 				}
 			]
 			shape: "none"
-			x: 21.8475d
-			y: 3.0612d
+			x: 23.8232d
+			y: 3.726d
 		}
 		{
 			icon_scale: 1.3d
@@ -2021,8 +2021,8 @@
 				}
 			]
 			shape: "none"
-			x: 23.1468d
-			y: 3.1021d
+			x: 15.7768d
+			y: 5.074d
 		}
 		{
 			icon_scale: 1.3d
@@ -2057,8 +2057,8 @@
 				}
 			]
 			shape: "none"
-			x: 24.4462d
-			y: 3.1429d
+			x: 17.3761d
+			y: 5.1242d
 		}
 		{
 			icon_scale: 1.3d
@@ -2093,8 +2093,8 @@
 				}
 			]
 			shape: "none"
-			x: 15.3098d
-			y: 4.1564d
+			x: 18.9753d
+			y: 5.1745d
 		}
 		{
 			icon_scale: 1.3d
@@ -2129,8 +2129,8 @@
 				}
 			]
 			shape: "none"
-			x: 16.6092d
-			y: 4.1972d
+			x: 20.5745d
+			y: 5.2247d
 		}
 		{
 			icon_scale: 1.3d
@@ -2165,8 +2165,8 @@
 				}
 			]
 			shape: "none"
-			x: 17.9086d
-			y: 4.2381d
+			x: 22.1737d
+			y: 5.275d
 		}
 		{
 			icon_scale: 1.3d
@@ -2201,8 +2201,8 @@
 				}
 			]
 			shape: "none"
-			x: 19.2079d
-			y: 4.2789d
+			x: 23.7729d
+			y: 5.3252d
 		}
 		{
 			icon_scale: 1.3d
@@ -2237,8 +2237,8 @@
 				}
 			]
 			shape: "none"
-			x: 20.5073d
-			y: 4.3198d
+			x: 15.7266d
+			y: 6.6732d
 		}
 		{
 			icon_scale: 1.3d
@@ -2273,8 +2273,8 @@
 				}
 			]
 			shape: "none"
-			x: 21.8066d
-			y: 4.3606d
+			x: 17.3258d
+			y: 6.7234d
 		}
 		{
 			dependencies: [
@@ -2334,8 +2334,8 @@
 					type: "checkmark"
 				}
 			]
-			x: 24.3544d
-			y: 1.2891d
+			x: 24.1d
+			y: 1.2835d
 		}
 	]
 }

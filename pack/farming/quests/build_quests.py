@@ -19,10 +19,10 @@ from more_collections import MORE_COLLECTIONS
 from pages import BULK, DECOR, GROUPS, ICONS as QUEST_ICONS, ONE_TREE, PATH_PAGES, SET_PAGES
 from paths import PATHS
 
-COLUMNS = 8  # items in a row
-CELL = 1.3  # space for one item in a set
-GAP = 1.9  # between panels
-MARGIN = 6.5  # background around the outermost panels
+COLUMNS = 6  # items in a row
+CELL = 1.6  # space for one item in a set
+GAP = 2.4  # between panels
+MARGIN = 7.0  # background around the outermost panels
 STRETCH = 7 / 6  # FTB Quests leaves space between quests but doesn't scale pictures to match
 ART = "neoplexnames:textures/quests/"  # the players' jar, see pack/names
 # Frame colors that suit each background, in the order they're used
@@ -366,12 +366,12 @@ def main(out, art_out):
         needs = {f"{t}/{q[0]}": [n if "/" in n else f"{t}/{n}" for n in filter(None, q[4].split("; "))]
                  for t in titles for q in chapters[t]}
         column = columns(needs)
-        w = max(max(column.values()) * 2.1 + 3.5, 9)
+        w = max(max(column.values()) * 2.25 + 4.0, 11)
         # One box for each chapter, or one big tree when the chapters are too entangled for that.
         for n, (name, box) in enumerate([(page, titles)] if page in ONE_TREE else [(t, [t]) for t in titles]):
             spots = (untangle(needs, column) if page in ONE_TREE else
                      tree([key for key in needs if key.split("/")[0] == name], needs, column))
-            h = 1.3 + 1.2 + max(y for _, y in spots.values()) * 1.7 + 1.4
+            h = 3.0 + max(y for _, y in spots.values()) * 2.1 + 1.8
             at, color = book.box(0, top, w, h), COLORS[scenery][n % len(COLORS[scenery])]
             name = name.removeprefix("Create: ")
             length = len(name) * 0.4 + 1.0
@@ -380,7 +380,7 @@ def main(out, art_out):
             slots = []
             for title, (name, what, count, level, _, text, *reward) in ((t, q) for t in box for q in chapters[t]):
                 key = f"{title}/{name}"
-                spot = 1.75 + spots[key][0] * 2.1, 2.5 + spots[key][1] * 1.7
+                spot = 2.0 + spots[key][0] * 2.25, 3.0 + spots[key][1] * 2.1
                 q = {"icon_scale": 1.2, "id": uid(key), "x": spot[0], "y": top + spot[1]}
                 if name in QUEST_ICONS:
                     q["icon"] = stack(QUEST_ICONS[name])
@@ -405,7 +405,7 @@ def main(out, art_out):
                     lang[f"quest.{q['id']}.quest_desc"] += ["", f"First finish {first}."]
                 made.append(q)
             book.add(book.draw(art.board(w, h, color, slots)), *at(w / 2, h / 2), w, h, 2)
-            top += h + 1.0
+            top += h + 2.2
         book.finish(scenery, DECOR[page].split())
         write(group, page, icon, made, book)
     if missing := chapters.keys() - page_of.keys():
@@ -416,15 +416,15 @@ def main(out, art_out):
     for group, page, icon, scenery, names in SET_PAGES:
         made, book = [], Page(page, lang)
         tops = [0.0] * min(len(names), 3 if len(names) > 4 else 2)
-        width = COLUMNS * CELL + 1.6
+        width = COLUMNS * CELL + 2.0
         for number, (title, name) in enumerate(names):
             text, trophy, goals = sets.pop(title)
             column = tops.index(min(tops))
             left, top = column * (width + GAP), tops[column]
-            h = 2.35 + -(-len(goals) // COLUMNS) * CELL + 0.95
+            h = 2.8 + -(-len(goals) // COLUMNS) * CELL + 1.2
             angle = (-1.6, 1.8, 1.3, -1.9)[number % 4]
             at, color = book.box(left, top, width, h, angle), COLORS[scenery][number % len(COLORS[scenery])]
-            cells = [(0.8 + (n % COLUMNS + 0.5) * CELL, 2.35 + (n // COLUMNS + 0.5) * CELL) for n in range(len(goals))]
+            cells = [(1.0 + (n % COLUMNS + 0.5) * CELL, 2.8 + (n // COLUMNS + 0.5) * CELL) for n in range(len(goals))]
             medal = width - 1.6, 1.15
             drawing = art.sheet(width, h, color, [(*cell, goal[2]) for cell, goal in zip(cells, goals)], medal)
             book.add(book.draw(drawing), *at(width / 2, h / 2), width, h, 2, angle)

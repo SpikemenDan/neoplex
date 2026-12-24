@@ -22,107 +22,107 @@ hash = "33ad71a16298e1469c129cccb8283684aeea493059ba7ae044aa342cfc020bea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/backpacks_and_shops.snbt"
-hash = "dacd434f937761226283e46f2358edd556e4a405f416d549c07b08560a012683"
+hash = "15190948cb4a3136537593b5b877bed0cdb43a20beff5fb9249c75d772d57dfc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bake_brew_and_dine.snbt"
-hash = "b494d4e110e055fe89ce4d360462835fee1f5d81473fa3e42c9989836e1909b1"
+hash = "b791a147f8db543070b0f4cdcdd7798910e1827f9f7bf3803ea90ccfe9e8825b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/baking_and_cheese.snbt"
-hash = "8c9ac7cf719bb1b780f370b030c6f639d397f0d145f9e50f5f922cbb6c51afc4"
+hash = "45293e9bd90739c27cf9711be9ef75a6525c30727c0641f9b041ef02ddcd820c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bricks_metal_and_color.snbt"
-hash = "330b7935aa8ff3ceab563b0c4e66a84225922c91396630667ee5775e644760e0"
+hash = "ac3f74efb418e05bf238bd64dc33b80bd18305f9e42eed06e9e26f827867d206"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/create.snbt"
-hash = "22b05ee580e5cbaca2289c6f3f67f83156737df813d5b250cdd1754897b426cd"
+hash = "0ab0bfaeb68646b32530e692cb60b00c45772e1de2bd4f43e2eb6ff74076616e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/create_add_ons.snbt"
-hash = "c37faf3fcfdd01cddab96c690aba8043beed8d916cea57aaac5cb84804e3a10f"
+hash = "3803faa5cf4aeb5f386d348ec899b4326e99852e8118eab29f770c8aee0cc634"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/create_parts.snbt"
-hash = "92465e67b7b3365c7857738a5c3c9ce9125baa95e107dcb453c2a1852dba52eb"
+hash = "07c949887db70c034ec414b9bad1b9be361c2eefd6f1f15b125d3aeee803a1d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/creatures_and_drops.snbt"
-hash = "fe62cc67e87d2c753ff0182ca87455aeab430502c0d9c4409a1fb18a83f7407d"
+hash = "69f9ce91cc5b9fa0dc6196d1f3c708085cb293c9fb510fc8307e46fea2ada26e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/crops_and_fish.snbt"
-hash = "86697e61673d23b02f2ff88a8b326b0b69864a8654c705f2ea9526d46e039a0a"
+hash = "a9931d5dacff4fc8761521c5a82cd4a9390c43cb6e1096a60e13a4ceddbdb6c1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/drinks.snbt"
-hash = "75ec064e742e0bf1c3e1b6aff1b109bac85abb136bb221748f31606bee2f247f"
+hash = "bdb7230a5d5f670f1de28c7bb63380ca0ba5172eebb337e226cbd29df7b1d85d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/farm_to_table.snbt"
-hash = "151ff635b3f9e7cf3ff4bdb9bb227f78843a4d9681dd12d20db072dc8c733c25"
+hash = "1d5ff6ad194fb7e250cae50f1e2fd1cec66c792f1fc1b3c51a67d2e2d087128a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fishing.snbt"
-hash = "b625e2e407990a224e7ce67329579ea2ae0a6da0abb26a18dde8b81a48181490"
+hash = "23b21855f1b7964e6e57881e57a7e1e41544f28db2513a808711673f36003c10"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fuel_trains_and_airships.snbt"
-hash = "767bad22328751ab01e6e29973b74bd1ab3707e4706c30576354dcbbf5606cbb"
+hash = "6d783c7ed92a50030370e392a57ffad71f3f97ffe4976b6d3f560c575ca09e01"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/furniture.snbt"
-hash = "50359e9aa7f23349d32e2bd46df9f3161288443181ed8727d25b3805d3e1ac05"
+hash = "e76a3765e2349fd161174c286004dc77c63a23ba2d9f0feaa55555c741525336"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/getting_started.snbt"
-hash = "4900325e316070b7609d7694455f09125fd360608a648845c8b7211f990aa210"
+hash = "6f87f7dbcbf41c81fcd31627466438275d54fdd373adc1c36882006f52fcbefc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/home_cooking.snbt"
-hash = "4662df433338c3f40216a93fd5c2f61418c45f946183dbccbf0fb1c296a555ee"
+hash = "bbe57fcfb2f014843832bcbb46e6835f9e7e026150622af9a1c5b0829c257b0c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/monsters_and_bosses.snbt"
-hash = "75677ac7966e1c98e311ac13f3abfd90d7801c8296f054533f4d68d10320c43e"
+hash = "ffa8f839a8b89117b99f7f473a828bcb615b2cfbc43ae1571d451d1083b717c3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/nether_and_end_food.snbt"
-hash = "14b63e9dbbf86a967ec8ef59612c3a65d4a298dda901c571248f5af1189e9173"
+hash = "9210b34f59fa3382d439dfd27f213638f39c42a551d5b031f3ee7dce41d99606"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/out_in_the_world.snbt"
-hash = "6177bfa38c3382cd82d977aeb61856a568b152215e26af390b4d8bdcdb024d7f"
+hash = "aa6541f0fef03ad8b140f76c1e73365ef370677ab17653e6d8236432d72a581e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/outfits_and_art.snbt"
-hash = "14382a7703e70bfe7933e3ae339f46963b09165292c04c2d769636ab37b8e45d"
+hash = "188c768d8ff670f543425b7cf5a4c390ed79bfecb653e83cd0096124b268a7f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ships_and_trains.snbt"
-hash = "e49a1785fc3afeeb4f866f0716edea984de5dd9c8d063d9cdd5c5ff5594c13a3"
+hash = "019c5d23181450d8b041a52638b6eb3473f4512aa013498557f4f8fcfcecb608"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/travel_and_life.snbt"
-hash = "0493e679b202085059d6bd4e773e991fbb4ce711bb8932dd76d5d1e5cd23260b"
+hash = "5262b74300939686b24a1c68f6088238ef9c0ba05a04acbfe3f4a94a10de2b27"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/treasure.snbt"
-hash = "2b79ff8976a8e3ba942cc946554d3ad2d519d828ea7cd0a6ddf44b9a0aa8742f"
+hash = "7dbfd260220b636739595e29a55c41b8bb391605a78bc6bd7a0af4606fac6adf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/weapons_and_radar.snbt"
-hash = "0d9a95c230f39f89cdef8a1fcf36d545af7bf05763e78b69f5e33bc034f42012"
+hash = "60fd551dbb5bd1032e54a4314b1e223ac5bdacdd553a0d5e6da3bde6d9b3ee06"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/weapons_and_recruits.snbt"
-hash = "9e91a83df8ca648450d6c2fd8d3896835a151982c53d3c3d01c2507841e83064"
+hash = "85a55677bb74f90cbd9286b0f185d73d81c81e9cd5285c61423a7ddb7a8bd2e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/world_kitchen.snbt"
-hash = "301354fa03d6457b8bdb736e4a214fbac83b987fba49f374622ac9aa8e80c19d"
+hash = "6e1da3642bafaa85f722bbb3b0458954d18b7df5a9e17a4604c25a7261feace9"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"

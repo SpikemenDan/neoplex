@@ -38,15 +38,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 10.5d
+			height: 12.95d
 			id: "7770B5E5F3873F6D"
 			image: "neoplexnames:textures/quests/out_in_the_world_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 4.5d
+			width: 15.1667d
+			x: 6.5d
+			y: 5.55d
 		}
 		{
 			height: 1.6917d
@@ -57,7 +57,7 @@
 			rotation: 0.0d
 			width: 5.8722d
 			x: 3.0d
-			y: 10.7d
+			y: 14.0d
 		}
 		{
 			height: 0.875d
@@ -68,7 +68,7 @@
 			rotation: 0.0d
 			width: 3.7333d
 			x: 3.0d
-			y: 10.62d
+			y: 13.92d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -76,15 +76,15 @@
 			text_v_align: "center"
 		}
 		{
-			height: 8.5167d
+			height: 10.5d
 			id: "77555A7769E9CB9A"
 			image: "neoplexnames:textures/quests/out_in_the_world_3.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 13.65d
+			width: 15.1667d
+			x: 6.5d
+			y: 17.8d
 		}
 		{
 			height: 1.6917d
@@ -95,7 +95,7 @@
 			rotation: 0.0d
 			width: 11.0056d
 			x: 5.2d
-			y: 19.0d
+			y: 25.2d
 		}
 		{
 			height: 0.875d
@@ -106,7 +106,7 @@
 			rotation: 0.0d
 			width: 8.8667d
 			x: 5.2d
-			y: 18.92d
+			y: 25.12d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -114,26 +114,26 @@
 			text_v_align: "center"
 		}
 		{
-			height: 10.5d
+			height: 12.95d
 			id: "7A6008212453B3E6"
 			image: "neoplexnames:textures/quests/out_in_the_world_5.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 22.8d
+			width: 15.1667d
+			x: 6.5d
+			y: 30.05d
 		}
 		{
-			height: 47.0167d
+			height: 57.8667d
 			id: "711741CDC2C39DD3"
 			image: "neoplexnames:textures/quests/out_in_the_world_6.png"
 			order: 0
 			position_locked: true
 			rotation: 0.0d
 			width: 39.6667d
-			x: 5.95d
-			y: 13.65d
+			x: 6.5d
+			y: 17.8d
 		}
 		{
 			height: 4.9d
@@ -141,10 +141,10 @@
 			image: "item:minecraft:spyglass"
 			order: 1
 			position_locked: true
-			rotation: 9.860718025724191d
+			rotation: 14.89720551516843d
 			width: 4.9d
-			x: -3.25d
-			y: 13.2d
+			x: -3.4d
+			y: 16.9d
 		}
 		{
 			height: 4.9d
@@ -152,10 +152,10 @@
 			image: "item:minecraft:ender_eye"
 			order: 1
 			position_locked: true
-			rotation: 11.762717861351039d
+			rotation: -6.1207126150699d
 			width: 4.9d
-			x: 14.95d
-			y: 13.2d
+			x: 16.2d
+			y: 17.6d
 		}
 		{
 			height: 4.9d
@@ -163,10 +163,10 @@
 			image: "item:minecraft:filled_map"
 			order: 1
 			position_locked: true
-			rotation: -14.499755234565491d
+			rotation: 6.519636331121591d
 			width: 4.9d
-			x: 15.65d
-			y: 20.2d
+			x: -2.7d
+			y: 22.5d
 		}
 		{
 			height: 4.9d
@@ -174,10 +174,10 @@
 			image: "item:naturalist:butterfly"
 			order: 1
 			position_locked: true
-			rotation: -15.190629144162678d
+			rotation: -8.352140402554443d
 			width: 4.9d
-			x: -1.85d
-			y: 17.4d
+			x: 15.5d
+			y: 12.0d
 		}
 		{
 			height: 4.9d
@@ -185,10 +185,10 @@
 			image: "item:minecraft:music_disc_cat"
 			order: 1
 			position_locked: true
-			rotation: 13.593916267279653d
+			rotation: -15.913535075688056d
 			width: 4.9d
-			x: -1.85d
-			y: 9.0d
+			x: 16.9d
+			y: 23.9d
 		}
 		{
 			height: 0.1167d
@@ -198,7 +198,7 @@
 			position_locked: true
 			rotation: 0.0d
 			width: 0.1167d
-			x: 5.95d
+			x: 6.5d
 			y: 7.0d
 		}
 	]
@@ -208,8 +208,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7501F4CD231B8615"
-			x: 1.75d
-			y: 5.475d
+			x: 2.0d
+			y: 6.675000000000001d
 			icon: {
 				count: 1
 				id: "minecraft:bell"
@@ -255,8 +255,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7F18D3E5DA974D0D"
-			x: 3.85d
-			y: 3.35d
+			x: 4.25d
+			y: 4.05d
 			icon: {
 				count: 1
 				id: "minecraft:rail"
@@ -304,8 +304,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5C5E7CCA25D8DB4E"
-			x: 5.95d
-			y: 2.5d
+			x: 6.5d
+			y: 3.0d
 			icon: {
 				count: 1
 				id: "minecraft:zombie_head"
@@ -352,8 +352,8 @@
 		{
 			icon_scale: 1.2d
 			id: "54DB00AEB7E26980"
-			x: 3.85d
-			y: 5.9d
+			x: 4.25d
+			y: 7.2d
 			icon: {
 				count: 1
 				id: "minecraft:chiseled_sandstone"
@@ -400,8 +400,8 @@
 		{
 			icon_scale: 1.2d
 			id: "58E3BE01F0D871B3"
-			x: 5.95d
-			y: 5.9d
+			x: 6.5d
+			y: 7.2d
 			icon: {
 				count: 1
 				id: "minecraft:mossy_cobblestone"
@@ -448,8 +448,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1D6F6B6BCCBEE3C7"
-			x: 3.85d
-			y: 7.6d
+			x: 4.25d
+			y: 9.3d
 			icon: {
 				count: 1
 				id: "minecraft:prismarine_bricks"
@@ -498,8 +498,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7259E5B5B7EB0B83"
-			x: 5.95d
-			y: 4.2d
+			x: 6.5d
+			y: 5.1d
 			icon: {
 				count: 1
 				id: "minecraft:netherrack"
@@ -546,8 +546,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3708469E12D42319"
-			x: 8.05d
-			y: 4.2d
+			x: 8.75d
+			y: 5.1d
 			icon: {
 				count: 1
 				id: "minecraft:nether_bricks"
@@ -594,8 +594,8 @@
 		{
 			icon_scale: 1.2d
 			id: "508D56994BE4D6B6"
-			x: 10.15d
-			y: 4.2d
+			x: 11.0d
+			y: 5.1d
 			icon: {
 				count: 1
 				id: "minecraft:end_stone"
@@ -644,8 +644,8 @@
 		{
 			icon_scale: 1.2d
 			id: "59FC90D8EF366FEF"
-			x: 1.75d
-			y: 12.5d
+			x: 2.0d
+			y: 16.3d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -690,8 +690,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3225D019C5791BB1"
-			x: 3.85d
-			y: 12.5d
+			x: 4.25d
+			y: 16.3d
 			dependencies: [
 				"59FC90D8EF366FEF"
 			]
@@ -737,8 +737,8 @@
 		{
 			icon_scale: 1.2d
 			id: "35897B0A55C56F29"
-			x: 1.75d
-			y: 14.2d
+			x: 2.0d
+			y: 18.4d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -783,8 +783,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5C98E24CCCBA86A7"
-			x: 1.75d
-			y: 15.9d
+			x: 2.0d
+			y: 20.5d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -829,8 +829,8 @@
 		{
 			icon_scale: 1.2d
 			id: "139A73E06F6EC4DB"
-			x: 1.75d
-			y: 21.650000000000002d
+			x: 2.0d
+			y: 28.55d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -875,8 +875,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1202D9E5885E7FB2"
-			x: 3.85d
-			y: 20.8d
+			x: 4.25d
+			y: 27.5d
 			dependencies: [
 				"139A73E06F6EC4DB"
 			]
@@ -922,8 +922,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1CDD2661F5BA982E"
-			x: 3.85d
-			y: 22.5d
+			x: 4.25d
+			y: 29.6d
 			dependencies: [
 				"139A73E06F6EC4DB"
 			]
@@ -969,8 +969,8 @@
 		{
 			icon_scale: 1.2d
 			id: "71E20ABB26C21FD2"
-			x: 1.75d
-			y: 24.200000000000003d
+			x: 2.0d
+			y: 31.7d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -1015,8 +1015,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7B354480148B5A8D"
-			x: 3.85d
-			y: 24.200000000000003d
+			x: 4.25d
+			y: 31.7d
 			dependencies: [
 				"71E20ABB26C21FD2"
 			]
@@ -1062,8 +1062,8 @@
 		{
 			icon_scale: 1.2d
 			id: "768D43EEC3BE829A"
-			x: 1.75d
-			y: 25.9d
+			x: 2.0d
+			y: 33.8d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -1107,8 +1107,8 @@
 		{
 			icon_scale: 1.2d
 			id: "7F08E19C951C0D2C"
-			x: 3.85d
-			y: 25.9d
+			x: 4.25d
+			y: 33.8d
 			dependencies: [
 				"768D43EEC3BE829A"
 				"38CA28EF52389C83"

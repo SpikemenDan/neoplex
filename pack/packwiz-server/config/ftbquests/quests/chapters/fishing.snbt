@@ -38,26 +38,26 @@
 			text_v_align: "center"
 		}
 		{
-			height: 10.5d
+			height: 12.95d
 			id: "3849A3BBEDF0FEE6"
 			image: "neoplexnames:textures/quests/fishing_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 13.8833d
-			x: 5.95d
-			y: 4.5d
+			width: 15.1667d
+			x: 6.5d
+			y: 5.55d
 		}
 		{
-			height: 25.6667d
+			height: 29.2833d
 			id: "7798B359EEC44C24"
 			image: "neoplexnames:textures/quests/fishing_2.png"
 			order: 0
 			position_locked: true
 			rotation: 0.0d
 			width: 39.6667d
-			x: 5.95d
-			y: 4.5d
+			x: 6.5d
+			y: 5.55d
 		}
 		{
 			height: 4.9d
@@ -65,10 +65,10 @@
 			image: "item:aquaculture:tuna"
 			order: 1
 			position_locked: true
-			rotation: 10.203163601194644d
+			rotation: 6.244730700746965d
 			width: 4.9d
-			x: 6.55d
-			y: -2.9d
+			x: 7.1d
+			y: 14.1d
 		}
 		{
 			height: 4.9d
@@ -76,10 +76,10 @@
 			image: "item:minecraft:tropical_fish"
 			order: 1
 			position_locked: true
-			rotation: 6.609549776312971d
+			rotation: 15.566618745344407d
 			width: 4.9d
-			x: 7.25d
-			y: 12.5d
+			x: 3.6d
+			y: -3.4d
 		}
 		{
 			height: 4.9d
@@ -87,10 +87,10 @@
 			image: "item:minecraft:pufferfish"
 			order: 1
 			position_locked: true
-			rotation: 7.737263827732868d
+			rotation: 9.612374681091476d
 			width: 4.9d
-			x: -3.25d
-			y: 2.7d
+			x: -3.4d
+			y: 5.0d
 		}
 		{
 			height: 4.9d
@@ -98,10 +98,10 @@
 			image: "item:minecraft:nautilus_shell"
 			order: 1
 			position_locked: true
-			rotation: 14.69412629455875d
+			rotation: -10.518915155005232d
 			width: 4.9d
-			x: 15.65d
-			y: 4.1d
+			x: 16.2d
+			y: 5.7d
 		}
 		{
 			height: 0.1167d
@@ -111,7 +111,7 @@
 			position_locked: true
 			rotation: 0.0d
 			width: 0.1167d
-			x: 5.95d
+			x: 6.5d
 			y: 7.0d
 		}
 	]
@@ -121,8 +121,8 @@
 		{
 			icon_scale: 1.2d
 			id: "5C2FE99A9B2556F7"
-			x: 1.75d
-			y: 5.05d
+			x: 2.0d
+			y: 6.15d
 			shape: "hexagon"
 			size: 1.8d
 			rewards: [
@@ -166,8 +166,8 @@
 		{
 			icon_scale: 1.2d
 			id: "70275F37622B0957"
-			x: 3.85d
-			y: 2.5d
+			x: 4.25d
+			y: 3.0d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -214,8 +214,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1B4A554EDFDD7D44"
-			x: 5.95d
-			y: 2.5d
+			x: 6.5d
+			y: 3.0d
 			dependencies: [
 				"70275F37622B0957"
 			]
@@ -261,8 +261,8 @@
 		{
 			icon_scale: 1.2d
 			id: "355189B0FDCC314A"
-			x: 3.85d
-			y: 4.2d
+			x: 4.25d
+			y: 5.1d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 				"7422BFFD1E1E80BD"
@@ -309,8 +309,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1D0BA659B6794CE4"
-			x: 5.95d
-			y: 4.2d
+			x: 6.5d
+			y: 5.1d
 			dependencies: [
 				"355189B0FDCC314A"
 				"353AB8C0CCA0FE99"
@@ -357,8 +357,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1BFEB222EF44CD17"
-			x: 3.85d
-			y: 5.9d
+			x: 4.25d
+			y: 7.2d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -404,8 +404,8 @@
 		{
 			icon_scale: 1.2d
 			id: "528369F3B60AB97F"
-			x: 3.85d
-			y: 7.6d
+			x: 4.25d
+			y: 9.3d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -450,8 +450,8 @@
 		{
 			icon_scale: 1.2d
 			id: "3EE0EF8C5ACB6A75"
-			x: 5.95d
-			y: 7.6d
+			x: 6.5d
+			y: 9.3d
 			dependencies: [
 				"528369F3B60AB97F"
 			]
@@ -496,8 +496,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1BB6EDB1483688A3"
-			x: 8.05d
-			y: 7.6d
+			x: 8.75d
+			y: 9.3d
 			dependencies: [
 				"3EE0EF8C5ACB6A75"
 			]
@@ -542,8 +542,8 @@
 		{
 			icon_scale: 1.2d
 			id: "1FD67DB76B240FC7"
-			x: 10.15d
-			y: 7.6d
+			x: 11.0d
+			y: 9.3d
 			dependencies: [
 				"1BB6EDB1483688A3"
 			]
