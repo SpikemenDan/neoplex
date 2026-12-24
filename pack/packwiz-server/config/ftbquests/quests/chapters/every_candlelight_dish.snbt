@@ -8,7 +8,7 @@
 		id: "candlelight:lasagne"
 	}
 	id: "184DDF2F7C155B06"
-	order_index: 21
+	order_index: 23
 	quest_links: []
 	quests: [
 		{
@@ -122,28 +122,6 @@
 			y: 3.0d
 		}
 		{
-			id: "168277525E6038BF"
-			rewards: [
-				{
-					id: "5473A37A7DA0346C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7093512CC492872D"
-					item: {
-						count: 1
-						id: "candlelight:pasta_with_bolognese"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
 			id: "163458130717BE17"
 			rewards: [
 				{
@@ -162,7 +140,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 3.0d
 		}
 		{
@@ -184,7 +162,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 3.0d
 		}
 		{
@@ -206,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "76B2CA4C39C6381E"
@@ -228,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -250,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -272,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -294,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -316,29 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 4.5d
-		}
-		{
-			id: "7D112473D714B453"
-			rewards: [
-				{
-					id: "57C2F6F92C73D9E8"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "531EE21937AC7D14"
-					item: {
-						count: 1
-						id: "candlelight:lasagne"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -360,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -382,8 +338,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 9.0d
+			y: 4.5d
 		}
 		{
 			id: "5D230498A518DBBF"
@@ -404,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "1F7E0AB2E69AAAB2"
@@ -426,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -448,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -470,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -492,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -514,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -536,7 +492,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 6.0d
 		}
 		{
@@ -558,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "19948B6EFD92040F"
@@ -580,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "7CD8914BCA0B79FB"
@@ -602,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -624,6 +580,50 @@
 					type: "item"
 				}
 			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "168277525E6038BF"
+			rewards: [
+				{
+					id: "5473A37A7DA0346C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7093512CC492872D"
+					item: {
+						count: 1
+						id: "candlelight:pasta_with_bolognese"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "7D112473D714B453"
+			rewards: [
+				{
+					id: "57C2F6F92C73D9E8"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "531EE21937AC7D14"
+					item: {
+						count: 1
+						id: "candlelight:lasagne"
+					}
+					type: "item"
+				}
+			]
 			x: 4.5d
 			y: 7.5d
 		}
@@ -634,7 +634,6 @@
 				"3D98478EC016B88C"
 				"332F5CACDA4B4C82"
 				"31AA0EFD20F3DBAA"
-				"168277525E6038BF"
 				"163458130717BE17"
 				"11D1692F35C3CF84"
 				"58A1F8907284DAC1"
@@ -643,7 +642,6 @@
 				"50BB7DB7464F7A93"
 				"32DF2E1DF2B1E6B7"
 				"579690BD517CD7F1"
-				"7D112473D714B453"
 				"194D674FD5E2BFDE"
 				"16ACFDED73A9039C"
 				"5D230498A518DBBF"
@@ -657,6 +655,8 @@
 				"19948B6EFD92040F"
 				"7CD8914BCA0B79FB"
 				"50B9CC5FB0F41D32"
+				"168277525E6038BF"
+				"7D112473D714B453"
 			]
 			hide_dependency_lines: true
 			icon: {

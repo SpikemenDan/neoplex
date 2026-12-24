@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the FTB Quests files from chapters.py.
+"""Writes the FTB Quests files from paths.py, the collections and milestones.py.
 
     python3 build_quests.py <output folder, normally config/ftbquests/quests>
 """
@@ -8,11 +8,17 @@ import json
 import sys
 from pathlib import Path
 
-from chapters import CHAPTERS, COLLECTIONS, GROUPS
+from food_collections import COLLECTIONS, GROUPS
 from milestones import MILESTONES
 from more_collections import MORE_COLLECTIONS
+from paths import PATHS
 
 COLUMNS = 8
+LEVELS = {1: "Easy", 2: "Medium", 3: "Hard", 4: "Very hard", 5: "Legendary"}
+XP = {1: 10, 2: 25, 3: 60, 4: 150, 5: 400}
+# difficulty.py writes this file
+DIFFICULTY = {tuple(line.split("\t")[:2]): int(line.split("\t")[2])
+              for line in Path(__file__).with_name("difficulty.tsv").read_text(encoding="utf-8").splitlines()}
 
 
 def uid(*parts):
@@ -81,7 +87,43 @@ def xp_reward(key, xp):
     return {"id": uid(key, "xp"), "type": "xp", "xp": xp}
 
 
+def tree(title, quests):
+    """Where each quest goes: its column is how many quests lead to it here, and every branch gets its own rows."""
+    parents = {q[0]: [n for n in q[4].split("; ") if n and "/" not in n] for q in quests}
+    children = {name: [n for n, p in parents.items() if p[:1] == [name]] for name in parents}
+    spots, row = {}, 0
+
+    def column(name):
+        return max((column(p) + 1 for p in parents[name]), default=0)
+
+    def place(name):
+        nonlocal row
+        rows = [place(c) for c in children[name]]
+        if not rows:
+            rows = [row]
+            row += 1
+        spots[name] = (column(name), (rows[0] + rows[-1]) / 2)
+        return spots[name][1]
+
+    for name in parents:
+        if not parents[name]:
+            place(name)
+    if len(set(spots.values())) != len(quests):
+        raise ValueError(f"{title}: two quests share a spot")
+    return spots
+
+
+def check_paths():
+    known = {f"{chapter}/{q[0]}" for _, chapter, _, quests in PATHS for q in quests}
+    for _, chapter, _, quests in PATHS:
+        for q in quests:
+            for need in filter(None, q[4].split("; ")):
+                if (need if "/" in need else f"{chapter}/{need}") not in known:
+                    raise ValueError(f"{chapter}/{q[0]} needs a quest that doesn't exist: {need}")
+
+
 def main(out):
+    check_paths()
     out = Path(out)
     (out / "chapters").mkdir(parents=True, exist_ok=True)
     (out / "lang").mkdir(exist_ok=True)
@@ -102,21 +144,19 @@ def main(out):
         (out / "chapters" / f"{name}.snbt").write_text(snbt(data) + "\n", encoding="utf-8")
 
     index = 0
-    for group, title, icon, quests in CHAPTERS:
-        made, before = [], None
-        for n, (name, what, count, text, *reward) in enumerate(quests):
+    for group, title, icon, quests in PATHS:
+        made = []
+        spots = tree(title, quests)
+        for name, what, count, level, needs, text, *reward in quests:
             key = f"{title}/{name}"
-            q = {"id": uid(key)}
-            if before:
-                q["dependencies"] = [before]
-            q["rewards"] = [xp_reward(key, 25)] + ([item_reward(key, *reward)] if reward else [])
+            q = {"id": uid(key), "x": spots[name][0] * 2.5, "y": spots[name][1] * 1.75}
+            if needs:
+                q["dependencies"] = [uid(n if "/" in n else f"{title}/{n}") for n in needs.split("; ")]
+            q["rewards"] = [xp_reward(key, XP[level])] + ([item_reward(key, *reward)] if reward else [])
             q["tasks"] = [task(key, what, count)]
-            row, col = divmod(n, 5)
-            q["x"] = float((col if row % 2 == 0 else 4 - col) * 2)
-            q["y"] = float(row * 2)
             lang[f"quest.{q['id']}.title"] = name
+            lang[f"quest.{q['id']}.quest_subtitle"] = LEVELS[level]
             lang[f"quest.{q['id']}.quest_desc"] = [text]
-            before = q["id"]
             made.append(q)
         write(index, group, title, icon, made)
         index += 1
@@ -124,11 +164,12 @@ def main(out):
     for group, sets in [("Food Collections", COLLECTIONS), *MORE_COLLECTIONS]:
         for title, icon, text, mod, items, trophy in sets:
             made = []
-            items = items.split()
-            for n, item in enumerate(items):
+            level = {i: DIFFICULTY[title, i if ":" in i else f"{mod}:{i}"] for i in items.split()}
+            for n, item in enumerate(sorted(level, key=level.get)):  # easiest first
                 key = f"{title}/{item}"
                 row, col = divmod(n, COLUMNS)
-                made.append({"id": uid(key), "rewards": [xp_reward(key, 10)],
+                lang[f"quest.{uid(key)}.quest_subtitle"] = LEVELS[level[item]]
+                made.append({"id": uid(key), "rewards": [xp_reward(key, XP[level[item]])],
                              "tasks": [task(key, item if ":" in item else f"{mod}:{item}", 1)], "x": col * 1.5, "y": (row + 2) * 1.5})
             key = f"{title}/trophy"
             final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
@@ -141,23 +182,27 @@ def main(out):
             index += 1
 
     for title, icon, text, kind, entries, trophy in MILESTONES:
-        goals = []  # (name, what, count)
+        goals = []  # (name, what, count, difficulty)
         if kind == "stat":
             for name, stat, amounts in entries:
                 scale = 100 if stat.endswith("_one_cm") else 1
-                goals += [(name.format(f"{n:,}"), f"minecraft:{stat}", n * scale) for n in amounts]
+                hardest = {2: 3, 7: 5}.get(len(amounts), 4)
+                goals += [(name.format(f"{n:,}"), f"minecraft:{stat}", n * scale,
+                           1 + round(i * (hardest - 1) / (len(amounts) - 1))) for i, n in enumerate(amounts)]
         else:
             for entry in entries.split():
+                entry, _, level = entry.partition("@")
                 what, _, count = entry.partition("*")
                 name = what.split(":")[1].replace("_", " ").title()
-                goals.append((f"{name} x{count}" if count else name, what, int(count or 1)))
+                goals.append((f"{name} x{count}" if count else name, what, int(count or 1), int(level or 2)))
         made = []
-        for n, (name, what, count) in enumerate(goals):
+        for n, (name, what, count, level) in enumerate(goals):
             key = f"{title}/{what}/{count}"
             row, col = divmod(n, COLUMNS)
-            q = {"id": uid(key), "rewards": [xp_reward(key, 50)], "tasks": [task(key, f"{kind}:{what}", count)],
+            q = {"id": uid(key), "rewards": [xp_reward(key, XP[level])], "tasks": [task(key, f"{kind}:{what}", count)],
                  "x": col * 1.5, "y": (row + 2) * 1.5}
             lang[f"quest.{q['id']}.title"] = name
+            lang[f"quest.{q['id']}.quest_subtitle"] = LEVELS[level]
             if what.endswith("_one_cm"):
                 lang[f"quest.{q['id']}.quest_desc"] = ["The game counts in centimeters: 100 for each block."]
             made.append(q)

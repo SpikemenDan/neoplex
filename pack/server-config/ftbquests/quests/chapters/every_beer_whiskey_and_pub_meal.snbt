@@ -8,7 +8,7 @@
 		id: "brewery:beer_haley"
 	}
 	id: "51167009C71232DE"
-	order_index: 23
+	order_index: 25
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "7727E1934AC15771"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "18A1C03695EBE804"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "34108591B089E7FF"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "5B4AC5C174F54E0E"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "158423E1678F87D6"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "59A84ACC7813D327"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "364EE342B879F2A8"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "727C341448CB9C62"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "3CA51371DEA85064"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "1715ADA16A83FFD5"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "57DC4F0E69D769EE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "7C3AE6A175B465A4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -276,34 +276,12 @@
 			y: 4.5d
 		}
 		{
-			id: "5C2F385AC19C8E69"
-			rewards: [
-				{
-					id: "1627930EF939C193"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "58E2CDFDE08A09D0"
-					item: {
-						count: 1
-						id: "brewery:beer_haley"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
-		}
-		{
 			id: "7E0ECBBA2BE9B70F"
 			rewards: [
 				{
 					id: "1DF0FCA57FC0672D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -316,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -325,7 +303,7 @@
 				{
 					id: "798FCD1A26B7FC16"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -338,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -347,7 +325,7 @@
 				{
 					id: "1543033D14518416"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -360,7 +338,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 4.5d
 		}
 		{
@@ -369,7 +347,7 @@
 				{
 					id: "5ADCF066EB5F3AAC"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -382,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "557EC74597EEB953"
@@ -391,7 +369,7 @@
 				{
 					id: "3D1A29358744A851"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -404,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -413,7 +391,7 @@
 				{
 					id: "56DCB094F4A32275"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -426,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -435,7 +413,7 @@
 				{
 					id: "7A68782E7284C4F1"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -448,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -457,7 +435,7 @@
 				{
 					id: "3EA9854C2EA6C367"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -470,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -479,7 +457,7 @@
 				{
 					id: "7ED03537AEFBEF4A"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -488,6 +466,28 @@
 					item: {
 						count: 1
 						id: "brewery:whiskey_smokey_reverie"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "5C2F385AC19C8E69"
+			rewards: [
+				{
+					id: "1627930EF939C193"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "58E2CDFDE08A09D0"
+					item: {
+						count: 1
+						id: "brewery:beer_haley"
 					}
 					type: "item"
 				}
@@ -509,7 +509,6 @@
 				"5549A86691793E6E"
 				"7D8D0BD3E776C739"
 				"70E11543E6A26C67"
-				"5C2F385AC19C8E69"
 				"7E0ECBBA2BE9B70F"
 				"30AEFEC195D7DE1F"
 				"1B31FF5DCB8C4E45"
@@ -519,6 +518,7 @@
 				"1D9DDC2445591FB7"
 				"33EF799D20C72403"
 				"3DAB09D0671AE6ED"
+				"5C2F385AC19C8E69"
 			]
 			hide_dependency_lines: true
 			icon: {

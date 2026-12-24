@@ -8,7 +8,7 @@
 		id: "mynethersdelight:hot_wings"
 	}
 	id: "3B5640F58ADA6EB5"
-	order_index: 32
+	order_index: 34
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "7C082B54323DEB0B"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "1355DF93A0A43D24"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "13124D057F1CFEBD"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "33576739DBC3C939"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "1DFF3EEB451B25C4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "331D403545754725"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "7D2D91E7987274FB"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "1044111BA9850B11"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "3BC869A04E0BD639"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "739E72756C3A413A"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "3C95E706D6EBF484"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "369570805FE34DB3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -281,7 +281,7 @@
 				{
 					id: "579174301EE3B65B"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -303,7 +303,7 @@
 				{
 					id: "32FEA8850AB46945"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 				{
 					id: "5A217B20382B4CAE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -347,7 +347,7 @@
 				{
 					id: "5318CDC9A99E11EE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -369,7 +369,7 @@
 				{
 					id: "5A4541496AA57717"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -391,7 +391,7 @@
 				{
 					id: "355E2CB95274F2CF"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -413,7 +413,7 @@
 				{
 					id: "51304B4B875243FD"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -435,7 +435,7 @@
 				{
 					id: "56B861D87410DE37"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -457,7 +457,7 @@
 				{
 					id: "10C9D682E55ABCD0"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -479,7 +479,7 @@
 				{
 					id: "38BF70F0578C6A36"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -496,56 +496,12 @@
 			y: 6.0d
 		}
 		{
-			id: "1C23B9EC3DC00E0E"
-			rewards: [
-				{
-					id: "359BAE33628D137A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3535BF01ED764AC4"
-					item: {
-						count: 1
-						id: "mynethersdelight:spicy_noodle_soup"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 6.0d
-		}
-		{
-			id: "3D0DD6114B532651"
-			rewards: [
-				{
-					id: "7B5ACEBBE2A76B50"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "13D876312CEF26DE"
-					item: {
-						count: 1
-						id: "mynethersdelight:spicy_cotton"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 6.0d
-		}
-		{
 			id: "78A44A5AF365CAE7"
 			rewards: [
 				{
 					id: "36EEBF0631D972CA"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -558,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "7F173B565AD55F8C"
@@ -567,7 +523,7 @@
 				{
 					id: "77EBB5033F3080D8"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -580,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "37929287974143EA"
@@ -589,7 +545,7 @@
 				{
 					id: "5010B3E6859780FF"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -602,51 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
-		}
-		{
-			id: "3E3488C287666F34"
-			rewards: [
-				{
-					id: "7C524E3FE5E1636A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7262B3BFDCD552AB"
-					item: {
-						count: 1
-						id: "mynethersdelight:sizzling_pudding"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 7.5d
-		}
-		{
-			id: "50BFC9BDF513BBD8"
-			rewards: [
-				{
-					id: "1D418F283D691528"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1832A6CA163E6EED"
-					item: {
-						count: 1
-						id: "mynethersdelight:tear_popsicle"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -655,7 +567,7 @@
 				{
 					id: "39B4E137808DD1BA"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -668,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -677,7 +589,7 @@
 				{
 					id: "3E9E1A8D0119A2E3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -690,29 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 7.5d
-		}
-		{
-			id: "13F5DDA0CED0B7A3"
-			rewards: [
-				{
-					id: "7ACD135B587CEDE5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3388454921CEF8DA"
-					item: {
-						count: 1
-						id: "mynethersdelight:spicy_skewer"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -721,7 +611,7 @@
 				{
 					id: "3FE6816EB248B58D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -734,8 +624,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 4.5d
+			y: 7.5d
 		}
 		{
 			id: "380D0B2A960F17B6"
@@ -743,7 +633,7 @@
 				{
 					id: "1AB85CC7907D58E7"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -756,8 +646,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
+			x: 6.0d
+			y: 7.5d
 		}
 		{
 			id: "3E01ED7D175B04B8"
@@ -765,7 +655,7 @@
 				{
 					id: "34D66C17025B09E7"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -778,8 +668,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 9.0d
+			x: 7.5d
+			y: 7.5d
 		}
 		{
 			id: "5A4B88580118F5D6"
@@ -787,7 +677,7 @@
 				{
 					id: "1968096D8C132316"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -800,7 +690,139 @@
 					type: "item"
 				}
 			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "738A6495DCCC9510"
+			rewards: [
+				{
+					id: "76347B2ACBD02AEB"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "572AAF13E4444F1B"
+					item: {
+						count: 1
+						id: "mynethersdelight:plate_of_stuffed_hoglin"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "1C23B9EC3DC00E0E"
+			rewards: [
+				{
+					id: "359BAE33628D137A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3535BF01ED764AC4"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_noodle_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "3D0DD6114B532651"
+			rewards: [
+				{
+					id: "7B5ACEBBE2A76B50"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "13D876312CEF26DE"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_cotton"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "3E3488C287666F34"
+			rewards: [
+				{
+					id: "7C524E3FE5E1636A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7262B3BFDCD552AB"
+					item: {
+						count: 1
+						id: "mynethersdelight:sizzling_pudding"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "50BFC9BDF513BBD8"
+			rewards: [
+				{
+					id: "1D418F283D691528"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1832A6CA163E6EED"
+					item: {
+						count: 1
+						id: "mynethersdelight:tear_popsicle"
+					}
+					type: "item"
+				}
+			]
 			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "13F5DDA0CED0B7A3"
+			rewards: [
+				{
+					id: "7ACD135B587CEDE5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3388454921CEF8DA"
+					item: {
+						count: 1
+						id: "mynethersdelight:spicy_skewer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
 			y: 9.0d
 		}
 		{
@@ -809,7 +831,7 @@
 				{
 					id: "3C338FB7F9BC98A6"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -822,7 +844,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 7.5d
 			y: 9.0d
 		}
 		{
@@ -831,7 +853,7 @@
 				{
 					id: "1565E93FADA36B4A"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -844,7 +866,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 9.0d
 			y: 9.0d
 		}
 		{
@@ -853,7 +875,7 @@
 				{
 					id: "13DE44A203C4290F"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -866,7 +888,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 10.5d
 			y: 9.0d
 		}
 		{
@@ -875,7 +897,7 @@
 				{
 					id: "1756F04F88B0CED5"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -884,28 +906,6 @@
 					item: {
 						count: 1
 						id: "mynethersdelight:hot_cream_cone"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 9.0d
-		}
-		{
-			id: "738A6495DCCC9510"
-			rewards: [
-				{
-					id: "76347B2ACBD02AEB"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "572AAF13E4444F1B"
-					item: {
-						count: 1
-						id: "mynethersdelight:plate_of_stuffed_hoglin"
 					}
 					type: "item"
 				}
@@ -937,25 +937,25 @@
 				"77AFA8C142B0A7A7"
 				"51C7ED3C1316FC00"
 				"1BE7333E2C5794C1"
-				"1C23B9EC3DC00E0E"
-				"3D0DD6114B532651"
 				"78A44A5AF365CAE7"
 				"7F173B565AD55F8C"
 				"37929287974143EA"
-				"3E3488C287666F34"
-				"50BFC9BDF513BBD8"
 				"356DCD5A54E27DB8"
 				"3EBC6DEC1D115875"
-				"13F5DDA0CED0B7A3"
 				"79E569D811E0508C"
 				"380D0B2A960F17B6"
 				"3E01ED7D175B04B8"
 				"5A4B88580118F5D6"
+				"738A6495DCCC9510"
+				"1C23B9EC3DC00E0E"
+				"3D0DD6114B532651"
+				"3E3488C287666F34"
+				"50BFC9BDF513BBD8"
+				"13F5DDA0CED0B7A3"
 				"57FB0DEFEA1E58CF"
 				"1D9D2189EE3A072B"
 				"58CB84392B3694B9"
 				"51C21A967BFFC64A"
-				"738A6495DCCC9510"
 			]
 			hide_dependency_lines: true
 			icon: {

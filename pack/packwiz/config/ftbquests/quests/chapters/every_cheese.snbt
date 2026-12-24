@@ -8,7 +8,7 @@
 		id: "meadow:buffalo_cheese_slice"
 	}
 	id: "799F9F5DDDB5B7D3"
-	order_index: 26
+	order_index: 28
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "173C52A47B169942"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "38D7EA128580D62C"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "75628AFC0CF56AA4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -78,34 +78,12 @@
 			y: 3.0d
 		}
 		{
-			id: "5EBA6C2D21DB7D9D"
-			rewards: [
-				{
-					id: "33BDE0D92045383A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "38EAD392F283510C"
-					item: {
-						count: 1
-						id: "meadow:amethyst_cheese_wheel"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
 			id: "7990F38F78D7B725"
 			rewards: [
 				{
 					id: "7264278D65A78359"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -118,7 +96,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 3.0d
 		}
 		{
@@ -127,7 +105,7 @@
 				{
 					id: "5C275C88E3167EE5"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -140,29 +118,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "50BA2C2205DFA1B5"
-			rewards: [
-				{
-					id: "79987227901565CB"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3DB5D18F17FD4FC6"
-					item: {
-						count: 1
-						id: "meadow:warped_cheese_wheel"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
+			x: 6.0d
 			y: 3.0d
 		}
 		{
@@ -171,7 +127,7 @@
 				{
 					id: "3160BCFEC834F6CA"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -184,7 +140,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 3.0d
 		}
 		{
@@ -193,7 +149,7 @@
 				{
 					id: "304C889B3CA2DFCA"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -206,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "5FBFEE9A8A08B2D9"
@@ -215,7 +171,7 @@
 				{
 					id: "77BC096B1895CDC0"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -228,6 +184,50 @@
 					type: "item"
 				}
 			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "5EBA6C2D21DB7D9D"
+			rewards: [
+				{
+					id: "33BDE0D92045383A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "38EAD392F283510C"
+					item: {
+						count: 1
+						id: "meadow:amethyst_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "50BA2C2205DFA1B5"
+			rewards: [
+				{
+					id: "79987227901565CB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3DB5D18F17FD4FC6"
+					item: {
+						count: 1
+						id: "meadow:warped_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
 			x: 1.5d
 			y: 4.5d
 		}
@@ -236,13 +236,13 @@
 				"7C5771926DB10A89"
 				"380C88A61FD4DE55"
 				"3B25CABE9AA15479"
-				"5EBA6C2D21DB7D9D"
 				"7990F38F78D7B725"
 				"3711EEDB008310F8"
-				"50BA2C2205DFA1B5"
 				"501C3057DAA7266F"
 				"776B8AB952F21C9C"
 				"5FBFEE9A8A08B2D9"
+				"5EBA6C2D21DB7D9D"
+				"50BA2C2205DFA1B5"
 			]
 			hide_dependency_lines: true
 			icon: {

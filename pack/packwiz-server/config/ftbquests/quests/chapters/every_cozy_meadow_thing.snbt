@@ -8,7 +8,7 @@
 		id: "meadow:pine_sofa_plaid"
 	}
 	id: "3B02E8B215717A40"
-	order_index: 58
+	order_index: 60
 	quest_links: []
 	quests: [
 		{
@@ -232,28 +232,6 @@
 			y: 4.5d
 		}
 		{
-			id: "3892B9549CADE651"
-			rewards: [
-				{
-					id: "7A1B46105A81EE16"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "79620B3786234341"
-					item: {
-						count: 1
-						id: "meadow:pine_sofa_chambray"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
 			id: "399A1C3CDA66375B"
 			rewards: [
 				{
@@ -272,29 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
-			id: "578815D7ABD71792"
-			rewards: [
-				{
-					id: "5412F5766F90B9C9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "73341DA15351D224"
-					item: {
-						count: 1
-						id: "meadow:pine_sofa_warped"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -316,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -338,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -360,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -382,8 +338,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 9.0d
+			y: 4.5d
 		}
 		{
 			id: "5FB4FC4BAE7EE78B"
@@ -404,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "519B90C839610E02"
@@ -426,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -448,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -470,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -492,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -514,29 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 6.0d
-		}
-		{
-			id: "3E876F553F2763F2"
-			rewards: [
-				{
-					id: "14A5118A0C95C45E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5A9ADE498290CEED"
-					item: {
-						count: 1
-						id: "meadow:chambray_bed"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -558,8 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "38639BF3912CA39D"
@@ -580,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "31950C940A4CFD83"
@@ -602,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "770EBD90FF9D24CB"
@@ -624,29 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 7.5d
-		}
-		{
-			id: "7BAFAA8C8DE601FC"
-			rewards: [
-				{
-					id: "184E5A7AA1665E8D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "538C7236FAA608F1"
-					item: {
-						count: 1
-						id: "meadow:milk_can"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -668,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -690,29 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 7.5d
-		}
-		{
-			id: "164E14262DE113DF"
-			rewards: [
-				{
-					id: "34CB45D65F147D64"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "54D27CA0B6F0926E"
-					item: {
-						count: 1
-						id: "meadow:camera"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -734,8 +624,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 4.5d
+			y: 7.5d
 		}
 		{
 			id: "5CB9F316343F3F35"
@@ -756,8 +646,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
+			x: 6.0d
+			y: 7.5d
 		}
 		{
 			id: "72F5A3DBB56B7AD8"
@@ -778,8 +668,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 9.0d
+			x: 7.5d
+			y: 7.5d
 		}
 		{
 			id: "19B7CD78351A138D"
@@ -800,6 +690,116 @@
 					type: "item"
 				}
 			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "3892B9549CADE651"
+			rewards: [
+				{
+					id: "7A1B46105A81EE16"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "79620B3786234341"
+					item: {
+						count: 1
+						id: "meadow:pine_sofa_chambray"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "578815D7ABD71792"
+			rewards: [
+				{
+					id: "5412F5766F90B9C9"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "73341DA15351D224"
+					item: {
+						count: 1
+						id: "meadow:pine_sofa_warped"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "3E876F553F2763F2"
+			rewards: [
+				{
+					id: "14A5118A0C95C45E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5A9ADE498290CEED"
+					item: {
+						count: 1
+						id: "meadow:chambray_bed"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "7BAFAA8C8DE601FC"
+			rewards: [
+				{
+					id: "184E5A7AA1665E8D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "538C7236FAA608F1"
+					item: {
+						count: 1
+						id: "meadow:milk_can"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "164E14262DE113DF"
+			rewards: [
+				{
+					id: "34CB45D65F147D64"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "54D27CA0B6F0926E"
+					item: {
+						count: 1
+						id: "meadow:camera"
+					}
+					type: "item"
+				}
+			]
 			x: 4.5d
 			y: 9.0d
 		}
@@ -815,9 +815,7 @@
 				"142B8C3CC28FF818"
 				"157B9F2F1CA001B3"
 				"5391C0507E5266ED"
-				"3892B9549CADE651"
 				"399A1C3CDA66375B"
-				"578815D7ABD71792"
 				"3D99498A7C946CF4"
 				"1DF0BC38057E4A48"
 				"5009FB63B85F759E"
@@ -828,19 +826,21 @@
 				"1DE137896181E741"
 				"5C40372EC97145E7"
 				"7AD22CD0E3394DFB"
-				"3E876F553F2763F2"
 				"75DE4987504AE100"
 				"38639BF3912CA39D"
 				"31950C940A4CFD83"
 				"770EBD90FF9D24CB"
-				"7BAFAA8C8DE601FC"
 				"76EDF2863F3C7E74"
 				"336043B5CCAE6E76"
-				"164E14262DE113DF"
 				"3ECB12F57037181F"
 				"5CB9F316343F3F35"
 				"72F5A3DBB56B7AD8"
 				"19B7CD78351A138D"
+				"3892B9549CADE651"
+				"578815D7ABD71792"
+				"3E876F553F2763F2"
+				"7BAFAA8C8DE601FC"
+				"164E14262DE113DF"
 			]
 			hide_dependency_lines: true
 			icon: {

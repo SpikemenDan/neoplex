@@ -8,7 +8,7 @@
 		id: "xercapaint:item_palette"
 	}
 	id: "1F6C2CDAC74A90F7"
-	order_index: 61
+	order_index: 63
 	quest_links: []
 	quests: [
 		{
@@ -364,50 +364,6 @@
 			y: 4.5d
 		}
 		{
-			id: "3A2242164AD69CE1"
-			rewards: [
-				{
-					id: "7BB7BDE31262767D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1072648952086FB2"
-					item: {
-						count: 1
-						id: "etched:jukebox_minecart"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "3A9C5DD94EB0F5E0"
-			rewards: [
-				{
-					id: "3341CE2FD885D4A2"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "592390902051EDA1"
-					item: {
-						count: 1
-						id: "etched:boombox"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
 			id: "143CC69609BAF1B7"
 			rewards: [
 				{
@@ -426,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -448,29 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "31DA3654CD69D2CD"
-			rewards: [
-				{
-					id: "5B036D9FE75B608A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7393524C96255962"
-					item: {
-						count: 1
-						id: "etched:album_jukebox"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -492,29 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "522A9BF82D38C56C"
-			rewards: [
-				{
-					id: "19B7EAFC684D74EE"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7055E5DE9E8D265C"
-					item: {
-						count: 1
-						id: "vista:television"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -536,30 +448,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 4.5d
 			y: 6.0d
-		}
-		{
-			id: "713107CFB305E5AB"
-			rewards: [
-				{
-					id: "326C17DB844A0923"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1ABB9E73DE83CA28"
-					item: {
-						count: 1
-						id: "vista:projector"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 7.5d
 		}
 		{
 			id: "1409CA9C01076100"
@@ -580,30 +470,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
-		}
-		{
-			id: "73066BF10DF77929"
-			rewards: [
-				{
-					id: "335E33EEC006D8FB"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "39A6A5D48295A6A3"
-					item: {
-						count: 1
-						id: "vista:hollow_cassette"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 7.5d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			id: "3F8BB8D63E3C51B8"
@@ -620,6 +488,138 @@
 					item: {
 						count: 1
 						id: "vista:picture_tape"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "3A2242164AD69CE1"
+			rewards: [
+				{
+					id: "7BB7BDE31262767D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1072648952086FB2"
+					item: {
+						count: 1
+						id: "etched:jukebox_minecart"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "3A9C5DD94EB0F5E0"
+			rewards: [
+				{
+					id: "3341CE2FD885D4A2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "592390902051EDA1"
+					item: {
+						count: 1
+						id: "etched:boombox"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "31DA3654CD69D2CD"
+			rewards: [
+				{
+					id: "5B036D9FE75B608A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7393524C96255962"
+					item: {
+						count: 1
+						id: "etched:album_jukebox"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "522A9BF82D38C56C"
+			rewards: [
+				{
+					id: "19B7EAFC684D74EE"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7055E5DE9E8D265C"
+					item: {
+						count: 1
+						id: "vista:television"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "713107CFB305E5AB"
+			rewards: [
+				{
+					id: "326C17DB844A0923"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1ABB9E73DE83CA28"
+					item: {
+						count: 1
+						id: "vista:projector"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "73066BF10DF77929"
+			rewards: [
+				{
+					id: "335E33EEC006D8FB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "39A6A5D48295A6A3"
+					item: {
+						count: 1
+						id: "vista:hollow_cassette"
 					}
 					type: "item"
 				}
@@ -645,18 +645,18 @@
 				"7A3DC43FD89BCEA8"
 				"70325AD37AD2C5E1"
 				"7624CDBAF9267D14"
-				"3A2242164AD69CE1"
-				"3A9C5DD94EB0F5E0"
 				"143CC69609BAF1B7"
 				"7EF2F3D1D8E90071"
-				"31DA3654CD69D2CD"
 				"7131C2F885CD3DED"
-				"522A9BF82D38C56C"
 				"561C7B80F7963812"
-				"713107CFB305E5AB"
 				"1409CA9C01076100"
-				"73066BF10DF77929"
 				"3F8BB8D63E3C51B8"
+				"3A2242164AD69CE1"
+				"3A9C5DD94EB0F5E0"
+				"31DA3654CD69D2CD"
+				"522A9BF82D38C56C"
+				"713107CFB305E5AB"
+				"73066BF10DF77929"
 			]
 			hide_dependency_lines: true
 			icon: {

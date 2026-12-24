@@ -8,16 +8,18 @@
 		id: "xercapaint:item_palette"
 	}
 	id: "5AD1354E3994E7D3"
-	order_index: 19
+	order_index: 21
 	quest_links: []
 	quests: [
 		{
 			id: "139A73E06F6EC4DB"
+			x: 0.0d
+			y: 0.875d
 			rewards: [
 				{
 					id: "7F0EA64624E6341A"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "327B6B2E0E5D7642"
@@ -39,11 +41,11 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
 		}
 		{
 			id: "1202D9E5885E7FB2"
+			x: 2.5d
+			y: 0.0d
 			dependencies: [
 				"139A73E06F6EC4DB"
 			]
@@ -51,7 +53,7 @@
 				{
 					id: "3D4D9A68174654C3"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "33EB1FC6A68F6B7B"
@@ -73,19 +75,19 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: 0.0d
 		}
 		{
 			id: "1CDD2661F5BA982E"
+			x: 2.5d
+			y: 1.75d
 			dependencies: [
-				"1202D9E5885E7FB2"
+				"139A73E06F6EC4DB"
 			]
 			rewards: [
 				{
 					id: "5448FF62663F9314"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "7A89257D6AB85E16"
@@ -107,14 +109,11 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 0.0d
 		}
 		{
 			id: "71E20ABB26C21FD2"
-			dependencies: [
-				"1CDD2661F5BA982E"
-			]
+			x: 0.0d
+			y: 3.5d
 			rewards: [
 				{
 					id: "119406838AF9AEE1"
@@ -141,11 +140,11 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 0.0d
 		}
 		{
 			id: "7B354480148B5A8D"
+			x: 2.5d
+			y: 3.5d
 			dependencies: [
 				"71E20ABB26C21FD2"
 			]
@@ -175,19 +174,16 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 0.0d
 		}
 		{
 			id: "768D43EEC3BE829A"
-			dependencies: [
-				"7B354480148B5A8D"
-			]
+			x: 0.0d
+			y: 5.25d
 			rewards: [
 				{
 					id: "7B18AA1A754CA1EE"
 					type: "xp"
-					xp: 25
+					xp: 60
 				}
 				{
 					id: "763B10D3E97B1383"
@@ -208,8 +204,6 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 2.0d
 		}
 	]
 }

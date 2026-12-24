@@ -8,7 +8,7 @@
 		id: "vinery:chenet_wine"
 	}
 	id: "7ED25D0BB366E0A8"
-	order_index: 24
+	order_index: 26
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "16281F422BCEB699"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "3640E7E6F2282F92"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "12975A9207092522"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "721CB89AE1DAD454"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "34D5843D18B45062"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "77AA2E4711C45CF4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "1EBBAA7ADF3525A7"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "1A145B7EF592A461"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "7F7D45643E6F3218"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "10EA5032FDB083FC"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "14258B7C2DA58EB7"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "1FD457EB14893406"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -281,7 +281,7 @@
 				{
 					id: "7D62736165D9F4B2"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -303,7 +303,7 @@
 				{
 					id: "16BCD6819B4D5334"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 				{
 					id: "3BD35DD080467CBB"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -342,12 +342,188 @@
 			y: 4.5d
 		}
 		{
+			id: "390A379E4E5494AC"
+			rewards: [
+				{
+					id: "3A834ACF75062A7E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "17320920C5B68CC0"
+					item: {
+						count: 1
+						id: "vinery:lilitu_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "7E83D88A9FE05779"
+			rewards: [
+				{
+					id: "19FA2AC20776B815"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3DAC1CDE3B27D90A"
+					item: {
+						count: 1
+						id: "vinery:jo_special_mixture"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "785CD35E503EEF79"
+			rewards: [
+				{
+					id: "124C3FF7002BFE3A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "376BB0A44C9FE535"
+					item: {
+						count: 1
+						id: "vinery:bolvar_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "3A60AFBE11B4C8B9"
+			rewards: [
+				{
+					id: "5FA7BD7F7AA07EE7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "117028E738B12086"
+					item: {
+						count: 1
+						id: "vinery:magnetic_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "564AE59B636F9FF4"
+			rewards: [
+				{
+					id: "3AB81A8E2E698FF3"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1FEF5B61771669ED"
+					item: {
+						count: 1
+						id: "vinery:stal_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "3012E4DA00BC9F3B"
+			rewards: [
+				{
+					id: "55F45C913D3BB932"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "764E83D6B4F23AFE"
+					item: {
+						count: 1
+						id: "vinery:chenet_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "7F7347CA5F0FF849"
+			rewards: [
+				{
+					id: "570412B7EBCDE8FD"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3057BDEBF288F831"
+					item: {
+						count: 1
+						id: "vinery:bottle_mojang_noir"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "55F3FBBC6CF579F7"
+			rewards: [
+				{
+					id: "7ECF232E1FFA8FC3"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5E6A85E188471FD2"
+					item: {
+						count: 1
+						id: "vinery:creepers_crush"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
 			id: "7C9EFC12DB12356A"
 			rewards: [
 				{
 					id: "7D90C2CD8A2BEDFF"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -361,160 +537,6 @@
 				}
 			]
 			x: 10.5d
-			y: 4.5d
-		}
-		{
-			id: "390A379E4E5494AC"
-			rewards: [
-				{
-					id: "3A834ACF75062A7E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "17320920C5B68CC0"
-					item: {
-						count: 1
-						id: "vinery:lilitu_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "7E83D88A9FE05779"
-			rewards: [
-				{
-					id: "19FA2AC20776B815"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3DAC1CDE3B27D90A"
-					item: {
-						count: 1
-						id: "vinery:jo_special_mixture"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "785CD35E503EEF79"
-			rewards: [
-				{
-					id: "124C3FF7002BFE3A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "376BB0A44C9FE535"
-					item: {
-						count: 1
-						id: "vinery:bolvar_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "3A60AFBE11B4C8B9"
-			rewards: [
-				{
-					id: "5FA7BD7F7AA07EE7"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "117028E738B12086"
-					item: {
-						count: 1
-						id: "vinery:magnetic_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "564AE59B636F9FF4"
-			rewards: [
-				{
-					id: "3AB81A8E2E698FF3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1FEF5B61771669ED"
-					item: {
-						count: 1
-						id: "vinery:stal_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "3012E4DA00BC9F3B"
-			rewards: [
-				{
-					id: "55F45C913D3BB932"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "764E83D6B4F23AFE"
-					item: {
-						count: 1
-						id: "vinery:chenet_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "7F7347CA5F0FF849"
-			rewards: [
-				{
-					id: "570412B7EBCDE8FD"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3057BDEBF288F831"
-					item: {
-						count: 1
-						id: "vinery:bottle_mojang_noir"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
 			y: 6.0d
 		}
 		{
@@ -523,7 +545,7 @@
 				{
 					id: "127C4BE2B325390A"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -532,28 +554,6 @@
 					item: {
 						count: 1
 						id: "vinery:chorus_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 6.0d
-		}
-		{
-			id: "55F3FBBC6CF579F7"
-			rewards: [
-				{
-					id: "7ECF232E1FFA8FC3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5E6A85E188471FD2"
-					item: {
-						count: 1
-						id: "vinery:creepers_crush"
 					}
 					type: "item"
 				}
@@ -567,7 +567,7 @@
 				{
 					id: "5CE4E49076A86B36"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -600,7 +600,6 @@
 				"59F8E305DE5C4010"
 				"73C921B943DBCE10"
 				"59314693F4991CCF"
-				"7C9EFC12DB12356A"
 				"390A379E4E5494AC"
 				"7E83D88A9FE05779"
 				"785CD35E503EEF79"
@@ -608,8 +607,9 @@
 				"564AE59B636F9FF4"
 				"3012E4DA00BC9F3B"
 				"7F7347CA5F0FF849"
-				"56022AD9108558EF"
 				"55F3FBBC6CF579F7"
+				"7C9EFC12DB12356A"
+				"56022AD9108558EF"
 				"1E1C0862E0571C8C"
 			]
 			hide_dependency_lines: true

@@ -8,7 +8,7 @@
 		id: "minecraft:music_disc_cat"
 	}
 	id: "784994808915630D"
-	order_index: 68
+	order_index: 70
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "332113E8C1FC5C29"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "138BB7FF5365706A"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "11B2FA803861F973"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "729C18CBDAB5329C"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "34D7401559585601"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "558AB19CEAA177C5"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "7B23B19E884F9DA3"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "165C0E517BB31F2B"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "136CAD625EA33BD1"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "7EE2438B9B3A08A1"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "71610A5ACB37C8C3"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "3DE6B5C5DEA65CBC"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -281,7 +281,7 @@
 				{
 					id: "51D063FC37811665"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -303,7 +303,7 @@
 				{
 					id: "50186E0430D79C66"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 				{
 					id: "1CBE7DA1B5E3026F"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -347,7 +347,7 @@
 				{
 					id: "74A5E08945E15A89"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -369,7 +369,7 @@
 				{
 					id: "5F844F0BF2B83380"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -391,7 +391,7 @@
 				{
 					id: "5E982684F2035F5D"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -413,7 +413,7 @@
 				{
 					id: "3A5B8650EFA765E5"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [

@@ -13,11 +13,13 @@
 	quests: [
 		{
 			id: "3D24CA268B83DAF0"
+			x: 0.0d
+			y: 3.5d
 			rewards: [
 				{
 					id: "16CE0062D50FE651"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 			]
 			tasks: [
@@ -26,11 +28,11 @@
 					type: "checkmark"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
 		}
 		{
 			id: "1ECF19707DD27E97"
+			x: 2.5d
+			y: 0.875d
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
@@ -38,7 +40,7 @@
 				{
 					id: "51B9EF442E8BF451"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 			]
 			tasks: [
@@ -47,11 +49,11 @@
 					type: "checkmark"
 				}
 			]
-			x: 2.0d
-			y: 0.0d
 		}
 		{
 			id: "36840558D3872914"
+			x: 5.0d
+			y: 0.0d
 			dependencies: [
 				"1ECF19707DD27E97"
 			]
@@ -59,7 +61,7 @@
 				{
 					id: "5AED658F2D2E763A"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 			]
 			tasks: [
@@ -68,19 +70,19 @@
 					type: "checkmark"
 				}
 			]
-			x: 4.0d
-			y: 0.0d
 		}
 		{
 			id: "5EA529A0672C5097"
+			x: 2.5d
+			y: 3.5d
 			dependencies: [
-				"36840558D3872914"
+				"3D24CA268B83DAF0"
 			]
 			rewards: [
 				{
 					id: "1D8CA40D4A75AFF2"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 			]
 			tasks: [
@@ -89,11 +91,11 @@
 					type: "checkmark"
 				}
 			]
-			x: 6.0d
-			y: 0.0d
 		}
 		{
 			id: "1B800F996D413D75"
+			x: 5.0d
+			y: 3.5d
 			dependencies: [
 				"5EA529A0672C5097"
 			]
@@ -101,7 +103,7 @@
 				{
 					id: "388A43F92B384EC8"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 			]
 			tasks: [
@@ -110,19 +112,19 @@
 					type: "checkmark"
 				}
 			]
-			x: 8.0d
-			y: 0.0d
 		}
 		{
 			id: "30E6A9BCE5E12D4C"
+			x: 5.0d
+			y: 1.75d
 			dependencies: [
-				"1B800F996D413D75"
+				"1ECF19707DD27E97"
 			]
 			rewards: [
 				{
 					id: "796D8348FC385E29"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 			]
 			tasks: [
@@ -131,19 +133,19 @@
 					type: "checkmark"
 				}
 			]
-			x: 8.0d
-			y: 2.0d
 		}
 		{
 			id: "52A81A535D1BE337"
+			x: 2.5d
+			y: 6.125d
 			dependencies: [
-				"30E6A9BCE5E12D4C"
+				"3D24CA268B83DAF0"
 			]
 			rewards: [
 				{
 					id: "5554FD765AB8AA2D"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "315E5087C94704FE"
@@ -165,11 +167,11 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 2.0d
 		}
 		{
 			id: "55A13FFBC25736CD"
+			x: 5.0d
+			y: 6.125d
 			dependencies: [
 				"52A81A535D1BE337"
 			]
@@ -177,7 +179,7 @@
 				{
 					id: "7E3DC06C93F2492A"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "775A1D0BB205FD04"
@@ -199,11 +201,11 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 2.0d
 		}
 		{
 			id: "32C0D81A49B531EA"
+			x: 7.5d
+			y: 5.25d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
@@ -233,13 +235,13 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: 2.0d
 		}
 		{
 			id: "50510E702B8F0B7A"
+			x: 7.5d
+			y: 7.0d
 			dependencies: [
-				"32C0D81A49B531EA"
+				"55A13FFBC25736CD"
 			]
 			rewards: [
 				{
@@ -266,42 +268,6 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 2.0d
-		}
-		{
-			id: "1BC5E4E45AEAF768"
-			dependencies: [
-				"50510E702B8F0B7A"
-			]
-			rewards: [
-				{
-					id: "7AB049156A530E0F"
-					type: "xp"
-					xp: 25
-				}
-				{
-					id: "34AFD912C0747412"
-					count: 8
-					item: {
-						count: 1
-						id: "farmersdelight:straw"
-					}
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "1C63922A4669366B"
-					item: {
-						count: 1
-						id: "farmersdelight:flint_knife"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.0d
 		}
 	]
 }

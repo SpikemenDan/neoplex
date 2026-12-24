@@ -8,7 +8,7 @@
 		id: "farm_and_charm:corn"
 	}
 	id: "716D25CBE06C20ED"
-	order_index: 63
+	order_index: 65
 	quest_links: []
 	quests: [
 		{
@@ -232,28 +232,6 @@
 			y: 4.5d
 		}
 		{
-			id: "750EB1A475D21D8A"
-			rewards: [
-				{
-					id: "1A95D7AE49A234A2"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "131DAE4F77EDA098"
-					item: {
-						count: 1
-						id: "minecraft:nether_wart"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
 			id: "7B712208C28E0BCA"
 			rewards: [
 				{
@@ -272,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -294,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -316,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -338,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -360,7 +338,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 4.5d
 		}
 		{
@@ -382,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "5E24D70B2FE9BC87"
@@ -404,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -426,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -448,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -470,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -492,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -514,7 +492,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 6.0d
 		}
 		{
@@ -536,7 +514,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 6.0d
 		}
 		{
@@ -558,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "5C96B50DBF8C46E0"
@@ -580,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -602,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -624,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -646,7 +624,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 7.5d
 		}
 		{
@@ -668,7 +646,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 7.5d
 		}
 		{
@@ -690,7 +668,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 7.5d
 		}
 		{
@@ -712,7 +690,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 7.5d
 		}
 		{
@@ -734,8 +712,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 10.5d
+			y: 7.5d
 		}
 		{
 			id: "1A31D05114A05C52"
@@ -756,7 +734,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 9.0d
 		}
 		{
@@ -778,7 +756,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 9.0d
 		}
 		{
@@ -800,7 +778,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 9.0d
 		}
 		{
@@ -822,7 +800,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 9.0d
 		}
 		{
@@ -844,7 +822,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 9.0d
 		}
 		{
@@ -866,7 +844,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 9.0d
 		}
 		{
@@ -888,7 +866,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 9.0d
 		}
 		{
@@ -910,8 +888,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 10.5d
+			x: 10.5d
+			y: 9.0d
 		}
 		{
 			id: "5742FA45640A11E3"
@@ -932,7 +910,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 10.5d
 		}
 		{
@@ -954,7 +932,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 10.5d
 		}
 		{
@@ -976,7 +954,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 10.5d
 		}
 		{
@@ -998,7 +976,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 10.5d
 		}
 		{
@@ -1020,7 +998,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 10.5d
 		}
 		{
@@ -1042,7 +1020,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 10.5d
 		}
 		{
@@ -1064,7 +1042,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 10.5d
 		}
 		{
@@ -1086,8 +1064,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 12.0d
+			x: 10.5d
+			y: 10.5d
 		}
 		{
 			id: "1E972462F984290B"
@@ -1108,7 +1086,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 12.0d
 		}
 		{
@@ -1130,6 +1108,28 @@
 					type: "item"
 				}
 			]
+			x: 1.5d
+			y: 12.0d
+		}
+		{
+			id: "750EB1A475D21D8A"
+			rewards: [
+				{
+					id: "1A95D7AE49A234A2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "131DAE4F77EDA098"
+					item: {
+						count: 1
+						id: "minecraft:nether_wart"
+					}
+					type: "item"
+				}
+			]
 			x: 3.0d
 			y: 12.0d
 		}
@@ -1145,7 +1145,6 @@
 				"734ADD71BDCAF09B"
 				"729DD51A2E3DCD3C"
 				"53DE9ACCCA9572AD"
-				"750EB1A475D21D8A"
 				"7B712208C28E0BCA"
 				"14C919A33A37932C"
 				"35FD81573AC7252A"
@@ -1186,6 +1185,7 @@
 				"37AB5189A7E40541"
 				"1E972462F984290B"
 				"31111D34D6A6F893"
+				"750EB1A475D21D8A"
 			]
 			hide_dependency_lines: true
 			icon: {

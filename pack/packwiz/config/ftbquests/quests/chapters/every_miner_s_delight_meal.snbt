@@ -8,7 +8,7 @@
 		id: "minersdelight:cave_soup"
 	}
 	id: "3A51B01AE174D029"
-	order_index: 31
+	order_index: 33
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "5A7DAB8CA558AB10"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "595DE046EDD105B9"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "50366F63915F876C"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "726E49829368A8DE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "5E5A7A2C8F0F4563"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "1123796F4BBC2F6C"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "50B1A80AF1361BE4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "5D302F33B2622105"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "5B9DB52E99EC87AF"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "547D1AA5E3198252"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "1C1D3A294192AC04"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "54F2DD405C8593B3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -281,7 +281,7 @@
 				{
 					id: "7B534B83AAC60AE3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -303,7 +303,7 @@
 				{
 					id: "7A6319195F1C1DC4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 				{
 					id: "7DBAB5CB12BD7FE8"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -347,7 +347,7 @@
 				{
 					id: "5960A01AE9268CC4"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -369,7 +369,7 @@
 				{
 					id: "35A8ACDE9BEDEF8F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -391,7 +391,7 @@
 				{
 					id: "50ADB0994B4DBC72"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -413,7 +413,7 @@
 				{
 					id: "539891E904841E37"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -435,7 +435,7 @@
 				{
 					id: "701984BEF8AD25A8"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -457,7 +457,7 @@
 				{
 					id: "14C0C6DDB6D16036"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -479,7 +479,7 @@
 				{
 					id: "754015330A5E8B7F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -501,7 +501,7 @@
 				{
 					id: "586ADF4E1A425F61"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -523,7 +523,7 @@
 				{
 					id: "3F558BAC22BEF421"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -545,7 +545,7 @@
 				{
 					id: "774D8256F71ADC57"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -567,7 +567,7 @@
 				{
 					id: "1EE2A5146CC29DB6"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -589,7 +589,7 @@
 				{
 					id: "5F805998D7E7E54F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -611,7 +611,7 @@
 				{
 					id: "598F93B30CC2A7C7"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -633,7 +633,7 @@
 				{
 					id: "13739EF553FFAC68"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -655,7 +655,7 @@
 				{
 					id: "717892A68075E13E"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -677,7 +677,7 @@
 				{
 					id: "17BD76ACDC493176"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -699,7 +699,7 @@
 				{
 					id: "5CA6F97E3C13258F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [

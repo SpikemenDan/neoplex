@@ -8,7 +8,7 @@
 		id: "candlelight:quartz_counter"
 	}
 	id: "152A04739749376B"
-	order_index: 56
+	order_index: 58
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "30985F2975899BAB"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "178841CF2A9E732E"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "79A7C93E6BC551B6"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "72AA4DFDBDA9D387"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "1E4E33FA3EA4D01C"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "19854FF9C2E3BA27"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -144,12 +144,188 @@
 			y: 3.0d
 		}
 		{
+			id: "1FBB142CD1A87AE8"
+			rewards: [
+				{
+					id: "11E2C0F5E7CFA35F"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "17C5E62A3B9F9B87"
+					item: {
+						count: 1
+						id: "candlelight:basalt_stove"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "146261579F2C86F6"
+			rewards: [
+				{
+					id: "7D5E0AEA968CA843"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1B0CAF20624A7CF6"
+					item: {
+						count: 1
+						id: "candlelight:cobblestone_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "722034E7C21BF1E7"
+			rewards: [
+				{
+					id: "78B56DD1C7FE31E6"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "384549CEBBEA48E5"
+					item: {
+						count: 1
+						id: "candlelight:sandstone_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "78BF81FDB30E34BE"
+			rewards: [
+				{
+					id: "5F5D851DCBCE595C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "13490F9FFCF71B76"
+					item: {
+						count: 1
+						id: "candlelight:stone_bricks_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "1EEB8B67C21FC465"
+			rewards: [
+				{
+					id: "75CE77EED033628D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5E57047C541CFCBF"
+					item: {
+						count: 1
+						id: "candlelight:deepslate_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "333FC7FFC2C96983"
+			rewards: [
+				{
+					id: "5E4DB045015308EB"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1BBE7E52AD11637C"
+					item: {
+						count: 1
+						id: "candlelight:granite_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3263DCF4EA4D7705"
+			rewards: [
+				{
+					id: "5E4CC1D4E967959C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7A95514339B8AE3C"
+					item: {
+						count: 1
+						id: "candlelight:mud_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "1AB1ECA270554EDC"
+			rewards: [
+				{
+					id: "363EA7A5E8D81A44"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "12A0405D6F954AC5"
+					item: {
+						count: 1
+						id: "candlelight:basalt_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
 			id: "1CB816183766AF85"
 			rewards: [
 				{
 					id: "78AB22459B434B2D"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -163,7 +339,7 @@
 				}
 			]
 			x: 9.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			id: "5BCB034DE7C0DBAF"
@@ -171,7 +347,7 @@
 				{
 					id: "7EE43DC0332829A7"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -185,28 +361,6 @@
 				}
 			]
 			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "1FBB142CD1A87AE8"
-			rewards: [
-				{
-					id: "11E2C0F5E7CFA35F"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "17C5E62A3B9F9B87"
-					item: {
-						count: 1
-						id: "candlelight:basalt_stove"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -215,7 +369,7 @@
 				{
 					id: "76C4E97C8D121901"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -228,8 +382,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
+			x: 0.0d
+			y: 6.0d
 		}
 		{
 			id: "56DB04C8BB90B19F"
@@ -237,7 +391,7 @@
 				{
 					id: "3CAA2DB5105F13C0"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -250,8 +404,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 4.5d
+			x: 1.5d
+			y: 6.0d
 		}
 		{
 			id: "1E9AA30626F14D70"
@@ -259,7 +413,7 @@
 				{
 					id: "7620130F912F281C"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -272,8 +426,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 4.5d
+			x: 3.0d
+			y: 6.0d
 		}
 		{
 			id: "57B4D8C78BDCFB10"
@@ -281,7 +435,7 @@
 				{
 					id: "7BEB7DACE4EDB53B"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -294,8 +448,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 4.5d
+			x: 4.5d
+			y: 6.0d
 		}
 		{
 			id: "1D4528377768474E"
@@ -303,7 +457,7 @@
 				{
 					id: "7879313E2397C450"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -316,8 +470,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 4.5d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			id: "5B384E0CD04FC17A"
@@ -325,7 +479,7 @@
 				{
 					id: "392C948CB2EE3F20"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -338,8 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 4.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "103CAC26A36A8976"
@@ -347,7 +501,7 @@
 				{
 					id: "3F5862EBE3ECF015"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -360,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 4.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "78648C1C5F058076"
@@ -369,7 +523,7 @@
 				{
 					id: "36F0342EF8905944"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -382,7 +536,7 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
+			x: 10.5d
 			y: 6.0d
 		}
 		{
@@ -391,7 +545,7 @@
 				{
 					id: "5B51788DDED363E5"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -404,140 +558,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "146261579F2C86F6"
-			rewards: [
-				{
-					id: "7D5E0AEA968CA843"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1B0CAF20624A7CF6"
-					item: {
-						count: 1
-						id: "candlelight:cobblestone_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "722034E7C21BF1E7"
-			rewards: [
-				{
-					id: "78B56DD1C7FE31E6"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "384549CEBBEA48E5"
-					item: {
-						count: 1
-						id: "candlelight:sandstone_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "78BF81FDB30E34BE"
-			rewards: [
-				{
-					id: "5F5D851DCBCE595C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "13490F9FFCF71B76"
-					item: {
-						count: 1
-						id: "candlelight:stone_bricks_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "1EEB8B67C21FC465"
-			rewards: [
-				{
-					id: "75CE77EED033628D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5E57047C541CFCBF"
-					item: {
-						count: 1
-						id: "candlelight:deepslate_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "333FC7FFC2C96983"
-			rewards: [
-				{
-					id: "5E4DB045015308EB"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1BBE7E52AD11637C"
-					item: {
-						count: 1
-						id: "candlelight:granite_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 6.0d
-		}
-		{
-			id: "3263DCF4EA4D7705"
-			rewards: [
-				{
-					id: "5E4CC1D4E967959C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7A95514339B8AE3C"
-					item: {
-						count: 1
-						id: "candlelight:mud_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 6.0d
+			x: 0.0d
+			y: 7.5d
 		}
 		{
 			id: "5F642EAFB8B1D799"
@@ -545,7 +567,7 @@
 				{
 					id: "3D43E94E852B71B7"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -558,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -567,7 +589,7 @@
 				{
 					id: "31E43D3A6772D31F"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -576,28 +598,6 @@
 					item: {
 						count: 1
 						id: "candlelight:red_nether_bricks_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 7.5d
-		}
-		{
-			id: "1AB1ECA270554EDC"
-			rewards: [
-				{
-					id: "363EA7A5E8D81A44"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "12A0405D6F954AC5"
-					item: {
-						count: 1
-						id: "candlelight:basalt_counter"
 					}
 					type: "item"
 				}
@@ -611,7 +611,7 @@
 				{
 					id: "7C910CD9CE682699"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -633,7 +633,7 @@
 				{
 					id: "57142F804BC7251E"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -657,9 +657,16 @@
 				"394604B74D715DF8"
 				"7D2DCBB961208D7A"
 				"1884D9C4923D61D9"
+				"1FBB142CD1A87AE8"
+				"146261579F2C86F6"
+				"722034E7C21BF1E7"
+				"78BF81FDB30E34BE"
+				"1EEB8B67C21FC465"
+				"333FC7FFC2C96983"
+				"3263DCF4EA4D7705"
+				"1AB1ECA270554EDC"
 				"1CB816183766AF85"
 				"5BCB034DE7C0DBAF"
-				"1FBB142CD1A87AE8"
 				"56DE2A73A3CE92F8"
 				"56DB04C8BB90B19F"
 				"1E9AA30626F14D70"
@@ -669,15 +676,8 @@
 				"103CAC26A36A8976"
 				"78648C1C5F058076"
 				"50BAE811F49AB019"
-				"146261579F2C86F6"
-				"722034E7C21BF1E7"
-				"78BF81FDB30E34BE"
-				"1EEB8B67C21FC465"
-				"333FC7FFC2C96983"
-				"3263DCF4EA4D7705"
 				"5F642EAFB8B1D799"
 				"1EC3CAC19DA05A6F"
-				"1AB1ECA270554EDC"
 				"328B2C162C5E32F0"
 				"56E4388436C9CE27"
 			]

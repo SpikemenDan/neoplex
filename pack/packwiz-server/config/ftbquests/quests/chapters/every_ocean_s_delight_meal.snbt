@@ -8,7 +8,7 @@
 		id: "oceansdelight:guardian_soup"
 	}
 	id: "39F69AA848511BFF"
-	order_index: 34
+	order_index: 36
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "39AC83925614FFC0"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "3981AB4A0D63CE10"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "776366457AB5571F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "11BAB93058C55431"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -100,78 +100,12 @@
 			y: 3.0d
 		}
 		{
-			id: "3943EE56926725C3"
-			rewards: [
-				{
-					id: "7EDD2E35120F3F6F"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "192E2CBABAEBC213"
-					item: {
-						count: 1
-						id: "oceansdelight:cooked_elder_guardian_slice"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "7C4B0D5D43BDE724"
-			rewards: [
-				{
-					id: "39F85DD204609E8B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3CB17245E25387C0"
-					item: {
-						count: 1
-						id: "oceansdelight:elder_guardian_roll"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "503C77E0551990DB"
-			rewards: [
-				{
-					id: "7E77258906B1DB45"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "30BA996FD15717C3"
-					item: {
-						count: 1
-						id: "oceansdelight:cabbage_wrapped_elder_guardian"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
 			id: "51FB37394DEC8491"
 			rewards: [
 				{
 					id: "78435DBE31AF7668"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -184,7 +118,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 3.0d
 		}
 		{
@@ -193,7 +127,7 @@
 				{
 					id: "790E05D38C5DC516"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -206,8 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 7.5d
+			y: 3.0d
 		}
 		{
 			id: "338431F20DFC8B4F"
@@ -215,7 +149,7 @@
 				{
 					id: "58021E030B598C00"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -228,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "76EA9FE707CC158D"
@@ -237,7 +171,7 @@
 				{
 					id: "3F4BE5B1FCD475CE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -250,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "327BB210FCA3B218"
@@ -259,7 +193,7 @@
 				{
 					id: "32C54788C7340F13"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -268,6 +202,72 @@
 					item: {
 						count: 1
 						id: "oceansdelight:seagrass_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "3943EE56926725C3"
+			rewards: [
+				{
+					id: "7EDD2E35120F3F6F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "192E2CBABAEBC213"
+					item: {
+						count: 1
+						id: "oceansdelight:cooked_elder_guardian_slice"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "7C4B0D5D43BDE724"
+			rewards: [
+				{
+					id: "39F85DD204609E8B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3CB17245E25387C0"
+					item: {
+						count: 1
+						id: "oceansdelight:elder_guardian_roll"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "503C77E0551990DB"
+			rewards: [
+				{
+					id: "7E77258906B1DB45"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "30BA996FD15717C3"
+					item: {
+						count: 1
+						id: "oceansdelight:cabbage_wrapped_elder_guardian"
 					}
 					type: "item"
 				}
@@ -281,14 +281,14 @@
 				"1F63A386D9FE68EC"
 				"1FF458C053032F8A"
 				"54D25BA5F3D77B91"
-				"3943EE56926725C3"
-				"7C4B0D5D43BDE724"
-				"503C77E0551990DB"
 				"51FB37394DEC8491"
 				"5D49D058B2199F5D"
 				"338431F20DFC8B4F"
 				"76EA9FE707CC158D"
 				"327BB210FCA3B218"
+				"3943EE56926725C3"
+				"7C4B0D5D43BDE724"
+				"503C77E0551990DB"
 			]
 			hide_dependency_lines: true
 			icon: {

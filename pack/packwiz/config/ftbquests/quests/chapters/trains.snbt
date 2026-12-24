@@ -8,11 +8,16 @@
 		id: "create:track"
 	}
 	id: "72E35BDA87CCD4CD"
-	order_index: 13
+	order_index: 15
 	quest_links: []
 	quests: [
 		{
 			id: "5FC909CDF2CCE5E3"
+			x: 0.0d
+			y: 1.3125d
+			dependencies: [
+				"32748F13A6FFFE53"
+			]
 			rewards: [
 				{
 					id: "3A5F41AC94AFF88D"
@@ -40,19 +45,55 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
+		}
+		{
+			id: "19E98764C1F250A2"
+			x: 2.5d
+			y: 1.3125d
+			dependencies: [
+				"5FC909CDF2CCE5E3"
+				"31D0C9424E447710"
+			]
+			rewards: [
+				{
+					id: "1227CC826EC240DB"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "7FD2F1F369636C65"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7676A6C8985EC68E"
+					count: 4L
+					item: {
+						count: 1
+						id: "create:sturdy_sheet"
+					}
+					type: "item"
+				}
+			]
 		}
 		{
 			id: "14F155BDD5805DA8"
+			x: 5.0d
+			y: 1.3125d
 			dependencies: [
-				"5FC909CDF2CCE5E3"
+				"19E98764C1F250A2"
 			]
 			rewards: [
 				{
 					id: "5CC5B8576CFFAF24"
 					type: "xp"
-					xp: 25
+					xp: 60
 				}
 				{
 					id: "177241EDF20AE4B0"
@@ -73,11 +114,46 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
+		}
+		{
+			id: "743115FEF72D1ED4"
+			x: 7.5d
 			y: 0.0d
+			dependencies: [
+				"14F155BDD5805DA8"
+				"541BB3513F773400"
+			]
+			rewards: [
+				{
+					id: "3C4D183BF44FB318"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "3E6C158D7DF7274C"
+					count: 2
+					item: {
+						count: 1
+						id: "create:railway_casing"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5447AF265657FC6B"
+					item: {
+						count: 1
+						id: "create:controls"
+					}
+					type: "item"
+				}
+			]
 		}
 		{
 			id: "77FC7AA97AA5647E"
+			x: 7.5d
+			y: 2.625d
 			dependencies: [
 				"14F155BDD5805DA8"
 			]
@@ -85,7 +161,7 @@
 				{
 					id: "3985EF4236EF2E45"
 					type: "xp"
-					xp: 25
+					xp: 60
 				}
 				{
 					id: "37A0FBBF292DB282"
@@ -106,11 +182,46 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 0.0d
+		}
+		{
+			id: "1401C6B7342900A6"
+			x: 10.0d
+			y: 1.75d
+			dependencies: [
+				"77FC7AA97AA5647E"
+			]
+			rewards: [
+				{
+					id: "55A09627308D9450"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "58F4BE24ACEC951B"
+					count: 4
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3B071E38761968F8"
+					count: 2L
+					item: {
+						count: 1
+						id: "create:track_signal"
+					}
+					type: "item"
+				}
+			]
 		}
 		{
 			id: "3D6A826163B5AAC4"
+			x: 10.0d
+			y: 3.5d
 			dependencies: [
 				"77FC7AA97AA5647E"
 			]
@@ -118,7 +229,7 @@
 				{
 					id: "377D24CD53C87292"
 					type: "xp"
-					xp: 25
+					xp: 150
 				}
 				{
 					id: "50EE05CCF99EF11F"
@@ -140,19 +251,19 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 0.0d
 		}
 		{
 			id: "3B4E8BA7A432F769"
+			x: 10.0d
+			y: 0.0d
 			dependencies: [
-				"3D6A826163B5AAC4"
+				"743115FEF72D1ED4"
 			]
 			rewards: [
 				{
 					id: "1C9D8392D27E2C63"
 					type: "xp"
-					xp: 25
+					xp: 150
 				}
 				{
 					id: "565BA3638DDF9BE2"
@@ -174,8 +285,6 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 0.0d
 		}
 	]
 }

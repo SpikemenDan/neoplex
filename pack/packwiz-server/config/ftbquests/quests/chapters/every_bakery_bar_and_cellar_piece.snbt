@@ -8,75 +8,9 @@
 		id: "brewery:bar_counter"
 	}
 	id: "56750DEEC8F3C4D9"
-	order_index: 59
+	order_index: 61
 	quest_links: []
 	quests: [
-		{
-			id: "331FB39C993210DD"
-			rewards: [
-				{
-					id: "12C0B80BE1AAF3BA"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5EFA38869791DE2A"
-					item: {
-						count: 1
-						id: "bakery:kitchen_sink"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
-		{
-			id: "38C001267A458A80"
-			rewards: [
-				{
-					id: "5E28CBDF141DBE6B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "120F489EF5874FB9"
-					item: {
-						count: 1
-						id: "bakery:baker_station"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "76542671BC826B69"
-			rewards: [
-				{
-					id: "157E9A735D4FF3B7"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5F22D5731DED9E73"
-					item: {
-						count: 1
-						id: "bakery:brick_counter"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
 		{
 			id: "167819D59345E4D2"
 			rewards: [
@@ -96,7 +30,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 0.0d
 			y: 3.0d
 		}
 		{
@@ -118,7 +52,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 1.5d
 			y: 3.0d
 		}
 		{
@@ -140,7 +74,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 3.0d
 		}
 		{
@@ -162,7 +96,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 4.5d
 			y: 3.0d
 		}
 		{
@@ -184,7 +118,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 3.0d
 		}
 		{
@@ -206,8 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 7.5d
+			y: 3.0d
 		}
 		{
 			id: "567F3ED7B234C7EB"
@@ -228,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "1112D4DB517260CC"
@@ -250,30 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
-			id: "345B321A3A6EA675"
-			rewards: [
-				{
-					id: "5576F8D6E09254B5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "757719960287BE41"
-					item: {
-						count: 1
-						id: "bakery:bread_crate"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "77C12176FFCD4386"
@@ -294,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -316,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -338,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -360,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -382,74 +294,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "7CECE6DA0DE1024F"
-			rewards: [
-				{
-					id: "304EF25CA58C2F7C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "12282A5D0A1A5ED8"
-					item: {
-						count: 1
-						id: "brewery:wooden_brewingstation"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "188921EC987F16A7"
-			rewards: [
-				{
-					id: "797608AD45009D16"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3E600B9D7559DF55"
-					item: {
-						count: 1
-						id: "brewery:copper_brewingstation"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "7835F1248F696155"
-			rewards: [
-				{
-					id: "7C14AD258D93DE2B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "35603627D80D43E8"
-					item: {
-						count: 1
-						id: "brewery:netherite_brewingstation"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
+			x: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "7228E96B299A6BA8"
@@ -470,8 +316,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 6.0d
+			x: 7.5d
+			y: 4.5d
 		}
 		{
 			id: "11BCEE3E3DE92E9A"
@@ -492,30 +338,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "572C71E02712F2CB"
-			rewards: [
-				{
-					id: "7599804B201FB1FE"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "56FDF5E1B3D72E05"
-					item: {
-						count: 1
-						id: "vinery:apple_press"
-					}
-					type: "item"
-				}
-			]
 			x: 9.0d
-			y: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "7DBAF434B2612591"
@@ -537,7 +361,7 @@
 				}
 			]
 			x: 10.5d
-			y: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "5C41F26B45B5A224"
@@ -559,7 +383,7 @@
 				}
 			]
 			x: 0.0d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "16E8127ABF8A6ED4"
@@ -581,7 +405,7 @@
 				}
 			]
 			x: 1.5d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "1194C7046B4A91D9"
@@ -603,7 +427,7 @@
 				}
 			]
 			x: 3.0d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "14204EA52A843BDD"
@@ -625,7 +449,7 @@
 				}
 			]
 			x: 4.5d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "354CFB3417D2EEDA"
@@ -647,29 +471,7 @@
 				}
 			]
 			x: 6.0d
-			y: 7.5d
-		}
-		{
-			id: "52B273F4C0FAEF68"
-			rewards: [
-				{
-					id: "18011628C40F4D25"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1654201BA711F7B5"
-					item: {
-						count: 1
-						id: "herbalbrews:tea_kettle"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "5D55B061040E22F3"
@@ -690,30 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 7.5d
-		}
-		{
-			id: "3B401542DAF889F0"
-			rewards: [
-				{
-					id: "32F46C8A2FE2F68E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3159A5575DB34255"
-					item: {
-						count: 1
-						id: "herbalbrews:cauldron"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "50414597393242F9"
@@ -734,14 +514,231 @@
 					type: "item"
 				}
 			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "331FB39C993210DD"
+			rewards: [
+				{
+					id: "12C0B80BE1AAF3BA"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5EFA38869791DE2A"
+					item: {
+						count: 1
+						id: "bakery:kitchen_sink"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "38C001267A458A80"
+			rewards: [
+				{
+					id: "5E28CBDF141DBE6B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "120F489EF5874FB9"
+					item: {
+						count: 1
+						id: "bakery:baker_station"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "76542671BC826B69"
+			rewards: [
+				{
+					id: "157E9A735D4FF3B7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5F22D5731DED9E73"
+					item: {
+						count: 1
+						id: "bakery:brick_counter"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "345B321A3A6EA675"
+			rewards: [
+				{
+					id: "5576F8D6E09254B5"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "757719960287BE41"
+					item: {
+						count: 1
+						id: "bakery:bread_crate"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "572C71E02712F2CB"
+			rewards: [
+				{
+					id: "7599804B201FB1FE"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "56FDF5E1B3D72E05"
+					item: {
+						count: 1
+						id: "vinery:apple_press"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "52B273F4C0FAEF68"
+			rewards: [
+				{
+					id: "18011628C40F4D25"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1654201BA711F7B5"
+					item: {
+						count: 1
+						id: "herbalbrews:tea_kettle"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "3B401542DAF889F0"
+			rewards: [
+				{
+					id: "32F46C8A2FE2F68E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3159A5575DB34255"
+					item: {
+						count: 1
+						id: "herbalbrews:cauldron"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "7CECE6DA0DE1024F"
+			rewards: [
+				{
+					id: "304EF25CA58C2F7C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "12282A5D0A1A5ED8"
+					item: {
+						count: 1
+						id: "brewery:wooden_brewingstation"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "188921EC987F16A7"
+			rewards: [
+				{
+					id: "797608AD45009D16"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "3E600B9D7559DF55"
+					item: {
+						count: 1
+						id: "brewery:copper_brewingstation"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "7835F1248F696155"
+			rewards: [
+				{
+					id: "7C14AD258D93DE2B"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "35603627D80D43E8"
+					item: {
+						count: 1
+						id: "brewery:netherite_brewingstation"
+					}
+					type: "item"
+				}
+			]
 			x: 0.0d
 			y: 9.0d
 		}
 		{
 			dependencies: [
-				"331FB39C993210DD"
-				"38C001267A458A80"
-				"76542671BC826B69"
 				"167819D59345E4D2"
 				"3EBC9CA54D64028B"
 				"7742A4A4CBB46320"
@@ -750,28 +747,31 @@
 				"1564A60B336F1F62"
 				"567F3ED7B234C7EB"
 				"1112D4DB517260CC"
-				"345B321A3A6EA675"
 				"77C12176FFCD4386"
 				"311E04FACC8A857E"
 				"151C9D0DEE78710F"
 				"13538A7D81ADF7C5"
 				"355C9D4354F86E82"
-				"7CECE6DA0DE1024F"
-				"188921EC987F16A7"
-				"7835F1248F696155"
 				"7228E96B299A6BA8"
 				"11BCEE3E3DE92E9A"
-				"572C71E02712F2CB"
 				"7DBAF434B2612591"
 				"5C41F26B45B5A224"
 				"16E8127ABF8A6ED4"
 				"1194C7046B4A91D9"
 				"14204EA52A843BDD"
 				"354CFB3417D2EEDA"
-				"52B273F4C0FAEF68"
 				"5D55B061040E22F3"
-				"3B401542DAF889F0"
 				"50414597393242F9"
+				"331FB39C993210DD"
+				"38C001267A458A80"
+				"76542671BC826B69"
+				"345B321A3A6EA675"
+				"572C71E02712F2CB"
+				"52B273F4C0FAEF68"
+				"3B401542DAF889F0"
+				"7CECE6DA0DE1024F"
+				"188921EC987F16A7"
+				"7835F1248F696155"
 			]
 			hide_dependency_lines: true
 			icon: {

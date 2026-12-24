@@ -8,7 +8,7 @@
 		id: "aquaculture:tuna"
 	}
 	id: "72E6CDB8399F55DC"
-	order_index: 28
+	order_index: 30
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "3AC955EF4F0198F6"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "520EBBB8F3D655DE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -56,56 +56,12 @@
 			y: 3.0d
 		}
 		{
-			id: "5A07C2EEEB90C398"
-			rewards: [
-				{
-					id: "125668D436D821FD"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "52E512658D4A9E5F"
-					item: {
-						count: 1
-						id: "aquaculture:pacific_halibut"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			id: "5EC3582278556E23"
-			rewards: [
-				{
-					id: "3B2CEDB8CC32E90B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "58B70AB61B2E829C"
-					item: {
-						count: 1
-						id: "aquaculture:atlantic_halibut"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
 			id: "5010F93D75B6FB96"
 			rewards: [
 				{
 					id: "5B7891704D37E56E"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -118,7 +74,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 3.0d
 		}
 		{
@@ -127,7 +83,7 @@
 				{
 					id: "59A3FB5078D6F200"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -140,7 +96,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 3.0d
 		}
 		{
@@ -149,7 +105,7 @@
 				{
 					id: "14F2805803FECBFB"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -162,7 +118,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 3.0d
 		}
 		{
@@ -171,7 +127,7 @@
 				{
 					id: "393A623DFFDD3A95"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -184,7 +140,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 3.0d
 		}
 		{
@@ -193,7 +149,7 @@
 				{
 					id: "7A2A9B79F624E5A7"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -206,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "7D26F974F28890F7"
@@ -215,7 +171,7 @@
 				{
 					id: "5E63DA9908C4ECBD"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -228,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "34B5AE69FF24500C"
@@ -237,7 +193,7 @@
 				{
 					id: "3BCBE0668A1F283D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -250,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -259,7 +215,7 @@
 				{
 					id: "1888EADADD112796"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -272,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -281,7 +237,7 @@
 				{
 					id: "7ABAAD235357F6C1"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -294,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -303,7 +259,7 @@
 				{
 					id: "1A045205CD28895A"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -316,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -325,7 +281,7 @@
 				{
 					id: "3B12C8D73825F0B5"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -338,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -347,7 +303,7 @@
 				{
 					id: "554064F29F04CC38"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -360,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -369,7 +325,7 @@
 				{
 					id: "597F99CDC21037AC"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -382,8 +338,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 9.0d
+			y: 4.5d
 		}
 		{
 			id: "1826EF25F03A91EF"
@@ -391,7 +347,7 @@
 				{
 					id: "76C5DD27EB17B9BE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -404,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "52AB680700B3FB12"
@@ -413,7 +369,7 @@
 				{
 					id: "1DC8218B3D757FE8"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -426,29 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "53F664695A9C9D0C"
-			rewards: [
-				{
-					id: "176B4258619A6ED2"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "38AB662992120A5D"
-					item: {
-						count: 1
-						id: "aquaculture:muskellunge"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -457,7 +391,7 @@
 				{
 					id: "3F24D303BF5F5F7A"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -470,29 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "1211C64B9C7482B9"
-			rewards: [
-				{
-					id: "735AB9C26097655E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "117194DDF085BD77"
-					item: {
-						count: 1
-						id: "aquaculture:arapaima"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -501,7 +413,7 @@
 				{
 					id: "112DB894F0CE2EFD"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -514,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -523,7 +435,7 @@
 				{
 					id: "73FA3F948B22E2F3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -536,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -545,7 +457,7 @@
 				{
 					id: "5F52A6316964FA35"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -558,8 +470,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			id: "1392EAF2ABFA0907"
@@ -567,7 +479,7 @@
 				{
 					id: "5A4E6AEA12E90113"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -580,30 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
-		}
-		{
-			id: "11B94A3A585599CA"
-			rewards: [
-				{
-					id: "7B6C8482EBF4184C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3DE337CF5C8B323D"
-					item: {
-						count: 1
-						id: "aquaculture:jellyfish"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "73587F7F2CECA055"
@@ -611,7 +501,7 @@
 				{
 					id: "5F5CA03A982AB133"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -620,6 +510,116 @@
 					item: {
 						count: 1
 						id: "aquaculture:red_grouper"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "5A07C2EEEB90C398"
+			rewards: [
+				{
+					id: "125668D436D821FD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "52E512658D4A9E5F"
+					item: {
+						count: 1
+						id: "aquaculture:pacific_halibut"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "5EC3582278556E23"
+			rewards: [
+				{
+					id: "3B2CEDB8CC32E90B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "58B70AB61B2E829C"
+					item: {
+						count: 1
+						id: "aquaculture:atlantic_halibut"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "53F664695A9C9D0C"
+			rewards: [
+				{
+					id: "176B4258619A6ED2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "38AB662992120A5D"
+					item: {
+						count: 1
+						id: "aquaculture:muskellunge"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "1211C64B9C7482B9"
+			rewards: [
+				{
+					id: "735AB9C26097655E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "117194DDF085BD77"
+					item: {
+						count: 1
+						id: "aquaculture:arapaima"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "11B94A3A585599CA"
+			rewards: [
+				{
+					id: "7B6C8482EBF4184C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3DE337CF5C8B323D"
+					item: {
+						count: 1
+						id: "aquaculture:jellyfish"
 					}
 					type: "item"
 				}
@@ -633,7 +633,7 @@
 				{
 					id: "5E793CA82025E326"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -655,7 +655,7 @@
 				{
 					id: "1EC368035D4CB31B"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -675,8 +675,6 @@
 			dependencies: [
 				"13322F3A7C011CD1"
 				"14FB9E071ED823BA"
-				"5A07C2EEEB90C398"
-				"5EC3582278556E23"
 				"5010F93D75B6FB96"
 				"5F193BDE33A992AB"
 				"131ED7176C1E5B39"
@@ -692,15 +690,17 @@
 				"39A75204B9C6D04B"
 				"1826EF25F03A91EF"
 				"52AB680700B3FB12"
-				"53F664695A9C9D0C"
 				"7D2F04C53074973C"
-				"1211C64B9C7482B9"
 				"77E633DF9D4DAE55"
 				"175FBC16A715ECB8"
 				"39826D6B7D203145"
 				"1392EAF2ABFA0907"
-				"11B94A3A585599CA"
 				"73587F7F2CECA055"
+				"5A07C2EEEB90C398"
+				"5EC3582278556E23"
+				"53F664695A9C9D0C"
+				"1211C64B9C7482B9"
+				"11B94A3A585599CA"
 				"582977D300B7B392"
 				"39E937295A11B1F6"
 			]

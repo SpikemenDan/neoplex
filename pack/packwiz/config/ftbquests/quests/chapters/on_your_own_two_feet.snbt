@@ -8,7 +8,7 @@
 		id: "minecraft:leather_boots"
 	}
 	id: "70482633B47DEA00"
-	order_index: 72
+	order_index: 74
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "13C2877A819C04D7"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -37,7 +37,7 @@
 				{
 					id: "5702AEAA63B9D41B"
 					type: "xp"
-					xp: 50
+					xp: 25
 				}
 			]
 			tasks: [
@@ -57,7 +57,7 @@
 				{
 					id: "17C96576947EA526"
 					type: "xp"
-					xp: 50
+					xp: 25
 				}
 			]
 			tasks: [
@@ -77,7 +77,7 @@
 				{
 					id: "5169C93C20AD6EE5"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -97,7 +97,7 @@
 				{
 					id: "3C67D5B6912BD5BC"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -117,7 +117,7 @@
 				{
 					id: "1721022DC4B917B1"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -137,7 +137,7 @@
 				{
 					id: "384DF7D2644B25DA"
 					type: "xp"
-					xp: 50
+					xp: 400
 				}
 			]
 			tasks: [
@@ -157,7 +157,7 @@
 				{
 					id: "1A224E68AA95660F"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -177,7 +177,7 @@
 				{
 					id: "72E0B940E84C3F61"
 					type: "xp"
-					xp: 50
+					xp: 25
 				}
 			]
 			tasks: [
@@ -197,7 +197,7 @@
 				{
 					id: "32B369EA5ABC37B1"
 					type: "xp"
-					xp: 50
+					xp: 25
 				}
 			]
 			tasks: [
@@ -217,7 +217,7 @@
 				{
 					id: "1C9D506D308EECA6"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "7561A6A06C643CEC"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -257,7 +257,7 @@
 				{
 					id: "79719EE73DB7318F"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -277,7 +277,7 @@
 				{
 					id: "5707325688E17D19"
 					type: "xp"
-					xp: 50
+					xp: 400
 				}
 			]
 			tasks: [
@@ -297,7 +297,7 @@
 				{
 					id: "7300F7512D22921A"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -317,7 +317,7 @@
 				{
 					id: "70BA6CCAC0651B94"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -337,7 +337,7 @@
 				{
 					id: "3CD1FC19780BB198"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -357,7 +357,7 @@
 				{
 					id: "3CC201AB8EF59B36"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -377,7 +377,7 @@
 				{
 					id: "79C1C0D0605654DB"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -397,7 +397,7 @@
 				{
 					id: "145BA13A8C098093"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -417,7 +417,7 @@
 				{
 					id: "5B2B5E43B5905FA3"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -437,7 +437,7 @@
 				{
 					id: "185F3C04A25356A7"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -457,7 +457,7 @@
 				{
 					id: "57B9DE585C4BBCAA"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -477,7 +477,7 @@
 				{
 					id: "5CDEA12A4EF49EE7"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -497,7 +497,7 @@
 				{
 					id: "7856EDBE14764F14"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -517,7 +517,7 @@
 				{
 					id: "30044DFBCE76F0DF"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -537,7 +537,7 @@
 				{
 					id: "191C659DBE20CF78"
 					type: "xp"
-					xp: 50
+					xp: 10
 				}
 			]
 			tasks: [
@@ -557,7 +557,7 @@
 				{
 					id: "5409060A5275BF53"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -577,7 +577,7 @@
 				{
 					id: "3C53B23C68978194"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [

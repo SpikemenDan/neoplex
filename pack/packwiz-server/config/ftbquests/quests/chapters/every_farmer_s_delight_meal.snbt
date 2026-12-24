@@ -8,7 +8,7 @@
 		id: "farmersdelight:roast_chicken_block"
 	}
 	id: "1BD88D46392C54A5"
-	order_index: 27
+	order_index: 29
 	quest_links: []
 	quests: [
 		{
@@ -430,28 +430,6 @@
 			y: 6.0d
 		}
 		{
-			id: "11404A11ACE9FCBF"
-			rewards: [
-				{
-					id: "31117BAC91559342"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1BAAF5ED19EFC187"
-					item: {
-						count: 1
-						id: "farmersdelight:bacon_and_eggs"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
 			id: "73F9FF1578B8FF74"
 			rewards: [
 				{
@@ -470,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -492,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -514,7 +492,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 6.0d
 		}
 		{
@@ -536,7 +514,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 6.0d
 		}
 		{
@@ -558,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "73AC83FF54736C3D"
@@ -580,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -602,29 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
-		}
-		{
-			id: "154862C438EE839F"
-			rewards: [
-				{
-					id: "1EB2EDE03808EA5E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5603E7C6A38DB6ED"
-					item: {
-						count: 1
-						id: "farmersdelight:bacon_sandwich"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -646,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -668,7 +624,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 7.5d
 		}
 		{
@@ -690,7 +646,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 7.5d
 		}
 		{
@@ -712,7 +668,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 7.5d
 		}
 		{
@@ -734,8 +690,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 9.0d
+			y: 7.5d
 		}
 		{
 			id: "19A602271FC363FA"
@@ -756,8 +712,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
+			x: 10.5d
+			y: 7.5d
 		}
 		{
 			id: "318B3C253291F35F"
@@ -778,7 +734,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 9.0d
 		}
 		{
@@ -800,7 +756,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 9.0d
 		}
 		{
@@ -822,7 +778,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 9.0d
 		}
 		{
@@ -844,7 +800,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 9.0d
 		}
 		{
@@ -866,7 +822,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 9.0d
 		}
 		{
@@ -888,7 +844,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 9.0d
 		}
 		{
@@ -910,8 +866,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 10.5d
+			x: 9.0d
+			y: 9.0d
 		}
 		{
 			id: "1803B380AF736AFF"
@@ -932,8 +888,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 10.5d
+			x: 10.5d
+			y: 9.0d
 		}
 		{
 			id: "772FD9D4262ACAE3"
@@ -954,7 +910,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 10.5d
 		}
 		{
@@ -976,7 +932,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 10.5d
 		}
 		{
@@ -994,6 +950,50 @@
 					item: {
 						count: 1
 						id: "farmersdelight:melon_juice"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "11404A11ACE9FCBF"
+			rewards: [
+				{
+					id: "31117BAC91559342"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1BAAF5ED19EFC187"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_and_eggs"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			id: "154862C438EE839F"
+			rewards: [
+				{
+					id: "1EB2EDE03808EA5E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5603E7C6A38DB6ED"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
 					}
 					type: "item"
 				}
@@ -1022,7 +1022,6 @@
 				"795C815223C6D8ED"
 				"164508C8844FE121"
 				"7C33BE1F1C0E31E1"
-				"11404A11ACE9FCBF"
 				"73F9FF1578B8FF74"
 				"3BAF2C325F8BF67E"
 				"5617FDFBC71C00BF"
@@ -1030,7 +1029,6 @@
 				"3C7BA65FBFF179C3"
 				"73AC83FF54736C3D"
 				"5760CBAC896C130C"
-				"154862C438EE839F"
 				"5D5FE0AB01DF1E5B"
 				"3F3827F45476CFAC"
 				"723EE4BBA8511C84"
@@ -1048,6 +1046,8 @@
 				"772FD9D4262ACAE3"
 				"728E446BF8EBB34C"
 				"11A045FD15484711"
+				"11404A11ACE9FCBF"
+				"154862C438EE839F"
 			]
 			hide_dependency_lines: true
 			icon: {

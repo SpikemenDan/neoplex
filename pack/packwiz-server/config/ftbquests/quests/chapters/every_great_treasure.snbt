@@ -8,24 +8,24 @@
 		id: "minecraft:totem_of_undying"
 	}
 	id: "19108DF370358C46"
-	order_index: 71
+	order_index: 73
 	quest_links: []
 	quests: [
 		{
-			id: "7010DC87DEFD8036"
+			id: "700622C45E6048B9"
 			rewards: [
 				{
-					id: "7D6075C4983C60B0"
+					id: "7AFEC824AC1AC11D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
 				{
-					id: "3B91487CE2CBF195"
+					id: "533CE0E143AC42C3"
 					item: {
 						count: 1
-						id: "minecraft:totem_of_undying"
+						id: "minecraft:name_tag"
 					}
 					type: "item"
 				}
@@ -34,20 +34,20 @@
 			y: 3.0d
 		}
 		{
-			id: "17397915A7825BD6"
+			id: "7010DC87DEFD8036"
 			rewards: [
 				{
-					id: "518207BAD797428F"
+					id: "7D6075C4983C60B0"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
 				{
-					id: "578E0AE1B954C089"
+					id: "3B91487CE2CBF195"
 					item: {
 						count: 1
-						id: "minecraft:elytra"
+						id: "minecraft:totem_of_undying"
 					}
 					type: "item"
 				}
@@ -61,7 +61,7 @@
 				{
 					id: "7817DE2B2C768BD8"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "53C45988D18483FC"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "7FCAF0504444637D"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "58DAFB6C148A5609"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -144,34 +144,12 @@
 			y: 3.0d
 		}
 		{
-			id: "31ADDB6E49D9A1CF"
-			rewards: [
-				{
-					id: "393E96B8E7985F67"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7E7C21D52E583D9C"
-					item: {
-						count: 1
-						id: "minecraft:beacon"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
 			id: "37A11CF7FC640064"
 			rewards: [
 				{
 					id: "3DEFC1763D9CC2AC"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -184,7 +162,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 3.0d
 		}
 		{
@@ -193,7 +171,7 @@
 				{
 					id: "7FBFFEA97FF1746E"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -206,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "5F8A0376AF8DA8A9"
@@ -215,7 +193,7 @@
 				{
 					id: "1AD718AA4D3C7C4B"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -228,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -237,7 +215,7 @@
 				{
 					id: "34C5740C6B873108"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -250,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -259,7 +237,7 @@
 				{
 					id: "59C902DF088F3EF3"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -272,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -281,7 +259,7 @@
 				{
 					id: "551C1694FF498DA4"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -294,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -303,7 +281,7 @@
 				{
 					id: "7146EEAF648C8B00"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -316,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -325,7 +303,7 @@
 				{
 					id: "7CF6D544EB250CEA"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -338,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -347,7 +325,7 @@
 				{
 					id: "14C0DAE9ECCD609F"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -360,7 +338,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 4.5d
 		}
 		{
@@ -369,7 +347,7 @@
 				{
 					id: "7102DEE683AEB274"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -382,30 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "700622C45E6048B9"
-			rewards: [
-				{
-					id: "7AFEC824AC1AC11D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "533CE0E143AC42C3"
-					item: {
-						count: 1
-						id: "minecraft:name_tag"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "5005B3A61B2E9DBE"
@@ -413,7 +369,7 @@
 				{
 					id: "7328870A6125696E"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -426,29 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "5B6456349697E18F"
-			rewards: [
-				{
-					id: "5FB3D98507900F1F"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "76525CE363D60BC7"
-					item: {
-						count: 1
-						id: "minecraft:dragon_head"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -457,7 +391,7 @@
 				{
 					id: "594E857357C65B18"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -470,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -479,7 +413,7 @@
 				{
 					id: "3965F4F9A065964B"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -492,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -501,7 +435,7 @@
 				{
 					id: "755DC2FC50FBCC83"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -514,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -523,7 +457,7 @@
 				{
 					id: "1A5C9134D02673ED"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -536,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -545,7 +479,7 @@
 				{
 					id: "553AABB3B955472E"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -558,8 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "3638CB63AC89997A"
@@ -567,7 +501,7 @@
 				{
 					id: "5A876325D1581E21"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -580,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "1B28616288FB14EC"
@@ -589,7 +523,7 @@
 				{
 					id: "5F6F2105A5761B52"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -602,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "7039F6144B8885F3"
@@ -611,7 +545,7 @@
 				{
 					id: "37520A1F63B11382"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -624,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -633,7 +567,7 @@
 				{
 					id: "5BCF5D7C0F3C5AA1"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -646,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -655,7 +589,7 @@
 				{
 					id: "3C831F32FD4B0296"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -668,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -677,7 +611,7 @@
 				{
 					id: "52BFEA0A6AD55732"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -690,7 +624,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 4.5d
 			y: 7.5d
 		}
 		{
@@ -699,7 +633,7 @@
 				{
 					id: "12AEAB82D3140927"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -712,7 +646,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 7.5d
 		}
 		{
@@ -721,7 +655,7 @@
 				{
 					id: "3CAB720A483C16CF"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -734,18 +668,83 @@
 					type: "item"
 				}
 			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "17397915A7825BD6"
+			rewards: [
+				{
+					id: "518207BAD797428F"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "578E0AE1B954C089"
+					item: {
+						count: 1
+						id: "minecraft:elytra"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "31ADDB6E49D9A1CF"
+			rewards: [
+				{
+					id: "393E96B8E7985F67"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "7E7C21D52E583D9C"
+					item: {
+						count: 1
+						id: "minecraft:beacon"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "5B6456349697E18F"
+			rewards: [
+				{
+					id: "5FB3D98507900F1F"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "76525CE363D60BC7"
+					item: {
+						count: 1
+						id: "minecraft:dragon_head"
+					}
+					type: "item"
+				}
+			]
 			x: 0.0d
 			y: 9.0d
 		}
 		{
 			dependencies: [
+				"700622C45E6048B9"
 				"7010DC87DEFD8036"
-				"17397915A7825BD6"
 				"15587696B2EA96B7"
 				"35EF80DF6AAD2FD1"
 				"3330A0F680CBF5E4"
 				"7D4932235FADCEF5"
-				"31ADDB6E49D9A1CF"
 				"37A11CF7FC640064"
 				"558A972EF1D0B953"
 				"5F8A0376AF8DA8A9"
@@ -756,9 +755,7 @@
 				"35A7E394B719327F"
 				"1005038A9DDCD0BD"
 				"5F72824312E32F14"
-				"700622C45E6048B9"
 				"5005B3A61B2E9DBE"
-				"5B6456349697E18F"
 				"3949616040907040"
 				"5D2F4C1EFF1BCC89"
 				"19AF661E94EB0C98"
@@ -772,6 +769,9 @@
 				"7CDB75AF2B331F8F"
 				"19A16CC4C8F1B01F"
 				"1AA5AFFAB97F3286"
+				"17397915A7825BD6"
+				"31ADDB6E49D9A1CF"
+				"5B6456349697E18F"
 			]
 			hide_dependency_lines: true
 			icon: {

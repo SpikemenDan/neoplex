@@ -8,31 +8,9 @@
 		id: "zenadesidelight:naan"
 	}
 	id: "75D4764A23BD0558"
-	order_index: 30
+	order_index: 32
 	quest_links: []
 	quests: [
-		{
-			id: "7D1AE96B5D47BB96"
-			rewards: [
-				{
-					id: "3C4F05F7F92EE6F4"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "576EAAE538056D9D"
-					item: {
-						count: 1
-						id: "zenadesidelight:naan"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
 		{
 			id: "5972F45D49E75491"
 			rewards: [
@@ -52,29 +30,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "7E6BA073F205FB5E"
-			rewards: [
-				{
-					id: "337A0277ED3D7745"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1EA9DF07F77BF3E2"
-					item: {
-						count: 1
-						id: "zenadesidelight:tandoori_chicken"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
+			x: 0.0d
 			y: 3.0d
 		}
 		{
@@ -96,7 +52,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 3.0d
 		}
 		{
@@ -118,51 +74,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "7BC4A8EE23A8479C"
-			rewards: [
-				{
-					id: "349A40C3F869048E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5A3371E47FFFB919"
-					item: {
-						count: 1
-						id: "zenadesidelight:dahi"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "3DF79B8E540E01F1"
-			rewards: [
-				{
-					id: "57F3E687EA5BA181"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "12925E3FE8050399"
-					item: {
-						count: 1
-						id: "zenadesidelight:mishti_doi"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
+			x: 3.0d
 			y: 3.0d
 		}
 		{
@@ -184,7 +96,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 4.5d
 			y: 3.0d
 		}
 		{
@@ -206,8 +118,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			id: "3931318B0D62F962"
@@ -228,21 +140,109 @@
 					type: "item"
 				}
 			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "7D1AE96B5D47BB96"
+			rewards: [
+				{
+					id: "3C4F05F7F92EE6F4"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "576EAAE538056D9D"
+					item: {
+						count: 1
+						id: "zenadesidelight:naan"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "7E6BA073F205FB5E"
+			rewards: [
+				{
+					id: "337A0277ED3D7745"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1EA9DF07F77BF3E2"
+					item: {
+						count: 1
+						id: "zenadesidelight:tandoori_chicken"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "7BC4A8EE23A8479C"
+			rewards: [
+				{
+					id: "349A40C3F869048E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5A3371E47FFFB919"
+					item: {
+						count: 1
+						id: "zenadesidelight:dahi"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "3DF79B8E540E01F1"
+			rewards: [
+				{
+					id: "57F3E687EA5BA181"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "12925E3FE8050399"
+					item: {
+						count: 1
+						id: "zenadesidelight:mishti_doi"
+					}
+					type: "item"
+				}
+			]
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: [
-				"7D1AE96B5D47BB96"
 				"5972F45D49E75491"
-				"7E6BA073F205FB5E"
 				"53D6B6EFF148004E"
 				"5F109A58E3CF18FB"
-				"7BC4A8EE23A8479C"
-				"3DF79B8E540E01F1"
 				"756C80C449CD96D7"
 				"321208EC25044529"
 				"3931318B0D62F962"
+				"7D1AE96B5D47BB96"
+				"7E6BA073F205FB5E"
+				"7BC4A8EE23A8479C"
+				"3DF79B8E540E01F1"
 			]
 			hide_dependency_lines: true
 			icon: {

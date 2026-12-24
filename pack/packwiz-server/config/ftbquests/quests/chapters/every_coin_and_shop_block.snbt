@@ -8,7 +8,7 @@
 		id: "numismatics:vendor"
 	}
 	id: "1D88F0463AAF9CF9"
-	order_index: 53
+	order_index: 55
 	quest_links: []
 	quests: [
 		{
@@ -34,248 +34,6 @@
 			y: 3.0d
 		}
 		{
-			id: "1EDBFFCD4C301F03"
-			rewards: [
-				{
-					id: "3A4106CF48FFB787"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1976D86F773EACA4"
-					item: {
-						count: 1
-						id: "numismatics:bevel"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "5D76B69A2E60C3C7"
-			rewards: [
-				{
-					id: "330435FE22FC427B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "54F92929C22CF835"
-					item: {
-						count: 1
-						id: "numismatics:sprocket"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			id: "1D431E01AB3FC885"
-			rewards: [
-				{
-					id: "36796BC443677E27"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1219B642CCE6EDB1"
-					item: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
-			id: "3F5E10F754F8897B"
-			rewards: [
-				{
-					id: "1CB8C219445A9EFB"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1DB9C60A45505697"
-					item: {
-						count: 1
-						id: "numismatics:crown"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "33FABEE755B0CD7F"
-			rewards: [
-				{
-					id: "50974FEE39399DE6"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "54C6BFBBC1F7748D"
-					item: {
-						count: 1
-						id: "numismatics:sun"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "1F8EB1059B032F87"
-			rewards: [
-				{
-					id: "5371BB40C5EB06A3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "574208ACD7CD5BC6"
-					item: {
-						count: 1
-						id: "numismatics:banking_guide"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "141F542F9A99F651"
-			rewards: [
-				{
-					id: "33BD0C58117B8A95"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1BCB07ED50AB22E4"
-					item: {
-						count: 1
-						id: "numismatics:andesite_depositor"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "318A78F70F6D2F94"
-			rewards: [
-				{
-					id: "1F4FB1F7154A8A9A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "398E24FB2898E23C"
-					item: {
-						count: 1
-						id: "numismatics:brass_depositor"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
-		}
-		{
-			id: "7612FF2DE74FBF75"
-			rewards: [
-				{
-					id: "3D9278E5D14AF832"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "30816DD71A99A205"
-					item: {
-						count: 1
-						id: "numismatics:vendor"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 4.5d
-		}
-		{
-			id: "18890B955928CD08"
-			rewards: [
-				{
-					id: "1EB288D9B055A6C0"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7419C79CCD6EDF50"
-					item: {
-						count: 1
-						id: "numismatics:salepoint"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
-			id: "75EF91D130110D5B"
-			rewards: [
-				{
-					id: "777FB9B80FEAB0CF"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "12B7579ED3C0C5D7"
-					item: {
-						count: 1
-						id: "numismatics:white_card"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
 			id: "3ED5107451206022"
 			rewards: [
 				{
@@ -294,7 +52,205 @@
 					type: "item"
 				}
 			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "1EDBFFCD4C301F03"
+			rewards: [
+				{
+					id: "3A4106CF48FFB787"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1976D86F773EACA4"
+					item: {
+						count: 1
+						id: "numismatics:bevel"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "5D76B69A2E60C3C7"
+			rewards: [
+				{
+					id: "330435FE22FC427B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "54F92929C22CF835"
+					item: {
+						count: 1
+						id: "numismatics:sprocket"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1F8EB1059B032F87"
+			rewards: [
+				{
+					id: "5371BB40C5EB06A3"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "574208ACD7CD5BC6"
+					item: {
+						count: 1
+						id: "numismatics:banking_guide"
+					}
+					type: "item"
+				}
+			]
 			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "141F542F9A99F651"
+			rewards: [
+				{
+					id: "33BD0C58117B8A95"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1BCB07ED50AB22E4"
+					item: {
+						count: 1
+						id: "numismatics:andesite_depositor"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "318A78F70F6D2F94"
+			rewards: [
+				{
+					id: "1F4FB1F7154A8A9A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "398E24FB2898E23C"
+					item: {
+						count: 1
+						id: "numismatics:brass_depositor"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "7612FF2DE74FBF75"
+			rewards: [
+				{
+					id: "3D9278E5D14AF832"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "30816DD71A99A205"
+					item: {
+						count: 1
+						id: "numismatics:vendor"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "1D431E01AB3FC885"
+			rewards: [
+				{
+					id: "36796BC443677E27"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1219B642CCE6EDB1"
+					item: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "18890B955928CD08"
+			rewards: [
+				{
+					id: "1EB288D9B055A6C0"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7419C79CCD6EDF50"
+					item: {
+						count: 1
+						id: "numismatics:salepoint"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "75EF91D130110D5B"
+			rewards: [
+				{
+					id: "777FB9B80FEAB0CF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "12B7579ED3C0C5D7"
+					item: {
+						count: 1
+						id: "numismatics:white_card"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -303,7 +259,7 @@
 				{
 					id: "3D5422FE38056597"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -316,25 +272,69 @@
 					type: "item"
 				}
 			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3F5E10F754F8897B"
+			rewards: [
+				{
+					id: "1CB8C219445A9EFB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "1DB9C60A45505697"
+					item: {
+						count: 1
+						id: "numismatics:crown"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "33FABEE755B0CD7F"
+			rewards: [
+				{
+					id: "50974FEE39399DE6"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "54C6BFBBC1F7748D"
+					item: {
+						count: 1
+						id: "numismatics:sun"
+					}
+					type: "item"
+				}
+			]
 			x: 7.5d
 			y: 4.5d
 		}
 		{
 			dependencies: [
 				"5C4DE4056A52784E"
+				"3ED5107451206022"
 				"1EDBFFCD4C301F03"
 				"5D76B69A2E60C3C7"
-				"1D431E01AB3FC885"
-				"3F5E10F754F8897B"
-				"33FABEE755B0CD7F"
 				"1F8EB1059B032F87"
 				"141F542F9A99F651"
 				"318A78F70F6D2F94"
 				"7612FF2DE74FBF75"
+				"1D431E01AB3FC885"
 				"18890B955928CD08"
 				"75EF91D130110D5B"
-				"3ED5107451206022"
 				"1FF8AEF4A60746AF"
+				"3F5E10F754F8897B"
+				"33FABEE755B0CD7F"
 			]
 			hide_dependency_lines: true
 			icon: {

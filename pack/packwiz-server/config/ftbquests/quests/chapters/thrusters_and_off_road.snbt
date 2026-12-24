@@ -8,207 +8,9 @@
 		id: "createpropulsion:thruster"
 	}
 	id: "1DC1EB78CF23D0B1"
-	order_index: 48
+	order_index: 50
 	quest_links: []
 	quests: [
-		{
-			id: "1317F328534BB5AA"
-			rewards: [
-				{
-					id: "13944A49C3228456"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1FC44282EBAF67AA"
-					item: {
-						count: 1
-						id: "createpropulsion:hydropump"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
-		{
-			id: "7D694005CDD5DE28"
-			rewards: [
-				{
-					id: "345715B79250A658"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5EAF019B1B39438B"
-					item: {
-						count: 1
-						id: "createpropulsion:rcs_thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "1553029A9B965CE0"
-			rewards: [
-				{
-					id: "10D70D237B4B005B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "394661E83C337A4C"
-					item: {
-						count: 1
-						id: "createpropulsion:single_rcs_thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			id: "3F277F72BC457649"
-			rewards: [
-				{
-					id: "35B9C80B87E5AB92"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "178409E432F62133"
-					item: {
-						count: 1
-						id: "createpropulsion:thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
-			id: "124115554900850E"
-			rewards: [
-				{
-					id: "511432488CC0A087"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3D7A29A2025A782C"
-					item: {
-						count: 1
-						id: "createpropulsion:ion_thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "12E4D5B01D1F54A3"
-			rewards: [
-				{
-					id: "12CE16BCB1FA7CD6"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1E3C1C6A9C8D0015"
-					item: {
-						count: 1
-						id: "createpropulsion:vector_thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "365D73D1B0B03705"
-			rewards: [
-				{
-					id: "3A68E8A9CC71CE86"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "54B2908D5A97FA30"
-					item: {
-						count: 1
-						id: "createpropulsion:liquid_vector_thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "71AFB79A520ADC32"
-			rewards: [
-				{
-					id: "3CCE5569B2AB06D9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7818F2DD117CAC44"
-					item: {
-						count: 1
-						id: "createpropulsion:solid_fuel_thruster"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "1336024E5015D85C"
-			rewards: [
-				{
-					id: "3CA86785965BDD21"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1017040E7A2F654D"
-					item: {
-						count: 1
-						id: "createpropulsion:redstone_converter"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
-		}
 		{
 			id: "35457744F3EDE048"
 			rewards: [
@@ -228,74 +30,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
-		}
-		{
-			id: "77964EE70DEB19BA"
-			rewards: [
-				{
-					id: "57C1BED984CEAD01"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7D208910CFB0BCA8"
-					item: {
-						count: 1
-						id: "createpropulsion:solid_burner"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
-			id: "1543948E84424302"
-			rewards: [
-				{
-					id: "329FAA9D1E1FB902"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5869337F7DEE24B4"
-					item: {
-						count: 1
-						id: "createpropulsion:liquid_burner"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
-			id: "337DED6812B1914A"
-			rewards: [
-				{
-					id: "576E55C4AB5320EC"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3B09D1A94497CCE0"
-					item: {
-						count: 1
-						id: "createpropulsion:stirling_engine"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
+			x: 0.0d
+			y: 3.0d
 		}
 		{
 			id: "5FA34B1B2FDD5E34"
@@ -316,8 +52,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 4.5d
+			x: 1.5d
+			y: 3.0d
 		}
 		{
 			id: "75E81B891F0BD5CD"
@@ -338,8 +74,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 4.5d
+			x: 3.0d
+			y: 3.0d
 		}
 		{
 			id: "169CE0D135268E13"
@@ -360,8 +96,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 4.5d
+			x: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "398A2776E1E6BD43"
@@ -382,8 +118,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			id: "178E886B9EF7619A"
@@ -404,8 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
+			x: 7.5d
+			y: 3.0d
 		}
 		{
 			id: "598C7A7050AFC685"
@@ -426,30 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "1DCEB624692A8853"
-			rewards: [
-				{
-					id: "156A6EF4FFBA6265"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "31CDCF6AB102D1AB"
-					item: {
-						count: 1
-						id: "createpropulsion:coral_generator"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "3FB86FCD931FE169"
@@ -470,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 6.0d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "3743ED6F5EEF9AF1"
@@ -492,30 +206,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "5F12375B48E49C68"
-			rewards: [
-				{
-					id: "1F5631993B003F6D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5B28A6A26DEB2F87"
-					item: {
-						count: 1
-						id: "createpropulsion:lidar"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 6.0d
+			x: 0.0d
+			y: 4.5d
 		}
 		{
 			id: "5AA13E9BF4E2847E"
@@ -536,52 +228,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 6.0d
-		}
-		{
-			id: "30BFA8AB22A25D49"
-			rewards: [
-				{
-					id: "5BC5070EBC676016"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "599D3CE3E3EAF939"
-					item: {
-						count: 1
-						id: "createpropulsion:vector_core"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 7.5d
-		}
-		{
-			id: "329E101D6CC5442A"
-			rewards: [
-				{
-					id: "547F944925573A6E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "702BCC5E88EDB4C0"
-					item: {
-						count: 1
-						id: "createpropulsion:hush_kit"
-					}
-					type: "item"
-				}
-			]
 			x: 1.5d
-			y: 7.5d
+			y: 4.5d
 		}
 		{
 			id: "50295872D5EDDB13"
@@ -603,7 +251,7 @@
 				}
 			]
 			x: 3.0d
-			y: 7.5d
+			y: 4.5d
 		}
 		{
 			id: "3014180513A61A7E"
@@ -625,7 +273,7 @@
 				}
 			]
 			x: 4.5d
-			y: 7.5d
+			y: 4.5d
 		}
 		{
 			id: "79CA3B440E59E0D1"
@@ -647,29 +295,161 @@
 				}
 			]
 			x: 6.0d
-			y: 7.5d
+			y: 4.5d
 		}
 		{
-			id: "5AAD9DD15225CB8E"
+			id: "1317F328534BB5AA"
 			rewards: [
 				{
-					id: "51ABC739D8BC5718"
+					id: "13944A49C3228456"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
 				{
-					id: "3751A6B7B5F3AF8D"
+					id: "1FC44282EBAF67AA"
 					item: {
 						count: 1
-						id: "offroad:borehead_bearing"
+						id: "createpropulsion:hydropump"
 					}
 					type: "item"
 				}
 			]
 			x: 7.5d
-			y: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "124115554900850E"
+			rewards: [
+				{
+					id: "511432488CC0A087"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3D7A29A2025A782C"
+					item: {
+						count: 1
+						id: "createpropulsion:ion_thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "71AFB79A520ADC32"
+			rewards: [
+				{
+					id: "3CCE5569B2AB06D9"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7818F2DD117CAC44"
+					item: {
+						count: 1
+						id: "createpropulsion:solid_fuel_thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "1336024E5015D85C"
+			rewards: [
+				{
+					id: "3CA86785965BDD21"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1017040E7A2F654D"
+					item: {
+						count: 1
+						id: "createpropulsion:redstone_converter"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1543948E84424302"
+			rewards: [
+				{
+					id: "329FAA9D1E1FB902"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5869337F7DEE24B4"
+					item: {
+						count: 1
+						id: "createpropulsion:liquid_burner"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "1DCEB624692A8853"
+			rewards: [
+				{
+					id: "156A6EF4FFBA6265"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "31CDCF6AB102D1AB"
+					item: {
+						count: 1
+						id: "createpropulsion:coral_generator"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "329E101D6CC5442A"
+			rewards: [
+				{
+					id: "547F944925573A6E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "702BCC5E88EDB4C0"
+					item: {
+						count: 1
+						id: "createpropulsion:hush_kit"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
 		}
 		{
 			id: "7DE33E4035CF97F4"
@@ -677,7 +457,7 @@
 				{
 					id: "7F6BAD288E6BC221"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -690,8 +470,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 7.5d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			id: "1AC78F0EAFA4DB06"
@@ -699,7 +479,7 @@
 				{
 					id: "1DB772DA7ED02DB3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -712,8 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "748470D005207F13"
@@ -721,7 +501,7 @@
 				{
 					id: "5E1A63F99D1DDA2E"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -734,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "7AAA767D049E832A"
@@ -743,7 +523,7 @@
 				{
 					id: "704394D75F3C004D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -756,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "1D5176F8CBDBFC97"
@@ -765,7 +545,7 @@
 				{
 					id: "19AB3655590BCF5A"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -778,8 +558,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 9.0d
+			x: 0.0d
+			y: 7.5d
 		}
 		{
 			id: "7B090F0EE110041F"
@@ -787,7 +567,7 @@
 				{
 					id: "3C6D16A6117D5B33"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -800,47 +580,267 @@
 					type: "item"
 				}
 			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "7D694005CDD5DE28"
+			rewards: [
+				{
+					id: "345715B79250A658"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5EAF019B1B39438B"
+					item: {
+						count: 1
+						id: "createpropulsion:rcs_thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "1553029A9B965CE0"
+			rewards: [
+				{
+					id: "10D70D237B4B005B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "394661E83C337A4C"
+					item: {
+						count: 1
+						id: "createpropulsion:single_rcs_thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "3F277F72BC457649"
+			rewards: [
+				{
+					id: "35B9C80B87E5AB92"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "178409E432F62133"
+					item: {
+						count: 1
+						id: "createpropulsion:thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "12E4D5B01D1F54A3"
+			rewards: [
+				{
+					id: "12CE16BCB1FA7CD6"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1E3C1C6A9C8D0015"
+					item: {
+						count: 1
+						id: "createpropulsion:vector_thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "365D73D1B0B03705"
+			rewards: [
+				{
+					id: "3A68E8A9CC71CE86"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "54B2908D5A97FA30"
+					item: {
+						count: 1
+						id: "createpropulsion:liquid_vector_thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "77964EE70DEB19BA"
+			rewards: [
+				{
+					id: "57C1BED984CEAD01"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7D208910CFB0BCA8"
+					item: {
+						count: 1
+						id: "createpropulsion:solid_burner"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "337DED6812B1914A"
+			rewards: [
+				{
+					id: "576E55C4AB5320EC"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3B09D1A94497CCE0"
+					item: {
+						count: 1
+						id: "createpropulsion:stirling_engine"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "5F12375B48E49C68"
+			rewards: [
+				{
+					id: "1F5631993B003F6D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5B28A6A26DEB2F87"
+					item: {
+						count: 1
+						id: "createpropulsion:lidar"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "30BFA8AB22A25D49"
+			rewards: [
+				{
+					id: "5BC5070EBC676016"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "599D3CE3E3EAF939"
+					item: {
+						count: 1
+						id: "createpropulsion:vector_core"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "5AAD9DD15225CB8E"
+			rewards: [
+				{
+					id: "51ABC739D8BC5718"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3751A6B7B5F3AF8D"
+					item: {
+						count: 1
+						id: "offroad:borehead_bearing"
+					}
+					type: "item"
+				}
+			]
 			x: 4.5d
 			y: 9.0d
 		}
 		{
 			dependencies: [
-				"1317F328534BB5AA"
-				"7D694005CDD5DE28"
-				"1553029A9B965CE0"
-				"3F277F72BC457649"
-				"124115554900850E"
-				"12E4D5B01D1F54A3"
-				"365D73D1B0B03705"
-				"71AFB79A520ADC32"
-				"1336024E5015D85C"
 				"35457744F3EDE048"
-				"77964EE70DEB19BA"
-				"1543948E84424302"
-				"337DED6812B1914A"
 				"5FA34B1B2FDD5E34"
 				"75E81B891F0BD5CD"
 				"169CE0D135268E13"
 				"398A2776E1E6BD43"
 				"178E886B9EF7619A"
 				"598C7A7050AFC685"
-				"1DCEB624692A8853"
 				"3FB86FCD931FE169"
 				"3743ED6F5EEF9AF1"
-				"5F12375B48E49C68"
 				"5AA13E9BF4E2847E"
-				"30BFA8AB22A25D49"
-				"329E101D6CC5442A"
 				"50295872D5EDDB13"
 				"3014180513A61A7E"
 				"79CA3B440E59E0D1"
-				"5AAD9DD15225CB8E"
+				"1317F328534BB5AA"
+				"124115554900850E"
+				"71AFB79A520ADC32"
+				"1336024E5015D85C"
+				"1543948E84424302"
+				"1DCEB624692A8853"
+				"329E101D6CC5442A"
 				"7DE33E4035CF97F4"
 				"1AC78F0EAFA4DB06"
 				"748470D005207F13"
 				"7AAA767D049E832A"
 				"1D5176F8CBDBFC97"
 				"7B090F0EE110041F"
+				"7D694005CDD5DE28"
+				"1553029A9B965CE0"
+				"3F277F72BC457649"
+				"12E4D5B01D1F54A3"
+				"365D73D1B0B03705"
+				"77964EE70DEB19BA"
+				"337DED6812B1914A"
+				"5F12375B48E49C68"
+				"30BFA8AB22A25D49"
+				"5AAD9DD15225CB8E"
 			]
 			hide_dependency_lines: true
 			icon: {

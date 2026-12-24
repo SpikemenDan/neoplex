@@ -8,16 +8,18 @@
 		id: "naturalist:butterfly"
 	}
 	id: "3C5AADE83A9B4F7D"
-	order_index: 17
+	order_index: 19
 	quest_links: []
 	quests: [
 		{
 			id: "59FC90D8EF366FEF"
+			x: 0.0d
+			y: 0.0d
 			rewards: [
 				{
 					id: "1CD121F20FEEB683"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "36526212821CED90"
@@ -39,11 +41,11 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
 		}
 		{
 			id: "3225D019C5791BB1"
+			x: 2.5d
+			y: 0.0d
 			dependencies: [
 				"59FC90D8EF366FEF"
 			]
@@ -51,7 +53,7 @@
 				{
 					id: "72E05B0501FC1AB4"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "5CD12F273357AE01"
@@ -73,19 +75,16 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: 0.0d
 		}
 		{
 			id: "35897B0A55C56F29"
-			dependencies: [
-				"3225D019C5791BB1"
-			]
+			x: 0.0d
+			y: 1.75d
 			rewards: [
 				{
 					id: "18A5C546CDC8DF87"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "186DC910D3ECC9FE"
@@ -107,19 +106,16 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 0.0d
 		}
 		{
 			id: "5C98E24CCCBA86A7"
-			dependencies: [
-				"35897B0A55C56F29"
-			]
+			x: 0.0d
+			y: 3.5d
 			rewards: [
 				{
 					id: "3C0B7181DD3476B0"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "76A5D04473671D4A"
@@ -141,8 +137,6 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 0.0d
 		}
 	]
 }

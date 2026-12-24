@@ -8,7 +8,7 @@
 		id: "moredelight:loaded_hamburger"
 	}
 	id: "50B0AC6AED1D8BF3"
-	order_index: 35
+	order_index: 37
 	quest_links: []
 	quests: [
 		{
@@ -342,28 +342,6 @@
 			y: 4.5d
 		}
 		{
-			id: "3ED16DE0907D9750"
-			rewards: [
-				{
-					id: "521602DE363EB53A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5DC27EA9755E969C"
-					item: {
-						count: 1
-						id: "moredelight:loaded_hamburger"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 4.5d
-		}
-		{
 			id: "53D7B6249533C7A9"
 			rewards: [
 				{
@@ -382,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "3DC33ABBF72BAF0B"
@@ -404,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -426,29 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "5D38750A933B074D"
-			rewards: [
-				{
-					id: "36932A30C404D546"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1D498B9E8BE2FC1D"
-					item: {
-						count: 1
-						id: "moredelight:egg_with_bacon_sandwich"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -470,6 +426,50 @@
 					type: "item"
 				}
 			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "3ED16DE0907D9750"
+			rewards: [
+				{
+					id: "521602DE363EB53A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5DC27EA9755E969C"
+					item: {
+						count: 1
+						id: "moredelight:loaded_hamburger"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5D38750A933B074D"
+			rewards: [
+				{
+					id: "36932A30C404D546"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1D498B9E8BE2FC1D"
+					item: {
+						count: 1
+						id: "moredelight:egg_with_bacon_sandwich"
+					}
+					type: "item"
+				}
+			]
 			x: 6.0d
 			y: 6.0d
 		}
@@ -479,7 +479,7 @@
 				{
 					id: "53EBDDF7A81B82D3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -501,7 +501,7 @@
 				{
 					id: "370CCFD7D3C34BA9"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -523,7 +523,7 @@
 				{
 					id: "1D0A2F604B419BEC"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -545,7 +545,7 @@
 				{
 					id: "193AD7322A825D57"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -567,7 +567,7 @@
 				{
 					id: "38C47C31D47D7565"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -600,12 +600,12 @@
 				"195860E0BBA92AD5"
 				"3A0EE2C908016F47"
 				"7FDC2F44EA9CEAC6"
-				"3ED16DE0907D9750"
 				"53D7B6249533C7A9"
 				"3DC33ABBF72BAF0B"
 				"3D9E2A3D15B56312"
-				"5D38750A933B074D"
 				"7CAED395EA3B7108"
+				"3ED16DE0907D9750"
+				"5D38750A933B074D"
 				"561A21F08CC60C03"
 				"13A29502A459140F"
 				"5B566D0229CEC02D"

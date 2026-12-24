@@ -1,4 +1,4 @@
-"""Collections for the machine, building and world mods. Same layout as COLLECTIONS in chapters.py.
+"""Collections for the machine, building and world mods. Same layout as COLLECTIONS in food_collections.py.
 
 An item without a mod name belongs to the collection's mod.
 """

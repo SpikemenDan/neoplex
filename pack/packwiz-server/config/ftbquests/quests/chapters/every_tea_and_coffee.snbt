@@ -8,7 +8,7 @@
 		id: "herbalbrews:green_tea"
 	}
 	id: "1BCB51F45FF71CC2"
-	order_index: 25
+	order_index: 27
 	quest_links: []
 	quests: [
 		{
@@ -166,28 +166,6 @@
 			y: 3.0d
 		}
 		{
-			id: "70B39AAB69E2EF78"
-			rewards: [
-				{
-					id: "5581EA66182629E6"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5DF1741BEE84A47D"
-					item: {
-						count: 1
-						id: "herbalbrews:milk_coffee"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
 			id: "3413F909CCB0E59E"
 			rewards: [
 				{
@@ -206,6 +184,28 @@
 					type: "item"
 				}
 			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "70B39AAB69E2EF78"
+			rewards: [
+				{
+					id: "5581EA66182629E6"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5DF1741BEE84A47D"
+					item: {
+						count: 1
+						id: "herbalbrews:milk_coffee"
+					}
+					type: "item"
+				}
+			]
 			x: 0.0d
 			y: 4.5d
 		}
@@ -218,8 +218,8 @@
 				"38BE046AC1AD2CA5"
 				"3FB34EF631DA50B3"
 				"3C7E5285FBA741B4"
-				"70B39AAB69E2EF78"
 				"3413F909CCB0E59E"
+				"70B39AAB69E2EF78"
 			]
 			hide_dependency_lines: true
 			icon: {

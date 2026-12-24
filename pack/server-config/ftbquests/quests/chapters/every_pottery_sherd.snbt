@@ -8,7 +8,7 @@
 		id: "minecraft:heart_pottery_sherd"
 	}
 	id: "3DB22FA25C5C6BD7"
-	order_index: 69
+	order_index: 71
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "7D8050A0D6514CC0"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "7369174FE7DCC0A1"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "78FBFA2B6F755CD4"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "7AEF98605BAE5C0C"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "59F3D3D6A041003E"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "1DFB8E2AF6D27F41"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "5EE9E16AC7A31373"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "34A069307B5433B3"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "7746D524E8E69F68"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "3DC656D6273A6AAF"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "742805F62A0F7D1E"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "185B3B96C1D6CE9E"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -281,7 +281,7 @@
 				{
 					id: "324A019CAE1617C3"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -303,7 +303,7 @@
 				{
 					id: "5D86AECE875BB9C3"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 				{
 					id: "7C37462E599827C2"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -347,7 +347,7 @@
 				{
 					id: "3215C2F72F1CC53F"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -369,7 +369,7 @@
 				{
 					id: "182D60780D17AB2C"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -391,7 +391,7 @@
 				{
 					id: "360F5415D0C3368D"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -413,7 +413,7 @@
 				{
 					id: "58409B061D104274"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -435,7 +435,7 @@
 				{
 					id: "5EA90BB310B54D77"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -457,7 +457,7 @@
 				{
 					id: "50671BC98387FF92"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -479,7 +479,7 @@
 				{
 					id: "1E99961F54B68C29"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -501,7 +501,7 @@
 				{
 					id: "71CA878AF255C31A"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -523,7 +523,7 @@
 				{
 					id: "1C4A75ED9A495CEA"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -545,7 +545,7 @@
 				{
 					id: "5F6594187B23EBDB"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
