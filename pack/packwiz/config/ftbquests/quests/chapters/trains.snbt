@@ -14,7 +14,7 @@
 		{
 			id: "5FC909CDF2CCE5E3"
 			x: 0.0d
-			y: 1.3125d
+			y: 0.875d
 			dependencies: [
 				"32748F13A6FFFE53"
 			]
@@ -61,7 +61,7 @@
 		{
 			id: "19E98764C1F250A2"
 			x: 2.5d
-			y: 1.3125d
+			y: 0.875d
 			dependencies: [
 				"5FC909CDF2CCE5E3"
 				"31D0C9424E447710"
@@ -109,7 +109,7 @@
 		{
 			id: "14F155BDD5805DA8"
 			x: 5.0d
-			y: 1.3125d
+			y: 0.875d
 			dependencies: [
 				"19E98764C1F250A2"
 			]
@@ -201,7 +201,7 @@
 		{
 			id: "77FC7AA97AA5647E"
 			x: 7.5d
-			y: 2.625d
+			y: 1.75d
 			dependencies: [
 				"14F155BDD5805DA8"
 			]
@@ -285,52 +285,6 @@
 					item: {
 						count: 1
 						id: "create:track_signal"
-					}
-					type: "item"
-				}
-			]
-		}
-		{
-			id: "3D6A826163B5AAC4"
-			x: 10.0d
-			y: 3.5d
-			dependencies: [
-				"77FC7AA97AA5647E"
-			]
-			rewards: [
-				{
-					id: "377D24CD53C87292"
-					type: "xp"
-					xp: 150
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "337D0E79DB974300"
-					tags: [
-						"neoplex_plex_12"
-					]
-					team_reward: true
-					type: "custom"
-				}
-				{
-					id: "50EE05CCF99EF11F"
-					count: 4
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display"
-					}
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "57B5B5797C6424F9"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:navigator"
 					}
 					type: "item"
 				}

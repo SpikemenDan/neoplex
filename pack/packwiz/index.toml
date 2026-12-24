@@ -258,7 +258,7 @@ hash = "ab6f47992f8d935432ae21b2b4285c7695f4e5542694e8f47cb3181d729ad615"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/every_train_part.snbt"
-hash = "0a0b0a1922ab548f2c0ec2aa0fffbf5b0434ae252eb734fd48d19c4c6e609680"
+hash = "f5f42dfd0987f7f1267b847bd1a07c23b89d51a6d6da5bbc7db3b6ac516df897"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/every_ube_s_delight_dish.snbt"
@@ -318,7 +318,7 @@ hash = "e05cec9d107ec4911d8cb225a99283048c3e91db40bb8697119e6f84c4b9ea47"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/trains.snbt"
-hash = "0c15abf74f614a23324f16f66d33c54a44751605784c64fa6048706a07f30dc1"
+hash = "4f51468d87964c689fba516c31fab26bb48715675e2f7806be8a45e46245bc58"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/weapons_and_radar.snbt"
@@ -338,7 +338,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "0b457ebb948ae22aed904f0f0235b036d90d4bb48c522005b7f0cb5a61923d89"
+hash = "5a8b32cbb3ef63a444ef7c00436a4f616e6409586182bff0410d1853549c3292"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -775,8 +775,8 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.18.0.jar"
-hash = "84c2c1b569f86711030a4589e88d93c767785054e34858c1aa5075155012a3bd"
+file = "mods/neoplex-core-0.19.0.jar"
+hash = "21ddfeb68c0ea912ce6a885674cc1be226d40cd79d3beaf48bd36885fe82ed05"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"

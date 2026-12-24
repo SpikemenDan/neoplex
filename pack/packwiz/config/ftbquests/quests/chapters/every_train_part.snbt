@@ -386,40 +386,6 @@
 			y: 4.5d
 		}
 		{
-			id: "1BFEFE6B1261792B"
-			rewards: [
-				{
-					id: "7F4396DD133F40D1"
-					type: "xp"
-					xp: 25
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "39ED3727A7BECFAA"
-					tags: [
-						"neoplex_plex_2"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "188798D1BCF341B0"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
 			id: "3648DF4C742A3B5B"
 			rewards: [
 				{
@@ -450,7 +416,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -484,7 +450,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -518,246 +484,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 4.5d
-		}
-		{
-			id: "587FEB03E1BE6DBB"
-			rewards: [
-				{
-					id: "5581B9B325DD21A9"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "72523999FFB0E93E"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "5675F672D9ED7620"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:navigator"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 4.5d
-		}
-		{
-			id: "76320323B5ED4D48"
-			rewards: [
-				{
-					id: "31E9C9E8B58F1336"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "10DFCA96CC177D1C"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "780BEBD4B02F17F3"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display_block"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "7D60DC29CED7A379"
-			rewards: [
-				{
-					id: "35695C027F856B7B"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "711D3183DEB2F457"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "5A6A39F562AC083E"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display_small"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "1D367732031CCA93"
-			rewards: [
-				{
-					id: "7DD12A1BB9511956"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "5074B54379F4684D"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "5C49EC3E0DE00AD3"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display_panel"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "5DBA2A005EC73A93"
-			rewards: [
-				{
-					id: "1E44552AB474A1A0"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "51C05556D5DC7D11"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "39128F7E5A1176CB"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display_half_panel"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "5984C19AD95591A8"
-			rewards: [
-				{
-					id: "3C70F52DFC2BD76D"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "32E06218D500A9BF"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "71C4622FB4FFB6DA"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display_sloped"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "758B5C2FE6F66DED"
-			rewards: [
-				{
-					id: "1904A704BB19C8F4"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "5C8486AE36A7EDEC"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "314AC724A5EE7C7D"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:train_station_clock"
-					}
-					type: "item"
-				}
-			]
 			x: 7.5d
-			y: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "1C246E06F38A1465"
@@ -791,7 +519,7 @@
 				}
 			]
 			x: 9.0d
-			y: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "75A3BAE4AD643EE8"
@@ -825,7 +553,7 @@
 				}
 			]
 			x: 10.5d
-			y: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "194ED8407A57EDBC"
@@ -859,7 +587,7 @@
 				}
 			]
 			x: 0.0d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "56C536E5CFBF44A7"
@@ -893,7 +621,7 @@
 				}
 			]
 			x: 1.5d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "7ABB8DB05D79172C"
@@ -927,7 +655,7 @@
 				}
 			]
 			x: 3.0d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -942,17 +670,9 @@
 				"1705B0F06C00045F"
 				"739A818628A01482"
 				"18537EDD1CCE46B7"
-				"1BFEFE6B1261792B"
 				"3648DF4C742A3B5B"
 				"5B1F3A6A7433B2B5"
 				"5CD96027B810BC24"
-				"587FEB03E1BE6DBB"
-				"76320323B5ED4D48"
-				"7D60DC29CED7A379"
-				"1D367732031CCA93"
-				"5DBA2A005EC73A93"
-				"5984C19AD95591A8"
-				"758B5C2FE6F66DED"
 				"1C246E06F38A1465"
 				"75A3BAE4AD643EE8"
 				"194ED8407A57EDBC"
@@ -986,7 +706,7 @@
 					}
 					id: "3D608736EE59D0D9"
 					tags: [
-						"neoplex_plex_20"
+						"neoplex_plex_10"
 					]
 					team_reward: true
 					type: "custom"
