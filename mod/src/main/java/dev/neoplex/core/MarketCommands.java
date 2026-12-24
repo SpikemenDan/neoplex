@@ -252,6 +252,7 @@ public final class MarketCommands {
                 + ", fees " + Economies.fmt(Treasury.flowTotal(server, Treasury.FEES, 7))
                 + ", land " + Economies.fmt(Treasury.flowTotal(server, Treasury.LAND, 7))
                 + ", bounties " + Economies.fmt(Treasury.flowTotal(server, Treasury.BOUNTY, 7))
+                + ", quests " + Economies.fmt(Treasury.flowTotal(server, Treasury.QUESTS, 7))
                 + ", credit lent " + Economies.fmt(Treasury.flowTotal(server, Treasury.CREDIT_LENT, 7))
                 + ", debt repaid " + Economies.fmt(Treasury.flowTotal(server, Treasury.DEBT_REPAID, 7))
                 + ", player trades " + Economies.fmt(Treasury.flowTotal(server, Treasury.TRADE, 7)) + ".";
