@@ -60,7 +60,10 @@ public final class Config {
     public static final ModConfigSpec.IntValue WARRANT_DEFAULT_HOURS;
     public static final ModConfigSpec.IntValue WARRANT_MAX_HOURS;
     public static final ModConfigSpec.DoubleValue ROGUE_KILL_KILLER_SHARE;
-    public static final ModConfigSpec.BooleanValue LAND_COMPOUND;
+    public static final ModConfigSpec.BooleanValue LAND_COMPOUND, GOV_LAND_COUNT_FREE;
+    public static final ModConfigSpec.LongValue GOV_LAND_PRICE, GOV_LAND_DAILY_PER_PLAYER;
+    public static final ModConfigSpec.DoubleValue GOV_LAND_PERCENT;
+    public static final ModConfigSpec.IntValue GOV_LAND_DAILY_MIN_PLAYERS;
     public static final ModConfigSpec.LongValue PLUNDERER_WARRANT_PRICE_PER_CHUNK;
     public static final ModConfigSpec.LongValue PLUNDERER_LAND_FEE_PER_CHUNK;
     public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_REPOSSESS;
@@ -215,6 +218,14 @@ public final class Config {
         ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Drifter kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
         NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
+        GOV_LAND_PRICE = b.comment("What one chunk costs the government (/gov land buy). Paid from the treasury; the money leaves the economy")
+                .defineInRange("govLandPrice", 128L, 0L, Long.MAX_VALUE);
+        GOV_LAND_PERCENT = b.comment("Government land rises by this percent per chunk it has bought (players use percentPerOwnedChunk)")
+                .defineInRange("govLandPercentPerChunk", 0.0, 0.0, 1000.0);
+        GOV_LAND_COUNT_FREE = b.comment("Count the land the admin set up for free in the government's price rise").define("govLandCountFree", false);
+        GOV_LAND_DAILY_PER_PLAYER = b.comment("Most the government may spend on land a day, per active player (0: no limit)")
+                .defineInRange("govLandDailyPerPlayer", 0L, 0L, Long.MAX_VALUE);
+        GOV_LAND_DAILY_MIN_PLAYERS = b.comment("The daily land limit counts at least this many active players").defineInRange("govLandDailyMinPlayers", 8, 1, 10000);
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
         PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Drifters need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
         PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
