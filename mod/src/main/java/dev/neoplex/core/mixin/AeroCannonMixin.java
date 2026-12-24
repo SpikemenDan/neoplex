@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AeroCannonMixin {
     @Inject(method = "isProtectedPosition", at = @At("HEAD"), cancellable = true, require = 0)
     private static void neoplex$rogueShips(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (AeroCompat.inRogueZone(level, pos)) cir.setReturnValue(false);
     }
 }

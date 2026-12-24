@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AeroProtectionEventsMixin {
     @Inject(method = "isClaimProtected", at = @At("HEAD"), cancellable = true, require = 0)
     private static void neoplex$rogueShips(ServerPlayer player, BlockPos pos, String key, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (Law.lockedOut(player, pos)) { cir.setReturnValue(true); return; }
         if (AeroCompat.inRogueZone(player.serverLevel(), pos)) { cir.setReturnValue(false); return; }
         if (Law.mayBreak(player, pos)) { Law.logBreak(player, pos); cir.setReturnValue(false); }
@@ -30,6 +31,7 @@ public abstract class AeroProtectionEventsMixin {
 
     @Inject(method = "onRightClickBlock", at = @At("HEAD"), cancellable = true, require = 0)
     private static void neoplex$shipUse(PlayerInteractEvent.RightClickBlock e, CallbackInfo ci) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         if (Law.lockedOut(p, e.getPos())) { e.setCanceled(true); ci.cancel(); return; }
         if (Law.mayUseShip(p, e.getPos())) ci.cancel(); // Sheriff with a move warrant: skip AeroClaims' block
@@ -37,11 +39,13 @@ public abstract class AeroProtectionEventsMixin {
 
     @Inject(method = "onBlockBreak", at = @At("HEAD"), cancellable = true, require = 0)
     private static void neoplex$impoundBreak(BlockEvent.BreakEvent e, CallbackInfo ci) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (e.getPlayer() instanceof ServerPlayer p && Law.lockedOut(p, e.getPos())) { e.setCanceled(true); ci.cancel(); }
     }
 
     @Inject(method = "lambda$onExplosionDetonate$0", at = @At("HEAD"), cancellable = true, require = 0)
     private static void neoplex$rogueShipExplosions(ServerLevel level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (AeroCompat.inRogueZone(level, pos)) cir.setReturnValue(false);
     }
 }

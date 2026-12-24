@@ -33,7 +33,7 @@ public final class CuriosCompat {
             Method addOverride = eventClass.getMethod("addOverride", Predicate.class, ruleClass);
             Predicate<Object> everything = stack -> true;
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, eventClass, e -> {
-                if (!(((LivingEvent) e).getEntity() instanceof ServerPlayer p)) return;
+                if (!Gate.on || !(((LivingEvent) e).getEntity() instanceof ServerPlayer p)) return;
                 if (PPData.get(p.getServer()).player(p.getUUID()).status != Status.PROTECTED) return;
                 try {
                     addOverride.invoke(e, everything, alwaysKeep);

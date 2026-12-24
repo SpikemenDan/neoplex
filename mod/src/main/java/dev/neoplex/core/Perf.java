@@ -12,7 +12,7 @@ public final class Perf {
     private static final Map<String, Stat> STATS = new TreeMap<>();
     private static long sinceMillis = System.currentTimeMillis();
 
-    public static void add(String name, long startNanos) {
+    public static synchronized void add(String name, long startNanos) {
         long dt = System.nanoTime() - startNanos;
         Stat s = STATS.get(name);
         if (s == null) STATS.put(name, s = new Stat());
@@ -27,7 +27,7 @@ public final class Perf {
     }
 
     /** One line per measured part: share of a 50 ms tick it costs on average, calls, average and worst call. */
-    public static String report() {
+    public static synchronized String report() {
         double secs = Math.max(1, (System.currentTimeMillis() - sinceMillis) / 1000.0);
         long total = 0;
         for (Stat s : STATS.values()) total += s.nanos;
@@ -40,7 +40,7 @@ public final class Perf {
         return b.toString();
     }
 
-    public static void reset() {
+    public static synchronized void reset() {
         STATS.clear();
         sinceMillis = System.currentTimeMillis();
     }

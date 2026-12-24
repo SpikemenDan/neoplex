@@ -160,4 +160,6 @@ public final class Role {
         if (perms.isEmpty()) return "none";
         return String.join(", ", perms.stream().map(p -> p.id).toList());
     }
+
+    public static void resetForNewWorld() { CUSTOM.clear(); }
 }
