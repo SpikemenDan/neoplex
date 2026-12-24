@@ -8,7 +8,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 * **Server-side only.** No items, blocks, packets, sounds or language files, so vanilla and modded clients join without it. A fix is one jar swap plus a restart.
 * **Builds on existing mods.** Open Parties and Claims (OPAC) handles claims and parties, Numismatics handles coins and bank accounts, Ragdoll Corpse handles corpses and AeroClaims handles ship claims.
-* **Every number is a setting** in `config/neoplexcore-server.toml`, changeable in game with `/ppadmin config list|get|set` (lists use `;`). Money is Plex (`currencyName`); 1 Plex = 1 spur, Numismatics' smallest coin. Delete the config file before a first start after an upgrade so it gets the current defaults.
+* **Every number is a setting** in `config/neoplexcore-server.toml`, changeable in game with `/ppadmin config list|get|set` (lists use `;`). Money is Plex (`currencyName`); 1 Plex = 1 spur, Numismatics' smallest coin. Before opening day, delete the config file after an upgrade so it gets the current defaults. After opening day, keep it: deleting it wipes settings changed in game.
 * **Chat text is plain English** (no translation keys), themed orange and white in `Theme.java`; green and red only mean safe vs Rogue and good vs bad.
 
 ## Rules
@@ -22,10 +22,10 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 ### Land
 * You can only claim the chunk you stand in, and its price only shows there. Price: 128 base, each chunk 5% more than the last (compounding), counting only the buyer's own land. Teams don't change it. Unopened loot raises the price. Unclaiming refunds 50%.
-* Strongholds (plus 2 chunks around them) and seeded decoy groups can't be claimed, and all refusals use the same message, so the map can't find strongholds.
+* Some chunks can't be claimed.
 * The Nether and End need a warrant from an admin, the President or the Infrastructure Minister (`/gov warrant <player> <dimension> <chunks>`), plus 1,024 per chunk.
 * Drifters need a land warrant per chunk (`/gov warrant <player> land <chunks>`) and pay 256 extra per chunk. Their land stays a Safe Zone but pays 32 per chunk a day. A Settler who becomes a Drifter keeps their land and starts paying. While their debt is over 1,024 (`landRepossessDebt`), each daily bill takes back a chunk with no refund.
-* `/land name <name>` names the land you stand in. Walking into a different land shows its name, owner and party; all wilderness reads "Rogue Lands", so strongholds and decoys look the same.
+* `/land name <name>` names the land you stand in. Walking into a different land shows its name, owner and party; all wilderness reads "Rogue Lands".
 * Ships claimed with AeroClaims can be broken, shot and looted in the Rogue Lands (`rogueShipsUnprotected`). In Safe Zones only the owner's team, or the Sheriff with a warrant, can touch them.
 
 ### Money
@@ -58,7 +58,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 ### ATMs
 * Bank terminals can't be crafted; the government sells them. A placed terminal is its placer's ATM, and the container under it is the cash drawer. The owner sets a fee (sneak-click); in Safe Zones 10% of fees go to the treasury.
-* ATMs in the Rogue Lands can be robbed: opening or breaking the drawer alerts the owner and the Sheriff, tags the robber as in a fight for 60 s and is logged. There's no treasury bounty. Safe Zone ATMs, government ATMs and the government bank can't be robbed.
+* ATMs in the Rogue Lands can be robbed: opening or breaking the drawer alerts the owner and the Sheriff, tags the robber as in a fight for 60 s and is logged. Coins leaving the drawer any other way also alert the owner and the Sheriff. There's no treasury bounty. Safe Zone ATMs, government ATMs and the government bank can't be robbed.
 
 ### Government and court
 * Roles: President, Economist, Treasurer, Infrastructure Minister, Sheriff and three Supreme Court justices, plus any custom roles an admin makes (`/ppadmin role create|edit|delete|list`). Elections and votes happen outside the game; an admin assigns winners (`/ppadmin role set`). Anyone can hold a role, Drifters included, one each.
@@ -103,8 +103,7 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 * **Numismatics coins in game.** Bots can't join with Create on the client. Test the bank, ATMs and coin costs with a real player.
 * **Real ships.** Sheriff warrants and `/warrant unclaim` on Aeronautics ships, and ship looting in the Rogue Lands.
 * **Real time.** Wages over an hour, daily bills, day-change shipping and charts over days. The bot test runs these early with admin commands.
-* **Stronghold refusal** on a real stronghold (the bot world is flat).
-* **Create machines and farm tax.** Harvesters and drills may not fire the drop events farm tax relies on.
-* **Create funnels or hoppers** can drain a Rogue Lands ATM drawer without an alarm.
+* **Create machines** harvesting crops on claimed land, and machines emptying an ATM drawer, with real Create blocks.
+* **Split the Atom blasts** near a Safe Zone.
 * **Recruits costs** change live, but Recruits may keep an old value until it next reads its config. Coins paid to Recruits leave the money supply without showing in the conservation check.
 * **Curios slots** (the backpack back slot) are kept on a Settler death through Curios' drop rules.

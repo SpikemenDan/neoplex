@@ -600,6 +600,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('a robbery sets no treasury bounty (players handle it)', robbedSlot >= 0 && !B.chatLog.some(x => /Wanted: Bob/.test(x)), 'slot ' + robbedSlot + ' ' + B.chatLog.join(' | '));
   m = await run(B, '/pp status protected', /fight|Protect|become/);
   check('the robber counts as in a fight', m && /during a fight/.test(m), m);
+  // Coins taken from a Rogue Lands drawer without anyone opening it
+  cmd('tp Bob 320 -60 320'); cmd('item replace block 330 -61 330 container.0 with minecraft:emerald 12'); await sleep(6000); A.chatLog.length = 0;
+  cmd('item replace block 330 -61 330 container.0 with minecraft:air'); await sleep(6500);
+  check('coins leaving a drawer without anyone opening it sound the alarm', A.chatLog.some(x => /\[Alarm\] .* left the cash drawer of your ATM/.test(x)), A.chatLog.join(' | '));
   // Government bank vault behind the bank book
   cmd('tp Bob 320 -60 320'); cmd('setblock 323 -61 320 minecraft:chest'); await sleep(1500);
   cmd('item replace block 323 -61 320 container.0 with minecraft:emerald 10'); cmd('ppadmin bank vault main 323 -61 320'); await sleep(500);

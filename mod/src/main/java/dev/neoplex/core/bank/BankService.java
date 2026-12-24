@@ -58,20 +58,9 @@ public final class BankService {
     /** Called once a minute. */
     public static void tick(MinecraftServer server) {
         PPData d = PPData.get(server);
-        long today = LocalDate.now().toEpochDay();
-        if (d.lastInterestDay < 0) d.lastInterestDay = today;
-        double rate = 0; // debt never grows (user 2026-12-23)
-        boolean newDay = today > d.lastInterestDay;
         for (Map.Entry<UUID, PlayerRecord> e : d.players.entrySet()) {
             PlayerRecord r = e.getValue();
             if (r.debt <= 0) continue;
-            if (newDay && rate > 0) {
-                long days = today - d.lastInterestDay;
-                long before = r.debt;
-                for (long i = 0; i < days; i++) r.debt += (long) Math.ceil(r.debt * rate);
-                ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Interest of " + Economies.fmt(r.debt - before) + " was added to your debt."));
-            }
             if (Config.AUTO_REPAY_FROM_BANK.get()) {
                 long keep = r.status == dev.neoplex.core.data.Status.PROTECTED ? dev.neoplex.core.rules.ProtectionFee.reserve() : 0; // leave the next protection fee
                 long paid = repayFromBank(server, e.getKey(), Math.min(r.debt, Math.max(0, Economies.get().bank(e.getKey()) - keep)));
@@ -80,10 +69,6 @@ public final class BankService {
                     p.sendSystemMessage(dev.neoplex.core.Theme.msg(Economies.fmt(paid) + " from your bank paid off debt. Debt left: " + Economies.fmt(r.debt) + "."));
                 }
             }
-        }
-        if (newDay) {
-            d.lastInterestDay = today;
-            d.setDirty();
         }
     }
 

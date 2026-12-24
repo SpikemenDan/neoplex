@@ -25,7 +25,6 @@ public final class Role {
     public enum Perm {
         HIRE("hire", "hire and pay employees"),
         TREASURY("treasury", "see the treasury"),
-        PAY("pay", "(no longer used: nobody can take money out of the treasury)"),
         WAREHOUSE("warehouse", "run the warehouse and market counters"),
         BANK("bank", "certify bank books"),
         LAND_WARRANTS("landwarrants", "give Drifters land warrants"),

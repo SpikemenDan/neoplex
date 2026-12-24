@@ -8,7 +8,10 @@
     "AeroProtectionEventsMixin",
     "AeroCreateHelperMixin",
     "AeroCannonMixin",
-    "OpacBreakMixin"
+    "OpacBreakMixin",
+    "CreateHarvestTaxMixin",
+    "NukeSafeZoneMixin",
+    "NukeEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

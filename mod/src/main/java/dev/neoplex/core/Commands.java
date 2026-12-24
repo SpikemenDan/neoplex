@@ -126,9 +126,9 @@ public final class Commands {
                             c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player"), com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount"))));
                     return 1;
                 }))))
-                .then(literal("cancel").then(argument("player", EntityArgument.player()).executes(c -> {
+                .then(literal("cancel").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> {
                     c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(dev.neoplex.core.rules.PlacedBounties.cancel(c.getSource().getServer(),
-                            c.getSource().getPlayerOrException().getUUID(), false, EntityArgument.getPlayer(c, "player").getUUID())));
+                            c.getSource().getPlayerOrException().getUUID(), false, net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles(c, "player").iterator().next().getId())));
                     return 1;
                 }))));
 
