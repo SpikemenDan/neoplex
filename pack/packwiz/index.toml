@@ -378,7 +378,7 @@ hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
 [[files]]
 file = "config/supplementaries-common.toml"
-hash = "ccca43dcef82966582a7e5aa1370f9fa2ce7f635678063f0735bbd22a66f53e3"
+hash = "27d6bc4d48778941cf5c622f6aae8a27c8221e461347c8f9e02599df1fcbb297"
 
 [[files]]
 file = "config/ubesdelight.json"
@@ -785,7 +785,7 @@ metafile = true
 
 [[files]]
 file = "mods/neoplex-core-0.22.0.jar"
-hash = "2e523d888ddafc950c85338daa640ebd57ca353dd1790047e5a56e7e89b2ca22"
+hash = "14bcb00cd513f8761ca192418974bcdaf17aca90c8affbe384f5742c6d9542f7"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
@@ -1071,6 +1071,14 @@ hash = "9c640b6876daef7c98efc4a65b81fe408e260d3fbb850efacf526da3bce5cacf"
 metafile = true
 
 [[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/lootr/loot_table/reward/trophy.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"
+hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
+
+[[files]]
 file = "options.txt"
-hash = "083df796de2460ff4b30fcdc9ec7fac77077a3983777f6c836fcba715e42ffcb"
+hash = "dbd92a925700628aa7b68bba6fe23bcda2e9f5ad1bd7d35f0eac5f45bbe1607c"
 preserve = true
