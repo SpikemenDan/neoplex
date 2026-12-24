@@ -38,7 +38,7 @@
 	#If enabled, Pumpkin Pie will require the user to sneak to place it down as a block.
 	enablePumpkinPieSneakToPlace = false
 	#If enabled, the Dispenser will be able to operate a Cutting Board in front of itself, using stored items as cutting tools.
-	enableCuttingBoardDispenserBehavior = false
+	enableCuttingBoardDispenserBehavior = true
 
 	[overrides.stack_size]
 		#If enabled, any BowlFoodItem in the following list will become stackable to 16, much like Farmer's Delight's meals.
