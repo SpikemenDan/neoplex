@@ -15,8 +15,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.slf4j.Logger;
 
 /**
- * Plunder & Protect server rules. Server-side only: no items, blocks, packets or client code,
- * so a fix is one jar swap on the host and players never reinstall anything.
+ * Neoplex rules. The rules run on the server (or a world where the host turned them on); the only
+ * client part is the status display, and players without this mod can still join.
  */
 @Mod(NeoplexCore.MOD_ID)
 public final class NeoplexCore {
@@ -25,6 +25,8 @@ public final class NeoplexCore {
 
     public NeoplexCore(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, dev.neoplex.core.client.ClientConfig.SPEC);
+        modBus.addListener(dev.neoplex.core.net.Network::register);
         NeoForge.EVENT_BUS.register(Commands.class);
         CuriosCompat.register();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);

@@ -424,7 +424,7 @@ public final class Config {
         b.pop();
 
         b.push("display");
-        BALANCE_SIDEBAR = b.comment("Show each player their own bank balance and debt in the scoreboard sidebar").define("balanceSidebar", true);
+        BALANCE_SIDEBAR = b.comment("Show each player without Neoplex Core their own bank balance and debt in the scoreboard sidebar. Players with Core get the status display instead, whatever this says (they hide it with J)").define("balanceSidebar", true);
         b.pop();
 
         b.push("protection_fee");
