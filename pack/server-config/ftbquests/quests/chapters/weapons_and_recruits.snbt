@@ -1,6 +1,7 @@
 {
+	autofocus_id: "7B7F0F6549AD0ADE"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "weapons_and_recruits"
 	group: "3EDFD0F0BE2AB36C"
 	icon: {
@@ -10,52 +11,26 @@
 	id: "708D279F395E7390"
 	images: [
 		{
-			color: 4870234
-			height: 10.57d
-			id: "7920863E5D803A1A"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 11.62d
-			x: 4.9d
-			y: 4.449999999999999d
-		}
-		{
-			color: 1974566
-			height: 10.3833d
-			id: "5ED190FAC94DF769"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 11.4333d
-			x: 4.9d
-			y: 4.449999999999999d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "1C2F976746A490E5"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 11.4333d
-			x: 4.9d
-			y: 0.65d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "7638152411125096"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "7FA2450C04131758"
+			image: "neoplexnames:textures/quests/weapons_and_recruits_0.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 8.4d
-			x: 4.1000000000000005d
-			y: 0.65d
+			width: 10.0722d
+			x: 4.8d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "3B442F44425A465F"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 7.9333d
+			x: 4.8d
+			y: 0.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -63,71 +38,134 @@
 			text_v_align: "center"
 		}
 		{
-			color: 4870234
-			height: 5.67d
-			id: "77CACFDB5ED15B3E"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 11.62d
-			x: 4.9d
-			y: 11.749999999999998d
-		}
-		{
-			color: 1974566
-			height: 5.4833d
-			id: "57A9AFCB0384000D"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 11.4333d
-			x: 4.9d
-			y: 11.749999999999998d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "394E97764DFA7477"
-			image: "color:#FFFFFF"
+			height: 12.4833d
+			id: "56F0C37CDCEC00B7"
+			image: "neoplexnames:textures/quests/weapons_and_recruits_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 11.4333d
-			x: 4.9d
-			y: 10.049999999999999d
+			width: 13.8833d
+			x: 5.95d
+			y: 5.35d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "3B0E1C6C19F167D3"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "5339CE9020C8C6E7"
+			image: "neoplexnames:textures/quests/weapons_and_recruits_2.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 4.0133d
-			x: 2.2199999999999998d
-			y: 10.049999999999999d
+			width: 5.8722d
+			x: 3.0d
+			y: 12.4d
+		}
+		{
+			height: 0.875d
+			id: "3E38F944935889F7"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 3.7333d
+			x: 3.0d
+			y: 12.32d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
 			text_shadow: true
 			text_v_align: "center"
+		}
+		{
+			height: 6.5333d
+			id: "1F9EACD45EF3CFDA"
+			image: "neoplexnames:textures/quests/weapons_and_recruits_3.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 13.8833d
+			x: 5.95d
+			y: 14.5d
+		}
+		{
+			height: 35.35d
+			id: "5C48107F5E140CD8"
+			image: "neoplexnames:textures/quests/weapons_and_recruits_4.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 5.95d
+			y: 8.65d
+		}
+		{
+			height: 4.9d
+			id: "3FF65C776E2B8BB7"
+			image: "item:minecraft:diamond_sword"
+			order: 1
+			position_locked: true
+			rotation: -14.31392841686516d
+			width: 4.9d
+			x: -3.25d
+			y: 9.0d
+		}
+		{
+			height: 4.9d
+			id: "74195B71AF65D6B9"
+			image: "item:minecraft:crossbow"
+			order: 1
+			position_locked: true
+			rotation: 9.131422711735446d
+			width: 4.9d
+			x: 14.95d
+			y: 6.9d
+		}
+		{
+			height: 4.9d
+			id: "3BE41ED7997D4DD6"
+			image: "item:minecraft:golden_helmet"
+			order: 1
+			position_locked: true
+			rotation: -15.686559550407472d
+			width: 4.9d
+			x: 14.25d
+			y: 11.8d
+		}
+		{
+			height: 4.9d
+			id: "7D2C6C4B2A559852"
+			image: "item:minecraft:fire_charge"
+			order: 1
+			position_locked: true
+			rotation: -12.184632711487163d
+			width: 4.9d
+			x: -2.55d
+			y: 3.4d
+		}
+		{
+			height: 0.1167d
+			id: "7B7F0F6549AD0ADE"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 5.95d
+			y: 7.0d
 		}
 	]
 	order_index: 6
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.2d
 			id: "71522BE03F40B6C5"
-			x: 1.1d
-			y: 3.6999999999999997d
+			x: 1.75d
+			y: 4.2d
 			dependencies: [
 				"58EA50B9DF1868FA"
 			]
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "3587EBB5EB8FD35B"
@@ -168,9 +206,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "11A15E9036E72B14"
-			x: 3.0d
-			y: 3.6999999999999997d
+			x: 3.85d
+			y: 4.2d
 			dependencies: [
 				"71522BE03F40B6C5"
 				"19A31D7DCD1AA0B2"
@@ -216,13 +255,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "114BF705F9232A31"
-			x: 4.9d
-			y: 3.6999999999999997d
+			x: 5.95d
+			y: 4.2d
 			dependencies: [
 				"11A15E9036E72B14"
 				"531C639E68E1549A"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "1C801107B17A887A"
@@ -263,9 +304,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "508E412F7944BC89"
-			x: 6.799999999999999d
-			y: 2.3d
+			x: 8.05d
+			y: 2.5d
 			dependencies: [
 				"114BF705F9232A31"
 			]
@@ -309,15 +351,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "342C4169E0B6B582"
-			x: 6.799999999999999d
-			y: 3.6999999999999997d
+			x: 8.05d
+			y: 4.2d
 			dependencies: [
 				"114BF705F9232A31"
 				"541BB3513F773400"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "5FC46F1DF9FCB27E"
@@ -358,15 +401,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "31495545431A60FF"
-			x: 6.799999999999999d
-			y: 5.1d
+			x: 8.05d
+			y: 5.9d
 			dependencies: [
 				"114BF705F9232A31"
 				"541BB3513F773400"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "3A3C2A1A3CC81CF0"
@@ -407,14 +451,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "751264DE8CAE237D"
-			x: 1.1d
-			y: 6.499999999999999d
+			x: 1.75d
+			y: 7.6d
 			dependencies: [
 				"5E2FB68912896FA5"
 			]
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "107F43CE42F5C621"
@@ -455,12 +500,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "3292B699B6F88AE5"
-			x: 3.0d
-			y: 6.499999999999999d
+			x: 3.85d
+			y: 7.6d
 			dependencies: [
 				"751264DE8CAE237D"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "192E379AE3080037"
@@ -501,9 +548,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7C5A2C5A3654CFE6"
-			x: 4.9d
-			y: 6.499999999999999d
+			x: 5.95d
+			y: 7.6d
 			dependencies: [
 				"3292B699B6F88AE5"
 			]
@@ -547,9 +595,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "18BF411781660945"
-			x: 6.799999999999999d
-			y: 6.499999999999999d
+			x: 8.05d
+			y: 7.6d
 			dependencies: [
 				"7C5A2C5A3654CFE6"
 			]
@@ -594,9 +643,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "12C54BED6562B135"
-			x: 8.7d
-			y: 6.499999999999999d
+			x: 10.15d
+			y: 7.6d
 			dependencies: [
 				"18BF411781660945"
 			]
@@ -639,14 +689,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "39564E558108A8EF"
-			x: 1.1d
-			y: 7.8999999999999995d
+			x: 1.75d
+			y: 9.3d
 			dependencies: [
 				"385EB62742416F1F"
 			]
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "1476A285023FE0A4"
@@ -687,15 +738,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "17A888EA974FFFCD"
-			x: 3.0d
-			y: 7.8999999999999995d
+			x: 3.85d
+			y: 9.3d
 			dependencies: [
 				"39564E558108A8EF"
 				"541BB3513F773400"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "3B280DF3E3AAB805"
@@ -735,15 +787,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "74C7B69D4528094F"
-			x: 4.9d
-			y: 7.8999999999999995d
+			x: 5.95d
+			y: 9.3d
 			dependencies: [
 				"17A888EA974FFFCD"
 				"3292B699B6F88AE5"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "73AC6AB1D0E9AC1D"
@@ -783,15 +836,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5A8BCD2BB57F4CCC"
-			x: 1.1d
-			y: 12.399999999999999d
+			x: 1.75d
+			y: 15.05d
 			icon: {
 				count: 1
 				id: "minecraft:iron_helmet"
 			}
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "59D845C26FC4B9DA"
@@ -819,9 +873,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5B9A3F6C16B5657E"
-			x: 3.0d
-			y: 11.7d
+			x: 3.85d
+			y: 14.200000000000001d
 			icon: {
 				count: 1
 				id: "minecraft:emerald"
@@ -856,9 +911,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "582F7FC0724B5F18"
-			x: 3.0d
-			y: 13.1d
+			x: 3.85d
+			y: 15.900000000000002d
 			dependencies: [
 				"5A8BCD2BB57F4CCC"
 			]

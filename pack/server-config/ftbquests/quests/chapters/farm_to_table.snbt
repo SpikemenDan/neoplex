@@ -1,6 +1,7 @@
 {
+	autofocus_id: "581CFB6CDBEFFCD3"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "farm_to_table"
 	group: "5579894E33ACF6DC"
 	icon: {
@@ -10,174 +11,218 @@
 	id: "564A6966155243AB"
 	images: [
 		{
-			color: 4870234
-			height: 12.2033d
-			id: "50DF933631119D1B"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 18.27d
-			x: 7.75d
-			y: 5.15d
-		}
-		{
-			color: 1974566
-			height: 12.0167d
-			id: "14280F562DC4AB55"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 5.15d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "743C0EBC0FB038A9"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 0.65d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "7D0343B6FDF2EDDB"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "5A939B93CA1990E1"
+			image: "neoplexnames:textures/quests/farm_to_table_0.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 8.5283d
-			x: 4.154999999999999d
-			y: 0.65d
-			text_h_align: "left"
-			text_inset: 0
-			text_on_image: true
-			text_shadow: true
-			text_v_align: "center"
-		}
-		{
-			color: 4870234
-			height: 12.2033d
-			id: "158FA846891BD9C2"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 18.27d
-			x: 7.75d
-			y: 15.950000000000001d
-		}
-		{
-			color: 1974566
-			height: 12.0167d
-			id: "3DB0B83B055174F7"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 15.950000000000001d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "5B9FE908E1C98580"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 11.450000000000001d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "1A604F238AC10A30"
-			image: "color:#FFFFFF"
-			order: 3
-			position_locked: true
-			rotation: 0.0d
-			width: 5.5183d
-			x: 2.8649999999999998d
-			y: 11.450000000000001d
-			text_h_align: "left"
-			text_inset: 0
-			text_on_image: true
-			text_shadow: true
-			text_v_align: "center"
-		}
-		{
-			color: 4870234
-			height: 12.2033d
-			id: "72FF492E99E00B9E"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 18.27d
-			x: 7.75d
-			y: 26.750000000000004d
-		}
-		{
-			color: 1974566
-			height: 12.0167d
-			id: "158D2AD0759EDFD0"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 26.75d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "7B512E9CFBCFC305"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 22.25d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "5E2D5E442E41132D"
-			image: "color:#FFFFFF"
-			order: 3
-			position_locked: true
-			rotation: 0.0d
-			width: 10.0333d
+			width: 10.0722d
 			x: 4.8d
-			y: 22.25d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "142E44F377BAB5B6"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 7.9333d
+			x: 4.8d
+			y: 0.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
 			text_shadow: true
 			text_v_align: "center"
+		}
+		{
+			height: 14.4667d
+			id: "5689C641445E7B4A"
+			image: "neoplexnames:textures/quests/farm_to_table_1.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 21.2333d
+			x: 9.1d
+			y: 6.2d
+		}
+		{
+			height: 1.6917d
+			id: "720F42C9021B3769"
+			image: "neoplexnames:textures/quests/farm_to_table_2.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 7.2722d
+			x: 3.6d
+			y: 14.1d
+		}
+		{
+			height: 0.875d
+			id: "3E63D7AACF196614"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 5.1333d
+			x: 3.6d
+			y: 14.02d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 14.4667d
+			id: "356142DC40A770FF"
+			image: "neoplexnames:textures/quests/farm_to_table_3.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 21.2333d
+			x: 9.1d
+			y: 19.6d
+		}
+		{
+			height: 1.6917d
+			id: "1367919294D1259B"
+			image: "neoplexnames:textures/quests/farm_to_table_4.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 11.4722d
+			x: 5.4d
+			y: 27.5d
+		}
+		{
+			height: 0.875d
+			id: "1DF5E7A05938502D"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 9.3333d
+			x: 5.4d
+			y: 27.42d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 14.4667d
+			id: "3EAD632C8D623A77"
+			image: "neoplexnames:textures/quests/farm_to_table_5.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 21.2333d
+			x: 9.1d
+			y: 33.0d
+		}
+		{
+			height: 60.9d
+			id: "3279239E8BE55678"
+			image: "neoplexnames:textures/quests/farm_to_table_6.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 9.1d
+			y: 19.6d
+		}
+		{
+			height: 4.9d
+			id: "7E613D393E49ABDD"
+			image: "item:farm_and_charm:corn"
+			order: 1
+			position_locked: true
+			rotation: 13.026992038019948d
+			width: 4.9d
+			x: -2.9d
+			y: 19.5d
+		}
+		{
+			height: 4.9d
+			id: "7EAB63F6CD401D65"
+			image: "item:farmersdelight:tomato"
+			order: 1
+			position_locked: true
+			rotation: 15.784642255567096d
+			width: 4.9d
+			x: 21.6d
+			y: 20.2d
+		}
+		{
+			height: 4.9d
+			id: "588D56F6934BD1F4"
+			image: "item:minecraft:golden_hoe"
+			order: 1
+			position_locked: true
+			rotation: -8.92651750664147d
+			width: 4.9d
+			x: -3.6d
+			y: 25.8d
+		}
+		{
+			height: 4.9d
+			id: "7F3D41FEA83F30E9"
+			image: "item:farm_and_charm:strawberry"
+			order: 1
+			position_locked: true
+			rotation: 15.55254695803981d
+			width: 4.9d
+			x: 21.6d
+			y: 13.9d
+		}
+		{
+			height: 4.9d
+			id: "3CD7F52D1989070C"
+			image: "item:minecraft:carrot"
+			order: 1
+			position_locked: true
+			rotation: 9.859452002027147d
+			width: 4.9d
+			x: -3.6d
+			y: 12.5d
+		}
+		{
+			height: 4.9d
+			id: "35F3142AA307A118"
+			image: "item:farmersdelight:skillet"
+			order: 1
+			position_locked: true
+			rotation: -10.907600989657677d
+			width: 4.9d
+			x: 21.6d
+			y: 26.5d
+		}
+		{
+			height: 0.1167d
+			id: "581CFB6CDBEFFCD3"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 9.1d
+			y: 7.0d
 		}
 	]
 	order_index: 1
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.2d
 			id: "3FF30AC7CC0DFC32"
-			x: 1.1d
-			y: 5.8d
+			x: 1.75d
+			y: 6.75d
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "562C8D50BFA29D16"
@@ -218,9 +263,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "56B0A1A2C330FC08"
-			x: 3.0d
-			y: 2.3d
+			x: 3.85d
+			y: 2.5d
 			dependencies: [
 				"3FF30AC7CC0DFC32"
 			]
@@ -265,12 +311,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1D685821591D060F"
-			x: 3.0d
-			y: 5.8d
+			x: 3.85d
+			y: 6.75d
 			dependencies: [
 				"3FF30AC7CC0DFC32"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "3D2607F12091B5C0"
@@ -312,9 +360,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "529224F6F5C5F6DE"
-			x: 4.9d
-			y: 3.6999999999999997d
+			x: 5.95d
+			y: 4.2d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -359,9 +408,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7D294ED6C024F86C"
-			x: 6.799999999999999d
-			y: 3.6999999999999997d
+			x: 8.05d
+			y: 4.2d
 			dependencies: [
 				"529224F6F5C5F6DE"
 			]
@@ -406,9 +456,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "53EC96399B3E535A"
-			x: 4.9d
-			y: 5.1d
+			x: 5.95d
+			y: 5.9d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -452,9 +503,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "572080D17D64D380"
-			x: 4.9d
-			y: 6.499999999999999d
+			x: 5.95d
+			y: 7.6d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -497,9 +549,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "543F470A56A5463B"
-			x: 4.9d
-			y: 7.8999999999999995d
+			x: 5.95d
+			y: 9.3d
 			dependencies: [
 				"1D685821591D060F"
 			]
@@ -543,9 +596,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5394B5321425BB77"
-			x: 6.799999999999999d
-			y: 7.8999999999999995d
+			x: 8.05d
+			y: 9.3d
 			dependencies: [
 				"543F470A56A5463B"
 				"3D5F3F06CE3C7B34"
@@ -589,9 +643,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "15BF5F7A6788FB53"
-			x: 3.0d
-			y: 9.3d
+			x: 3.85d
+			y: 11.0d
 			dependencies: [
 				"3FF30AC7CC0DFC32"
 			]
@@ -635,9 +690,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "563A8345A916B15A"
-			x: 4.9d
-			y: 9.3d
+			x: 5.95d
+			y: 11.0d
 			dependencies: [
 				"15BF5F7A6788FB53"
 			]
@@ -681,9 +737,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "73DF403688200866"
-			x: 8.7d
-			y: 7.8999999999999995d
+			x: 10.15d
+			y: 9.3d
 			dependencies: [
 				"5394B5321425BB77"
 			]
@@ -718,11 +775,12 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7422BFFD1E1E80BD"
-			x: 1.1d
-			y: 17.825000000000003d
+			x: 1.75d
+			y: 21.637500000000003d
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "109CCBC83E447983"
@@ -763,12 +821,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5EF2097280C196CA"
-			x: 3.0d
-			y: 17.825000000000003d
+			x: 3.85d
+			y: 21.637500000000003d
 			dependencies: [
 				"7422BFFD1E1E80BD"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "5CC41CB19B1B3100"
@@ -809,12 +869,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "3854E4AF8A4EADA6"
-			x: 4.9d
-			y: 15.55d
+			x: 5.95d
+			y: 18.875d
 			dependencies: [
 				"5EF2097280C196CA"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "152BA49E139144D1"
@@ -855,12 +917,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "14E911A380E4792A"
-			x: 6.799999999999999d
-			y: 13.8d
+			x: 8.05d
+			y: 16.75d
 			dependencies: [
 				"3854E4AF8A4EADA6"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "32FF399E01A45F4F"
@@ -901,9 +965,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "72EE174AB1179074"
-			x: 8.7d
-			y: 13.100000000000001d
+			x: 10.15d
+			y: 15.9d
 			dependencies: [
 				"14E911A380E4792A"
 			]
@@ -947,9 +1012,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1B73C94A97BB14FB"
-			x: 10.6d
-			y: 13.100000000000001d
+			x: 12.25d
+			y: 15.9d
 			dependencies: [
 				"72EE174AB1179074"
 			]
@@ -993,9 +1059,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "353AB8C0CCA0FE99"
-			x: 8.7d
-			y: 14.500000000000002d
+			x: 10.15d
+			y: 17.6d
 			dependencies: [
 				"14E911A380E4792A"
 			]
@@ -1040,9 +1107,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1776B275B52BEC64"
-			x: 6.799999999999999d
-			y: 15.900000000000002d
+			x: 8.05d
+			y: 19.3d
 			dependencies: [
 				"3854E4AF8A4EADA6"
 			]
@@ -1086,9 +1154,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7EF3FDCD12140A37"
-			x: 8.7d
-			y: 15.900000000000002d
+			x: 10.15d
+			y: 19.3d
 			dependencies: [
 				"1776B275B52BEC64"
 			]
@@ -1132,9 +1201,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7F15C532CABEF3BB"
-			x: 6.799999999999999d
-			y: 17.3d
+			x: 8.05d
+			y: 21.0d
 			dependencies: [
 				"3854E4AF8A4EADA6"
 			]
@@ -1178,9 +1248,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "37A81E3BC4E59E73"
-			x: 4.9d
-			y: 18.700000000000003d
+			x: 5.95d
+			y: 22.700000000000003d
 			dependencies: [
 				"5EF2097280C196CA"
 			]
@@ -1224,9 +1295,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "132A53616B6683E3"
-			x: 4.9d
-			y: 20.1d
+			x: 5.95d
+			y: 24.4d
 			dependencies: [
 				"5EF2097280C196CA"
 			]
@@ -1270,9 +1342,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1636F6A2E49102FC"
-			x: 8.7d
-			y: 27.400000000000002d
+			x: 10.15d
+			y: 33.55d
 			icon: {
 				count: 1
 				id: "ubesdelight:ube_cake"
@@ -1281,7 +1354,7 @@
 				"14E911A380E4792A"
 			]
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "35DCB881600D69B7"
@@ -1309,9 +1382,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7D95EE69BBA3305F"
-			x: 10.6d
-			y: 23.900000000000002d
+			x: 12.25d
+			y: 29.3d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1356,9 +1430,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5D2E5B818B996AC2"
-			x: 12.499999999999998d
-			y: 23.900000000000002d
+			x: 14.350000000000001d
+			y: 29.3d
 			dependencies: [
 				"7D95EE69BBA3305F"
 			]
@@ -1402,9 +1477,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "191CC563F4DCE619"
-			x: 14.399999999999999d
-			y: 23.900000000000002d
+			x: 16.450000000000003d
+			y: 29.3d
 			dependencies: [
 				"5D2E5B818B996AC2"
 			]
@@ -1448,9 +1524,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5C5BB3EF6333AF43"
-			x: 10.6d
-			y: 25.3d
+			x: 12.25d
+			y: 31.0d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1494,9 +1571,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "574FC6CFC14B7555"
-			x: 12.499999999999998d
-			y: 25.3d
+			x: 14.350000000000001d
+			y: 31.0d
 			dependencies: [
 				"5C5BB3EF6333AF43"
 			]
@@ -1540,9 +1618,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "30825D4E5CFE343A"
-			x: 14.399999999999999d
-			y: 25.3d
+			x: 16.450000000000003d
+			y: 31.0d
 			dependencies: [
 				"574FC6CFC14B7555"
 			]
@@ -1586,9 +1665,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "78E6D32C765DBED1"
-			x: 10.6d
-			y: 26.700000000000003d
+			x: 12.25d
+			y: 32.7d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1632,9 +1712,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "16B4DB51D0F96922"
-			x: 10.6d
-			y: 28.1d
+			x: 12.25d
+			y: 34.4d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1678,9 +1759,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "54A6B2B9B7F5B5D1"
-			x: 10.6d
-			y: 29.5d
+			x: 12.25d
+			y: 36.1d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1725,14 +1807,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "50E50B55BF006179"
-			x: 12.499999999999998d
-			y: 29.5d
+			x: 14.350000000000001d
+			y: 36.1d
 			dependencies: [
 				"54A6B2B9B7F5B5D1"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "3B2438BA81B6F210"
@@ -1773,9 +1856,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "79DCFB9E9075211A"
-			x: 10.6d
-			y: 30.900000000000002d
+			x: 12.25d
+			y: 37.8d
 			dependencies: [
 				"1636F6A2E49102FC"
 			]
@@ -1819,9 +1903,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "16C6354486149B71"
-			x: 12.499999999999998d
-			y: 30.900000000000002d
+			x: 14.350000000000001d
+			y: 37.8d
 			dependencies: [
 				"79DCFB9E9075211A"
 			]

@@ -1,6 +1,7 @@
 {
+	autofocus_id: "7B1AD74FC35E226E"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "fuel_trains_and_airships"
 	group: "3EDFD0F0BE2AB36C"
 	icon: {
@@ -10,52 +11,26 @@
 	id: "32E58F90324008DB"
 	images: [
 		{
-			color: 4870234
-			height: 8.9367d
-			id: "7CA2D2E099FEA4A4"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 18.27d
-			x: 7.75d
-			y: 3.7499999999999996d
-		}
-		{
-			color: 1974566
-			height: 8.75d
-			id: "10B42B1DD388748A"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 3.7499999999999996d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "19C1F002CA83018A"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 0.65d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "7766C207C5B01151"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "7D11FA2F0F822DA6"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_0.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 4.0133d
-			x: 2.2199999999999998d
-			y: 0.65d
+			width: 5.8722d
+			x: 3.0d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "1C8724866C04DF98"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 3.7333d
+			x: 3.0d
+			y: 0.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -63,52 +38,37 @@
 			text_v_align: "center"
 		}
 		{
-			color: 4870234
-			height: 8.9367d
-			id: "1122B88324E9F5A6"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 18.27d
-			x: 7.75d
-			y: 11.749999999999998d
-		}
-		{
-			color: 1974566
-			height: 8.75d
-			id: "59AEBDE55178BF7A"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 11.749999999999998d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "32BFDB09F6B4D4AA"
-			image: "color:#FFFFFF"
+			height: 10.5d
+			id: "10B7C0CBEDD69916"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 8.649999999999999d
+			width: 21.2333d
+			x: 9.1d
+			y: 4.5d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "35A52DD2F0E3C6BE"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "7616C44CC685F5B8"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_2.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 3.01d
-			x: 1.79d
-			y: 8.65d
+			width: 4.9389d
+			x: 2.6d
+			y: 10.7d
+		}
+		{
+			height: 0.875d
+			id: "133CA286289121E2"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 2.8d
+			x: 2.6d
+			y: 10.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -116,68 +76,142 @@
 			text_v_align: "center"
 		}
 		{
-			color: 4870234
-			height: 8.9367d
-			id: "1933BD1E55F4D871"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 18.27d
-			x: 7.75d
-			y: 19.749999999999996d
-		}
-		{
-			color: 1974566
-			height: 8.75d
-			id: "31547A8AA11F65D4"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 19.749999999999996d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "36070067AAA5CAB0"
-			image: "color:#FFFFFF"
+			height: 10.5d
+			id: "3E93F04920BCB451"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_3.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 18.0833d
-			x: 7.75d
-			y: 16.65d
+			width: 21.2333d
+			x: 9.1d
+			y: 14.5d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "10318EB7841E523C"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "3919F7667434DCD9"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_4.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 7.0233d
-			x: 3.51d
-			y: 16.65d
+			width: 8.6722d
+			x: 4.2d
+			y: 20.7d
+		}
+		{
+			height: 0.875d
+			id: "794C4C746FD88E8E"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 6.5333d
+			x: 4.2d
+			y: 20.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
 			text_shadow: true
 			text_v_align: "center"
+		}
+		{
+			height: 10.5d
+			id: "3F5CB70E34E2B712"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_5.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 21.2333d
+			x: 9.1d
+			y: 24.5d
+		}
+		{
+			height: 49.0d
+			id: "7CE1FD7DF0DA7556"
+			image: "neoplexnames:textures/quests/fuel_trains_and_airships_6.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 9.1d
+			y: 14.5d
+		}
+		{
+			height: 4.9d
+			id: "347EFEC410D89222"
+			image: "item:minecraft:elytra"
+			order: 1
+			position_locked: true
+			rotation: 14.849338167660411d
+			width: 4.9d
+			x: -3.6d
+			y: 13.2d
+		}
+		{
+			height: 4.9d
+			id: "36F5BE683863AABA"
+			image: "item:create:schedule"
+			order: 1
+			position_locked: true
+			rotation: 15.56094546458981d
+			width: 4.9d
+			x: 21.6d
+			y: 16.0d
+		}
+		{
+			height: 4.9d
+			id: "1B3294971D150F73"
+			image: "item:create:goggles"
+			order: 1
+			position_locked: true
+			rotation: -15.03666677051082d
+			width: 4.9d
+			x: -2.9d
+			y: 19.5d
+		}
+		{
+			height: 4.9d
+			id: "150D09FDCE8C54EF"
+			image: "item:minecraft:feather"
+			order: 1
+			position_locked: true
+			rotation: 15.866331199095777d
+			width: 4.9d
+			x: 20.9d
+			y: 10.4d
+		}
+		{
+			height: 4.9d
+			id: "516DFFEB1ED3D1BA"
+			image: "item:minecraft:map"
+			order: 1
+			position_locked: true
+			rotation: 8.544142977211399d
+			width: 4.9d
+			x: -3.6d
+			y: 6.9d
+		}
+		{
+			height: 0.1167d
+			id: "7B1AD74FC35E226E"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 9.1d
+			y: 7.0d
 		}
 	]
 	order_index: 5
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.2d
 			id: "78D5CD36A89A0B1F"
-			x: 1.1d
-			y: 5.2749999999999995d
+			x: 1.75d
+			y: 6.1125d
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "746DB17E115C5428"
@@ -219,9 +253,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "18EF112C22B2B193"
-			x: 3.0d
-			y: 5.2749999999999995d
+			x: 3.85d
+			y: 6.1125d
 			dependencies: [
 				"78D5CD36A89A0B1F"
 				"5E2FB68912896FA5"
@@ -266,12 +301,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "38CA28EF52389C83"
-			x: 4.9d
-			y: 5.2749999999999995d
+			x: 5.95d
+			y: 6.1125d
 			dependencies: [
 				"18EF112C22B2B193"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "3767DDDD23D54957"
@@ -311,12 +348,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "75DDD1A762CD9FD4"
-			x: 6.799999999999999d
-			y: 4.05d
+			x: 8.05d
+			y: 4.625d
 			dependencies: [
 				"38CA28EF52389C83"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "7EA2BAFB29A236F1"
@@ -356,9 +395,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5CD8C4CD20922040"
-			x: 6.799999999999999d
-			y: 6.499999999999999d
+			x: 8.05d
+			y: 7.6d
 			dependencies: [
 				"38CA28EF52389C83"
 			]
@@ -401,15 +441,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "73FDBD1BEED4DA11"
-			x: 8.7d
-			y: 3.0d
+			x: 10.15d
+			y: 3.35d
 			dependencies: [
 				"75DDD1A762CD9FD4"
 				"541BB3513F773400"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "747FFE03CF06BD19"
@@ -450,14 +491,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5449CAB13E015CC2"
-			x: 10.6d
-			y: 2.3d
+			x: 12.25d
+			y: 2.5d
 			dependencies: [
 				"73FDBD1BEED4DA11"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "3A1FA8BEC1D778A7"
@@ -498,9 +540,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1D97A99328FE78E1"
-			x: 8.7d
-			y: 5.1d
+			x: 10.15d
+			y: 5.9d
 			dependencies: [
 				"75DDD1A762CD9FD4"
 			]
@@ -545,9 +588,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "774A7C38BD229C93"
-			x: 10.6d
-			y: 5.1d
+			x: 12.25d
+			y: 5.9d
 			dependencies: [
 				"1D97A99328FE78E1"
 				"17D70A9B00FA0099"
@@ -592,14 +636,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "77961EF30562F383"
-			x: 12.499999999999998d
-			y: 5.1d
+			x: 14.350000000000001d
+			y: 5.9d
 			dependencies: [
 				"774A7C38BD229C93"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "3C011A41EBCE3AAA"
@@ -640,14 +685,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "757CA4123DA3C24D"
-			x: 14.399999999999999d
-			y: 5.1d
+			x: 16.450000000000003d
+			y: 5.9d
 			dependencies: [
 				"77961EF30562F383"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "71E9B111615C29CE"
@@ -688,9 +734,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5CC858F822976D77"
-			x: 8.7d
-			y: 6.499999999999999d
+			x: 10.15d
+			y: 7.6d
 			icon: {
 				count: 1
 				id: "create:cardboard_package_12x12"
@@ -726,9 +773,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "79331B3A39B421CF"
-			x: 10.6d
-			y: 3.6999999999999997d
+			x: 12.25d
+			y: 4.2d
 			icon: {
 				count: 1
 				id: "createbigcannons:cannon_mount"
@@ -738,7 +786,7 @@
 				"3292B699B6F88AE5"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "7D8D1063E92438D2"
@@ -766,14 +814,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5FC909CDF2CCE5E3"
-			x: 1.1d
-			y: 12.749999999999998d
+			x: 1.75d
+			y: 15.475d
 			dependencies: [
 				"32748F13A6FFFE53"
 			]
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "3A5F41AC94AFF88D"
@@ -815,9 +864,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "19E98764C1F250A2"
-			x: 3.0d
-			y: 12.749999999999998d
+			x: 3.85d
+			y: 15.475d
 			dependencies: [
 				"5FC909CDF2CCE5E3"
 				"31D0C9424E447710"
@@ -863,12 +913,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "14F155BDD5805DA8"
-			x: 4.9d
-			y: 12.749999999999998d
+			x: 5.95d
+			y: 15.475d
 			dependencies: [
 				"19E98764C1F250A2"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "5CC5B8576CFFAF24"
@@ -908,15 +960,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "743115FEF72D1ED4"
-			x: 6.799999999999999d
-			y: 10.999999999999998d
+			x: 8.05d
+			y: 13.35d
 			dependencies: [
 				"14F155BDD5805DA8"
 				"541BB3513F773400"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "3C4D183BF44FB318"
@@ -957,9 +1010,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "77FC7AA97AA5647E"
-			x: 6.799999999999999d
-			y: 13.099999999999998d
+			x: 8.05d
+			y: 15.9d
 			dependencies: [
 				"14F155BDD5805DA8"
 			]
@@ -1002,9 +1056,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1401C6B7342900A6"
-			x: 8.7d
-			y: 13.099999999999998d
+			x: 10.15d
+			y: 15.9d
 			dependencies: [
 				"77FC7AA97AA5647E"
 			]
@@ -1049,14 +1104,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "3B4E8BA7A432F769"
-			x: 8.7d
-			y: 10.299999999999999d
+			x: 10.15d
+			y: 12.5d
 			dependencies: [
 				"743115FEF72D1ED4"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "1C9D8392D27E2C63"
@@ -1097,9 +1153,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "3F0F25074D46247A"
-			x: 6.799999999999999d
-			y: 14.499999999999998d
+			x: 8.05d
+			y: 17.6d
 			dependencies: [
 				"14F155BDD5805DA8"
 				"7A1DAFACD9AF02BE"
@@ -1136,9 +1193,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "18E0F0D2BD922B25"
-			x: 8.7d
-			y: 11.7d
+			x: 10.15d
+			y: 14.2d
 			icon: {
 				count: 1
 				id: "farmersdelight:roast_chicken_block"
@@ -1174,14 +1232,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7C315D80AA4525D9"
-			x: 1.1d
-			y: 21.275d
+			x: 1.75d
+			y: 26.1125d
 			dependencies: [
 				"55BB7A1797C8257E"
 			]
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "392FE59DF8B26E9B"
@@ -1222,12 +1281,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "3A4F969168D22091"
-			x: 3.0d
-			y: 20.049999999999997d
+			x: 3.85d
+			y: 24.625d
 			dependencies: [
 				"7C315D80AA4525D9"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "35A1DED38F36043A"
@@ -1267,9 +1328,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "7A4B3A1541313B27"
-			x: 4.9d
-			y: 18.999999999999996d
+			x: 5.95d
+			y: 23.35d
 			dependencies: [
 				"3A4F969168D22091"
 			]
@@ -1313,12 +1375,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "19B8791AE1558296"
-			x: 6.799999999999999d
-			y: 18.999999999999996d
+			x: 8.05d
+			y: 23.35d
 			dependencies: [
 				"7A4B3A1541313B27"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "36083E9348EA289B"
@@ -1358,9 +1422,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "12C2E08D4FA48C52"
-			x: 8.7d
-			y: 18.299999999999997d
+			x: 10.15d
+			y: 22.5d
 			dependencies: [
 				"19B8791AE1558296"
 			]
@@ -1404,15 +1469,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "56B55CA2AA8B81FF"
-			x: 8.7d
-			y: 19.699999999999996d
+			x: 10.15d
+			y: 24.2d
 			dependencies: [
 				"19B8791AE1558296"
 				"30E0B038BD5133DB"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "1C17DAF2F8C6949B"
@@ -1453,9 +1519,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5FAFADA1249A7C45"
-			x: 3.0d
-			y: 22.499999999999996d
+			x: 3.85d
+			y: 27.6d
 			dependencies: [
 				"7C315D80AA4525D9"
 				"543F470A56A5463B"
@@ -1500,9 +1567,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5FD5C73C2BA9BD93"
-			x: 4.9d
-			y: 21.099999999999998d
+			x: 5.95d
+			y: 25.9d
 			dependencies: [
 				"3A4F969168D22091"
 			]
@@ -1547,9 +1615,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "598816E93513ECB9"
-			x: 4.9d
-			y: 22.499999999999996d
+			x: 5.95d
+			y: 27.6d
 			dependencies: [
 				"5FAFADA1249A7C45"
 			]

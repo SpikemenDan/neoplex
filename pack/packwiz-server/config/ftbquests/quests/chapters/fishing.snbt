@@ -1,6 +1,7 @@
 {
+	autofocus_id: "18984A8931F74C45"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "fishing"
 	group: "5579894E33ACF6DC"
 	icon: {
@@ -10,68 +11,120 @@
 	id: "3C38982D93F824E4"
 	images: [
 		{
-			color: 4870234
-			height: 8.9367d
-			id: "3905007238358C9E"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 11.62d
-			x: 4.9d
-			y: 3.7499999999999996d
-		}
-		{
-			color: 1974566
-			height: 8.75d
-			id: "10D95EBE86A087E0"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 11.4333d
-			x: 4.9d
-			y: 3.7499999999999996d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "7A876ED94AC75528"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 11.4333d
-			x: 4.9d
-			y: 0.65d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "132A6FE86C967299"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "70E26234392278EF"
+			image: "neoplexnames:textures/quests/fishing_0.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 3.5117d
-			x: 2.005d
-			y: 0.65d
+			width: 5.4056d
+			x: 2.8d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "56BA49DCCDD178C7"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 3.2667d
+			x: 2.8d
+			y: 0.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
 			text_shadow: true
 			text_v_align: "center"
 		}
+		{
+			height: 10.5d
+			id: "3849A3BBEDF0FEE6"
+			image: "neoplexnames:textures/quests/fishing_1.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 13.8833d
+			x: 5.95d
+			y: 4.5d
+		}
+		{
+			height: 25.6667d
+			id: "7798B359EEC44C24"
+			image: "neoplexnames:textures/quests/fishing_2.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 5.95d
+			y: 4.5d
+		}
+		{
+			height: 4.9d
+			id: "1B588CD649C4D9C5"
+			image: "item:aquaculture:tuna"
+			order: 1
+			position_locked: true
+			rotation: 10.203163601194644d
+			width: 4.9d
+			x: 6.55d
+			y: -2.9d
+		}
+		{
+			height: 4.9d
+			id: "575289FEFBAC7546"
+			image: "item:minecraft:tropical_fish"
+			order: 1
+			position_locked: true
+			rotation: 6.609549776312971d
+			width: 4.9d
+			x: 7.25d
+			y: 12.5d
+		}
+		{
+			height: 4.9d
+			id: "7E11C096BB4C9056"
+			image: "item:minecraft:pufferfish"
+			order: 1
+			position_locked: true
+			rotation: 7.737263827732868d
+			width: 4.9d
+			x: -3.25d
+			y: 2.7d
+		}
+		{
+			height: 4.9d
+			id: "597AAA51A9E128ED"
+			image: "item:minecraft:nautilus_shell"
+			order: 1
+			position_locked: true
+			rotation: 14.69412629455875d
+			width: 4.9d
+			x: 15.65d
+			y: 4.1d
+		}
+		{
+			height: 0.1167d
+			id: "18984A8931F74C45"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 5.95d
+			y: 7.0d
+		}
 	]
 	order_index: 3
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.2d
 			id: "5C2FE99A9B2556F7"
-			x: 1.1d
-			y: 4.3999999999999995d
+			x: 1.75d
+			y: 5.05d
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "305CE40A87F09B80"
@@ -111,9 +164,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "70275F37622B0957"
-			x: 3.0d
-			y: 2.3d
+			x: 3.85d
+			y: 2.5d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -158,9 +212,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1B4A554EDFDD7D44"
-			x: 4.9d
-			y: 2.3d
+			x: 5.95d
+			y: 2.5d
 			dependencies: [
 				"70275F37622B0957"
 			]
@@ -204,9 +259,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "355189B0FDCC314A"
-			x: 3.0d
-			y: 3.6999999999999997d
+			x: 3.85d
+			y: 4.2d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 				"7422BFFD1E1E80BD"
@@ -251,9 +307,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1D0BA659B6794CE4"
-			x: 4.9d
-			y: 3.6999999999999997d
+			x: 5.95d
+			y: 4.2d
 			dependencies: [
 				"355189B0FDCC314A"
 				"353AB8C0CCA0FE99"
@@ -298,9 +355,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1BFEB222EF44CD17"
-			x: 3.0d
-			y: 5.1d
+			x: 3.85d
+			y: 5.9d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -344,9 +402,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "528369F3B60AB97F"
-			x: 3.0d
-			y: 6.499999999999999d
+			x: 3.85d
+			y: 7.6d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -389,9 +448,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "3EE0EF8C5ACB6A75"
-			x: 4.9d
-			y: 6.499999999999999d
+			x: 5.95d
+			y: 7.6d
 			dependencies: [
 				"528369F3B60AB97F"
 			]
@@ -434,9 +494,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1BB6EDB1483688A3"
-			x: 6.799999999999999d
-			y: 6.499999999999999d
+			x: 8.05d
+			y: 7.6d
 			dependencies: [
 				"3EE0EF8C5ACB6A75"
 			]
@@ -479,14 +540,15 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1FD67DB76B240FC7"
-			x: 8.7d
-			y: 6.499999999999999d
+			x: 10.15d
+			y: 7.6d
 			dependencies: [
 				"1BB6EDB1483688A3"
 			]
 			shape: "gear"
-			size: 1.25d
+			size: 1.45d
 			rewards: [
 				{
 					id: "13DC578F1C66C7BD"

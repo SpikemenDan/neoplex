@@ -1,6 +1,7 @@
 {
+	autofocus_id: "5E2DE2AD19D9A57A"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "travel_and_life"
 	group: "7985A2AE0C4D083F"
 	icon: {
@@ -10,52 +11,53 @@
 	id: "308D1EA5B8556856"
 	images: [
 		{
-			color: 4870234
-			height: 8.5867d
-			id: "16F9BBF4C30F3404"
-			image: "color:#FFFFFF"
-			order: 0
+			height: 9.9167d
+			id: "5445B4CC7F84428E"
+			image: "neoplexnames:textures/quests/travel_and_life_0.png"
+			order: 2
 			position_locked: true
-			rotation: 0.0d
-			width: 13.1367d
-			x: 5.55d
-			y: 3.5999999999999996d
+			rotation: -1.6d
+			width: 14.0d
+			x: 6.0d
+			y: 4.25d
 		}
 		{
-			color: 1974566
+			height: 0.875d
+			id: "324FD80FC7B5F40F"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: -1.6d
+			width: 3.2667d
+			x: 2.4078d
+			y: 0.999d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
 			height: 8.4d
-			id: "3D761A60E0FAE46A"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 5.55d
-			y: 3.5999999999999996d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "7481122C52AD1A98"
-			image: "color:#FFFFFF"
+			id: "3380BACA8785ACE4"
+			image: "neoplexnames:textures/quests/travel_and_life_1.png"
 			order: 2
 			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 5.55d
-			y: 0.65d
+			rotation: 1.8d
+			width: 14.0d
+			x: 19.9d
+			y: 3.6d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "3EC8FEA2CF2F8F12"
-			image: "color:#FFFFFF"
-			order: 3
+			height: 0.875d
+			id: "7A4C0ABA543B5C83"
+			image: "color:#00FFFFFF"
+			order: 4
 			position_locked: true
-			rotation: 0.0d
-			width: 3.5117d
-			x: 2.005d
-			y: 0.65d
+			rotation: 1.8d
+			width: 2.3333d
+			x: 16.0867d
+			y: 0.7788d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -63,116 +65,104 @@
 			text_v_align: "center"
 		}
 		{
-			color: 4870234
-			height: 7.07d
-			id: "596A3872D17009F9"
-			image: "color:#FFFFFF"
+			height: 9.9167d
+			id: "11B1805093E643BA"
+			image: "neoplexnames:textures/quests/travel_and_life_2.png"
+			order: 2
+			position_locked: true
+			rotation: 1.3d
+			width: 14.0d
+			x: 19.9d
+			y: 13.35d
+		}
+		{
+			height: 0.875d
+			id: "3F8D3F6EE98C659E"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 1.3d
+			width: 6.0667d
+			x: 17.6766d
+			y: 9.9487d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 35.7d
+			id: "34FCCF53A581BA69"
+			image: "neoplexnames:textures/quests/travel_and_life_3.png"
 			order: 0
 			position_locked: true
 			rotation: 0.0d
-			width: 13.1367d
-			x: 17.849999999999998d
-			y: 2.95d
+			width: 45.3833d
+			x: 12.95d
+			y: 8.8d
 		}
 		{
-			color: 1974566
-			height: 6.8833d
-			id: "55A38800CD4C28CA"
-			image: "color:#FFFFFF"
+			height: 4.9d
+			id: "10A4BA748EE66457"
+			image: "item:minecraft:golden_boots"
 			order: 1
 			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 17.849999999999998d
-			y: 2.95d
+			rotation: 7.66032654168691d
+			width: 4.9d
+			x: 9.7d
+			y: 11.8d
 		}
 		{
-			color: 3422530
-			height: 1.5167d
-			id: "171174B7BCAAB684"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 17.849999999999998d
-			y: 0.65d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "53C0D3FF072FEB61"
-			image: "color:#FFFFFF"
-			order: 3
-			position_locked: true
-			rotation: 0.0d
-			width: 2.5083d
-			x: 13.874999999999998d
-			y: 0.65d
-			text_h_align: "left"
-			text_inset: 0
-			text_on_image: true
-			text_shadow: true
-			text_v_align: "center"
-		}
-		{
-			color: 4870234
-			height: 8.5867d
-			id: "3DBA6B368E3AEF34"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 13.1367d
-			x: 17.849999999999998d
-			y: 10.7d
-		}
-		{
-			color: 1974566
-			height: 8.4d
-			id: "78644F41AE4D121E"
-			image: "color:#FFFFFF"
+			height: 4.9d
+			id: "5175338904439BBF"
+			image: "item:minecraft:elytra"
 			order: 1
 			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 17.849999999999998d
-			y: 10.7d
+			rotation: -15.094543549317072d
+			width: 4.9d
+			x: 11.1d
+			y: 17.4d
 		}
 		{
-			color: 3422530
-			height: 1.5167d
-			id: "32CDDCCE029AC9F2"
-			image: "color:#FFFFFF"
-			order: 2
+			height: 4.9d
+			id: "5730ADAE3DA65D5E"
+			image: "item:minecraft:oak_boat"
+			order: 1
 			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 17.849999999999998d
-			y: 7.750000000000001d
+			rotation: -14.233911356426416d
+			width: 4.9d
+			x: 3.4d
+			y: 12.5d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "7CD6E270AAD9B73B"
-			image: "color:#FFFFFF"
-			order: 3
+			height: 4.9d
+			id: "7DD76BFD1DBAEF35"
+			image: "item:minecraft:emerald"
+			order: 1
+			position_locked: true
+			rotation: 12.12406586509754d
+			width: 4.9d
+			x: 6.9d
+			y: 15.3d
+		}
+		{
+			height: 0.1167d
+			id: "5E2DE2AD19D9A57A"
+			image: "color:#00FFFFFF"
+			order: 5
 			position_locked: true
 			rotation: 0.0d
-			width: 6.5217d
-			x: 15.594999999999999d
-			y: 7.750000000000001d
-			text_h_align: "left"
-			text_inset: 0
-			text_on_image: true
-			text_shadow: true
-			text_v_align: "center"
+			width: 0.1167d
+			x: 12.95d
+			y: 7.0d
 		}
 	]
 	order_index: 8
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.3d
 			id: "71685AF0CA1B3E3B"
 			rewards: [
 				{
@@ -205,10 +195,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 1.0d
-			y: 2.3d
+			shape: "none"
+			x: 1.4169d
+			y: 3.1275d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7F69959DEF3E3884"
 			rewards: [
 				{
@@ -241,10 +233,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 2.3000000000000003d
-			y: 2.3d
+			shape: "none"
+			x: 2.7164d
+			y: 3.0912d
 		}
 		{
+			icon_scale: 1.3d
 			id: "373694A7203D53CE"
 			rewards: [
 				{
@@ -277,10 +271,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 3.6d
-			y: 2.3d
+			shape: "none"
+			x: 4.0159d
+			y: 3.0549d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3711DE32EF7B3134"
 			rewards: [
 				{
@@ -313,10 +309,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 4.8999999999999995d
-			y: 2.3d
+			shape: "none"
+			x: 5.3154d
+			y: 3.0186d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1CC15E8E5CFAE7BA"
 			rewards: [
 				{
@@ -349,10 +347,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 6.2d
-			y: 2.3d
+			shape: "none"
+			x: 6.6148d
+			y: 2.9823d
 		}
 		{
+			icon_scale: 1.3d
 			id: "320C5A765F2BD309"
 			rewards: [
 				{
@@ -385,10 +385,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 7.5d
-			y: 2.3d
+			shape: "none"
+			x: 7.9143d
+			y: 2.946d
 		}
 		{
+			icon_scale: 1.3d
 			id: "712ADA480EF037CA"
 			rewards: [
 				{
@@ -421,10 +423,12 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			x: 8.8d
-			y: 2.3d
+			shape: "none"
+			x: 9.2138d
+			y: 2.9097d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5A1EC1ED99DE7E86"
 			rewards: [
 				{
@@ -457,10 +461,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 10.1d
-			y: 2.3d
+			shape: "none"
+			x: 10.5133d
+			y: 2.8734d
 		}
 		{
+			icon_scale: 1.3d
 			id: "781FC13884D13BB9"
 			rewards: [
 				{
@@ -493,10 +499,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 1.0d
-			y: 3.6d
+			shape: "none"
+			x: 1.4532d
+			y: 4.427d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1B3518C13AAAD0AD"
 			rewards: [
 				{
@@ -529,10 +537,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 2.3000000000000003d
-			y: 3.6d
+			shape: "none"
+			x: 2.7527d
+			y: 4.3907d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3FD4E8AD29FCF1D4"
 			rewards: [
 				{
@@ -565,10 +575,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 3.6d
-			y: 3.6d
+			shape: "none"
+			x: 4.0522d
+			y: 4.3544d
 		}
 		{
+			icon_scale: 1.3d
 			id: "384DAE4E56009AFE"
 			rewards: [
 				{
@@ -601,10 +613,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 4.8999999999999995d
-			y: 3.6d
+			shape: "none"
+			x: 5.3516d
+			y: 4.3181d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7E9548300635F354"
 			rewards: [
 				{
@@ -637,10 +651,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 6.2d
-			y: 3.6d
+			shape: "none"
+			x: 6.6511d
+			y: 4.2818d
 		}
 		{
+			icon_scale: 1.3d
 			id: "13EB0A445321DED7"
 			rewards: [
 				{
@@ -673,10 +689,12 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			x: 7.5d
-			y: 3.6d
+			shape: "none"
+			x: 7.9506d
+			y: 4.2455d
 		}
 		{
+			icon_scale: 1.3d
 			id: "78CF67111E754074"
 			rewards: [
 				{
@@ -709,10 +727,12 @@
 				count: 1
 				id: "minecraft:water_bucket"
 			}
-			x: 8.8d
-			y: 3.6d
+			shape: "none"
+			x: 9.2501d
+			y: 4.2092d
 		}
 		{
+			icon_scale: 1.3d
 			id: "58DD2549505FDCB1"
 			rewards: [
 				{
@@ -745,10 +765,12 @@
 				count: 1
 				id: "minecraft:water_bucket"
 			}
-			x: 10.1d
-			y: 3.6d
+			shape: "none"
+			x: 10.5496d
+			y: 4.1729d
 		}
 		{
+			icon_scale: 1.3d
 			id: "747BE8A7E9370AD6"
 			rewards: [
 				{
@@ -781,10 +803,12 @@
 				count: 1
 				id: "minecraft:water_bucket"
 			}
-			x: 1.0d
-			y: 4.9d
+			shape: "none"
+			x: 1.4895d
+			y: 5.7265d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5C831969559CDC99"
 			rewards: [
 				{
@@ -817,10 +841,12 @@
 				count: 1
 				id: "minecraft:turtle_helmet"
 			}
-			x: 2.3000000000000003d
-			y: 4.9d
+			shape: "none"
+			x: 2.789d
+			y: 5.6902d
 		}
 		{
+			icon_scale: 1.3d
 			id: "76EFF61F19C5F78C"
 			rewards: [
 				{
@@ -853,10 +879,12 @@
 				count: 1
 				id: "minecraft:turtle_helmet"
 			}
-			x: 3.6d
-			y: 4.9d
+			shape: "none"
+			x: 4.0885d
+			y: 5.6539d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5492790EDE9379A2"
 			rewards: [
 				{
@@ -889,10 +917,12 @@
 				count: 1
 				id: "minecraft:turtle_helmet"
 			}
-			x: 4.8999999999999995d
-			y: 4.9d
+			shape: "none"
+			x: 5.3879d
+			y: 5.6176d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3F1BFF628A6DAA88"
 			rewards: [
 				{
@@ -925,10 +955,12 @@
 				count: 1
 				id: "minecraft:ladder"
 			}
-			x: 6.2d
-			y: 4.9d
+			shape: "none"
+			x: 6.6874d
+			y: 5.5813d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3FA6E5997C835871"
 			rewards: [
 				{
@@ -961,10 +993,12 @@
 				count: 1
 				id: "minecraft:ladder"
 			}
-			x: 7.5d
-			y: 4.9d
+			shape: "none"
+			x: 7.9869d
+			y: 5.545d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7BDBCE2803B55332"
 			rewards: [
 				{
@@ -997,10 +1031,12 @@
 				count: 1
 				id: "minecraft:ladder"
 			}
-			x: 8.8d
-			y: 4.9d
+			shape: "none"
+			x: 9.2864d
+			y: 5.5087d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5EAA777599606103"
 			rewards: [
 				{
@@ -1033,10 +1069,12 @@
 				count: 1
 				id: "minecraft:leather_leggings"
 			}
-			x: 10.1d
-			y: 4.9d
+			shape: "none"
+			x: 10.5859d
+			y: 5.4724d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1B7E6EFFE0EA9B87"
 			rewards: [
 				{
@@ -1069,10 +1107,12 @@
 				count: 1
 				id: "minecraft:leather_leggings"
 			}
-			x: 1.0d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 1.5258d
+			y: 7.026d
 		}
 		{
+			icon_scale: 1.3d
 			id: "13FFCD2852DCDB1F"
 			rewards: [
 				{
@@ -1105,10 +1145,12 @@
 				count: 1
 				id: "minecraft:leather_leggings"
 			}
-			x: 2.3000000000000003d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 2.8253d
+			y: 6.9897d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3B1821A8069FA564"
 			rewards: [
 				{
@@ -1141,10 +1183,12 @@
 				count: 1
 				id: "minecraft:rabbit_foot"
 			}
-			x: 3.6d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 4.1248d
+			y: 6.9534d
 		}
 		{
+			icon_scale: 1.3d
 			id: "573549E31E21C5DA"
 			rewards: [
 				{
@@ -1177,10 +1221,12 @@
 				count: 1
 				id: "minecraft:rabbit_foot"
 			}
-			x: 4.8999999999999995d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 5.4242d
+			y: 6.9171d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5ED50272093BC5B1"
 			rewards: [
 				{
@@ -1213,8 +1259,9 @@
 				count: 1
 				id: "minecraft:rabbit_foot"
 			}
-			x: 6.2d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 6.7237d
+			y: 6.8808d
 		}
 		{
 			dependencies: [
@@ -1281,18 +1328,19 @@
 					type: "custom"
 				}
 			]
-			shape: "gear"
-			size: 1.5d
+			shape: "none"
+			size: 1.4d
 			tasks: [
 				{
 					id: "566FA409F1E56EC3"
 					type: "checkmark"
 				}
 			]
-			x: 10.1d
-			y: 0.65d
+			x: 10.3117d
+			y: 1.0284d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3079302C5D4EB30A"
 			rewards: [
 				{
@@ -1325,10 +1373,12 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			x: 13.299999999999999d
-			y: 2.3d
+			shape: "none"
+			x: 15.3711d
+			y: 2.8574d
 		}
 		{
+			icon_scale: 1.3d
 			id: "17C7B4EDC72890F8"
 			rewards: [
 				{
@@ -1361,10 +1411,12 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			x: 14.599999999999998d
-			y: 2.3d
+			shape: "none"
+			x: 16.6705d
+			y: 2.8982d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7B298AF763FBEE00"
 			rewards: [
 				{
@@ -1397,10 +1449,12 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			x: 15.899999999999999d
-			y: 2.3d
+			shape: "none"
+			x: 17.9698d
+			y: 2.939d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1F182CD6AC0937E2"
 			rewards: [
 				{
@@ -1433,10 +1487,12 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			x: 17.2d
-			y: 2.3d
+			shape: "none"
+			x: 19.2692d
+			y: 2.9799d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3E2F501B71CA03EB"
 			rewards: [
 				{
@@ -1469,10 +1525,12 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			x: 18.5d
-			y: 2.3d
+			shape: "none"
+			x: 20.5685d
+			y: 3.0207d
 		}
 		{
+			icon_scale: 1.3d
 			id: "151A9E0959AFC541"
 			rewards: [
 				{
@@ -1505,10 +1563,12 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			x: 19.799999999999997d
-			y: 2.3d
+			shape: "none"
+			x: 21.8679d
+			y: 3.0615d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7A6104AB0FFCFE89"
 			rewards: [
 				{
@@ -1541,10 +1601,12 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			x: 21.1d
-			y: 2.3d
+			shape: "none"
+			x: 23.1672d
+			y: 3.1024d
 		}
 		{
+			icon_scale: 1.3d
 			id: "74DC21078C99A57D"
 			rewards: [
 				{
@@ -1577,10 +1639,12 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			x: 22.4d
-			y: 2.3d
+			shape: "none"
+			x: 24.4666d
+			y: 3.1432d
 		}
 		{
+			icon_scale: 1.3d
 			id: "30851D38AFF9A8B2"
 			rewards: [
 				{
@@ -1613,10 +1677,12 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			x: 13.299999999999999d
-			y: 3.6d
+			shape: "none"
+			x: 15.3303d
+			y: 4.1567d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7F440DC295AF88D7"
 			rewards: [
 				{
@@ -1649,10 +1715,12 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			x: 14.599999999999998d
-			y: 3.6d
+			shape: "none"
+			x: 16.6296d
+			y: 4.1976d
 		}
 		{
+			icon_scale: 1.3d
 			id: "16DCA40574B6A6FF"
 			rewards: [
 				{
@@ -1685,10 +1753,12 @@
 				count: 1
 				id: "minecraft:minecart"
 			}
-			x: 15.899999999999999d
-			y: 3.6d
+			shape: "none"
+			x: 17.929d
+			y: 4.2384d
 		}
 		{
+			icon_scale: 1.3d
 			id: "780273EAE90FF216"
 			rewards: [
 				{
@@ -1721,10 +1791,12 @@
 				count: 1
 				id: "minecraft:minecart"
 			}
-			x: 17.2d
-			y: 3.6d
+			shape: "none"
+			x: 19.2283d
+			y: 4.2792d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1B2EA946ED11559E"
 			rewards: [
 				{
@@ -1757,10 +1829,12 @@
 				count: 1
 				id: "minecraft:minecart"
 			}
-			x: 18.5d
-			y: 3.6d
+			shape: "none"
+			x: 20.5277d
+			y: 4.3201d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3230EDD4B1E74392"
 			rewards: [
 				{
@@ -1793,10 +1867,12 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			x: 19.799999999999997d
-			y: 3.6d
+			shape: "none"
+			x: 21.8271d
+			y: 4.3609d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5BCD2D47511EAACA"
 			rewards: [
 				{
@@ -1829,10 +1905,12 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			x: 21.1d
-			y: 3.6d
+			shape: "none"
+			x: 23.1264d
+			y: 4.4017d
 		}
 		{
+			icon_scale: 1.3d
 			id: "351EA0ECD06903D1"
 			rewards: [
 				{
@@ -1865,10 +1943,12 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			x: 22.4d
-			y: 3.6d
+			shape: "none"
+			x: 24.4258d
+			y: 4.4426d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1E81479B9DA0BEF1"
 			rewards: [
 				{
@@ -1901,10 +1981,12 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			x: 13.299999999999999d
-			y: 4.9d
+			shape: "none"
+			x: 15.2894d
+			y: 5.4561d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7BF6CFC5A86B59F0"
 			rewards: [
 				{
@@ -1937,10 +2019,12 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			x: 14.599999999999998d
-			y: 4.9d
+			shape: "none"
+			x: 16.5888d
+			y: 5.4969d
 		}
 		{
+			icon_scale: 1.3d
 			id: "54B07AD061E500E5"
 			rewards: [
 				{
@@ -1973,10 +2057,12 @@
 				count: 1
 				id: "minecraft:warped_fungus_on_a_stick"
 			}
-			x: 15.899999999999999d
-			y: 4.9d
+			shape: "none"
+			x: 17.8881d
+			y: 5.5378d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7E7B257184AF2860"
 			rewards: [
 				{
@@ -2009,10 +2095,12 @@
 				count: 1
 				id: "minecraft:warped_fungus_on_a_stick"
 			}
-			x: 17.2d
-			y: 4.9d
+			shape: "none"
+			x: 19.1875d
+			y: 5.5786d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3B46519562AA3D62"
 			rewards: [
 				{
@@ -2045,10 +2133,12 @@
 				count: 1
 				id: "minecraft:warped_fungus_on_a_stick"
 			}
-			x: 18.5d
-			y: 4.9d
+			shape: "none"
+			x: 20.4869d
+			y: 5.6194d
 		}
 		{
+			icon_scale: 1.3d
 			id: "34CEB6AC02556F18"
 			rewards: [
 				{
@@ -2081,10 +2171,12 @@
 				count: 1
 				id: "minecraft:carrot_on_a_stick"
 			}
-			x: 19.799999999999997d
-			y: 4.9d
+			shape: "none"
+			x: 21.7862d
+			y: 5.6603d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1291BE68AC9BE404"
 			rewards: [
 				{
@@ -2117,8 +2209,9 @@
 				count: 1
 				id: "minecraft:carrot_on_a_stick"
 			}
-			x: 21.1d
-			y: 4.9d
+			shape: "none"
+			x: 23.0856d
+			y: 5.7011d
 		}
 		{
 			dependencies: [
@@ -2179,18 +2272,19 @@
 					type: "custom"
 				}
 			]
-			shape: "gear"
-			size: 1.5d
+			shape: "none"
+			size: 1.4d
 			tasks: [
 				{
 					id: "76DC961CA630A290"
 					type: "checkmark"
 				}
 			]
-			x: 22.4d
-			y: 0.65d
+			x: 24.3748d
+			y: 1.2894d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3355016BB1F14D0E"
 			rewards: [
 				{
@@ -2223,10 +2317,12 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			x: 13.299999999999999d
-			y: 9.4d
+			shape: "none"
+			x: 15.3795d
+			y: 11.9971d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3410F9A0D0F8A8D6"
 			rewards: [
 				{
@@ -2259,10 +2355,12 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			x: 14.599999999999998d
-			y: 9.4d
+			shape: "none"
+			x: 16.6792d
+			y: 12.0266d
 		}
 		{
+			icon_scale: 1.3d
 			id: "59EB2E1509219107"
 			rewards: [
 				{
@@ -2295,10 +2393,12 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			x: 15.899999999999999d
-			y: 9.4d
+			shape: "none"
+			x: 17.9789d
+			y: 12.0561d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3F071F0F69A8A436"
 			rewards: [
 				{
@@ -2331,10 +2431,12 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			x: 17.2d
-			y: 9.4d
+			shape: "none"
+			x: 19.2785d
+			y: 12.0856d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1E326C7B4F704EC4"
 			rewards: [
 				{
@@ -2367,10 +2469,12 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			x: 18.5d
-			y: 9.4d
+			shape: "none"
+			x: 20.5782d
+			y: 12.1151d
 		}
 		{
+			icon_scale: 1.3d
 			id: "53BFE86A9B783ED3"
 			rewards: [
 				{
@@ -2403,10 +2507,12 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			x: 19.799999999999997d
-			y: 9.4d
+			shape: "none"
+			x: 21.8779d
+			y: 12.1446d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1B0AFDC17CDA913B"
 			rewards: [
 				{
@@ -2439,10 +2545,12 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			x: 21.1d
-			y: 9.4d
+			shape: "none"
+			x: 23.1775d
+			y: 12.1741d
 		}
 		{
+			icon_scale: 1.3d
 			id: "36AC33B34B2B1F3F"
 			rewards: [
 				{
@@ -2475,10 +2583,12 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			x: 22.4d
-			y: 9.4d
+			shape: "none"
+			x: 24.4772d
+			y: 12.2035d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1791F54A20AD6FE4"
 			rewards: [
 				{
@@ -2511,10 +2621,12 @@
 				count: 1
 				id: "minecraft:emerald"
 			}
-			x: 13.299999999999999d
-			y: 10.7d
+			shape: "none"
+			x: 15.35d
+			y: 13.2968d
 		}
 		{
+			icon_scale: 1.3d
 			id: "17744606909473C4"
 			rewards: [
 				{
@@ -2547,10 +2659,12 @@
 				count: 1
 				id: "minecraft:emerald"
 			}
-			x: 14.599999999999998d
-			y: 10.7d
+			shape: "none"
+			x: 16.6497d
+			y: 13.3263d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3CE490C23FAA6AF7"
 			rewards: [
 				{
@@ -2583,10 +2697,12 @@
 				count: 1
 				id: "minecraft:emerald"
 			}
-			x: 15.899999999999999d
-			y: 10.7d
+			shape: "none"
+			x: 17.9494d
+			y: 13.3557d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3A315D2D4EAE1538"
 			rewards: [
 				{
@@ -2619,10 +2735,12 @@
 				count: 1
 				id: "minecraft:red_bed"
 			}
-			x: 17.2d
-			y: 10.7d
+			shape: "none"
+			x: 19.249d
+			y: 13.3852d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3E151CB402C0F510"
 			rewards: [
 				{
@@ -2655,10 +2773,12 @@
 				count: 1
 				id: "minecraft:red_bed"
 			}
-			x: 18.5d
-			y: 10.7d
+			shape: "none"
+			x: 20.5487d
+			y: 13.4147d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1F0A8B2F9D281188"
 			rewards: [
 				{
@@ -2691,10 +2811,12 @@
 				count: 1
 				id: "minecraft:red_bed"
 			}
-			x: 19.799999999999997d
-			y: 10.7d
+			shape: "none"
+			x: 21.8484d
+			y: 13.4442d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7B0F81B471789037"
 			rewards: [
 				{
@@ -2727,10 +2849,12 @@
 				count: 1
 				id: "minecraft:enchanting_table"
 			}
-			x: 21.1d
-			y: 10.7d
+			shape: "none"
+			x: 23.148d
+			y: 13.4737d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7B6282227BDFA54D"
 			rewards: [
 				{
@@ -2763,10 +2887,12 @@
 				count: 1
 				id: "minecraft:enchanting_table"
 			}
-			x: 22.4d
-			y: 10.7d
+			shape: "none"
+			x: 24.4477d
+			y: 13.5032d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5655E1993481F4E3"
 			rewards: [
 				{
@@ -2799,10 +2925,12 @@
 				count: 1
 				id: "minecraft:enchanting_table"
 			}
-			x: 13.299999999999999d
-			y: 12.0d
+			shape: "none"
+			x: 15.3205d
+			y: 14.5964d
 		}
 		{
+			icon_scale: 1.3d
 			id: "58384232E16B8E74"
 			rewards: [
 				{
@@ -2835,10 +2963,12 @@
 				count: 1
 				id: "minecraft:chest"
 			}
-			x: 14.599999999999998d
-			y: 12.0d
+			shape: "none"
+			x: 16.6202d
+			y: 14.6259d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5B1606E18B5BFC73"
 			rewards: [
 				{
@@ -2871,10 +3001,12 @@
 				count: 1
 				id: "minecraft:chest"
 			}
-			x: 15.899999999999999d
-			y: 12.0d
+			shape: "none"
+			x: 17.9199d
+			y: 14.6554d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5362942D3F5F9B51"
 			rewards: [
 				{
@@ -2907,10 +3039,12 @@
 				count: 1
 				id: "minecraft:chest"
 			}
-			x: 17.2d
-			y: 12.0d
+			shape: "none"
+			x: 19.2195d
+			y: 14.6849d
 		}
 		{
+			icon_scale: 1.3d
 			id: "34C838C01BD9530B"
 			rewards: [
 				{
@@ -2943,10 +3077,12 @@
 				count: 1
 				id: "minecraft:target"
 			}
-			x: 18.5d
-			y: 12.0d
+			shape: "none"
+			x: 20.5192d
+			y: 14.7144d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5D1AFA4244E76638"
 			rewards: [
 				{
@@ -2979,10 +3115,12 @@
 				count: 1
 				id: "minecraft:target"
 			}
-			x: 19.799999999999997d
-			y: 12.0d
+			shape: "none"
+			x: 21.8189d
+			y: 14.7439d
 		}
 		{
+			icon_scale: 1.3d
 			id: "55FBDF2536685B4B"
 			rewards: [
 				{
@@ -3015,10 +3153,12 @@
 				count: 1
 				id: "minecraft:target"
 			}
-			x: 21.1d
-			y: 12.0d
+			shape: "none"
+			x: 23.1185d
+			y: 14.7734d
 		}
 		{
+			icon_scale: 1.3d
 			id: "726FD06AE9AF323F"
 			rewards: [
 				{
@@ -3051,10 +3191,12 @@
 				count: 1
 				id: "minecraft:bell"
 			}
-			x: 22.4d
-			y: 12.0d
+			shape: "none"
+			x: 24.4182d
+			y: 14.8029d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7F2635E56C18B009"
 			rewards: [
 				{
@@ -3087,10 +3229,12 @@
 				count: 1
 				id: "minecraft:bell"
 			}
-			x: 13.299999999999999d
-			y: 13.3d
+			shape: "none"
+			x: 15.291d
+			y: 15.8961d
 		}
 		{
+			icon_scale: 1.3d
 			id: "739FC4078F15884B"
 			rewards: [
 				{
@@ -3123,10 +3267,12 @@
 				count: 1
 				id: "minecraft:crossbow"
 			}
-			x: 14.599999999999998d
-			y: 13.3d
+			shape: "none"
+			x: 16.5907d
+			y: 15.9256d
 		}
 		{
+			icon_scale: 1.3d
 			id: "755E74AA8C91E15E"
 			rewards: [
 				{
@@ -3159,10 +3305,12 @@
 				count: 1
 				id: "minecraft:crossbow"
 			}
-			x: 15.899999999999999d
-			y: 13.3d
+			shape: "none"
+			x: 17.8904d
+			y: 15.9551d
 		}
 		{
+			icon_scale: 1.3d
 			id: "573B9DB74D59868F"
 			rewards: [
 				{
@@ -3195,10 +3343,12 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			x: 17.2d
-			y: 13.3d
+			shape: "none"
+			x: 19.19d
+			y: 15.9846d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7F7E5DABD4C390D2"
 			rewards: [
 				{
@@ -3231,10 +3381,12 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			x: 18.5d
-			y: 13.3d
+			shape: "none"
+			x: 20.4897d
+			y: 16.0141d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5C35D9A5ECE81BE4"
 			rewards: [
 				{
@@ -3267,10 +3419,12 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			x: 19.799999999999997d
-			y: 13.3d
+			shape: "none"
+			x: 21.7894d
+			y: 16.0436d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1B26200688C84CB9"
 			rewards: [
 				{
@@ -3303,8 +3457,9 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			x: 21.1d
-			y: 13.3d
+			shape: "none"
+			x: 23.089d
+			y: 16.0731d
 		}
 		{
 			dependencies: [
@@ -3373,16 +3528,16 @@
 					type: "custom"
 				}
 			]
-			shape: "gear"
-			size: 1.5d
+			shape: "none"
+			size: 1.4d
 			tasks: [
 				{
 					id: "1F52DE2297315A7B"
 					type: "checkmark"
 				}
 			]
-			x: 22.4d
-			y: 7.750000000000001d
+			x: 24.3692d
+			y: 10.3506d
 		}
 	]
 }

@@ -9,7 +9,8 @@ What ties the farming mods together. Everything here runs on the server; players
   * Crops from Let's Do and Desi Delight get their seasons.
   * One reload runs a second after every server start, because One Enough Item doesn't apply its list on a start.
 * `quests/paths.py` (step-by-step chapters), `quests/food_collections.py`, `quests/more_collections.py` and `quests/milestones.py`: the text of the quest book. Every quest has a difficulty from 1 (easy) to 5 (legendary), which sets its XP. For collection items, `quests/difficulty.py` works it out and writes `quests/difficulty.tsv`; run it again after changing a collection. `quests/pages.py` says which chapters and sets share a page, their names on it, and how many of each item to bring for how much Plex. Keep the titles in the other files as they are, because quest IDs and players' progress depend on them. `quests/build_quests.py` turns it all into FTB Quests files:
-  `python3 build_quests.py ../../server-config/ftbquests/quests`
+  `python3 build_quests.py ../../server-config/ftbquests/quests ../../names/quests`
+  The second folder gets the pictures behind the quests, drawn by `quests/art.py` (needs Pillow). They reach players in the neoplex-names jar, so run `names/build.py` after it and ship both together.
 
 Run `build.py` again after updating Farmer's Delight or a Let's Do mod.
 

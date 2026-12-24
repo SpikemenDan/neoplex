@@ -1,6 +1,7 @@
 {
+	autofocus_id: "5E5DE098C7D23473"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "getting_started"
 	group: "522308E8B78762C5"
 	icon: {
@@ -10,52 +11,26 @@
 	id: "5BDC24FCA95044FA"
 	images: [
 		{
-			color: 4870234
-			height: 10.57d
-			id: "72533346F7276ACA"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 10.6867d
-			x: 4.5d
-			y: 4.449999999999999d
-		}
-		{
-			color: 1974566
-			height: 10.3833d
-			id: "7BED6F688F869EED"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 10.5d
-			x: 4.5d
-			y: 4.449999999999999d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "534469C058948C1D"
-			image: "color:#FFFFFF"
-			order: 2
-			position_locked: true
-			rotation: 0.0d
-			width: 10.5d
-			x: 4.5d
-			y: 0.65d
-		}
-		{
-			color: 3422530
-			height: 0.9333d
-			id: "5D235D3744673627"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "72FF5A26EA840A12"
+			image: "neoplexnames:textures/quests/getting_started_0.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 7.4667d
-			x: 3.7d
-			y: 0.65d
+			width: 9.1389d
+			x: 4.4d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "7ECDD48A02C9A2FB"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 7.0d
+			x: 4.4d
+			y: 0.62d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -63,72 +38,146 @@
 			text_v_align: "center"
 		}
 		{
-			color: 4870234
-			height: 5.67d
-			id: "7740582B6DD5B752"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 10.6867d
-			x: 4.5d
-			y: 11.749999999999998d
-		}
-		{
-			color: 1974566
-			height: 5.4833d
-			id: "77DD4DB87813700E"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 10.5d
-			x: 4.5d
-			y: 11.749999999999998d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "58528B44C84A3B25"
-			image: "color:#FFFFFF"
+			height: 12.4833d
+			id: "1465A5313B00EA0D"
+			image: "neoplexnames:textures/quests/getting_started_1.png"
 			order: 2
 			position_locked: true
 			rotation: 0.0d
-			width: 10.5d
-			x: 4.5d
-			y: 10.049999999999999d
+			width: 11.4333d
+			x: 4.9d
+			y: 5.35d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "536E882DA2370D70"
-			image: "color:#FFFFFF"
+			height: 1.6917d
+			id: "530DFB2053667F76"
+			image: "neoplexnames:textures/quests/getting_started_2.png"
 			order: 3
 			position_locked: true
 			rotation: 0.0d
-			width: 7.4667d
-			x: 3.7d
-			y: 10.049999999999999d
+			width: 11.0056d
+			x: 5.2d
+			y: 12.4d
+		}
+		{
+			height: 0.875d
+			id: "79A3ECB3FB42DEC2"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 8.8667d
+			x: 5.2d
+			y: 12.32d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
 			text_shadow: true
 			text_v_align: "center"
+		}
+		{
+			height: 6.5333d
+			id: "143AB99FDF2D39BE"
+			image: "neoplexnames:textures/quests/getting_started_3.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 11.4333d
+			x: 4.9d
+			y: 14.5d
+		}
+		{
+			height: 35.35d
+			id: "7DD5C040AF78FEA3"
+			image: "neoplexnames:textures/quests/getting_started_4.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 4.9d
+			y: 8.65d
+		}
+		{
+			height: 4.9d
+			id: "195B495A6B2D4B9F"
+			image: "item:minecraft:golden_carrot"
+			order: 1
+			position_locked: true
+			rotation: 13.131422051929617d
+			width: 4.9d
+			x: 13.2d
+			y: 6.9d
+		}
+		{
+			height: 4.9d
+			id: "1C0A6516B397F1DF"
+			image: "item:minecraft:compass"
+			order: 1
+			position_locked: true
+			rotation: -10.63741787717297d
+			width: 4.9d
+			x: -2.9d
+			y: 8.3d
+		}
+		{
+			height: 4.9d
+			id: "55BA34B89D29362F"
+			image: "item:minecraft:writable_book"
+			order: 1
+			position_locked: true
+			rotation: 7.302014029025892d
+			width: 4.9d
+			x: 13.2d
+			y: 13.9d
+		}
+		{
+			height: 4.9d
+			id: "3FDD24C4B2835FA5"
+			image: "item:numismatics:cog"
+			order: 1
+			position_locked: true
+			rotation: 10.265628805277752d
+			width: 4.9d
+			x: -2.2d
+			y: 13.2d
+		}
+		{
+			height: 4.9d
+			id: "1C44D8BF1352AE71"
+			image: "item:minecraft:diamond_pickaxe"
+			order: 1
+			position_locked: true
+			rotation: -14.193490427417892d
+			width: 4.9d
+			x: -2.9d
+			y: 2.0d
+		}
+		{
+			height: 0.1167d
+			id: "5E5DE098C7D23473"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 4.9d
+			y: 7.0d
 		}
 	]
 	order_index: 0
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.2d
 			id: "3D24CA268B83DAF0"
-			x: 1.1d
-			y: 5.1d
+			x: 1.75d
+			y: 5.9d
 			icon: {
 				count: 1
 				id: "ftbquests:book"
 			}
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "16CE0062D50FE651"
@@ -156,9 +205,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1ECF19707DD27E97"
-			x: 3.0d
-			y: 3.0d
+			x: 3.85d
+			y: 3.35d
 			icon: {
 				count: 1
 				id: "minecraft:shield"
@@ -166,6 +216,7 @@
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "51B9EF442E8BF451"
@@ -193,9 +244,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "36840558D3872914"
-			x: 4.9d
-			y: 2.3d
+			x: 5.95d
+			y: 2.5d
 			icon: {
 				count: 1
 				id: "minecraft:oak_fence_gate"
@@ -230,9 +282,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5EA529A0672C5097"
-			x: 3.0d
-			y: 5.1d
+			x: 3.85d
+			y: 5.9d
 			icon: {
 				count: 1
 				id: "numismatics:bank_terminal"
@@ -267,9 +320,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1B800F996D413D75"
-			x: 4.9d
-			y: 5.1d
+			x: 5.95d
+			y: 5.9d
 			icon: {
 				count: 1
 				id: "numismatics:cog"
@@ -304,9 +358,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "30E6A9BCE5E12D4C"
-			x: 4.9d
-			y: 3.6999999999999997d
+			x: 5.95d
+			y: 4.2d
 			icon: {
 				count: 1
 				id: "minecraft:writable_book"
@@ -341,9 +396,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "52A81A535D1BE337"
-			x: 3.0d
-			y: 7.199999999999999d
+			x: 3.85d
+			y: 8.45d
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
@@ -387,12 +443,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "55A13FFBC25736CD"
-			x: 4.9d
-			y: 7.199999999999999d
+			x: 5.95d
+			y: 8.45d
 			dependencies: [
 				"52A81A535D1BE337"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "7E3DC06C93F2492A"
@@ -433,9 +491,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "32C0D81A49B531EA"
-			x: 6.799999999999999d
-			y: 6.499999999999999d
+			x: 8.05d
+			y: 7.6d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
@@ -479,9 +538,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "50510E702B8F0B7A"
-			x: 6.799999999999999d
-			y: 7.8999999999999995d
+			x: 8.05d
+			y: 9.3d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
@@ -524,9 +584,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "12454DBC227B9D7C"
-			x: 6.799999999999999d
-			y: 5.1d
+			x: 8.05d
+			y: 5.9d
 			icon: {
 				count: 1
 				id: "farm_and_charm:corn"
@@ -562,15 +623,16 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "750A0582B36B96D1"
-			x: 1.1d
-			y: 12.399999999999999d
+			x: 1.75d
+			y: 15.05d
 			icon: {
 				count: 1
 				id: "minecraft:rabbit_stew"
 			}
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.8d
 			rewards: [
 				{
 					id: "7266B63C0583DD2C"
@@ -598,9 +660,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5985B361F35F652C"
-			x: 3.0d
-			y: 11.7d
+			x: 3.85d
+			y: 14.200000000000001d
 			dependencies: [
 				"750A0582B36B96D1"
 			]
@@ -644,9 +707,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "78AF58F86912E55A"
-			x: 3.0d
-			y: 13.1d
+			x: 3.85d
+			y: 15.900000000000002d
 			dependencies: [
 				"750A0582B36B96D1"
 			]
@@ -690,9 +754,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "175C9486578D16FF"
-			x: 4.9d
-			y: 13.1d
+			x: 5.95d
+			y: 15.900000000000002d
 			dependencies: [
 				"78AF58F86912E55A"
 			]

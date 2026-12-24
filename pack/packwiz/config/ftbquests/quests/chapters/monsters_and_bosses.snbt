@@ -1,6 +1,7 @@
 {
+	autofocus_id: "7F8052B030E59464"
 	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
+	default_quest_shape: "circle"
 	filename: "monsters_and_bosses"
 	group: "7985A2AE0C4D083F"
 	icon: {
@@ -10,52 +11,26 @@
 	id: "527A40D3C3AC4A2B"
 	images: [
 		{
-			color: 4870234
-			height: 8.5867d
-			id: "135F36D47B602ADF"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 13.1367d
-			x: 5.55d
-			y: 3.5999999999999996d
-		}
-		{
-			color: 1974566
-			height: 8.4d
-			id: "5F4EF56866AF6F9D"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 5.55d
-			y: 3.5999999999999996d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "1937AE78954FAD54"
-			image: "color:#FFFFFF"
+			height: 9.9167d
+			id: "3869C5DFD42E03E1"
+			image: "neoplexnames:textures/quests/monsters_and_bosses_0.png"
 			order: 2
 			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 5.55d
-			y: 0.65d
+			rotation: -1.6d
+			width: 14.0d
+			x: 6.0d
+			y: 4.25d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "31302A95EF2279EB"
-			image: "color:#FFFFFF"
-			order: 3
+			height: 0.875d
+			id: "77791F6AD4CB59F7"
+			image: "color:#00FFFFFF"
+			order: 4
 			position_locked: true
-			rotation: 0.0d
-			width: 4.0133d
-			x: 2.2199999999999998d
-			y: 0.65d
+			rotation: -1.6d
+			width: 3.7333d
+			x: 2.6077d
+			y: 0.9934d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
@@ -63,63 +38,104 @@
 			text_v_align: "center"
 		}
 		{
-			color: 4870234
-			height: 4.0367d
-			id: "1E6CEB065B65F6D6"
-			image: "color:#FFFFFF"
-			order: 0
-			position_locked: true
-			rotation: 0.0d
-			width: 13.1367d
-			x: 17.849999999999998d
-			y: 1.6500000000000001d
-		}
-		{
-			color: 1974566
-			height: 3.85d
-			id: "7D7B5E7D818C9ABE"
-			image: "color:#FFFFFF"
-			order: 1
-			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 17.849999999999998d
-			y: 1.6500000000000001d
-		}
-		{
-			color: 3422530
-			height: 1.5167d
-			id: "17B7B59510EF9728"
-			image: "color:#FFFFFF"
+			height: 5.3667d
+			id: "7F74C63C10FB8526"
+			image: "neoplexnames:textures/quests/monsters_and_bosses_1.png"
 			order: 2
 			position_locked: true
-			rotation: 0.0d
-			width: 12.95d
-			x: 17.849999999999998d
-			y: 0.65d
+			rotation: 1.8d
+			width: 14.0d
+			x: 19.9d
+			y: 2.3d
 		}
 		{
-			color: 3422530
-			height: 0.9333d
-			id: "5062041BF7671C27"
-			image: "color:#FFFFFF"
-			order: 3
+			height: 0.875d
+			id: "58B6B7586520553C"
+			image: "color:#00FFFFFF"
+			order: 4
 			position_locked: true
-			rotation: 0.0d
-			width: 3.01d
-			x: 14.09d
-			y: 0.65d
+			rotation: 1.8d
+			width: 2.8d
+			x: 16.2458d
+			y: 0.7845d
 			text_h_align: "left"
 			text_inset: 0
 			text_on_image: true
 			text_shadow: true
 			text_v_align: "center"
+		}
+		{
+			height: 25.6667d
+			id: "3DEE1739E3406B42"
+			image: "neoplexnames:textures/quests/monsters_and_bosses_2.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 45.3833d
+			x: 12.95d
+			y: 4.25d
+		}
+		{
+			height: 4.9d
+			id: "7B6950B4E7532FAB"
+			image: "item:minecraft:diamond_sword"
+			order: 1
+			position_locked: true
+			rotation: 14.581783941951432d
+			width: 4.9d
+			x: 16.0d
+			y: 8.75d
+		}
+		{
+			height: 4.9d
+			id: "3C3A641E4DFBC4E9"
+			image: "item:minecraft:ender_eye"
+			order: 1
+			position_locked: true
+			rotation: -6.222139875787598d
+			width: 4.9d
+			x: 13.2d
+			y: -3.15d
+		}
+		{
+			height: 4.9d
+			id: "5CB5A32960A51031"
+			image: "item:minecraft:nether_star"
+			order: 1
+			position_locked: true
+			rotation: 15.826094370664306d
+			width: 4.9d
+			x: 11.1d
+			y: 11.55d
+		}
+		{
+			height: 4.9d
+			id: "196FA71484F77DE9"
+			image: "item:minecraft:bone"
+			order: 1
+			position_locked: true
+			rotation: 8.396911665915276d
+			width: 4.9d
+			x: 22.3d
+			y: 8.75d
+		}
+		{
+			height: 0.1167d
+			id: "7F8052B030E59464"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 12.95d
+			y: 7.0d
 		}
 	]
 	order_index: 9
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.3d
 			id: "72B579B5467832EB"
 			rewards: [
 				{
@@ -148,10 +164,12 @@
 					value: 50L
 				}
 			]
-			x: 1.0d
-			y: 2.3d
+			shape: "none"
+			x: 1.4169d
+			y: 3.1275d
 		}
 		{
+			icon_scale: 1.3d
 			id: "72345F63D8F5A815"
 			rewards: [
 				{
@@ -180,10 +198,12 @@
 					value: 50L
 				}
 			]
-			x: 2.3000000000000003d
-			y: 2.3d
+			shape: "none"
+			x: 2.7164d
+			y: 3.0912d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7FC2A7114F4DB664"
 			rewards: [
 				{
@@ -212,10 +232,12 @@
 					value: 50L
 				}
 			]
-			x: 3.6d
-			y: 2.3d
+			shape: "none"
+			x: 4.0159d
+			y: 3.0549d
 		}
 		{
+			icon_scale: 1.3d
 			id: "778D4AD044624F87"
 			rewards: [
 				{
@@ -244,10 +266,12 @@
 					value: 50L
 				}
 			]
-			x: 4.8999999999999995d
-			y: 2.3d
+			shape: "none"
+			x: 5.3154d
+			y: 3.0186d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7318701B3F59813E"
 			rewards: [
 				{
@@ -276,10 +300,12 @@
 					value: 25L
 				}
 			]
-			x: 6.2d
-			y: 2.3d
+			shape: "none"
+			x: 6.6148d
+			y: 2.9823d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5CF4635FAEEB9359"
 			rewards: [
 				{
@@ -308,10 +334,12 @@
 					value: 10L
 				}
 			]
-			x: 7.5d
-			y: 2.3d
+			shape: "none"
+			x: 7.9143d
+			y: 2.946d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1912DF5FB6B83848"
 			rewards: [
 				{
@@ -340,10 +368,12 @@
 					value: 25L
 				}
 			]
-			x: 8.8d
-			y: 2.3d
+			shape: "none"
+			x: 9.2138d
+			y: 2.9097d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5AC31B7D77EDE6E2"
 			rewards: [
 				{
@@ -372,10 +402,12 @@
 					value: 25L
 				}
 			]
-			x: 10.1d
-			y: 2.3d
+			shape: "none"
+			x: 10.5133d
+			y: 2.8734d
 		}
 		{
+			icon_scale: 1.3d
 			id: "766311FBDBEC8CDD"
 			rewards: [
 				{
@@ -404,10 +436,12 @@
 					value: 25L
 				}
 			]
-			x: 1.0d
-			y: 3.6d
+			shape: "none"
+			x: 1.4532d
+			y: 4.427d
 		}
 		{
+			icon_scale: 1.3d
 			id: "371CDF2FE1A20ED1"
 			rewards: [
 				{
@@ -436,10 +470,12 @@
 					value: 25L
 				}
 			]
-			x: 2.3000000000000003d
-			y: 3.6d
+			shape: "none"
+			x: 2.7527d
+			y: 4.3907d
 		}
 		{
+			icon_scale: 1.3d
 			id: "1791BE756E7CD13A"
 			rewards: [
 				{
@@ -468,10 +504,12 @@
 					value: 15L
 				}
 			]
-			x: 3.6d
-			y: 3.6d
+			shape: "none"
+			x: 4.0522d
+			y: 4.3544d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5C7902754A6484F7"
 			rewards: [
 				{
@@ -500,10 +538,12 @@
 					value: 15L
 				}
 			]
-			x: 4.8999999999999995d
-			y: 3.6d
+			shape: "none"
+			x: 5.3516d
+			y: 4.3181d
 		}
 		{
+			icon_scale: 1.3d
 			id: "384C28C81FC0325E"
 			rewards: [
 				{
@@ -532,10 +572,12 @@
 					value: 15L
 				}
 			]
-			x: 6.2d
-			y: 3.6d
+			shape: "none"
+			x: 6.6511d
+			y: 4.2818d
 		}
 		{
+			icon_scale: 1.3d
 			id: "792C7DDC988A29D3"
 			rewards: [
 				{
@@ -564,10 +606,12 @@
 					value: 15L
 				}
 			]
-			x: 7.5d
-			y: 3.6d
+			shape: "none"
+			x: 7.9506d
+			y: 4.2455d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7CC5315C9A8855D7"
 			rewards: [
 				{
@@ -596,10 +640,12 @@
 					value: 25L
 				}
 			]
-			x: 8.8d
-			y: 3.6d
+			shape: "none"
+			x: 9.2501d
+			y: 4.2092d
 		}
 		{
+			icon_scale: 1.3d
 			id: "148E330363115E35"
 			rewards: [
 				{
@@ -628,10 +674,12 @@
 					value: 25L
 				}
 			]
-			x: 10.1d
-			y: 3.6d
+			shape: "none"
+			x: 10.5496d
+			y: 4.1729d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7D3505B552B28323"
 			rewards: [
 				{
@@ -660,10 +708,12 @@
 					value: 10L
 				}
 			]
-			x: 1.0d
-			y: 4.9d
+			shape: "none"
+			x: 1.4895d
+			y: 5.7265d
 		}
 		{
+			icon_scale: 1.3d
 			id: "57CFBF74822A8A4B"
 			rewards: [
 				{
@@ -692,10 +742,12 @@
 					value: 10L
 				}
 			]
-			x: 2.3000000000000003d
-			y: 4.9d
+			shape: "none"
+			x: 2.789d
+			y: 5.6902d
 		}
 		{
+			icon_scale: 1.3d
 			id: "5591146D094B81AB"
 			rewards: [
 				{
@@ -724,10 +776,12 @@
 					value: 25L
 				}
 			]
-			x: 3.6d
-			y: 4.9d
+			shape: "none"
+			x: 4.0885d
+			y: 5.6539d
 		}
 		{
+			icon_scale: 1.3d
 			id: "11538C119E89F4E7"
 			rewards: [
 				{
@@ -756,10 +810,12 @@
 					value: 10L
 				}
 			]
-			x: 4.8999999999999995d
-			y: 4.9d
+			shape: "none"
+			x: 5.3879d
+			y: 5.6176d
 		}
 		{
+			icon_scale: 1.3d
 			id: "14ABEC03AA37138D"
 			rewards: [
 				{
@@ -788,10 +844,12 @@
 					value: 25L
 				}
 			]
-			x: 6.2d
-			y: 4.9d
+			shape: "none"
+			x: 6.6874d
+			y: 5.5813d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3755555890C5D6CC"
 			rewards: [
 				{
@@ -820,10 +878,12 @@
 					value: 25L
 				}
 			]
-			x: 7.5d
-			y: 4.9d
+			shape: "none"
+			x: 7.9869d
+			y: 5.545d
 		}
 		{
+			icon_scale: 1.3d
 			id: "704E3794CEC0E1AA"
 			rewards: [
 				{
@@ -852,10 +912,12 @@
 					value: 15L
 				}
 			]
-			x: 8.8d
-			y: 4.9d
+			shape: "none"
+			x: 9.2864d
+			y: 5.5087d
 		}
 		{
+			icon_scale: 1.3d
 			id: "346ACEEC9C0D0F5E"
 			rewards: [
 				{
@@ -884,10 +946,12 @@
 					value: 1L
 				}
 			]
-			x: 10.1d
-			y: 4.9d
+			shape: "none"
+			x: 10.5859d
+			y: 5.4724d
 		}
 		{
+			icon_scale: 1.3d
 			id: "302BC55903302C19"
 			rewards: [
 				{
@@ -916,10 +980,12 @@
 					value: 25L
 				}
 			]
-			x: 1.0d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 1.5258d
+			y: 7.026d
 		}
 		{
+			icon_scale: 1.3d
 			id: "776D5625156EE228"
 			rewards: [
 				{
@@ -948,10 +1014,12 @@
 					value: 15L
 				}
 			]
-			x: 2.3000000000000003d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 2.8253d
+			y: 6.9897d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3592C4786883C945"
 			rewards: [
 				{
@@ -980,10 +1048,12 @@
 					value: 3L
 				}
 			]
-			x: 3.6d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 4.1248d
+			y: 6.9534d
 		}
 		{
+			icon_scale: 1.3d
 			id: "349F0A9CFDC4513A"
 			rewards: [
 				{
@@ -1012,8 +1082,9 @@
 					value: 5L
 				}
 			]
-			x: 4.8999999999999995d
-			y: 6.199999999999999d
+			shape: "none"
+			x: 5.4242d
+			y: 6.9171d
 		}
 		{
 			dependencies: [
@@ -1079,18 +1150,19 @@
 					type: "custom"
 				}
 			]
-			shape: "gear"
-			size: 1.5d
+			shape: "none"
+			size: 1.4d
 			tasks: [
 				{
 					id: "5A0A7109B2A62D33"
 					type: "checkmark"
 				}
 			]
-			x: 10.1d
-			y: 0.65d
+			x: 10.3117d
+			y: 1.0284d
 		}
 		{
+			icon_scale: 1.3d
 			id: "7C2579A23EADE98C"
 			rewards: [
 				{
@@ -1119,10 +1191,12 @@
 					value: 1L
 				}
 			]
-			x: 13.299999999999999d
-			y: 2.3d
+			shape: "none"
+			x: 15.3303d
+			y: 2.8567d
 		}
 		{
+			icon_scale: 1.3d
 			id: "752C75DF718675EE"
 			rewards: [
 				{
@@ -1151,10 +1225,12 @@
 					value: 1L
 				}
 			]
-			x: 14.599999999999998d
-			y: 2.3d
+			shape: "none"
+			x: 16.6296d
+			y: 2.8976d
 		}
 		{
+			icon_scale: 1.3d
 			id: "55FF4547534BDD93"
 			rewards: [
 				{
@@ -1183,10 +1259,12 @@
 					value: 1L
 				}
 			]
-			x: 15.899999999999999d
-			y: 2.3d
+			shape: "none"
+			x: 17.929d
+			y: 2.9384d
 		}
 		{
+			icon_scale: 1.3d
 			id: "11300D8008F22C3C"
 			rewards: [
 				{
@@ -1215,10 +1293,12 @@
 					value: 3L
 				}
 			]
-			x: 17.2d
-			y: 2.3d
+			shape: "none"
+			x: 19.2283d
+			y: 2.9792d
 		}
 		{
+			icon_scale: 1.3d
 			id: "76387CAF9E188A73"
 			rewards: [
 				{
@@ -1247,10 +1327,12 @@
 					value: 3L
 				}
 			]
-			x: 18.5d
-			y: 2.3d
+			shape: "none"
+			x: 20.5277d
+			y: 3.0201d
 		}
 		{
+			icon_scale: 1.3d
 			id: "3F7E14E9020A267C"
 			rewards: [
 				{
@@ -1279,10 +1361,12 @@
 					value: 3L
 				}
 			]
-			x: 19.799999999999997d
-			y: 2.3d
+			shape: "none"
+			x: 21.8271d
+			y: 3.0609d
 		}
 		{
+			icon_scale: 1.3d
 			id: "532786DD1BB86A48"
 			rewards: [
 				{
@@ -1311,10 +1395,12 @@
 					value: 5L
 				}
 			]
-			x: 21.1d
-			y: 2.3d
+			shape: "none"
+			x: 23.1264d
+			y: 3.1017d
 		}
 		{
+			icon_scale: 1.3d
 			id: "50085C731597F55D"
 			rewards: [
 				{
@@ -1343,8 +1429,9 @@
 					value: 5L
 				}
 			]
-			x: 22.4d
-			y: 2.3d
+			shape: "none"
+			x: 24.4258d
+			y: 3.1426d
 		}
 		{
 			dependencies: [
@@ -1390,16 +1477,16 @@
 					type: "custom"
 				}
 			]
-			shape: "gear"
-			size: 1.5d
+			shape: "none"
+			size: 1.4d
 			tasks: [
 				{
 					id: "74EDF1A61005D063"
 					type: "checkmark"
 				}
 			]
-			x: 22.4d
-			y: 0.65d
+			x: 24.334d
+			y: 1.2888d
 		}
 	]
 }
