@@ -10,10 +10,6 @@
     "AeroCannonMixin",
     "OpacBreakMixin",
     "CreateHarvestTaxMixin",
-    "NukeSafeZoneMixin",
-    "NukeEntityMixin",
-    "NukeFalloutMixin",
-    "NukePromptMixin",
     "CheeseSliceMixin"
   ],
   "injectors": {

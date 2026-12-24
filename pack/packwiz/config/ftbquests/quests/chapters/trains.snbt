@@ -1,0 +1,181 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "trains"
+	group: "3EDFD0F0BE2AB36C"
+	icon: {
+		count: 1
+		id: "create:track"
+	}
+	id: "72E35BDA87CCD4CD"
+	order_index: 13
+	quest_links: []
+	quests: [
+		{
+			id: "5FC909CDF2CCE5E3"
+			rewards: [
+				{
+					id: "3A5F41AC94AFF88D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1A9E76137CF5EDE6"
+					count: 16
+					item: {
+						count: 1
+						id: "create:track"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "37C8379B5A67B771"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:track"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "14F155BDD5805DA8"
+			dependencies: [
+				"5FC909CDF2CCE5E3"
+			]
+			rewards: [
+				{
+					id: "5CC5B8576CFFAF24"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "177241EDF20AE4B0"
+					item: {
+						count: 1
+						id: "create:train_door"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "331DDFCBCBF68FB6"
+					item: {
+						count: 1
+						id: "create:track_station"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "77FC7AA97AA5647E"
+			dependencies: [
+				"14F155BDD5805DA8"
+			]
+			rewards: [
+				{
+					id: "3985EF4236EF2E45"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "37A0FBBF292DB282"
+					item: {
+						count: 1
+						id: "create:schedule"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "53B6885678D463A7"
+					item: {
+						count: 1
+						id: "create:schedule"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "3D6A826163B5AAC4"
+			dependencies: [
+				"77FC7AA97AA5647E"
+			]
+			rewards: [
+				{
+					id: "377D24CD53C87292"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "50EE05CCF99EF11F"
+					count: 4
+					item: {
+						count: 1
+						id: "createrailwaysnavigator:advanced_display"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "57B5B5797C6424F9"
+					item: {
+						count: 1
+						id: "createrailwaysnavigator:navigator"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "3B4E8BA7A432F769"
+			dependencies: [
+				"3D6A826163B5AAC4"
+			]
+			rewards: [
+				{
+					id: "1C9D8392D27E2C63"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "565BA3638DDF9BE2"
+					count: 32
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "304676AEF1770D2F"
+					item: {
+						count: 1
+						id: "loconautics:locomotive_gauge"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+}

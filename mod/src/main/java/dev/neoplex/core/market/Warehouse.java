@@ -564,4 +564,14 @@ public final class Warehouse {
     }
 
     private Warehouse() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        lastRefresh = -1;
+        open = false;
+        FULL_ANNOUNCED.clear();
+        GOODS.clear();
+        FARM.clear();
+        IMPORTS.clear();
+    }
 }

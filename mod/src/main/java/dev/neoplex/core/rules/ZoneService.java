@@ -68,4 +68,10 @@ public final class ZoneService {
     }
 
     private ZoneService() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        IN_SAFE.clear();
+        GRACE_UNTIL.clear();
+    }
 }

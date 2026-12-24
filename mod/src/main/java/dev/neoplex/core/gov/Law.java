@@ -338,4 +338,9 @@ public final class Law {
     }
 
     private Law() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        BARS.clear();
+    }
 }

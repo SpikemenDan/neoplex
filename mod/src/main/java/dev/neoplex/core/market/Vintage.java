@@ -325,4 +325,11 @@ public final class Vintage {
         for (int i = 0; i < inv.getContainerSize(); i++) touch(inv.getItem(i), p.level());
     }
 
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        PENDING.clear();
+        EFFECTS.clear();
+        DRINK.clear();
+    }
 }

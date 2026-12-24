@@ -44,7 +44,13 @@ public final class Commands {
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent e) {
-        CommandDispatcher<CommandSourceStack> d = e.getDispatcher();
+        CommandDispatcher<CommandSourceStack> d = new CommandDispatcher<>();
+        build(d, e);
+        Gate.gateAll(d, e.getDispatcher());
+        Gate.registerHostCommand(e.getDispatcher());
+    }
+
+    private static void build(CommandDispatcher<CommandSourceStack> d, RegisterCommandsEvent e) {
 
         d.register(literal("pp")
                 .executes(Commands::info)

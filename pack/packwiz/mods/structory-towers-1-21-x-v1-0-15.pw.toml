@@ -1,0 +1,12 @@
+name = "Structory_Towers_1.21.x_v1.0.15"
+filename = "Structory_Towers_1.21.x_v1.0.15.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/j3FONRYr/versions/lefqbuOP/Structory_Towers_1.21.x_v1.0.15.jar"
+hash-format = "sha1"
+hash = "f43ca037093215d943fb3c567b08f4aecf93e6e4"
+
+[update.modrinth]
+mod-id = "j3FONRYr"
+version = "lefqbuOP"

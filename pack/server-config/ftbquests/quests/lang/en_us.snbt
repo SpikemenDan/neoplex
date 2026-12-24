@@ -214,10 +214,6 @@
 		"Burns fuel for rotation."
 	]
 	"quest.19B8791AE1558296.title": "Diesel Engine"
-	"quest.19E14C80AD841D7B.quest_desc": [
-		"Wear the full hazmat set near a reactor."
-	]
-	"quest.19E14C80AD841D7B.title": "Stay Safe"
 	"quest.1A6DAF9768EA9B81.quest_desc": [
 		"Cook every More Delight meal. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
@@ -245,7 +241,7 @@
 	]
 	"quest.1B7E6EFFE0EA9B87.title": "Sneak 2,500 Blocks"
 	"quest.1B800F996D413D75.quest_desc": [
-		"The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth."
+		"The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.1B800F996D413D75.title": "Sell Something"
 	"quest.1BC3787323734AA4.quest_desc": [
@@ -302,7 +298,7 @@
 	]
 	"quest.1E81479B9DA0BEF1.title": "Glide 100,000 Blocks with an Elytra"
 	"quest.1ECF19707DD27E97.quest_desc": [
-		"You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day."
+		"You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.1ECF19707DD27E97.title": "Settler or Drifter"
 	"quest.1F0A8B2F9D281188.title": "Sleep 100 Nights"
@@ -401,12 +397,8 @@
 	]
 	"quest.35897B0A55C56F29.title": "Antler"
 	"quest.3592C4786883C945.title": "Endermite x3"
-	"quest.365F58E029BFDBA7.quest_desc": [
-		"They keep the reactor calm. Please use them."
-	]
-	"quest.365F58E029BFDBA7.title": "Control Rods"
 	"quest.36840558D3872914.quest_desc": [
-		"Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams."
+		"Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.36840558D3872914.title": "Claim Your Land"
 	"quest.36AC33B34B2B1F3F.title": "Breed 1,000 Animals"
@@ -704,10 +696,6 @@
 		"Villager recruits show up around villages. Talk to one and pay in coins to hire it."
 	]
 	"quest.5A8BCD2BB57F4CCC.title": "Hire a Recruit"
-	"quest.5A975F3954DE2FB4.quest_desc": [
-		"Split the Atom adds nuclear power. Check for radiation first."
-	]
-	"quest.5A975F3954DE2FB4.title": "Geiger Counter"
 	"quest.5AC31B7D77EDE6E2.title": "Drowned x25"
 	"quest.5B1606E18B5BFC73.title": "Open 1,000 Chests"
 	"quest.5B2182C8E3E601E3.quest_desc": [
@@ -787,7 +775,7 @@
 	]
 	"quest.5E4B5D15C2B085E8.title": "Belts"
 	"quest.5EA529A0672C5097.quest_desc": [
-		"Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance."
+		"Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.5EA529A0672C5097.title": "Visit the Bank"
 	"quest.5EAA777599606103.quest_desc": [

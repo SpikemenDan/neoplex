@@ -6,8 +6,7 @@ shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/mods')
 files=json.load(open('/tmp/pw/files.json'))
 cf={'WI-Zoom-1.6-MC1.21.1-NeoForge.jar':'https://mediafilez.forgecdn.net/files/6288/498/WI-Zoom-1.6-MC1.21.1-NeoForge.jar',
  'cgs-aeronautics-compat-1.1.0.jar':'https://mediafilez.forgecdn.net/files/9410/969/cgs-aeronautics-compat-1.1.0.jar',
- 'sta-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10309/927/sta-0.7.1.jar',
- 'ruminate-0.7.1.jar':'https://mediafilez.forgecdn.net/files/10248/201/ruminate-0.7.1.jar'}
+}
 extra=[
  dict(name='zenadesidelight-1.21.1-0.2.jar',sha1='c2ab2993bad1501ff0cc2b03648d0b401406b7fe',url='https://cdn.modrinth.com/data/wjfcAXkh/versions/E787UKJb/zenadesidelight-1.21.1-0.2.jar',project='wjfcAXkh',version='E787UKJb',path='mods/x'),
  dict(name='fzzy_config-0.7.7+fix1+1.21+neoforge.jar',sha1='aa04a2ddbce2f50b21d667d2f3e589f9e043e472',url='https://cdn.modrinth.com/data/hYykXjDp/versions/jRuOkBAG/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar',project='hYykXjDp',version='jRuOkBAG',path='mods/x'),
@@ -44,8 +43,8 @@ it='hash-format = "sha256"\n'+''.join(f'\n[[files]]\nfile = {q(p)}\nhash = {q(h)
 opts='key_key.wi_zoom.zoom:key.keyboard.c\n'
 open(OUT+'/options.txt','w').write(opts)
 it+=f'\n[[files]]\nfile = "options.txt"\nhash = {q(hashlib.sha256(opts.encode()).hexdigest())}\npreserve = true\n'
-# Skip first-run pop-ups on NEW installs only: Split the Atom's visuals prompt (marker file) and Vista's Iris/Veil warnings.
-for f,c in {'config/sta-visuals-prompt-seen':'','config/vista-client.toml':'[general]\n\tiris_warn_screen_off = true\n\tveil_warn_screen_off = true\n'}.items():
+# Skip first-run pop-ups on NEW installs only: Vista's Iris/Veil warnings.
+for f,c in {'config/vista-client.toml':'[general]\n\tiris_warn_screen_off = true\n\tveil_warn_screen_off = true\n'}.items():
     os.makedirs(os.path.dirname(f'{OUT}/{f}'),exist_ok=True); open(f'{OUT}/{f}','w').write(c)
     it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(c.encode()).hexdigest())}\npreserve = true\n'
 # Files players need in step with the server: wine settings (tooltips) and the names jar. Replaced on every update.
