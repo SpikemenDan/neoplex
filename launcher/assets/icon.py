@@ -13,6 +13,6 @@ def draw(back, letter):
     return im
 
 
-player, host = draw((230, 159, 0), "white"), draw((35, 28, 23), (255, 133, 89))
+player, host = draw((255, 133, 89), "white"), draw((35, 28, 23), (255, 133, 89))
 for im, name, n in ((player, "icon", 512), (player, "icon128", 128), (host, "server", 512)):
     im.resize((n, n), Image.LANCZOS).save(f"{HERE}/{name}.png")

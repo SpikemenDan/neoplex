@@ -163,7 +163,7 @@ func (s *Server) Prepare(ctx context.Context, verify bool, report func(Progress)
 		return "", errAlreadyRunning(s.port())
 	}
 	report(Progress{Step: "Checking for updates"})
-	pack, err := a.FetchPack(ctx)
+	pack, err := a.checkPack(ctx, !verify && s.InstalledVersion() != "" && s.neoForge() != "")
 	if err == nil {
 		err = checkServerPack(pack)
 	}

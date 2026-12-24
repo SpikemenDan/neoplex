@@ -190,6 +190,27 @@ func TestBusySiteIsWaitedFor(t *testing.T) {
 	}
 }
 
+// With Neoplex installed, a busy site may not keep anyone from playing.
+func TestBusySiteDoesNotHoldUpPlaying(t *testing.T) {
+	allowHTTP = true
+	limit := checkFor
+	checkFor = 200 * time.Millisecond
+	defer func() { allowHTTP, checkFor = false, limit }()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(429) }))
+	defer srv.Close()
+	a := &App{PackURL: srv.URL + "/pack.toml", DataDir: t.TempDir()}
+	start := time.Now()
+	if _, err := a.checkPack(context.Background(), true); err == nil || time.Since(start) > 2*time.Second {
+		t.Fatalf("err %v after %v", err, time.Since(start))
+	}
+	// Without an install, it keeps waiting.
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	if _, err := a.checkPack(ctx, false); ctx.Err() == nil {
+		t.Fatalf("gave up early: %v", err)
+	}
+}
+
 func TestHashMismatchIsRefused(t *testing.T) {
 	f := newFakePack(t)
 	f.files["/x"] = "evil"

@@ -93,8 +93,8 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		Main:   u.MainButton(s.click, s.label, s.quiet),
 		Footer: func(gtx layout.Context) layout.Dimensions { return u.footer(gtx, v) },
 	}
-	if !s.wide && s.title != "" {
-		w.Note = u.Note(s.title, s.body, s.more)
+	if !s.wide && len(v.options) > 0 {
+		w.Options = u.mods(v)
 	}
 	return w.Layout(gtx)
 }
@@ -170,12 +170,11 @@ func (u *ui) handle(gtx layout.Context, v view) {
 
 // screen is what to say and what the main button does.
 //
-// While the settings are on screen, title and body share one line below the
-// button, so they never move anything. Otherwise they take the place of the
+// While the settings are on screen, title and body share one line below them,
+// so they never move anything. Otherwise they take the place of the
 // settings.
 type screen struct {
 	title, body string
-	more        string // a second line below the button
 	tone        color.NRGBA
 	click       *widget.Clickable
 	label       string
@@ -191,7 +190,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	case idle:
 		switch {
 		case v.installed == "":
-			s.title, s.label = "Up to 500 MB. Your mods are safe.", "Install and play"
+			s.title, s.label = "Up to 500 MB. Your own mods aren't touched.", "Install and play"
 		case v.latest != "" && v.latest != v.installed:
 			s.title, s.label = "Version "+v.latest+" is out", "Update"
 			s.body = "You have " + v.installed + "."
@@ -205,8 +204,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		s.click, s.label, s.quiet = &u.cancel, "Stop", true
 		gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(time.Second)})
 	case ready:
-		s.title, s.label = "Now select Neoplex and click Play", "Open"
-		s.more = v.note
+		s.title, s.label = v.note, "Open"
 	case failed:
 		s.title, s.wide = v.err.Msg, true
 		if v.err.Err != nil {
@@ -247,8 +245,13 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 		kids = append(kids,
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx, v) }), look.Gap(10),
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.memory(gtx, v) }))
-		if len(v.options) > 0 {
-			kids = append(kids, look.Gap(8), layout.Rigid(u.Under("Memory", "Mods", func(gtx layout.Context) layout.Dimensions { return u.mods(gtx, v) })))
+		if s.title != "" {
+			kids = append(kids, look.Gap(12), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+					layout.Rigid(u.Text(13, s.tone, s.title)),
+					layout.Rigid(layout.Spacer{Width: 9}.Layout),
+					layout.Rigid(u.Text(11, look.Muted, s.body)))
+			}))
 		}
 		return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 	}
@@ -258,6 +261,8 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 		kids = append(kids, look.Gap(14), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.Bar(gtx, v.progress.Done, v.progress.Total) }))
 	case s.second != nil:
 		kids = append(kids, look.Gap(8), layout.Rigid(u.Button(s.second, s.secondLabel, look.Line, look.Ink, 12, 8, 14)))
+	case v.phase == failed && v.err.Err == nil: // often about the folder, so it can be changed here
+		kids = append(kids, look.Gap(10), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx, v) }))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
@@ -282,23 +287,26 @@ func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 }
 
 // mods is a row of checkboxes for the optional mods.
-func (u *ui) mods(gtx layout.Context, v view) layout.Dimensions {
-	if v.picking {
-		gtx = gtx.Disabled()
-	}
-	var kids []layout.FlexChild
-	for i, o := range v.options {
+func (u *ui) mods(v view) layout.Widget {
+	var row []look.Option
+	for _, o := range v.options {
+		label := o.Label
+		if len(v.options) == 1 { // there's room to say what it does
+			label = "Play with " + label
+		}
 		c := u.optional[o.ID]
 		if c == nil {
 			c = new(look.Check)
 			u.optional[o.ID] = c
 		}
-		if i > 0 {
-			kids = append(kids, layout.Rigid(layout.Spacer{Width: 12}.Layout))
-		}
-		kids = append(kids, layout.Rigid(u.SmallCheckbox(c, slices.Contains(u.l.core.Settings.Optional, o.ID), o.Label, o.Detail)))
+		row = append(row, look.Option{Check: c, On: slices.Contains(u.l.core.Settings.Optional, o.ID), Label: label, Help: o.Detail})
 	}
-	return layout.Flex{Alignment: layout.Baseline}.Layout(gtx, kids...)
+	return func(gtx layout.Context) layout.Dimensions {
+		if v.picking {
+			gtx = gtx.Disabled()
+		}
+		return u.Checkboxes(row...)(gtx)
+	}
 }
 
 func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
