@@ -265,29 +265,55 @@ public final class NeoplexScreen extends Screen {
                 }
                 case MenuPayload.MAP -> {
                     String[] lines = r.value().split("/");
-                    int cell = 13, gap = 1, mw = lines.length == 0 ? 0 : lines[0].length() * (cell + gap) - gap;
+                    int cw = lines.length == 0 ? 0 : lines[0].length(), ch = lines.length;
+                    int cell = 20, mw = cw * cell, mh = ch * cell;
                     int my0 = y;
-                    for (int zi = 0; zi < lines.length; zi++)
-                        for (int xi = 0; xi < lines[zi].length(); xi++) {
-                            int cx = left + xi * (cell + gap), cy = y + zi * (cell + gap);
-                            int col = switch (lines[zi].charAt(xi)) { case 'm' -> 0xFFFF8559; case 'g' -> 0xFF5FA8E8; case 'o' -> 0xFFD9D9D9; default -> 0xC05A2626; };
-                            g.fill(cx, cy, cx + cell, cy + cell, col);
+                    boolean terrain = TerrainMap.update(cw, ch);
+                    if (terrain) g.blit(TerrainMap.ID, left, y, mw, mh, 0, 0, TerrainMap.textureWidth(), TerrainMap.textureHeight(), TerrainMap.textureWidth(), TerrainMap.textureHeight());
+                    else g.fill(left, y, left + mw, y + mh, 0xFF202020);
+                    // claims on top: a tint plus an outline where the owner changes
+                    for (int zi = 0; zi < ch; zi++)
+                        for (int xi = 0; xi < cw; xi++) {
+                            char c = lines[zi].charAt(xi);
+                            int cx = left + xi * cell, cy = y + zi * cell;
+                            int tint = claimColor(c);
+                            if (c == 'r') { g.fill(cx, cy, cx + cell, cy + cell, 0x30000000); continue; }
+                            g.fill(cx, cy, cx + cell, cy + cell, (tint & 0xFFFFFF) | 0x66000000);
+                            int edge = tint | 0xFF000000;
+                            if (zi == 0 || lines[zi - 1].charAt(xi) != c) g.fill(cx, cy, cx + cell, cy + 1, edge);
+                            if (zi == ch - 1 || lines[zi + 1].charAt(xi) != c) g.fill(cx, cy + cell - 1, cx + cell, cy + cell, edge);
+                            if (xi == 0 || lines[zi].charAt(xi - 1) != c) g.fill(cx, cy, cx + 1, cy + cell, edge);
+                            if (xi == cw - 1 || lines[zi].charAt(xi + 1) != c) g.fill(cx + cell - 1, cy, cx + cell, cy + cell, edge);
                         }
-                    int ccx = left + (lines[0].length() / 2) * (cell + gap), ccy = y + (lines.length / 2) * (cell + gap);
-                    g.renderOutline(ccx - 1, ccy - 1, cell + 2, cell + 2, WHITE);
-                    g.fill(ccx + 4, ccy + 4, ccx + cell - 4, ccy + cell - 4, WHITE);
-                    // legend at the right of the map
+                    // faint chunk grid
+                    for (int xi = 1; xi < cw; xi++) g.fill(left + xi * cell, y, left + xi * cell + 1, y + mh, 0x18FFFFFF);
+                    for (int zi = 1; zi < ch; zi++) g.fill(left, y + zi * cell, left + mw, y + zi * cell + 1, 0x18FFFFFF);
+                    g.renderOutline(left - 1, y - 1, mw + 2, mh + 2, 0x55FFFFFF);
+                    // you: a small arrow where you stand, pointing the way you face
+                    if (minecraft != null && minecraft.player != null) {
+                        var pl = minecraft.player;
+                        double ox = (pl.chunkPosition().x - cw / 2) * 16, oz = (pl.chunkPosition().z - ch / 2) * 16;
+                        float px = left + (float) ((pl.getX() - ox) / 16.0 * cell), pz = y + (float) ((pl.getZ() - oz) / 16.0 * cell);
+                        g.pose().pushPose();
+                        g.pose().translate(px, pz, 0);
+                        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(pl.getYRot() + 180f));
+                        g.fill(-1, -4, 1, 4, 0xFF000000); g.fill(-3, -2, 3, 0, 0xFF000000);
+                        g.fill(-1, -3, 1, 3, WHITE); g.fill(-2, -2, 2, -1, WHITE); g.fill(-3, -1, 3, 0, WHITE);
+                        g.pose().popPose();
+                    }
                     String[] names = r.label().split("\\|");
-                    int[] cols = {0xFFFF8559, 0xFF5FA8E8, 0xFFD9D9D9, 0xC05A2626};
+                    char[] codes = {'m', 'g', 'o', 'r'};
                     int lx = left + mw + 18, ly = y + 4;
-                    for (int k = 0; k < names.length && k < cols.length; k++) {
-                        g.fill(lx, ly, lx + 9, ly + 9, cols[k]);
+                    for (int k = 0; k < names.length && k < codes.length; k++) {
+                        int col = claimColor(codes[k]);
+                        if (codes[k] == 'r') g.renderOutline(lx, ly, 9, 9, 0x88FFFFFF);
+                        else { g.fill(lx, ly, lx + 9, ly + 9, (col & 0xFFFFFF) | 0x88000000); g.renderOutline(lx, ly, 9, 9, col | 0xFF000000); }
                         g.drawString(font, names[k], lx + 15, ly + 1, GREY, true);
                         ly += 16;
                     }
-                    g.renderOutline(lx - 1, ly + 3, 11, 11, WHITE); g.fill(lx + 3, ly + 7, lx + 6, ly + 10, WHITE);
-                    g.drawString(font, "You", lx + 15, ly + 5, GREY, true);
-                    y = my0 + lines.length * (cell + gap) + 8;
+                    g.fill(lx + 3, ly + 1, lx + 6, ly + 9, WHITE); g.fill(lx + 1, ly + 3, lx + 8, ly + 5, WHITE);
+                    g.drawString(font, "You", lx + 15, ly + 1, GREY, true);
+                    y = my0 + mh + 8;
                 }
                 default -> {}
             }
@@ -309,6 +335,10 @@ public final class NeoplexScreen extends Screen {
         String hint = "Esc to Close · Press " + StatusDisplay.CYCLE.getTranslatedKeyMessage().getString() + " to Change the Corner Display";
         if (tx + 10 + font.width(hint) <= left + w) g.drawString(font, hint, left + w - font.width(hint), top, DIM, true);
         else g.drawString(font, hint, left + w - font.width(hint), height - 18, DIM, true);
+    }
+
+    static int claimColor(char c) {
+        return switch (c) { case 'm' -> 0xFF8559; case 'g' -> 0x5FA8E8; case 'o' -> 0xE0E0E0; default -> 0x000000; };
     }
 
     private void drawConfirm(GuiGraphics g, int mx, int my) {

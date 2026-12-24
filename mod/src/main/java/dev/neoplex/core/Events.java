@@ -74,6 +74,7 @@ public final class Events {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         var level = p.serverLevel();
         if (dev.neoplex.core.gov.Law.trySearch(p, e.getPos())) { e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS); return; }
+        dev.neoplex.core.building.BuildingEvents.opened(p, e.getPos());
         var state = level.getBlockState(e.getPos());
         if (AtmService.isAtm(state)) {
             e.setCanceled(true);
@@ -276,6 +277,7 @@ public final class Events {
             Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
             Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
             Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
+            Perf.run("Buildings", () -> dev.neoplex.core.building.Buildings.tick(server));
             Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
             Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
             Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
@@ -294,6 +296,7 @@ public final class Events {
     private static void onPlaceImpl(BlockEvent.EntityPlaceEvent e) {
         if (e.getEntity() instanceof ServerPlayer cp)
             dev.neoplex.core.market.Vintage.placed(cp, e.getPos(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).toString());
+        if (e.getEntity() instanceof ServerPlayer bp) dev.neoplex.core.building.BuildingEvents.placed(bp, e.getPos());
         if (!(e.getEntity() instanceof ServerPlayer p) || !AtmService.isAtm(e.getPlacedBlock())) return;
         if (Config.TERMINALS_GOVERNMENT_ONLY.get() && !p.hasPermissions(2)) {
             e.setCanceled(true);

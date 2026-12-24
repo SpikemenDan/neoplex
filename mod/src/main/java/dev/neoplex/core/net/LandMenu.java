@@ -24,7 +24,7 @@ import static dev.neoplex.core.net.MenuPayload.Row;
 
 /** The Land tab: a map of the chunks around you, what this one is, and buttons to buy, name or give it up. */
 final class LandMenu {
-    static final int MAP_W = 11, MAP_H = 7;
+    static final int MAP_W = 13, MAP_H = 7;
 
     static List<Row> rows(ServerPlayer p, PlayerRecord r, String page) {
         var server = p.getServer();
@@ -48,7 +48,7 @@ final class LandMenu {
                 cells.append(o == null ? 'r' : o.equals(me) ? 'm' : PlayerConfig.SERVER_CLAIM_UUID.equals(o) ? 'g' : 'o');
             }
         }
-        land.add(Row.map(cells.toString(), "Yours|Government|Someone Else's|Rogue Lands"));
+        land.add(Row.map(cells.toString(), "Your Land|Government|Someone Else's|Rogue Lands (Unclaimed)"));
 
         land.add(Row.section("This Plot"));
         var here = claims.get(dim, cp);

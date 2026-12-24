@@ -1,22 +1,21 @@
 package dev.neoplex.core.net;
 
+import dev.neoplex.core.building.Buildings;
 import dev.neoplex.core.data.PPData;
-import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static dev.neoplex.core.net.MenuData.*;
 import static dev.neoplex.core.net.MenuPayload.Row;
 
 /** The Government tab: who holds office, the government's buildings, and a page for each building. */
 final class GovMenu {
-    /** Demo buildings for the picture round only (-Dneoplexcore.menuPreview=true); the real ones come from building plots. */
-    static final boolean PREVIEW = Boolean.getBoolean("neoplexcore.menuPreview");
-
     static List<Row> rows(ServerPlayer p, String page) {
         if (page.equals("new")) return newBuilding(p);
         if (page.startsWith("b:") && page.endsWith("/manager")) return manager(p, page.substring(2, page.length() - 8));
@@ -26,22 +25,31 @@ final class GovMenu {
         List<Row> g = new ArrayList<>();
         Role mine = Government.roleOf(server, p.getUUID());
         g.add(Row.heading("Government", mine != null ? "You: " + mine.pretty : "", CORAL));
-        boolean runs = Government.can(server, p.getUUID(), Role.Perm.WAREHOUSE) || Government.can(server, p.getUUID(), Role.Perm.LAND_WARRANTS);
-        if (runs) g.add(Row.action("New Building", MenuPayload.PAGE + "new"));
+        boolean setsUp = false;
+        for (String k : Buildings.KINDS) setsUp |= Government.can(server, p.getUUID(), Buildings.perm(k));
+        if (setsUp) g.add(Row.action("New Building", MenuPayload.PAGE + "new"));
 
         g.add(Row.section("Buildings"));
-        if (PREVIEW) {
-            g.add(Row.link("minecraft:lectern", "Harbor Market", "Open · 1 Alert", CORAL, MenuPayload.PAGE + "b:harbor"));
-            g.add(Row.link("minecraft:hay_block", "Riverside Farmer's Market", "Open", GREEN, MenuPayload.PAGE + "b:farm"));
-            g.add(Row.link("minecraft:gold_block", "Plex Bank", "Open", GREEN, MenuPayload.PAGE + "b:bank"));
-            g.add(Row.link("minecraft:barrel", "North Warehouse", "Setting Up · 2 of 4", GREY, MenuPayload.PAGE + "b:warehouse"));
-            g.add(Row.link("minecraft:oak_boat", "East Dock", "Open", GREEN, MenuPayload.PAGE + "b:dock"));
-        } else g.add(Row.note("No buildings yet."));
+        List<String> ids = Buildings.ids(server);
+        if (ids.isEmpty()) g.add(Row.note(setsUp ? "No buildings yet. Stand on government land and press New Building." : "No buildings yet."));
+        for (String id : ids) {
+            CompoundTag b = Buildings.get(server, id);
+            var check = Buildings.checklist(server, id);
+            long done = check.stream().filter(r -> (Boolean) r[1]).count();
+            String value; int color;
+            if (done < check.size()) { value = "Setting Up · " + done + " of " + check.size(); color = GREY; }
+            else {
+                int alerts = Buildings.alerts(server, id).size();
+                value = alerts > 0 ? "Open · " + alerts + (alerts == 1 ? " Alert" : " Alerts") : "Open";
+                color = alerts > 0 ? CORAL : GREEN;
+            }
+            g.add(Row.link(icon(Buildings.kind(b)), Buildings.name(b), value, color, MenuPayload.PAGE + "b:" + id));
+        }
 
         g.add(Row.section("Officials"));
         for (Role role : Role.values()) {
-            var ids = Government.holders(server, role);
-            g.add(Row.row(roleIcon(role), role.pretty, ids.isEmpty() ? "Vacant" : String.join(", ", ids.stream().map(u -> d.player(u).lastName).toList()), ids.isEmpty() ? GREY : WHITE));
+            var holders = Government.holders(server, role);
+            g.add(Row.row(roleIcon(role), role.pretty, holders.isEmpty() ? "Vacant" : String.join(", ", holders.stream().map(u -> d.player(u).lastName).toList()), holders.isEmpty() ? GREY : WHITE));
         }
         if (!d.employees.isEmpty())
             g.add(Row.row("minecraft:leather_chestplate", "Employees", String.join(", ", d.employees.keySet().stream().map(u -> d.player(u).lastName).toList()), WHITE));
@@ -51,80 +59,129 @@ final class GovMenu {
         return g;
     }
 
+    static String icon(String kind) {
+        return switch (kind) { case "farm" -> "minecraft:hay_block"; case "bank" -> "minecraft:gold_block"; case "warehouse" -> "minecraft:barrel"; case "dock" -> "minecraft:oak_boat"; default -> "minecraft:lectern"; };
+    }
+
     static List<Row> building(ServerPlayer p, String id) {
-        List<Row> b = new ArrayList<>();
-        b.add(Row.back("Government", ""));
-        if (!PREVIEW || !id.equals("harbor")) {
-            b.add(Row.heading("Building", "", WHITE));
-            b.add(Row.note("This building isn't set up yet."));
-            return b;
+        var server = p.getServer();
+        List<Row> rows = new ArrayList<>();
+        rows.add(Row.back("Government", ""));
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) { rows.add(Row.note("This building doesn't exist any more.")); return rows; }
+        String name = Buildings.name(b), kind = Buildings.kind(b);
+        boolean runs = Buildings.canRun(server, p.getUUID(), id);
+        boolean official = Government.can(server, p.getUUID(), Buildings.perm(kind));
+        boolean sees = runs || Government.can(server, p.getUUID(), Role.Perm.COURT);
+        rows.add(Row.heading(name, Buildings.pretty(kind), GREY));
+        if (runs) rows.add(Row.action("Link a Chest", Row.confirm("Link a Chest?", "Look at a chest, barrel or vault inside " + name + "'s plot first. Storage placed inside links by itself.", "Link It", "gov building " + id + " link")));
+
+        List<String> alerts = Buildings.alerts(server, id);
+        if (!alerts.isEmpty() && sees) {
+            rows.add(Row.section("Alerts"));
+            for (String a : alerts) rows.add(Row.row("minecraft:bell", a, "", RED));
         }
-        b.add(Row.heading("Harbor Market", "Market", GREY));
-        b.add(Row.action("Link a Chest", Row.confirm("Link a Chest?", "Look at a chest or vault inside Harbor Market's plot first. Linked storage is outlined in coral while this menu is open.", "Link It", "gov building harbor link")));
 
-        b.add(Row.section("Alerts"));
-        b.add(Row.row("minecraft:iron_ingot", "The shelf is out of Iron Ingots", "12 min ago", RED));
+        rows.add(Row.section("Checklist"));
+        boolean ready = true;
+        for (Object[] c : Buildings.checklist(server, id)) {
+            boolean ok = (Boolean) c[1];
+            ready &= ok;
+            rows.add(Row.row(ok ? "minecraft:lime_dye" : "minecraft:gray_dye", (String) c[0], (String) c[2], ok ? GREEN : GREY));
+        }
+        rows.add(Row.note(ready ? "Open for business." : "Finish the list to open it."));
+        boolean hasBook = kind.equals("market") || kind.equals("farm") || kind.equals("bank");
+        if (runs && hasBook) rows.add(Row.button("Make the Counter Book", Row.confirm("Make the Counter Book?", "Hold a Book and Quill in your main hand. It becomes " + name + "'s book, and any older book for it stops working.", "Make It", "gov building " + id + " book")));
 
-        b.add(Row.section("Checklist"));
-        b.add(Row.row("minecraft:lime_dye", "Plot marked out", "4 chunks", GREEN));
-        b.add(Row.row("minecraft:lime_dye", "Counter book on a lectern", "Done", GREEN));
-        b.add(Row.row("minecraft:lime_dye", "Intake chest", "Done", GREEN));
-        b.add(Row.row("minecraft:lime_dye", "Shelf chest", "Done", GREEN));
-        b.add(Row.note("Open for business."));
+        if (sees) {
+            var low = Buildings.lowStock(server, kind, 5);
+            if (!low.isEmpty()) {
+                rows.add(Row.section("Low Stock"));
+                for (Object[] l : low) {
+                    String item = (String) l[0];
+                    var it = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(item));
+                    long stock = (Long) l[1], normal = (Long) l[2];
+                    rows.add(Row.row(item, it.getDescription().getString(), stock + " of a normal " + String.format(java.util.Locale.ROOT, "%,d", normal), stock == 0 ? RED : CORAL));
+                }
+            }
+            var storage = Buildings.storage(server, id);
+            rows.add(Row.section("Storage"));
+            if (storage.isEmpty()) rows.add(Row.note("Nothing linked yet."));
+            for (String[] s : storage) {
+                var pos = dev.neoplex.core.market.Warehouse.pos(s[1]);
+                rows.add(Row.row("minecraft:chest", s[0], pos.getX() + ", " + pos.getY() + ", " + pos.getZ(), WHITE));
+            }
+        }
 
-        b.add(Row.section("Low Stock"));
-        b.add(Row.row("minecraft:iron_ingot", "Iron Ingot", "0 of a normal 640", RED));
-        b.add(Row.row("minecraft:gunpowder", "Gunpowder", "210 of a normal 2,000", CORAL));
-        b.add(Row.row("minecraft:oak_log", "Oak Log", "300 of a normal 1,280", CORAL));
+        rows.add(Row.section("Manager"));
+        UUID m = Buildings.manager(b);
+        String mName = m == null ? "None" : PPData.get(server).player(m).lastName;
+        if (official) rows.add(Row.link("minecraft:player_head", "Manager", mName, m == null ? GREY : WHITE, MenuPayload.PAGE + "b:" + id + "/manager"));
+        else rows.add(Row.row("minecraft:player_head", "Manager", mName, m == null ? GREY : WHITE));
+        rows.add(Row.note("Managers link storage and see stock, alerts and the log here. They can't take money or goods."));
 
-        b.add(Row.section("Storage"));
-        b.add(Row.row("minecraft:chest", "Intake Chest", "212, 64, -38", WHITE));
-        b.add(Row.row("minecraft:chest", "Shelf Chest", "214, 64, -38", WHITE));
-        b.add(Row.row("minecraft:barrel", "Vaults", "3 linked", WHITE));
+        if (runs) rows.add(Row.input("Rename", name, "gov building " + id + " name {}"));
 
-        b.add(Row.section("Manager"));
-        b.add(Row.link("minecraft:player_head", "Manager", "Steve_88", WHITE, MenuPayload.PAGE + "b:harbor/manager"));
-        b.add(Row.note("Managers link chests and see stock, alerts and the log here. They can't take money or goods."));
+        if (sees) {
+            rows.add(Row.section("Activity"));
+            var log = Buildings.logLines(b);
+            if (log.isEmpty()) rows.add(Row.note("Nothing yet."));
+            for (int i = 0; i < Math.min(10, log.size()); i++)
+                rows.add(Row.row("minecraft:clock", log.get(i)[1], ago(Long.parseLong(log.get(i)[0])), GREY));
+        }
+        if (official) rows.add(Row.button("Remove Building", Row.confirm("Remove " + name + "?", "Its book stops working and its storage unlinks. Nothing inside is touched, and the land stays the government's.", "Remove It", "gov building " + id + " remove")));
+        return rows;
+    }
 
-        b.add(Row.section("Activity"));
-        b.add(Row.row("minecraft:clock", "Steve_88 moved 128 Iron Ingots to a vault", "12 min", GREY));
-        b.add(Row.row("minecraft:clock", "Alex sold 64 Oak Logs", "40 min", GREY));
-        b.add(Row.row("minecraft:clock", "Steve_88 linked the Shelf Chest", "2 h", GREY));
-        b.add(Row.row("minecraft:clock", "Aarion made this plot a Market", "1 day", GREY));
-
-        b.add(Row.button("Remove Building", Row.confirm("Remove Harbor Market?", "The counter book stops working and the chests unlink. Nothing inside them is touched, and the land stays the government's.", "Remove It", "gov building harbor remove")));
-        return b;
+    static String ago(long at) {
+        long m = Math.max(0, (System.currentTimeMillis() - at) / 60000);
+        if (m < 1) return "now";
+        if (m < 60) return m + " min";
+        if (m < 60 * 24) return (m / 60) + " h";
+        return (m / 1440) + (m / 1440 == 1 ? " day" : " days");
     }
 
     static List<Row> newBuilding(ServerPlayer p) {
+        var server = p.getServer();
         List<Row> b = new ArrayList<>();
         b.add(Row.back("Government", ""));
         b.add(Row.heading("New Building", "", WHITE));
-        b.add(Row.note("Stand on government land. The connected government chunks around you become the building, and chests or vaults placed inside link themselves."));
+        b.add(Row.note("Stand on government land. The connected government chunks around you become the building, and storage placed inside links itself."));
         String[][] kinds = {
-                {"minecraft:lectern", "Market", "Buys and sells raw materials"},
-                {"minecraft:hay_block", "Farmer's Market", "Crops, food and drinks"},
-                {"minecraft:gold_block", "Bank", "Deposits, withdrawals and receipts"},
-                {"minecraft:barrel", "Warehouse", "Vaults that hold market stock"},
-                {"minecraft:oak_boat", "Dock", "Where shipments leave for the Mainland"}};
-        for (String[] k : kinds)
-            b.add(Row.link(k[0], k[1], k[2], GREY, Row.confirm("Make This Plot a " + k[1] + "?",
-                    "The 4 government chunks you're standing in become a " + k[1] + ". You can name it and link chests next.",
-                    "Make It a " + k[1], "gov building new " + k[1].toLowerCase(java.util.Locale.ROOT).replace("'", "").replace(' ', '_'))));
+                {"market", "Buys and sells raw materials"},
+                {"farm", "Crops, food and drinks"},
+                {"bank", "Deposits, withdrawals and receipts"},
+                {"warehouse", "Vaults that hold market stock"},
+                {"dock", "Where shipments leave for the Mainland"}};
+        for (String[] k : kinds) {
+            if (!Government.can(server, p.getUUID(), Buildings.perm(k[0]))) continue;
+            String pretty = Buildings.pretty(k[0]);
+            b.add(Row.link(icon(k[0]), pretty, k[1], GREY, Row.confirm("Make This Plot a " + pretty + "?",
+                    "The government land you're standing on, and every government chunk joined to it, becomes a " + pretty + ". You can name it and link storage next.",
+                    "Make It a " + pretty, "gov building new " + k[0])));
+        }
         return b;
     }
 
     static List<Row> manager(ServerPlayer p, String id) {
-        PPData d = PPData.get(p.getServer());
+        var server = p.getServer();
+        PPData d = PPData.get(server);
+        CompoundTag bl = Buildings.get(server, id);
         List<Row> b = new ArrayList<>();
-        b.add(Row.back("Harbor Market", "b:" + id));
+        b.add(Row.back(bl == null ? "Government" : Buildings.name(bl), bl == null ? "" : "b:" + id));
+        if (bl == null) return b;
+        String name = Buildings.name(bl);
         b.add(Row.heading("Choose a Manager", "", WHITE));
         b.add(Row.note("Only hired employees can manage a building."));
-        List<String> names = new ArrayList<>(d.employees.keySet().stream().map(u -> d.player(u).lastName).toList());
-        if (PREVIEW && names.isEmpty()) names.addAll(List.of("Steve_88", "Alex", "RiverRat"));
-        for (String n : names)
-            b.add(Row.link("minecraft:player_head", n, n.equals("Steve_88") ? "Manager now" : "", n.equals("Steve_88") ? GREEN : GREY,
-                    Row.confirm("Make " + n + " the Manager?", n + " can link chests, see stock, alerts and the log for Harbor Market. They can't take money or goods.", "Make " + n + " Manager", "gov building " + id + " manager " + n)));
+        UUID cur = Buildings.manager(bl);
+        if (d.employees.isEmpty()) b.add(Row.note("Nobody is hired yet."));
+        for (UUID u : d.employees.keySet()) {
+            String n = d.player(u).lastName;
+            boolean now = u.equals(cur);
+            b.add(Row.link("minecraft:player_head", n, now ? "Manager now" : "", now ? GREEN : GREY,
+                    now ? "" : Row.confirm("Make " + n + " the Manager?", n + " can link storage and see stock, alerts and the log for " + name + ". They can't take money or goods.", "Make " + n + " Manager", "gov building " + id + " manager " + n)));
+        }
+        if (cur != null) b.add(Row.button("No Manager", Row.confirm("Remove the Manager?", name + " will have no manager.", "Remove", "gov building " + id + " manager none")));
         return b;
     }
 

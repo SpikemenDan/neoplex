@@ -36,7 +36,7 @@ public final class Shipping {
         return d.extra.getCompound("shipping");
     }
 
-    private static CompoundTag sub(MinecraftServer server, String key) {
+    static CompoundTag sub(MinecraftServer server, String key) {
         CompoundTag r = root(server);
         if (!r.contains(key)) r.put(key, new CompoundTag());
         return r.getCompound(key);
@@ -224,6 +224,8 @@ public final class Shipping {
         Warehouse.log(server, "[shipping] " + by + " gave " + ownerName + " a dock at " + port + " (" + pos.toShortString() + ")");
         return ownerName + " now has a dock at " + port + ". Goods on today's shipment unloaded there ship to " + Config.MAINLAND_NAME.get() + ".";
     }
+
+    public static CompoundTag docks(MinecraftServer server) { return sub(server, "docks"); }
 
     public static String removeDock(MinecraftServer server, ServerLevel level, BlockPos pos, String by) {
         CompoundTag docks = sub(server, "docks");

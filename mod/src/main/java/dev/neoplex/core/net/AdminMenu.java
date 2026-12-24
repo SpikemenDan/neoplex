@@ -15,6 +15,7 @@ import static dev.neoplex.core.net.MenuPayload.Row;
 final class AdminMenu {
     /** setting, friendly name, unit, icon, what it does */
     static final String[][] COMMON = {
+            {"deathCountsContainers", "Count What's Inside Bags", "", "minecraft:shulker_box", "Whether the death cost also counts what's inside backpacks, shulker boxes, sacks and bundles. Off, they count only as the empty item."},
             {"deathCarriedPercent", "Death Cost", "% of what you carry", "minecraft:bone", "What a Settler pays when they die, as a share of everything they carry. The bank pays first, and the rest becomes debt."},
             {"protectionDailyFee", "Insurance per Day", " Plex", "minecraft:totem_of_undying", "What insurance costs a Settler for each day they play."},
             {"protectionJoinDays", "Insurance Join Fee", " days of fees", "minecraft:totem_of_undying", "Becoming a Settler costs this many days of insurance up front."},
@@ -35,9 +36,6 @@ final class AdminMenu {
         List<Row> a = new ArrayList<>();
         a.add(Row.heading("Admin", "Only operators see this", GREY));
         a.add(Row.section("Common Settings"));
-        if (GovMenu.PREVIEW)
-            a.add(Row.link("minecraft:shulker_box", "Count What's Inside Bags", "On", GREEN, Row.confirm("Stop Counting What's Inside Bags?",
-                    "Backpacks, shulker boxes, sacks and bundles would count only as the empty item toward the death cost.", "Turn It Off", "ppadmin config set deathCountsContainers false")));
         var all = ConfigCommands.all();
         for (String[] c : COMMON) {
             var cv = all.get(c[0]);
