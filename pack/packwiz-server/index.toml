@@ -334,7 +334,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "9f86f004a404f580c35ec641e1c52035e210ddf9fe52756416216b83f23cb373"
+hash = "2e30b78afce6a71977ded1db764f9237edf3f85a9bdf3b344db7f90b6356476a"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -482,11 +482,6 @@ metafile = true
 [[files]]
 file = "mods/create-dupe-fix-1-21-1-1-2.pw.toml"
 hash = "bb0b86f249657beb41c084249f4d337601c79827abd2d958eaf65afd69ef221b"
-metafile = true
-
-[[files]]
-file = "mods/create-flight-control-neoforge-0-9-1.pw.toml"
-hash = "06ab11400fad384455496746b903959ae63ec6e3d2ffa79ef53bc41910a27d2d"
 metafile = true
 
 [[files]]

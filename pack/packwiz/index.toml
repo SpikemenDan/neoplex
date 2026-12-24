@@ -462,11 +462,6 @@ hash = "e93b10912e9ffa0af413e29b6f0d1841c24cceed63fd5f0b687aba76ebd1d83b"
 metafile = true
 
 [[files]]
-file = "mods/create-flight-control-neoforge-0-9-1.pw.toml"
-hash = "88135c766693de1537bede31adfd2fe9f09a95542f5cd2b8acd0e54a43a4ac89"
-metafile = true
-
-[[files]]
 file = "mods/create-gunsmithing-1-21-1-1-4-9.pw.toml"
 hash = "946ad51b8a059c385ae76e86bab0741d4b72e14d707ba10300ee1048353ce1a9"
 metafile = true
