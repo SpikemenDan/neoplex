@@ -423,7 +423,7 @@
 		#Can lead to some small delays in path finding.
 		#	(takes effect after restart)
 		#	default: true
-		UseAsyncPathfinding = true
+		UseAsyncPathfinding = false
 		#How much threads to use for pathfinding.
 		#Needs to be calibrated manually.
 		#Usually good value is n/4, where n is amount of logical cores (threads) you have on CPU.
