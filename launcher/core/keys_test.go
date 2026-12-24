@@ -6,22 +6,29 @@ import (
 	"testing"
 )
 
-func TestFreeEditorKeys(t *testing.T) {
-	const all, none = "key_key.ftbquests.gui_editor.select_all:", "key_key.ftbquests.gui_editor.select_none:"
-	off := all + noKey + "\n" + none + noKey + "\n"
+func TestBetterKeys(t *testing.T) {
+	const (
+		all, none, zoom = "key_key.ftbquests.gui_editor.select_all:", "key_key.ftbquests.gui_editor.select_none:", "key_key.wi_zoom.zoom:"
+		head            = "version:3955\n"
+		off             = all + "key.keyboard.unknown\n" + none + "key.keyboard.unknown\n"
+		good            = off + zoom + "key.keyboard.c\n"
+		own             = head + all + "key.keyboard.apostrophe\n" + none + "key.keyboard.d:ALT\n" + zoom + "key.keyboard.z\n"
+	)
 	for _, c := range []struct{ name, in, want string }{
-		{"defaults", "fov:0.5\n" + all + "key.keyboard.a:CONTROL\n" + none + "key.keyboard.d:CONTROL\nkey_key.left:key.keyboard.a\n",
-			"fov:0.5\n" + off + "key_key.left:key.keyboard.a\n"},
-		{"without the modifier", all + "key.keyboard.a\n" + none + "key.keyboard.d\n", off},
-		{"missing", "fov:0.5\n", "fov:0.5\n" + off},
-		{"missing, no last line end", "fov:0.5", "fov:0.5\n" + all + noKey + "\n" + none + noKey},
-		{"windows", "fov:0.5\r\n" + all + "key.keyboard.a:CONTROL\r\n" + none + noKey + "\r\n",
-			"fov:0.5\r\n" + all + noKey + "\r\n" + none + noKey + "\r\n"},
-		{"already off", off, off},
-		{"the player's own", all + "key.keyboard.apostrophe\n" + none + "key.keyboard.d:ALT\n", all + "key.keyboard.apostrophe\n" + none + "key.keyboard.d:ALT\n"},
-		{"empty", "", off},
+		{"defaults", head + "fov:0.5\n" + all + "key.keyboard.a:CONTROL\n" + none + "key.keyboard.d:CONTROL\n" + zoom + "key.keyboard.v\nkey_key.left:key.keyboard.a\nkey_key.push_to_talk:key.keyboard.v\n",
+			head + "fov:0.5\n" + good + "key_key.left:key.keyboard.a\nkey_key.push_to_talk:key.keyboard.v\n"},
+		{"without the modifier", head + all + "key.keyboard.a\n" + none + "key.keyboard.d\n" + zoom + "key.keyboard.c\n", head + good},
+		{"missing", head + "fov:0.5\n", head + "fov:0.5\n" + good},
+		{"missing, no last line end", head + "fov:0.5", head + "fov:0.5\n" + off + zoom + "key.keyboard.c"},
+		{"windows", "version:3955\r\n" + all + "key.keyboard.a:CONTROL\r\n" + none + "key.keyboard.unknown\r\n" + zoom + "key.keyboard.v\r\n",
+			"version:3955\r\n" + all + "key.keyboard.unknown\r\n" + none + "key.keyboard.unknown\r\n" + zoom + "key.keyboard.c\r\n"},
+		{"never started: the pack's old file", zoom + "key.keyboard.c\n", head + zoom + "key.keyboard.c\n" + off},
+		{"another version", "version:4000\n" + good, "version:4000\n" + good},
+		{"nothing to do", head + good, head + good},
+		{"the player's own", own, own},
+		{"empty", "", head + good},
 	} {
-		got, changed := freeEditorKeys(c.in)
+		got, changed := betterKeys(c.in)
 		if got != c.want {
 			t.Errorf("%s:\n%q\nwant\n%q", c.name, got, c.want)
 		}
@@ -42,7 +49,7 @@ func TestFixKeysOnce(t *testing.T) {
 	if _, err := os.Stat(p); err == nil || a.Settings.KeysFixed {
 		t.Fatal("no options.txt yet, so there's nothing to do")
 	}
-	const defaults = "key_key.ftbquests.gui_editor.select_all:key.keyboard.a:CONTROL\nkey_key.ftbquests.gui_editor.select_none:key.keyboard.d:CONTROL\n"
+	const defaults = "version:3955\nkey_key.ftbquests.gui_editor.select_all:key.keyboard.a:CONTROL\nkey_key.ftbquests.gui_editor.select_none:key.keyboard.d:CONTROL\nkey_key.wi_zoom.zoom:key.keyboard.v\n"
 	write(defaults)
 	a.fixKeys()
 	fixed := read()
