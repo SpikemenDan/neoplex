@@ -1,11 +1,18 @@
-"""Draws icon.png and icon128.png. Run: python3 assets/icon.py (needs Pillow)."""
+"""Draws icon.png, icon128.png and server.png. Run: python3 assets/icon.py (needs Pillow)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = 1024
-im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-d = ImageDraw.Draw(im)
-d.rounded_rectangle([64, 64, S - 64, S - 64], 170, fill=(230, 159, 0))
-d.text((S // 2, S // 2), "N", font=ImageFont.truetype(f"{HERE}/Bungee-Regular.ttf", 700), fill="white", anchor="mm")
-for name, n in (("icon", 512), ("icon128", 128)):
+
+
+def draw(back, letter):
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([64, 64, S - 64, S - 64], 170, fill=back)
+    d.text((S // 2, S // 2), "N", font=ImageFont.truetype(f"{HERE}/../look/assets/Bungee-Regular.ttf", 700), fill=letter, anchor="mm")
+    return im
+
+
+player, host = draw((230, 159, 0), "white"), draw((35, 28, 23), (255, 133, 89))
+for im, name, n in ((player, "icon", 512), (player, "icon128", 128), (host, "server", 512)):
     im.resize((n, n), Image.LANCZOS).save(f"{HERE}/{name}.png")

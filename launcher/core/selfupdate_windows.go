@@ -7,8 +7,8 @@ import (
 )
 
 const (
-	updateFile = "Neoplex-Launcher.exe"
-	oldSuffix  = ".old"
+	updateSuffix = ".exe"
+	oldSuffix    = ".old"
 )
 
 // replaceSelf swaps the .exe. Windows doesn't let a running .exe be deleted,
@@ -24,7 +24,7 @@ func replaceSelf(self string, fetch func(dest string) error) error {
 		return err
 	}
 	releaseInstance()
-	if err := exec.Command(self, UpdatedArg).Start(); err != nil {
+	if err := exec.Command(self, relaunchArgs()...).Start(); err != nil {
 		_ = os.Rename(self, fresh)
 		_ = os.Rename(old, self)
 		return err

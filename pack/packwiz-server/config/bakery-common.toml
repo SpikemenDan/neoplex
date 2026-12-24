@@ -1,0 +1,3 @@
+[Effects."Completionist Banner Effect"]
+	#The trophy banner is only for show, so it does not decide fights
+	bannerGiveEffect = false

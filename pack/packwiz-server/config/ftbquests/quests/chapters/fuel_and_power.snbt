@@ -1,0 +1,113 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fuel_and_power"
+	group: "3EDFD0F0BE2AB36C"
+	icon: {
+		count: 1
+		id: "createdieselgenerators:diesel_engine"
+	}
+	id: "1B7171DF5FC6DFE9"
+	order_index: 12
+	quest_links: []
+	quests: [
+		{
+			id: "19B8791AE1558296"
+			rewards: [
+				{
+					id: "36083E9348EA289B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "3727BC395B362029"
+					item: {
+						count: 1
+						id: "createdieselgenerators:canister"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10180E4E704F178F"
+					item: {
+						count: 1
+						id: "createdieselgenerators:diesel_engine"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "3A4F969168D22091"
+			dependencies: [
+				"19B8791AE1558296"
+			]
+			rewards: [
+				{
+					id: "35A1DED38F36043A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "305033CAD31A2596"
+					count: 8
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1CAF8D495AE02D71"
+					item: {
+						count: 1
+						id: "createdieselgenerators:pumpjack_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "7A4B3A1541313B27"
+			dependencies: [
+				"3A4F969168D22091"
+			]
+			rewards: [
+				{
+					id: "3615777AC2B29E06"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1F400442D3A926AB"
+					count: 2
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "13F791253B4400F8"
+					item: {
+						count: 1
+						id: "createdieselgenerators:distillation_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}

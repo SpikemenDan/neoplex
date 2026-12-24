@@ -3,6 +3,7 @@
 package core
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -18,6 +19,9 @@ func minecraftDir(cfg string) string {
 	home, _ := os.UserHomeDir()
 	return filepath.Join(home, ".minecraft")
 }
+
+// longPath is only needed on Windows.
+func longPath(p string) string { return p }
 
 func hideWindow(*exec.Cmd) {}
 
@@ -82,7 +86,10 @@ func launcherRunning() bool {
 
 func totalMemoryMB() int {
 	if runtime.GOOS != "darwin" {
-		return 0
+		var kb int
+		b, _ := os.ReadFile("/proc/meminfo")
+		_, _ = fmt.Sscanf(string(b), "MemTotal: %d kB", &kb)
+		return kb >> 10
 	}
 	out, err := exec.Command("sysctl", "-n", "hw.memsize").Output()
 	if err != nil {

@@ -1,0 +1,8 @@
+name = "ftb-quests-neoforge-2101.1.28"
+filename = "ftb-quests-neoforge-2101.1.28.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/8520/42/ftb-quests-neoforge-2101.1.28.jar"
+hash-format = "sha1"
+hash = "42f4e712bacfda1ae058c936fb514a4b62e316cf"

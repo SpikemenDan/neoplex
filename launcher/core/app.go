@@ -45,6 +45,7 @@ type App struct {
 	Settings     Settings
 
 	launcherRunning func() bool
+	ownJava         bool // don't borrow the Minecraft Launcher's Java
 	logFile         *os.File
 }
 
@@ -66,11 +67,7 @@ func New(icon string) (*App, error) {
 	if err := os.MkdirAll(a.DataDir, 0o755); err != nil {
 		return nil, err
 	}
-	logPath := filepath.Join(a.DataDir, "launcher.log")
-	if i, err := os.Stat(logPath); err == nil && i.Size() > 2<<20 {
-		os.Remove(logPath)
-	}
-	a.logFile, _ = os.OpenFile(logPath, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+	a.openLog()
 	if b, err := os.ReadFile(a.settingsPath()); err == nil {
 		_ = json.Unmarshal(b, &a.Settings)
 	}
@@ -102,6 +99,13 @@ func (a *App) settingsPath() string { return filepath.Join(a.DataDir, "settings.
 func (a *App) statePath() string    { return filepath.Join(a.GameDir(), stateName) }
 func (a *App) markerPath() string   { return filepath.Join(a.DataDir, "neoforge.json") }
 func (a *App) cacheDir() string     { return filepath.Join(a.DataDir, "cache") }
+
+func (a *App) openLog() {
+	if i, err := os.Stat(a.LogPath()); err == nil && i.Size() > 2<<20 {
+		os.Remove(a.LogPath())
+	}
+	a.logFile, _ = os.OpenFile(a.LogPath(), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+}
 
 func (a *App) SaveSettings() error {
 	b, _ := json.MarshalIndent(a.Settings, "", "  ")

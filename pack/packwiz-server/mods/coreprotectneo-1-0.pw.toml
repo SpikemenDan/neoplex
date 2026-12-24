@@ -1,0 +1,8 @@
+name = "coreprotectneo-1.0"
+filename = "coreprotectneo-1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/J80MzpEK/versions/aypCA1Xn/coreprotectneo-1.0.jar"
+hash-format = "sha1"
+hash = "781f0f5c9f2417af698850a9267faba3c5ba8ec1"

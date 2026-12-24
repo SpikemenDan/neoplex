@@ -1,0 +1,8 @@
+name = "create_dupe_fix-1.21.1-1.2"
+filename = "create_dupe_fix-1.21.1-1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/JJRflpvX/versions/P4L6py91/create_dupe_fix-1.21.1-1.2.jar"
+hash-format = "sha1"
+hash = "492b60e03f182faad3f0f19987d7593781c1dfe4"

@@ -1,0 +1,694 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_art_and_film_tool"
+	group: "3D7C4319E397A9A5"
+	icon: {
+		count: 1
+		id: "xercapaint:item_palette"
+	}
+	id: "1F6C2CDAC74A90F7"
+	order_index: 61
+	quest_links: []
+	quests: [
+		{
+			id: "7DBA4AB251ACD8A1"
+			rewards: [
+				{
+					id: "341BD5E7E289536D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1CD68163BF2F52D9"
+					item: {
+						count: 1
+						id: "xercapaint:item_palette"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "71CDF026BA372B27"
+			rewards: [
+				{
+					id: "198FAAA514591382"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1D0DC2AE1B79EB35"
+					item: {
+						count: 1
+						id: "xercapaint:item_easel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "72F6B90004DD219E"
+			rewards: [
+				{
+					id: "3F0E18BFDB2729B7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1760D4C8C01FA763"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "176504EFA6B7454F"
+			rewards: [
+				{
+					id: "77448F91F193847A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "35EB3450586AA2D4"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_large"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "78A2B8279AC47925"
+			rewards: [
+				{
+					id: "314DA5BC6AE43970"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "11632644072CD502"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_long"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "77A04815978FEF86"
+			rewards: [
+				{
+					id: "51E0B4E7DA320F85"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F22CF9E945D9817"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_tall"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "50DE714B98AA644E"
+			rewards: [
+				{
+					id: "1730DEBF688A5579"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B4FD627494BB279"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_3x3"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "73DE93342EA183EF"
+			rewards: [
+				{
+					id: "1240091226F716CC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3A248C742609AA6E"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_4x4"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "31164573CA48ECD2"
+			rewards: [
+				{
+					id: "3251E129429696FC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7B8C63ED1FBD988F"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_glass"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "7AC453FDB6FB14CE"
+			rewards: [
+				{
+					id: "150B46E8B7C7FDDE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5C25BA5B471CF166"
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas_glass_large"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "33003BDD027E314A"
+			rewards: [
+				{
+					id: "51AF7349B7BDE7AA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7909A61ADB0C7528"
+					item: {
+						count: 1
+						id: "immersive_paintings:painting"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "3AF6AE042EB9C17C"
+			rewards: [
+				{
+					id: "3E222250E2BCFB22"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "59516231475A7E63"
+					item: {
+						count: 1
+						id: "immersive_paintings:glow_painting"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "353FAEDF4B2A3AA1"
+			rewards: [
+				{
+					id: "1D4DBC0C883935F7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3639E77746D92258"
+					item: {
+						count: 1
+						id: "immersive_paintings:graffiti"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "7A3DC43FD89BCEA8"
+			rewards: [
+				{
+					id: "7A5FDC2E83A05E6F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "179978B8C9A26D0F"
+					item: {
+						count: 1
+						id: "immersive_paintings:glow_graffiti"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "70325AD37AD2C5E1"
+			rewards: [
+				{
+					id: "59BF3444D985FF9E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D71D875D6CBC9EC"
+					item: {
+						count: 1
+						id: "etched:music_label"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "7624CDBAF9267D14"
+			rewards: [
+				{
+					id: "141D901D399CC6BD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "175EAFAD3DDD0C57"
+					item: {
+						count: 1
+						id: "etched:blank_music_disc"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "3A2242164AD69CE1"
+			rewards: [
+				{
+					id: "7BB7BDE31262767D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1072648952086FB2"
+					item: {
+						count: 1
+						id: "etched:jukebox_minecart"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "3A9C5DD94EB0F5E0"
+			rewards: [
+				{
+					id: "3341CE2FD885D4A2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "592390902051EDA1"
+					item: {
+						count: 1
+						id: "etched:boombox"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "143CC69609BAF1B7"
+			rewards: [
+				{
+					id: "525C0B0666CC1501"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F42E17F160CF5B4"
+					item: {
+						count: 1
+						id: "etched:album_cover"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "7EF2F3D1D8E90071"
+			rewards: [
+				{
+					id: "194F4DBAF37A1EDB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1C706B49E7B10D09"
+					item: {
+						count: 1
+						id: "etched:etching_table"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "31DA3654CD69D2CD"
+			rewards: [
+				{
+					id: "5B036D9FE75B608A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7393524C96255962"
+					item: {
+						count: 1
+						id: "etched:album_jukebox"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "7131C2F885CD3DED"
+			rewards: [
+				{
+					id: "1885B8A52654BC55"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "317BB203AF0D3D42"
+					item: {
+						count: 1
+						id: "etched:radio"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "522A9BF82D38C56C"
+			rewards: [
+				{
+					id: "19B7EAFC684D74EE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7055E5DE9E8D265C"
+					item: {
+						count: 1
+						id: "vista:television"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "561C7B80F7963812"
+			rewards: [
+				{
+					id: "510FD89E90C3DB88"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "35A45656575BC47F"
+					item: {
+						count: 1
+						id: "vista:viewfinder"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "713107CFB305E5AB"
+			rewards: [
+				{
+					id: "326C17DB844A0923"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1ABB9E73DE83CA28"
+					item: {
+						count: 1
+						id: "vista:projector"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "1409CA9C01076100"
+			rewards: [
+				{
+					id: "5DECD5F1B576A707"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3FA8AC266FC6497D"
+					item: {
+						count: 1
+						id: "vista:mirror"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "73066BF10DF77929"
+			rewards: [
+				{
+					id: "335E33EEC006D8FB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "39A6A5D48295A6A3"
+					item: {
+						count: 1
+						id: "vista:hollow_cassette"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "3F8BB8D63E3C51B8"
+			rewards: [
+				{
+					id: "39289D6AC25306D6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "77A9388A4D74A9B1"
+					item: {
+						count: 1
+						id: "vista:picture_tape"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"7DBA4AB251ACD8A1"
+				"71CDF026BA372B27"
+				"72F6B90004DD219E"
+				"176504EFA6B7454F"
+				"78A2B8279AC47925"
+				"77A04815978FEF86"
+				"50DE714B98AA644E"
+				"73DE93342EA183EF"
+				"31164573CA48ECD2"
+				"7AC453FDB6FB14CE"
+				"33003BDD027E314A"
+				"3AF6AE042EB9C17C"
+				"353FAEDF4B2A3AA1"
+				"7A3DC43FD89BCEA8"
+				"70325AD37AD2C5E1"
+				"7624CDBAF9267D14"
+				"3A2242164AD69CE1"
+				"3A9C5DD94EB0F5E0"
+				"143CC69609BAF1B7"
+				"7EF2F3D1D8E90071"
+				"31DA3654CD69D2CD"
+				"7131C2F885CD3DED"
+				"522A9BF82D38C56C"
+				"561C7B80F7963812"
+				"713107CFB305E5AB"
+				"1409CA9C01076100"
+				"73066BF10DF77929"
+				"3F8BB8D63E3C51B8"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:jukebox"
+			}
+			id: "3F13C8AA52E2C783"
+			rewards: [
+				{
+					id: "70F5518C55F72F4D"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7D12B345089163E0"
+					item: {
+						count: 1
+						id: "minecraft:jukebox"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "58F3B497E741CDDC"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

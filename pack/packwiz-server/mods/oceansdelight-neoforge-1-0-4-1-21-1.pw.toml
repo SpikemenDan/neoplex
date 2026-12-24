@@ -1,0 +1,8 @@
+name = "oceansdelight-neoforge-1.0.4-1.21.1"
+filename = "oceansdelight-neoforge-1.0.4-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/DGiq4ZSW/versions/ja5Qg1xw/oceansdelight-neoforge-1.0.4-1.21.1.jar"
+hash-format = "sha1"
+hash = "2246edd8fc1bbf60422f5099854c1de0b2a439c9"

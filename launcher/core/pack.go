@@ -34,6 +34,7 @@ type PackFile struct {
 	URL         string
 	Format, Sum string
 	Preserve    bool   // only written if missing; the player's copy wins
+	Config      bool   // the server changes these itself, so only a new version from the pack replaces them
 	Optional    string // ID of the optional mod it belongs to, "" for always
 }
 
@@ -284,6 +285,13 @@ type stateFile struct {
 	Size     int64  `json:"size"`
 	MTime    int64  `json:"mtime"`
 	Preserve bool   `json:"preserve,omitempty"`
+	Config   bool   `json:"config,omitempty"`
+}
+
+// changed reports whether a file is no longer the one we wrote.
+func changed(path string, old stateFile) bool {
+	info, err := os.Stat(path)
+	return err == nil && (info.Size() != old.Size || info.ModTime().UnixNano() != old.MTime)
 }
 
 func loadState(p string) state {
@@ -331,6 +339,9 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 				continue
 			}
 			old, known := st.Files[f.Path]
+			if f.Config && known && strings.EqualFold(old.Sum, f.Sum) {
+				continue
+			}
 			same := known && strings.EqualFold(old.Sum, f.Sum) && old.Size == info.Size() && old.MTime == info.ModTime().UnixNano()
 			if same && !verify {
 				continue
@@ -347,13 +358,23 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 	if err := os.MkdirAll(tmpDir, 0o755); err != nil {
 		return res, err
 	}
+	// Files that are the same are downloaded once, because Windows doesn't let
+	// two downloads write to one place.
+	var fetch []PackFile
+	sums := map[string]bool{}
+	for _, f := range todo {
+		if sum := strings.ToLower(f.Sum); !sums[sum] {
+			sums[sum] = true
+			fetch = append(fetch, f)
+		}
+	}
 	var bytes, count atomic.Int64
 	show := func() {
-		report(Progress{Step: fmt.Sprintf("Downloading mods: %d of %d (%d MB)", count.Load(), len(todo), bytes.Load()>>20),
-			Done: count.Load(), Total: int64(len(todo))})
+		report(Progress{Step: fmt.Sprintf("Downloading files: %d of %d (%d MB)", count.Load(), len(sums), bytes.Load()>>20),
+			Done: count.Load(), Total: int64(len(sums))})
 	}
 	var lastShow atomic.Int64
-	err := parallel(ctx, 6, todo, func(ctx context.Context, f PackFile) error {
+	err := parallel(ctx, 6, fetch, func(ctx context.Context, f PackFile) error {
 		tmp := filepath.Join(tmpDir, strings.ToLower(f.Sum))
 		if sum, err := hashFile(f.Format, tmp); err != nil || !strings.EqualFold(sum, f.Sum) {
 			err := download(ctx, f.URL, tmp, f.Format, f.Sum, func(n int64) {
@@ -383,7 +404,7 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 		if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 			return res, err
 		}
-		if _, ours := st.Files[f.Path]; !ours {
+		if old, ours := st.Files[f.Path]; !ours || f.Config && changed(dest, old) {
 			if _, err := os.Lstat(dest); err == nil {
 				if err := setAside(dest); err != nil {
 					return res, inUse(err)
@@ -410,7 +431,11 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 			if err != nil {
 				return res, err
 			}
-			if err := os.Remove(dest); err != nil && !os.IsNotExist(err) {
+			remove := os.Remove
+			if old.Config && changed(dest, old) {
+				remove = setAside
+			}
+			if err := remove(dest); err != nil && !os.IsNotExist(err) {
 				_ = st.save(statePath)
 				return res, inUse(err)
 			}
@@ -427,7 +452,7 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 }
 
 func record(f PackFile, info fs.FileInfo) stateFile {
-	return stateFile{Sum: f.Sum, Size: info.Size(), MTime: info.ModTime().UnixNano(), Preserve: f.Preserve}
+	return stateFile{Sum: f.Sum, Size: info.Size(), MTime: info.ModTime().UnixNano(), Preserve: f.Preserve, Config: f.Config}
 }
 
 func inUse(err error) error {

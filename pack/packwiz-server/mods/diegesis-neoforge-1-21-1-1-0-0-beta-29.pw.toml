@@ -1,0 +1,8 @@
+name = "diegesis-neoforge-1.21.1-1.0.0-beta.29"
+filename = "diegesis-neoforge-1.21.1-1.0.0-beta.29.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pyljrXOa/versions/MX6pBsj9/diegesis-neoforge-1.21.1-1.0.0-beta.29.jar"
+hash-format = "sha1"
+hash = "c90710cc7ca968c70b3f00a714a1e0e9a778a760"

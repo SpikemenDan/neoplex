@@ -1,0 +1,8 @@
+name = "ChunkyBorder-1.2.18"
+filename = "ChunkyBorder-1.2.18.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/s86X568j/versions/Pj0tqKnE/ChunkyBorder-1.2.18.jar"
+hash-format = "sha1"
+hash = "b1c53d6e13100658d4dc2b2e33a650162748c4ea"
