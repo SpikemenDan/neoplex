@@ -788,7 +788,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   { cmd('ppadmin config set vintageCheese minecraft:pumpkin_pie'); cmd('ppadmin config set vintageDays 1');
     cmd('ppadmin config set vintageCheeseEffects minecraft:pumpkin_pie=minecraft:speed'); await sleep(2500);
     cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:pumpkin_pie 2'); await sleep(6500);
-    cmd('time add 72000'); await sleep(6500);
+    B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
+    cmd('execute as Bob run ppadmin vintage age 3'); await sleep(6500);
     const openFarm = () => new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
     let fw = await openFarm(); let sold = null, bought = null, resold = null;
     if (fw) {
@@ -808,7 +809,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       B.closeWindow(fw); await sleep(500);
     }
     check('the market sells aged goods fresh, with the aged-goods surcharge', bought && /Bought 1 Pumpkin Pie for \d+.*aged-goods surcharge/.test(bought), bought);
-    cmd('time add 240000'); await sleep(6500);
+    B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300); cmd('execute as Bob run ppadmin vintage age 10'); await sleep(6500);
     fw = await openFarm();
     if (fw) {
       B.chatLog.length = 0;
@@ -822,7 +823,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     fw = await openFarm(); let q = null;
     if (fw) { B.chatLog.length = 0; await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1); q = await said(B, /Sold|doesn't|can't|only buys/); B.closeWindow(fw); await sleep(500); }
     check("drinks stamped with a brewing quality still sell", q && /Sold 2 Bread for \d+/.test(q), q);
-    cmd('clear Bob'); cmd('give Bob minecraft:pumpkin_pie[custom_data={neoplexVintage:0L}] 1'); cmd('effect give Bob minecraft:hunger 4 255'); await sleep(4500);
+    cmd('clear Bob'); cmd('give Bob minecraft:pumpkin_pie[custom_data={neoplexVintage:-30L}] 1'); cmd('effect give Bob minecraft:hunger 4 255'); await sleep(4500);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
     await B.consume().catch(() => {}); await sleep(1000);
     let e0 = log.length; cmd('data get entity Bob active_effects'); await sleep(800);

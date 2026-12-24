@@ -92,4 +92,21 @@ class StockMathTest {
         assertEquals(0.525, v.get("m:minced_beef"), 1e-9);
         assertEquals(1.0, v.get("m:beef"), 1e-9);
     }
+
+    @Test
+    void agingBoughtGoodsAndSellingOneByOneNeverPays() {
+        for (double base : new double[]{0.4, 1.0, 1.1, 2.625, 7.3, 40}) {
+            double t = StockMath.target(base, 4096 * 0.05, 1, 16384);
+            for (long stock : new long[]{0, (long) t, (long) (3 * t), (long) (20 * t), 5000}) {
+                long cost = StockMath.charge(StockMath.buyValue(base, t, 2, stock, 64) * 1.6);
+                long s = stock - Math.min(stock, 64), got = 0;
+                for (int i = 0; i < 64; i++) {
+                    long p = StockMath.payout(StockMath.sellValue(base, t, 2, s, 1));
+                    got += p + StockMath.agedBonus(p, 0.5);
+                    s++;
+                }
+                if (stock >= 64) assertTrue(got <= cost, "base " + base + " stock " + stock + ": paid " + cost + ", got " + got);
+            }
+        }
+    }
 }

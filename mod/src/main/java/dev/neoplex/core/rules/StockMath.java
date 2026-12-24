@@ -45,5 +45,8 @@ public final class StockMath {
     /** Spurs charged to a buyer: rounded up. */
     public static long charge(double exact) { return (long) Math.ceil(exact - 1e-9); }
 
+    /** An age bonus on a sale, rounded down, so selling one at a time never earns more than selling a stack. */
+    public static long agedBonus(long payout, double bonus) { return (long) Math.floor(payout * bonus + 1e-9); }
+
     private StockMath() {}
 }

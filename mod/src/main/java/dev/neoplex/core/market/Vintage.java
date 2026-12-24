@@ -52,10 +52,20 @@ public final class Vintage {
 
     // ---- How old ----
 
-    private static long period(Level level) {
+    public static final long NONE = Long.MIN_VALUE;
+
+    /** Days since the world began, on the clock that doesn't jump when players sleep (the one Vinery uses). */
+    private static long today(Level level) {
         Level l = level.getServer() != null ? level.getServer().overworld() : level;
-        return l.getDayTime() / 24000L / Math.max(1, Config.VINTAGE_DAYS.get());
+        return Math.floorDiv(l.getGameTime(), 24000L);
     }
+
+    private static int days() { return Math.max(1, Config.VINTAGE_DAYS.get()); }
+
+    /** The day a cheese made now is stamped with: the first day of this Vintage, so cheese from the same Vintage stacks. */
+    private static long stampDay(Level level) { return Math.floorDiv(today(level), days()) * days(); }
+
+    private static int age(long made, Level level) { return (int) Math.max(0, Math.floorDiv(today(level) - made, days())); }
 
     /** This stack's Vintage (0 when fresh or when it doesn't age). */
     public static int of(ItemStack s, Level level) {
@@ -64,7 +74,7 @@ public final class Vintage {
         if (cheese(id)) {
             CompoundTag t = tag(s);
             if (t == null || !t.contains(KEY)) return 0;
-            return (int) Math.max(0, period(level) - t.getLong(KEY));
+            return age(t.getLong(KEY), level);
         }
         if (!wine(s)) return 0;
         Integer days = (Integer) call("getWineAgeDays", new Class<?>[]{ItemStack.class, Level.class}, s, level);
@@ -92,7 +102,7 @@ public final class Vintage {
         CompoundTag t = new CompoundTag();
         t.putLong(KEY, made);
         s.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
-        int v = (int) Math.max(0, period(level) - made);
+        int v = age(made, level);
         s.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("Vintage " + v)
                 .withStyle(st -> st.withItalic(false).withColor(ChatFormatting.GOLD)))));
     }
@@ -102,17 +112,17 @@ public final class Vintage {
         if (s.isEmpty() || !cheese(PriceBook.id(s))) return;
         CompoundTag t = tag(s);
         if (t != null && !t.contains(KEY)) return; // someone else's data: leave it alone
-        long made = t == null ? period(level) : t.getLong(KEY);
-        String want = "Vintage " + Math.max(0, period(level) - made);
+        long made = t == null ? stampDay(level) : t.getLong(KEY);
+        String want = "Vintage " + age(made, level);
         ItemLore lore = s.get(DataComponents.LORE);
         if (t != null && lore != null && lore.lines().size() == 1 && lore.lines().get(0).getString().equals(want)) return;
         write(s, made, level);
     }
 
-    /** The stamp period of a stack, or -1. */
+    /** The day a stack's cheese was stamped with, or NONE. */
     public static long made(ItemStack s) {
         CompoundTag t = tag(s);
-        return t != null && t.contains(KEY) ? t.getLong(KEY) : -1;
+        return t != null && t.contains(KEY) ? t.getLong(KEY) : NONE;
     }
 
     public static void stamp(ItemStack s, long made, Level level) {
@@ -139,7 +149,7 @@ public final class Vintage {
     /** Goods the market sells come out fresh, so nobody buys old stock cheap and sells it straight back. */
     public static void fresh(ItemStack s, Level level) {
         if (s.isEmpty()) return;
-        if (cheese(PriceBook.id(s))) { write(s, period(level), level); return; }
+        if (cheese(PriceBook.id(s))) { write(s, stampDay(level), level); return; }
         DataComponentType<?> wy = wineYear();
         if (wy != null && s.has(wy)) call("setWineYear", new Class<?>[]{ItemStack.class, Level.class}, s, level);
     }
@@ -148,10 +158,10 @@ public final class Vintage {
 
     public static void placed(ServerPlayer p, BlockPos pos, String blockId) {
         if (!cheese(blockId)) return;
-        long made = -1;
+        long made = NONE;
         for (ItemStack h : List.of(p.getMainHandItem(), p.getOffhandItem()))
             if (PriceBook.id(h).equals(blockId)) { made = made(h); break; }
-        if (made < 0) made = period(p.level());
+        if (made == NONE) made = stampDay(p.level());
         var d = dev.neoplex.core.data.PPData.get(p.getServer());
         CompoundTag t = d.extra.getCompound("cheesePlaced");
         t.putLong(Warehouse.key(p.level(), pos), made);
@@ -164,7 +174,7 @@ public final class Vintage {
         if (!(level instanceof ServerLevel sl)) return slice;
         CompoundTag t = dev.neoplex.core.data.PPData.get(sl.getServer()).extra.getCompound("cheesePlaced");
         String k = Warehouse.key(level, pos);
-        stamp(slice, t.contains(k) ? t.getLong(k) : period(level), level);
+        stamp(slice, t.contains(k) ? t.getLong(k) : stampDay(level), level);
         return slice;
     }
 
@@ -179,6 +189,45 @@ public final class Vintage {
         t.remove(k);
         d.extra.put("cheesePlaced", t);
         d.setDirty();
+    }
+
+    /** After a bite: a wheel that's gone leaves no record behind (eating the last slice removes the block without drops). */
+    public static void afterBite(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel sl) || cheese(BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString())) return;
+        var d = dev.neoplex.core.data.PPData.get(sl.getServer());
+        CompoundTag t = d.extra.getCompound("cheesePlaced");
+        if (t.contains(Warehouse.key(level, pos))) { t.remove(Warehouse.key(level, pos)); d.extra.put("cheesePlaced", t); d.setDirty(); }
+    }
+
+    // ---- Crafting: shift-click hands out copies, so the crafter's next tick stamps fresh slices with the wheel's day ----
+
+    private static final Map<java.util.UUID, Long> PENDING = new HashMap<>();
+
+    public static void crafted(ServerPlayer p, long made) { if (made != NONE) PENDING.put(p.getUUID(), made); }
+
+    public static void pending(ServerPlayer p) {
+        if (PENDING.isEmpty()) return;
+        Long made = PENDING.remove(p.getUUID());
+        if (made == null) return;
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (!s.isEmpty() && cheese(PriceBook.id(s)) && tag(s) == null) stamp(s, made, p.level());
+        }
+    }
+
+    /** Admin tool: makes the held cheese this many days older. */
+    public static boolean ageHeld(ServerPlayer p, int days) {
+        ItemStack s = p.getMainHandItem();
+        long made = made(s);
+        if (made == NONE) return false;
+        write(s, made - days, p.level());
+        return true;
+    }
+
+    /** What the age bonus adds to a sale. Rounded down, so selling one at a time never earns more than selling a stack. */
+    public static long bonusPay(long full, double bonus) {
+        return dev.neoplex.core.rules.StockMath.agedBonus(full, bonus);
     }
 
     // ---- Eating aged cheese ----

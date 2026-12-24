@@ -50,8 +50,9 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 * Each dish or drink has a smaller normal stock than a raw good (`dishStockShare` 0.05, so 1/20); crops keep the full amount. The treasury pays, players can buy food back at the shelf price plus 20%, and leftovers ship to the Mainland with everything else.
 * It also sells seeds, saplings, bone meal and fertilizer imported from the Mainland (`farmImports`), which never run out. They cost `importPriceMultiplier` (3) × base value, always more than the market would ever pay for them, and that money leaves the server.
 
-* **Vintage.** Wine (Vinery's year) and Meadow cheese gain a Vintage every `vintageDays` (12) Minecraft days. Cheese is stamped with the Vintage it was made in and shows a "Vintage N" line; slices keep the wheel's age, whether crafted or cut from a placed wheel. The farmer's market pays `vintageBonus` (10%) more per Vintage, at most `vintageMaxBonus` (50%), on that sale only: the item's price and stock ignore it, and Mainland shipping pays the normal price. Wines in `vintageNoBonus` get nothing.
+* **Vintage.** Wine (Vinery's year) and Meadow cheese gain a Vintage every `vintageDays` (12) Minecraft days, counted on the game clock (sleeping doesn't skip it). Cheese is stamped with the Vintage it was made in and shows a "Vintage N" line; slices keep the wheel's age, whether crafted or cut from a placed wheel. The farmer's market pays `vintageBonus` (10%) more per Vintage, at most `vintageMaxBonus` (50%), on that sale only: the item's price and stock ignore it, and Mainland shipping pays the normal price. Wines in `vintageNoBonus` get nothing.
 * Wine and cheese bought from the market come out fresh and cost `vintageBuySurcharge` (60%) extra, always kept above the biggest age bonus, so buying, aging and reselling never pays.
+* Admins can age held cheese for testing with `/ppadmin vintage age <days>`.
 * Eating an aged cheese slice gives a level I effect (`vintageCheeseEffects`) for `vintageEffectMinutes` (4) minutes per Vintage, at most `vintageEffectMaxMinutes` (20).
 
 ### Shipping to the Mainland

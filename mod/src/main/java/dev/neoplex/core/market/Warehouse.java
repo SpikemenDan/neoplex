@@ -346,7 +346,7 @@ public final class Warehouse {
         long treasury = Treasury.balance(server);
         int vintage = farm ? Vintage.of(stack, player.level()) : 0;
         double bonus = Vintage.bonus(vintage);
-        while (k > 0 && sellQuote(id, k) + Math.round(sellQuote(id, k) * bonus) > treasury) k--;
+        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k--;
         if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
 
         long full = sellQuote(id, k);
@@ -355,7 +355,7 @@ public final class Warehouse {
         int stored = k - left.getCount();
         if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
-        long pay = full + Math.round(full * bonus); // the age bonus is paid on this sale only: price and stock ignore it
+        long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it
         long credited = Treasury.payOut(server, Treasury.GOV_PURCHASE, player.getUUID(), pay);
         afterTrade(server, id, k, full);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);

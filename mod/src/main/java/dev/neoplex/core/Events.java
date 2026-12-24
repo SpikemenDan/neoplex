@@ -225,6 +225,7 @@ public final class Events {
             ZoneService.tick(p);
             dev.neoplex.core.land.LandNames.tick(p);
         }
+        dev.neoplex.core.market.Vintage.pending(p);
         if (p.tickCount % 100 == 0) dev.neoplex.core.market.Vintage.tickPlayer(p);
     }
 
@@ -239,10 +240,12 @@ public final class Events {
         if (e.getEntity().level().isClientSide()) return;
         net.minecraft.world.item.ItemStack out = e.getCrafting();
         if (!dev.neoplex.core.market.Vintage.cheese(dev.neoplex.core.market.PriceBook.id(out))) return;
-        long made = -1;
-        for (int i = 0; i < e.getInventory().getContainerSize() && made < 0; i++) made = dev.neoplex.core.market.Vintage.made(e.getInventory().getItem(i));
-        if (made >= 0) dev.neoplex.core.market.Vintage.stamp(out, made, e.getEntity().level()); // slices keep the wheel's age
-        else dev.neoplex.core.market.Vintage.touch(out, e.getEntity().level());
+        long made = dev.neoplex.core.market.Vintage.NONE;
+        for (int i = 0; i < e.getInventory().getContainerSize() && made == dev.neoplex.core.market.Vintage.NONE; i++) made = dev.neoplex.core.market.Vintage.made(e.getInventory().getItem(i));
+        if (made != dev.neoplex.core.market.Vintage.NONE) {
+            dev.neoplex.core.market.Vintage.stamp(out, made, e.getEntity().level()); // slices keep the wheel's age
+            if (e.getEntity() instanceof ServerPlayer sp) dev.neoplex.core.market.Vintage.crafted(sp, made);
+        } else dev.neoplex.core.market.Vintage.touch(out, e.getEntity().level());
     }
 
     @SubscribeEvent
