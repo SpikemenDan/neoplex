@@ -101,6 +101,8 @@ public final class Config {
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
     public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
+    public static final ModConfigSpec.BooleanValue QUEST_MONEY;
+    public static final ModConfigSpec.LongValue QUEST_MAX_REWARD;
 
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
@@ -417,6 +419,10 @@ public final class Config {
         TAX_MOBS = b.comment("Share of mob drops from kills on players' claims taken into the storehouse").defineInRange("mobDrops", 0.10, 0.0, 1.0);
         b.pop();
 
+        b.push("quests");
+        QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
+        QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
+        b.pop();
         b.push("trading");
         TRADE_MAX_DISTANCE = b.comment("Players must be within this many blocks, in the same dimension, to trade. 0 = anywhere.")
                 .defineInRange("maxDistance", 16, 0, 100_000);

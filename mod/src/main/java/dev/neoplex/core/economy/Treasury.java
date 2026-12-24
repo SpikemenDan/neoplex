@@ -36,6 +36,7 @@ public final class Treasury {
     public static final String TRADE = "trade";                 // player to player (not a treasury flow)
     public static final String HAULING = "hauling";             // new money: pay for delivering shipments to a trade port
     public static final String SHIPPING = "shipping";           // new money: the government's share of goods shipped to the Mainland
+    public static final String QUESTS = "quests";               // new money: the Mainland pays for finished quests
     public static final String DONATION = "donation";           // in: gifts to the government
     public static final String PROTECTION = "protection";       // removed: insurance (joining and daily fees)
     public static final String DEATH = "death";                 // removed: the recovery fee on a Settler's death
