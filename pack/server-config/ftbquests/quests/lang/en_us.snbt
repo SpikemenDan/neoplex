@@ -1431,7 +1431,7 @@
 	"quest.3D0DD6114B532651.quest_subtitle": "Hard"
 	"quest.3D1146B9F97D05A6.quest_subtitle": "Easy"
 	"quest.3D24CA268B83DAF0.quest_desc": [
-		"Quests are optional. They show you what each mod does and give you a few useful items. They never pay Plex."
+		"Quests are optional. They show you what each mod does and give you a few useful items. Each quest also pays Plex into your bank once, and harder quests pay more. A party is paid once, to whoever claims it. The money rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.3D24CA268B83DAF0.quest_subtitle": "Easy"
 	"quest.3D24CA268B83DAF0.title": "Welcome to Neoplex"

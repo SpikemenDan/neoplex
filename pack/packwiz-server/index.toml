@@ -342,7 +342,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "5a8b32cbb3ef63a444ef7c00436a4f616e6409586182bff0410d1853549c3292"
+hash = "c09ca7643f52a7d97d05028845fd57fe9b7b8253d7226bd1201a680d4026579a"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
