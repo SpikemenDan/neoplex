@@ -320,13 +320,24 @@ public final class AtmService {
 
     public static void forgetDrawer(String drawerKey) { SEEN.remove(drawerKey); }
 
-    /** After any player closes a container: drawers near them may have changed by hand. */
-    public static void noteDrawersNear(ServerPlayer p) {
+    /** After a player closes a container: if it was an ATM drawer, its new count is the one to compare against. */
+    public static void noteDrawersIn(ServerPlayer p, net.minecraft.world.inventory.AbstractContainerMenu menu) {
         PPData d = PPData.get(p.getServer());
         for (String k : d.atms.keySet()) {
             BlockPos pos = Warehouse.pos(k);
-            if (Warehouse.level(p.getServer(), k) == p.level() && pos.closerToCenterThan(p.position(), 9)) noteDrawer(p.getServer(), Warehouse.key(p.level(), pos.below()));
+            if (Warehouse.level(p.getServer(), k) != p.level() || !pos.closerToCenterThan(p.position(), 9)) continue;
+            if (shows(menu, p.level().getBlockEntity(pos.below()))) noteDrawer(p.getServer(), Warehouse.key(p.level(), pos.below()));
         }
+    }
+
+    /** Whether a menu shows this block's inventory (a double chest counts when it includes it). */
+    private static boolean shows(net.minecraft.world.inventory.AbstractContainerMenu menu, net.minecraft.world.level.block.entity.BlockEntity be) {
+        if (menu == null || !(be instanceof net.minecraft.world.Container c)) return false;
+        for (net.minecraft.world.inventory.Slot s : menu.slots) {
+            if (s.container == c) return true;
+            if (s.container instanceof net.minecraft.world.CompoundContainer cc && cc.contains(c)) return true;
+        }
+        return false;
     }
 
     /**
@@ -341,7 +352,7 @@ public final class AtmService {
             BlockPos atmPos = Warehouse.pos(e.getKey());
             if (level == null || !level.isLoaded(atmPos.below())) continue;
             String dk = Warehouse.key(level, atmPos.below());
-            if (browsing(level, atmPos)) continue; // a player has a container open nearby: closing it refreshes the count
+            if (browsing(level, atmPos)) continue; // a player has this drawer open: closing it refreshes the count
             boolean gone = drawer(server, dk) == null;
             long now = gone ? 0 : drawerValue(server, dk);
             Long before = SEEN.put(dk, now);
@@ -362,8 +373,9 @@ public final class AtmService {
     }
 
     private static boolean browsing(ServerLevel level, BlockPos pos) {
+        net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(pos.below());
         for (ServerPlayer p : level.players())
-            if (p.containerMenu != p.inventoryMenu && pos.closerToCenterThan(p.position(), 9)) return true;
+            if (p.containerMenu != p.inventoryMenu && pos.closerToCenterThan(p.position(), 9) && shows(p.containerMenu, be)) return true;
         return false;
     }
 

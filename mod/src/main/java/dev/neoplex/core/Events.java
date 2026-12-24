@@ -189,7 +189,7 @@ public final class Events {
 
     @SubscribeEvent
     public static void onContainerClose(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close e) {
-        if (e.getEntity() instanceof ServerPlayer p) { AtmService.robberyClosed(p); AtmService.noteDrawersNear(p); }
+        if (e.getEntity() instanceof ServerPlayer p) { AtmService.robberyClosed(p); AtmService.noteDrawersIn(p, e.getContainer()); }
     }
 
     @SubscribeEvent

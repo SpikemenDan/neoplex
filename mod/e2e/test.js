@@ -604,6 +604,12 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('tp Bob 320 -60 320'); cmd('item replace block 330 -61 330 container.0 with minecraft:emerald 12'); await sleep(6000); A.chatLog.length = 0;
   cmd('item replace block 330 -61 330 container.0 with minecraft:air'); await sleep(6500);
   check('coins leaving a drawer without anyone opening it sound the alarm', A.chatLog.some(x => /\[Alarm\] .* left the cash drawer of your ATM/.test(x)), A.chatLog.join(' | '));
+  // Another open container nearby doesn't hide it
+  cmd('setblock 332 -60 332 minecraft:chest'); cmd('item replace block 330 -61 330 container.0 with minecraft:emerald 12'); await sleep(6000);
+  const otherWin = await A.openContainer(A.blockAt(new VV(332, -60, 332))).catch(() => null); A.chatLog.length = 0;
+  cmd('item replace block 330 -61 330 container.0 with minecraft:air'); await sleep(6500);
+  check('an unrelated open chest nearby does not hide a drawer losing coins', A.chatLog.some(x => /\[Alarm\] .* left the cash drawer of your ATM/.test(x)), A.chatLog.join(' | '));
+  if (otherWin) A.closeWindow(otherWin);
   // Government bank vault behind the bank book
   cmd('tp Bob 320 -60 320'); cmd('setblock 323 -61 320 minecraft:chest'); await sleep(1500);
   cmd('item replace block 323 -61 320 container.0 with minecraft:emerald 10'); cmd('ppadmin bank vault main 323 -61 320'); await sleep(500);
