@@ -1,0 +1,431 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_nether_and_end_structure"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:nether_bricks"
+	}
+	id: "37622E3954D5883B"
+	order_index: 82
+	quest_links: []
+	quests: [
+		{
+			id: "37C083A3A496A684"
+			rewards: [
+				{
+					id: "795E89DA3FC8B8C6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "373E84C6BB11CAE6"
+					type: "structure"
+					structure: "betterfortresses:fortress"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "7FCA5F0B959055E6"
+			rewards: [
+				{
+					id: "5D5158D9BEEA5CC9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "557C9B1DDB9F58B0"
+					type: "structure"
+					structure: "minecraft:bastion_remnant"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "3CCFC2456E5C2D59"
+			rewards: [
+				{
+					id: "5D1A2BB1C3F0219E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "11123831559B3867"
+					type: "structure"
+					structure: "betterdungeons:small_nether_dungeon"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1D8D7ACD61D2998E"
+			rewards: [
+				{
+					id: "334CB1528FF4E6C9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5BD2F5692745213D"
+					type: "structure"
+					structure: "incendium:abandoned_tower"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "3A4DB3544699EB8E"
+			rewards: [
+				{
+					id: "16060C7C4CD1EF17"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "56E8ABEB6403822B"
+					type: "structure"
+					structure: "incendium:forbidden_castle"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "342A8569ED85230F"
+			rewards: [
+				{
+					id: "18E3A2CEAD73E527"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5187842448E90DDE"
+					type: "structure"
+					structure: "incendium:infernal_altar"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "717E70F7375FCEC6"
+			rewards: [
+				{
+					id: "1126D4DBEA2DCA1B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "727040C60196F050"
+					type: "structure"
+					structure: "incendium:nether_reactor"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "3F01B038D4B7DFF2"
+			rewards: [
+				{
+					id: "7F36D11929319BDC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "584CB022D3698F7B"
+					type: "structure"
+					structure: "incendium:piglin_village"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "7AB03F88E2FFE9BB"
+			rewards: [
+				{
+					id: "5F0E3713AB08336E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7450AA3783ED32F6"
+					type: "structure"
+					structure: "incendium:pipeline"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5F248C7870635FF2"
+			rewards: [
+				{
+					id: "5FD6AA07CF6CC5CB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1E77BC84CFB35A42"
+					type: "structure"
+					structure: "incendium:quartz_kitchen"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "788DACE3327AA1B7"
+			rewards: [
+				{
+					id: "7C0EEC2CB2662DAE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3B6726B93C91181A"
+					type: "structure"
+					structure: "incendium:ruined_lab"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "76F0EA786AD56A9D"
+			rewards: [
+				{
+					id: "7879B40C1F47546A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1776945A2AFEF555"
+					type: "structure"
+					structure: "incendium:sanctum"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3305FF64A3DC6923"
+			rewards: [
+				{
+					id: "56DF134C55AA7462"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7B50CB3D193FA210"
+					type: "structure"
+					structure: "structory_towers:nether/fortress_tower"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "3FC2CFB6DD864B5E"
+			rewards: [
+				{
+					id: "529F9CDFF059B8E2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3D3C3A6546E61B68"
+					type: "structure"
+					structure: "structory_towers:nether/strange_outpost"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "79C94D120D3FAA13"
+			rewards: [
+				{
+					id: "54B6C8051E936916"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12EFCA3E9F6B40D9"
+					type: "structure"
+					structure: "structory_towers:nether/warped_outpost"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "718ED8A26F328751"
+			rewards: [
+				{
+					id: "537E9D0764AD0A6C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "151EA123F85B7FAB"
+					type: "structure"
+					structure: "structory_towers:end/end_tower"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "7E64403BDF2DDAF6"
+			rewards: [
+				{
+					id: "770AC54725945BB1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3BD03542C0D02F96"
+					type: "structure"
+					structure: "minecraft:end_city"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1204978599329908"
+			rewards: [
+				{
+					id: "5384D34D2F5AAF04"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "32576013481FC70E"
+					type: "structure"
+					structure: "nullscape:dragon_skeleton"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "71BE2E95935C0048"
+			rewards: [
+				{
+					id: "7D790F94F676103B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "15D1942676DFE528"
+					type: "structure"
+					structure: "nullscape:rift"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"37C083A3A496A684"
+				"7FCA5F0B959055E6"
+				"3CCFC2456E5C2D59"
+				"1D8D7ACD61D2998E"
+				"3A4DB3544699EB8E"
+				"342A8569ED85230F"
+				"717E70F7375FCEC6"
+				"3F01B038D4B7DFF2"
+				"7AB03F88E2FFE9BB"
+				"5F248C7870635FF2"
+				"788DACE3327AA1B7"
+				"76F0EA786AD56A9D"
+				"3305FF64A3DC6923"
+				"3FC2CFB6DD864B5E"
+				"79C94D120D3FAA13"
+				"718ED8A26F328751"
+				"7E64403BDF2DDAF6"
+				"1204978599329908"
+				"71BE2E95935C0048"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:crying_obsidian"
+			}
+			id: "7DCF5521424345D2"
+			rewards: [
+				{
+					id: "745D6A03BC1A1244"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1F0E087CAE16933A"
+					item: {
+						count: 1
+						id: "minecraft:crying_obsidian"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "3D84A5D7D2DC1217"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 11
+		}
+	]
+}

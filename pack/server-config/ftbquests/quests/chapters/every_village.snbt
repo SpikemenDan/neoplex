@@ -1,0 +1,711 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_village"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:bell"
+	}
+	id: "15109AC3F0E950F2"
+	order_index: 78
+	quest_links: []
+	quests: [
+		{
+			id: "38F32DAA9D83D6EF"
+			rewards: [
+				{
+					id: "1FE3F59926389196"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3889B6F06B396B2D"
+					type: "structure"
+					structure: "minecraft:village_plains"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "11781AFF4A007A30"
+			rewards: [
+				{
+					id: "310A5BC799E418B1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1463C618BFBED6B2"
+					type: "structure"
+					structure: "minecraft:village_desert"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "115143BFA0C10D0E"
+			rewards: [
+				{
+					id: "5143A3E05D9864A2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7888921577CB3A5F"
+					type: "structure"
+					structure: "minecraft:village_savanna"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "327559194C8CE40D"
+			rewards: [
+				{
+					id: "589C2D2DB3D74CDE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5F628E85D08756C5"
+					type: "structure"
+					structure: "minecraft:village_snowy"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "750967CC6A115BD5"
+			rewards: [
+				{
+					id: "32CA3F424333BC8F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5E2B47BA36E8D4C2"
+					type: "structure"
+					structure: "minecraft:village_taiga"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "72F06C8A31CB26BF"
+			rewards: [
+				{
+					id: "31CAA751915B8704"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1F5048A3B570AB3F"
+					type: "structure"
+					structure: "towns_and_towers:village_badlands"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "71544FCF2D275065"
+			rewards: [
+				{
+					id: "790034CFBFBB4AB2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "76C9447A8E752ED3"
+					type: "structure"
+					structure: "towns_and_towers:village_beach"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "3E79E32758947FCC"
+			rewards: [
+				{
+					id: "325C88AC32A88785"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5A35D97EE1EE6BCE"
+					type: "structure"
+					structure: "towns_and_towers:village_birch_forest"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "510A26D57601D55C"
+			rewards: [
+				{
+					id: "32C4B7583E1DD8E4"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7D46C0C0925CBDC4"
+					type: "structure"
+					structure: "towns_and_towers:village_flower_forest"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "79D285DD5ECD7951"
+			rewards: [
+				{
+					id: "518D73D6ED88D274"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1C089270ECFF6523"
+					type: "structure"
+					structure: "towns_and_towers:village_forest"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "111D1EDF3C0DBAE9"
+			rewards: [
+				{
+					id: "13E36FCC775986CD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5F3C89547BD13F5D"
+					type: "structure"
+					structure: "towns_and_towers:village_grove"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "7FDF0EF552A6FF4A"
+			rewards: [
+				{
+					id: "3C189E7C38A232FE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "728EE0517AE46916"
+					type: "structure"
+					structure: "towns_and_towers:village_jungle"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "13B3ABE2FF00A16C"
+			rewards: [
+				{
+					id: "3619E7CBB4BE3E09"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3DF78FE36F05A0E6"
+					type: "structure"
+					structure: "towns_and_towers:village_meadow"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "3FDDE3CA6DBF782D"
+			rewards: [
+				{
+					id: "310D7273B38739C2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5B67A5AB77AED8F7"
+					type: "structure"
+					structure: "towns_and_towers:village_mushroom_fields"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "1A5B7542D4BBF873"
+			rewards: [
+				{
+					id: "145F234BBF538053"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "740C33A10D63A9E6"
+					type: "structure"
+					structure: "towns_and_towers:village_ocean"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "71BCD979AE8E72E6"
+			rewards: [
+				{
+					id: "5D8270F093E02CEA"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "37E46AC004EE124D"
+					type: "structure"
+					structure: "towns_and_towers:village_old_growth_taiga"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "7FBE04B0751AE9B1"
+			rewards: [
+				{
+					id: "19AF139F63E6915D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3516CC0C954D7942"
+					type: "structure"
+					structure: "towns_and_towers:village_savanna_plateau"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1F06D141D88E04DC"
+			rewards: [
+				{
+					id: "1FE14A213707B893"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7A7740B0E9A06E89"
+					type: "structure"
+					structure: "towns_and_towers:village_snowy_slopes"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "7F4DDA4513A5B470"
+			rewards: [
+				{
+					id: "3C61C6E0A2A5B1C0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "34E0F6CCEEE3CF44"
+					type: "structure"
+					structure: "towns_and_towers:village_snowy_taiga"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "37CAFCD329406386"
+			rewards: [
+				{
+					id: "312852D4B6F3B351"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "77643F98265B7ECD"
+					type: "structure"
+					structure: "towns_and_towers:village_sparse_jungle"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5EA5644E802169E6"
+			rewards: [
+				{
+					id: "3FBDFF52E51B5B06"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7BADA542DF135C34"
+					type: "structure"
+					structure: "towns_and_towers:village_sunflower_plains"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "18ACD526B3F5D15B"
+			rewards: [
+				{
+					id: "7CC29AB83F9AFD5D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3AFA6455E380A2D7"
+					type: "structure"
+					structure: "towns_and_towers:village_swamp"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "34DF725C304FB60D"
+			rewards: [
+				{
+					id: "5207CB73981F3FE6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "544991B2231E2D7A"
+					type: "structure"
+					structure: "towns_and_towers:village_wooded_badlands"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "3CFC23EB11B888ED"
+			rewards: [
+				{
+					id: "5B1BC9C7136DDB75"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7599C684A844B34B"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_classic"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "59AAF24EB4B45BFC"
+			rewards: [
+				{
+					id: "15FA22104CB61AE6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "59E9807D0D406EEC"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_iberian"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "71007B5620C8D747"
+			rewards: [
+				{
+					id: "3F3015D1E8C029C0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "52AA95ED7C87A06F"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_mediterranean"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "5262C8E5F6DF43E5"
+			rewards: [
+				{
+					id: "7F5238D90A839C07"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7A1A1DAA1E86C3CA"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_nilotic"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "16A34497A0E3FEAC"
+			rewards: [
+				{
+					id: "3FFBF7513EB86C5A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "363568C16B5478B1"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_piglin"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "7F33EE0B76D72B1B"
+			rewards: [
+				{
+					id: "5F39B480BE36B35B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12FA233A1C597F73"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_rustic"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "55BAC2613EA8FB4F"
+			rewards: [
+				{
+					id: "73E9CB142CEB71D6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7724EB3A67FB5136"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_swedish"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "15C96CE381203DC9"
+			rewards: [
+				{
+					id: "557310C380AC177A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3FF845BD64B12D82"
+					type: "structure"
+					structure: "towns_and_towers:exclusives/village_tudor"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "7ED1D404D23F93F6"
+			rewards: [
+				{
+					id: "5B5CACE3ACAEF8B2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1CF707EA39FCFB6E"
+					type: "structure"
+					structure: "terralith:fortified_village"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "72AFA9F17270DE7A"
+			rewards: [
+				{
+					id: "3A0811D6638AB363"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "77319CB6A17619AC"
+					type: "structure"
+					structure: "terralith:fortified_desert_village"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"38F32DAA9D83D6EF"
+				"11781AFF4A007A30"
+				"115143BFA0C10D0E"
+				"327559194C8CE40D"
+				"750967CC6A115BD5"
+				"72F06C8A31CB26BF"
+				"71544FCF2D275065"
+				"3E79E32758947FCC"
+				"510A26D57601D55C"
+				"79D285DD5ECD7951"
+				"111D1EDF3C0DBAE9"
+				"7FDF0EF552A6FF4A"
+				"13B3ABE2FF00A16C"
+				"3FDDE3CA6DBF782D"
+				"1A5B7542D4BBF873"
+				"71BCD979AE8E72E6"
+				"7FBE04B0751AE9B1"
+				"1F06D141D88E04DC"
+				"7F4DDA4513A5B470"
+				"37CAFCD329406386"
+				"5EA5644E802169E6"
+				"18ACD526B3F5D15B"
+				"34DF725C304FB60D"
+				"3CFC23EB11B888ED"
+				"59AAF24EB4B45BFC"
+				"71007B5620C8D747"
+				"5262C8E5F6DF43E5"
+				"16A34497A0E3FEAC"
+				"7F33EE0B76D72B1B"
+				"55BAC2613EA8FB4F"
+				"15C96CE381203DC9"
+				"7ED1D404D23F93F6"
+				"72AFA9F17270DE7A"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:lectern"
+			}
+			id: "3856D370A039E893"
+			rewards: [
+				{
+					id: "148EC8BC9E8C5502"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "38B5CA1216251363"
+					item: {
+						count: 1
+						id: "minecraft:lectern"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "16D6C5E03A67DEDA"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 15
+		}
+	]
+}

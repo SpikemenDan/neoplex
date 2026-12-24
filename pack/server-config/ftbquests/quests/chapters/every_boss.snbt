@@ -1,0 +1,218 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_boss"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:wither_skeleton_skull"
+	}
+	id: "5A6B92E81818997B"
+	order_index: 83
+	quest_links: []
+	quests: [
+		{
+			id: "51402101C1558290"
+			rewards: [
+				{
+					id: "356192FF07AF4552"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "56293B1F5726CB64"
+					entity: "minecraft:ender_dragon"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "3602AB5BA5CAD6FE"
+			rewards: [
+				{
+					id: "1176FCCC8D681786"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "331F54EC862161A4"
+					entity: "minecraft:wither"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "78FC95D68ACA807F"
+			rewards: [
+				{
+					id: "1C6E431A6DE71DBB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "33FD57915576141D"
+					entity: "minecraft:warden"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1136CC095FD7B664"
+			rewards: [
+				{
+					id: "7D1FFDA1F80FB5E1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "56501E9E3BEF040C"
+					entity: "minecraft:elder_guardian"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "598169FB5B71F3F4"
+			rewards: [
+				{
+					id: "7F67BE0F5B30FFEE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1DE50281436417EF"
+					entity: "minecraft:ravager"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "7488D3132699D5E7"
+			rewards: [
+				{
+					id: "37DC6F5B7354EA8A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "10F81E7ADE68F0B9"
+					entity: "minecraft:evoker"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "5CB2487671156EFB"
+			rewards: [
+				{
+					id: "5923AAA7CE9220C0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5790293BCD950DBA"
+					entity: "minecraft:breeze"
+					type: "kill"
+					value: 5L
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "11C4ED1A91409903"
+			rewards: [
+				{
+					id: "1E14AD3DD9EAF426"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5A2317327EE50E0B"
+					entity: "minecraft:piglin_brute"
+					type: "kill"
+					value: 5L
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"51402101C1558290"
+				"3602AB5BA5CAD6FE"
+				"78FC95D68ACA807F"
+				"1136CC095FD7B664"
+				"598169FB5B71F3F4"
+				"7488D3132699D5E7"
+				"5CB2487671156EFB"
+				"11C4ED1A91409903"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:skeleton_skull"
+			}
+			id: "32A8F7FDE696B5D1"
+			rewards: [
+				{
+					id: "763E3F5713E519F2"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "3D6C60D425BDA273"
+					item: {
+						count: 1
+						id: "minecraft:skeleton_skull"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "74EDF1A61005D063"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

@@ -1,0 +1,638 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "monster_hunter"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:iron_sword"
+	}
+	id: "54056D89C31B39D9"
+	order_index: 84
+	quest_links: []
+	quests: [
+		{
+			id: "54D0B051CB546988"
+			rewards: [
+				{
+					id: "3DBD7919DA569E33"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "346343FD61A8A5CE"
+					entity: "minecraft:zombie"
+					type: "kill"
+					value: 50L
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "79BA0C0A8F9DAD8B"
+			rewards: [
+				{
+					id: "7355549A5452AA5F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5542D083B3F1499E"
+					entity: "minecraft:skeleton"
+					type: "kill"
+					value: 50L
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "5DC276ABE3309194"
+			rewards: [
+				{
+					id: "713220B8288C9081"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "58D4D72EF8DE55E9"
+					entity: "minecraft:creeper"
+					type: "kill"
+					value: 50L
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "5D2B91CE2EA0DA2D"
+			rewards: [
+				{
+					id: "1FCB8ADA04F4328B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "56B33EFD0198406D"
+					entity: "minecraft:spider"
+					type: "kill"
+					value: 50L
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "550BF227CBF8B184"
+			rewards: [
+				{
+					id: "191B004C587E5CFE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "183BF925400C2E20"
+					entity: "minecraft:enderman"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "7351BA80649DF59B"
+			rewards: [
+				{
+					id: "520482EEC81D3C53"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5301D7375A6B0284"
+					entity: "minecraft:witch"
+					type: "kill"
+					value: 10L
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "79293DE2FB9D06CA"
+			rewards: [
+				{
+					id: "3FB3C6E3152BC811"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "50F06D39282B7B13"
+					entity: "minecraft:slime"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "14C0F67DD9A38DB5"
+			rewards: [
+				{
+					id: "529FDFC847197447"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5FC7A53D0B272C27"
+					entity: "minecraft:drowned"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "1DEAE1423ADA16EB"
+			rewards: [
+				{
+					id: "529A6BC5F0980A6B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "189A94EDA6108C89"
+					entity: "minecraft:husk"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "11CA16F5A83B4402"
+			rewards: [
+				{
+					id: "10061B08D94F7DE3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "56CC4FC70015566A"
+					entity: "minecraft:stray"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "3D00B283F7167395"
+			rewards: [
+				{
+					id: "12EF09C852DCBBA0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5B79B05486C15B39"
+					entity: "minecraft:bogged"
+					type: "kill"
+					value: 15L
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "37C526C107617284"
+			rewards: [
+				{
+					id: "787F70071762D77B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "72AF40F4EC118823"
+					entity: "minecraft:cave_spider"
+					type: "kill"
+					value: 15L
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "5CE74F81615E7FAD"
+			rewards: [
+				{
+					id: "58A74B4EAAD254C4"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "71C07F8B16668F7B"
+					entity: "minecraft:silverfish"
+					type: "kill"
+					value: 15L
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "7FDB1601E4C34D7F"
+			rewards: [
+				{
+					id: "1CF32DE82A19BB2C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5A4206C09DA933CA"
+					entity: "minecraft:phantom"
+					type: "kill"
+					value: 15L
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "3FBF28765BADC997"
+			rewards: [
+				{
+					id: "56085CE79FAB6A3F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3354E053E2DCCFB8"
+					entity: "minecraft:guardian"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "31EBDA98E00F1147"
+			rewards: [
+				{
+					id: "52529C98ED56ACBE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12870DA47596AFF5"
+					entity: "minecraft:pillager"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "5B009A2BBC6240D2"
+			rewards: [
+				{
+					id: "1953D47F98779232"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "768F83360E592908"
+					entity: "minecraft:vindicator"
+					type: "kill"
+					value: 10L
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1E4AF51ADFB78E1E"
+			rewards: [
+				{
+					id: "597DAAB0B93E6050"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3FE0C849FBB05E07"
+					entity: "minecraft:vex"
+					type: "kill"
+					value: 10L
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "3BF6B9999F3E2468"
+			rewards: [
+				{
+					id: "33287D42E33EF2CE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "34C35837F85A43D6"
+					entity: "minecraft:blaze"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "7AE6D1106553B160"
+			rewards: [
+				{
+					id: "71D857AACD81690A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1BFE366492A0F00A"
+					entity: "minecraft:ghast"
+					type: "kill"
+					value: 10L
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "1D598FAD0C9840A2"
+			rewards: [
+				{
+					id: "1CE49BB5ABF7AE0C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5188EB873D3E86DF"
+					entity: "minecraft:magma_cube"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "18A8F7959D391680"
+			rewards: [
+				{
+					id: "33A5FE111215A8E2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "70A98CE17302EBEB"
+					entity: "minecraft:wither_skeleton"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "74AC712DDDEB52DF"
+			rewards: [
+				{
+					id: "7AE12EA22089555D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3EEA6C09A42D28D9"
+					entity: "minecraft:hoglin"
+					type: "kill"
+					value: 15L
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "354B51742CB054E6"
+			rewards: [
+				{
+					id: "70D70626056C8517"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1EB73D0B3F8D1BAA"
+					entity: "minecraft:zoglin"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "1CB80D16F6069698"
+			rewards: [
+				{
+					id: "551F72BC3E3368C7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1A8CA59C047163CC"
+					entity: "minecraft:piglin"
+					type: "kill"
+					value: 25L
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "758AFEF5B1CFD1AC"
+			rewards: [
+				{
+					id: "78F0CF79129ADA63"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "197C30112ACCE27A"
+					entity: "minecraft:shulker"
+					type: "kill"
+					value: 15L
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "3FD085C8D82C0BED"
+			rewards: [
+				{
+					id: "5DFBD5E9FF4F0922"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3FADEB6D024D8AD4"
+					entity: "minecraft:endermite"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "1AC921DF94311148"
+			rewards: [
+				{
+					id: "584A1B91CEAA42DD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1CC8BE0A01118137"
+					entity: "minecraft:zombie_villager"
+					type: "kill"
+					value: 5L
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"54D0B051CB546988"
+				"79BA0C0A8F9DAD8B"
+				"5DC276ABE3309194"
+				"5D2B91CE2EA0DA2D"
+				"550BF227CBF8B184"
+				"7351BA80649DF59B"
+				"79293DE2FB9D06CA"
+				"14C0F67DD9A38DB5"
+				"1DEAE1423ADA16EB"
+				"11CA16F5A83B4402"
+				"3D00B283F7167395"
+				"37C526C107617284"
+				"5CE74F81615E7FAD"
+				"7FDB1601E4C34D7F"
+				"3FBF28765BADC997"
+				"31EBDA98E00F1147"
+				"5B009A2BBC6240D2"
+				"1E4AF51ADFB78E1E"
+				"3BF6B9999F3E2468"
+				"7AE6D1106553B160"
+				"1D598FAD0C9840A2"
+				"18A8F7959D391680"
+				"74AC712DDDEB52DF"
+				"354B51742CB054E6"
+				"1CB80D16F6069698"
+				"758AFEF5B1CFD1AC"
+				"3FD085C8D82C0BED"
+				"1AC921DF94311148"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:creeper_head"
+			}
+			id: "108EDEAEDA0C37D0"
+			rewards: [
+				{
+					id: "7A7AAA28AF1A9E7F"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1FA6C604AE879AE6"
+					item: {
+						count: 1
+						id: "minecraft:creeper_head"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "5A0A7109B2A62D33"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

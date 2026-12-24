@@ -1,0 +1,731 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_dungeon"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:mossy_cobblestone"
+	}
+	id: "7AD50BE8CCB6B3A5"
+	order_index: 81
+	quest_links: []
+	quests: [
+		{
+			id: "3448D4AF9D7CC8AB"
+			rewards: [
+				{
+					id: "1B8F4E9B4AFD4CC6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "11BAC51F9FB5F214"
+					type: "structure"
+					structure: "minecraft:ancient_city"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "117C6A58A286F258"
+			rewards: [
+				{
+					id: "11B00FBF5DEC967F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5B84631B65F9B039"
+					type: "structure"
+					structure: "minecraft:trial_chambers"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "7E3AC2887AEF990F"
+			rewards: [
+				{
+					id: "59BBE0B24010273B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "583D5938B73DD982"
+					type: "structure"
+					structure: "minecraft:mansion"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "50258C3DBCC060AA"
+			rewards: [
+				{
+					id: "1300C84FA5CD3A90"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "389B5AA58F9267A6"
+					type: "structure"
+					structure: "minecraft:shipwreck"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "16E66864EF36F1FB"
+			rewards: [
+				{
+					id: "349C114A0E851A26"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7B4DC9550C79072B"
+					type: "structure"
+					structure: "minecraft:buried_treasure"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "71DFDD146AC73D08"
+			rewards: [
+				{
+					id: "3EC0CDFE74436BAD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "726215AAAE388D79"
+					type: "structure"
+					structure: "minecraft:ocean_ruin_cold"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "1F3C1F337771AC33"
+			rewards: [
+				{
+					id: "7E50AD86F5504F32"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5D36CA06E978EBE8"
+					type: "structure"
+					structure: "minecraft:ocean_ruin_warm"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "312BB3307EE7A28A"
+			rewards: [
+				{
+					id: "1347DA85741C8F47"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "364BD3494A7C0145"
+					type: "structure"
+					structure: "betterdungeons:skeleton_dungeon"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "737C99278B724DF2"
+			rewards: [
+				{
+					id: "52476AE3E4415385"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7CF27A4DBC960CC2"
+					type: "structure"
+					structure: "betterdungeons:small_dungeon"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "1A40DFBD23E7056E"
+			rewards: [
+				{
+					id: "1A6660B81FCC31D4"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5E916B7F7DDC8DBD"
+					type: "structure"
+					structure: "betterdungeons:spider_dungeon"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "5B5CB712F9927BF3"
+			rewards: [
+				{
+					id: "5451C1A07B5F9627"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3477115FB9FD9208"
+					type: "structure"
+					structure: "betterdungeons:zombie_dungeon"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "78A69E22F0628353"
+			rewards: [
+				{
+					id: "7BACFDD577AF6394"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1F5DD7CAC6B62C6B"
+					type: "structure"
+					structure: "betterdeserttemples:desert_temple"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "1B0054F2BD2852B2"
+			rewards: [
+				{
+					id: "708CAF271D07F19F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7D852AA4BDF8205B"
+					type: "structure"
+					structure: "betterjungletemples:jungle_temple"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "7662E5B409C6670C"
+			rewards: [
+				{
+					id: "51685A4E847F8364"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "541B337A31744B5E"
+					type: "structure"
+					structure: "betteroceanmonuments:ocean_monument"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "5BC436A259C0DDB5"
+			rewards: [
+				{
+					id: "1B316A7022D1DFFF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7A7F2F736EB40427"
+					type: "structure"
+					structure: "betterstrongholds:stronghold"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "33C2065A21F1436A"
+			rewards: [
+				{
+					id: "5B55B90ADC9116FC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12D460F4879AF16A"
+					type: "structure"
+					structure: "betterwitchhuts:witch_hut"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "3DEB3A99FD5C99CE"
+			rewards: [
+				{
+					id: "30740878748F2443"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "79900A3E067A8ADA"
+					type: "structure"
+					structure: "betterwitchhuts:witch_circle"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "3C74AAED2AFB7121"
+			rewards: [
+				{
+					id: "5904EEAB6681632E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7E222DD70D300F77"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_oak"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "73F6637AC34FED82"
+			rewards: [
+				{
+					id: "786076AE17FEDE9B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "747E43E35A3A89E7"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_spruce"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "1BFFFD258357E18E"
+			rewards: [
+				{
+					id: "1FAE9ECAD298B230"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "113C9D6AD8FF4435"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_jungle"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "53B8ECA694AAC40F"
+			rewards: [
+				{
+					id: "142289C4731E9FAE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1DE6FDE3F9E4A19F"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_acacia"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "5197D81DEDBF5BC5"
+			rewards: [
+				{
+					id: "30C47E1A94727D08"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "783E7AA346AC6770"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_desert"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "1AE5D97D637D0638"
+			rewards: [
+				{
+					id: "71EC44109FFD75FA"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7376A7C571192BD6"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_mesa"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "367FE01ADA9EB930"
+			rewards: [
+				{
+					id: "77776A965866C611"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "769B1F5458D8FBEC"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_ice"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "16CFABAB4BCDA1EB"
+			rewards: [
+				{
+					id: "7131F37CE5BF095E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "537F8B226BDC992D"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_lush"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "779E04953B782B49"
+			rewards: [
+				{
+					id: "776817BC18CB3856"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1D0C6506A05B779C"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_dripstone"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "111CE5FB90AC6F10"
+			rewards: [
+				{
+					id: "1DC9F39947C68B59"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1A21A6D2667B49F5"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_mushroom"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "5D3CB4C88E352C22"
+			rewards: [
+				{
+					id: "380931EE194E37C9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "370CA9D80E1EDAA1"
+					type: "structure"
+					structure: "bettermineshafts:mineshaft_overgrown"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "7C9724D82A8A534E"
+			rewards: [
+				{
+					id: "547AFC189D1836C3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7475635C67A088CC"
+					type: "structure"
+					structure: "terralith:underground/frosted_dungeon"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "72E95F9345466E88"
+			rewards: [
+				{
+					id: "51AA201FDA1C617C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5AED763602046897"
+					type: "structure"
+					structure: "terralith:underground/giant_bee_hive"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "3533E174C5619A9D"
+			rewards: [
+				{
+					id: "3B168A8D4954F631"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3A4A1950E5A02093"
+					type: "structure"
+					structure: "terralith:underground/mining_outpost"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "5EBACC9BBA7DF4E0"
+			rewards: [
+				{
+					id: "1BA8AD51D517D0EC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "53ABE3E1D3921E18"
+					type: "structure"
+					structure: "terralith:underground/oak_cabin"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "5952357484BEE0BC"
+			rewards: [
+				{
+					id: "10E0D68BF08CF0A2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "73E3D766CC258957"
+					type: "structure"
+					structure: "terralith:underground/old_refinery"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "1FF6FCA394EE8B2C"
+			rewards: [
+				{
+					id: "5A1AD106A451B2D9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3D4F685524087973"
+					type: "structure"
+					structure: "terralith:underground/sunken_tower"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"3448D4AF9D7CC8AB"
+				"117C6A58A286F258"
+				"7E3AC2887AEF990F"
+				"50258C3DBCC060AA"
+				"16E66864EF36F1FB"
+				"71DFDD146AC73D08"
+				"1F3C1F337771AC33"
+				"312BB3307EE7A28A"
+				"737C99278B724DF2"
+				"1A40DFBD23E7056E"
+				"5B5CB712F9927BF3"
+				"78A69E22F0628353"
+				"1B0054F2BD2852B2"
+				"7662E5B409C6670C"
+				"5BC436A259C0DDB5"
+				"33C2065A21F1436A"
+				"3DEB3A99FD5C99CE"
+				"3C74AAED2AFB7121"
+				"73F6637AC34FED82"
+				"1BFFFD258357E18E"
+				"53B8ECA694AAC40F"
+				"5197D81DEDBF5BC5"
+				"1AE5D97D637D0638"
+				"367FE01ADA9EB930"
+				"16CFABAB4BCDA1EB"
+				"779E04953B782B49"
+				"111CE5FB90AC6F10"
+				"5D3CB4C88E352C22"
+				"7C9724D82A8A534E"
+				"72E95F9345466E88"
+				"3533E174C5619A9D"
+				"5EBACC9BBA7DF4E0"
+				"5952357484BEE0BC"
+				"1FF6FCA394EE8B2C"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:chiseled_deepslate"
+			}
+			id: "5F9AD3B51A97E79B"
+			rewards: [
+				{
+					id: "75BBC9A02C39AC58"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "73C3D75E0751D795"
+					item: {
+						count: 1
+						id: "minecraft:chiseled_deepslate"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "7F8EF896E45B8E2C"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 24
+		}
+	]
+}

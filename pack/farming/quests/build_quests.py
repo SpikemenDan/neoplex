@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from chapters import CHAPTERS, COLLECTIONS, GROUPS
+from journeys import JOURNEYS
 from more_collections import MORE_COLLECTIONS
 
 COLUMNS = 8
@@ -51,6 +52,10 @@ def task(key, what, count):
     for kind in ("structure", "dimension"):
         if what.startswith(kind + ":"):
             return {**t, "type": kind, kind: what.split(":", 1)[1]}
+    if what.startswith("biome:"):
+        return {**t, "biome": what[6:], "type": "biome"}
+    if what.startswith("kill:"):
+        return {**t, "entity": what[5:], "type": "kill", "value": Long(count)}
     if count > 1:
         t["count"] = Long(count)
     return {**t, "item": stack(what), "type": "item"}
@@ -125,6 +130,32 @@ def main(out):
             lang[f"quest.{final['id']}.quest_desc"] = [text + " Having one in your inventory counts. The trophy is yours when the set is done."]
             write(index, group, title, icon, made + [final])
             index += 1
+
+    for title, icon, text, kind, needed, entries, trophy in JOURNEYS:
+        made = []
+        for n, entry in enumerate(entries.split()):
+            what, _, name = entry.partition("=")
+            what, _, count = what.partition("*")
+            name = (name or what.split(":")[1].split("/")[-1]).replace("_", " ").title()
+            count = int(count or 1)
+            key = f"{title}/{what}"
+            row, col = divmod(n, COLUMNS)
+            q = {"id": uid(key), "rewards": [xp_reward(key, 50)], "tasks": [task(key, f"{kind}:{what}", count)],
+                 "x": col * 1.5, "y": (row + 2) * 1.5}
+            lang[f"quest.{q['id']}.title"] = f"{name} x{count}" if count > 1 else name
+            made.append(q)
+        key = f"{title}/trophy"
+        final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
+                 "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1)],
+                 "shape": "gear", "size": 2.0, "tasks": [task(key, "check", 1)],
+                 "x": (COLUMNS - 1) * 0.75, "y": 0.5}
+        if needed:
+            final["min_required_dependencies"] = needed
+            text += f" Find any {needed} of the {len(made)} for the trophy."
+        lang[f"quest.{final['id']}.title"] = title
+        lang[f"quest.{final['id']}.quest_desc"] = [text]
+        write(index, "Exploring and Fighting", title, icon, made + [final])
+        index += 1
 
     (out / "chapter_groups.snbt").write_text(snbt({"chapter_groups": [{"id": i} for i in group_ids.values()]}) + "\n")
     (out / "data.snbt").write_text(snbt({

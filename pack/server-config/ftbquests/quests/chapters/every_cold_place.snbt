@@ -1,0 +1,451 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_cold_place"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:blue_ice"
+	}
+	id: "31411BC330BCA837"
+	order_index: 74
+	quest_links: []
+	quests: [
+		{
+			id: "3E62B2AB3D67CF57"
+			rewards: [
+				{
+					id: "1E7B02D1CFCAF2AE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "58A2A9F06EAFBE33"
+					biome: "minecraft:snowy_plains"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "392937079D1EAF7E"
+			rewards: [
+				{
+					id: "7C2CEC364CBBA0D7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "74FFCA23D4975DDF"
+					biome: "minecraft:ice_spikes"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "5FCC842D52C3985B"
+			rewards: [
+				{
+					id: "34C31EB22B6491A8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "33F6EBC9ACF74387"
+					biome: "minecraft:snowy_taiga"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1F2AF477A81061DE"
+			rewards: [
+				{
+					id: "7DE9F862B68B9661"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "59CCF7CD71329D0F"
+					biome: "minecraft:snowy_slopes"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "12AE96F037B9D9C2"
+			rewards: [
+				{
+					id: "3A602C6CBE469185"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "145C45A5556163AF"
+					biome: "minecraft:snowy_beach"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "3466053A470C45B7"
+			rewards: [
+				{
+					id: "59BE5F6198DE3DE8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7241D5C34026985E"
+					biome: "minecraft:grove"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "13F0010743317D6E"
+			rewards: [
+				{
+					id: "5958E919C825589A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1B38853EB811A4BA"
+					biome: "minecraft:frozen_river"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "57D4BAD30BB846B7"
+			rewards: [
+				{
+					id: "727D263F874BC566"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "10AA56D217B0FB0B"
+					biome: "terralith:alpine_grove"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "142DB3BBD5C83563"
+			rewards: [
+				{
+					id: "7CC674EB2AB93A85"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "34BA6AD108E1272C"
+					biome: "terralith:cold_shrubland"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "321FDFF77346C7E4"
+			rewards: [
+				{
+					id: "15EDC100AFCFA9BB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1AD1662A83979DB5"
+					biome: "terralith:frozen_cliffs"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "5F2C0C09E0C4C5FE"
+			rewards: [
+				{
+					id: "79396CB204DE3A99"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1161AA1D219D7F54"
+					biome: "terralith:glacial_chasm"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "190551D577CDC159"
+			rewards: [
+				{
+					id: "7524C26579E962CC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "336E519183A14E7C"
+					biome: "terralith:ice_marsh"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "76565B8C6738BE32"
+			rewards: [
+				{
+					id: "1840D3AF63AAF6CF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7DF9F48424B4CA3C"
+					biome: "terralith:siberian_grove"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "56247347A880DC45"
+			rewards: [
+				{
+					id: "1FEBE540510D50FE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "14FAE4AC70556A49"
+					biome: "terralith:siberian_taiga"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "1C119EA4C25F907F"
+			rewards: [
+				{
+					id: "742323D328FD6BB8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "57E03B1219A041AD"
+					biome: "terralith:snowy_badlands"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "58A01BC1361E507F"
+			rewards: [
+				{
+					id: "33FF509E33FC71C6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "722B36E20862E04F"
+					biome: "terralith:snowy_cherry_grove"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "55BC6FBB430F221D"
+			rewards: [
+				{
+					id: "32A7737C30EBFA73"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "709C90BD1F3C9CDD"
+					biome: "terralith:snowy_maple_forest"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "7160D72433813EEC"
+			rewards: [
+				{
+					id: "573F45C9FF7F426B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "35735E6E4714ACA5"
+					biome: "terralith:snowy_shield"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "112357D9431FE2D8"
+			rewards: [
+				{
+					id: "7EE9AC2806A9B4E0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7B2B3D944EFF543D"
+					biome: "terralith:wintry_forest"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "7BDA37FD49B954DC"
+			rewards: [
+				{
+					id: "5F9B8746F078EB1C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "53BA3C7F5883F156"
+					biome: "terralith:wintry_lowlands"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"3E62B2AB3D67CF57"
+				"392937079D1EAF7E"
+				"5FCC842D52C3985B"
+				"1F2AF477A81061DE"
+				"12AE96F037B9D9C2"
+				"3466053A470C45B7"
+				"13F0010743317D6E"
+				"57D4BAD30BB846B7"
+				"142DB3BBD5C83563"
+				"321FDFF77346C7E4"
+				"5F2C0C09E0C4C5FE"
+				"190551D577CDC159"
+				"76565B8C6738BE32"
+				"56247347A880DC45"
+				"1C119EA4C25F907F"
+				"58A01BC1361E507F"
+				"55BC6FBB430F221D"
+				"7160D72433813EEC"
+				"112357D9431FE2D8"
+				"7BDA37FD49B954DC"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:packed_ice"
+			}
+			id: "3818C045895FCE78"
+			rewards: [
+				{
+					id: "70E87800505B36D5"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "19E8D712E0893B92"
+					item: {
+						count: 1
+						id: "minecraft:packed_ice"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "5562D2FD6BF2DA0C"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 12
+		}
+	]
+}

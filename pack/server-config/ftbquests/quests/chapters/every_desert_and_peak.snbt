@@ -1,0 +1,931 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_desert_and_peak"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:red_sandstone"
+	}
+	id: "714F5E9399589FAA"
+	order_index: 73
+	quest_links: []
+	quests: [
+		{
+			id: "554CBA900E2A529C"
+			rewards: [
+				{
+					id: "766F68B7CD165BE1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "123D17DAF8771885"
+					biome: "minecraft:desert"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "5EDAA70803680AE6"
+			rewards: [
+				{
+					id: "3BC7F810AA6A54DE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12523B79795CBBD1"
+					biome: "minecraft:badlands"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "7FBD19CC6160924E"
+			rewards: [
+				{
+					id: "5C73D173957EF07C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "534809A11AE9565F"
+					biome: "minecraft:eroded_badlands"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1F4BEB4B37DD7E67"
+			rewards: [
+				{
+					id: "79FE3646DA9CD0EC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "75EBD532DA5935CB"
+					biome: "minecraft:wooded_badlands"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "5B7243EAF090C62A"
+			rewards: [
+				{
+					id: "174ECA7D3C60CB3F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1F2BFB77A8949389"
+					biome: "minecraft:stony_peaks"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "3CF943D5650D1040"
+			rewards: [
+				{
+					id: "303D8F64F7C6AC6A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3D17E85773674AE5"
+					biome: "minecraft:jagged_peaks"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "3D1D5FA164307BA9"
+			rewards: [
+				{
+					id: "1C1EDA238CD29290"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1CC4EA56FACE2C6B"
+					biome: "minecraft:frozen_peaks"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "395B423B6D55A7DF"
+			rewards: [
+				{
+					id: "19470B6F1B9F02C0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7B36C9D9463440DA"
+					biome: "minecraft:windswept_hills"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "77AAA3C1767B1106"
+			rewards: [
+				{
+					id: "33A3F017A938DBCF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "160D3176F97CE29C"
+					biome: "minecraft:windswept_gravelly_hills"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5BD720A826481187"
+			rewards: [
+				{
+					id: "5E21088A39FD9E77"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3077B76C0B56E9B9"
+					biome: "minecraft:stony_shore"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "33ACC5B6084583A8"
+			rewards: [
+				{
+					id: "54027A14AA97339C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12C5D421CF0D05A8"
+					biome: "terralith:alpine_highlands"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "530BDD7431138935"
+			rewards: [
+				{
+					id: "3C0CF7A0FC377B6F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "71BBA255E3E7ED5E"
+					biome: "terralith:amethyst_canyon"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "363322B7B210FDDB"
+			rewards: [
+				{
+					id: "38AC3787ED033153"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7594C37E2D75029E"
+					biome: "terralith:ancient_sands"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "7A0D184917E5C636"
+			rewards: [
+				{
+					id: "5A0CF1E92291778A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3FE665B5072F06EC"
+					biome: "terralith:arid_highlands"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "5EC2FFA3D7105391"
+			rewards: [
+				{
+					id: "31C7D3D33B1BF522"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1E44ECB6E544C968"
+					biome: "terralith:ashen_savanna"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "50276E91EEA2087F"
+			rewards: [
+				{
+					id: "3920531995AFFE5E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "151AD0E9539B539C"
+					biome: "terralith:basalt_cliffs"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "5D53D6AE519E13BF"
+			rewards: [
+				{
+					id: "1F2646830646C6E3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "341A87227C244E68"
+					biome: "terralith:bryce_canyon"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "7ED67CC46344D24C"
+			rewards: [
+				{
+					id: "5CB7B5CE3D6680B0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "33AEBD2B6BEA377A"
+					biome: "terralith:caldera"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "1FB45D94AF6CE987"
+			rewards: [
+				{
+					id: "53D98E01103B121E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1CD0ACD46429D5AF"
+					biome: "terralith:desert_canyon"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "5A04BD7BF4F64B6A"
+			rewards: [
+				{
+					id: "3FCADFC10357D7CB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5D459B4441640B4F"
+					biome: "terralith:desert_oasis"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "53AC7382613AAB24"
+			rewards: [
+				{
+					id: "3DC545E62A001B1B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1B4980A38B25135B"
+					biome: "terralith:desert_spires"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "7BF8A6D6C8BAF01C"
+			rewards: [
+				{
+					id: "79BB3F22C10223F9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "535C4FB2FB330A47"
+					biome: "terralith:emerald_peaks"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "71D45BC3C9318233"
+			rewards: [
+				{
+					id: "3A56439EF72DBEA3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "16F0CFC9D587994E"
+					biome: "terralith:fractured_savanna"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "5C6433AE97619012"
+			rewards: [
+				{
+					id: "5C1CF73E11EFD77D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "13D589D7219E4D70"
+					biome: "terralith:granite_cliffs"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "3F506B5D61C2768A"
+			rewards: [
+				{
+					id: "19742240D4F94BCC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "53CEC5539A83126D"
+					biome: "terralith:gravel_desert"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "7E649301BB2EC34E"
+			rewards: [
+				{
+					id: "34D3AB8B4DD49332"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "51AFAA5D7A2094FD"
+					biome: "terralith:haze_mountain"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "37860A437278753C"
+			rewards: [
+				{
+					id: "7D07E5C982054B60"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "165DCD55C2576BA3"
+					biome: "terralith:hot_shrubland"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "31EE82B13AC9B090"
+			rewards: [
+				{
+					id: "58E78184A0F7930B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1E5CEA940708F91E"
+					biome: "terralith:lush_desert"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "301ED463B2CDAFC8"
+			rewards: [
+				{
+					id: "7855007253FA2CFF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "79185D6F9BF3D917"
+					biome: "terralith:painted_mountains"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "1569508CD97954E9"
+			rewards: [
+				{
+					id: "177CD1BBC8A4348F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "73313CEBD440D05B"
+					biome: "terralith:red_oasis"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "352FF7EA56E9CA20"
+			rewards: [
+				{
+					id: "18FDA5AFDC32B72C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7EE6AA63CDA00A89"
+					biome: "terralith:rocky_mountains"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "18261FD8C4102C44"
+			rewards: [
+				{
+					id: "5A2701B2311EDC23"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1DEB2CCE077D683F"
+					biome: "terralith:rocky_shrubland"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "7EA4D20E0710A041"
+			rewards: [
+				{
+					id: "3AA0F343C0CF7AC0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7C5083460918C620"
+					biome: "terralith:sandstone_valley"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "375CB84C10332717"
+			rewards: [
+				{
+					id: "193AF48C5ACE696C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "30A7E08FBE2FA8EF"
+					biome: "terralith:savanna_badlands"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "1E96003E96D27C86"
+			rewards: [
+				{
+					id: "5DC16E46C45341D9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "359981C5EDC3280A"
+					biome: "terralith:savanna_slopes"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "74EC6705E0C70AFC"
+			rewards: [
+				{
+					id: "50D2F8D5B6486A96"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7E8ADDE0EF0C7E09"
+					biome: "terralith:scarlet_mountains"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "59DC64B3FF59EC38"
+			rewards: [
+				{
+					id: "5EEA28AAED3F6EF6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "71007EF109DEC82A"
+					biome: "terralith:stony_spires"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			id: "7FB2498C89837F34"
+			rewards: [
+				{
+					id: "3E5CECBF7EEB1163"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "51321DF54373104C"
+					biome: "terralith:volcanic_crater"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			id: "5818C6CAD3DF1BB6"
+			rewards: [
+				{
+					id: "5CC61BBE062569C5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "399C0F16AA545FCC"
+					biome: "terralith:volcanic_peaks"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			id: "199021D17FC56D19"
+			rewards: [
+				{
+					id: "3478558C3F659BDF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "380DF45FD4AD422E"
+					biome: "terralith:warped_mesa"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			id: "7E52D8CF340A4382"
+			rewards: [
+				{
+					id: "3B563FA34C164F33"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "15364B065F1BD7CB"
+					biome: "terralith:white_cliffs"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			id: "1FCF1C67412C775B"
+			rewards: [
+				{
+					id: "5FA071C738E7A6CF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7824CA6E755073A9"
+					biome: "terralith:white_mesa"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 10.5d
+		}
+		{
+			id: "1782201938FCBC6E"
+			rewards: [
+				{
+					id: "7A32BBBDA7994B08"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "37EC26BFDFB51BD7"
+					biome: "terralith:windswept_spires"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "5FF228B054EB09D1"
+			rewards: [
+				{
+					id: "514B0C5594D7A324"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "79CC7099F3A2716D"
+					biome: "terralith:yosemite_cliffs"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"554CBA900E2A529C"
+				"5EDAA70803680AE6"
+				"7FBD19CC6160924E"
+				"1F4BEB4B37DD7E67"
+				"5B7243EAF090C62A"
+				"3CF943D5650D1040"
+				"3D1D5FA164307BA9"
+				"395B423B6D55A7DF"
+				"77AAA3C1767B1106"
+				"5BD720A826481187"
+				"33ACC5B6084583A8"
+				"530BDD7431138935"
+				"363322B7B210FDDB"
+				"7A0D184917E5C636"
+				"5EC2FFA3D7105391"
+				"50276E91EEA2087F"
+				"5D53D6AE519E13BF"
+				"7ED67CC46344D24C"
+				"1FB45D94AF6CE987"
+				"5A04BD7BF4F64B6A"
+				"53AC7382613AAB24"
+				"7BF8A6D6C8BAF01C"
+				"71D45BC3C9318233"
+				"5C6433AE97619012"
+				"3F506B5D61C2768A"
+				"7E649301BB2EC34E"
+				"37860A437278753C"
+				"31EE82B13AC9B090"
+				"301ED463B2CDAFC8"
+				"1569508CD97954E9"
+				"352FF7EA56E9CA20"
+				"18261FD8C4102C44"
+				"7EA4D20E0710A041"
+				"375CB84C10332717"
+				"1E96003E96D27C86"
+				"74EC6705E0C70AFC"
+				"59DC64B3FF59EC38"
+				"7FB2498C89837F34"
+				"5818C6CAD3DF1BB6"
+				"199021D17FC56D19"
+				"7E52D8CF340A4382"
+				"1FCF1C67412C775B"
+				"1782201938FCBC6E"
+				"5FF228B054EB09D1"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:campfire"
+			}
+			id: "33505F9D686A07C6"
+			rewards: [
+				{
+					id: "566D42912A35E40B"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1D9EE27E7FB92255"
+					item: {
+						count: 1
+						id: "minecraft:campfire"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "7E84A09B722D98C9"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 25
+		}
+	]
+}

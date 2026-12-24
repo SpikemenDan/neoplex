@@ -1,0 +1,1071 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_ruin_and_tower"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:mossy_stone_bricks"
+	}
+	id: "18B5F73CBB1CBDC4"
+	order_index: 80
+	quest_links: []
+	quests: [
+		{
+			id: "74CAE93819275A54"
+			rewards: [
+				{
+					id: "1C67F39AC5CB23CB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "78B5B618758CD451"
+					type: "structure"
+					structure: "structory:abandoned_camp"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "19F112A65A485E73"
+			rewards: [
+				{
+					id: "511108F456D75B41"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1207086D8D8779FE"
+					type: "structure"
+					structure: "structory:abandoned_chapel"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "5B700C9FC7D0B502"
+			rewards: [
+				{
+					id: "360D469DC26F803D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3AA6F7CEA0CB86B9"
+					type: "structure"
+					structure: "structory:boat"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1867D0F6FC094681"
+			rewards: [
+				{
+					id: "51CA90E091B8B348"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3D4EFBD58F1DD51E"
+					type: "structure"
+					structure: "structory:dense_forest_ruin"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1FB2EA6898C20633"
+			rewards: [
+				{
+					id: "1DD8824790AD44E7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "37DDC91B55E3B4FB"
+					type: "structure"
+					structure: "structory:firetower"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "5D6984C5F03549D1"
+			rewards: [
+				{
+					id: "51B748D96FCD5563"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7B56992D1B877C30"
+					type: "structure"
+					structure: "structory:graveyard"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "15E41DB86EBEA35B"
+			rewards: [
+				{
+					id: "32D945B3488C8A7C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7BF801298BC4960A"
+					type: "structure"
+					structure: "structory:jungle_ruin"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "540C14D49193C323"
+			rewards: [
+				{
+					id: "769A88B33EC0E433"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3F91A89039FC62BA"
+					type: "structure"
+					structure: "structory:northern_ruin"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "383880849DE227CE"
+			rewards: [
+				{
+					id: "5B45FDB593698D70"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "39E5B3349573EB33"
+					type: "structure"
+					structure: "structory:old_manor"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "3575379798D6F350"
+			rewards: [
+				{
+					id: "3C607A4A5D757CFA"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "76E36E475AAC0F0B"
+					type: "structure"
+					structure: "structory:outcast_villager_desert"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "5AA5CAA7D330DBA1"
+			rewards: [
+				{
+					id: "704011999ADE28E8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1673E736C6DE7EDD"
+					type: "structure"
+					structure: "structory:outcast_villager_grassy"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "1555F3123B73EF4B"
+			rewards: [
+				{
+					id: "181032BC8CFB8EEB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5C614FC5DC7DD05E"
+					type: "structure"
+					structure: "structory:ruin_grassy"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3DD3B43CF83C1150"
+			rewards: [
+				{
+					id: "50787632D08892FB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1B0D8AEC5F415137"
+					type: "structure"
+					structure: "structory:swamp_ruin"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "189CAEBD36F5DB89"
+			rewards: [
+				{
+					id: "7CB6362566F41A3A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3F490D65F60DADC5"
+					type: "structure"
+					structure: "structory:taiga_ruin_surface"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "335E3966BCEDBE25"
+			rewards: [
+				{
+					id: "1F13223055C1ADEB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "58C8E195E1B039CA"
+					type: "structure"
+					structure: "structory:taiga_ruin_underground"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "72303F98FC38F24D"
+			rewards: [
+				{
+					id: "5CEBC6729254B775"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "14DCE4218D57C1C7"
+					type: "structure"
+					structure: "structory_towers:ancient_temple"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "5CA9BF8D92407C98"
+			rewards: [
+				{
+					id: "32300B7CF769DE67"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5D13DDAEC58ED15D"
+					type: "structure"
+					structure: "structory_towers:engineer_tower"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "729B4F8D6C91AA0B"
+			rewards: [
+				{
+					id: "7D2586CAA574938C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5A644319358BCECE"
+					type: "structure"
+					structure: "structory_towers:farmer_outpost"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "7189F4526FCB1415"
+			rewards: [
+				{
+					id: "7EB08A45FC3800E2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "14963D79FC0B8F2A"
+					type: "structure"
+					structure: "structory_towers:foraging_outpost"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "748CACCC56FE9ED6"
+			rewards: [
+				{
+					id: "3CE92B7E7BCD9F43"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "76D36BE2A4DE068A"
+					type: "structure"
+					structure: "structory_towers:great_toadstool"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "158D8B9BFCDD4BA9"
+			rewards: [
+				{
+					id: "723FC506B2139D9E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1803926BC7B3D805"
+					type: "structure"
+					structure: "structory_towers:lighthouse"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "1783DA0A5C568B97"
+			rewards: [
+				{
+					id: "39485B599A332BFC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7A72C4E61DA4999F"
+					type: "structure"
+					structure: "structory_towers:mirage_outpost"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "1F21F95494F034DD"
+			rewards: [
+				{
+					id: "153AFA2A2B5B3B00"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "382B50742C3C5DEB"
+					type: "structure"
+					structure: "structory_towers:nomad_outpost"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "7643EEAF3F0B307E"
+			rewards: [
+				{
+					id: "502C59B18391FEB6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5754CC2D376ED4A8"
+					type: "structure"
+					structure: "structory_towers:ocean_pillar"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "74926546F1FA2F30"
+			rewards: [
+				{
+					id: "3804EE8735A67417"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "512CAB4EA8DDB93C"
+					type: "structure"
+					structure: "structory_towers:overgrown_mangrove"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "3EB6D5E9C072D4A0"
+			rewards: [
+				{
+					id: "5032824B7039EEB6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3A65D3103F9051A0"
+					type: "structure"
+					structure: "structory_towers:pillager_lookout"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "11B90D5944168F82"
+			rewards: [
+				{
+					id: "395871484A6740EE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "10ED3207D2DE2981"
+					type: "structure"
+					structure: "structory_towers:quarter_outpost"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "5CAEB0D0A3099DE4"
+			rewards: [
+				{
+					id: "726D51E57C6F52B2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7CEF28F40EAF3A27"
+					type: "structure"
+					structure: "structory_towers:sacred_relic_temple"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "1E22645AFC9E6623"
+			rewards: [
+				{
+					id: "1B60683008EE48EF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1B4329AEA106F9B5"
+					type: "structure"
+					structure: "structory_towers:small_firetower"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "7FEAE3EAEE91DC44"
+			rewards: [
+				{
+					id: "70AFFDDD0D055B40"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "32CF290778E06D64"
+					type: "structure"
+					structure: "structory_towers:taiga_outpost"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "13833AE05100F401"
+			rewards: [
+				{
+					id: "5485C4F333DCDB7F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "108AF0EF28D2C114"
+					type: "structure"
+					structure: "structory_towers:warped_greatsword"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "188676ED82D45AB5"
+			rewards: [
+				{
+					id: "37CC4810DE09D138"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7C636C36DE569377"
+					type: "structure"
+					structure: "structory_towers:wizard_tower"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "7B084BEDD78EC0AE"
+			rewards: [
+				{
+					id: "76858F25D36EA1CD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3DD99DCF0DA4FDF5"
+					type: "structure"
+					structure: "terralith:desert_outpost"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "5B05B778DDA38D0E"
+			rewards: [
+				{
+					id: "341C93652B1EFE13"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "180F7EA814911AC6"
+					type: "structure"
+					structure: "terralith:glacial_hut"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "55D4A35F62C2E1CB"
+			rewards: [
+				{
+					id: "193B01B75F37ECAD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3BB000A153EF7F51"
+					type: "structure"
+					structure: "terralith:igloo"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "58F239F2FEB75F91"
+			rewards: [
+				{
+					id: "138E0671B218611E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "74225336D6653FF5"
+					type: "structure"
+					structure: "terralith:mage_complex"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "578124FC27B5948E"
+			rewards: [
+				{
+					id: "1DA9369503E399B5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "50E051B9EE43C6A1"
+					type: "structure"
+					structure: "terralith:mage_tower"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			id: "5566EBC3C2C25EB1"
+			rewards: [
+				{
+					id: "366B2286DC157A2B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7B61FE7EF4E63B9E"
+					type: "structure"
+					structure: "terralith:mage_tower_autumn"
+				}
+			]
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			id: "5F98FE1DD3DA1209"
+			rewards: [
+				{
+					id: "31D0EC297DDF0FBB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1E1C0FB45788CAB7"
+					type: "structure"
+					structure: "terralith:mage_tower_spring"
+				}
+			]
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			id: "7D7513CDADC83B24"
+			rewards: [
+				{
+					id: "3B7BD44019909A41"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7DFECC54B270A2B8"
+					type: "structure"
+					structure: "terralith:mage_tower_summer"
+				}
+			]
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			id: "19A1A1E57001536A"
+			rewards: [
+				{
+					id: "383E2B8E21FBC5C8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "791092B4FB711CFD"
+					type: "structure"
+					structure: "terralith:mage_tower_winter"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			id: "711CA04B2A1F0C4F"
+			rewards: [
+				{
+					id: "31DB78D75B5675DE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "76516FCED870DD5F"
+					type: "structure"
+					structure: "terralith:spire"
+				}
+			]
+			x: 1.5d
+			y: 10.5d
+		}
+		{
+			id: "18DA40228047FF4F"
+			rewards: [
+				{
+					id: "7DB4E9A44B87F3E0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5EEAF11362D4EA9C"
+					type: "structure"
+					structure: "terralith:valley_lodge"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "53F44741913E12A1"
+			rewards: [
+				{
+					id: "1EFF8CD43781983B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "1F1CD301E180AE0A"
+					type: "structure"
+					structure: "meadow:chalet"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			id: "5E9C19D183144444"
+			rewards: [
+				{
+					id: "711A3E9CC9EB4D44"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5F4D999EBEFE987C"
+					type: "structure"
+					structure: "meadow:chapel"
+				}
+			]
+			x: 6.0d
+			y: 10.5d
+		}
+		{
+			id: "7D50CA4ADB5F7AD9"
+			rewards: [
+				{
+					id: "711AE5A2B67BBE0E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "32C86FE97348BB91"
+					type: "structure"
+					structure: "meadow:logging_camp"
+				}
+			]
+			x: 7.5d
+			y: 10.5d
+		}
+		{
+			id: "729E2731E84E68C1"
+			rewards: [
+				{
+					id: "32FE8716AAD9382B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "12C336DA41C4DADB"
+					type: "structure"
+					structure: "meadow:monument"
+				}
+			]
+			x: 9.0d
+			y: 10.5d
+		}
+		{
+			id: "5285383970E8101D"
+			rewards: [
+				{
+					id: "17543887F271A8C2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "333D5990F9684DB1"
+					type: "structure"
+					structure: "meadow:observation_post"
+				}
+			]
+			x: 10.5d
+			y: 10.5d
+		}
+		{
+			id: "79EFABDDC4F998DA"
+			rewards: [
+				{
+					id: "786C4CFDAC942C6C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "38B174211A6F9825"
+					type: "structure"
+					structure: "bakery:bakery"
+				}
+			]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			id: "16CBB2C526F7DE5F"
+			rewards: [
+				{
+					id: "5195E41F89B2A614"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7A1BAE339E2812F5"
+					type: "structure"
+					structure: "brewery:brewfest_tent"
+				}
+			]
+			x: 1.5d
+			y: 12.0d
+		}
+		{
+			id: "5546E764F38FF20E"
+			rewards: [
+				{
+					id: "3DD01219026715AC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "556B88CCA50ADA9B"
+					type: "structure"
+					structure: "minecraft:trail_ruins"
+				}
+			]
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"74CAE93819275A54"
+				"19F112A65A485E73"
+				"5B700C9FC7D0B502"
+				"1867D0F6FC094681"
+				"1FB2EA6898C20633"
+				"5D6984C5F03549D1"
+				"15E41DB86EBEA35B"
+				"540C14D49193C323"
+				"383880849DE227CE"
+				"3575379798D6F350"
+				"5AA5CAA7D330DBA1"
+				"1555F3123B73EF4B"
+				"3DD3B43CF83C1150"
+				"189CAEBD36F5DB89"
+				"335E3966BCEDBE25"
+				"72303F98FC38F24D"
+				"5CA9BF8D92407C98"
+				"729B4F8D6C91AA0B"
+				"7189F4526FCB1415"
+				"748CACCC56FE9ED6"
+				"158D8B9BFCDD4BA9"
+				"1783DA0A5C568B97"
+				"1F21F95494F034DD"
+				"7643EEAF3F0B307E"
+				"74926546F1FA2F30"
+				"3EB6D5E9C072D4A0"
+				"11B90D5944168F82"
+				"5CAEB0D0A3099DE4"
+				"1E22645AFC9E6623"
+				"7FEAE3EAEE91DC44"
+				"13833AE05100F401"
+				"188676ED82D45AB5"
+				"7B084BEDD78EC0AE"
+				"5B05B778DDA38D0E"
+				"55D4A35F62C2E1CB"
+				"58F239F2FEB75F91"
+				"578124FC27B5948E"
+				"5566EBC3C2C25EB1"
+				"5F98FE1DD3DA1209"
+				"7D7513CDADC83B24"
+				"19A1A1E57001536A"
+				"711CA04B2A1F0C4F"
+				"18DA40228047FF4F"
+				"53F44741913E12A1"
+				"5E9C19D183144444"
+				"7D50CA4ADB5F7AD9"
+				"729E2731E84E68C1"
+				"5285383970E8101D"
+				"79EFABDDC4F998DA"
+				"16CBB2C526F7DE5F"
+				"5546E764F38FF20E"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:chiseled_bookshelf"
+			}
+			id: "5792C23509A48059"
+			rewards: [
+				{
+					id: "5DDECD28788BA292"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5D5DAF43A3C2A408"
+					item: {
+						count: 1
+						id: "minecraft:chiseled_bookshelf"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "5C779F91394CCF6A"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 25
+		}
+	]
+}

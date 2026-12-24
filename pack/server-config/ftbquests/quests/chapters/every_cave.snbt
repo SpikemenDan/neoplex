@@ -1,0 +1,371 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_cave"
+	group: "7E822E2D7A64E103"
+	icon: {
+		count: 1
+		id: "minecraft:glow_lichen"
+	}
+	id: "56C69A10CAED6C92"
+	order_index: 76
+	quest_links: []
+	quests: [
+		{
+			id: "772292A156AD92C1"
+			rewards: [
+				{
+					id: "351FB89B30A589EF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "349AA3770043B99E"
+					biome: "minecraft:lush_caves"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "1FF690C1A5020366"
+			rewards: [
+				{
+					id: "7E75D3B9391FEFB5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "34F2B760FFFBFC05"
+					biome: "minecraft:dripstone_caves"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "1BAA9E78832A288A"
+			rewards: [
+				{
+					id: "5828C3F521B0C528"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "16A9C0216B312D8A"
+					biome: "minecraft:deep_dark"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "3774CD257723F6DD"
+			rewards: [
+				{
+					id: "3DAC5FE471CAFCBD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7A379DDEE82FE1A8"
+					biome: "yungscavebiomes:frosted_caves"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "5F09DB1CA991F0F5"
+			rewards: [
+				{
+					id: "30537A9B14E51487"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "304482398A1DA97B"
+					biome: "yungscavebiomes:lost_caves"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "7D46C9ABEC4E8C28"
+			rewards: [
+				{
+					id: "7B7C0933F8458A3B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "57E4D3EAF0E92DFD"
+					biome: "terralith:cave/andesite_caves"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "7B512EEBC8462996"
+			rewards: [
+				{
+					id: "345B6A1A2C34FF76"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "30EF2D04EB773284"
+					biome: "terralith:cave/deep_caves"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "7E64ED760DDB9A8A"
+			rewards: [
+				{
+					id: "762DEEF299CA5F51"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "5A9C80F4925F1BEF"
+					biome: "terralith:cave/diorite_caves"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "32F20BDE75727890"
+			rewards: [
+				{
+					id: "71BEE613A4F063E0"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3E60B34FA58E67F3"
+					biome: "terralith:cave/frostfire_caves"
+					type: "biome"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "10B7B6C4DA85EDA7"
+			rewards: [
+				{
+					id: "710D39DE10E2ACD2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "7512EE16A6F14809"
+					biome: "terralith:cave/fungal_caves"
+					type: "biome"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "1E496A785EF02C25"
+			rewards: [
+				{
+					id: "5722DA3F714139B1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3B38BF5C4323917E"
+					biome: "terralith:cave/granite_caves"
+					type: "biome"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "34317109D1B8346A"
+			rewards: [
+				{
+					id: "532C7F91C724ACE3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "3AC10BCEE3448166"
+					biome: "terralith:cave/infested_caves"
+					type: "biome"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "1D4E58A3E121499E"
+			rewards: [
+				{
+					id: "75B4C9DF1BC74486"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "78961FE84293F8F5"
+					biome: "terralith:cave/mantle_caves"
+					type: "biome"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "3C5CC098A9EB2DA9"
+			rewards: [
+				{
+					id: "5F5F856D93D243F3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "51ED34BC55456B87"
+					biome: "terralith:cave/thermal_caves"
+					type: "biome"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "594AD0A6B2D39161"
+			rewards: [
+				{
+					id: "787102D4986420F3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "76404394E296D36C"
+					biome: "terralith:cave/tuff_caves"
+					type: "biome"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "505D79A6D248438A"
+			rewards: [
+				{
+					id: "7266FA0746352AC9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "722E8E85A6F34EB0"
+					biome: "terralith:cave/underground_jungle"
+					type: "biome"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"772292A156AD92C1"
+				"1FF690C1A5020366"
+				"1BAA9E78832A288A"
+				"3774CD257723F6DD"
+				"5F09DB1CA991F0F5"
+				"7D46C9ABEC4E8C28"
+				"7B512EEBC8462996"
+				"7E64ED760DDB9A8A"
+				"32F20BDE75727890"
+				"10B7B6C4DA85EDA7"
+				"1E496A785EF02C25"
+				"34317109D1B8346A"
+				"1D4E58A3E121499E"
+				"3C5CC098A9EB2DA9"
+				"594AD0A6B2D39161"
+				"505D79A6D248438A"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:lantern"
+			}
+			id: "72BCD8836AF0C6A4"
+			rewards: [
+				{
+					id: "50ADC513BB105787"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5DDBEE24470AD295"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "5FE0700158E71EEF"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+			min_required_dependencies: 9
+		}
+	]
+}
