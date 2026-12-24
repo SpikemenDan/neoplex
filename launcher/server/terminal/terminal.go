@@ -1,0 +1,326 @@
+// Package terminal is Neoplex Server without a window: for a PC with no
+// screen, and for the background service.
+package terminal
+
+import (
+	"bufio"
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"os/signal"
+	"slices"
+	"strings"
+	"syscall"
+	"time"
+
+	"neoplex.dev/launcher/core"
+)
+
+const help = `Neoplex Server installs, updates and runs the Neoplex Minecraft server.
+
+  neoplex-server             open the window, or this if there's no screen
+  neoplex-server --terminal  stay in the terminal
+
+While the server is on, type commands such as: auth whitelist add ONLINE Steve
+  stop    save the world and stop the server
+  Ctrl+C  leave a server that runs in the background, or stop it if it doesn't
+`
+
+// Main does what the arguments say and returns the exit code.
+func Main(version string, args []string) int {
+	switch {
+	case slices.Contains(args, "--version"):
+		fmt.Println("Neoplex Server", version)
+		return 0
+	case slices.Contains(args, "--help"), slices.Contains(args, "-h"):
+		fmt.Print(help)
+		return 0
+	}
+	s, err := core.NewServer()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
+	if slices.Contains(args, core.ServiceArg) {
+		s.Log("Neoplex Server %s, in the background", version)
+		err = service(s, version, args)
+	} else {
+		s.Log("Neoplex Server %s, in a terminal", version)
+		t := &term{Server: s, in: bufio.NewReader(os.Stdin)}
+		err = t.run(version, args)
+	}
+	if err != nil {
+		s.Log("%v", err)
+		fmt.Fprintln(os.Stderr, "\n"+describe(err))
+		return 1
+	}
+	return 0
+}
+
+func describe(err error) string {
+	var u *core.UserError
+	if !errors.As(err, &u) {
+		return err.Error()
+	}
+	if u.Err != nil {
+		return u.Msg + "\n(" + u.Err.Error() + ")"
+	}
+	return u.Msg
+}
+
+// signals ends ctx, which is what stops an install or the server.
+func signals() (context.Context, context.CancelFunc) {
+	return signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+}
+
+// updateSelf only comes back if this copy stays. It returns the version that
+// it couldn't get, if any.
+func updateSelf(ctx context.Context, s *core.Server, version string, args []string) string {
+	if version == "dev" || slices.Contains(args, core.UpdatedArg) {
+		return ""
+	}
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
+	defer cancel()
+	v := core.NewerLauncher(ctx, version)
+	if v != "" {
+		s.Log("updating from %s to %s", version, v)
+		s.Log("app update: %v", s.UpdateSelf(ctx, v))
+	}
+	return v
+}
+
+// service updates and runs the server until it's stopped. The system starts
+// it again after an error.
+func service(s *core.Server, version string, args []string) error {
+	ctx, cancel := signals()
+	defer cancel()
+	if !s.Own(func() { cancel(); s.Stop() }) {
+		return errors.New("another copy of Neoplex Server is open, so this one can't run the server")
+	}
+	s.Hold(true)
+	defer time.Sleep(time.Second) // so that followers hear how it ended
+	updateSelf(ctx, s, version, args)
+	if s.InstalledVersion() == "" || !s.EULAAccepted() {
+		s.Hold(false)
+		s.Log("nothing to run: open Neoplex Server and finish the setup first")
+		return nil
+	}
+	step := ""
+	note, err := s.Prepare(ctx, false, func(p core.Progress) {
+		if w, _, _ := strings.Cut(p.Step, ":"); w != step {
+			step = w
+			s.Say(p.Step)
+		}
+	})
+	if err == nil {
+		if note != "" {
+			s.Say(note)
+		}
+		err = ctx.Err()
+	}
+	if err == nil {
+		err = s.Run(ctx)
+	}
+	if err != nil {
+		if ctx.Err() == nil {
+			s.Say(describe(err))
+			s.Hold(false)
+			return err
+		}
+		s.Hold(false)
+		return nil
+	}
+	go func() { <-ctx.Done(); s.Stop() }()
+	s.Wait()
+	if s.Status().Crashed {
+		return errors.New("the server stopped by itself")
+	}
+	return nil
+}
+
+type term struct {
+	*core.Server
+	in    *bufio.Reader
+	shown int // lines of the console already printed
+}
+
+func (t *term) ask(question string) (string, error) {
+	fmt.Print(question)
+	l, err := t.in.ReadString('\n')
+	if err != nil && l == "" {
+		if err == io.EOF {
+			err = errors.New("stopped, because there was no answer")
+		}
+		return "", err
+	}
+	return strings.TrimSpace(l), nil
+}
+
+func (t *term) run(version string, args []string) error {
+	if !t.Own(t.Stop) {
+		if t.Follow() && t.Status().Phase != core.Stopped {
+			fmt.Println("The server is already running.")
+			return t.console(true)
+		}
+		return &core.UserError{Msg: "Neoplex Server is already open in another window or terminal."}
+	}
+	first := t.InstalledVersion() == ""
+	ready, err := t.prepare(version, args, first)
+	if err != nil || !ready {
+		return err
+	}
+	if first && !core.InBackground() {
+		a, err := t.ask("\nStart the server when this PC turns on, and keep it running when you close this terminal? [Y/n] ")
+		if err != nil {
+			return err
+		}
+		if a == "" || strings.EqualFold(a[:1], "y") {
+			if err := core.SetAutoStart(true); err != nil {
+				fmt.Println(describe(err))
+				fmt.Println("For now, the server only runs while this terminal is open.")
+			}
+		}
+	}
+	if core.InBackground() {
+		if err := t.RunInBackground(); err != nil {
+			return err
+		}
+		return t.console(true)
+	}
+	if err := t.Run(context.Background()); err != nil {
+		return err
+	}
+	return t.console(false)
+}
+
+// prepare gets everything in place, asking what it has to.
+func (t *term) prepare(version string, args []string, first bool) (ready bool, err error) {
+	if first {
+		a, err := t.ask("Install the Neoplex server in " + t.Dir() + "?\nPress Enter, or type another folder: ")
+		if err != nil {
+			return false, err
+		}
+		if a == "" {
+			a = t.Dir()
+		}
+		if home, _ := os.UserHomeDir(); strings.HasPrefix(a, "~/") {
+			a = home + a[1:]
+		}
+		if !strings.HasPrefix(a, "/") {
+			return false, &core.UserError{Msg: "Type the whole path, starting with / or ~/."}
+		}
+		if err := t.SetDir(a, false); err != nil {
+			return false, err
+		}
+		if t.Dir() != a {
+			fmt.Println("The server goes in", t.Dir())
+		}
+	}
+	ctx, cancel := signals()
+	defer cancel()
+	if v := updateSelf(ctx, t.Server, version, args); v != "" {
+		fmt.Printf("Neoplex Server %s is out, but this copy couldn't update itself: %s\n", v, core.ReleasesURL)
+	}
+	note, err := t.Prepare(ctx, false, progress())
+	fmt.Println()
+	if ctx.Err() != nil {
+		fmt.Println("Stopped. Finished downloads are kept.")
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	if note != "" {
+		fmt.Println(note)
+	}
+	if t.EULAAccepted() {
+		return true, nil
+	}
+	cancel() // from here on, Ctrl+C just closes this
+	a, err := t.ask("\nTo run a server you have to accept Minecraft's EULA: " + core.EULAURL + "\nType yes to accept it: ")
+	if err != nil {
+		return false, err
+	}
+	if !strings.EqualFold(a, "yes") {
+		fmt.Println("Not accepted, so the server can't start.")
+		return false, nil
+	}
+	return true, t.AcceptEULA()
+}
+
+// progress prints one line per step and keeps the last one up to date.
+func progress() func(core.Progress) {
+	last := ""
+	var at time.Time
+	return func(p core.Progress) {
+		head, _, _ := strings.Cut(p.Step, ":")
+		if head == last && time.Since(at) < 500*time.Millisecond {
+			return
+		}
+		if head != last && last != "" {
+			fmt.Println()
+		}
+		last, at = head, time.Now()
+		fmt.Printf("\r\033[K%s", p.Step)
+	}
+}
+
+// console prints what the server says and passes on what the host types,
+// until the server stops.
+func (t *term) console(background bool) error {
+	if background {
+		fmt.Println("Type stop to stop it. Ctrl+C closes this and leaves it running.")
+	} else {
+		fmt.Println("Type stop, or press Ctrl+C, to save the world and stop.")
+	}
+	ctx, cancel := signals()
+	defer cancel()
+	asked := ctx.Done()
+	stopped := make(chan struct{})
+	go func() { t.Wait(); close(stopped) }()
+	go func() {
+		for {
+			l, err := t.in.ReadString('\n')
+			if err != nil {
+				return
+			}
+			if err := t.Send(l); err != nil {
+				fmt.Println(err)
+			}
+		}
+	}()
+	tick := time.NewTicker(200 * time.Millisecond)
+	defer tick.Stop()
+	for {
+		select {
+		case <-asked:
+			if background {
+				fmt.Println("\nThe server is still running. Open neoplex-server again to see it.")
+				return nil
+			}
+			asked = nil
+			t.Stop()
+		case <-stopped:
+			t.print()
+			if t.Status().Crashed {
+				return &core.UserError{Msg: "The server stopped by itself. The lines above usually say why."}
+			}
+			fmt.Println("The server is off.")
+			return nil
+		case <-tick.C:
+			t.print()
+		}
+	}
+}
+
+func (t *term) print() {
+	lines, total := t.Since(t.shown)
+	t.shown = total
+	for _, l := range lines {
+		if !strings.HasPrefix(l, "> ") { // the host's own typing is on screen
+			fmt.Println(l)
+		}
+	}
+}

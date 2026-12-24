@@ -45,46 +45,45 @@ func neoReady(mcDir, version, markerPath string) bool {
 	return true
 }
 
-// installNeoForge runs the official installer against a temporary folder and
-// then copies the result into .minecraft. That way a failed install leaves
-// nothing behind, and no second "NeoForge" profile shows up in the launcher.
-func (a *App) installNeoForge(ctx context.Context, version string, verify bool, report func(Progress)) error {
+// runNeoInstaller runs the official installer with install, such as
+// --install-client, against a temporary folder and returns that folder. That
+// way a failed install leaves nothing behind.
+func (a *App) runNeoInstaller(ctx context.Context, version, install string, report func(Progress)) (string, error) {
 	java, err := a.findJava(ctx, report)
 	if err != nil {
-		return fmt.Errorf("getting Java: %w", err)
+		return "", fmt.Errorf("getting Java: %w", err)
 	}
 	report(Progress{Step: "Downloading the NeoForge installer"})
 	name := "neoforge-" + version + "-installer.jar"
 	base := neoMaven + version + "/" + name
 	sum, err := fetchBytes(ctx, base+".sha256")
 	if err != nil {
-		return err
+		return "", err
 	}
-	stage := filepath.Join(a.DataDir, "tmp-neoforge")
+	stage := a.neoStage()
 	os.RemoveAll(stage)
-	defer os.RemoveAll(stage)
 	jar := filepath.Join(stage, name)
 	if err := download(ctx, base, jar, "sha256", strings.TrimSpace(string(sum)), nil); err != nil {
-		return err
+		return "", err
 	}
 	mc := filepath.Join(stage, "mc")
 	if err := os.MkdirAll(mc, 0o755); err != nil {
-		return err
+		return "", err
 	}
 	if err := os.WriteFile(filepath.Join(mc, "launcher_profiles.json"), []byte(`{"profiles":{}}`), 0o644); err != nil {
-		return err
+		return "", err
 	}
 	report(Progress{Step: "Installing NeoForge " + version + " (about a minute)"})
-	cmd := exec.CommandContext(ctx, java, "-jar", jar, "--install-client", mc)
+	cmd := exec.CommandContext(ctx, java, "-jar", jar, install, mc)
 	cmd.Dir = stage
 	hideWindow(cmd)
 	out, err := cmd.StdoutPipe()
 	if err != nil {
-		return err
+		return "", err
 	}
 	cmd.Stderr = cmd.Stdout
 	if err := cmd.Start(); err != nil {
-		return err
+		return "", err
 	}
 	var last string
 	sc := bufio.NewScanner(out)
@@ -97,20 +96,37 @@ func (a *App) installNeoForge(ctx context.Context, version string, verify bool, 
 	}
 	io.Copy(io.Discard, out)
 	if err := cmd.Wait(); err != nil {
-		return fmt.Errorf("the NeoForge installer failed: %s (%w)", last, err)
+		return "", fmt.Errorf("the NeoForge installer failed: %s (%w)", last, err)
+	}
+	return mc, nil
+}
+
+func (a *App) neoStage() string { return filepath.Join(a.DataDir, "tmp-neoforge") }
+
+// installNeoForge installs it for players and copies the result into
+// .minecraft, so no second "NeoForge" profile shows up in the launcher.
+func (a *App) installNeoForge(ctx context.Context, version string, verify bool, report func(Progress)) error {
+	defer os.RemoveAll(a.neoStage())
+	mc, err := a.runNeoInstaller(ctx, version, "--install-client", report)
+	if err != nil {
+		return err
 	}
 	id := "neoforge-" + version
 	if _, err := os.Stat(filepath.Join(mc, "versions", id, id+".json")); err != nil {
-		return fmt.Errorf("the NeoForge installer finished without installing: %s", last)
+		return fmt.Errorf("the NeoForge installer finished without installing")
 	}
-
 	report(Progress{Step: "Finishing NeoForge"})
+	return a.copyNeoForge(mc, a.MinecraftDir, version, verify, "libraries", "versions")
+}
+
+// copyNeoForge copies folders of a finished install to dir and notes them down.
+func (a *App) copyNeoForge(mc, dir, version string, verify bool, folders ...string) error {
 	var before neoMarker
 	if b, err := os.ReadFile(a.markerPath()); err == nil {
 		_ = json.Unmarshal(b, &before)
 	}
 	m := neoMarker{Version: version, Files: map[string]int64{}}
-	for _, top := range []string{"libraries", "versions"} {
+	for _, top := range folders {
 		root := filepath.Join(mc, top)
 		err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
 			if err != nil || d.IsDir() {
@@ -124,7 +140,7 @@ func (a *App) installNeoForge(ctx context.Context, version string, verify bool, 
 			if err != nil {
 				return err
 			}
-			dest := filepath.Join(a.MinecraftDir, rel)
+			dest := filepath.Join(dir, rel)
 			m.Files[filepath.ToSlash(rel)] = info.Size()
 			if have, err := os.Stat(dest); err == nil {
 				if have.Size() == info.Size() && !verify {
@@ -207,7 +223,11 @@ func javaPlatform() string {
 func (a *App) findJava(ctx context.Context, report func(Progress)) (string, error) {
 	plat := javaPlatform()
 	own := filepath.Join(a.DataDir, "java")
-	for _, root := range append(launcherRuntimeDirs(a.MinecraftDir), "") {
+	roots := []string{""}
+	if !a.ownJava {
+		roots = append(launcherRuntimeDirs(a.MinecraftDir), "")
+	}
+	for _, root := range roots {
 		home := filepath.Join(root, javaRuntime, plat, javaRuntime)
 		if root == "" {
 			home = own

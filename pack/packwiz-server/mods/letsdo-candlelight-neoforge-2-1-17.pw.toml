@@ -1,0 +1,8 @@
+name = "letsdo-candlelight-neoforge-2.1.17"
+filename = "letsdo-candlelight-neoforge-2.1.17.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qwbArkQk/versions/QRGqhTOF/letsdo-candlelight-neoforge-2.1.17.jar"
+hash-format = "sha1"
+hash = "a390938d8b751e784db3d49f4dfe31441a19c1ab"

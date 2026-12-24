@@ -1,0 +1,8 @@
+name = "mixauth-1.21.1-1.4.0"
+filename = "mixauth-1.21.1-1.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/GzSiVPHb/versions/9Ojfh1HI/mixauth-1.21.1-1.4.0.jar"
+hash-format = "sha1"
+hash = "ce8898e4f30b0a0cfd08654ef57575defc03b94f"

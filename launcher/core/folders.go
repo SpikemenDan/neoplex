@@ -29,22 +29,29 @@ func (a *App) SuggestGameDir(picked string) (string, error) {
 	if samePath(picked, filepath.Join(a.MinecraftDir, "mods")) {
 		picked = a.MinecraftDir
 	}
-	if !samePath(picked, a.MinecraftDir) && CheckGameDir(picked) == nil {
+	if samePath(picked, a.MinecraftDir) {
+		dir := filepath.Join(picked, folderName)
+		return dir, CheckGameDir(dir)
+	}
+	return suggestDir(picked, folderName, stateName)
+}
+
+func suggestDir(picked, name, state string) (string, error) {
+	if checkDir(picked, state) == nil {
 		return picked, nil
 	}
-	dir := filepath.Join(picked, folderName)
-	if err := CheckGameDir(dir); err != nil {
-		return "", err
-	}
-	return dir, nil
+	dir := filepath.Join(picked, name)
+	return dir, checkDir(dir, state)
 }
 
 // CheckGameDir accepts a missing folder, an empty one, or one we set up.
-func CheckGameDir(dir string) error {
+func CheckGameDir(dir string) error { return checkDir(dir, stateName) }
+
+func checkDir(dir, state string) error {
 	if !filepath.IsAbs(dir) {
 		return fmt.Errorf("%s isn't a full path", dir)
 	}
-	if _, err := os.Stat(filepath.Join(dir, stateName)); err == nil {
+	if _, err := os.Stat(filepath.Join(dir, state)); err == nil {
 		return nil
 	}
 	entries, err := os.ReadDir(dir)

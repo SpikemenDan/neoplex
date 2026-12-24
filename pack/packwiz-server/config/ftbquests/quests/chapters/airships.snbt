@@ -1,0 +1,249 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "airships"
+	group: "3EDFD0F0BE2AB36C"
+	icon: {
+		count: 1
+		id: "aeronautics:propeller_bearing"
+	}
+	id: "10C704CFAEBB76E9"
+	order_index: 14
+	quest_links: []
+	quests: [
+		{
+			id: "78D5CD36A89A0B1F"
+			rewards: [
+				{
+					id: "746DB17E115C5428"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "73B3EAFE3D7C0B8C"
+					count: 8
+					item: {
+						count: 1
+						id: "aeronautics:white_envelope"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "371C66C123D782D8"
+					count: 16L
+					item: {
+						count: 1
+						id: "aeronautics:white_envelope"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "18EF112C22B2B193"
+			dependencies: [
+				"78D5CD36A89A0B1F"
+			]
+			rewards: [
+				{
+					id: "7F7583506B80C4F9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "399A5FC48795EFD6"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "16569C9C5FF02632"
+					item: {
+						count: 1
+						id: "aeronautics:adjustable_burner"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "75DDD1A762CD9FD4"
+			dependencies: [
+				"18EF112C22B2B193"
+			]
+			rewards: [
+				{
+					id: "7EA2BAFB29A236F1"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "397B984314CDDFA5"
+					item: {
+						count: 1
+						id: "aeronautics:wooden_propeller"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7820DEFAB6109FEA"
+					item: {
+						count: 1
+						id: "aeronautics:propeller_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "73FDBD1BEED4DA11"
+			dependencies: [
+				"75DDD1A762CD9FD4"
+			]
+			rewards: [
+				{
+					id: "747FFE03CF06BD19"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "572D97B37034E770"
+					count: 2
+					item: {
+						count: 1
+						id: "aeroworks:lever_module"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3F13F2BDCF9C4B90"
+					item: {
+						count: 1
+						id: "aeroworks:control_desk"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "5CD8C4CD20922040"
+			dependencies: [
+				"73FDBD1BEED4DA11"
+			]
+			rewards: [
+				{
+					id: "30CA8AD5BE12FA67"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "50BD3F859AC290F2"
+					item: {
+						count: 1
+						id: "create:super_glue"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7435A426841A9758"
+					item: {
+						count: 1
+						id: "aeroclaims:claim_block"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "774A7C38BD229C93"
+			dependencies: [
+				"5CD8C4CD20922040"
+			]
+			rewards: [
+				{
+					id: "35C08DC981B06013"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7F3047123320AF69"
+					count: 8
+					item: {
+						count: 1
+						id: "createpropulsion:pine_resin"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5901DE1841B49DB1"
+					item: {
+						count: 1
+						id: "createpropulsion:thruster"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "3016F272D762F46A"
+			dependencies: [
+				"774A7C38BD229C93"
+			]
+			rewards: [
+				{
+					id: "5BB7B4F8E9071D36"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "59E6032FE93C1988"
+					count: 4
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A07685B85D6856B"
+					item: {
+						count: 1
+						id: "create_flight_control:flight_control_computer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+}

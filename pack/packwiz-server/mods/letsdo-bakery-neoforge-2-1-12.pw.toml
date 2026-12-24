@@ -1,0 +1,8 @@
+name = "letsdo-bakery-neoforge-2.1.12"
+filename = "letsdo-bakery-neoforge-2.1.12.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oNB5jhlA/versions/DCBD28KS/letsdo-bakery-neoforge-2.1.12.jar"
+hash-format = "sha1"
+hash = "6eb1920c3d5ee018a344a0fa8595768cd2314078"

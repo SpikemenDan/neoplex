@@ -13,6 +13,8 @@ import (
 	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
+
+	"neoplex.dev/launcher/look"
 )
 
 // errands pass the time while files download.
@@ -72,7 +74,7 @@ func (w *whimsy) launch(at time.Time, pos f32.Point) {
 	if len(w.bursts) > 12 {
 		return
 	}
-	cols := []color.NRGBA{coral, rgb(0xFFC94D), rgb(0xFFF6E0), rgb(0xFFDF8F)}
+	cols := []color.NRGBA{look.Coral, look.RGB(0xFFC94D), look.RGB(0xFFF6E0), look.RGB(0xFFDF8F)}
 	b := burst{at: at}
 	for range 46 {
 		a, v := rand.Float64()*2*math.Pi, 40+rand.Float64()*130

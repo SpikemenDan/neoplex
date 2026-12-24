@@ -1,0 +1,215 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "art_music_and_film"
+	group: "1328117EFB9A6308"
+	icon: {
+		count: 1
+		id: "xercapaint:item_palette"
+	}
+	id: "5AD1354E3994E7D3"
+	order_index: 19
+	quest_links: []
+	quests: [
+		{
+			id: "139A73E06F6EC4DB"
+			rewards: [
+				{
+					id: "7F0EA64624E6341A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "327B6B2E0E5D7642"
+					count: 2
+					item: {
+						count: 1
+						id: "xercapaint:item_canvas"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1BE17B69DA6025B4"
+					item: {
+						count: 1
+						id: "xercapaint:item_palette"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "1202D9E5885E7FB2"
+			dependencies: [
+				"139A73E06F6EC4DB"
+			]
+			rewards: [
+				{
+					id: "3D4D9A68174654C3"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "33EB1FC6A68F6B7B"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:white_dye"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5CD5DA26DDDF8EA1"
+					item: {
+						count: 1
+						id: "xercapaint:item_easel"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "1CDD2661F5BA982E"
+			dependencies: [
+				"1202D9E5885E7FB2"
+			]
+			rewards: [
+				{
+					id: "5448FF62663F9314"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7A89257D6AB85E16"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5EC79D7608108AB4"
+					item: {
+						count: 1
+						id: "immersive_paintings:painting"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "71E20ABB26C21FD2"
+			dependencies: [
+				"1CDD2661F5BA982E"
+			]
+			rewards: [
+				{
+					id: "119406838AF9AEE1"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7B09678A56B66B01"
+					count: 2
+					item: {
+						count: 1
+						id: "etched:blank_music_disc"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "76377E432DA87BA3"
+					item: {
+						count: 1
+						id: "etched:etching_table"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "7B354480148B5A8D"
+			dependencies: [
+				"71E20ABB26C21FD2"
+			]
+			rewards: [
+				{
+					id: "34AD681EED2F7A18"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5071E7F8F0ACA5CF"
+					count: 2
+					item: {
+						count: 1
+						id: "etched:music_label"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1E471AA9AB42402A"
+					item: {
+						count: 1
+						id: "etched:boombox"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "768D43EEC3BE829A"
+			dependencies: [
+				"7B354480148B5A8D"
+			]
+			rewards: [
+				{
+					id: "7B18AA1A754CA1EE"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "763B10D3E97B1383"
+					item: {
+						count: 1
+						id: "vista:hollow_cassette"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10C4C7F9CA54F8F4"
+					item: {
+						count: 1
+						id: "vista:television"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+	]
+}

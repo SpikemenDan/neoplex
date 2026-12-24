@@ -1,0 +1,286 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "create_first_machines"
+	group: "3EDFD0F0BE2AB36C"
+	icon: {
+		count: 1
+		id: "create:cogwheel"
+	}
+	id: "1DE7D932463453C4"
+	order_index: 10
+	quest_links: []
+	quests: [
+		{
+			id: "7AC8497849EBA355"
+			rewards: [
+				{
+					id: "15D6F0D16BE14C89"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7EC3B8DAAD606535"
+					count: 8
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5319CC37A37FD1A2"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "133C4AE09030BF26"
+			dependencies: [
+				"7AC8497849EBA355"
+			]
+			rewards: [
+				{
+					id: "3135A004209C25E8"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1586366F7F38D5AE"
+					count: 8
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A4FF0208236A604"
+					item: {
+						count: 1
+						id: "create:water_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "58EA50B9DF1868FA"
+			dependencies: [
+				"133C4AE09030BF26"
+			]
+			rewards: [
+				{
+					id: "775C4D5550BA2064"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "72087248DA77119B"
+					count: 8
+					item: {
+						count: 1
+						id: "create:iron_sheet"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "171B9212DEC7044D"
+					item: {
+						count: 1
+						id: "create:mechanical_press"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "71F2B0D910ECA68F"
+			dependencies: [
+				"58EA50B9DF1868FA"
+			]
+			rewards: [
+				{
+					id: "5990C8338CADD3F4"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5F4810321D2E371C"
+					item: {
+						count: 1
+						id: "create:basin"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5266FE1CD63BD366"
+					item: {
+						count: 1
+						id: "create:mechanical_mixer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "5E4B5D15C2B085E8"
+			dependencies: [
+				"71F2B0D910ECA68F"
+			]
+			rewards: [
+				{
+					id: "5BA71E16A8B69CCA"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "39514ED3678FA30D"
+					count: 2
+					item: {
+						count: 1
+						id: "create:andesite_funnel"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7D683B82FB75D818"
+					count: 4L
+					item: {
+						count: 1
+						id: "create:belt_connector"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "142A24DCE3056AC6"
+			dependencies: [
+				"5E4B5D15C2B085E8"
+			]
+			rewards: [
+				{
+					id: "7514DD97C4FC3A23"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "54626B140B67ACA2"
+					count: 9
+					item: {
+						count: 1
+						id: "create:brass_nugget"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "156DCE0099DCB5D6"
+					count: 8L
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "569B3CB48785056A"
+			dependencies: [
+				"142A24DCE3056AC6"
+			]
+			rewards: [
+				{
+					id: "138B1E43EB076DB6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "77781AD579CF01B3"
+					count: 2
+					item: {
+						count: 1
+						id: "create:brass_casing"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "172268C2B330FD8A"
+					item: {
+						count: 1
+						id: "create:deployer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			id: "15F9430B4628B0C5"
+			dependencies: [
+				"569B3CB48785056A"
+			]
+			rewards: [
+				{
+					id: "11861485027E5E1D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "57CBA1F269B2E9B7"
+					count: 8
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "554F86064220E4ED"
+					item: {
+						count: 1
+						id: "create:steam_engine"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+}

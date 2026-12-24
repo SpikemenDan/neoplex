@@ -1,0 +1,1223 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_crop"
+	group: "1100755638777667"
+	icon: {
+		count: 1
+		id: "farm_and_charm:corn"
+	}
+	id: "716D25CBE06C20ED"
+	order_index: 63
+	quest_links: []
+	quests: [
+		{
+			id: "3C44C49DDF4EB353"
+			rewards: [
+				{
+					id: "144DED325F77AAAB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B9F6D77995A1BC3"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "3D4FABDD0BF6D813"
+			rewards: [
+				{
+					id: "7C747A07AE1EDA53"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "39398E9086A8ED39"
+					item: {
+						count: 1
+						id: "minecraft:carrot"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "3C3C3CA7880B86A0"
+			rewards: [
+				{
+					id: "1BC2F2EB9F064A06"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3DBCA7E62710A6AD"
+					item: {
+						count: 1
+						id: "minecraft:potato"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "7EB21FE516700C77"
+			rewards: [
+				{
+					id: "5C7C316BC4857C0A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "18856DE22D3984A1"
+					item: {
+						count: 1
+						id: "minecraft:beetroot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "5044BF9A886EA604"
+			rewards: [
+				{
+					id: "34021F445D411269"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3EB943CED7E82E0F"
+					item: {
+						count: 1
+						id: "minecraft:melon_slice"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "74D069B72C5BDC7D"
+			rewards: [
+				{
+					id: "10CEA6C31EC0B7D4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3FB73E93FAE912D3"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "1114125C503D42A6"
+			rewards: [
+				{
+					id: "71CEE9C26DB85BD4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7C465DF107AA2515"
+					item: {
+						count: 1
+						id: "minecraft:sugar_cane"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "734ADD71BDCAF09B"
+			rewards: [
+				{
+					id: "71B97FACD1E68177"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1FBFEF76D7C50AB8"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "729DD51A2E3DCD3C"
+			rewards: [
+				{
+					id: "104DCAD084B8F853"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7119CF9698A4533A"
+					item: {
+						count: 1
+						id: "minecraft:sweet_berries"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "53DE9ACCCA9572AD"
+			rewards: [
+				{
+					id: "1AE7314E1B37E94C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F039080BFD14AC8"
+					item: {
+						count: 1
+						id: "minecraft:glow_berries"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "750EB1A475D21D8A"
+			rewards: [
+				{
+					id: "1A95D7AE49A234A2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "131DAE4F77EDA098"
+					item: {
+						count: 1
+						id: "minecraft:nether_wart"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "7B712208C28E0BCA"
+			rewards: [
+				{
+					id: "165B09F22A7C6F4C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3FCFDF952D4E5316"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "14C919A33A37932C"
+			rewards: [
+				{
+					id: "5F0435B0AD33539C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "11D43E64AD7BEB38"
+					item: {
+						count: 1
+						id: "farmersdelight:cabbage"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "35FD81573AC7252A"
+			rewards: [
+				{
+					id: "3B84B18F227B8037"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "56F0D3A7828CD91B"
+					item: {
+						count: 1
+						id: "farmersdelight:tomato"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "5639196A58EBE094"
+			rewards: [
+				{
+					id: "525BFC687C6E5EB1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "71002A527868799A"
+					item: {
+						count: 1
+						id: "farmersdelight:onion"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "3C8ECE126E8CEB2E"
+			rewards: [
+				{
+					id: "5E9447C2D2A55EB2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "387934EDFBB9F836"
+					item: {
+						count: 1
+						id: "farmersdelight:rice"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "17CFCB88BD784272"
+			rewards: [
+				{
+					id: "5412E68BE87C370D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5835854D70AB8A40"
+					item: {
+						count: 1
+						id: "farm_and_charm:corn"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "5E24D70B2FE9BC87"
+			rewards: [
+				{
+					id: "1C6D19598830AD7F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "31BD34846D2A6534"
+					item: {
+						count: 1
+						id: "farm_and_charm:barley"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "19CB020B267A2BE1"
+			rewards: [
+				{
+					id: "1CCBB40D303019B1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5B6F4D15D4B18035"
+					item: {
+						count: 1
+						id: "farm_and_charm:oat"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "37F53C54DDB66BA7"
+			rewards: [
+				{
+					id: "346A188B2F8BFF21"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5C731E6F4629CC2A"
+					item: {
+						count: 1
+						id: "farm_and_charm:strawberry"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5840BCCEBE95EAFA"
+			rewards: [
+				{
+					id: "332A67828FE43685"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5C724745C07DD08D"
+					item: {
+						count: 1
+						id: "farm_and_charm:lettuce"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "5A7B259F1060CFCF"
+			rewards: [
+				{
+					id: "52FDBF650B8BDA70"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5DDFF8EB2C6B9532"
+					item: {
+						count: 1
+						id: "ubesdelight:ube"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "1C4BC3E860264FE1"
+			rewards: [
+				{
+					id: "323712844929936C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "55982C97673B34CB"
+					item: {
+						count: 1
+						id: "ubesdelight:garlic"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "10488FC8FF201F6F"
+			rewards: [
+				{
+					id: "542807B72CDC5680"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5F8E97A46B1D1683"
+					item: {
+						count: 1
+						id: "ubesdelight:ginger"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "5C6CE9A547189306"
+			rewards: [
+				{
+					id: "73F6921359485EB0"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5C39C502F7AFB98B"
+					item: {
+						count: 1
+						id: "ubesdelight:lemongrass"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "5C96B50DBF8C46E0"
+			rewards: [
+				{
+					id: "3630447765BB6C0F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "137D03A3EF1C69D2"
+					item: {
+						count: 1
+						id: "zenadesidelight:fennel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "774FCBB2250EB82D"
+			rewards: [
+				{
+					id: "3D2DD0BC8291CC20"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1E65517250FD6103"
+					item: {
+						count: 1
+						id: "zenadesidelight:cloves"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "31235697C431761A"
+			rewards: [
+				{
+					id: "115432A8E69A6513"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "783D19FA5701CAF0"
+					item: {
+						count: 1
+						id: "zenadesidelight:cumin"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "79C83C6C02F162D2"
+			rewards: [
+				{
+					id: "717BA6FE4BAD06CA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1F90EB94EDD6F9C0"
+					item: {
+						count: 1
+						id: "zenadesidelight:star_anise"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "169F6A6875C6E866"
+			rewards: [
+				{
+					id: "1D358AFABFE2E221"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3773AB892E7027B2"
+					item: {
+						count: 1
+						id: "zenadesidelight:peppercorn"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "3DDC00E97CC3E657"
+			rewards: [
+				{
+					id: "795ED20CAD295AB2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "719FB13C290EDF7C"
+					item: {
+						count: 1
+						id: "zenadesidelight:coriander"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "37F3E17CF299FAA4"
+			rewards: [
+				{
+					id: "7B90F754C16DEC94"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5E5C803E34E2A977"
+					item: {
+						count: 1
+						id: "zenadesidelight:red_chili"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "749DA1BB4CB683E6"
+			rewards: [
+				{
+					id: "539948268D6DE77E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FAAFB3C69E59C25"
+					item: {
+						count: 1
+						id: "zenadesidelight:green_chili"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "1A31D05114A05C52"
+			rewards: [
+				{
+					id: "7AD8C35796633DDC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "56C97ACDA3862E0A"
+					item: {
+						count: 1
+						id: "zenadesidelight:cinnamon"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "57D2C7589D992D94"
+			rewards: [
+				{
+					id: "527D6B07BD7B8A38"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5E1DC9FA9E2B0311"
+					item: {
+						count: 1
+						id: "zenadesidelight:raw_cashew"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "5AACA3EE5CC8C86C"
+			rewards: [
+				{
+					id: "1474DD9542FD50DD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5B04DF22B3F7D635"
+					item: {
+						count: 1
+						id: "minersdelight:cave_carrot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "78F8A3991C121E48"
+			rewards: [
+				{
+					id: "30A7E8DC4F507417"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "13DAEE1A3B19154A"
+					item: {
+						count: 1
+						id: "mynethersdelight:bullet_pepper"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			id: "55624341132227F3"
+			rewards: [
+				{
+					id: "73C7FE7E5AD0DC72"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3CAB3488C8CFA588"
+					item: {
+						count: 1
+						id: "brewery:hops"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			id: "76CD7A894F3AE484"
+			rewards: [
+				{
+					id: "3BB50635AB9910EE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3EFE4CE3C4E154CC"
+					item: {
+						count: 1
+						id: "vinery:red_grape"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			id: "16205FD68B894534"
+			rewards: [
+				{
+					id: "176B94969758B019"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "37C29DF446AA78C4"
+					item: {
+						count: 1
+						id: "vinery:white_grape"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			id: "5C993E3F80318629"
+			rewards: [
+				{
+					id: "54853A0B5A34DCD9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "18E88AAB1CB092B6"
+					item: {
+						count: 1
+						id: "vinery:savanna_grapes_red"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			id: "5742FA45640A11E3"
+			rewards: [
+				{
+					id: "30A82D1B6B304007"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3C267EF47AE77CEA"
+					item: {
+						count: 1
+						id: "vinery:savanna_grapes_white"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 10.5d
+		}
+		{
+			id: "7767E60E20AA0B1E"
+			rewards: [
+				{
+					id: "766B91BF4D5135F7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "335B80CEED3514CE"
+					item: {
+						count: 1
+						id: "vinery:taiga_grapes_red"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "705A3023413A241F"
+			rewards: [
+				{
+					id: "7BF92EA39615B066"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "36F17A5904EC2F70"
+					item: {
+						count: 1
+						id: "vinery:taiga_grapes_white"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			id: "786BFFB39A32CD3D"
+			rewards: [
+				{
+					id: "30FF433B67CC535F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "74A735C78B301336"
+					item: {
+						count: 1
+						id: "vinery:jungle_grapes_red"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 10.5d
+		}
+		{
+			id: "1BA8EE73A6575413"
+			rewards: [
+				{
+					id: "743FA5E04B52E825"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "31A09C5EBF9DC00E"
+					item: {
+						count: 1
+						id: "vinery:jungle_grapes_white"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 10.5d
+		}
+		{
+			id: "1F0B3A8115AB75BB"
+			rewards: [
+				{
+					id: "33E96C1FA9AB5CD1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "522BD9F7C73FC375"
+					item: {
+						count: 1
+						id: "vinery:cherry"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 10.5d
+		}
+		{
+			id: "32D987212FFAB7D7"
+			rewards: [
+				{
+					id: "171597691906CCC5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3FF1167D54BF7666"
+					item: {
+						count: 1
+						id: "herbalbrews:green_tea_leaf"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 10.5d
+		}
+		{
+			id: "37AB5189A7E40541"
+			rewards: [
+				{
+					id: "3106708246D65379"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1815154DBD23357B"
+					item: {
+						count: 1
+						id: "herbalbrews:yerba_mate_leaf"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			id: "1E972462F984290B"
+			rewards: [
+				{
+					id: "566E330F6A6C47CD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1AB9A305E7642EEE"
+					item: {
+						count: 1
+						id: "herbalbrews:rooibos_leaf"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 12.0d
+		}
+		{
+			id: "31111D34D6A6F893"
+			rewards: [
+				{
+					id: "376F5BCECC9805D3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1E14515A60564E90"
+					item: {
+						count: 1
+						id: "herbalbrews:coffee_beans"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"3C44C49DDF4EB353"
+				"3D4FABDD0BF6D813"
+				"3C3C3CA7880B86A0"
+				"7EB21FE516700C77"
+				"5044BF9A886EA604"
+				"74D069B72C5BDC7D"
+				"1114125C503D42A6"
+				"734ADD71BDCAF09B"
+				"729DD51A2E3DCD3C"
+				"53DE9ACCCA9572AD"
+				"750EB1A475D21D8A"
+				"7B712208C28E0BCA"
+				"14C919A33A37932C"
+				"35FD81573AC7252A"
+				"5639196A58EBE094"
+				"3C8ECE126E8CEB2E"
+				"17CFCB88BD784272"
+				"5E24D70B2FE9BC87"
+				"19CB020B267A2BE1"
+				"37F53C54DDB66BA7"
+				"5840BCCEBE95EAFA"
+				"5A7B259F1060CFCF"
+				"1C4BC3E860264FE1"
+				"10488FC8FF201F6F"
+				"5C6CE9A547189306"
+				"5C96B50DBF8C46E0"
+				"774FCBB2250EB82D"
+				"31235697C431761A"
+				"79C83C6C02F162D2"
+				"169F6A6875C6E866"
+				"3DDC00E97CC3E657"
+				"37F3E17CF299FAA4"
+				"749DA1BB4CB683E6"
+				"1A31D05114A05C52"
+				"57D2C7589D992D94"
+				"5AACA3EE5CC8C86C"
+				"78F8A3991C121E48"
+				"55624341132227F3"
+				"76CD7A894F3AE484"
+				"16205FD68B894534"
+				"5C993E3F80318629"
+				"5742FA45640A11E3"
+				"7767E60E20AA0B1E"
+				"705A3023413A241F"
+				"786BFFB39A32CD3D"
+				"1BA8EE73A6575413"
+				"1F0B3A8115AB75BB"
+				"32D987212FFAB7D7"
+				"37AB5189A7E40541"
+				"1E972462F984290B"
+				"31111D34D6A6F893"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "sereneseasons:calendar"
+			}
+			id: "1A7C6A946EDD2F78"
+			rewards: [
+				{
+					id: "3ADCBC0E13BE1D30"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "19CC1D5FE735B78F"
+					item: {
+						count: 1
+						id: "sereneseasons:calendar"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "5121F0BA3573A974"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

@@ -1,0 +1,8 @@
+name = "jei-1.21.1-neoforge-19.76.1.484"
+filename = "jei-1.21.1-neoforge-19.76.1.484.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar"
+hash-format = "sha1"
+hash = "fddcd847175d82282d6f406c9efa3ff1a95b71de"

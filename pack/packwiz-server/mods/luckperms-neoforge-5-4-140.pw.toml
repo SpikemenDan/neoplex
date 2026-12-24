@@ -1,0 +1,8 @@
+name = "LuckPerms-NeoForge-5.4.140"
+filename = "LuckPerms-NeoForge-5.4.140.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Vebnzrzj/versions/rnvg05YO/LuckPerms-NeoForge-5.4.140.jar"
+hash-format = "sha1"
+hash = "bd368d3254d81120a8c287f79c0467478ad2d73e"

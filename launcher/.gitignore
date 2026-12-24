@@ -1,2 +1,3 @@
 dist/
 *.syso
+/server/linux/window/neoplex-server-window

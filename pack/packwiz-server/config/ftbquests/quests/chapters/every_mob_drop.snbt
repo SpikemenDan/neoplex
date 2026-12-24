@@ -1,0 +1,763 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_mob_drop"
+	group: "1100755638777667"
+	icon: {
+		count: 1
+		id: "minecraft:blaze_rod"
+	}
+	id: "160E1197D2746086"
+	order_index: 67
+	quest_links: []
+	quests: [
+		{
+			id: "76967EAE2D8B80C7"
+			rewards: [
+				{
+					id: "5BA5E00DD0D31080"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3B3204CFF7B77915"
+					item: {
+						count: 1
+						id: "minecraft:rotten_flesh"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "3315FFECB412E694"
+			rewards: [
+				{
+					id: "7EDCE8378530002D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "557F324D26333FF3"
+					item: {
+						count: 1
+						id: "minecraft:bone"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "1991815944A20A4E"
+			rewards: [
+				{
+					id: "3B51C064D2A373CD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "33696D57B35C2471"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "741EB1D190ED2058"
+			rewards: [
+				{
+					id: "3824ECA28129E72F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "518F2EA43329E4B7"
+					item: {
+						count: 1
+						id: "minecraft:spider_eye"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "533C3F03AB2E997E"
+			rewards: [
+				{
+					id: "34E494DE5822651C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50E273365F676F21"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "134CB5FD042D9B9F"
+			rewards: [
+				{
+					id: "542EEE0C63D3BEBB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "70E2776B32F73274"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "54919C405A0DF35D"
+			rewards: [
+				{
+					id: "361FAF180ADC1F85"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "785AA17560A923AD"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "515D0AF2317048DA"
+			rewards: [
+				{
+					id: "1BECB63D2DE2687C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "11EA9F8260629085"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "58AE82C2B2E44BE9"
+			rewards: [
+				{
+					id: "39264E0BBBEEB48C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "724BD7D01D2007F4"
+					item: {
+						count: 1
+						id: "minecraft:magma_cream"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "3F43BF89259E2409"
+			rewards: [
+				{
+					id: "56B25DF9564C338C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1BDDEFB0CBA51676"
+					item: {
+						count: 1
+						id: "minecraft:ghast_tear"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "7CCEF4ABD6D2F931"
+			rewards: [
+				{
+					id: "771C25C3683BB3F5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "14D9D4B9556414F3"
+					item: {
+						count: 1
+						id: "minecraft:phantom_membrane"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "1E9D6ACE0909EE6F"
+			rewards: [
+				{
+					id: "7A117F881F967DC6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3E56FBD659EF1326"
+					item: {
+						count: 1
+						id: "minecraft:prismarine_shard"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "78A1607E110EC4C0"
+			rewards: [
+				{
+					id: "5EED43EAA5E95618"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1CAA7A01B8FDC7FC"
+					item: {
+						count: 1
+						id: "minecraft:prismarine_crystals"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "52FF5966A139E49A"
+			rewards: [
+				{
+					id: "121FCB488624B4FF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7BD730C6A74CF00C"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "332DEEF4087EBC05"
+			rewards: [
+				{
+					id: "79C81148E02BF596"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5B8AD98961B15423"
+					item: {
+						count: 1
+						id: "minecraft:breeze_rod"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "7EB0542962689596"
+			rewards: [
+				{
+					id: "57A9D87A9B42A4BF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "11469A4AE5365F67"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_foot"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "126500A63E737737"
+			rewards: [
+				{
+					id: "79A468ABE9F3DAEC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "757CDDAF98ED1B36"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "73BF03E9778BD2B8"
+			rewards: [
+				{
+					id: "118CB0B8765F8C68"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B18E0C1E7318483"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "16E27033C887B95C"
+			rewards: [
+				{
+					id: "132FAD887ED099B6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5900BBB6FCFC9B1B"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "1A2102F1ECE61FB3"
+			rewards: [
+				{
+					id: "5ACA2E05EFF1EEA5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1A67F11958CE65EB"
+					item: {
+						count: 1
+						id: "minecraft:ink_sac"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5A512E052C6C22D7"
+			rewards: [
+				{
+					id: "50C7397FD3ABA628"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5DF553A1EA051202"
+					item: {
+						count: 1
+						id: "minecraft:glow_ink_sac"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "7A94DE132A16C456"
+			rewards: [
+				{
+					id: "52554FB53A1BA496"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "55890FC42F8D40B7"
+					item: {
+						count: 1
+						id: "minecraft:turtle_scute"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "54760025200E2491"
+			rewards: [
+				{
+					id: "5B9EEC2850469EA9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "16290D807B17D9AC"
+					item: {
+						count: 1
+						id: "minecraft:armadillo_scute"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "76AB309CA235DF55"
+			rewards: [
+				{
+					id: "52E066833D5B3B66"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5BB2911D8BBE2946"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "75C7704D869E3C5A"
+			rewards: [
+				{
+					id: "360527195CB23D03"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5452D245A01EC5D8"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "1D3C03500A6B519B"
+			rewards: [
+				{
+					id: "73A500B6F34267AA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5A55E33B4A0E72E5"
+					item: {
+						count: 1
+						id: "naturalist:fur"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "566BE3596C944124"
+			rewards: [
+				{
+					id: "58786451C1E8D452"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7B9C19E1DB099D66"
+					item: {
+						count: 1
+						id: "naturalist:tooth"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "575E147802FAFA99"
+			rewards: [
+				{
+					id: "17E18CE94218A740"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "76429267DEC814E4"
+					item: {
+						count: 1
+						id: "naturalist:hide"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "1CE870FBCBAE6A5E"
+			rewards: [
+				{
+					id: "598EAF5D6444538C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1851C40DEA6E0C0C"
+					item: {
+						count: 1
+						id: "naturalist:antler"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "5E385EAB9C62E8BE"
+			rewards: [
+				{
+					id: "3821D67C360BC0AF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "10FC83EED5298390"
+					item: {
+						count: 1
+						id: "mynethersdelight:hoglin_hide"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "3A157E4D78813B72"
+			rewards: [
+				{
+					id: "5EEE59495FFE555C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "566EC1DC8D66C541"
+					item: {
+						count: 1
+						id: "ends_delight:dragon_tooth"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"76967EAE2D8B80C7"
+				"3315FFECB412E694"
+				"1991815944A20A4E"
+				"741EB1D190ED2058"
+				"533C3F03AB2E997E"
+				"134CB5FD042D9B9F"
+				"54919C405A0DF35D"
+				"515D0AF2317048DA"
+				"58AE82C2B2E44BE9"
+				"3F43BF89259E2409"
+				"7CCEF4ABD6D2F931"
+				"1E9D6ACE0909EE6F"
+				"78A1607E110EC4C0"
+				"52FF5966A139E49A"
+				"332DEEF4087EBC05"
+				"7EB0542962689596"
+				"126500A63E737737"
+				"73BF03E9778BD2B8"
+				"16E27033C887B95C"
+				"1A2102F1ECE61FB3"
+				"5A512E052C6C22D7"
+				"7A94DE132A16C456"
+				"54760025200E2491"
+				"76AB309CA235DF55"
+				"75C7704D869E3C5A"
+				"1D3C03500A6B519B"
+				"566BE3596C944124"
+				"575E147802FAFA99"
+				"1CE870FBCBAE6A5E"
+				"5E385EAB9C62E8BE"
+				"3A157E4D78813B72"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:zombie_head"
+			}
+			id: "1BC3787323734AA4"
+			rewards: [
+				{
+					id: "33B5178E519E6C95"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "54853E48EE616AAE"
+					item: {
+						count: 1
+						id: "minecraft:zombie_head"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "3B5305059424D5F3"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

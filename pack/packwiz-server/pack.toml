@@ -1,0 +1,13 @@
+name = "Neoplex Server"
+author = "SpikemenDan"
+version = "0.1.28"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "60e8fcc989f340587dd58a32857a99228be12182db181f62aca87f0752fc3206"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
