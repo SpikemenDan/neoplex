@@ -169,19 +169,26 @@ func (l *launcher) begin(step string) (ctx context.Context, ok bool) {
 	return ctx, ok
 }
 
-// start runs an install or update. After Play it opens the Minecraft
-// Launcher; after Repair it doesn't.
-func (l *launcher) start(repair bool) {
+// job is what an install or update was started for.
+type job int
+
+const (
+	play   job = iota // opens the Minecraft Launcher at the end
+	renew             // only updates; the button then says Play
+	repair            // checks every file
+)
+
+func (l *launcher) start(j job) {
 	ctx, ok := l.begin("Checking for updates")
 	if !ok {
 		return
 	}
 	go func() {
 		defer l.cancel()
-		note, err := l.core.Prepare(ctx, repair, func(p core.Progress) {
+		note, err := l.core.Prepare(ctx, j == repair, func(p core.Progress) {
 			l.update(func(m *model) { m.progress = p })
 		})
-		if err == nil && !repair {
+		if err == nil && j == play {
 			err = core.OpenLauncher(l.core.Settings.MinecraftDir)
 		}
 		l.update(func(m *model) {
@@ -191,8 +198,13 @@ func (l *launcher) start(repair bool) {
 				m.phase, m.note = idle, "Stopped. Finished downloads are kept."
 			case err != nil:
 				m.phase, m.err = failed, asUserError(err)
-			case repair:
-				m.phase, m.note = idle, "Everything checked. Neoplex is ready."
+			case j == repair:
+				m.phase, m.note, m.latest = idle, "Everything checked. Neoplex is ready.", m.installed
+			case j == renew:
+				m.phase, m.note = idle, note
+				if note == "" { // it was checked just now
+					m.latest = m.installed
+				}
 			default:
 				m.phase, m.note = ready, note
 			}
@@ -203,7 +215,7 @@ func (l *launcher) start(repair bool) {
 // play confirms the folder on screen, then installs or updates.
 func (l *launcher) play() {
 	if l.core.Settings.GameDir != "" || l.apply(&picked{exact: true, dir: l.core.GameDir()}) {
-		l.start(false)
+		l.start(play)
 	}
 }
 
