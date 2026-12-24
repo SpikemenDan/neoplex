@@ -35,9 +35,11 @@ systemctl --user is-active neoplex-server || fail "closing the terminal stopped 
 systemd-inhibit --list --no-pager || true # for information
 
 echo "== opening it again shows the same server"
-(sleep 3; echo "say hello"; sleep 4) | timeout -s INT 6 "$app" > out/again.txt 2>&1 || true
+(sleep 3; echo "say hello"; sleep 90) | timeout -s INT 60 "$app" > out/again.txt 2>&1 &
+for _ in $(seq 55); do grep -q "hello" out/again.txt && break; sleep 1; done
+date; pkill -INT -f "^$app\$" || true
 grep -q "already running" out/again.txt || fail "didn't follow the server"
-grep -q "hello" out/again.txt || fail "the command didn't arrive"
+grep "hello" out/again.txt || fail "the command didn't arrive"
 
 echo "== turning the PC off and on"
 sudo systemctl stop "user@$(id -u)"

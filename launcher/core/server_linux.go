@@ -16,6 +16,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"golang.org/x/sys/unix"
 )
 
 // ServiceArg runs the server in the background, without a window.
@@ -253,6 +255,17 @@ func untarOne(archive, name, dest string) error {
 		_, err = io.Copy(out, t)
 		return errors.Join(err, out.Close())
 	}
+}
+
+// ToTerminal continues without a window after that failed. It only comes
+// back if there's no terminal to continue in.
+func ToTerminal(why error) {
+	self := os.Getenv(SelfEnv)
+	if _, err := unix.IoctlGetTermios(int(os.Stdin.Fd()), unix.TCGETS); err != nil || self == "" {
+		return
+	}
+	fmt.Fprintln(os.Stderr, "The window can't open here, so this continues in the terminal:", why)
+	_ = syscall.Exec(self, []string{self, "--terminal"}, os.Environ())
 }
 
 //go:embed neoplex-server.png

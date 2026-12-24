@@ -102,6 +102,7 @@ func main() {
 		}
 		if err != nil {
 			c.Log("window: %v", err)
+			core.ToTerminal(err)
 			os.Exit(1)
 		}
 		os.Exit(0)

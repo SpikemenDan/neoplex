@@ -289,7 +289,7 @@ jobs:
         with:
           name: Neoplex-Launcher-Linux
           path: dist
-      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb imagemagick libxkbcommon-x11-0 libxcursor1 libxfixes3 libx11-xcb1 libegl1
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb imagemagick libxkbcommon-x11-0 libxcursor1 libxfixes3 libx11-xcb1 libegl1 libgles2 # a desktop has these
       - run: bash launcher/server/linux/test.sh dist/Neoplex-Server-Linux.tar.gz
         env:
           NEOPLEX_SERVER_PACK_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/pack/packwiz-server/pack.toml

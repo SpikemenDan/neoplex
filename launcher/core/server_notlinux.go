@@ -22,3 +22,5 @@ func replaceLinux(string, func(string) error) error { return errCantUpdate }
 
 // AddToMenu is only needed on Linux.
 func AddToMenu() {}
+
+func ToTerminal(error) {}
