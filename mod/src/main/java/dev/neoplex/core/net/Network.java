@@ -8,7 +8,7 @@ public final class Network {
     private static final java.util.Map<java.util.UUID, Long> LAST_MENU = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void register(RegisterPayloadHandlersEvent e) {
-        var reg = e.registrar("1").optional();
+        var reg = e.registrar("2").optional();
         reg.playToClient(StatusPayload.TYPE, StatusPayload.CODEC, (payload, ctx) -> ClientStatus.current = payload);
         reg.playToClient(MenuPayload.TYPE, MenuPayload.CODEC, (payload, ctx) -> ClientStatus.menu(payload));
         reg.playToServer(MenuRequestPayload.TYPE, MenuRequestPayload.CODEC, (payload, ctx) -> {
@@ -17,7 +17,7 @@ public final class Network {
             Long last = LAST_MENU.get(p.getUUID());
             if (last != null && now - last < 250) return; // a held key or a spammed button can't flood the server
             LAST_MENU.put(p.getUUID(), now);
-            PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab()));
+            PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab(), payload.page()));
         });
     }
 

@@ -13,9 +13,15 @@ import java.util.List;
  * The Neoplex menu's contents, built on the server so it can change without a client update. Each tab is a list of
  * rows; the client only knows how to draw them. Optional, like the status display.
  */
-public record MenuPayload(int open, List<Tab> tabs) implements CustomPacketPayload {
+public record MenuPayload(int open, String page, List<Tab> tabs) implements CustomPacketPayload {
     /** HEADING: big title with value at the right; ROW: label and value; BUTTON: runs a command; NOTE: small grey line; SECTION: coral sub-heading. */
     public static final int HEADING = 0, ROW = 1, BUTTON = 2, NOTE = 3, SECTION = 4, ACTION = 5;
+    /** MAP: a grid of nearby chunks (value = rows of cell codes joined by '/'); BACK: link to the page above; INPUT: a text box and a Save button (command has {} for the text); LINK: a row that opens a page or runs a command. */
+    public static final int MAP = 6, BACK = 7, INPUT = 8, LINK = 9;
+    /** A command starting with this opens another page of the same tab instead of running. */
+    public static final String PAGE = "page:";
+    /** "confirm|Title|Body|Button label|command": ask first, run the command only after Confirm. */
+    public static final String CONFIRM = "confirm|";
 
     public record Row(int kind, String icon, String label, String value, int color, String command) {
         public static Row heading(String label, String value, int color) { return new Row(HEADING, "", label, value, color, ""); }
@@ -25,6 +31,13 @@ public record MenuPayload(int open, List<Tab> tabs) implements CustomPacketPaylo
         public static Row action(String label, String command) { return new Row(ACTION, "", label, "", 0, command); }
         public static Row note(String text) { return new Row(NOTE, "", text, "", 0, ""); }
         public static Row section(String text) { return new Row(SECTION, "", text, "", 0, ""); }
+        public static Row map(String cells, String legend) { return new Row(MAP, "", legend, cells, 0, ""); }
+        public static Row back(String label, String page) { return new Row(BACK, "", label, "", 0, PAGE + page); }
+        public static Row input(String label, String current, String command) { return new Row(INPUT, "", label, current, 0, command); }
+        public static Row link(String icon, String label, String value, int color, String command) { return new Row(LINK, icon, label, value, color, command); }
+        public static String confirm(String title, String body, String button, String command) {
+            return CONFIRM + String.join("|", title.replace("|", "/"), body.replace("|", "/"), button.replace("|", "/"), command);
+        }
     }
 
     public record Tab(String title, List<Row> rows) {}
@@ -35,6 +48,7 @@ public record MenuPayload(int open, List<Tab> tabs) implements CustomPacketPaylo
     static void write(ByteBuf raw, MenuPayload m) {
         FriendlyByteBuf b = new FriendlyByteBuf(raw);
         b.writeVarInt(m.open);
+        b.writeUtf(m.page);
         b.writeVarInt(m.tabs.size());
         for (Tab t : m.tabs) {
             b.writeUtf(t.title);
@@ -53,6 +67,7 @@ public record MenuPayload(int open, List<Tab> tabs) implements CustomPacketPaylo
     static MenuPayload read(ByteBuf raw) {
         FriendlyByteBuf b = new FriendlyByteBuf(raw);
         int open = b.readVarInt();
+        String page = b.readUtf(256);
         int n = Math.min(b.readVarInt(), 16);
         List<Tab> tabs = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -63,7 +78,7 @@ public record MenuPayload(int open, List<Tab> tabs) implements CustomPacketPaylo
                 list.add(new Row(b.readVarInt(), b.readUtf(), b.readUtf(), b.readUtf(), b.readInt(), b.readUtf()));
             tabs.add(new Tab(title, list));
         }
-        return new MenuPayload(open, tabs);
+        return new MenuPayload(open, page, tabs);
     }
 
     @Override

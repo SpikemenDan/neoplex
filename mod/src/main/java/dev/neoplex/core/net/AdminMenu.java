@@ -1,0 +1,105 @@
+package dev.neoplex.core.net;
+
+import dev.neoplex.core.Config;
+import dev.neoplex.core.ConfigCommands;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static dev.neoplex.core.net.MenuData.*;
+import static dev.neoplex.core.net.MenuPayload.Row;
+
+/** The Admin tab (operators only): the settings people change most, every other setting, and a page to change one. */
+final class AdminMenu {
+    /** setting, friendly name, unit, icon, what it does */
+    static final String[][] COMMON = {
+            {"deathCarriedPercent", "Death Cost", "% of what you carry", "minecraft:bone", "What a Settler pays when they die, as a share of everything they carry. The bank pays first, and the rest becomes debt."},
+            {"protectionDailyFee", "Insurance per Day", " Plex", "minecraft:totem_of_undying", "What insurance costs a Settler for each day they play."},
+            {"protectionJoinDays", "Insurance Join Fee", " days of fees", "minecraft:totem_of_undying", "Becoming a Settler costs this many days of insurance up front."},
+            {"basePrice", "Land Base Price", " Plex", "minecraft:grass_block", "What a player's first plot costs."},
+            {"percentPerOwnedChunk", "Land Price Rise per Plot", "%", "minecraft:grass_block", "How much more each plot costs for every plot the buyer already owns."},
+            {"donationRefund", "Land Refund", " of the price", "minecraft:grass_block", "How much of the price comes back when someone gives up a plot."},
+            {"plundererDailyFeePerChunk", "Drifter Land Fee per Day", " Plex a plot", "minecraft:grass_block", "What a Drifter pays each day for every plot they own."},
+            {"govLandPrice", "Government Land Price", " Plex", "minecraft:iron_pickaxe", "What the government pays for each plot it buys."},
+            {"killReward", "Daily Bounty Reward", " Plex", "minecraft:iron_sword", "What the Mainland pays for killing the daily bounty target."},
+            {"mainlandPriceShare", "Mainland Pays", " of the market price", "minecraft:oak_boat", "What the Mainland pays for shipped goods, compared with the market price."},
+            {"haulPayMin", "Crew Pay, Lowest", " of a shipment", "minecraft:oak_boat", "The smallest share of a shipment's value that its crew can earn."},
+            {"haulPayMax", "Crew Pay, Highest", " of a shipment", "minecraft:oak_boat", "The largest share of a shipment's value that its crew can earn."},
+            {"questMoney", "Quest Money", "", "minecraft:book", "Whether finishing quests pays Plex into the player's bank."}};
+
+    static List<Row> rows(ServerPlayer p, String page) {
+        if (page.equals("all")) return all();
+        if (page.startsWith("set:")) return setting(page.substring(4));
+        List<Row> a = new ArrayList<>();
+        a.add(Row.heading("Admin", "Only operators see this", GREY));
+        a.add(Row.section("Common Settings"));
+        if (GovMenu.PREVIEW)
+            a.add(Row.link("minecraft:shulker_box", "Count What's Inside Bags", "On", GREEN, Row.confirm("Stop Counting What's Inside Bags?",
+                    "Backpacks, shulker boxes, sacks and bundles would count only as the empty item toward the death cost.", "Turn It Off", "ppadmin config set deathCountsContainers false")));
+        var all = ConfigCommands.all();
+        for (String[] c : COMMON) {
+            var cv = all.get(c[0]);
+            if (cv == null) continue;
+            a.add(Row.link(c[3], c[1], pretty(cv.get(), c[2]), WHITE, MenuPayload.PAGE + "set:" + c[0]));
+        }
+        a.add(Row.section("Everything Else"));
+        a.add(Row.link("minecraft:writable_book", "All Settings", all.size() + " settings", GREY, MenuPayload.PAGE + "all"));
+        a.add(Row.note("Changes take effect right away, are saved to the server's settings file, and are written to the court log."));
+        return a;
+    }
+
+    static List<Row> all() {
+        List<Row> a = new ArrayList<>();
+        a.add(Row.back("Admin", ""));
+        a.add(Row.heading("All Settings", "", WHITE));
+        for (var e : ConfigCommands.all().entrySet()) {
+            String v = ConfigCommands.show(e.getValue().get());
+            a.add(Row.link("", e.getKey(), v.length() > 28 ? v.substring(0, 26) + "…" : v, GREY, MenuPayload.PAGE + "set:" + e.getKey()));
+        }
+        return a;
+    }
+
+    @SuppressWarnings("unchecked")
+    static List<Row> setting(String key) {
+        List<Row> a = new ArrayList<>();
+        a.add(Row.back("Admin", ""));
+        var cv = ConfigCommands.all().get(key);
+        if (cv == null) { a.add(Row.note("No setting called " + key + ".")); return a; }
+        String name = key, unit = "", about = null;
+        for (String[] c : COMMON) if (c[0].equalsIgnoreCase(key)) { name = c[1]; unit = c[2]; about = c.length > 4 ? c[4] : null; }
+        Object cur = cv.get();
+        a.add(Row.heading(name, pretty(cur, unit), CORAL));
+        ModConfigSpec.ValueSpec spec = (ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath());
+        if (about == null && spec != null && spec.getComment() != null)
+            about = spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+        if (about != null && !about.isEmpty()) a.add(Row.note(about));
+        if (spec != null && spec.getDefault() != null) a.add(Row.row("minecraft:compass", "Default", pretty(spec.getDefault(), unit), GREY));
+        if (spec != null && spec.getRange() != null) a.add(Row.row("minecraft:compass", "Allowed", spec.getRange().toString().replace("Range: ", "").replace(" ~ ", " to "), GREY));
+        a.add(Row.row("minecraft:name_tag", "Setting", key, GREY));
+        if (cur instanceof Boolean b) {
+            a.add(Row.button(b ? "Turn Off" : "Turn On", Row.confirm((b ? "Turn Off " : "Turn On ") + name + "?",
+                    "This changes it for everyone, right away.", b ? "Turn It Off" : "Turn It On", "ppadmin config set " + key + " " + !b)));
+        } else {
+            a.add(Row.input("New Value", cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur), Row.confirm("Change " + name + "?",
+                    "From " + (cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur)) + " to {}. This changes it for everyone, right away.", "Change It", "ppadmin config set " + key + " {}")));
+        }
+        return a;
+    }
+
+    static String pretty(Object v, String unit) {
+        if (v instanceof Boolean b) return b ? "On" : "Off";
+        if (v instanceof Double d && (unit.startsWith(" of") || unit.equals("%"))) {
+            if (unit.equals("%")) return trim(d) + "%";
+            return Math.round(d * 100) + "%" + unit;
+        }
+        if (v instanceof Double d) return trim(d) + unit;
+        if (v instanceof List<?> l) return l.size() + " entries";
+        return v + unit;
+    }
+
+    static String trim(double d) { return d == Math.rint(d) ? String.valueOf((long) d) : String.valueOf(d); }
+
+    private AdminMenu() {}
+}

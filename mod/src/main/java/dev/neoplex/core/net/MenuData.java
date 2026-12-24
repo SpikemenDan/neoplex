@@ -30,7 +30,8 @@ public final class MenuData {
     static final int WHITE = 0xFFFFFF, GREEN = 0x7ED69B, RED = 0xFF6B5E, CORAL = 0xFF8559, GREY = 0xB8B8B8;
     static final String COIN = "minecraft:gold_nugget";
 
-    public static MenuPayload build(ServerPlayer p, int open) {
+    public static MenuPayload build(ServerPlayer p, int open, String page) {
+        if (page == null) page = "";
         var server = p.getServer();
         PPData d = PPData.get(server);
         PlayerRecord r = d.player(p.getUUID());
@@ -49,46 +50,24 @@ public final class MenuData {
         if (r.pendingStatus != null) {
             Duration left = Duration.ofMillis(Math.max(0, r.switchAtMillis - System.currentTimeMillis()));
             after.add(Row.row("minecraft:clock", "Becoming " + r.pendingStatus.pretty(), "in " + left.toHours() + "h " + left.toMinutesPart() + "m", CORAL));
-            top.add(Row.action("Cancel Switch", "pp status " + (settler ? "settler" : "drifter")));
+            top.add(Row.action("Cancel Switch", Row.confirm("Cancel the Switch?", "You stay " + (settler ? "a Settler" : "a Drifter") + "." + (!settler ? " Your joining fee comes back to your bank." : ""), "Cancel the Switch", "pp status " + (settler ? "settler" : "drifter"))));
         } else {
             int hours = Config.SWITCH_DELAY_HOURS.get();
             long join = Config.PROTECTION_DAILY_FEE.get() * Config.PROTECTION_JOIN_DAYS.get();
-            top.add(Row.action(settler ? "Switch to Drifter" + (hours > 0 ? " (in " + hours + " h)" : "")
-                    : "Become a Settler (" + Economies.fmt(join) + ")", "pp status " + (settler ? "drifter" : "settler")));
+            long bank = eco.bank(p.getUUID());
+            String when = hours > 0 ? " in " + hours + " hours" : " now";
+            top.add(Row.action(settler ? "Switch to Drifter" : "Become a Settler",
+                    settler ? Row.confirm("Become a Drifter?", "You stop being insured" + when + ". After that, dying drops what you carry, and your land starts costing " + Economies.fmt(LandRules.plundererFee(server)) + " a day per plot. You can cancel until then.", "Become a Drifter", "pp status drifter")
+                            : Row.confirm("Become a Settler?", "You pay " + Economies.fmt(join) + " now (bank " + Economies.fmt(bank) + " → " + Economies.fmt(bank - join) + "), then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " for each day you play. Insurance starts" + when + ", and cancelling before then refunds the " + Economies.fmt(join) + ".", "Pay " + Economies.fmt(join), "pp status settler")));
             if (!settler && join > 0) after.add(Row.note("Joining costs " + Economies.fmt(join) + " now, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played." + (hours > 0 ? " It starts in " + hours + " h, and cancelling before then refunds it." : "")));
         }
-        if (r.debt > 0) top.add(Row.action("Pay Debt", "pp debt pay " + r.debt));
+        if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
         st.addAll(1, top);
         st.addAll(after);
         tabs.add(new Tab("Status", st));
 
         // Land
-        List<Row> land = new ArrayList<>();
-        int plots = Opac.ownedChunks(server, p.getUUID());
-        land.add(Row.heading("Land", plots + (plots == 1 ? " plot" : " plots"), WHITE));
-        var level = p.serverLevel();
-        ChunkPos cp = p.chunkPosition();
-        UUID owner = Opac.owner(level, p.blockPosition());
-        if (owner != null) {
-            String place = dev.neoplex.core.hud.BalanceSidebar.place(p);
-            land.add(Row.row("minecraft:filled_map", "This chunk", place, WHITE));
-            land.add(Row.row("minecraft:player_head", "Owner", owner.equals(p.getUUID()) ? "You" : dev.neoplex.core.land.LandNames.ownerName(server, owner), owner.equals(p.getUUID()) ? GREEN : WHITE));
-            if (owner.equals(p.getUUID())) land.add(Row.note("Rename it with /land name <name>."));
-        } else {
-            LandRules.Verdict v = LandRules.check(server, p.getUUID(), level, cp.x, cp.z);
-            long price = LandRules.price(server, p.getUUID(), level, cp.x, cp.z);
-            land.add(Row.row("minecraft:filled_map", "This chunk", "Unclaimed", GREY));
-            if (v == LandRules.Verdict.OK) {
-                land.add(Row.row(COIN, "Price for you", Economies.fmt(price), CORAL));
-                if (r.status == Status.PLUNDERER) land.add(Row.row(COIN, "Drifter land fee", Economies.fmt(LandRules.plundererFee(server)) + " a day", WHITE));
-                land.add(Row.button("Claim this chunk for " + Economies.fmt(price), "oclaims claim"));
-            } else if (v == LandRules.Verdict.NEEDS_LAND_WARRANT) {
-                land.add(Row.row(COIN, "Price with a warrant", Economies.fmt(price), WHITE));
-                land.add(Row.note("Drifters need a land warrant from the government to buy land."));
-            } else land.add(Row.note(Config.REFUSAL_MESSAGE.get()));
-        }
-        land.add(Row.note("Each plot you own makes the next one cost more. Land is claimed one chunk at a time, standing in it."));
-        tabs.add(new Tab("Land", land));
+        tabs.add(new Tab("Land", LandMenu.rows(p, r, open == 1 ? page : "")));
 
         // Bounties
         List<Row> b = new ArrayList<>();
@@ -130,19 +109,10 @@ public final class MenuData {
         tabs.add(new Tab("Prices", pr));
 
         // Government
-        List<Row> g = new ArrayList<>();
-        Role mine = Government.roleOf(server, p.getUUID());
-        g.add(Row.heading("Government", mine != null ? "You: " + mine.pretty : "", CORAL));
-        for (Role role : Role.values()) {
-            var ids = Government.holders(server, role);
-            g.add(Row.row(roleIcon(role), role.pretty, ids.isEmpty() ? "Vacant" : String.join(", ", ids.stream().map(u -> d.player(u).lastName).toList()), ids.isEmpty() ? GREY : WHITE));
-        }
-        if (!d.employees.isEmpty())
-            g.add(Row.row("minecraft:leather_chestplate", "Employees", String.join(", ", d.employees.keySet().stream().map(u -> d.player(u).lastName).toList()), WHITE));
-        g.add(Row.note("Donate to the government with /gov donate <amount>. It can't be taken back."));
-        tabs.add(new Tab("Government", g));
+        tabs.add(new Tab("Government", GovMenu.rows(p, open == 4 ? page : "")));
+        if (p.hasPermissions(2)) tabs.add(new Tab("Admin", AdminMenu.rows(p, open == 5 ? page : "")));
 
-        return new MenuPayload(Math.max(0, Math.min(open, tabs.size() - 1)), tabs);
+        return new MenuPayload(Math.max(0, Math.min(open, tabs.size() - 1)), page, tabs);
     }
 
     static String roleIcon(Role role) {

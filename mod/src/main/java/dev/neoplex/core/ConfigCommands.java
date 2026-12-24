@@ -23,7 +23,7 @@ import static net.minecraft.commands.Commands.literal;
  */
 public final class ConfigCommands {
     /** Every setting by its name (last part of the path), e.g. protectionDailyFee. */
-    static Map<String, ModConfigSpec.ConfigValue<?>> all() {
+    public static Map<String, ModConfigSpec.ConfigValue<?>> all() {
         Map<String, ModConfigSpec.ConfigValue<?>> out = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         walk(Config.SPEC.getValues(), out);
         return out;
@@ -37,7 +37,7 @@ public final class ConfigCommands {
         }
     }
 
-    static String show(Object v) {
+    public static String show(Object v) {
         if (v instanceof List<?> l) return l.isEmpty() ? "(empty)" : String.join("; ", l.stream().map(String::valueOf).toList());
         return String.valueOf(v);
     }
