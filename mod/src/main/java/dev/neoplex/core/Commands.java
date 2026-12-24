@@ -199,6 +199,11 @@ public final class Commands {
                     c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Billed Drifter land fees: " + Economies.fmt(t) + "."), true);
                     return 1;
                 })))
+                .then(literal("vintage").then(literal("age").then(argument("days", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(c -> {
+                    boolean ok = dev.neoplex.core.market.Vintage.ageHeld(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "days"));
+                    c.getSource().sendSuccess(() -> Component.literal(ok ? "Aged the held cheese." : "Hold stamped cheese to age it."), false);
+                    return ok ? 1 : 0;
+                }))))
                 .then(literal("selftest").then(literal("credit").executes(c -> {
                     if (!net.neoforged.fml.ModList.get().isLoaded("numismatics")) {
                         c.getSource().sendFailure(dev.neoplex.core.Theme.msg("Numismatics isn't installed."));

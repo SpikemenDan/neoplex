@@ -13,7 +13,8 @@
     "NukeSafeZoneMixin",
     "NukeEntityMixin",
     "NukeFalloutMixin",
-    "NukePromptMixin"
+    "NukePromptMixin",
+    "CheeseSliceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

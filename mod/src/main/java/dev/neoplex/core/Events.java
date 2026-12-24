@@ -160,6 +160,7 @@ public final class Events {
 
     private static void onBlockDropsImpl(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
         if (e.isCanceled()) return;
+        dev.neoplex.core.market.Vintage.broken(e.getLevel(), e.getPos(), e.getDrops());
         dev.neoplex.core.gov.FarmTax.crops(e.getLevel(), e.getPos(), e.getState(), e.getDrops());
     }
 
@@ -224,10 +225,32 @@ public final class Events {
             ZoneService.tick(p);
             dev.neoplex.core.land.LandNames.tick(p);
         }
+        dev.neoplex.core.market.Vintage.pending(p);
+        if (p.tickCount % 100 == 0) dev.neoplex.core.market.Vintage.tickPlayer(p);
     }
 
     @SubscribeEvent
     public static void onEntityJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide() && e.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity ie)
+            dev.neoplex.core.market.Vintage.touch(ie.getItem(), e.getLevel()); // cheese gets the Vintage it was made in
+    }
+
+    @SubscribeEvent
+    public static void onCrafted(net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent e) {
+        if (e.getEntity().level().isClientSide()) return;
+        net.minecraft.world.item.ItemStack out = e.getCrafting();
+        if (!dev.neoplex.core.market.Vintage.cheese(dev.neoplex.core.market.PriceBook.id(out))) return;
+        long made = dev.neoplex.core.market.Vintage.NONE;
+        for (int i = 0; i < e.getInventory().getContainerSize() && made == dev.neoplex.core.market.Vintage.NONE; i++) made = dev.neoplex.core.market.Vintage.made(e.getInventory().getItem(i));
+        if (made != dev.neoplex.core.market.Vintage.NONE) {
+            dev.neoplex.core.market.Vintage.stamp(out, made, e.getEntity().level()); // slices keep the wheel's age
+            if (e.getEntity() instanceof ServerPlayer sp) dev.neoplex.core.market.Vintage.crafted(sp, made, out);
+        } else dev.neoplex.core.market.Vintage.touch(out, e.getEntity().level());
+    }
+
+    @SubscribeEvent
+    public static void onEaten(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish e) {
+        if (!e.getEntity().level().isClientSide()) dev.neoplex.core.market.Vintage.eaten(e.getEntity(), e.getItem());
     }
 
     @SubscribeEvent
@@ -265,6 +288,8 @@ public final class Events {
     }
 
     private static void onPlaceImpl(BlockEvent.EntityPlaceEvent e) {
+        if (e.getEntity() instanceof ServerPlayer cp)
+            dev.neoplex.core.market.Vintage.placed(cp, e.getPos(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).toString());
         if (!(e.getEntity() instanceof ServerPlayer p) || !AtmService.isAtm(e.getPlacedBlock())) return;
         if (Config.TERMINALS_GOVERNMENT_ONLY.get() && !p.hasPermissions(2)) {
             e.setCanceled(true);

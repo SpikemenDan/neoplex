@@ -233,7 +233,7 @@ public final class Warehouse {
     /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
     public static boolean tradable(ItemStack s) {
         if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged()) return false;
-        if (!s.getComponentsPatch().isEmpty() && !plainData(s)) return false;
+        if (!s.getComponentsPatch().isEmpty() && !plainData(s) && !Vintage.onlyAge(s)) return false; // a cheese's Vintage is fine too
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
         String id = PriceBook.id(s);
         return traded(id) && !NumismaticsEconomy.COINS.containsKey(id);
@@ -293,7 +293,8 @@ public final class Warehouse {
 
     public static long buyQuote(String id, long n, boolean food) {
         double exact = StockMath.buyValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n);
-        if (food) exact *= 1 + Config.FOOD_SURCHARGE.get();
+        if (Vintage.ages(id)) exact *= 1 + Vintage.buySurcharge(); // aged goods: more than the biggest age bonus
+        else if (food) exact *= 1 + Config.FOOD_SURCHARGE.get();
         return StockMath.charge(exact);
     }
 
@@ -343,7 +344,9 @@ public final class Warehouse {
         if (k <= 0) return Component.literal("This counter's intake is full. Ask a government employee to empty it.");
         // The treasury can only pay what it has.
         long treasury = Treasury.balance(server);
-        while (k > 0 && sellQuote(id, k) > treasury) k--;
+        int vintage = farm ? Vintage.of(stack, player.level()) : 0;
+        double bonus = Vintage.bonus(vintage);
+        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k--;
         if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
 
         long full = sellQuote(id, k);
@@ -352,11 +355,11 @@ public final class Warehouse {
         int stored = k - left.getCount();
         if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
-        long pay = full;
+        long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it
         long credited = Treasury.payOut(server, Treasury.GOV_PURCHASE, player.getUUID(), pay);
-        afterTrade(server, id, k, pay);
+        afterTrade(server, id, k, full);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
-        String msg = "Sold " + k + " " + name + " for " + Economies.fmt(pay) + ".";
+        String msg = "Sold " + k + " " + name + Vintage.saleNote(vintage) + " for " + Economies.fmt(pay) + ".";
         if (k < want) msg += " (" + (want - k) + " kept: not enough room or money.)";
         return Component.literal(msg);
     }
@@ -432,11 +435,11 @@ public final class Warehouse {
         if (taken <= 0) return Component.literal("The shelf couldn't hand that over.");
         if (taken < n) cost = buyQuote(id, taken, food);
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE);
-        for (ItemStack g : got) if (!player.getInventory().add(g)) player.drop(g, false);
+        for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
         afterTrade(server, id, -taken, cost);
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
-                + (food ? " (includes the food surcharge)" : "") + ".");
+                + (Vintage.ages(id) ? " (includes the aged-goods surcharge; it comes out fresh)" : food ? " (includes the food surcharge)" : "") + ".");
     }
 
     /** Takes up to n of an item out of the vaults, then intakes, then shelves. Returns what was taken (not merged). */
