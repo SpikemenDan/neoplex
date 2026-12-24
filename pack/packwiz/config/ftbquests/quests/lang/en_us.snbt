@@ -24,7 +24,7 @@
 	"chapter.1F6C2CDAC74A90F7.title": "Every Art and Film Tool"
 	"chapter.30CC58EC59446259.title": "Every Train Part"
 	"chapter.32D22106516B380C.title": "By Land, Sea and Air"
-	"chapter.330CC529725A3C39.title": "Every Farm & Charm Dish"
+	"chapter.330CC529725A3C39.title": "Every Farm \\& Charm Dish"
 	"chapter.331810916FB98378.title": "Create: Every Moving Part"
 	"chapter.331FA06E1B4E113E.title": "Every Cannon and Shell"
 	"chapter.36534C60B032C257.title": "Every Airship Part"
@@ -882,9 +882,9 @@
 	]
 	"quest.768D43EEC3BE829A.title": "Television"
 	"quest.7692ECC803294A14.quest_desc": [
-		"Cook every Farm & Charm dish. Having one in your inventory counts. The trophy is yours when the set is done."
+		"Cook every Farm \\& Charm dish. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
-	"quest.7692ECC803294A14.title": "Every Farm & Charm Dish"
+	"quest.7692ECC803294A14.title": "Every Farm \\& Charm Dish"
 	"quest.76B2296B67B590DA.quest_desc": [
 		"Cook every meal from the sea. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
@@ -1054,7 +1054,7 @@
 	]
 	"quest.7EE2C380A0B6DAB7.title": "Every Flower and Sapling"
 	"quest.7EF3FDCD12140A37.quest_desc": [
-		"Many Farm & Charm and Candlelight dishes are fried here."
+		"Many Farm \\& Charm and Candlelight dishes are fried here."
 	]
 	"quest.7EF3FDCD12140A37.title": "Roaster"
 	"quest.7F15C532CABEF3BB.quest_desc": [

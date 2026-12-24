@@ -41,6 +41,15 @@ class Long(int):
     pass
 
 
+def book_text(key, value):
+    """FTB Quests reads & and { as formatting codes, and shows an error instead of the text when they are wrong."""
+    if isinstance(value, list):
+        return [book_text(key, v) for v in value]
+    if any(c in value for c in "{}\u00a7\\") or value.strip()[:1] == "[":
+        raise ValueError(f"{key}: FTB Quests can't show this text: {value}")
+    return value.replace("&", "\\&")
+
+
 def stack(item):
     return {"count": 1, "id": item}
 
@@ -170,7 +179,7 @@ def main(out):
         "fallback_locale": "en_us", "grid_scale": 0.5, "hide_excluded_quests": False, "icon": stack("farm_and_charm:corn"),
         "lock_message": "", "pause_game": False, "progression_mode": "flexible", "show_lock_icons": True, "version": 13,
     }) + "\n")
-    (out / "lang" / "en_us.snbt").write_text(snbt(dict(sorted(lang.items()))) + "\n", encoding="utf-8")
+    (out / "lang" / "en_us.snbt").write_text(snbt({k: book_text(k, v) for k, v in sorted(lang.items())}) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
