@@ -28,8 +28,11 @@ public abstract class CommandScreenMixin extends Screen {
 
     @Inject(method = "renderBackground", at = @At("RETURN"))
     private void neoplex$backdrop(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
-        g.fill(0, 0, width, height, 0x88101014); // the orders have no panel, so darken the world behind them
+        int x = width / 2 - 202, y = height / 2 - 120;
+        g.fill(x, y, x + 404, y + 211, 0xE81A1B20);
+        g.renderOutline(x, y, 404, 211, RecruitsLook.EDGE);
         g.fill(width / 2 - 194, height / 2 - 40, width / 2 + 194, height / 2 - 39, 0x22FFFFFF);
+        CommandLayout.draw(g);
     }
 
     /** The mod writes its two tips in dark grey over the world; ours are light and centred under the buttons. */
@@ -39,7 +42,7 @@ public abstract class CommandScreenMixin extends Screen {
         CommandScreen self = (CommandScreen) (Object) this;
         g.pose().translate(-self.getGuiLeft(), -self.getGuiTop(), 0);
         if (groupButtons == null || groupButtons.isEmpty())
-            g.drawString(font, "No recruits nearby are listening. Hire some to give orders.", width / 2 - 146, height / 2 - 104, RecruitsLook.DIM, true);
+            g.drawString(font, "No recruits nearby are listening. Hire some to give orders.", width / 2 - 194, height / 2 - 93, RecruitsLook.DIM, true);
         g.drawCenteredString(font, "Right Click: Select All Groups · Mouse Wheel: Switch Tabs", width / 2, height / 2 + 96, RecruitsLook.DIM);
         g.pose().popPose();
         ci.cancel();

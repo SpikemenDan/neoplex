@@ -1,9 +1,12 @@
 package dev.neoplex.core.client.recruits;
 
 import dev.neoplex.core.NeoplexCore;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
@@ -15,6 +18,9 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Draws Villager Recruits' screens in the style of the Neoplex menu. The panels are our own pictures in the
@@ -30,7 +36,32 @@ public final class RecruitsLook {
     /** True while a button that shows a choice (group, formation) draws itself: enabled means picked. */
     public static boolean choice;
 
+    /** Order buttons that show what the recruits are doing right now. Filled again for every frame. */
+    public static final List<AbstractWidget> picked = new ArrayList<>();
+    public static final int PANEL = 0xFF1A1B20, EDGE = 0xFF4A4C57, FIELD = 0xFF101115, FIELD_EDGE = 0xFF34363F;
+
     private RecruitsLook() {}
+
+    /** The language key of a text, or its plain words if it has none. */
+    static String key(Component text) {
+        return text.getContents() instanceof TranslatableContents t ? t.getKey() : text.getString();
+    }
+
+    /** "Hold my Position!" becomes "Hold My Position". Only English is recapitalised. */
+    static Component label(Component text) {
+        String s = text.getString().replaceFirst("!$", "");
+        if (!Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en_")) return Component.literal(s);
+        String[] words = s.split(" ");
+        for (int i = 0; i < words.length; i++)
+            if (!words[i].isEmpty() && (i == 0 || !words[i].equals("at") && !words[i].equals("to")))
+                words[i] = Character.toUpperCase(words[i].charAt(0)) + words[i].substring(1);
+        return Component.literal(String.join(" ", words));
+    }
+
+    static void box(GuiGraphics g, int x, int y, int w, int h, int fill, int edge) {
+        g.fill(x, y, x + w, y + h, fill);
+        g.renderOutline(x, y, w, h, edge);
+    }
 
     static boolean isRecruits(Screen s) {
         String n = s.getClass().getName();
@@ -55,9 +86,11 @@ public final class RecruitsLook {
     /** Draws a button background. Returns false if the sprite isn't one of the plain button sprites. */
     public static boolean button(GuiGraphics g, ResourceLocation sprite, int x, int y, int w, int h) {
         if (!sprite.getNamespace().equals("minecraft")) return false;
+        boolean choice = RecruitsLook.choice, now = false;
+        for (AbstractWidget p : picked) now |= p.getX() == x && p.getY() == y;
         int fill, line;
         switch (sprite.getPath()) {
-            case "widget/button" -> { fill = choice ? 0x40FF8559 : 0x66000000; line = choice ? CORAL : 0x66FFFFFF; }
+            case "widget/button" -> { fill = choice || now ? 0x40FF8559 : 0x66000000; line = choice || now ? CORAL : 0x66FFFFFF; }
             case "widget/button_highlighted" -> { fill = 0x55FF8559; line = CORAL; }
             case "widget/button_disabled" -> { fill = choice ? 0x66000000 : 0x40000000; line = choice ? 0x44FFFFFF : 0x22FFFFFF; }
             default -> { return false; }
@@ -70,7 +103,10 @@ public final class RecruitsLook {
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
     public static final class GameEvents {
         @SubscribeEvent(priority = EventPriority.LOWEST)
-        public static void before(ScreenEvent.Render.Pre e) { on = isRecruits(e.getScreen()); }
+        public static void before(ScreenEvent.Render.Pre e) {
+            on = isRecruits(e.getScreen());
+            picked.clear();
+        }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         public static void after(ScreenEvent.Render.Post e) { on = false; }

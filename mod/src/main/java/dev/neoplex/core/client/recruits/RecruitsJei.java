@@ -7,13 +7,10 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /** Tells JEI where the Recruits buttons are, so its item list no longer covers them. JEI finds this class by itself. */
@@ -33,10 +30,7 @@ public final class RecruitsJei implements IModPlugin {
             registration.addGuiContainerHandler(RecruitInventoryScreen.class, new IGuiContainerHandler<>() {
                 @Override
                 public List<Rect2i> getGuiExtraAreas(RecruitInventoryScreen screen) {
-                    List<Rect2i> areas = new ArrayList<>();
-                    for (GuiEventListener child : screen.children())
-                        if (child instanceof AbstractWidget w) areas.add(new Rect2i(w.getX(), w.getY(), w.getWidth(), w.getHeight()));
-                    return areas;
+                    return List.of(RecruitLayout.panel(screen));
                 }
             });
             registration.addGuiContainerHandler(CommandScreen.class, new IGuiContainerHandler<>() {

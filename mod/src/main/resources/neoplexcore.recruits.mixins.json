@@ -8,7 +8,8 @@
     "ChoiceButtonMixin",
     "CommandScreenMixin",
     "GuiGraphicsMixin",
-    "RecruitInventoryScreenMixin"
+    "RecruitInventoryScreenMixin",
+    "SlotAccessor"
   ],
   "injectors": {
     "defaultRequire": 0

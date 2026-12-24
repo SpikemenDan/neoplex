@@ -32,9 +32,6 @@ SCREENS = {
     "gui_small": ((256, 256), [(0, 0, 246, 84)], []),
     "hire_gui": ((256, 256), [(0, 0, 176, 222)], [(7, 17, 49, 71), (56, 17, 115, 71)] + inventory(7, 139)),
     "noble_villager": ((256, 256), [(0, 0, 256, 196)], [(4, 17, 87, 172), (97, 90, 152, 99)]),
-    "recruit_gui": ((256, 256), [(0, 0, 176, 222)],
-                    [(25, 17, 51, 72), (76, 17, 42, 54)] + slots(7, 17, 1, 4) + slots(25, 89, 2, 1) + slots(117, 17, 3, 3)
-                    + rows(76, 74, 95, 13, 13, 4) + inventory(7, 139)),
     "select_player": ((256, 256), [(0, 0, 236, 66)], [(7, 15, 222, 20)]),
     "select_with_filter": ((256, 256), [(0, 0, 236, 82)], [(7, 31, 222, 20)]),
     "team/team_create_gui": ((256, 256), [(0, 0, 222, 240)], [(4, 23, 42, 74), (16, 99, 18, 18)] + inventory(30, 159)),
@@ -60,6 +57,11 @@ ICONS = {
     "hcircle": ["..^..", ".###.", "#...#", "#...#", ".###."],
     "movement": [".^.", "###", "###", "###", "###"],
 }
+
+# The mod's cavalry icons are nearly black, so these replace them: a horse's head, alone and behind an arrow.
+HORSE = ["......#.#....", ".....####....", "....######...", "...##o#####..", "..#########..", ".##########o.", "#######.####o",
+         "####....####o", ".##....#####o", "......######o", ".....#######o", "....########o", "...##########", "..###########"]
+ARROW = ["....@@@", ".....@@", "....@.@", "...@...", "..@....", "@@.....", "@@....."]
 
 
 def panel(draw, box, fill, edge):
@@ -89,6 +91,17 @@ def main():
                 x, y = left + c * 3, top + r * 3
                 draw.rectangle((x, y, x + 1, y + 1), fill=CORAL if mark == "^" else WHITE)
         save(image, "image/" + name)
+
+    for name, arrow in (("horse", False), ("horse_arrow", True)):
+        image = Image.new("RGBA", (21, 21))
+        shades = {"#": (171, 171, 171, 255), "o": (110, 110, 110, 255), "@": (255, 133, 89, 255)}
+        for grid, left, top in [(HORSE, 4, 3)] + [(ARROW, 0, 12)] * arrow:
+            for r, line in enumerate(grid):
+                for c, mark in enumerate(line):
+                    if mark in shades:
+                        image.putpixel((left + c, top + r), shades[mark])
+        image.putpixel((9, 6), (40, 40, 44, 255))  # the eye
+        save(image, "image/group/" + name)
 
     # "No formation": a single dash.
     image = Image.new("RGBA", (21, 21))
