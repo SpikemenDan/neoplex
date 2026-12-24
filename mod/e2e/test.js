@@ -138,6 +138,16 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('Protected keeps items on death', dia === 5, `diamonds=${dia}`);
   const drops = Object.values(B.entities).filter(e => e.name === 'item').length;
   check('Protected drops nothing', drops === 0, `item entities nearby=${drops}`);
+  { // what's inside a carried container counts too
+    const feeOf = t => +(((t || '').match(/Recovery fee: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, ''));
+    const loose = feeOf(m);
+    cmd('clear Bob'); cmd('give Bob minecraft:shulker_box[container=[{slot:0,item:{id:"minecraft:diamond",count:5}}]] 1'); await sleep(800);
+    B.chatLog.length = 0; cmd('kill Bob');
+    const mb = await said(B, /Recovery fee/);
+    check('items inside a carried shulker box count toward the death cost', loose > 0 && feeOf(mb) >= loose, `loose=${loose} boxed=${feeOf(mb)} ${mb}`);
+    await sleep(1000); B.respawn(); await sleep(2000); cmd('clear Bob');
+    if (feeOf(mb) > 0) cmd(`ppadmin pay Bob ${feeOf(mb)}`); // leave the bank as the later checks expect
+  }
 
   // Debt
   cmd('ppadmin debt Bob 0');
