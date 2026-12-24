@@ -126,6 +126,26 @@ public final class Treasury {
         return n;
     }
 
+    /** The government spends treasury money on something that takes it out of the economy (its land). */
+    public static void spend(MinecraftServer server, String category, long amount) {
+        if (amount <= 0) return;
+        PPData d = PPData.get(server);
+        d.treasury -= amount;
+        remove(d, amount);
+        flow(server, category, amount);
+        d.setDirty();
+    }
+
+    /** A land refund to the government: new money, never more than was paid, as for players. */
+    public static void refundToGovernment(MinecraftServer server, long amount) {
+        if (amount <= 0) return;
+        PPData d = PPData.get(server);
+        d.treasury += amount;
+        d.issued += amount;
+        flow(server, REFUND, amount);
+        d.setDirty();
+    }
+
     /** New money for a player (hauling commission, the daily bounty, land refunds). Never from the treasury. */
     public static void create(MinecraftServer server, String category, UUID player, long amount) {
         if (amount <= 0) return;
