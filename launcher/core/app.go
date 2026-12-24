@@ -34,6 +34,8 @@ type Settings struct {
 
 	GameDir      string `json:"gameDir,omitempty"`      // "" until the player confirms one
 	MinecraftDir string `json:"minecraftDir,omitempty"` // "" for the usual place
+
+	KeysFixed bool `json:"keysFixed,omitempty"` // see fixKeys
 }
 
 // App holds the folders. Nothing outside DataDir, MinecraftDir and GameDir is touched.
@@ -182,6 +184,8 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 		return "", explain("The mods couldn't be updated.", err)
 	}
 	a.Log("mods: %d downloaded, %d removed", res.Downloaded, res.Removed)
+
+	a.fixKeys()
 
 	report(Progress{Step: "Setting up the Neoplex profile"})
 	return "", a.updateProfiles(a.spec(pack.NeoForge))
