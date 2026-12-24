@@ -533,11 +533,6 @@ hash = "cc4005591b0af342303c3426f47ba8551c5f019d40fd4bd61a2cb53083fd82b3"
 metafile = true
 
 [[files]]
-file = "mods/createrailwaysnavigator-0-10-1-beta-mc1-21-1-neoforge.pw.toml"
-hash = "973aecf1df80a5cb389f5b8a8aa222e7a1230fc3832a5042a37aab591946d160"
-metafile = true
-
-[[files]]
 file = "mods/cristellib-neoforge-1-21-1-3-1-7.pw.toml"
 hash = "0af0000fa5bd85ee3bcfa259d0246277a57b96d4ddd8cbd4523a3a258b584a59"
 metafile = true
@@ -560,11 +555,6 @@ metafile = true
 [[files]]
 file = "mods/displaydelight-1-7-0.pw.toml"
 hash = "41a721455f64f0def47c59a282552f193c7f5568b55dd0120110bd722d752632"
-metafile = true
-
-[[files]]
-file = "mods/dragonlib-3-1-0-beta-3-mc1-21-1-neoforge.pw.toml"
-hash = "936a80fc60a8c08eae0ddf42addb64f3f15b4dd4887274adbbf821a6081458fd"
 metafile = true
 
 [[files]]
