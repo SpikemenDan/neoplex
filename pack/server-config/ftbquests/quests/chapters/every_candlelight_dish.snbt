@@ -2,13 +2,13 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "every_candlelight_dish"
-	group: "5A03679255F0C2CA"
+	group: "3AAC59BB2C2944A8"
 	icon: {
 		count: 1
 		id: "candlelight:lasagne"
 	}
 	id: "184DDF2F7C155B06"
-	order_index: 20
+	order_index: 21
 	quest_links: []
 	quests: [
 		{

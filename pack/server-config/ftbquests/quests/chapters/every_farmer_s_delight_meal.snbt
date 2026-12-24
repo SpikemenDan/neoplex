@@ -2,13 +2,13 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "every_farmer_s_delight_meal"
-	group: "5A03679255F0C2CA"
+	group: "3AAC59BB2C2944A8"
 	icon: {
 		count: 1
 		id: "farmersdelight:roast_chicken_block"
 	}
 	id: "1BD88D46392C54A5"
-	order_index: 26
+	order_index: 27
 	quest_links: []
 	quests: [
 		{
