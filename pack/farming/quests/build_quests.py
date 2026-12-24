@@ -16,6 +16,7 @@ from paths import PATHS
 COLUMNS = 8
 LEVELS = {1: "Easy", 2: "Medium", 3: "Hard", 4: "Very hard", 5: "Legendary"}
 XP = {1: 10, 2: 25, 3: 60, 4: 150, 5: 400}
+PLEX = {1: 1, 2: 2, 3: 5, 4: 12, 5: 40}
 # difficulty.py writes this file
 DIFFICULTY = {tuple(line.split("\t")[:2]): int(line.split("\t")[2])
               for line in Path(__file__).with_name("difficulty.tsv").read_text(encoding="utf-8").splitlines()}
@@ -87,6 +88,18 @@ def xp_reward(key, xp):
     return {"id": uid(key, "xp"), "type": "xp", "xp": xp}
 
 
+def money_reward(key, plex, lang):
+    """Neoplex Core pays this into the bank, reading the amount from the tag. A party claims it once."""
+    r = {"icon": stack("numismatics:cog"), "id": uid(key, "plex"), "tags": [f"neoplex_plex_{plex}"], "team_reward": True, "type": "custom"}
+    lang[f"reward.{r['id']}.title"] = f"{plex} Plex"
+    return r
+
+
+def set_bonus(levels):
+    """A finished set pays a fifth of what its quests paid, in steps of 5."""
+    return max(10, round(sum(PLEX[n] for n in levels) / 25) * 5)
+
+
 def tree(title, quests):
     """Where each quest goes: its column is how many quests lead to it here, and every branch gets its own rows."""
     parents = {q[0]: [n for n in q[4].split("; ") if n and "/" not in n] for q in quests}
@@ -152,7 +165,7 @@ def main(out):
             q = {"id": uid(key), "x": spots[name][0] * 2.5, "y": spots[name][1] * 1.75}
             if needs:
                 q["dependencies"] = [uid(n if "/" in n else f"{title}/{n}") for n in needs.split("; ")]
-            q["rewards"] = [xp_reward(key, XP[level])] + ([item_reward(key, *reward)] if reward else [])
+            q["rewards"] = [xp_reward(key, XP[level]), money_reward(key, PLEX[level], lang)] + ([item_reward(key, *reward)] if reward else [])
             q["tasks"] = [task(key, what, count)]
             lang[f"quest.{q['id']}.title"] = name
             lang[f"quest.{q['id']}.quest_subtitle"] = LEVELS[level]
@@ -169,11 +182,12 @@ def main(out):
                 key = f"{title}/{item}"
                 row, col = divmod(n, COLUMNS)
                 lang[f"quest.{uid(key)}.quest_subtitle"] = LEVELS[level[item]]
-                made.append({"id": uid(key), "rewards": [xp_reward(key, XP[level[item]])],
+                made.append({"id": uid(key), "rewards": [xp_reward(key, XP[level[item]]), money_reward(key, PLEX[level[item]], lang)],
                              "tasks": [task(key, item if ":" in item else f"{mod}:{item}", 1)], "x": col * 1.5, "y": (row + 2) * 1.5})
             key = f"{title}/trophy"
             final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
-                     "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1)],
+                     "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1),
+                                 money_reward(key, set_bonus(level.values()), lang)],
                      "shape": "gear", "size": 2.0, "tasks": [task(key, "check", 1)],
                      "x": (COLUMNS - 1) * 0.75, "y": 0.5}
             lang[f"quest.{final['id']}.title"] = title
@@ -199,7 +213,8 @@ def main(out):
         for n, (name, what, count, level) in enumerate(goals):
             key = f"{title}/{what}/{count}"
             row, col = divmod(n, COLUMNS)
-            q = {"id": uid(key), "rewards": [xp_reward(key, XP[level])], "tasks": [task(key, f"{kind}:{what}", count)],
+            q = {"id": uid(key), "rewards": [xp_reward(key, XP[level]), money_reward(key, PLEX[level], lang)],
+                 "tasks": [task(key, f"{kind}:{what}", count)],
                  "x": col * 1.5, "y": (row + 2) * 1.5}
             lang[f"quest.{q['id']}.title"] = name
             lang[f"quest.{q['id']}.quest_subtitle"] = LEVELS[level]
@@ -208,7 +223,8 @@ def main(out):
             made.append(q)
         key = f"{title}/trophy"
         final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
-                 "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1)],
+                 "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1),
+                             money_reward(key, set_bonus([g[3] for g in goals]), lang)],
                  "shape": "gear", "size": 2.0, "tasks": [task(key, "check", 1)],
                  "x": (COLUMNS - 1) * 0.75, "y": 0.5}
         lang[f"quest.{final['id']}.title"] = title

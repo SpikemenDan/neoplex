@@ -7,8 +7,8 @@ A small app for Windows and Mac that installs the Neoplex pack, keeps it up to d
 1. Install the [Minecraft Launcher](https://www.minecraft.net/download), open it once, sign in, then close it.
 2. Download [Neoplex-Launcher.exe](https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe) and open it.
 3. If a blue box says "Windows protected your PC", choose **More info**, then **Run anyway**. It appears because the app isn't code-signed.
-4. Press **Install and play**. It installs into the folder shown at the bottom left; the pencil next to it picks or makes another. The first download is up to 500 MB.
-5. The Minecraft Launcher opens. Press Play there, with the **Neoplex** profile selected.
+4. Press **Install**. It installs into the folder shown at the bottom left; the pencil next to it picks or makes another. The first download is up to 500 MB.
+5. Press **Play**. The Minecraft Launcher opens. Press Play there too, with the **Neoplex** profile selected.
 
 ## Mac
 
@@ -19,7 +19,7 @@ Needs macOS 12 or later, on Apple silicon or Intel.
 3. Double-click it. macOS says it can't verify the app, or that it's from an unidentified developer. Choose **Done**, not Move to Trash. It appears because the app isn't registered with Apple.
 4. Open the Apple menu > **System Settings** > **Privacy & Security**, scroll down to Security and choose **Open Anyway**. The button is only there for about an hour after step 3; if it's gone, repeat step 3.
 5. Choose **Open Anyway** again if asked, and enter your Mac password. This is needed once.
-6. Press **Install and play**. It installs into the folder shown at the bottom left; the pencil next to it picks or makes another. When it finishes, press Play in the Minecraft Launcher, with the **Neoplex** profile selected.
+6. Press **Install**. It installs into the folder shown at the bottom left; the pencil next to it picks or makes another. When it finishes, press **Play**, then press Play in the Minecraft Launcher, with the **Neoplex** profile selected.
 
 These are [Apple's own steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac). On macOS 14 and earlier, Control-clicking the app and choosing Open also works.
 
@@ -36,6 +36,8 @@ If something seems broken, press **Repair**. It checks every file and reinstalls
 3. Downloads new and changed mods from their original sites, and deletes mods that left the pack. It only deletes files it added itself, so a player's own extra mods, worlds and settings stay.
 4. Adds or updates one profile, "Neoplex", in the Minecraft Launcher. Other profiles aren't touched, and the first run saves a copy next to the file as `launcher_profiles.json.before-neoplex`.
 5. Opens the Minecraft Launcher.
+
+**Install** and **Update** do steps 1 to 4 only.
 
 ### What It Never Overwrites
 

@@ -7,7 +7,7 @@ needs: titles of quests to do first, split by "; ". The first one is the branch 
 
 PATHS = [
     ("Start Here", "Getting Started", "minecraft:grass_block", [
-        ("Welcome to Neoplex", "check", 1, 1, "", "Quests are optional. They show you what each mod does and give you a few useful items. They never pay Plex."),
+        ("Welcome to Neoplex", "check", 1, 1, "", "Quests are optional. They show you what each mod does and give you a few useful items. Each quest also pays Plex into your bank once, and harder quests pay more. A party is paid once, to whoever claims it. The money rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
         ("Settler or Drifter", "check", 1, 1, "Welcome to Neoplex", "You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
         ("Claim Your Land", "check", 1, 1, "Settler or Drifter", "Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
         ("Visit the Bank", "check", 1, 1, "Welcome to Neoplex", "Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),

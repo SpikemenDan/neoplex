@@ -5,9 +5,20 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class Network {
+    private static final java.util.Map<java.util.UUID, Long> LAST_MENU = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static void register(RegisterPayloadHandlersEvent e) {
-        e.registrar("1").optional().playToClient(StatusPayload.TYPE, StatusPayload.CODEC,
-                (payload, ctx) -> ClientStatus.current = payload);
+        var reg = e.registrar("1").optional();
+        reg.playToClient(StatusPayload.TYPE, StatusPayload.CODEC, (payload, ctx) -> ClientStatus.current = payload);
+        reg.playToClient(MenuPayload.TYPE, MenuPayload.CODEC, (payload, ctx) -> ClientStatus.menu(payload));
+        reg.playToServer(MenuRequestPayload.TYPE, MenuRequestPayload.CODEC, (payload, ctx) -> {
+            if (!(ctx.player() instanceof ServerPlayer p) || !dev.neoplex.core.Gate.on) return;
+            long now = System.currentTimeMillis();
+            Long last = LAST_MENU.get(p.getUUID());
+            if (last != null && now - last < 250) return; // a held key or a spammed button can't flood the server
+            LAST_MENU.put(p.getUUID(), now);
+            PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab()));
+        });
     }
 
     /** Whether this player's game has Neoplex Core and can show the status display. */
