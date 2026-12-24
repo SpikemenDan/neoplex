@@ -1,0 +1,694 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_little_creature"
+	group: "1100755638777667"
+	icon: {
+		count: 1
+		id: "naturalist:butterfly"
+	}
+	id: "76AD238F27CA5F4E"
+	order_index: 67
+	quest_links: []
+	quests: [
+		{
+			id: "588A5B393733172C"
+			rewards: [
+				{
+					id: "17EB594AFAB3ED46"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D294268FB8C3789"
+					item: {
+						count: 1
+						id: "minecraft:cod_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "797BEE628E46EE99"
+			rewards: [
+				{
+					id: "3DFA60BD3FAA81DA"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "151B3056E8563F6C"
+					item: {
+						count: 1
+						id: "naturalist:butterfly"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "1C0D6ADB74B1FA71"
+			rewards: [
+				{
+					id: "5F98C7E02A6D59AF"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "37A23EB9CB829408"
+					item: {
+						count: 1
+						id: "naturalist:caterpillar"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1CE6EAC570C52550"
+			rewards: [
+				{
+					id: "7A8284843F6D3382"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "548460620E6AE115"
+					item: {
+						count: 1
+						id: "naturalist:ant"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1EB46D0DB00E3A7A"
+			rewards: [
+				{
+					id: "3468417F3D1AFE4D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1EDAD20473FE5086"
+					item: {
+						count: 1
+						id: "naturalist:snail"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "315C7FFAB3B67E47"
+			rewards: [
+				{
+					id: "182DB3FDA2173BCF"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3E5386063E92AC4A"
+					item: {
+						count: 1
+						id: "naturalist:crab"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "3EA45968962D7E19"
+			rewards: [
+				{
+					id: "16C2117F7E09306E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3F5A4BC60C61FE6D"
+					item: {
+						count: 1
+						id: "naturalist:rat"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "7B98079383E407E5"
+			rewards: [
+				{
+					id: "5B27CCEAD1F39F35"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "380B13DC5047328D"
+					item: {
+						count: 1
+						id: "naturalist:hedgehog"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "18D69E82FFEF86C8"
+			rewards: [
+				{
+					id: "5458A21DDF083EC5"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3710C84E185DB6D2"
+					item: {
+						count: 1
+						id: "naturalist:scorpion"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "199653B99E54BE43"
+			rewards: [
+				{
+					id: "37B42BF8A854644C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5334046D8A3F89E9"
+					item: {
+						count: 1
+						id: "naturalist:red_starfish"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "518CA214EF7A3FED"
+			rewards: [
+				{
+					id: "3FD5F7642CC37016"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "51F783983934D1D4"
+					item: {
+						count: 1
+						id: "naturalist:orange_starfish"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "19650EAA1DC09ECE"
+			rewards: [
+				{
+					id: "34B26BE15F2643AE"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3183A4F90D5E93BF"
+					item: {
+						count: 1
+						id: "naturalist:blue_starfish"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "1D010A099CC0CB95"
+			rewards: [
+				{
+					id: "7FA6C64F3E14EBFF"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "35CA9E8A67D4C6FB"
+					item: {
+						count: 1
+						id: "naturalist:purple_starfish"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "3636DF4874FC4362"
+			rewards: [
+				{
+					id: "5F13A6641F0BA499"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3E841591B4852078"
+					item: {
+						count: 1
+						id: "naturalist:starfish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "7AA2D112E8A92F7E"
+			rewards: [
+				{
+					id: "7C663052211C311E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "175801216BA0B6DD"
+					item: {
+						count: 1
+						id: "naturalist:catfish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "741497C4DF4A3126"
+			rewards: [
+				{
+					id: "79D49F8BEB93E1F9"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1DC5DFEA7F051096"
+					item: {
+						count: 1
+						id: "naturalist:bass_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "580069EE3C939AEA"
+			rewards: [
+				{
+					id: "5A91CD3493B9DBAC"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5E8F88962822E284"
+					item: {
+						count: 1
+						id: "naturalist:anglerfish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1DB77BA55DC5BA0E"
+			rewards: [
+				{
+					id: "7A280734BB2E4380"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7E480C96BB9A92C3"
+					item: {
+						count: 1
+						id: "naturalist:jellyfish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "58751C1D7BF6A95D"
+			rewards: [
+				{
+					id: "1B0147BD3310E0BE"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3D5946861809FF0D"
+					item: {
+						count: 1
+						id: "naturalist:ray_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "76C24DB84F32C8B5"
+			rewards: [
+				{
+					id: "70598C7D905298D3"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1674591DB5A3634D"
+					item: {
+						count: 1
+						id: "naturalist:blobfish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "13DC1E231AA2A859"
+			rewards: [
+				{
+					id: "565714458BB334DD"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "38B7828CD1A603A5"
+					item: {
+						count: 1
+						id: "naturalist:piranha_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "3F4AB88C8E1E096C"
+			rewards: [
+				{
+					id: "3EB2DDAF901A0CF4"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3618A240CB8F30F1"
+					item: {
+						count: 1
+						id: "naturalist:giant_isopod_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "1F16470587A18255"
+			rewards: [
+				{
+					id: "1AB672B0142FAE51"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3FDE425B7248B0B3"
+					item: {
+						count: 1
+						id: "naturalist:duck_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "11C9A65ECE65988F"
+			rewards: [
+				{
+					id: "1DF2BD999C5E36A8"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "52600963391FB3A5"
+					item: {
+						count: 1
+						id: "minecraft:salmon_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "56329EFED97C1DE4"
+			rewards: [
+				{
+					id: "3505697AF776335E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1B46D93425990766"
+					item: {
+						count: 1
+						id: "minecraft:pufferfish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "7817A3212B7F021B"
+			rewards: [
+				{
+					id: "57108C25ABD42D5E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3A709CE14D9C383E"
+					item: {
+						count: 1
+						id: "minecraft:tropical_fish_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "1A3EA6B2DBC4D230"
+			rewards: [
+				{
+					id: "53DB18E0CA613E72"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "17C9093A17EDC30C"
+					item: {
+						count: 1
+						id: "minecraft:tadpole_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "5B933AE0F24C9C7A"
+			rewards: [
+				{
+					id: "1487A20A56C53C0D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "703FC0DA540B551D"
+					item: {
+						count: 1
+						id: "minecraft:axolotl_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"588A5B393733172C"
+				"797BEE628E46EE99"
+				"1C0D6ADB74B1FA71"
+				"1CE6EAC570C52550"
+				"1EB46D0DB00E3A7A"
+				"315C7FFAB3B67E47"
+				"3EA45968962D7E19"
+				"7B98079383E407E5"
+				"18D69E82FFEF86C8"
+				"199653B99E54BE43"
+				"518CA214EF7A3FED"
+				"19650EAA1DC09ECE"
+				"1D010A099CC0CB95"
+				"3636DF4874FC4362"
+				"7AA2D112E8A92F7E"
+				"741497C4DF4A3126"
+				"580069EE3C939AEA"
+				"1DB77BA55DC5BA0E"
+				"58751C1D7BF6A95D"
+				"76C24DB84F32C8B5"
+				"13DC1E231AA2A859"
+				"3F4AB88C8E1E096C"
+				"1F16470587A18255"
+				"11C9A65ECE65988F"
+				"56329EFED97C1DE4"
+				"7817A3212B7F021B"
+				"1A3EA6B2DBC4D230"
+				"5B933AE0F24C9C7A"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "naturalist:plush_bear"
+			}
+			id: "50A8822F193101C0"
+			rewards: [
+				{
+					id: "14C0BF5F4BAF7102"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1D3C8E1B03A13122"
+					item: {
+						count: 1
+						id: "naturalist:plush_bear"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "1B134E1EDD5EC8EB"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

@@ -1,0 +1,510 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_armor_trim"
+	group: "1100755638777667"
+	icon: {
+		count: 1
+		id: "minecraft:silence_armor_trim_smithing_template"
+	}
+	id: "5A29CCDE3AA79367"
+	order_index: 72
+	quest_links: []
+	quests: [
+		{
+			id: "3A5DB27048F682A3"
+			rewards: [
+				{
+					id: "52134240203812C6"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "11A2DC81D0D6DBE5"
+					item: {
+						count: 1
+						id: "minecraft:sentry_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "180B70ACD31DA4E3"
+			rewards: [
+				{
+					id: "5FA844B564BEA53D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "1C04D3BFAC52A8ED"
+					item: {
+						count: 1
+						id: "minecraft:dune_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "145A34BBC42F1C4D"
+			rewards: [
+				{
+					id: "7E550B7AE0344F8D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5CEE414C0E4B1237"
+					item: {
+						count: 1
+						id: "minecraft:coast_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1B133A93E4DCAB26"
+			rewards: [
+				{
+					id: "13F7CF116D62276C"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "1BD1D41E0D7035FB"
+					item: {
+						count: 1
+						id: "minecraft:wild_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "37CF3D116E5B75A7"
+			rewards: [
+				{
+					id: "393BC3A7A36AE571"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5091C6199CE7DDD5"
+					item: {
+						count: 1
+						id: "minecraft:ward_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "53AB02D97A5F6D0D"
+			rewards: [
+				{
+					id: "74DE6DE541530280"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "1A1CE60AD3A5D633"
+					item: {
+						count: 1
+						id: "minecraft:eye_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "3BF062C40D941D7E"
+			rewards: [
+				{
+					id: "18C58739D7004164"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "50D1D620AAB3626D"
+					item: {
+						count: 1
+						id: "minecraft:vex_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "58A81FB8282A6721"
+			rewards: [
+				{
+					id: "3B59C966992AA948"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "39ED63623C550149"
+					item: {
+						count: 1
+						id: "minecraft:tide_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "563A7A3C0A8208AB"
+			rewards: [
+				{
+					id: "5103C53CC3E5326A"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "7E8BEDC1B069AFDC"
+					item: {
+						count: 1
+						id: "minecraft:snout_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5100375D0FA608C3"
+			rewards: [
+				{
+					id: "74FD36CA5484588F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5858C1EE9EBE4644"
+					item: {
+						count: 1
+						id: "minecraft:rib_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "7F4D7805E0AC4636"
+			rewards: [
+				{
+					id: "3AB15DECCC783B94"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "1E07BFED429444E0"
+					item: {
+						count: 1
+						id: "minecraft:spire_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "5F5498912ED448CD"
+			rewards: [
+				{
+					id: "3CB0405BD2479EC5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5FC92B41B284490F"
+					item: {
+						count: 1
+						id: "minecraft:wayfinder_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "7E9F5E1447F5804E"
+			rewards: [
+				{
+					id: "16EEB8175282114E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "1C721DEFBD758581"
+					item: {
+						count: 1
+						id: "minecraft:shaper_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "3FBD831DAA5E08F0"
+			rewards: [
+				{
+					id: "70804F809969B326"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "745B70E471A9D6A3"
+					item: {
+						count: 1
+						id: "minecraft:silence_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "5200C7E1B78A87BC"
+			rewards: [
+				{
+					id: "787777CBAFA904FC"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5EBCE99B7807321E"
+					item: {
+						count: 1
+						id: "minecraft:raiser_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "31FC86FBCF03BB52"
+			rewards: [
+				{
+					id: "7A0002E080416A86"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "7A3E60E477F3010B"
+					item: {
+						count: 1
+						id: "minecraft:host_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "375DF6317C1CCCE7"
+			rewards: [
+				{
+					id: "52FB1CF84C651A59"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "58180C3ED6C51B40"
+					item: {
+						count: 1
+						id: "minecraft:flow_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "327544929BA871C3"
+			rewards: [
+				{
+					id: "327C773E85268C18"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "34B5D6549EE79403"
+					item: {
+						count: 1
+						id: "minecraft:bolt_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "54C138F69AC749AC"
+			rewards: [
+				{
+					id: "163B7E007E7E5C54"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "18C13175A278C1BD"
+					item: {
+						count: 1
+						id: "minecraft:netherite_upgrade_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "7A1D3CEDD4A6A7A3"
+			rewards: [
+				{
+					id: "7D9F9E157A33CBEA"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5D5789EB883F09E4"
+					item: {
+						count: 1
+						id: "yungscavebiomes:ancient_armor_trim_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"3A5DB27048F682A3"
+				"180B70ACD31DA4E3"
+				"145A34BBC42F1C4D"
+				"1B133A93E4DCAB26"
+				"37CF3D116E5B75A7"
+				"53AB02D97A5F6D0D"
+				"3BF062C40D941D7E"
+				"58A81FB8282A6721"
+				"563A7A3C0A8208AB"
+				"5100375D0FA608C3"
+				"7F4D7805E0AC4636"
+				"5F5498912ED448CD"
+				"7E9F5E1447F5804E"
+				"3FBD831DAA5E08F0"
+				"5200C7E1B78A87BC"
+				"31FC86FBCF03BB52"
+				"375DF6317C1CCCE7"
+				"327544929BA871C3"
+				"54C138F69AC749AC"
+				"7A1D3CEDD4A6A7A3"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:smithing_table"
+			}
+			id: "73600FD8B10E5CE0"
+			rewards: [
+				{
+					id: "70B2B3A12C8A02EF"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1EF553C9CE17B1B3"
+					item: {
+						count: 1
+						id: "minecraft:smithing_table"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "1562F7B5BF5F88C5"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

@@ -1,0 +1,659 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "on_your_own_two_feet"
+	group: "3C9594A3BA27A77F"
+	icon: {
+		count: 1
+		id: "minecraft:leather_boots"
+	}
+	id: "70482633B47DEA00"
+	order_index: 74
+	quest_links: []
+	quests: [
+		{
+			id: "71685AF0CA1B3E3B"
+			rewards: [
+				{
+					id: "13C2877A819C04D7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B3626A5967F5CE2"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "7F69959DEF3E3884"
+			rewards: [
+				{
+					id: "5702AEAA63B9D41B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "58B49F4FC0F4CD05"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "373694A7203D53CE"
+			rewards: [
+				{
+					id: "17C96576947EA526"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3C716E5F27304534"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "3711DE32EF7B3134"
+			rewards: [
+				{
+					id: "5169C93C20AD6EE5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "77431636E4E25C19"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 2500000
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1CC15E8E5CFAE7BA"
+			rewards: [
+				{
+					id: "3C67D5B6912BD5BC"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5DA892F514817677"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "320C5A765F2BD309"
+			rewards: [
+				{
+					id: "1721022DC4B917B1"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "39B85018D5BDBF18"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "712ADA480EF037CA"
+			rewards: [
+				{
+					id: "384DF7D2644B25DA"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "19F1AE44356A98DE"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 25000000
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "5A1EC1ED99DE7E86"
+			rewards: [
+				{
+					id: "1A224E68AA95660F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3051281118F607AA"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "781FC13884D13BB9"
+			rewards: [
+				{
+					id: "72E0B940E84C3F61"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "19AFAF61E5DB7512"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "1B3518C13AAAD0AD"
+			rewards: [
+				{
+					id: "32B369EA5ABC37B1"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "531D513F54E582F2"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "3FD4E8AD29FCF1D4"
+			rewards: [
+				{
+					id: "1C9D506D308EECA6"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1E332108F71CE3D0"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 2500000
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "384DAE4E56009AFE"
+			rewards: [
+				{
+					id: "7561A6A06C643CEC"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "13CB0F81783039F2"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "7E9548300635F354"
+			rewards: [
+				{
+					id: "79719EE73DB7318F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "30018181F9F257CD"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "13EB0A445321DED7"
+			rewards: [
+				{
+					id: "5707325688E17D19"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "5CABB8A613DE0D9B"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 25000000
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "78CF67111E754074"
+			rewards: [
+				{
+					id: "7300F7512D22921A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1D0B6B5A2F9C0A0F"
+					stat: "minecraft:swim_one_cm"
+					type: "stat"
+					value: 50000
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "58DD2549505FDCB1"
+			rewards: [
+				{
+					id: "70BA6CCAC0651B94"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "558873DF49C25453"
+					stat: "minecraft:swim_one_cm"
+					type: "stat"
+					value: 250000
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "747BE8A7E9370AD6"
+			rewards: [
+				{
+					id: "3CD1FC19780BB198"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5E38B26133FFC564"
+					stat: "minecraft:swim_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "5C831969559CDC99"
+			rewards: [
+				{
+					id: "3CC201AB8EF59B36"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1BCFCE2231F77670"
+					stat: "minecraft:walk_under_water_one_cm"
+					type: "stat"
+					value: 25000
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "76EFF61F19C5F78C"
+			rewards: [
+				{
+					id: "79C1C0D0605654DB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3E423021C82AA63D"
+					stat: "minecraft:walk_under_water_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "5492790EDE9379A2"
+			rewards: [
+				{
+					id: "145BA13A8C098093"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "7E0065AA2924F9D7"
+					stat: "minecraft:walk_under_water_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "3F1BFF628A6DAA88"
+			rewards: [
+				{
+					id: "5B2B5E43B5905FA3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1D470D4BEAF45207"
+					stat: "minecraft:climb_one_cm"
+					type: "stat"
+					value: 25000
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "3FA6E5997C835871"
+			rewards: [
+				{
+					id: "185F3C04A25356A7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "139DEC3BAACA6E8A"
+					stat: "minecraft:climb_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "7BDBCE2803B55332"
+			rewards: [
+				{
+					id: "57B9DE585C4BBCAA"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "7C1F3CA175CF298B"
+					stat: "minecraft:climb_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "5EAA777599606103"
+			rewards: [
+				{
+					id: "5CDEA12A4EF49EE7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1EE4B78674C09BD5"
+					stat: "minecraft:crouch_one_cm"
+					type: "stat"
+					value: 50000
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "1B7E6EFFE0EA9B87"
+			rewards: [
+				{
+					id: "7856EDBE14764F14"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1E2674C39C72615F"
+					stat: "minecraft:crouch_one_cm"
+					type: "stat"
+					value: 250000
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "13FFCD2852DCDB1F"
+			rewards: [
+				{
+					id: "30044DFBCE76F0DF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "719F9038B2108337"
+					stat: "minecraft:crouch_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "3B1821A8069FA564"
+			rewards: [
+				{
+					id: "191C659DBE20CF78"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3721E7F972602821"
+					stat: "minecraft:jump"
+					type: "stat"
+					value: 1000
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "573549E31E21C5DA"
+			rewards: [
+				{
+					id: "5409060A5275BF53"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "35E70626A35AE278"
+					stat: "minecraft:jump"
+					type: "stat"
+					value: 10000
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "5ED50272093BC5B1"
+			rewards: [
+				{
+					id: "3C53B23C68978194"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "5DE17FF4082A1D8B"
+					stat: "minecraft:jump"
+					type: "stat"
+					value: 50000
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"71685AF0CA1B3E3B"
+				"7F69959DEF3E3884"
+				"373694A7203D53CE"
+				"3711DE32EF7B3134"
+				"1CC15E8E5CFAE7BA"
+				"320C5A765F2BD309"
+				"712ADA480EF037CA"
+				"5A1EC1ED99DE7E86"
+				"781FC13884D13BB9"
+				"1B3518C13AAAD0AD"
+				"3FD4E8AD29FCF1D4"
+				"384DAE4E56009AFE"
+				"7E9548300635F354"
+				"13EB0A445321DED7"
+				"78CF67111E754074"
+				"58DD2549505FDCB1"
+				"747BE8A7E9370AD6"
+				"5C831969559CDC99"
+				"76EFF61F19C5F78C"
+				"5492790EDE9379A2"
+				"3F1BFF628A6DAA88"
+				"3FA6E5997C835871"
+				"7BDBCE2803B55332"
+				"5EAA777599606103"
+				"1B7E6EFFE0EA9B87"
+				"13FFCD2852DCDB1F"
+				"3B1821A8069FA564"
+				"573549E31E21C5DA"
+				"5ED50272093BC5B1"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			id: "772D77CA1724E558"
+			rewards: [
+				{
+					id: "1062C7CF1C11D1F8"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7C5CDD813C0491DA"
+					item: {
+						count: 1
+						id: "minecraft:golden_boots"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "566FA409F1E56EC3"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}
