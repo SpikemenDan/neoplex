@@ -59,6 +59,7 @@ type ui struct {
 	th         *material.Theme
 	photo      paint.ImageOp
 	play       widget.Clickable
+	renew      widget.Clickable
 	cancel     widget.Clickable
 	action     widget.Clickable
 	update     widget.Clickable
@@ -232,6 +233,10 @@ func (u *ui) picture(gtx layout.Context) layout.Dimensions {
 
 func (u *ui) handle(gtx layout.Context, v view) {
 	busy := v.phase == working || v.picking
+	if u.renew.Clicked(gtx) && !busy {
+		u.l.start(renew)
+		return
+	}
 	if u.play.Clicked(gtx) && !busy {
 		u.l.play()
 		return
@@ -252,7 +257,7 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		return
 	}
 	if u.repair.Clicked(gtx) && !busy && v.installed != "" {
-		u.l.start(true)
+		u.l.start(repair)
 		busy = true
 	}
 	if u.cancel.Clicked(gtx) && v.phase == working {
@@ -315,6 +320,7 @@ type screen struct {
 	second      *widget.Clickable
 	secondLabel string
 	wide        bool // no settings on screen
+	beside      bool // body goes next to title
 }
 
 func (u *ui) screen(gtx layout.Context, v view) screen {
@@ -326,18 +332,19 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 			s.title, s.label = "Where should Neoplex go?", "Install and play"
 			s.body = "Up to 500 MB. Your own mods aren't touched."
 		case v.latest != "" && v.latest != v.installed:
-			s.title, s.label = "Version "+v.latest+" is out", "Update and play"
-			s.body = "You have " + v.installed + "."
+			s.title, s.label = "Version "+v.latest+" is out", "Update"
+			s.body, s.beside = "You have "+v.installed+".", true
+			s.click = &u.renew
 		}
 		if v.note != "" {
-			s.title, s.body = v.note, ""
+			s.title, s.body, s.beside = v.note, "", false
 		}
 	case working:
 		s.title, s.body, s.wide = v.progress.Step, u.whimsy.errand(gtx.Now), true
 		s.click, s.label, s.quiet = &u.cancel, "Stop", true
 		gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(time.Second)})
 	case ready:
-		s.title, s.label = "Press Play in the Minecraft Launcher", "Open Minecraft Launcher"
+		s.title, s.label = "Press Play in the Minecraft Launcher", "Open"
 		s.body = "Choose the Neoplex profile if it isn't selected."
 		if v.note != "" {
 			s.body = v.note
@@ -346,6 +353,9 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		s.title, s.wide = v.err.Msg, true
 		if v.err.Err != nil {
 			s.tone, s.label = red, "Try again"
+			if v.installed != "" && v.latest != "" && v.latest != v.installed {
+				s.click = &u.renew
+			}
 			s.body = short(v.err.Err.Error())
 		}
 		if v.err.Label != "" {
@@ -375,10 +385,17 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	gtx.Constraints.Min = image.Point{}
 	var kids []layout.FlexChild
-	if s.title != "" {
+	if s.beside {
+		kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+				layout.Rigid(u.text(15, s.tone, s.title)),
+				layout.Rigid(layout.Spacer{Width: 10}.Layout),
+				layout.Rigid(u.text(12, muted, s.body)))
+		}))
+	} else if s.title != "" {
 		kids = append(kids, layout.Rigid(u.text(15, s.tone, s.title)))
 	}
-	if s.body != "" {
+	if s.body != "" && !s.beside {
 		kids = append(kids, gap(2), layout.Rigid(u.text(12, muted, s.body)))
 	}
 	switch {
