@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 OUT = Path("src/main/resources/resourcepacks/recruits_look/assets/recruits/textures/gui")
 PANEL, EDGE = "#1a1b20", "#4a4c57"
 FIELD, FIELD_EDGE = "#101115", "#34363f"
+HINT = "#5b5e6b"
 CORAL, WHITE = "#ff8559", "#ffffff"
 
 
@@ -77,6 +78,9 @@ def main():
             panel(draw, box, PANEL, EDGE)
         for box in fields:
             panel(draw, box, FIELD, FIELD_EDGE)
+        if name == "team/team_create_gui":  # a hanging banner, to show what the lone slot is for
+            draw.line((20, 101, 29, 101), fill=HINT)
+            draw.line([(21, 102), (21, 114), (24, 111), (25, 111), (28, 114), (28, 102)], fill=HINT)
         save(image, name)
 
     for name, grid in ICONS.items():

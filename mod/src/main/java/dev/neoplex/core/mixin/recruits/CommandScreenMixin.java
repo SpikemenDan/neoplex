@@ -42,7 +42,7 @@ public abstract class CommandScreenMixin extends Screen {
         CommandScreen self = (CommandScreen) (Object) this;
         g.pose().translate(-self.getGuiLeft(), -self.getGuiTop(), 0);
         if (groupButtons == null || groupButtons.isEmpty())
-            g.drawString(font, "No recruits nearby are listening. Hire some to give orders.", width / 2 - 194, height / 2 - 93, RecruitsLook.DIM, true);
+            g.drawString(font, "Recruits must be nearby, listening and in a group to take orders.", width / 2 - 194, height / 2 - 93, RecruitsLook.DIM, true);
         g.drawCenteredString(font, "Right Click: Select All Groups · Mouse Wheel: Switch Tabs", width / 2, height / 2 + 96, RecruitsLook.DIM);
         g.pose().popPose();
         ci.cancel();
