@@ -62,11 +62,12 @@ jobs:
           [Win.Api]::SetCursorPos($r[2] - 160, $r[3] - 144) | Out-Null
           Start-Sleep 1
           [Win.Api]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Api]::mouse_event(4, 0, 0, 0, 0)
-          Start-Sleep 3
+          # A working click starts the install, which logs the pack version. That
+          # can take a while when GitHub limits downloads.
+          foreach ($i in 1..70) { Start-Sleep 3; if (Select-String -Path $log -Pattern " pack " -SimpleMatch) { break } }
           Picture clicked
           Stop-Process $p
           Get-Content $log
-          # A working click starts the install, which logs the pack version.
           if (-not (Select-String -Path $log -Pattern " pack " -SimpleMatch)) { throw "Clicking Play did nothing" }
       - name: Open the server app and press its buttons
         shell: pwsh
@@ -95,7 +96,7 @@ jobs:
           Start-Sleep 2
           $after = (Get-ItemProperty "HKCU:/Software/Microsoft/Windows/CurrentVersion/Run")."Neoplex Server"
           Keys "+{TAB}", "{ENTER}"
-          Start-Sleep 5
+          foreach ($i in 1..70) { Start-Sleep 3; if (Select-String -Path $log -Pattern "server pack " -SimpleMatch) { break } }
           Picture server-installing
           $gone = $p.HasExited
           if (-not $gone) { Stop-Process $p }
