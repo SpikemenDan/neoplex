@@ -791,8 +791,8 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.22.1.jar"
-hash = "437956e89569d27ccd5ac99f032e8140c356127a2dfd23c0b63ba566844871af"
+file = "mods/neoplex-core-0.23.1.jar"
+hash = "0a0a20a1be3354d14e1ca146619d67054b63ffea6e9f11324af60b0d27895eb0"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
