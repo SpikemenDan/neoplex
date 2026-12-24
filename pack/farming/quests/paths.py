@@ -196,7 +196,6 @@ PATHS = [
         ("Train Controls", "create:controls", 1, 4, "Train Station; Create: Brass and Beyond/Precision Mechanism", "Take a seat behind them and drive.", "create:railway_casing", 2),
         ("Timetable", "create:schedule", 1, 3, "Train Station", "Give it to a conductor so the train runs itself.", "create:schedule", 1),
         ("Signals", "create:track_signal", 2, 3, "Timetable", "Keep two trains off the same track.", "create:electron_tube", 4),
-        ("Navigator", "createrailwaysnavigator:navigator", 1, 4, "Timetable", "Finds the next train to where you want to go.", "createrailwaysnavigator:advanced_display", 4),
         ("Steam Locomotive", "loconautics:locomotive_gauge", 1, 4, "Train Controls", "Loconautics adds real steam trains.", "minecraft:coal", 32),
     ]),
     ("Machines and Ships", "Airships", "aeronautics:propeller_bearing", [

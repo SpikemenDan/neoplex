@@ -681,14 +681,6 @@ Every Train Part	create:controls	3	8
 Every Train Part	create:schedule	2	4
 Every Train Part	create:train_door	2	5
 Every Train Part	create:train_trapdoor	2	5
-Every Train Part	createrailwaysnavigator:navigator	3	8
-Every Train Part	createrailwaysnavigator:advanced_display	2	6
-Every Train Part	createrailwaysnavigator:advanced_display_block	3	7
-Every Train Part	createrailwaysnavigator:advanced_display_small	3	7
-Every Train Part	createrailwaysnavigator:advanced_display_panel	3	7
-Every Train Part	createrailwaysnavigator:advanced_display_half_panel	3	8
-Every Train Part	createrailwaysnavigator:advanced_display_sloped	3	8
-Every Train Part	createrailwaysnavigator:train_station_clock	3	8
 Every Train Part	loconautics:bearing_axle	3	8
 Every Train Part	loconautics:turntable_bearing	3	8
 Every Train Part	loconautics:knuckle	1	3
