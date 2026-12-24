@@ -784,12 +784,49 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   }
 
-  // Drinks stamped with a year or quality still trade as plain goods
-  { cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 2'); await sleep(1500);
-    const fw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
-    let q = null;
+  // Vintage: aged goods sell for more, the market sells them fresh, and aging bought goods never pays
+  { cmd('ppadmin config set vintageCheese minecraft:pumpkin_pie'); cmd('ppadmin config set vintageDays 1');
+    cmd('ppadmin config set vintageCheeseEffects minecraft:pumpkin_pie=minecraft:speed'); await sleep(2500);
+    cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:pumpkin_pie 2'); await sleep(6500);
+    cmd('time add 72000'); await sleep(6500);
+    const openFarm = () => new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
+    let fw = await openFarm(); let sold = null, bought = null, resold = null;
+    if (fw) {
+      B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'pumpkin_pie'), 0, 1);
+      sold = await said(B, /Sold|doesn't|can't|full/);
+      B.closeWindow(fw); await sleep(500);
+    }
+    check('aged goods sell for more, and the sale shows the Vintage', sold && /Sold 2 Pumpkin Pie \(Vintage 3, \+30%\) for \d+/.test(sold), sold);
+    cmd('item replace block 313 -61 301 container.0 with minecraft:pumpkin_pie 4'); await sleep(1500);
+    fw = await openFarm();
+    if (fw) {
+      B.chatLog.length = 0;
+      const pie = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'pumpkin_pie');
+      if (pie >= 0) await B.clickWindow(pie, 0, 0);
+      bought = await said(B, /Bought|afford|sold out/);
+      B.closeWindow(fw); await sleep(500);
+    }
+    check('the market sells aged goods fresh, with the aged-goods surcharge', bought && /Bought 1 Pumpkin Pie for \d+.*aged-goods surcharge/.test(bought), bought);
+    cmd('time add 240000'); await sleep(6500);
+    fw = await openFarm();
+    if (fw) {
+      B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'pumpkin_pie'), 0, 1);
+      resold = await said(B, /Sold|doesn't|can't|full/);
+      B.closeWindow(fw); await sleep(500);
+    }
+    const cost = +(((bought || '').match(/for ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '')), pay = +(((resold || '').match(/for ([\d,]+)/) || [0, '1e9'])[1].replace(/,/g, ''));
+    check('buying, fully aging and reselling never makes a profit', resold && /\(Vintage 10, \+50%\)/.test(resold) && pay <= cost, `bought for ${cost}, resold: ${resold}`);
+    cmd('clear Bob'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 2'); await sleep(800);
+    fw = await openFarm(); let q = null;
     if (fw) { B.chatLog.length = 0; await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1); q = await said(B, /Sold|doesn't|can't|only buys/); B.closeWindow(fw); await sleep(500); }
-    check('drinks stamped with a brewing quality still sell', q && /Sold 2 Bread for \d+/.test(q), q);
+    check("drinks stamped with a brewing quality still sell", q && /Sold 2 Bread for \d+/.test(q), q);
+    cmd('clear Bob'); cmd('give Bob minecraft:pumpkin_pie[custom_data={neoplexVintage:0L}] 1'); cmd('effect give Bob minecraft:hunger 4 255'); await sleep(4500);
+    B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
+    await B.consume().catch(() => {}); await sleep(1000);
+    let e0 = log.length; cmd('data get entity Bob active_effects'); await sleep(800);
+    check('eating aged cheese gives its effect', log.slice(e0).some(l => /minecraft:speed/.test(l)), log.slice(e0).join(' | '));
     cmd('clear Bob');
   }
 

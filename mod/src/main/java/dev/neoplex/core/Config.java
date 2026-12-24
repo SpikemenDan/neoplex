@@ -87,6 +87,9 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS, PLAIN_COMPONENTS, PLAIN_DATA_KEYS;
+    public static final ModConfigSpec.IntValue VINTAGE_DAYS, VINTAGE_EFFECT_MINUTES, VINTAGE_EFFECT_MAX_MINUTES;
+    public static final ModConfigSpec.DoubleValue VINTAGE_BONUS, VINTAGE_MAX_BONUS, VINTAGE_BUY_SURCHARGE;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> VINTAGE_CHEESE, VINTAGE_CHEESE_EFFECTS, VINTAGE_NO_BONUS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
     public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
@@ -264,6 +267,28 @@ public final class Config {
                 .defineListAllowEmpty("plainDataKeys", List.of("brewery.beer_quality"), () -> "", o -> o instanceof String);
         DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
                         "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
+        VINTAGE_DAYS = b.comment("Minecraft days per Vintage, for wine and cheese (keep it the same as Vinery's daysPerYear)")
+                .defineInRange("vintageDays", 12, 1, 100000);
+        VINTAGE_BONUS = b.comment("The farmer's market pays this much more per Vintage, as a share of the current price (that sale only)")
+                .defineInRange("vintageBonus", 0.10, 0.0, 10.0);
+        VINTAGE_MAX_BONUS = b.comment("The most the age bonus can add").defineInRange("vintageMaxBonus", 0.50, 0.0, 100.0);
+        VINTAGE_BUY_SURCHARGE = b.comment("Extra charged when the market sells wine or cheese (it comes out fresh). Always kept above",
+                        "vintageMaxBonus, so buying, aging and reselling never pays.").defineInRange("vintageBuySurcharge", 0.60, 0.0, 100.0);
+        VINTAGE_CHEESE = b.comment("Cheese that ages: stamped with the Vintage it was made in, shown as a \"Vintage N\" line")
+                .defineListAllowEmpty("vintageCheese", List.of("meadow:cheese_wheel", "meadow:sheep_cheese_wheel", "meadow:buffalo_cheese_wheel",
+                        "meadow:grain_cheese_wheel", "meadow:goat_cheese_wheel", "meadow:amethyst_cheese_wheel", "meadow:warped_cheese_wheel"),
+                        () -> "", o -> o instanceof String);
+        VINTAGE_CHEESE_EFFECTS = b.comment("Aged cheese slices (they age too) and the effect eating one gives, as item=effect")
+                .defineListAllowEmpty("vintageCheeseEffects", List.of("meadow:cheese_slice=farmersdelight:nourishment",
+                        "meadow:sheep_cheese_slice=farmersdelight:comfort", "meadow:buffalo_cheese_slice=minecraft:haste",
+                        "meadow:grain_cheese_slice=minecraft:speed", "meadow:goat_cheese_slice=minecraft:jump_boost",
+                        "meadow:amethyst_cheese_slice=minecraft:luck", "meadow:warped_cheese_slice=minecraft:fire_resistance"),
+                        () -> "", o -> o instanceof String);
+        VINTAGE_EFFECT_MINUTES = b.comment("Minutes of the cheese effect per Vintage (level I)").defineInRange("vintageEffectMinutes", 4, 0, 1000);
+        VINTAGE_EFFECT_MAX_MINUTES = b.comment("Longest cheese effect, in minutes").defineInRange("vintageEffectMaxMinutes", 20, 0, 10000);
+        VINTAGE_NO_BONUS = b.comment("Wines whose age does nothing, so they get no age bonus")
+                .defineListAllowEmpty("vintageNoBonus", List.of("vinery:chorus_wine", "vinery:creepers_crush", "vinery:mellohi_wine"),
+                        () -> "", o -> o instanceof String);
         FARM_IMPORTS = b.comment("What the farmer's market sells from the Mainland, never runs out of, and never buys back. The money",
                         "leaves the server (it pays the Mainland), so nothing is created.")
                 .defineListAllowEmpty("farmImports", List.of("*:*_seeds", "*:*_seed", "-*:*_seeds_block", "*:*_sapling", "minecraft:bone_meal",

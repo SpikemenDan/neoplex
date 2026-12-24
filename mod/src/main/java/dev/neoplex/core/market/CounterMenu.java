@@ -103,7 +103,7 @@ public final class CounterMenu extends ChestMenu {
             boolean food = sample.has(DataComponents.FOOD);
             ItemStack show = sample.copyWithCount(Math.min(64, Math.max(1, sample.getCount())));
             display.setItem(FIRST + i, icon(show, sample.getHoverName().getString(), ChatFormatting.WHITE,
-                    "Price: " + PriceBook.fmtUnit(Warehouse.price(id)) + " each" + (food ? " + food surcharge" : ""),
+                    "Price: " + PriceBook.fmtUnit(Warehouse.price(id)) + " each" + (Vintage.ages(id) ? " + aged-goods surcharge (sold fresh)" : food ? " + food surcharge" : ""),
                     "Buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + "   Buy 8: " + Economies.fmt(Warehouse.buyQuote(id, Math.min(8, sample.getCount()), food)),
                     "On this shelf: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id),
                     "Left: buy 1   Right: buy 8   Shift: buy 64"));

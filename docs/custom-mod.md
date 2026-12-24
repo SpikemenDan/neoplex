@@ -50,6 +50,10 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 * Each dish or drink has a smaller normal stock than a raw good (`dishStockShare` 0.05, so 1/20); crops keep the full amount. The treasury pays, players can buy food back at the shelf price plus 20%, and leftovers ship to the Mainland with everything else.
 * It also sells seeds, saplings, bone meal and fertilizer imported from the Mainland (`farmImports`), which never run out. They cost `importPriceMultiplier` (3) × base value, always more than the market would ever pay for them, and that money leaves the server.
 
+* **Vintage.** Wine (Vinery's year) and Meadow cheese gain a Vintage every `vintageDays` (12) Minecraft days. Cheese is stamped with the Vintage it was made in and shows a "Vintage N" line; slices keep the wheel's age, whether crafted or cut from a placed wheel. The farmer's market pays `vintageBonus` (10%) more per Vintage, at most `vintageMaxBonus` (50%), on that sale only: the item's price and stock ignore it, and Mainland shipping pays the normal price. Wines in `vintageNoBonus` get nothing.
+* Wine and cheese bought from the market come out fresh and cost `vintageBuySurcharge` (60%) extra, always kept above the biggest age bonus, so buying, aging and reselling never pays.
+* Eating an aged cheese slice gives a level I effect (`vintageCheeseEffects`) for `vintageEffectMinutes` (4) minutes per Vintage, at most `vintageEffectMaxMinutes` (20).
+
 ### Shipping to the Mainland
 * Each day, 10% of each item's market stock is the shipment (`/ship`). Admins mark trade ports (`/ppadmin port add|retire|remove|list`). The President or Infrastructure Minister registers a container at a port as a player's dock (`/gov dock add <player> <pos>`).
 * Players move the goods themselves, by train, silo or however they like. Shipment goods unloaded into a dock ship once a minute and leave a **shipping receipt** in the dock: paper with a unique number and a fixed value. No money exists yet.
@@ -95,7 +99,7 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 ## Tested
 
 * 27 unit tests: land price maths, stock-based prices (flipping and splitting gain nothing), shipping pay, base values from recipes, price history and chart drawing.
-* A two-player bot test passes 176 of 176 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, placed bounties, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
+* A two-player bot test passes 181 of 181 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, placed bounties, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
 * The full server pack boots with it, and `/ppadmin selftest credit` passes against the installed Numismatics.
 * On the full pack, base values come out for about 2,000 items from 6,700 recipes in about 0.2 s.
 
