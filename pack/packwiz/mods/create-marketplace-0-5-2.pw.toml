@@ -1,0 +1,12 @@
+name = "create_marketplace-0.5.2"
+filename = "create_marketplace-0.5.2.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/O7RTXyyq/versions/7HQSeSmx/create_marketplace-0.5.2.jar"
+hash-format = "sha1"
+hash = "b07bf3d03559e7b925a2dfba3d43d674d359df4c"
+
+[update.modrinth]
+mod-id = "O7RTXyyq"
+version = "7HQSeSmx"

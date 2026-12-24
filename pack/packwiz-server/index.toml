@@ -13,6 +13,10 @@ file = "config/coreprotectneo-common.toml"
 hash = "5a7ebaff8077bc13a1a452bc443dc3a8212662a83f44cee1bfb997b1a7e7025d"
 
 [[files]]
+file = "config/exposure-server.toml"
+hash = "34f10e2823dab3727a45fb9e3a82132df2b5626360202ae6c6f81e6488851017"
+
+[[files]]
 file = "config/farmersdelight-common.toml"
 hash = "289e31ae23559b505075f453c3d5529d8d3d8c658a2d05a8fca33358c1333d33"
 
@@ -385,6 +389,10 @@ file = "config/solclassic-server.toml"
 hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
 [[files]]
+file = "config/supplementaries-common.toml"
+hash = "ccca43dcef82966582a7e5aa1370f9fa2ce7f635678063f0735bbd22a66f53e3"
+
+[[files]]
 file = "config/ubesdelight.json"
 hash = "1d684604123e09e86518166a05369b23ebe7a50238508ad4be6604c59386f2a6"
 
@@ -395,6 +403,11 @@ hash = "6674f824fdba3ca1a972e811cca0321d674ea3b2e0d03475e77e53d570221f0f"
 [[files]]
 file = "mods/aeroclaims-0-9-5.pw.toml"
 hash = "1191188993520a668562d4ccf07ac28463c147b8a6c8ae19ba3fd3c81d08f0b5"
+metafile = true
+
+[[files]]
+file = "mods/aeroconnectedfluidvessel-1-0-0.pw.toml"
+hash = "b0069dc14714fe0ee106d1e4a5d814e4646d50f5da5c69610cbf87c066dc0564"
 metafile = true
 
 [[files]]
@@ -498,6 +511,11 @@ hash = "c7282ccd6757ebae59c024f782d74b66412d81da51a40bc365e57485cc166aa7"
 metafile = true
 
 [[files]]
+file = "mods/create-marketplace-0-5-2.pw.toml"
+hash = "30fcdaa04bad2392a155b86cd740288c745eddc83c488074e1da337200e85511"
+metafile = true
+
+[[files]]
 file = "mods/create-radar-5-1-3-1-21-1.pw.toml"
 hash = "52133f0758ed175c012f30165e6a8c91efba39418ec0176a6e8287397a578ca7"
 metafile = true
@@ -565,6 +583,11 @@ metafile = true
 [[files]]
 file = "mods/etched-5-1-0.pw.toml"
 hash = "7399222e9d064a36136a934a7950fd11ab45eff3786a67e0420864ae7fb74ff6"
+metafile = true
+
+[[files]]
+file = "mods/exposure-neoforge-1-21-1-1-9-21.pw.toml"
+hash = "da3f3479342a0996719ff6eaf37c35d577e9ffde8911705e66832f9a4781cff6"
 metafile = true
 
 [[files]]
@@ -768,8 +791,8 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.21.0.jar"
-hash = "33ca7da9f6963c213f83cdc651fc6713083cd2a5c6cabd299f907bd14d452f01"
+file = "mods/neoplex-core-0.22.0.jar"
+hash = "2e523d888ddafc950c85338daa640ebd57ca353dd1790047e5a56e7e89b2ca22"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
@@ -898,6 +921,11 @@ metafile = true
 [[files]]
 file = "mods/structory-towers-1-21-x-v1-0-15.pw.toml"
 hash = "dc173b881a6a7cd6e24f420e0534060f6dd5f7b5792d2828112cd30df4a557d4"
+metafile = true
+
+[[files]]
+file = "mods/supplementaries-1-21-1-4-1-8-neoforge.pw.toml"
+hash = "3ca64f8ac4ddd130593719dfcacb6a1e361deccd34804e339d339cfa65ce9eda"
 metafile = true
 
 [[files]]
