@@ -21,17 +21,15 @@ var errands = []string{
 	"Oiling the trains",
 	"Swearing in the justices",
 	"Explaining taxes to the cows",
-	"Asking the Rogues to behave",
+	"Asking the Drifters to behave",
 	"Counting the treasury again",
 	"Inflating the airships",
-	"Painting everything orange",
+	"Painting everything coral",
 	"Measuring the good land",
 	"Hiding the President's snacks",
 	"Untangling the conveyor belts",
 	"Practicing the court voice",
 }
-
-const frame = 33 * time.Millisecond
 
 type spark struct {
 	x, y, vx, vy, size float32
@@ -44,35 +42,24 @@ type burst struct {
 }
 
 type whimsy struct {
-	still   bool // the player asked their system for less motion
-	focused bool // the drifting embers rest while another window is in use
+	still bool // the player asked their system for less motion
+	n     int  // where the errands start
 
-	n int // where the errands start
-
-	clock  time.Duration // runs only while the embers move
-	last   time.Time
 	pic    gesture.Click
 	bursts []burst
 	phase  phase
 }
 
 func newWhimsy(still bool) *whimsy {
-	return &whimsy{still: still, focused: true, n: rand.IntN(len(errands))}
+	return &whimsy{still: still, n: rand.IntN(len(errands))}
 }
-
-func (w *whimsy) moving() bool { return w.focused && !w.still }
 
 func (w *whimsy) errand(now time.Time) string {
 	return errands[(int(now.Unix()/4)+w.n)%len(errands)] + "…"
 }
 
-// tick moves the clock and starts the fireworks when an install finishes.
+// tick starts the fireworks when an install finishes.
 func (w *whimsy) tick(gtx layout.Context, p phase) {
-	if w.moving() {
-		w.clock += min(gtx.Now.Sub(w.last), 100*time.Millisecond)
-		gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(frame)})
-	}
-	w.last = gtx.Now
 	if p == ready && w.phase == working && !w.still {
 		for i, at := range []f32.Point{{X: .3, Y: .3}, {X: .72, Y: .2}, {X: .5, Y: .42}} {
 			w.launch(gtx.Now.Add(time.Duration(i)*450*time.Millisecond), at)
@@ -98,7 +85,7 @@ func (w *whimsy) launch(at time.Time, pos f32.Point) {
 	w.bursts = append(w.bursts, b)
 }
 
-// overlay draws drifting embers and fireworks on the picture. Clicking the
+// overlay draws the fireworks on the picture. Clicking the
 // picture sets off a firework.
 func (w *whimsy) overlay(gtx layout.Context, size image.Point) {
 	defer clip.Rect{Max: size}.Push(gtx.Ops).Pop()
@@ -117,17 +104,6 @@ func (w *whimsy) overlay(gtx layout.Context, size image.Point) {
 	}
 	dp := float32(gtx.Dp(100)) / 100
 	W, H := float32(size.X), float32(size.Y)
-	for i := range 26 {
-		// Fixed but scattered numbers for each ember.
-		f := func(k float64) float64 { _, r := math.Modf(math.Sin(float64(i+1)*k) * 43758.5453); return math.Abs(r) }
-		life := 9 + 8*f(12.9)
-		_, t := math.Modf(w.clock.Seconds()/life + f(78.2))
-		x := float32(f(37.7))*W + float32(math.Sin(t*7+f(5.1)*6))*14*dp
-		y := H * float32(1.02-t*(.45+.4*f(9.3)))
-		c := rgb(0xFFC98A)
-		c.A = uint8(210 * math.Sin(t*math.Pi))
-		square(gtx, x, y, float32(2.5+2.5*f(3.3))*dp, c)
-	}
 	const lasts = 1.6
 	alive := w.bursts[:0]
 	for _, b := range w.bursts {

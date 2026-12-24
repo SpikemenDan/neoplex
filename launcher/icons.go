@@ -94,19 +94,3 @@ func pencil(gtx layout.Context, d int) {
 	shape(gtx, d, ink, at(0, 0), at(6.4, -half), at(17.8, -half), at(17.8, half), at(6.4, half))
 	shape(gtx, d, coral, at(19.8, -half), at(end, -half), at(end, half), at(19.8, half))
 }
-
-// info is a white i on a dark square.
-func info(gtx layout.Context, d int) {
-	fill := func(c color.NRGBA, r image.Rectangle) { paint.FillShape(gtx.Ops, c, clip.Rect(r).Op()) }
-	fill(ink, image.Rect(0, 0, d, d))
-	// Whole pixels keep the i sharp, and the same space on both sides keeps
-	// it in the middle.
-	n := (d + 2) / 5
-	if (d-n)%2 != 0 {
-		n++
-	}
-	part := func(share float64, least int) int { return max(least, int(math.Round(share*float64(d)))) }
-	x, top, dot, gap := (d-n)/2, part(0.13, 1), part(0.17, 2), part(0.08, 1)
-	fill(white, image.Rect(x, top, x+n, top+dot))
-	fill(white, image.Rect(x, top+dot+gap, x+n, d-top))
-}
