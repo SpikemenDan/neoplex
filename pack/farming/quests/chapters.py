@@ -129,7 +129,6 @@ CHAPTERS = [
         ("Lay Some Track", "create:track", 32, "Right click two pieces to join them.", "create:track", 16),
         ("Train Station", "create:track_station", 1, "Build your train on the track next to it.", "create:train_door", 1),
         ("Timetable", "create:schedule", 1, "Give it to a conductor so the train runs itself.", "create:schedule", 1),
-        ("Navigator", "createrailwaysnavigator:navigator", 1, "Finds the next train to where you want to go.", "createrailwaysnavigator:advanced_display", 4),
         ("Steam Locomotive", "loconautics:locomotive_gauge", 1, "Loconautics adds real steam trains.", "minecraft:coal", 32),
     ]),
     ("Machines and Ships", "Airships", "aeronautics:propeller_bearing", [

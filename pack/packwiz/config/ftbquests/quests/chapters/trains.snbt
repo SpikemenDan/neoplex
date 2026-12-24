@@ -110,43 +110,9 @@
 			y: 0.0d
 		}
 		{
-			id: "3D6A826163B5AAC4"
-			dependencies: [
-				"77FC7AA97AA5647E"
-			]
-			rewards: [
-				{
-					id: "377D24CD53C87292"
-					type: "xp"
-					xp: 25
-				}
-				{
-					id: "50EE05CCF99EF11F"
-					count: 4
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:advanced_display"
-					}
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "57B5B5797C6424F9"
-					item: {
-						count: 1
-						id: "createrailwaysnavigator:navigator"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 0.0d
-		}
-		{
 			id: "3B4E8BA7A432F769"
 			dependencies: [
-				"3D6A826163B5AAC4"
+				"77FC7AA97AA5647E"
 			]
 			rewards: [
 				{
@@ -174,7 +140,7 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
+			x: 6.0d
 			y: 0.0d
 		}
 	]

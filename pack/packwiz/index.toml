@@ -246,7 +246,7 @@ hash = "b39d3f814049781bdea5601c912419d951e3969c9fe0d5ea877dad8071376a27"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/every_train_part.snbt"
-hash = "1063d2196640d4093a40e31ab4daba7946157e7ea2a67675da4826c7798ad648"
+hash = "73a8014f6d5de94faacec6de98a423847c8b2e427f5f40b11f59dc52c4c44de7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/every_ube_s_delight_dish.snbt"
@@ -310,7 +310,7 @@ hash = "788c3348609e3d738cefbb3f74368448a99b8c5a84b376cb17a7161b25fc14a7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/trains.snbt"
-hash = "e30335d1d018f9be9aa56f834275c21b8ef5de3356d1b0c61ee8a0e9b5567c4c"
+hash = "8c6565d35a9f06d00e1cec62a5a66625fae9ef33e8ebbc5c0608275f2c596ccf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/weapons_and_radar.snbt"
@@ -330,7 +330,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "706d65e31465e0b6dcae6399b1930b46c5a55aa2c6426ff8e5ef92db9c2b79d6"
+hash = "da7d135137ffbd027cb999f8352cd5894ff381351228a10e0fa8414c7736a145"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -502,11 +502,6 @@ hash = "363f9e60f66f94f34c0fdc3984ddea5c261a443dbb86fa86398408ffdfd44963"
 metafile = true
 
 [[files]]
-file = "mods/createrailwaysnavigator-0-10-1-beta-mc1-21-1-neoforge.pw.toml"
-hash = "46f62bba14e8ad73fb7369d46149e1677c1cd76b081dcf9dc8e179c39ce22105"
-metafile = true
-
-[[files]]
 file = "mods/cristellib-neoforge-1-21-1-3-1-7.pw.toml"
 hash = "a8577abe749e7866a5a99e2333ab52acc489c6a1966af216de48cad7c5197a80"
 metafile = true
@@ -529,11 +524,6 @@ metafile = true
 [[files]]
 file = "mods/displaydelight-1-7-0.pw.toml"
 hash = "94477cb9db2bdcd840b909a3b9467f14da25b371f6b639916bb04d46e0b99691"
-metafile = true
-
-[[files]]
-file = "mods/dragonlib-3-1-0-beta-3-mc1-21-1-neoforge.pw.toml"
-hash = "11979ff52dead0eb30532dd9e6244fddaab07b3effaf5daa27d996c070b00d33"
 metafile = true
 
 [[files]]

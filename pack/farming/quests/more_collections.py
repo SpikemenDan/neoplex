@@ -72,12 +72,8 @@ MACHINES = [
         canister bulk_fermenter oil_barrel asphalt_block plant_oil_bucket crude_oil_bucket biodiesel_bucket
         diesel_bucket gasoline_bucket ethanol_bucket
         """, "minecraft:campfire"),
-    ("Every Train Part", "create:track", "Create trains, station displays and Loconautics steam engines.", "create", """
+    ("Every Train Part", "create:track", "Create trains and Loconautics steam engines.", "create", """
         track track_station track_signal track_observer controls schedule train_door train_trapdoor
-        createrailwaysnavigator:navigator createrailwaysnavigator:advanced_display
-        createrailwaysnavigator:advanced_display_block createrailwaysnavigator:advanced_display_small
-        createrailwaysnavigator:advanced_display_panel createrailwaysnavigator:advanced_display_half_panel
-        createrailwaysnavigator:advanced_display_sloped createrailwaysnavigator:train_station_clock
         loconautics:bearing_axle loconautics:turntable_bearing loconautics:knuckle
         loconautics:transmission loconautics:hose_winch loconautics:hose_nozzle loconautics:hose
         loconautics:locomotive_gauge loconautics:locomotive_valve loconautics:gauge_lever loconautics:gauge_switch
