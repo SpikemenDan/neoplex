@@ -1,0 +1,20 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Neoplex Fixes"
+description = '''Small crash fixes for other mods in the pack.'''
+authors = "Neoplex"
+
+[[dependencies.${mod_id}]]
+modId = "sable"
+type = "optional"
+versionRange = "[2.0.7,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "neoplexfixes.mixins.json"

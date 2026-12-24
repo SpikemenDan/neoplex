@@ -1,0 +1,44 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = 'dev.neoplex.fixes'
+base { archivesName = 'neoplex-fixes' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations { sable }
+
+dependencies {
+    // Compile against the exact version the pack runs. Not bundled.
+    sable 'maven.modrinth:sable:vmXpTRHT'   // neoforge-1.21.1-2.0.7
+    compileOnly 'maven.modrinth:sable:vmXpTRHT'
+    // Sable's own classes need Sable Companion, which ships inside its jar.
+    compileOnly files(provider {
+        zipTree(configurations.sable.singleFile).matching { include 'META-INF/jarjar/sable-companion-*.jar' }.files
+    })
+}
+
+tasks.withType(ProcessResources).configureEach {
+    def props = [mod_id: mod_id, mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
