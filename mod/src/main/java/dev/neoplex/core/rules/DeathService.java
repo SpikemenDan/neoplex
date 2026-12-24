@@ -78,14 +78,37 @@ public final class DeathService {
         double v = Economies.get().carried(p);
         var inv = p.getInventory();
         var coins = Economies.coins();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            var st = inv.getItem(i);
-            if (st.isEmpty()) continue;
-            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
-            if (coins.containsKey(id)) continue;
-            v += dev.neoplex.core.market.BaseValues.of(id) * st.getCount();
-        }
+        int[] budget = {CONTENTS_BUDGET};
+        for (int i = 0; i < inv.getContainerSize(); i++) v += stackValue(inv.getItem(i), coins, 0, budget, true);
+        for (var st : dev.neoplex.core.CuriosCompat.worn(p)) v += stackValue(st, coins, 0, budget, false);
         return Math.round(v);
+    }
+
+    /** How deep containers inside containers are counted, and how many stacks at most, so a huge pile can't stall a death. */
+    static final int CONTENTS_DEPTH = 4, CONTENTS_BUDGET = 4096;
+
+    /**
+     * A stack's value plus whatever it holds: shulker boxes, sacks, safes and other CONTAINER items, bundles, and
+     * anything with an item handler (backpacks). Coins at the top level are already in carried(); coins inside a
+     * container are added at their face value.
+     */
+    static double stackValue(net.minecraft.world.item.ItemStack st, java.util.Map<String, Integer> coins, int depth, int[] budget, boolean topLevel) {
+        if (st.isEmpty() || budget[0]-- <= 0) return 0;
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+        Integer coin = coins.get(id);
+        if (coin != null) return topLevel ? 0 : (double) coin * st.getCount();
+        double v = dev.neoplex.core.market.BaseValues.of(id) * st.getCount();
+        if (depth >= CONTENTS_DEPTH) return v;
+        var handler = st.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM);
+        if (handler != null) {
+            for (int i = 0; i < handler.getSlots(); i++) v += stackValue(handler.getStackInSlot(i), coins, depth + 1, budget, false);
+            return v;
+        }
+        var box = st.get(net.minecraft.core.component.DataComponents.CONTAINER);
+        if (box != null) for (var in : box.nonEmptyItems()) v += stackValue(in, coins, depth + 1, budget, false);
+        var bundle = st.get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS);
+        if (bundle != null) for (var in : bundle.items()) v += stackValue(in, coins, depth + 1, budget, false);
+        return v;
     }
 
     public static boolean keepsXp(ServerPlayer player) {
