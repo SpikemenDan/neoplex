@@ -122,11 +122,13 @@ public final class NeoplexScreen extends Screen {
         g.fill(left, top + 14, left + w, top + 15, LINE);
 
         // Rows, scrolled inside the area below the tabs.
-        int areaTop = top + 24, areaBottom = height - 28;
+        boolean showReply = reply != null && net.minecraft.Util.getMillis() - replyAt < 10000;
+        int areaTop = top + 24, areaBottom = height - (showReply ? 52 : 28);
         int y = areaTop - (int) scroll;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int contentStart = y;
-        for (MenuPayload.Row r : data.tabs().get(tab).rows()) {
+        List<MenuPayload.Row> rows = data.tabs().get(tab).rows();
+        for (MenuPayload.Row r : rows) {
             switch (r.kind()) {
                 case MenuPayload.HEADING -> {
                     int hx = left;
@@ -139,7 +141,19 @@ public final class NeoplexScreen extends Screen {
                     g.pose().scale(1.6f, 1.6f, 1f);
                     g.drawString(font, r.label(), 0, 0, WHITE, true);
                     g.pose().popPose();
-                    if (!r.value().isEmpty()) g.drawString(font, r.value(), left + w - font.width(r.value()), y + 5, 0xFF000000 | r.color(), true);
+                    List<MenuPayload.Row> actions = new ArrayList<>();
+                    for (int k = rows.indexOf(r) + 1; k < rows.size() && rows.get(k).kind() == MenuPayload.ACTION; k++) actions.add(rows.get(k));
+                    if (!r.value().isEmpty()) {
+                        if (actions.isEmpty()) g.drawString(font, r.value(), left + w - font.width(r.value()), y + 5, 0xFF000000 | r.color(), true);
+                        else g.drawString(font, r.value(), hx + Math.round(font.width(r.label()) * 1.6f) + 10, y + 5, 0xFF000000 | r.color(), true);
+                    }
+                    int ax = left + w;
+                    for (MenuPayload.Row a : actions) {
+                        int bw = font.width(a.label()) + 20, bh = 18;
+                        ax -= bw;
+                        drawButton(g, a.label(), a.command(), ax, y - 1, bw, bh, mx, my, areaTop, areaBottom);
+                        ax -= 6;
+                    }
                     y += 28;
                 }
                 case MenuPayload.SECTION -> {
@@ -164,12 +178,7 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.BUTTON -> {
                     y += 4;
                     int bw = font.width(r.label()) + 20, bh = 18;
-                    boolean hover = mx >= left && mx <= left + bw && my >= y && my <= y + bh && my >= areaTop && my < areaBottom;
-                    g.fill(left, y, left + bw, y + bh, hover ? 0x55FF8559 : 0x66000000);
-                    g.renderOutline(left, y, bw, bh, hover ? CORAL : 0xCCFFFFFF);
-                    g.drawString(font, r.label(), left + 10, y + 5, WHITE, true);
-                    final String cmd = r.command();
-                    if (y >= areaTop && y + bh <= areaBottom) hits.add(new Hit(left, y, left + bw, y + bh, () -> run(cmd)));
+                    drawButton(g, r.label(), r.command(), left, y, bw, bh, mx, my, areaTop, areaBottom);
                     y += bh + 6;
                 }
                 case MenuPayload.NOTE -> {
@@ -188,12 +197,35 @@ public final class NeoplexScreen extends Screen {
         maxScroll = Math.max(0, contentH - (areaBottom - areaTop));
         if (scroll > maxScroll) scroll = maxScroll;
 
-        String keyName = StatusDisplay.MENU.getTranslatedKeyMessage().getString();
-        String foot = keyName + " closes · " + StatusDisplay.CYCLE.getTranslatedKeyMessage().getString() + " changes the corner display";
-        g.drawString(font, foot, left, height - 18, DIM, true);
+        if (showReply) {
+            int ry = height - 44;
+            g.fill(left - 4, ry - 4, left + w + 4, ry + 18, 0xAA000000);
+            g.fill(left - 4, ry - 4, left - 2, ry + 18, CORAL);
+            var lines = font.split(reply, w);
+            for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), left + 2, ry + i * 10, WHITE, true);
+        }
+        String hint = "Esc to Close · Press " + StatusDisplay.CYCLE.getTranslatedKeyMessage().getString() + " to Change the Corner Display";
+        if (tx + 10 + font.width(hint) <= left + w) g.drawString(font, hint, left + w - font.width(hint), top, DIM, true);
+        else g.drawString(font, hint, left + w - font.width(hint), height - 18, DIM, true);
+    }
+
+    private void drawButton(GuiGraphics g, String label, String cmd, int x, int y, int bw, int bh, int mx, int my, int areaTop, int areaBottom) {
+        boolean hover = mx >= x && mx <= x + bw && my >= y && my <= y + bh && my >= areaTop && my < areaBottom;
+        g.fill(x, y, x + bw, y + bh, hover ? 0x55FF8559 : 0x66000000);
+        g.renderOutline(x, y, bw, bh, hover ? CORAL : 0xCCFFFFFF);
+        g.drawString(font, label, x + 10, y + 5, WHITE, true);
+        if (y >= areaTop - 2 && y + bh <= areaBottom) hits.add(new Hit(x, y, x + bw, y + bh, () -> run(cmd)));
     }
 
     private int maxScroll;
+    private Component reply;
+    private long replyAt;
+
+    /** A server reply that arrived while the menu is open, shown at its foot since chat is hidden behind it. */
+    void reply(Component message) {
+        reply = message;
+        replyAt = net.minecraft.Util.getMillis();
+    }
 
     private void run(String command) {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;

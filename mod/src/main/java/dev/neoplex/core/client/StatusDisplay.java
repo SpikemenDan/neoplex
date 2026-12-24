@@ -36,9 +36,10 @@ import java.util.List;
 public final class StatusDisplay {
     static final int CORAL = 0xFFFF8559, RED = 0xFFFF6B5E, GREEN = 0xFF7ED69B, WHITE = 0xFFFFFFFF, GREY = 0xFFD0D0D0;
     static final KeyMapping CYCLE = new KeyMapping("Neoplex status display (full, compact, hidden)",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "Neoplex");
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_PERIOD, "Neoplex");
+    // J and . are free in the full pack (N is Simple Voice Chat's and the guns mod's)
     static final KeyMapping MENU = new KeyMapping("Neoplex menu",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, "Neoplex");
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "Neoplex");
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class ModEvents {
@@ -71,6 +72,11 @@ public final class StatusDisplay {
                 var mc = Minecraft.getInstance();
                 if (mc.player != null) mc.player.displayClientMessage(Component.literal("Status display: " + next.name().toLowerCase(java.util.Locale.ROOT)), true);
             }
+        }
+
+        @SubscribeEvent
+        public static void chat(net.neoforged.neoforge.client.event.ClientChatReceivedEvent.System e) {
+            if (!e.isOverlay() && Minecraft.getInstance().screen instanceof NeoplexScreen s) s.reply(e.getMessage());
         }
 
         @SubscribeEvent

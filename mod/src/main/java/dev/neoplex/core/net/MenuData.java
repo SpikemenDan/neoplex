@@ -40,25 +40,32 @@ public final class MenuData {
         // Status
         List<Row> st = new ArrayList<>();
         boolean settler = r.status == Status.PROTECTED;
-        st.add(Row.heading(p.getGameProfile().getName(), settler ? "Settler · insured" : "Drifter · uninsured", settler ? GREEN : RED));
+        st.add(Row.heading(p.getGameProfile().getName(), settler ? "Settler" : "Drifter", settler ? GREEN : RED));
         st.add(Row.row(COIN, "Bank", Economies.fmt(eco.bank(p.getUUID())), WHITE));
         st.add(Row.row("minecraft:bundle", "Carried", Economies.fmt(eco.carried(p)), WHITE));
         st.add(Row.row("minecraft:paper", "Debt", r.debt > 0 ? Economies.fmt(r.debt) : "None", r.debt > 0 ? RED : GREEN));
         st.add(Row.row("minecraft:totem_of_undying", "Insurance", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played" : "Not insured", settler ? WHITE : GREY));
-        st.add(Row.row(ZoneService.inSafeZone(p) ? "minecraft:oak_sapling" : "minecraft:iron_sword", "Here", ZoneService.inSafeZone(p) ? "Safe Zone" : "Rogue Lands", ZoneService.inSafeZone(p) ? GREEN : RED));
+        List<Row> top = new ArrayList<>(), after = new ArrayList<>();
         if (r.pendingStatus != null) {
             Duration left = Duration.ofMillis(Math.max(0, r.switchAtMillis - System.currentTimeMillis()));
-            st.add(Row.row("minecraft:clock", "Becoming " + r.pendingStatus.pretty(), "in " + left.toHours() + "h " + left.toMinutesPart() + "m", CORAL));
-            st.add(Row.button("Cancel the switch", "pp status " + (settler ? "settler" : "drifter")));
+            after.add(Row.row("minecraft:clock", "Becoming " + r.pendingStatus.pretty(), "in " + left.toHours() + "h " + left.toMinutesPart() + "m", CORAL));
+            top.add(Row.action("Cancel the switch", "pp status " + (settler ? "settler" : "drifter")));
         } else {
-            st.add(Row.button(settler ? "Switch to Drifter (24 h)" : "Become a Settler (24 h)", "pp status " + (settler ? "drifter" : "settler")));
+            int hours = Config.SWITCH_DELAY_HOURS.get();
+            long join = Config.PROTECTION_DAILY_FEE.get() * Config.PROTECTION_JOIN_DAYS.get();
+            top.add(Row.action(settler ? "Switch to Drifter" + (hours > 0 ? " (in " + hours + " h)" : "")
+                    : "Become a Settler (" + Economies.fmt(join) + ")", "pp status " + (settler ? "drifter" : "settler")));
+            if (!settler && join > 0) after.add(Row.note("Joining costs " + Economies.fmt(join) + " now, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played." + (hours > 0 ? " It starts in " + hours + " h, and cancelling before then refunds it." : "")));
         }
-        if (r.debt > 0) st.add(Row.button("Pay my debt from the bank", "pp debt pay " + r.debt));
+        if (r.debt > 0) top.add(Row.action("Pay my debt from the bank", "pp debt pay " + r.debt));
+        st.addAll(1, top);
+        st.addAll(after);
         tabs.add(new Tab("Status", st));
 
         // Land
         List<Row> land = new ArrayList<>();
-        land.add(Row.heading("Land", Opac.ownedChunks(server, p.getUUID()) + " plots", WHITE));
+        int plots = Opac.ownedChunks(server, p.getUUID());
+        land.add(Row.heading("Land", plots + (plots == 1 ? " plot" : " plots"), WHITE));
         var level = p.serverLevel();
         ChunkPos cp = p.chunkPosition();
         UUID owner = Opac.owner(level, p.blockPosition());
@@ -113,7 +120,8 @@ public final class MenuData {
             else {
                 boolean food = held.has(DataComponents.FOOD);
                 pr.add(Row.row(COIN, "The government pays", Economies.fmt(Warehouse.sellQuote(id, 1)) + " each", GREEN));
-                pr.add(Row.row(COIN, "It sells for", Economies.fmt(Warehouse.buyQuote(id, 1, food)) + " each", WHITE));
+                if (Warehouse.stock(id) > 0) pr.add(Row.row(COIN, "It sells for", Economies.fmt(Warehouse.buyQuote(id, 1, food)) + " each", WHITE));
+                else pr.add(Row.row(COIN, "It sells for", "None in stock", GREY));
                 pr.add(Row.row("minecraft:chest", "In stock", Warehouse.stock(id) + " of a normal " + Math.round(Warehouse.target(id)), WHITE));
                 if (!Warehouse.bought(id)) pr.add(Row.note("The government isn't buying it right now."));
             }

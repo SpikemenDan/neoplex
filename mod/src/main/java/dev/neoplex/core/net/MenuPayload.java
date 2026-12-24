@@ -15,12 +15,14 @@ import java.util.List;
  */
 public record MenuPayload(int open, List<Tab> tabs) implements CustomPacketPayload {
     /** HEADING: big title with value at the right; ROW: label and value; BUTTON: runs a command; NOTE: small grey line; SECTION: coral sub-heading. */
-    public static final int HEADING = 0, ROW = 1, BUTTON = 2, NOTE = 3, SECTION = 4;
+    public static final int HEADING = 0, ROW = 1, BUTTON = 2, NOTE = 3, SECTION = 4, ACTION = 5;
 
     public record Row(int kind, String icon, String label, String value, int color, String command) {
         public static Row heading(String label, String value, int color) { return new Row(HEADING, "", label, value, color, ""); }
         public static Row row(String icon, String label, String value, int color) { return new Row(ROW, icon, label, value, color, ""); }
         public static Row button(String label, String command) { return new Row(BUTTON, "", label, "", 0, command); }
+        /** A button in the top-right corner, beside the heading. */
+        public static Row action(String label, String command) { return new Row(ACTION, "", label, "", 0, command); }
         public static Row note(String text) { return new Row(NOTE, "", text, "", 0, ""); }
         public static Row section(String text) { return new Row(SECTION, "", text, "", 0, ""); }
     }
