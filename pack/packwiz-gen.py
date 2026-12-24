@@ -40,7 +40,9 @@ for x in files+extra:
 it='hash-format = "sha256"\n'+''.join(f'\n[[files]]\nfile = {q(p)}\nhash = {q(h)}\nmetafile = true\n' for p,h in sorted(idx))
 # Default keybinds for NEW installs only (preserve = true never overwrites a player's own options.txt).
 # WI Zoom moves off V, which Simple Voice Chat uses for its menu.
-opts='key_key.wi_zoom.zoom:key.keyboard.c\n'
+# The version line must come first, or Minecraft drops the whole file.
+# FTB Quests' editor Ctrl+A/Ctrl+D are active everywhere and steal A/D while sprinting, so unbind them.
+opts='version:3955\nkey_key.wi_zoom.zoom:key.keyboard.c\nkey_key.ftbquests.gui_editor.select_all:key.keyboard.unknown\nkey_key.ftbquests.gui_editor.select_none:key.keyboard.unknown\n'
 open(OUT+'/options.txt','w').write(opts)
 it+=f'\n[[files]]\nfile = "options.txt"\nhash = {q(hashlib.sha256(opts.encode()).hexdigest())}\npreserve = true\n'
 # Skip first-run pop-ups on NEW installs only: Vista's Iris/Veil warnings.
