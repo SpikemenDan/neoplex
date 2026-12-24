@@ -8,141 +8,9 @@
 		id: "create:potato_cannon"
 	}
 	id: "7A84151792F9DE28"
-	order_index: 40
+	order_index: 42
 	quest_links: []
 	quests: [
-		{
-			id: "1472B12DC3C9DDC7"
-			rewards: [
-				{
-					id: "3967DCA2AC30AE0C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "197AE09569C3797F"
-					item: {
-						count: 1
-						id: "create:copper_backtank"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
-		{
-			id: "58C5E544E1DFB4B9"
-			rewards: [
-				{
-					id: "7E1F6C37BE929597"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "553DF2BC2492BBDC"
-					item: {
-						count: 1
-						id: "create:netherite_backtank"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "75DA867FA9FD71D1"
-			rewards: [
-				{
-					id: "1B7889A6E5521B81"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "731ABC801FA007B9"
-					item: {
-						count: 1
-						id: "create:copper_diving_helmet"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			id: "336EB7178E983E40"
-			rewards: [
-				{
-					id: "50735273C244B1A9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "123BFECDDB497B9E"
-					item: {
-						count: 1
-						id: "create:netherite_diving_helmet"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
-			id: "343941057C4BDEC9"
-			rewards: [
-				{
-					id: "5F94E977BF327E39"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "700E06A41A6151ED"
-					item: {
-						count: 1
-						id: "create:copper_diving_boots"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "72616E5AD8309FBE"
-			rewards: [
-				{
-					id: "796C8B184D83F1A4"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "596FC44AC589B0B4"
-					item: {
-						count: 1
-						id: "create:netherite_diving_boots"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
 		{
 			id: "70A17BFF72E0FE07"
 			rewards: [
@@ -162,7 +30,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 0.0d
 			y: 3.0d
 		}
 		{
@@ -184,7 +52,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 1.5d
 			y: 3.0d
 		}
 		{
@@ -206,8 +74,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 3.0d
+			y: 3.0d
 		}
 		{
 			id: "3FF7951842E25DC4"
@@ -228,8 +96,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
+			x: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "3FF62AE72BE849E4"
@@ -250,8 +118,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 4.5d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			id: "1E00D9EC341A1330"
@@ -272,74 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
-			id: "5537809A334F7A75"
-			rewards: [
-				{
-					id: "5D7B417AB061A8D1"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7CF5DBDEEEF833B0"
-					item: {
-						count: 1
-						id: "create:potato_cannon"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
-		}
-		{
-			id: "188DB12375DBFCF5"
-			rewards: [
-				{
-					id: "11AB6650D75DC4DD"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "578D1238CE011DA8"
-					item: {
-						count: 1
-						id: "create:extendo_grip"
-					}
-					type: "item"
-				}
-			]
 			x: 7.5d
-			y: 4.5d
-		}
-		{
-			id: "7A06F393BAF3CEC6"
-			rewards: [
-				{
-					id: "784D03B82EEE4AE1"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "32869D0A7C12DE18"
-					item: {
-						count: 1
-						id: "create:wand_of_symmetry"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "7EB323BEE710500C"
@@ -360,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 4.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "7AA4881DEB0EB9B7"
@@ -382,30 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "1686B9440F2EBD18"
-			rewards: [
-				{
-					id: "39C39982D7F79034"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "388F4F7B727B30AE"
-					item: {
-						count: 1
-						id: "create:minecart_coupling"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "329A89AE35491051"
@@ -426,8 +206,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
+			x: 0.0d
+			y: 4.5d
 		}
 		{
 			id: "5308E660A4FCEA73"
@@ -448,30 +228,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "5D57AEB0B8F66B8A"
-			rewards: [
-				{
-					id: "1E2FC30271FD6867"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "31C799B202238F6D"
-					item: {
-						count: 1
-						id: "create:schematicannon"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
+			x: 1.5d
+			y: 4.5d
 		}
 		{
 			id: "3849C822464C2DEB"
@@ -492,7 +250,183 @@
 					type: "item"
 				}
 			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "1472B12DC3C9DDC7"
+			rewards: [
+				{
+					id: "3967DCA2AC30AE0C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "197AE09569C3797F"
+					item: {
+						count: 1
+						id: "create:copper_backtank"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "75DA867FA9FD71D1"
+			rewards: [
+				{
+					id: "1B7889A6E5521B81"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "731ABC801FA007B9"
+					item: {
+						count: 1
+						id: "create:copper_diving_helmet"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "343941057C4BDEC9"
+			rewards: [
+				{
+					id: "5F94E977BF327E39"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "700E06A41A6151ED"
+					item: {
+						count: 1
+						id: "create:copper_diving_boots"
+					}
+					type: "item"
+				}
+			]
 			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "1686B9440F2EBD18"
+			rewards: [
+				{
+					id: "39C39982D7F79034"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "388F4F7B727B30AE"
+					item: {
+						count: 1
+						id: "create:minecart_coupling"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "5537809A334F7A75"
+			rewards: [
+				{
+					id: "5D7B417AB061A8D1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7CF5DBDEEEF833B0"
+					item: {
+						count: 1
+						id: "create:potato_cannon"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "188DB12375DBFCF5"
+			rewards: [
+				{
+					id: "11AB6650D75DC4DD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "578D1238CE011DA8"
+					item: {
+						count: 1
+						id: "create:extendo_grip"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "7A06F393BAF3CEC6"
+			rewards: [
+				{
+					id: "784D03B82EEE4AE1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "32869D0A7C12DE18"
+					item: {
+						count: 1
+						id: "create:wand_of_symmetry"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "5D57AEB0B8F66B8A"
+			rewards: [
+				{
+					id: "1E2FC30271FD6867"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "31C799B202238F6D"
+					item: {
+						count: 1
+						id: "create:schematicannon"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -501,7 +435,7 @@
 				{
 					id: "1A3AE6CAF88F0662"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -514,34 +448,100 @@
 					type: "item"
 				}
 			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "58C5E544E1DFB4B9"
+			rewards: [
+				{
+					id: "7E1F6C37BE929597"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "553DF2BC2492BBDC"
+					item: {
+						count: 1
+						id: "create:netherite_backtank"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "336EB7178E983E40"
+			rewards: [
+				{
+					id: "50735273C244B1A9"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "123BFECDDB497B9E"
+					item: {
+						count: 1
+						id: "create:netherite_diving_helmet"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "72616E5AD8309FBE"
+			rewards: [
+				{
+					id: "796C8B184D83F1A4"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "596FC44AC589B0B4"
+					item: {
+						count: 1
+						id: "create:netherite_diving_boots"
+					}
+					type: "item"
+				}
+			]
 			x: 9.0d
 			y: 6.0d
 		}
 		{
 			dependencies: [
-				"1472B12DC3C9DDC7"
-				"58C5E544E1DFB4B9"
-				"75DA867FA9FD71D1"
-				"336EB7178E983E40"
-				"343941057C4BDEC9"
-				"72616E5AD8309FBE"
 				"70A17BFF72E0FE07"
 				"799A7172324A91CA"
 				"326A567989F1A498"
 				"3FF7951842E25DC4"
 				"3FF62AE72BE849E4"
 				"1E00D9EC341A1330"
+				"7EB323BEE710500C"
+				"7AA4881DEB0EB9B7"
+				"329A89AE35491051"
+				"5308E660A4FCEA73"
+				"3849C822464C2DEB"
+				"1472B12DC3C9DDC7"
+				"75DA867FA9FD71D1"
+				"343941057C4BDEC9"
+				"1686B9440F2EBD18"
 				"5537809A334F7A75"
 				"188DB12375DBFCF5"
 				"7A06F393BAF3CEC6"
-				"7EB323BEE710500C"
-				"7AA4881DEB0EB9B7"
-				"1686B9440F2EBD18"
-				"329A89AE35491051"
-				"5308E660A4FCEA73"
 				"5D57AEB0B8F66B8A"
-				"3849C822464C2DEB"
 				"7FE1AFDE8621D2D1"
+				"58C5E544E1DFB4B9"
+				"336EB7178E983E40"
+				"72616E5AD8309FBE"
 			]
 			hide_dependency_lines: true
 			icon: {

@@ -8,7 +8,7 @@
 		id: "farm_and_charm:goulash"
 	}
 	id: "330CC529725A3C39"
-	order_index: 20
+	order_index: 22
 	quest_links: []
 	quests: [
 		{
@@ -166,28 +166,6 @@
 			y: 3.0d
 		}
 		{
-			id: "77FAEC83C7A4128A"
-			rewards: [
-				{
-					id: "52E2D92088001EA9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3FA37A69792AF672"
-					item: {
-						count: 1
-						id: "farm_and_charm:farmers_breakfast"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
 			id: "1465D1BCF7D7A059"
 			rewards: [
 				{
@@ -206,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "5AF3919F62E7272D"
@@ -228,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -250,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -272,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -294,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -316,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -338,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -360,7 +338,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 4.5d
 		}
 		{
@@ -382,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "382496211DF71508"
@@ -404,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -426,7 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -448,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -470,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -492,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -514,7 +492,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 7.5d
 			y: 6.0d
 		}
 		{
@@ -536,7 +514,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 9.0d
 			y: 6.0d
 		}
 		{
@@ -558,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "12A3FB24F85BBC13"
@@ -580,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -602,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -624,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -646,6 +624,28 @@
 					type: "item"
 				}
 			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "77FAEC83C7A4128A"
+			rewards: [
+				{
+					id: "52E2D92088001EA9"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3FA37A69792AF672"
+					item: {
+						count: 1
+						id: "farm_and_charm:farmers_breakfast"
+					}
+					type: "item"
+				}
+			]
 			x: 6.0d
 			y: 7.5d
 		}
@@ -658,7 +658,6 @@
 				"7DE06EAAAE0ED41E"
 				"1132B1360DA5C01C"
 				"7578432AFD371DA0"
-				"77FAEC83C7A4128A"
 				"1465D1BCF7D7A059"
 				"5AF3919F62E7272D"
 				"17A36438AE1C4AA6"
@@ -680,6 +679,7 @@
 				"5399873218F8B010"
 				"7C0F28B759F7C1F4"
 				"133FA5FBE35709BC"
+				"77FAEC83C7A4128A"
 			]
 			hide_dependency_lines: true
 			icon: {

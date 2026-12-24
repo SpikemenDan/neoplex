@@ -8,7 +8,7 @@
 		id: "aeronautics:propeller_bearing"
 	}
 	id: "36534C60B032C257"
-	order_index: 46
+	order_index: 48
 	quest_links: []
 	quests: [
 		{
@@ -34,50 +34,6 @@
 			y: 3.0d
 		}
 		{
-			id: "14034775810E108D"
-			rewards: [
-				{
-					id: "1659AD3A9960C5EC"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1ACDE951886022F1"
-					item: {
-						count: 1
-						id: "aeronautics:adjustable_burner"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "570D28E7DC32EFD9"
-			rewards: [
-				{
-					id: "3ED4FBA2303BBC73"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "54E800B94A62D954"
-					item: {
-						count: 1
-						id: "aeronautics:steam_vent"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
 			id: "12636D327B120E78"
 			rewards: [
 				{
@@ -96,118 +52,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 3.0d
-		}
-		{
-			id: "10B909AC2E2ADA37"
-			rewards: [
-				{
-					id: "554637204113B165"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1B96F6C3A1186F4A"
-					item: {
-						count: 1
-						id: "aeronautics:gyroscopic_propeller_bearing"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "7CD77F413B37EFE8"
-			rewards: [
-				{
-					id: "3D0DC62435F10EF8"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "59C7EE5A82BFE39E"
-					item: {
-						count: 1
-						id: "aeronautics:smart_propeller"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "7DA9676539973F24"
-			rewards: [
-				{
-					id: "5AE682DC44487270"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3E371F822341D975"
-					item: {
-						count: 1
-						id: "aeronautics:andesite_propeller"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "70EE46F5E93338BC"
-			rewards: [
-				{
-					id: "1C93D809FA491B25"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "12991930ADBCBE85"
-					item: {
-						count: 1
-						id: "aeronautics:wooden_propeller"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "745EB3D69D8800E7"
-			rewards: [
-				{
-					id: "7A16B612C3CC7851"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "562D59B04F57B1EF"
-					item: {
-						count: 1
-						id: "aeronautics:mounted_potato_cannon"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
 		}
 		{
 			id: "5C7893EAD650FF90"
@@ -228,96 +74,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
-		}
-		{
-			id: "1DAF0A9AB2D4905C"
-			rewards: [
-				{
-					id: "70BEFC648F953DB8"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "13E8C92E1B595AA2"
-					item: {
-						count: 1
-						id: "aeronautics:aviators_goggles"
-					}
-					type: "item"
-				}
-			]
 			x: 3.0d
-			y: 4.5d
-		}
-		{
-			id: "3BE9F15161FFE2AF"
-			rewards: [
-				{
-					id: "71BA9FDE60087535"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "70662BF579398325"
-					item: {
-						count: 1
-						id: "simulated:physics_assembler"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
-			id: "1D4717564FF6C488"
-			rewards: [
-				{
-					id: "11823AF1572B15B2"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3B2EA13E1A38CD2F"
-					item: {
-						count: 1
-						id: "simulated:swivel_bearing"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
-		}
-		{
-			id: "7F45B60407557428"
-			rewards: [
-				{
-					id: "1733402C43488A1E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5FE0D9B40BD36DAA"
-					item: {
-						count: 1
-						id: "simulated:rope_winch"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "5E400497A6C97A12"
@@ -338,8 +96,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 4.5d
+			x: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "580E561214768EDC"
@@ -360,382 +118,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 4.5d
-		}
-		{
-			id: "102A035E7D1610EE"
-			rewards: [
-				{
-					id: "3A5667864C1C22F1"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "50D0658B6ACB42E6"
-					item: {
-						count: 1
-						id: "simulated:iron_handle"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "1CD12A9E46FCE743"
-			rewards: [
-				{
-					id: "7596EFB36798650E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7CE3464D13AED4CF"
-					item: {
-						count: 1
-						id: "simulated:copper_handle"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "76B918CB6B30CA83"
-			rewards: [
-				{
-					id: "797C4BAF6C1BC07E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "37F3C0D5F0BAC74F"
-					item: {
-						count: 1
-						id: "simulated:directional_gearshift"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "574BA5C9E6B96EB4"
-			rewards: [
-				{
-					id: "34ACAF35C22A21A5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5E8F637A8DD254D4"
-					item: {
-						count: 1
-						id: "simulated:torsion_spring"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "79DD82AA6EAB993C"
-			rewards: [
-				{
-					id: "78AE8617C022B3F9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "501D6A61F5BA3E3C"
-					item: {
-						count: 1
-						id: "simulated:auger_shaft"
-					}
-					type: "item"
-				}
-			]
 			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "3B54549503C5FAFF"
-			rewards: [
-				{
-					id: "70032AE6C807B0D9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5CA8F8BA08F61C07"
-					item: {
-						count: 1
-						id: "simulated:auger_cog"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "5A4ED1B1F144074B"
-			rewards: [
-				{
-					id: "1E27280C63495CD7"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "52873E06479E6F0F"
-					item: {
-						count: 1
-						id: "simulated:red_portable_engine"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 6.0d
-		}
-		{
-			id: "73413DF2E52B65FC"
-			rewards: [
-				{
-					id: "1DE19D72A7FD81EC"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7D846EE6D6D5370C"
-					item: {
-						count: 1
-						id: "simulated:laser_pointer"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 6.0d
-		}
-		{
-			id: "5257387E19FDCBA0"
-			rewards: [
-				{
-					id: "160D46B055755954"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7D93DF4B9C07E0EE"
-					item: {
-						count: 1
-						id: "simulated:laser_sensor"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 7.5d
-		}
-		{
-			id: "3E239A554C2734B1"
-			rewards: [
-				{
-					id: "36D4DB199335BA3A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "733B7DF5884AE8D3"
-					item: {
-						count: 1
-						id: "simulated:velocity_sensor"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 7.5d
-		}
-		{
-			id: "501F83079FB007FA"
-			rewards: [
-				{
-					id: "388560615672B27D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7F7A8AD612D9D8F4"
-					item: {
-						count: 1
-						id: "simulated:altitude_sensor"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 7.5d
-		}
-		{
-			id: "1AFC9BD2C1028FA4"
-			rewards: [
-				{
-					id: "5A0910BE8766500C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7ADB90276CF89422"
-					item: {
-						count: 1
-						id: "simulated:gimbal_sensor"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 7.5d
-		}
-		{
-			id: "73F1BF82E33EB0BA"
-			rewards: [
-				{
-					id: "357AC0DE3B004AFB"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "59C41E8095E66F7A"
-					item: {
-						count: 1
-						id: "simulated:navigation_table"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 7.5d
-		}
-		{
-			id: "7EE6A0AE90071F2B"
-			rewards: [
-				{
-					id: "393E6263BD4646E0"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1A4138A915427035"
-					item: {
-						count: 1
-						id: "simulated:optical_sensor"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 7.5d
-		}
-		{
-			id: "168BF33CB1BB33FA"
-			rewards: [
-				{
-					id: "38540FCD47160B03"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "19DD7E85272EDE93"
-					item: {
-						count: 1
-						id: "simulated:docking_connector"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 7.5d
-		}
-		{
-			id: "177A2099FB35E4B4"
-			rewards: [
-				{
-					id: "1FFA896B37E7E251"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7F0E880AC8C61525"
-					item: {
-						count: 1
-						id: "simulated:analog_transmission"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 7.5d
-		}
-		{
-			id: "7AECF84FFE5C34C6"
-			rewards: [
-				{
-					id: "1E058441B7EF3D06"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5D44347CA1CE9811"
-					item: {
-						count: 1
-						id: "simulated:steering_wheel"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "75E20CFE15A08925"
@@ -756,96 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
-		}
-		{
-			id: "157FCC134B9A570C"
-			rewards: [
-				{
-					id: "594D5ED0E58203B6"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "18AAB4BAF54FB8DD"
-					item: {
-						count: 1
-						id: "simulated:linked_typewriter"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 9.0d
-		}
-		{
-			id: "7602AC74FA75C1B1"
-			rewards: [
-				{
-					id: "30151315CBA8CC54"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1048E1898166FB20"
-					item: {
-						count: 1
-						id: "simulated:directional_linked_receiver"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 9.0d
-		}
-		{
-			id: "74A1AD02948B642A"
-			rewards: [
-				{
-					id: "1F1EF10A9A956F11"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "11984D9B79F05FF5"
-					item: {
-						count: 1
-						id: "simulated:modulating_linked_receiver"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 9.0d
-		}
-		{
-			id: "18D10B984303240A"
-			rewards: [
-				{
-					id: "590FE07F12218F9F"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7B960BA8F0DF4FBD"
-					item: {
-						count: 1
-						id: "simulated:redstone_accumulator"
-					}
-					type: "item"
-				}
-			]
 			x: 7.5d
-			y: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "5A170F39A62204EB"
@@ -867,7 +163,7 @@
 				}
 			]
 			x: 9.0d
-			y: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "559E7C0D97DA34B1"
@@ -889,29 +185,7 @@
 				}
 			]
 			x: 10.5d
-			y: 9.0d
-		}
-		{
-			id: "7F40C1D7FD256EF7"
-			rewards: [
-				{
-					id: "14AD5115E551EB6E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "15DB96EFD81E6F14"
-					item: {
-						count: 1
-						id: "simulated:contraption_diagram"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "172D118608AE07C1"
@@ -932,30 +206,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 10.5d
-		}
-		{
-			id: "36F734ED59D6EE84"
-			rewards: [
-				{
-					id: "5FB87B4C6214EC3D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3BD91A623AEEE554"
-					item: {
-						count: 1
-						id: "simulated:gyroscopic_mechanism"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 10.5d
+			x: 0.0d
+			y: 4.5d
 		}
 		{
 			id: "766016F193BD2A4D"
@@ -976,8 +228,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 10.5d
+			x: 1.5d
+			y: 4.5d
 		}
 		{
 			id: "75B04A4499CB638C"
@@ -998,6 +250,754 @@
 					type: "item"
 				}
 			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "570D28E7DC32EFD9"
+			rewards: [
+				{
+					id: "3ED4FBA2303BBC73"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "54E800B94A62D954"
+					item: {
+						count: 1
+						id: "aeronautics:steam_vent"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "7DA9676539973F24"
+			rewards: [
+				{
+					id: "5AE682DC44487270"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3E371F822341D975"
+					item: {
+						count: 1
+						id: "aeronautics:andesite_propeller"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "1DAF0A9AB2D4905C"
+			rewards: [
+				{
+					id: "70BEFC648F953DB8"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "13E8C92E1B595AA2"
+					item: {
+						count: 1
+						id: "aeronautics:aviators_goggles"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "3BE9F15161FFE2AF"
+			rewards: [
+				{
+					id: "71BA9FDE60087535"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "70662BF579398325"
+					item: {
+						count: 1
+						id: "simulated:physics_assembler"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "7F45B60407557428"
+			rewards: [
+				{
+					id: "1733402C43488A1E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5FE0D9B40BD36DAA"
+					item: {
+						count: 1
+						id: "simulated:rope_winch"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "102A035E7D1610EE"
+			rewards: [
+				{
+					id: "3A5667864C1C22F1"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "50D0658B6ACB42E6"
+					item: {
+						count: 1
+						id: "simulated:iron_handle"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1CD12A9E46FCE743"
+			rewards: [
+				{
+					id: "7596EFB36798650E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7CE3464D13AED4CF"
+					item: {
+						count: 1
+						id: "simulated:copper_handle"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "574BA5C9E6B96EB4"
+			rewards: [
+				{
+					id: "34ACAF35C22A21A5"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5E8F637A8DD254D4"
+					item: {
+						count: 1
+						id: "simulated:torsion_spring"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "79DD82AA6EAB993C"
+			rewards: [
+				{
+					id: "78AE8617C022B3F9"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "501D6A61F5BA3E3C"
+					item: {
+						count: 1
+						id: "simulated:auger_shaft"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5A4ED1B1F144074B"
+			rewards: [
+				{
+					id: "1E27280C63495CD7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "52873E06479E6F0F"
+					item: {
+						count: 1
+						id: "simulated:red_portable_engine"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "73413DF2E52B65FC"
+			rewards: [
+				{
+					id: "1DE19D72A7FD81EC"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7D846EE6D6D5370C"
+					item: {
+						count: 1
+						id: "simulated:laser_pointer"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "5257387E19FDCBA0"
+			rewards: [
+				{
+					id: "160D46B055755954"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7D93DF4B9C07E0EE"
+					item: {
+						count: 1
+						id: "simulated:laser_sensor"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "3E239A554C2734B1"
+			rewards: [
+				{
+					id: "36D4DB199335BA3A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "733B7DF5884AE8D3"
+					item: {
+						count: 1
+						id: "simulated:velocity_sensor"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "501F83079FB007FA"
+			rewards: [
+				{
+					id: "388560615672B27D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7F7A8AD612D9D8F4"
+					item: {
+						count: 1
+						id: "simulated:altitude_sensor"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "7EE6A0AE90071F2B"
+			rewards: [
+				{
+					id: "393E6263BD4646E0"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1A4138A915427035"
+					item: {
+						count: 1
+						id: "simulated:optical_sensor"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "7602AC74FA75C1B1"
+			rewards: [
+				{
+					id: "30151315CBA8CC54"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1048E1898166FB20"
+					item: {
+						count: 1
+						id: "simulated:directional_linked_receiver"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "74A1AD02948B642A"
+			rewards: [
+				{
+					id: "1F1EF10A9A956F11"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "11984D9B79F05FF5"
+					item: {
+						count: 1
+						id: "simulated:modulating_linked_receiver"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "18D10B984303240A"
+			rewards: [
+				{
+					id: "590FE07F12218F9F"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7B960BA8F0DF4FBD"
+					item: {
+						count: 1
+						id: "simulated:redstone_accumulator"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "14034775810E108D"
+			rewards: [
+				{
+					id: "1659AD3A9960C5EC"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1ACDE951886022F1"
+					item: {
+						count: 1
+						id: "aeronautics:adjustable_burner"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "10B909AC2E2ADA37"
+			rewards: [
+				{
+					id: "554637204113B165"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1B96F6C3A1186F4A"
+					item: {
+						count: 1
+						id: "aeronautics:gyroscopic_propeller_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "7CD77F413B37EFE8"
+			rewards: [
+				{
+					id: "3D0DC62435F10EF8"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "59C7EE5A82BFE39E"
+					item: {
+						count: 1
+						id: "aeronautics:smart_propeller"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "70EE46F5E93338BC"
+			rewards: [
+				{
+					id: "1C93D809FA491B25"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "12991930ADBCBE85"
+					item: {
+						count: 1
+						id: "aeronautics:wooden_propeller"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "745EB3D69D8800E7"
+			rewards: [
+				{
+					id: "7A16B612C3CC7851"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "562D59B04F57B1EF"
+					item: {
+						count: 1
+						id: "aeronautics:mounted_potato_cannon"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "1D4717564FF6C488"
+			rewards: [
+				{
+					id: "11823AF1572B15B2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3B2EA13E1A38CD2F"
+					item: {
+						count: 1
+						id: "simulated:swivel_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "76B918CB6B30CA83"
+			rewards: [
+				{
+					id: "797C4BAF6C1BC07E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "37F3C0D5F0BAC74F"
+					item: {
+						count: 1
+						id: "simulated:directional_gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "3B54549503C5FAFF"
+			rewards: [
+				{
+					id: "70032AE6C807B0D9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5CA8F8BA08F61C07"
+					item: {
+						count: 1
+						id: "simulated:auger_cog"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			id: "1AFC9BD2C1028FA4"
+			rewards: [
+				{
+					id: "5A0910BE8766500C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7ADB90276CF89422"
+					item: {
+						count: 1
+						id: "simulated:gimbal_sensor"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			id: "73F1BF82E33EB0BA"
+			rewards: [
+				{
+					id: "357AC0DE3B004AFB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "59C41E8095E66F7A"
+					item: {
+						count: 1
+						id: "simulated:navigation_table"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			id: "168BF33CB1BB33FA"
+			rewards: [
+				{
+					id: "38540FCD47160B03"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "19DD7E85272EDE93"
+					item: {
+						count: 1
+						id: "simulated:docking_connector"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			id: "177A2099FB35E4B4"
+			rewards: [
+				{
+					id: "1FFA896B37E7E251"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7F0E880AC8C61525"
+					item: {
+						count: 1
+						id: "simulated:analog_transmission"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			id: "7AECF84FFE5C34C6"
+			rewards: [
+				{
+					id: "1E058441B7EF3D06"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5D44347CA1CE9811"
+					item: {
+						count: 1
+						id: "simulated:steering_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 10.5d
+		}
+		{
+			id: "157FCC134B9A570C"
+			rewards: [
+				{
+					id: "594D5ED0E58203B6"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "18AAB4BAF54FB8DD"
+					item: {
+						count: 1
+						id: "simulated:linked_typewriter"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "7F40C1D7FD256EF7"
+			rewards: [
+				{
+					id: "14AD5115E551EB6E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "15DB96EFD81E6F14"
+					item: {
+						count: 1
+						id: "simulated:contraption_diagram"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			id: "36F734ED59D6EE84"
+			rewards: [
+				{
+					id: "5FB87B4C6214EC3D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3BD91A623AEEE554"
+					item: {
+						count: 1
+						id: "simulated:gyroscopic_mechanism"
+					}
+					type: "item"
+				}
+			]
 			x: 6.0d
 			y: 10.5d
 		}
@@ -1007,7 +1007,7 @@
 				{
 					id: "584B2122D0AB7D97"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -1026,50 +1026,50 @@
 		{
 			dependencies: [
 				"5763109DFB32A5B6"
-				"14034775810E108D"
-				"570D28E7DC32EFD9"
 				"12636D327B120E78"
-				"10B909AC2E2ADA37"
-				"7CD77F413B37EFE8"
-				"7DA9676539973F24"
-				"70EE46F5E93338BC"
-				"745EB3D69D8800E7"
 				"5C7893EAD650FF90"
-				"1DAF0A9AB2D4905C"
-				"3BE9F15161FFE2AF"
-				"1D4717564FF6C488"
-				"7F45B60407557428"
 				"5E400497A6C97A12"
 				"580E561214768EDC"
+				"75E20CFE15A08925"
+				"5A170F39A62204EB"
+				"559E7C0D97DA34B1"
+				"172D118608AE07C1"
+				"766016F193BD2A4D"
+				"75B04A4499CB638C"
+				"570D28E7DC32EFD9"
+				"7DA9676539973F24"
+				"1DAF0A9AB2D4905C"
+				"3BE9F15161FFE2AF"
+				"7F45B60407557428"
 				"102A035E7D1610EE"
 				"1CD12A9E46FCE743"
-				"76B918CB6B30CA83"
 				"574BA5C9E6B96EB4"
 				"79DD82AA6EAB993C"
-				"3B54549503C5FAFF"
 				"5A4ED1B1F144074B"
 				"73413DF2E52B65FC"
 				"5257387E19FDCBA0"
 				"3E239A554C2734B1"
 				"501F83079FB007FA"
-				"1AFC9BD2C1028FA4"
-				"73F1BF82E33EB0BA"
 				"7EE6A0AE90071F2B"
-				"168BF33CB1BB33FA"
-				"177A2099FB35E4B4"
-				"7AECF84FFE5C34C6"
-				"75E20CFE15A08925"
-				"157FCC134B9A570C"
 				"7602AC74FA75C1B1"
 				"74A1AD02948B642A"
 				"18D10B984303240A"
-				"5A170F39A62204EB"
-				"559E7C0D97DA34B1"
+				"14034775810E108D"
+				"10B909AC2E2ADA37"
+				"7CD77F413B37EFE8"
+				"70EE46F5E93338BC"
+				"745EB3D69D8800E7"
+				"1D4717564FF6C488"
+				"76B918CB6B30CA83"
+				"3B54549503C5FAFF"
+				"1AFC9BD2C1028FA4"
+				"73F1BF82E33EB0BA"
+				"168BF33CB1BB33FA"
+				"177A2099FB35E4B4"
+				"7AECF84FFE5C34C6"
+				"157FCC134B9A570C"
 				"7F40C1D7FD256EF7"
-				"172D118608AE07C1"
 				"36F734ED59D6EE84"
-				"766016F193BD2A4D"
-				"75B04A4499CB638C"
 				"1DD82A36E2548A0A"
 			]
 			hide_dependency_lines: true

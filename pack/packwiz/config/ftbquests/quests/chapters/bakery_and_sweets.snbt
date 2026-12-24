@@ -12,46 +12,17 @@
 	quest_links: []
 	quests: [
 		{
-			id: "7CF86BA07C640CC5"
-			rewards: [
-				{
-					id: "5222CEF25FEEF37F"
-					type: "xp"
-					xp: 25
-				}
-				{
-					id: "7633CE13B1594B50"
-					count: 16
-					item: {
-						count: 1
-						id: "minecraft:sugar"
-					}
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "1A34D105681F2C36"
-					item: {
-						count: 1
-						id: "bakery:baker_station"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 0.0d
-		}
-		{
 			id: "5677CFF62E0FF6BA"
+			x: 0.0d
+			y: 1.75d
 			dependencies: [
-				"7CF86BA07C640CC5"
+				"14E911A380E4792A"
 			]
 			rewards: [
 				{
 					id: "798004B0F0E07B64"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "351A87BD888D9E07"
@@ -74,19 +45,20 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: 0.0d
 		}
 		{
 			id: "5A06A8424C75FA6A"
+			x: 2.5d
+			y: 0.0d
 			dependencies: [
 				"5677CFF62E0FF6BA"
+				"7F15C532CABEF3BB"
 			]
 			rewards: [
 				{
 					id: "7A78D7438C060F59"
 					type: "xp"
-					xp: 25
+					xp: 10
 				}
 				{
 					id: "5990766149C7F6D1"
@@ -108,19 +80,53 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 0.0d
 		}
 		{
-			id: "5D65A89D0E5CB2D8"
+			id: "30546CB4518B4DD7"
+			x: 5.0d
+			y: 0.0d
 			dependencies: [
 				"5A06A8424C75FA6A"
 			]
 			rewards: [
 				{
-					id: "33B944DEE2C632C5"
+					id: "366CC9AAAC78BB73"
 					type: "xp"
 					xp: 25
+				}
+				{
+					id: "1AAC5DA3A18524E9"
+					count: 4
+					item: {
+						count: 1
+						id: "farm_and_charm:butter"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3E3FC83A23DB50A0"
+					item: {
+						count: 1
+						id: "bakery:croissant"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "5D65A89D0E5CB2D8"
+			x: 2.5d
+			y: 1.75d
+			dependencies: [
+				"5677CFF62E0FF6BA"
+			]
+			rewards: [
+				{
+					id: "33B944DEE2C632C5"
+					type: "xp"
+					xp: 10
 				}
 				{
 					id: "7EBD11E11B8CE907"
@@ -142,13 +148,13 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 0.0d
 		}
 		{
 			id: "1283C692025C5C08"
+			x: 2.5d
+			y: 3.5d
 			dependencies: [
-				"5D65A89D0E5CB2D8"
+				"5677CFF62E0FF6BA"
 			]
 			rewards: [
 				{
@@ -177,8 +183,108 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 0.0d
+		}
+		{
+			id: "7CF86BA07C640CC5"
+			x: 5.0d
+			y: 1.75d
+			dependencies: [
+				"5D65A89D0E5CB2D8"
+			]
+			rewards: [
+				{
+					id: "5222CEF25FEEF37F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7633CE13B1594B50"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A34D105681F2C36"
+					item: {
+						count: 1
+						id: "bakery:baker_station"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "14460BDC93834A3D"
+			x: 7.5d
+			y: 1.75d
+			dependencies: [
+				"7CF86BA07C640CC5"
+			]
+			rewards: [
+				{
+					id: "7BE74494495343A6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "1EC87108C75180B9"
+					count: 8
+					item: {
+						count: 1
+						id: "farm_and_charm:strawberry"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "379978227FA6368E"
+					item: {
+						count: 1
+						id: "bakery:strawberry_cake"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "78E440C8B37A8555"
+			x: 10.0d
+			y: 1.75d
+			dependencies: [
+				"14460BDC93834A3D"
+				"1283C692025C5C08"
+			]
+			rewards: [
+				{
+					id: "5E1771968C56C421"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "79A46B7AD71AF90B"
+					item: {
+						count: 1
+						id: "bakery:cake_stand"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "38DF5E91DA0FB934"
+					item: {
+						count: 1
+						id: "bakery:chocolate_gateau"
+					}
+					type: "item"
+				}
+			]
 		}
 	]
 }

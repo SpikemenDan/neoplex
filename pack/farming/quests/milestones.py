@@ -1,7 +1,7 @@
 """Distances to travel, things to do often and monsters to beat.
 
 Set: (title, icon, text, kind, entries, trophy item). kind is "stat" or "kill".
-Kill entry: id*count. Stat entry: (name, Minecraft statistic, amounts), one goal for each amount.
+Kill entry: id*count@difficulty (2 when left out). Stat entry: (name, Minecraft statistic, amounts), one goal for each amount.
 The game counts distance in centimeters, so build_quests.py turns blocks into those.
 """
 
@@ -41,12 +41,12 @@ MILESTONES = [
         ("Defeat {} Mobs", "mob_kills", (100, 1000, 5000, 10000)),
     ], "minecraft:cake"),
     ("Every Boss", "minecraft:wither_skeleton_skull", "The fights people will talk about. Bring everyone.", "kill",
-     each("ender_dragon wither warden elder_guardian*3 ravager*3 evoker*3 breeze*5 piglin_brute*5", "minecraft:{}"),
+     each("ender_dragon@5 wither@5 warden@5 elder_guardian*3@4 ravager*3@4 evoker*3@3 breeze*5@3 piglin_brute*5@3", "minecraft:{}"),
      "minecraft:skeleton_skull"),
     ("Monster Hunter", "minecraft:iron_sword", "Keep the roads safe. Each monster has its own count.", "kill",
-     each("zombie*50 skeleton*50 creeper*50 spider*50 enderman*25 witch*10 slime*25 drowned*25 husk*25 stray*25 "
-          "bogged*15 cave_spider*15 silverfish*15 phantom*15 guardian*25 pillager*25 vindicator*10 vex*10 blaze*25 "
-          "ghast*10 magma_cube*25 wither_skeleton*25 hoglin*15 zoglin piglin*25 shulker*15 endermite*3 "
+     each("zombie*50@1 skeleton*50@1 creeper*50@1 spider*50@1 enderman*25@3 witch*10@3 slime*25@1 drowned*25 husk*25 stray*25 "
+          "bogged*15 cave_spider*15 silverfish*15 phantom*15@3 guardian*25@3 pillager*25 vindicator*10@3 vex*10@3 blaze*25@3 "
+          "ghast*10 magma_cube*25 wither_skeleton*25@3 hoglin*15@3 zoglin@4 piglin*25 shulker*15@4 endermite*3 "
           "zombie_villager*5", "minecraft:{}"),
      "minecraft:creeper_head"),
 ]

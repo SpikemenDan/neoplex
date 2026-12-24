@@ -8,7 +8,7 @@
 		id: "candlelight:dress"
 	}
 	id: "3BB009A30332D3BA"
-	order_index: 60
+	order_index: 62
 	quest_links: []
 	quests: [
 		{
@@ -34,72 +34,6 @@
 			y: 3.0d
 		}
 		{
-			id: "5280A2359CDE82BB"
-			rewards: [
-				{
-					id: "39B82E0856CD4519"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3A607B609B5AAF93"
-					item: {
-						count: 1
-						id: "candlelight:chefs_jacket"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "1BE680842FF690F2"
-			rewards: [
-				{
-					id: "593E799FF9138B6C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7B1CD92835D756E3"
-					item: {
-						count: 1
-						id: "candlelight:chefs_pants"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			id: "7693A68DFF6784A2"
-			rewards: [
-				{
-					id: "30C900B60A507B4B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1DB681BAFB4A4A75"
-					item: {
-						count: 1
-						id: "candlelight:chefs_boots"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
 			id: "58855640EAE9CF22"
 			rewards: [
 				{
@@ -118,7 +52,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 1.5d
 			y: 3.0d
 		}
 		{
@@ -140,74 +74,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 3.0d
-		}
-		{
-			id: "1C99CF777E651BAB"
-			rewards: [
-				{
-					id: "3476B300A93B77C1"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1C4223E50E1DE0E8"
-					item: {
-						count: 1
-						id: "candlelight:shirt"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "369B6B762F7CB318"
-			rewards: [
-				{
-					id: "39E63DFBC89DF762"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7C21757119C28361"
-					item: {
-						count: 1
-						id: "candlelight:formal_shirt"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "199DF57D4955C2A9"
-			rewards: [
-				{
-					id: "1BA0B8E8A92496F3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "744BC1C7A566F860"
-					item: {
-						count: 1
-						id: "candlelight:trousers_and_vest"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
 		}
 		{
 			id: "74F80796E98791D6"
@@ -228,294 +96,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
-		}
-		{
-			id: "3985D6EA7DC963B2"
-			rewards: [
-				{
-					id: "3C4E8FBFD797BF1C"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "366DE3BF62BF552C"
-					item: {
-						count: 1
-						id: "candlelight:gold_ring"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
-			id: "7322444BFE6FB5DD"
-			rewards: [
-				{
-					id: "1F998DB8C22A7048"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7DDBE38D8677D10E"
-					item: {
-						count: 1
-						id: "brewery:brewfest_hat"
-					}
-					type: "item"
-				}
-			]
 			x: 4.5d
-			y: 4.5d
-		}
-		{
-			id: "5167248AD4E49796"
-			rewards: [
-				{
-					id: "5481B2B76EDE67E8"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "56AE075F317AAE70"
-					item: {
-						count: 1
-						id: "brewery:brewfest_hat_red"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
-		}
-		{
-			id: "1687D642ADECBA96"
-			rewards: [
-				{
-					id: "347F054BF9553F01"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7A4BAB99967101AA"
-					item: {
-						count: 1
-						id: "brewery:brewfest_regalia"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 4.5d
-		}
-		{
-			id: "3376214484DA62CC"
-			rewards: [
-				{
-					id: "71DF6EC6BFA40953"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "30D62E6D5B41ACA5"
-					item: {
-						count: 1
-						id: "brewery:brewfest_trousers"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 4.5d
-		}
-		{
-			id: "344BEFCD1898CA84"
-			rewards: [
-				{
-					id: "145122ED6F04C3A7"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3716A9334B9B11BC"
-					item: {
-						count: 1
-						id: "brewery:brewfest_boots"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 4.5d
-		}
-		{
-			id: "7E130152EE2AB2E4"
-			rewards: [
-				{
-					id: "758E8D9F80191F8F"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5A01A5E4DD6FBD50"
-					item: {
-						count: 1
-						id: "brewery:brewfest_dress"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "59142F63127C6435"
-			rewards: [
-				{
-					id: "7E745F422B8AFEF6"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "335B3D6E24E82F61"
-					item: {
-						count: 1
-						id: "brewery:brewfest_blouse"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "70406332920F90FB"
-			rewards: [
-				{
-					id: "16EEF5BD3A091A68"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "54126F3F5EB1FFA2"
-					item: {
-						count: 1
-						id: "brewery:brewfest_shoes"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "7AD521A24E995A2A"
-			rewards: [
-				{
-					id: "5E25A985E29F6C49"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "768A61CFD9FAD36C"
-					item: {
-						count: 1
-						id: "vinery:straw_hat"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "1789625F948875E8"
-			rewards: [
-				{
-					id: "7445512AAEB2E85B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "549D2F5D327DD030"
-					item: {
-						count: 1
-						id: "vinery:winemaker_apron"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "187E839A07B484E5"
-			rewards: [
-				{
-					id: "1F66874219AE23BC"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "504D736658F2E38E"
-					item: {
-						count: 1
-						id: "vinery:winemaker_leggings"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "5B8C758F2DD6F84B"
-			rewards: [
-				{
-					id: "36A63FCEDEE6EE63"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "10ECDBECE9FC1803"
-					item: {
-						count: 1
-						id: "vinery:winemaker_boots"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 6.0d
+			y: 3.0d
 		}
 		{
 			id: "5641F4340CA02DFA"
@@ -536,8 +118,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 6.0d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			id: "39041B8851241F91"
@@ -558,8 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 7.5d
+			y: 3.0d
 		}
 		{
 			id: "19C8BAA0D20967FA"
@@ -580,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "59EE32FC78C10313"
@@ -602,30 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
-		}
-		{
-			id: "56709DF44EDE0EE2"
-			rewards: [
-				{
-					id: "105AD3CD93D27BE0"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "33B0C0DAAB76AB38"
-					item: {
-						count: 1
-						id: "herbalbrews:witch_hat"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 7.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "33DE49D75D70BDBD"
@@ -646,22 +206,466 @@
 					type: "item"
 				}
 			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5280A2359CDE82BB"
+			rewards: [
+				{
+					id: "39B82E0856CD4519"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3A607B609B5AAF93"
+					item: {
+						count: 1
+						id: "candlelight:chefs_jacket"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "1BE680842FF690F2"
+			rewards: [
+				{
+					id: "593E799FF9138B6C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7B1CD92835D756E3"
+					item: {
+						count: 1
+						id: "candlelight:chefs_pants"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "7693A68DFF6784A2"
+			rewards: [
+				{
+					id: "30C900B60A507B4B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1DB681BAFB4A4A75"
+					item: {
+						count: 1
+						id: "candlelight:chefs_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "1C99CF777E651BAB"
+			rewards: [
+				{
+					id: "3476B300A93B77C1"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "1C4223E50E1DE0E8"
+					item: {
+						count: 1
+						id: "candlelight:shirt"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "369B6B762F7CB318"
+			rewards: [
+				{
+					id: "39E63DFBC89DF762"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7C21757119C28361"
+					item: {
+						count: 1
+						id: "candlelight:formal_shirt"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "199DF57D4955C2A9"
+			rewards: [
+				{
+					id: "1BA0B8E8A92496F3"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "744BC1C7A566F860"
+					item: {
+						count: 1
+						id: "candlelight:trousers_and_vest"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "7322444BFE6FB5DD"
+			rewards: [
+				{
+					id: "1F998DB8C22A7048"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7DDBE38D8677D10E"
+					item: {
+						count: 1
+						id: "brewery:brewfest_hat"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "5167248AD4E49796"
+			rewards: [
+				{
+					id: "5481B2B76EDE67E8"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "56AE075F317AAE70"
+					item: {
+						count: 1
+						id: "brewery:brewfest_hat_red"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1687D642ADECBA96"
+			rewards: [
+				{
+					id: "347F054BF9553F01"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7A4BAB99967101AA"
+					item: {
+						count: 1
+						id: "brewery:brewfest_regalia"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "3376214484DA62CC"
+			rewards: [
+				{
+					id: "71DF6EC6BFA40953"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "30D62E6D5B41ACA5"
+					item: {
+						count: 1
+						id: "brewery:brewfest_trousers"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "344BEFCD1898CA84"
+			rewards: [
+				{
+					id: "145122ED6F04C3A7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3716A9334B9B11BC"
+					item: {
+						count: 1
+						id: "brewery:brewfest_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "7E130152EE2AB2E4"
+			rewards: [
+				{
+					id: "758E8D9F80191F8F"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5A01A5E4DD6FBD50"
+					item: {
+						count: 1
+						id: "brewery:brewfest_dress"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "59142F63127C6435"
+			rewards: [
+				{
+					id: "7E745F422B8AFEF6"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "335B3D6E24E82F61"
+					item: {
+						count: 1
+						id: "brewery:brewfest_blouse"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "70406332920F90FB"
+			rewards: [
+				{
+					id: "16EEF5BD3A091A68"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "54126F3F5EB1FFA2"
+					item: {
+						count: 1
+						id: "brewery:brewfest_shoes"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "7AD521A24E995A2A"
+			rewards: [
+				{
+					id: "5E25A985E29F6C49"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "768A61CFD9FAD36C"
+					item: {
+						count: 1
+						id: "vinery:straw_hat"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "1789625F948875E8"
+			rewards: [
+				{
+					id: "7445512AAEB2E85B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "549D2F5D327DD030"
+					item: {
+						count: 1
+						id: "vinery:winemaker_apron"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "187E839A07B484E5"
+			rewards: [
+				{
+					id: "1F66874219AE23BC"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "504D736658F2E38E"
+					item: {
+						count: 1
+						id: "vinery:winemaker_leggings"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "5B8C758F2DD6F84B"
+			rewards: [
+				{
+					id: "36A63FCEDEE6EE63"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "10ECDBECE9FC1803"
+					item: {
+						count: 1
+						id: "vinery:winemaker_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "56709DF44EDE0EE2"
+			rewards: [
+				{
+					id: "105AD3CD93D27BE0"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "33B0C0DAAB76AB38"
+					item: {
+						count: 1
+						id: "herbalbrews:witch_hat"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "3985D6EA7DC963B2"
+			rewards: [
+				{
+					id: "3C4E8FBFD797BF1C"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "366DE3BF62BF552C"
+					item: {
+						count: 1
+						id: "candlelight:gold_ring"
+					}
+					type: "item"
+				}
+			]
 			x: 6.0d
 			y: 7.5d
 		}
 		{
 			dependencies: [
 				"5E2B3FCB221A4CE4"
+				"58855640EAE9CF22"
+				"7708ED5F04F64878"
+				"74F80796E98791D6"
+				"5641F4340CA02DFA"
+				"39041B8851241F91"
+				"19C8BAA0D20967FA"
+				"59EE32FC78C10313"
+				"33DE49D75D70BDBD"
 				"5280A2359CDE82BB"
 				"1BE680842FF690F2"
 				"7693A68DFF6784A2"
-				"58855640EAE9CF22"
-				"7708ED5F04F64878"
 				"1C99CF777E651BAB"
 				"369B6B762F7CB318"
 				"199DF57D4955C2A9"
-				"74F80796E98791D6"
-				"3985D6EA7DC963B2"
 				"7322444BFE6FB5DD"
 				"5167248AD4E49796"
 				"1687D642ADECBA96"
@@ -674,12 +678,8 @@
 				"1789625F948875E8"
 				"187E839A07B484E5"
 				"5B8C758F2DD6F84B"
-				"5641F4340CA02DFA"
-				"39041B8851241F91"
-				"19C8BAA0D20967FA"
-				"59EE32FC78C10313"
 				"56709DF44EDE0EE2"
-				"33DE49D75D70BDBD"
+				"3985D6EA7DC963B2"
 			]
 			hide_dependency_lines: true
 			icon: {

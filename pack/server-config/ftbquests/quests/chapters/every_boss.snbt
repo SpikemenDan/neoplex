@@ -8,7 +8,7 @@
 		id: "minecraft:wither_skeleton_skull"
 	}
 	id: "5A6B92E81818997B"
-	order_index: 75
+	order_index: 77
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "123F58FCCE24D460"
 					type: "xp"
-					xp: 50
+					xp: 400
 				}
 			]
 			tasks: [
@@ -37,7 +37,7 @@
 				{
 					id: "520138914ECD147D"
 					type: "xp"
-					xp: 50
+					xp: 400
 				}
 			]
 			tasks: [
@@ -57,7 +57,7 @@
 				{
 					id: "5470814C13574ECE"
 					type: "xp"
-					xp: 50
+					xp: 400
 				}
 			]
 			tasks: [
@@ -77,7 +77,7 @@
 				{
 					id: "35530A2E23E6CEB0"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -97,7 +97,7 @@
 				{
 					id: "57BA112B06810206"
 					type: "xp"
-					xp: 50
+					xp: 150
 				}
 			]
 			tasks: [
@@ -117,7 +117,7 @@
 				{
 					id: "78BD8A580828B80B"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -137,7 +137,7 @@
 				{
 					id: "1536C95121964828"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [
@@ -157,7 +157,7 @@
 				{
 					id: "1FC1CB3163C15885"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			tasks: [

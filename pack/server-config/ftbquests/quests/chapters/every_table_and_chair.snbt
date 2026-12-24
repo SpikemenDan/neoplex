@@ -8,7 +8,7 @@
 		id: "candlelight:cherry_chair"
 	}
 	id: "1C5015DC5C676239"
-	order_index: 57
+	order_index: 59
 	quest_links: []
 	quests: [
 		{
@@ -743,7 +743,7 @@
 				{
 					id: "19DABDD65643731E"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -765,7 +765,7 @@
 				{
 					id: "3B1A799F20AC4E3D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -787,7 +787,7 @@
 				{
 					id: "7915888A833356AB"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -809,7 +809,7 @@
 				{
 					id: "746E608952353429"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -831,7 +831,7 @@
 				{
 					id: "147EF7A46F7F690F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -853,7 +853,7 @@
 				{
 					id: "53D466DA6037D179"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -875,7 +875,7 @@
 				{
 					id: "1D92E5804F2CE5FE"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -897,7 +897,7 @@
 				{
 					id: "10CDD973A1AF90AF"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -919,7 +919,7 @@
 				{
 					id: "1B10AFA414A63F63"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -941,7 +941,7 @@
 				{
 					id: "302E0E6C88BD54C9"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -963,7 +963,7 @@
 				{
 					id: "15211159763E640D"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [

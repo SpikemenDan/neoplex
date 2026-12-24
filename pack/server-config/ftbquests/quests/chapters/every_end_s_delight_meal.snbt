@@ -8,38 +8,16 @@
 		id: "ends_delight:chorus_fruit_pie"
 	}
 	id: "1DDBCCD838916293"
-	order_index: 33
+	order_index: 35
 	quest_links: []
 	quests: [
-		{
-			id: "71619CA6C0923D3B"
-			rewards: [
-				{
-					id: "7F01E53EC1CD8470"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7ED94F146A92062E"
-					item: {
-						count: 1
-						id: "ends_delight:fried_dragon_egg"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
 		{
 			id: "3351CCA71D39A91D"
 			rewards: [
 				{
 					id: "5BF5BB55B822A967"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -52,8 +30,558 @@
 					type: "item"
 				}
 			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "3D66A2A41B5491E6"
+			rewards: [
+				{
+					id: "3B80AA6EC34E304E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3035F76808BD16E5"
+					item: {
+						count: 1
+						id: "ends_delight:dried_endermite_meat"
+					}
+					type: "item"
+				}
+			]
 			x: 1.5d
 			y: 3.0d
+		}
+		{
+			id: "38F6F09897A0DA85"
+			rewards: [
+				{
+					id: "13C649F6441628E7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "52FE297CBB007734"
+					item: {
+						count: 1
+						id: "ends_delight:shulker_omelette"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "7874F341AD3A0093"
+			rewards: [
+				{
+					id: "1A8F4E9E8DEC4323"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3243C707EF18432F"
+					item: {
+						count: 1
+						id: "ends_delight:ender_sausage"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1EBA79CC15079079"
+			rewards: [
+				{
+					id: "34F852F8A1D0D3F9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "74924E20C5F80238"
+					item: {
+						count: 1
+						id: "ends_delight:ender_bamboo_rice"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "75A41E1579B40597"
+			rewards: [
+				{
+					id: "1647FA97FE77E6A9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5C36A02B1F230D9C"
+					item: {
+						count: 1
+						id: "ends_delight:stuffed_rice_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "52547C401B244892"
+			rewards: [
+				{
+					id: "33258640505703AE"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "73570D9CE89B6200"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_flower_pie"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "7A55506C247D0D10"
+			rewards: [
+				{
+					id: "5897B05B07D65763"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3F152036BED1B52B"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_cookie"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "76C5274A23A8D2F9"
+			rewards: [
+				{
+					id: "19778DAFF0C962B4"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3B134A398CD1E3E1"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_fruit_popsicle"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "5F62EDFFDB27FA71"
+			rewards: [
+				{
+					id: "77B2FA0FC36A91F5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3E3C155328275158"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_fruit_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "32C7CFC38E29FC42"
+			rewards: [
+				{
+					id: "37F2EC1CAD43DB9E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "70C5DC9BB45E74EC"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_fruit_milk_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "744323DF876527A5"
+			rewards: [
+				{
+					id: "17CD2A9CD069FAF2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7A32E5C4A79D5788"
+					item: {
+						count: 1
+						id: "ends_delight:bubble_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "34BE6D3E5786E2CA"
+			rewards: [
+				{
+					id: "5A29E2FFEFD584E3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7D393DAAFB99A83A"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_flower_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "163A2D0B8EFB6012"
+			rewards: [
+				{
+					id: "1F463444F66C3F6B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3F9E44CA871243DC"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_fruit_pie"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "70740CC74585D69F"
+			rewards: [
+				{
+					id: "1029F7C95048BC69"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "15EF6410E6D03C9B"
+					item: {
+						count: 1
+						id: "ends_delight:ender_congee"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "5B2FF1EB8B2D77DB"
+			rewards: [
+				{
+					id: "55A82AD4FB7EEA78"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "56A5BCBE1FDF5479"
+					item: {
+						count: 1
+						id: "ends_delight:shulker_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "3273DDCE98D96CC2"
+			rewards: [
+				{
+					id: "7D650E9A7A3105A2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "329911843CB9C037"
+					item: {
+						count: 1
+						id: "ends_delight:ender_noodle"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "56FAE122AAA10B2B"
+			rewards: [
+				{
+					id: "74ECB9F29F17D5C1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5C7C2D8C8BBB80F4"
+					item: {
+						count: 1
+						id: "ends_delight:enderman_gristle_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "39DD45B8B5F936C9"
+			rewards: [
+				{
+					id: "362FC283FE194925"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "74DD0AFD152F9BE9"
+					item: {
+						count: 1
+						id: "ends_delight:stir_fried_shulker_meat"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "59957147DEEC8222"
+			rewards: [
+				{
+					id: "7960F39A4A2F806B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5A739B0438B7075E"
+					item: {
+						count: 1
+						id: "ends_delight:roasted_dragon_steak"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "71A9A97860B1E698"
+			rewards: [
+				{
+					id: "53AD392A75E82730"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5CA20A2D8DC4BDFC"
+					item: {
+						count: 1
+						id: "ends_delight:end_mixed_salad"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "740489BFB32A26A8"
+			rewards: [
+				{
+					id: "79124DFCC1A50AB8"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1FA5D43659F291BE"
+					item: {
+						count: 1
+						id: "ends_delight:end_barbecue_stick"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "7D3BF8073337A7E9"
+			rewards: [
+				{
+					id: "34E19F8B0A40B6E3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1F03769258FE2A01"
+					item: {
+						count: 1
+						id: "ends_delight:dragon_leg_with_sauce"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "72868DF81B0D75D6"
+			rewards: [
+				{
+					id: "3634CB0C0992B490"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7EE6AC8029D9856F"
+					item: {
+						count: 1
+						id: "ends_delight:steamed_dragon_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "1C8859BC19002DF5"
+			rewards: [
+				{
+					id: "11AC4144AE623B4A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3C1F5031829AFC49"
+					item: {
+						count: 1
+						id: "ends_delight:dragon_meat_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "1C8A90FABF257364"
+			rewards: [
+				{
+					id: "3472EC477B3DAD71"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "39538DD398782FCB"
+					item: {
+						count: 1
+						id: "ends_delight:grilled_shulker"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
 		}
 		{
 			id: "76A5983D25CFDC46"
@@ -61,7 +589,7 @@
 				{
 					id: "158CF7654C5DD144"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -75,7 +603,7 @@
 				}
 			]
 			x: 3.0d
-			y: 3.0d
+			y: 7.5d
 		}
 		{
 			id: "73B5B1E99DC9D1A6"
@@ -83,7 +611,7 @@
 				{
 					id: "31E3D2E313E51F1B"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -97,249 +625,7 @@
 				}
 			]
 			x: 4.5d
-			y: 3.0d
-		}
-		{
-			id: "3D66A2A41B5491E6"
-			rewards: [
-				{
-					id: "3B80AA6EC34E304E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3035F76808BD16E5"
-					item: {
-						count: 1
-						id: "ends_delight:dried_endermite_meat"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "38F6F09897A0DA85"
-			rewards: [
-				{
-					id: "13C649F6441628E7"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "52FE297CBB007734"
-					item: {
-						count: 1
-						id: "ends_delight:shulker_omelette"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "7874F341AD3A0093"
-			rewards: [
-				{
-					id: "1A8F4E9E8DEC4323"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3243C707EF18432F"
-					item: {
-						count: 1
-						id: "ends_delight:ender_sausage"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "1EBA79CC15079079"
-			rewards: [
-				{
-					id: "34F852F8A1D0D3F9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "74924E20C5F80238"
-					item: {
-						count: 1
-						id: "ends_delight:ender_bamboo_rice"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "75A41E1579B40597"
-			rewards: [
-				{
-					id: "1647FA97FE77E6A9"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5C36A02B1F230D9C"
-					item: {
-						count: 1
-						id: "ends_delight:stuffed_rice_cake"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
-		}
-		{
-			id: "52547C401B244892"
-			rewards: [
-				{
-					id: "33258640505703AE"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "73570D9CE89B6200"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_flower_pie"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 4.5d
-		}
-		{
-			id: "7A55506C247D0D10"
-			rewards: [
-				{
-					id: "5897B05B07D65763"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3F152036BED1B52B"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_cookie"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 4.5d
-		}
-		{
-			id: "76C5274A23A8D2F9"
-			rewards: [
-				{
-					id: "19778DAFF0C962B4"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3B134A398CD1E3E1"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_fruit_popsicle"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 4.5d
-		}
-		{
-			id: "5F62EDFFDB27FA71"
-			rewards: [
-				{
-					id: "77B2FA0FC36A91F5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3E3C155328275158"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_fruit_wine"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
-		}
-		{
-			id: "32C7CFC38E29FC42"
-			rewards: [
-				{
-					id: "37F2EC1CAD43DB9E"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "70C5DC9BB45E74EC"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_fruit_milk_tea"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 4.5d
-		}
-		{
-			id: "744323DF876527A5"
-			rewards: [
-				{
-					id: "17CD2A9CD069FAF2"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7A32E5C4A79D5788"
-					item: {
-						count: 1
-						id: "ends_delight:bubble_tea"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 4.5d
+			y: 7.5d
 		}
 		{
 			id: "15C298AB2D2B8201"
@@ -347,7 +633,7 @@
 				{
 					id: "7794628E320A6546"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -360,74 +646,8 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
-			y: 4.5d
-		}
-		{
-			id: "34BE6D3E5786E2CA"
-			rewards: [
-				{
-					id: "5A29E2FFEFD584E3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7D393DAAFB99A83A"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_flower_tea"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "163A2D0B8EFB6012"
-			rewards: [
-				{
-					id: "1F463444F66C3F6B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3F9E44CA871243DC"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_fruit_pie"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
-		}
-		{
-			id: "70740CC74585D69F"
-			rewards: [
-				{
-					id: "1029F7C95048BC69"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "15EF6410E6D03C9B"
-					item: {
-						count: 1
-						id: "ends_delight:ender_congee"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 6.0d
+			x: 6.0d
+			y: 7.5d
 		}
 		{
 			id: "764DC4165E6C615B"
@@ -435,7 +655,7 @@
 				{
 					id: "3E3E76FCFEFD3855"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -448,139 +668,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "5B2FF1EB8B2D77DB"
-			rewards: [
-				{
-					id: "55A82AD4FB7EEA78"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "56A5BCBE1FDF5479"
-					item: {
-						count: 1
-						id: "ends_delight:shulker_soup"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
-		}
-		{
-			id: "3273DDCE98D96CC2"
-			rewards: [
-				{
-					id: "7D650E9A7A3105A2"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "329911843CB9C037"
-					item: {
-						count: 1
-						id: "ends_delight:ender_noodle"
-					}
-					type: "item"
-				}
-			]
 			x: 7.5d
-			y: 6.0d
-		}
-		{
-			id: "56FAE122AAA10B2B"
-			rewards: [
-				{
-					id: "74ECB9F29F17D5C1"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5C7C2D8C8BBB80F4"
-					item: {
-						count: 1
-						id: "ends_delight:enderman_gristle_stew"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 6.0d
-		}
-		{
-			id: "39DD45B8B5F936C9"
-			rewards: [
-				{
-					id: "362FC283FE194925"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "74DD0AFD152F9BE9"
-					item: {
-						count: 1
-						id: "ends_delight:stir_fried_shulker_meat"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 6.0d
-		}
-		{
-			id: "59957147DEEC8222"
-			rewards: [
-				{
-					id: "7960F39A4A2F806B"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5A739B0438B7075E"
-					item: {
-						count: 1
-						id: "ends_delight:roasted_dragon_steak"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 7.5d
-		}
-		{
-			id: "71A9A97860B1E698"
-			rewards: [
-				{
-					id: "53AD392A75E82730"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5CA20A2D8DC4BDFC"
-					item: {
-						count: 1
-						id: "ends_delight:end_mixed_salad"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -589,7 +677,7 @@
 				{
 					id: "7C050BF1F3586839"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -602,112 +690,24 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
-		}
-		{
-			id: "740489BFB32A26A8"
-			rewards: [
-				{
-					id: "79124DFCC1A50AB8"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1FA5D43659F291BE"
-					item: {
-						count: 1
-						id: "ends_delight:end_barbecue_stick"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 7.5d
-		}
-		{
-			id: "7D3BF8073337A7E9"
-			rewards: [
-				{
-					id: "34E19F8B0A40B6E3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1F03769258FE2A01"
-					item: {
-						count: 1
-						id: "ends_delight:dragon_leg_with_sauce"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 7.5d
-		}
-		{
-			id: "72868DF81B0D75D6"
-			rewards: [
-				{
-					id: "3634CB0C0992B490"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7EE6AC8029D9856F"
-					item: {
-						count: 1
-						id: "ends_delight:steamed_dragon_egg"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 7.5d
-		}
-		{
-			id: "1C8859BC19002DF5"
-			rewards: [
-				{
-					id: "11AC4144AE623B4A"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3C1F5031829AFC49"
-					item: {
-						count: 1
-						id: "ends_delight:dragon_meat_stew"
-					}
-					type: "item"
-				}
-			]
 			x: 9.0d
 			y: 7.5d
 		}
 		{
-			id: "1C8A90FABF257364"
+			id: "71619CA6C0923D3B"
 			rewards: [
 				{
-					id: "3472EC477B3DAD71"
+					id: "7F01E53EC1CD8470"
 					type: "xp"
-					xp: 10
+					xp: 400
 				}
 			]
 			tasks: [
 				{
-					id: "39538DD398782FCB"
+					id: "7ED94F146A92062E"
 					item: {
 						count: 1
-						id: "ends_delight:grilled_shulker"
+						id: "ends_delight:fried_dragon_egg"
 					}
 					type: "item"
 				}
@@ -717,10 +717,7 @@
 		}
 		{
 			dependencies: [
-				"71619CA6C0923D3B"
 				"3351CCA71D39A91D"
-				"76A5983D25CFDC46"
-				"73B5B1E99DC9D1A6"
 				"3D66A2A41B5491E6"
 				"38F6F09897A0DA85"
 				"7874F341AD3A0093"
@@ -732,23 +729,26 @@
 				"5F62EDFFDB27FA71"
 				"32C7CFC38E29FC42"
 				"744323DF876527A5"
-				"15C298AB2D2B8201"
 				"34BE6D3E5786E2CA"
 				"163A2D0B8EFB6012"
 				"70740CC74585D69F"
-				"764DC4165E6C615B"
 				"5B2FF1EB8B2D77DB"
 				"3273DDCE98D96CC2"
 				"56FAE122AAA10B2B"
 				"39DD45B8B5F936C9"
 				"59957147DEEC8222"
 				"71A9A97860B1E698"
-				"721C7A0A8F491951"
 				"740489BFB32A26A8"
 				"7D3BF8073337A7E9"
 				"72868DF81B0D75D6"
 				"1C8859BC19002DF5"
 				"1C8A90FABF257364"
+				"76A5983D25CFDC46"
+				"73B5B1E99DC9D1A6"
+				"15C298AB2D2B8201"
+				"764DC4165E6C615B"
+				"721C7A0A8F491951"
+				"71619CA6C0923D3B"
 			]
 			hide_dependency_lines: true
 			icon: {

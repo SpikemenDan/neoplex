@@ -8,7 +8,7 @@
 		id: "handson_fishing:rod"
 	}
 	id: "1742654172F09DAF"
-	order_index: 66
+	order_index: 68
 	quest_links: []
 	quests: [
 		{
@@ -100,94 +100,6 @@
 			y: 3.0d
 		}
 		{
-			id: "77AC34A2F0AC70B6"
-			rewards: [
-				{
-					id: "31D388BC0ABA94A7"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3288C527D8119D71"
-					item: {
-						count: 1
-						id: "handson_fishing:iron_reel"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "787406CC5BA63276"
-			rewards: [
-				{
-					id: "78777AC5C8293F63"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5CBAE322728917B0"
-					item: {
-						count: 1
-						id: "handson_fishing:golden_reel"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "5ED21CB89EB04227"
-			rewards: [
-				{
-					id: "79313117DADE5A63"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "56344FF3338E634A"
-					item: {
-						count: 1
-						id: "handson_fishing:prismarine_reel"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "18BD24C8E0B690E2"
-			rewards: [
-				{
-					id: "5C670C6CC7905832"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "70C968EF551D881A"
-					item: {
-						count: 1
-						id: "handson_fishing:neptunium_reel"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
 			id: "103DF9383A779FAD"
 			rewards: [
 				{
@@ -206,8 +118,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 4.5d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			id: "38859DD0A033168D"
@@ -228,8 +140,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 4.5d
+			x: 7.5d
+			y: 3.0d
 		}
 		{
 			id: "560F873295B5B321"
@@ -250,8 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 4.5d
+			x: 9.0d
+			y: 3.0d
 		}
 		{
 			id: "7E2F4639CAAF9162"
@@ -272,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 4.5d
+			x: 10.5d
+			y: 3.0d
 		}
 		{
 			id: "30D1592EBC99647B"
@@ -294,7 +206,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 0.0d
 			y: 4.5d
 		}
 		{
@@ -316,7 +228,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 1.5d
 			y: 4.5d
 		}
 		{
@@ -338,7 +250,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 3.0d
 			y: 4.5d
 		}
 		{
@@ -360,7 +272,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 4.5d
 			y: 4.5d
 		}
 		{
@@ -382,8 +294,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "302CF0E3BAE3E78D"
@@ -404,8 +316,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
+			x: 7.5d
+			y: 4.5d
 		}
 		{
 			id: "5F800439CEC75F5A"
@@ -426,8 +338,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
+			x: 9.0d
+			y: 4.5d
 		}
 		{
 			id: "504A4ED40D8CAAEC"
@@ -448,30 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "3B1F69F5B41465A0"
-			rewards: [
-				{
-					id: "14278EA296C3C036"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "155F222F00E2930C"
-					item: {
-						count: 1
-						id: "handson_fishing:golden_spoon"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "353D52823E1906AD"
@@ -492,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -514,29 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 6.0d
-		}
-		{
-			id: "350608397186357E"
-			rewards: [
-				{
-					id: "38C241F270B00892"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "14F216ECFF409AC2"
-					item: {
-						count: 1
-						id: "aquaculture:diamond_hook"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -558,8 +426,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 3.0d
+			y: 6.0d
 		}
 		{
 			id: "1CF7C7A2DD26C530"
@@ -580,8 +448,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 4.5d
+			y: 6.0d
 		}
 		{
 			id: "7E06CE5917EB92B8"
@@ -602,8 +470,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			id: "7F409B8F40429681"
@@ -624,8 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "123EC21E7DBB7F92"
@@ -646,30 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 7.5d
-		}
-		{
-			id: "7ABF76F3491378E2"
-			rewards: [
-				{
-					id: "70FF5D4C10A06D61"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "11D0E18C634F73BF"
-					item: {
-						count: 1
-						id: "aquaculture:nether_star_hook"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 7.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "54EEF590A64CAC1E"
@@ -690,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "10E6E47DCCE5485F"
@@ -712,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -734,8 +580,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 1.5d
+			y: 7.5d
 		}
 		{
 			id: "7DEB57B94954DE57"
@@ -756,8 +602,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
+			x: 3.0d
+			y: 7.5d
 		}
 		{
 			id: "7DF1EAD1D2FC5793"
@@ -778,8 +624,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 9.0d
+			x: 4.5d
+			y: 7.5d
 		}
 		{
 			id: "1FC219B951FE83EC"
@@ -800,7 +646,95 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "77AC34A2F0AC70B6"
+			rewards: [
+				{
+					id: "31D388BC0ABA94A7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3288C527D8119D71"
+					item: {
+						count: 1
+						id: "handson_fishing:iron_reel"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "787406CC5BA63276"
+			rewards: [
+				{
+					id: "78777AC5C8293F63"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5CBAE322728917B0"
+					item: {
+						count: 1
+						id: "handson_fishing:golden_reel"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "3B1F69F5B41465A0"
+			rewards: [
+				{
+					id: "14278EA296C3C036"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "155F222F00E2930C"
+					item: {
+						count: 1
+						id: "handson_fishing:golden_spoon"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "5ED21CB89EB04227"
+			rewards: [
+				{
+					id: "79313117DADE5A63"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "56344FF3338E634A"
+					item: {
+						count: 1
+						id: "handson_fishing:prismarine_reel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
 			y: 9.0d
 		}
 		{
@@ -809,7 +743,7 @@
 				{
 					id: "1AE2DD5199A57FF8"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -818,6 +752,72 @@
 					item: {
 						count: 1
 						id: "aquaculture:tackle_box"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "18BD24C8E0B690E2"
+			rewards: [
+				{
+					id: "5C670C6CC7905832"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "70C968EF551D881A"
+					item: {
+						count: 1
+						id: "handson_fishing:neptunium_reel"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "350608397186357E"
+			rewards: [
+				{
+					id: "38C241F270B00892"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "14F216ECFF409AC2"
+					item: {
+						count: 1
+						id: "aquaculture:diamond_hook"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "7ABF76F3491378E2"
+			rewards: [
+				{
+					id: "70FF5D4C10A06D61"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [
+				{
+					id: "11D0E18C634F73BF"
+					item: {
+						count: 1
+						id: "aquaculture:nether_star_hook"
 					}
 					type: "item"
 				}
@@ -831,10 +831,6 @@
 				"780D3E854915B5C9"
 				"5F1C7BF165847775"
 				"505A1177F46C8FA3"
-				"77AC34A2F0AC70B6"
-				"787406CC5BA63276"
-				"5ED21CB89EB04227"
-				"18BD24C8E0B690E2"
 				"103DF9383A779FAD"
 				"38859DD0A033168D"
 				"560F873295B5B321"
@@ -847,23 +843,27 @@
 				"302CF0E3BAE3E78D"
 				"5F800439CEC75F5A"
 				"504A4ED40D8CAAEC"
-				"3B1F69F5B41465A0"
 				"353D52823E1906AD"
 				"5DD7084DEE08798C"
-				"350608397186357E"
 				"164C926DBD412AD5"
 				"1CF7C7A2DD26C530"
 				"7E06CE5917EB92B8"
 				"7F409B8F40429681"
 				"123EC21E7DBB7F92"
-				"7ABF76F3491378E2"
 				"54EEF590A64CAC1E"
 				"10E6E47DCCE5485F"
 				"32B9AF44F89009D8"
 				"7DEB57B94954DE57"
 				"7DF1EAD1D2FC5793"
 				"1FC219B951FE83EC"
+				"77AC34A2F0AC70B6"
+				"787406CC5BA63276"
+				"3B1F69F5B41465A0"
+				"5ED21CB89EB04227"
 				"50E6FF50D7E35614"
+				"18BD24C8E0B690E2"
+				"350608397186357E"
+				"7ABF76F3491378E2"
 			]
 			hide_dependency_lines: true
 			icon: {

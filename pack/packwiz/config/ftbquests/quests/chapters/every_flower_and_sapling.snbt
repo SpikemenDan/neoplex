@@ -8,7 +8,7 @@
 		id: "minecraft:sunflower"
 	}
 	id: "1034856E49E202DF"
-	order_index: 64
+	order_index: 66
 	quest_links: []
 	quests: [
 		{
@@ -276,50 +276,6 @@
 			y: 4.5d
 		}
 		{
-			id: "5E1C4CBD57AF9B6D"
-			rewards: [
-				{
-					id: "12EB3E9174D58BF5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "551EBD0808E6BC76"
-					item: {
-						count: 1
-						id: "minecraft:torchflower"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 4.5d
-		}
-		{
-			id: "76F6D4E80D70BDC6"
-			rewards: [
-				{
-					id: "3D6B3000CE32B807"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "325A04F2A55C7A35"
-					item: {
-						count: 1
-						id: "minecraft:wither_rose"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 4.5d
-		}
-		{
 			id: "3BBDE31B93D1D150"
 			rewards: [
 				{
@@ -338,7 +294,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 6.0d
 			y: 4.5d
 		}
 		{
@@ -360,7 +316,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
@@ -382,8 +338,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 6.0d
+			x: 9.0d
+			y: 4.5d
 		}
 		{
 			id: "52F516AD3080A861"
@@ -404,8 +360,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 6.0d
+			x: 10.5d
+			y: 4.5d
 		}
 		{
 			id: "72CE0C90F42072EE"
@@ -426,7 +382,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 6.0d
 		}
 		{
@@ -448,29 +404,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 6.0d
-		}
-		{
-			id: "360F5E71CF53658E"
-			rewards: [
-				{
-					id: "53D66189A4E2A9D3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "58B148886DCCBAFE"
-					item: {
-						count: 1
-						id: "minecraft:pitcher_plant"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -492,7 +426,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 6.0d
 		}
 		{
@@ -514,7 +448,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 4.5d
 			y: 6.0d
 		}
 		{
@@ -536,7 +470,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 6.0d
 		}
 		{
@@ -558,8 +492,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 7.5d
+			x: 7.5d
+			y: 6.0d
 		}
 		{
 			id: "3396B8405203ED37"
@@ -580,8 +514,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 7.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			id: "74AD1792438F743C"
@@ -602,8 +536,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 7.5d
+			x: 10.5d
+			y: 6.0d
 		}
 		{
 			id: "7A6A7154072368DF"
@@ -624,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -646,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -668,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -690,7 +624,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 4.5d
 			y: 7.5d
 		}
 		{
@@ -712,7 +646,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 7.5d
 		}
 		{
@@ -734,8 +668,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 7.5d
+			y: 7.5d
 		}
 		{
 			id: "37A7B0742E9663E4"
@@ -756,8 +690,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 9.0d
+			x: 9.0d
+			y: 7.5d
 		}
 		{
 			id: "3378DFEFF348CB29"
@@ -778,8 +712,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 9.0d
+			x: 10.5d
+			y: 7.5d
 		}
 		{
 			id: "7532DBB20DECF0F8"
@@ -800,7 +734,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 0.0d
 			y: 9.0d
 		}
 		{
@@ -822,7 +756,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 1.5d
 			y: 9.0d
 		}
 		{
@@ -844,7 +778,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 3.0d
 			y: 9.0d
 		}
 		{
@@ -866,7 +800,7 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
+			x: 4.5d
 			y: 9.0d
 		}
 		{
@@ -888,7 +822,7 @@
 					type: "item"
 				}
 			]
-			x: 10.5d
+			x: 6.0d
 			y: 9.0d
 		}
 		{
@@ -910,8 +844,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 10.5d
+			x: 7.5d
+			y: 9.0d
 		}
 		{
 			id: "706A46D08D71A265"
@@ -932,8 +866,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 10.5d
+			x: 9.0d
+			y: 9.0d
 		}
 		{
 			id: "1D5AD9DEA83DE0F3"
@@ -954,8 +888,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 10.5d
+			x: 10.5d
+			y: 9.0d
 		}
 		{
 			id: "77684ECE23A2F966"
@@ -976,7 +910,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 0.0d
 			y: 10.5d
 		}
 		{
@@ -998,6 +932,72 @@
 					type: "item"
 				}
 			]
+			x: 1.5d
+			y: 10.5d
+		}
+		{
+			id: "5E1C4CBD57AF9B6D"
+			rewards: [
+				{
+					id: "12EB3E9174D58BF5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "551EBD0808E6BC76"
+					item: {
+						count: 1
+						id: "minecraft:torchflower"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "360F5E71CF53658E"
+			rewards: [
+				{
+					id: "53D66189A4E2A9D3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "58B148886DCCBAFE"
+					item: {
+						count: 1
+						id: "minecraft:pitcher_plant"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			id: "76F6D4E80D70BDC6"
+			rewards: [
+				{
+					id: "3D6B3000CE32B807"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "325A04F2A55C7A35"
+					item: {
+						count: 1
+						id: "minecraft:wither_rose"
+					}
+					type: "item"
+				}
+			]
 			x: 6.0d
 			y: 10.5d
 		}
@@ -1015,15 +1015,12 @@
 				"5A6FF9B32FADEFE5"
 				"592E94B3D1B8D767"
 				"5BF5FF32977FCF5A"
-				"5E1C4CBD57AF9B6D"
-				"76F6D4E80D70BDC6"
 				"3BBDE31B93D1D150"
 				"3F7EB0123CBC8E3A"
 				"7E9C0DC4A661FD37"
 				"52F516AD3080A861"
 				"72CE0C90F42072EE"
 				"71423B35E9F6FC32"
-				"360F5E71CF53658E"
 				"7F9BB63FC7B90374"
 				"7C8EDDC87B367ECF"
 				"388A952433C01A0F"
@@ -1048,6 +1045,9 @@
 				"1D5AD9DEA83DE0F3"
 				"77684ECE23A2F966"
 				"700AED14EF1B3C4D"
+				"5E1C4CBD57AF9B6D"
+				"360F5E71CF53658E"
+				"76F6D4E80D70BDC6"
 			]
 			hide_dependency_lines: true
 			icon: {

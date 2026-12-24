@@ -8,7 +8,7 @@
 		id: "copycats:copycat_block"
 	}
 	id: "5B2FC23CEB82B088"
-	order_index: 43
+	order_index: 45
 	quest_links: []
 	quests: [
 		{
@@ -540,50 +540,6 @@
 			y: 6.0d
 		}
 		{
-			id: "5266A0F68696F376"
-			rewards: [
-				{
-					id: "55D2944251EDE8A5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5709FF303393A943"
-					item: {
-						count: 1
-						id: "copycats:copycat_cogwheel"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 7.5d
-		}
-		{
-			id: "12CC6A356B28521B"
-			rewards: [
-				{
-					id: "1E31E13FED2218AD"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "7A35A5E31F1F8ABA"
-					item: {
-						count: 1
-						id: "copycats:copycat_large_cogwheel"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 7.5d
-		}
-		{
 			id: "3B5B8525931FD82F"
 			rewards: [
 				{
@@ -602,7 +558,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 0.0d
 			y: 7.5d
 		}
 		{
@@ -624,7 +580,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.5d
 			y: 7.5d
 		}
 		{
@@ -646,7 +602,7 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 3.0d
 			y: 7.5d
 		}
 		{
@@ -668,7 +624,7 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
+			x: 4.5d
 			y: 7.5d
 		}
 		{
@@ -686,6 +642,50 @@
 					item: {
 						count: 1
 						id: "copycats:copycat_catwalk"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "5266A0F68696F376"
+			rewards: [
+				{
+					id: "55D2944251EDE8A5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5709FF303393A943"
+					item: {
+						count: 1
+						id: "copycats:copycat_cogwheel"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "12CC6A356B28521B"
+			rewards: [
+				{
+					id: "1E31E13FED2218AD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "7A35A5E31F1F8ABA"
+					item: {
+						count: 1
+						id: "copycats:copycat_large_cogwheel"
 					}
 					type: "item"
 				}
@@ -719,13 +719,13 @@
 				"7690CCFC3C39190A"
 				"5EB63571C31747FB"
 				"53CCB2B06CD05E8E"
-				"5266A0F68696F376"
-				"12CC6A356B28521B"
 				"3B5B8525931FD82F"
 				"15EF1B954B792AC1"
 				"56311EB59D842B24"
 				"7A07776C4B02DC33"
 				"7FE27E8D1E9D5A41"
+				"5266A0F68696F376"
+				"12CC6A356B28521B"
 			]
 			hide_dependency_lines: true
 			icon: {

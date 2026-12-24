@@ -8,229 +8,9 @@
 		id: "create:large_cogwheel"
 	}
 	id: "331810916FB98378"
-	order_index: 36
+	order_index: 38
 	quest_links: []
 	quests: [
-		{
-			id: "5B25D3360BEC82EE"
-			rewards: [
-				{
-					id: "7AB7A2946126C2B5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1731E93523B03032"
-					item: {
-						count: 1
-						id: "create:shaft"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
-		{
-			id: "783C01803DA96A57"
-			rewards: [
-				{
-					id: "36B1B7A03547F509"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "125B98D07BE98F78"
-					item: {
-						count: 1
-						id: "create:cogwheel"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 3.0d
-		}
-		{
-			id: "3B4E776F64F1A2B5"
-			rewards: [
-				{
-					id: "594329AFA50FEA00"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "59B481D1836FD899"
-					item: {
-						count: 1
-						id: "create:large_cogwheel"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			id: "3E557E0DA1A1E188"
-			rewards: [
-				{
-					id: "1B6F73E7A304B501"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "5321EAD59A5AC759"
-					item: {
-						count: 1
-						id: "create:gearbox"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 3.0d
-		}
-		{
-			id: "16A9F5C2A2C85AD2"
-			rewards: [
-				{
-					id: "5A19144CC9EC0EEA"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3E99415E6584855F"
-					item: {
-						count: 1
-						id: "create:vertical_gearbox"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 3.0d
-		}
-		{
-			id: "38709C51D372B6D2"
-			rewards: [
-				{
-					id: "56F44DC4EC506CE3"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "168204D9951C3531"
-					item: {
-						count: 1
-						id: "create:clutch"
-					}
-					type: "item"
-				}
-			]
-			x: 7.5d
-			y: 3.0d
-		}
-		{
-			id: "76656DC412E3122F"
-			rewards: [
-				{
-					id: "52449859B9BC0EB1"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1ABFF338F38F1DDA"
-					item: {
-						count: 1
-						id: "create:gearshift"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.0d
-		}
-		{
-			id: "572B7BA9C6B0A963"
-			rewards: [
-				{
-					id: "134F34810F6F0CC4"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "72EE207D0A40A62E"
-					item: {
-						count: 1
-						id: "create:encased_chain_drive"
-					}
-					type: "item"
-				}
-			]
-			x: 10.5d
-			y: 3.0d
-		}
-		{
-			id: "3C9AC800EBB90B0D"
-			rewards: [
-				{
-					id: "37E641FF3425AA7D"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "50665FC8F798EF8A"
-					item: {
-						count: 1
-						id: "create:adjustable_chain_gearshift"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 4.5d
-		}
-		{
-			id: "340C10A7726FB403"
-			rewards: [
-				{
-					id: "199254D74EE85FFD"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1B828190EFB99AA4"
-					item: {
-						count: 1
-						id: "create:chain_conveyor"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 4.5d
-		}
 		{
 			id: "3D763BDFA7714F2D"
 			rewards: [
@@ -250,52 +30,118 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 4.5d
+			x: 0.0d
+			y: 3.0d
 		}
 		{
-			id: "79F162E3CBDC506D"
+			id: "5B25D3360BEC82EE"
 			rewards: [
 				{
-					id: "19146AC38E94CA1B"
+					id: "7AB7A2946126C2B5"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
 				{
-					id: "162162FA5A5B1C84"
+					id: "1731E93523B03032"
 					item: {
 						count: 1
-						id: "create:sequenced_gearshift"
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "783C01803DA96A57"
+			rewards: [
+				{
+					id: "36B1B7A03547F509"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "125B98D07BE98F78"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "3B4E776F64F1A2B5"
+			rewards: [
+				{
+					id: "594329AFA50FEA00"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "59B481D1836FD899"
+					item: {
+						count: 1
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
 			]
 			x: 4.5d
-			y: 4.5d
+			y: 3.0d
 		}
 		{
-			id: "5912944D20310633"
+			id: "38709C51D372B6D2"
 			rewards: [
 				{
-					id: "10C0E46058756A2C"
+					id: "56F44DC4EC506CE3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
 				{
-					id: "332A8D8DBCD6EA1F"
+					id: "168204D9951C3531"
 					item: {
 						count: 1
-						id: "create:rotation_speed_controller"
+						id: "create:clutch"
 					}
 					type: "item"
 				}
 			]
 			x: 6.0d
-			y: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "572B7BA9C6B0A963"
+			rewards: [
+				{
+					id: "134F34810F6F0CC4"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "72EE207D0A40A62E"
+					item: {
+						count: 1
+						id: "create:encased_chain_drive"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
 		}
 		{
 			id: "1D1740AED04B8849"
@@ -303,7 +149,7 @@
 				{
 					id: "317B967F18F08077"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -316,30 +162,8 @@
 					type: "item"
 				}
 			]
-			x: 7.5d
-			y: 4.5d
-		}
-		{
-			id: "586B195C92D0BA6E"
-			rewards: [
-				{
-					id: "5A21106173219F50"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3B20A559661EE969"
-					item: {
-						count: 1
-						id: "create:stressometer"
-					}
-					type: "item"
-				}
-			]
 			x: 9.0d
-			y: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "74BC3FED2C153071"
@@ -347,7 +171,7 @@
 				{
 					id: "56E027CBC1650DBD"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -361,7 +185,7 @@
 				}
 			]
 			x: 10.5d
-			y: 4.5d
+			y: 3.0d
 		}
 		{
 			id: "575A2BD3C40D7C08"
@@ -369,7 +193,7 @@
 				{
 					id: "320A544A62BEEDC3"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -383,29 +207,7 @@
 				}
 			]
 			x: 0.0d
-			y: 6.0d
-		}
-		{
-			id: "57C8C63C2ACB220E"
-			rewards: [
-				{
-					id: "10A94F459FF9D2DA"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "1A539163354DF811"
-					item: {
-						count: 1
-						id: "create:large_water_wheel"
-					}
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 6.0d
+			y: 4.5d
 		}
 		{
 			id: "517B192BA65DCE41"
@@ -413,7 +215,7 @@
 				{
 					id: "7DD798D69ACFDB59"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -426,30 +228,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 6.0d
-		}
-		{
-			id: "53AA538C1270687D"
-			rewards: [
-				{
-					id: "10A7C9EF8FEAE529"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "3BECC7E7A990F4C5"
-					item: {
-						count: 1
-						id: "create:steam_engine"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 6.0d
+			x: 1.5d
+			y: 4.5d
 		}
 		{
 			id: "5FF4D6585FC46A74"
@@ -457,7 +237,7 @@
 				{
 					id: "779BE552B62E481F"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -470,8 +250,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 6.0d
+			x: 3.0d
+			y: 4.5d
 		}
 		{
 			id: "72A3A08CDEAF85B9"
@@ -479,7 +259,7 @@
 				{
 					id: "3F46326F6C1C5390"
 					type: "xp"
-					xp: 10
+					xp: 25
 				}
 			]
 			tasks: [
@@ -488,6 +268,226 @@
 					item: {
 						count: 1
 						id: "create:goggles"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3E557E0DA1A1E188"
+			rewards: [
+				{
+					id: "1B6F73E7A304B501"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "5321EAD59A5AC759"
+					item: {
+						count: 1
+						id: "create:gearbox"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "16A9F5C2A2C85AD2"
+			rewards: [
+				{
+					id: "5A19144CC9EC0EEA"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3E99415E6584855F"
+					item: {
+						count: 1
+						id: "create:vertical_gearbox"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "76656DC412E3122F"
+			rewards: [
+				{
+					id: "52449859B9BC0EB1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1ABFF338F38F1DDA"
+					item: {
+						count: 1
+						id: "create:gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "3C9AC800EBB90B0D"
+			rewards: [
+				{
+					id: "37E641FF3425AA7D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "50665FC8F798EF8A"
+					item: {
+						count: 1
+						id: "create:adjustable_chain_gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "340C10A7726FB403"
+			rewards: [
+				{
+					id: "199254D74EE85FFD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1B828190EFB99AA4"
+					item: {
+						count: 1
+						id: "create:chain_conveyor"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "79F162E3CBDC506D"
+			rewards: [
+				{
+					id: "19146AC38E94CA1B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "162162FA5A5B1C84"
+					item: {
+						count: 1
+						id: "create:sequenced_gearshift"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "5912944D20310633"
+			rewards: [
+				{
+					id: "10C0E46058756A2C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "332A8D8DBCD6EA1F"
+					item: {
+						count: 1
+						id: "create:rotation_speed_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "586B195C92D0BA6E"
+			rewards: [
+				{
+					id: "5A21106173219F50"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3B20A559661EE969"
+					item: {
+						count: 1
+						id: "create:stressometer"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "57C8C63C2ACB220E"
+			rewards: [
+				{
+					id: "10A94F459FF9D2DA"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1A539163354DF811"
+					item: {
+						count: 1
+						id: "create:large_water_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "53AA538C1270687D"
+			rewards: [
+				{
+					id: "10A7C9EF8FEAE529"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3BECC7E7A990F4C5"
+					item: {
+						count: 1
+						id: "create:steam_engine"
 					}
 					type: "item"
 				}
@@ -501,7 +501,7 @@
 				{
 					id: "11BAF601C16B9400"
 					type: "xp"
-					xp: 10
+					xp: 60
 				}
 			]
 			tasks: [
@@ -519,28 +519,28 @@
 		}
 		{
 			dependencies: [
+				"3D763BDFA7714F2D"
 				"5B25D3360BEC82EE"
 				"783C01803DA96A57"
 				"3B4E776F64F1A2B5"
-				"3E557E0DA1A1E188"
-				"16A9F5C2A2C85AD2"
 				"38709C51D372B6D2"
-				"76656DC412E3122F"
 				"572B7BA9C6B0A963"
-				"3C9AC800EBB90B0D"
-				"340C10A7726FB403"
-				"3D763BDFA7714F2D"
-				"79F162E3CBDC506D"
-				"5912944D20310633"
 				"1D1740AED04B8849"
-				"586B195C92D0BA6E"
 				"74BC3FED2C153071"
 				"575A2BD3C40D7C08"
-				"57C8C63C2ACB220E"
 				"517B192BA65DCE41"
-				"53AA538C1270687D"
 				"5FF4D6585FC46A74"
 				"72A3A08CDEAF85B9"
+				"3E557E0DA1A1E188"
+				"16A9F5C2A2C85AD2"
+				"76656DC412E3122F"
+				"3C9AC800EBB90B0D"
+				"340C10A7726FB403"
+				"79F162E3CBDC506D"
+				"5912944D20310633"
+				"586B195C92D0BA6E"
+				"57C8C63C2ACB220E"
+				"53AA538C1270687D"
 				"3C152BC9A5D67B91"
 			]
 			hide_dependency_lines: true

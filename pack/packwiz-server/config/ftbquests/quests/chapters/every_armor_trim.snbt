@@ -8,7 +8,7 @@
 		id: "minecraft:silence_armor_trim_smithing_template"
 	}
 	id: "5A29CCDE3AA79367"
-	order_index: 70
+	order_index: 72
 	quest_links: []
 	quests: [
 		{
@@ -17,7 +17,7 @@
 				{
 					id: "52134240203812C6"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -39,7 +39,7 @@
 				{
 					id: "5FA844B564BEA53D"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -61,7 +61,7 @@
 				{
 					id: "7E550B7AE0344F8D"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -83,7 +83,7 @@
 				{
 					id: "13F7CF116D62276C"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -105,7 +105,7 @@
 				{
 					id: "393BC3A7A36AE571"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -127,7 +127,7 @@
 				{
 					id: "74DE6DE541530280"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -149,7 +149,7 @@
 				{
 					id: "18C58739D7004164"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -171,7 +171,7 @@
 				{
 					id: "3B59C966992AA948"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -193,7 +193,7 @@
 				{
 					id: "5103C53CC3E5326A"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -215,7 +215,7 @@
 				{
 					id: "74FD36CA5484588F"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -237,7 +237,7 @@
 				{
 					id: "3AB15DECCC783B94"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -259,7 +259,7 @@
 				{
 					id: "3CB0405BD2479EC5"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -281,7 +281,7 @@
 				{
 					id: "16EEB8175282114E"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -303,7 +303,7 @@
 				{
 					id: "70804F809969B326"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -325,7 +325,7 @@
 				{
 					id: "787777CBAFA904FC"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -347,7 +347,7 @@
 				{
 					id: "7A0002E080416A86"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -369,7 +369,7 @@
 				{
 					id: "52FB1CF84C651A59"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -391,7 +391,7 @@
 				{
 					id: "327C773E85268C18"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -413,7 +413,7 @@
 				{
 					id: "163B7E007E7E5C54"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [
@@ -435,7 +435,7 @@
 				{
 					id: "7D9F9E157A33CBEA"
 					type: "xp"
-					xp: 10
+					xp: 150
 				}
 			]
 			tasks: [

@@ -8,7 +8,7 @@ What ties the farming mods together. Everything here runs on the server; players
   * Duplicate ingredients (tomato, onion, dough, butter and so on) become one item, through One Enough Item.
   * Crops from Let's Do and Desi Delight get their seasons.
   * One reload runs a second after every server start, because One Enough Item doesn't apply its list on a start.
-* `quests/chapters.py`, `quests/more_collections.py` and `quests/milestones.py`: the text of the quest book. `quests/build_quests.py` turns it into FTB Quests files:
+* `quests/paths.py` (step-by-step chapters), `quests/food_collections.py`, `quests/more_collections.py` and `quests/milestones.py`: the text of the quest book. Every quest has a difficulty from 1 (easy) to 5 (legendary), which sets its XP. For collection items, `quests/difficulty.py` works it out and writes `quests/difficulty.tsv`; run it again after changing a collection. `quests/build_quests.py` turns it all into FTB Quests files:
   `python3 build_quests.py ../../server-config/ftbquests/quests`
 
 Run `build.py` again after updating Farmer's Delight or a Let's Do mod.
