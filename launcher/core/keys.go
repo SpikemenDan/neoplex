@@ -9,15 +9,24 @@ import (
 
 // Shortcuts that get in the way of playing. The pack's options.txt has better
 // ones, but only new installs get it, because that file belongs to the
-// player. Older installs get them from here.
-var keyFixes = []struct{ name, from, to string }{
+// player. Older installs get them from here, each one once, so new ones go at
+// the end.
+var keyFixes = []keyFix{
 	// The quest book's editor also listens during play. With Ctrl held to
 	// sprint, A and D then don't move the player.
-	{"key_key.ftbquests.gui_editor.select_all", "key.keyboard.a", "key.keyboard.unknown"},
-	{"key_key.ftbquests.gui_editor.select_none", "key.keyboard.d", "key.keyboard.unknown"},
+	{name: "key_key.ftbquests.gui_editor.select_all", from: "key.keyboard.a", to: "key.keyboard.unknown"},
+	{name: "key_key.ftbquests.gui_editor.select_none", from: "key.keyboard.d", to: "key.keyboard.unknown"},
 	// Voice chat uses V too.
-	{"key_key.wi_zoom.zoom", "key.keyboard.v", "key.keyboard.c"},
+	{name: "key_key.wi_zoom.zoom", from: "key.keyboard.v", to: "key.keyboard.c"},
+	// Recruit orders use R too, and this one reloads the shaders.
+	{name: "key_iris.keybind.reload", from: "key.keyboard.r", to: "key.keyboard.unknown"},
+	// The world map uses M too.
+	{name: "key_key.createmarketplace.open_market", from: "key.keyboard.m", to: "key.keyboard.semicolon", mod: "marketplace"},
 }
+
+// keyFix changes one shortcut. mod is part of the file name of a mod it has
+// to wait for, because the game forgets the keys of mods it doesn't have.
+type keyFix struct{ name, from, to, mod string }
 
 // Minecraft 1.21.1 ignores an options.txt that doesn't say which version
 // wrote it.
@@ -25,7 +34,7 @@ const optionsVersion = "version:3955"
 
 // betterKeys returns options.txt with those shortcuts changed, unless the
 // player picked other keys for them, and whether that changed anything.
-func betterKeys(options string) (string, bool) {
+func betterKeys(options string, fixes []keyFix) (string, bool) {
 	nl := "\n"
 	if strings.Contains(options, "\r\n") {
 		nl = "\r\n"
@@ -34,7 +43,7 @@ func betterKeys(options string) (string, bool) {
 	if !slices.ContainsFunc(lines, func(l string) bool { return strings.HasPrefix(l, "version:") }) {
 		lines, changed = slices.Insert(lines, 0, optionsVersion), true
 	}
-	for _, k := range keyFixes {
+	for _, k := range fixes {
 		i := slices.IndexFunc(lines, func(l string) bool { return strings.HasPrefix(l, k.name+":") })
 		if i < 0 {
 			at := len(lines)
@@ -51,11 +60,22 @@ func betterKeys(options string) (string, bool) {
 	return strings.Join(lines, nl), changed
 }
 
-// fixKeys does that once. It only counts as done when a later start finds
+// fixKeys does that once for each shortcut. It only counts as done when a later start finds
 // nothing to change, because a game that's still open writes its own copy of
 // the file when it closes. After that, the player's keys are left alone.
 func (a *App) fixKeys() {
+	done := a.Settings.KeysDone
 	if a.Settings.KeysFixed {
+		done = max(done, 3)
+	}
+	mods, _ := os.ReadDir(filepath.Join(a.GameDir(), "mods"))
+	ready := done
+	for ready < len(keyFixes) && (keyFixes[ready].mod == "" || slices.ContainsFunc(mods, func(m os.DirEntry) bool {
+		return strings.Contains(strings.ToLower(m.Name()), keyFixes[ready].mod)
+	})) {
+		ready++
+	}
+	if ready <= done {
 		return
 	}
 	p := filepath.Join(a.GameDir(), "options.txt")
@@ -66,7 +86,7 @@ func (a *App) fixKeys() {
 		}
 		return
 	}
-	text, changed := betterKeys(string(old))
+	text, changed := betterKeys(string(old), keyFixes[done:ready])
 	if changed {
 		if err := writeFileAtomic(p, []byte(text)); err != nil {
 			a.Log("keys: %v", err)
@@ -75,7 +95,7 @@ func (a *App) fixKeys() {
 		a.Log("keys: changed the shortcuts that get in the way of playing")
 		return
 	}
-	a.Settings.KeysFixed = true
+	a.Settings.KeysDone = ready
 	if err := a.SaveSettings(); err != nil {
 		a.Log("keys: %v", err)
 	}

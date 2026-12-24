@@ -28,7 +28,7 @@ func TestBetterKeys(t *testing.T) {
 		{"the player's own", own, own},
 		{"empty", "", head + good},
 	} {
-		got, changed := betterKeys(c.in)
+		got, changed := betterKeys(c.in, keyFixes[:3])
 		if got != c.want {
 			t.Errorf("%s:\n%q\nwant\n%q", c.name, got, c.want)
 		}
@@ -46,7 +46,7 @@ func TestFixKeysOnce(t *testing.T) {
 	read := func() string { b, _ := os.ReadFile(p); return string(b) }
 
 	a.fixKeys()
-	if _, err := os.Stat(p); err == nil || a.Settings.KeysFixed {
+	if _, err := os.Stat(p); err == nil || a.Settings.KeysDone != 0 {
 		t.Fatal("no options.txt yet, so there's nothing to do")
 	}
 	const defaults = "version:3955\nkey_key.ftbquests.gui_editor.select_all:key.keyboard.a:CONTROL\nkey_key.ftbquests.gui_editor.select_none:key.keyboard.d:CONTROL\nkey_key.wi_zoom.zoom:key.keyboard.v\n"
@@ -58,11 +58,11 @@ func TestFixKeysOnce(t *testing.T) {
 	}
 	write(defaults) // a game that was still open closes
 	a.fixKeys()
-	if read() != fixed || a.Settings.KeysFixed {
+	if read() != fixed || a.Settings.KeysDone != 0 {
 		t.Fatal("not fixed again")
 	}
 	a.fixKeys()
-	if !a.Settings.KeysFixed {
+	if a.Settings.KeysDone != 4 {
 		t.Fatal("never done")
 	}
 	write(defaults) // now it's the player's choice
@@ -70,4 +70,31 @@ func TestFixKeysOnce(t *testing.T) {
 	if read() != defaults {
 		t.Error("changed the player's keys")
 	}
+}
+
+// A player who has the first fixes gets only the later ones, and one for a mod
+// that isn't there yet waits for it.
+func TestLaterKeyFixes(t *testing.T) {
+	a := &App{DataDir: t.TempDir()}
+	a.Settings.GameDir, a.Settings.KeysFixed = t.TempDir(), true
+	p := filepath.Join(a.GameDir(), "options.txt")
+	const zoom, iris, market = "version:3955\nkey_key.wi_zoom.zoom:key.keyboard.v\n", "key_iris.keybind.reload:key.keyboard.", "key_key.createmarketplace.open_market:key.keyboard."
+	try := func(in, want string, done int) {
+		t.Helper()
+		os.WriteFile(p, []byte(in), 0o644)
+		a.fixKeys()
+		if b, _ := os.ReadFile(p); string(b) != want || a.Settings.KeysDone != done {
+			t.Errorf("%q\nbecame %q, %d done\nwant   %q, %d done", in, b, a.Settings.KeysDone, want, done)
+		}
+	}
+	try(zoom+iris+"r\n", zoom+iris+"unknown\n", 0)
+	try(zoom+iris+"p\n", zoom+iris+"p\n", 4)
+	try(zoom+iris+"r\n", zoom+iris+"r\n", 4) // done, so it's the player's
+
+	os.MkdirAll(filepath.Join(a.GameDir(), "mods"), 0o755)
+	os.WriteFile(filepath.Join(a.GameDir(), "mods", "create_marketplace-0.5.2.jar"), nil, 0o644)
+	try(zoom+iris+"r\n", zoom+iris+"r\n"+market+"semicolon\n", 4)
+	try(zoom+market+"m\n", zoom+market+"semicolon\n", 4)
+	try(zoom+market+"p\n", zoom+market+"p\n", 5)
+	try(zoom+market+"m\n", zoom+market+"m\n", 5)
 }
