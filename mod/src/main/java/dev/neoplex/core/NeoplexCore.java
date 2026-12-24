@@ -25,6 +25,8 @@ public final class NeoplexCore {
 
     public NeoplexCore(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, dev.neoplex.core.client.ClientConfig.SPEC);
+        modBus.addListener(dev.neoplex.core.net.Network::register);
         NeoForge.EVENT_BUS.register(Commands.class);
         CuriosCompat.register();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);

@@ -39,6 +39,14 @@ public final class BalanceSidebar {
     public static void tick(MinecraftServer server) {
         boolean on = Config.BALANCE_SIDEBAR.get();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (dev.neoplex.core.net.Network.hasDisplay(p)) { // their game draws the status display: no sidebar
+                if (LAST.containsKey(p.getUUID()) && !LAST.get(p.getUUID()).startsWith("display:"))
+                    p.connection.send(new ClientboundSetObjectivePacket(OBJECTIVE, ClientboundSetObjectivePacket.METHOD_REMOVE));
+                var st = display(p, PPData.get(server).player(p.getUUID()));
+                String k = "display:" + st;
+                if (!k.equals(LAST.get(p.getUUID()))) { LAST.put(p.getUUID(), k); dev.neoplex.core.net.Network.send(p, st); }
+                continue;
+            }
             if (!on) {
                 if (LAST.remove(p.getUUID()) != null) p.connection.send(new ClientboundSetObjectivePacket(OBJECTIVE, ClientboundSetObjectivePacket.METHOD_REMOVE));
                 continue;
@@ -61,6 +69,14 @@ public final class BalanceSidebar {
             if (!debt.isEmpty()) line(p, "d", 1, Component.literal(debt).withStyle(ChatFormatting.RED));
             else p.connection.send(new ClientboundResetScorePacket("d", OBJ));
         }
+    }
+
+    static dev.neoplex.core.net.StatusPayload display(ServerPlayer p, PlayerRecord r) {
+        boolean safe = dev.neoplex.core.rules.ZoneService.inSafeZone(p);
+        var claim = dev.neoplex.core.opac.Opac.api(p.getServer()).getServerClaimsManager().get(p.serverLevel().dimension().location(), p.blockPosition());
+        String place = claim == null ? "Rogue Lands" : dev.neoplex.core.land.LandNames.name(p.getServer(), claim);
+        return new dev.neoplex.core.net.StatusPayload(safe, place, Economies.fmt(Economies.get().bank(p.getUUID())),
+                r.debt > 0 ? Economies.fmt(r.debt) : "");
     }
 
     private static void line(ServerPlayer p, String owner, int order, Component text) {
