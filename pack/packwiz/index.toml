@@ -574,3 +574,11 @@ preserve = true
 file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
 hash = "3eba800592210d3413d1d7111dce41474938d73f9329e7410bb8196cf0cf8fae"
 metafile = true
+
+[[files]]
+file = "config/vinery-common.toml"
+hash = "6674f824fdba3ca1a972e811cca0321d674ea3b2e0d03475e77e53d570221f0f"
+
+[[files]]
+file = "mods/neoplex-names-1.0.0.jar"
+hash = "69c993e5b465e7c3c65b9083207a9dd1c947d6ed75434cd91c47d543abaebd16"

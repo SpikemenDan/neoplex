@@ -48,7 +48,13 @@ it+=f'\n[[files]]\nfile = "options.txt"\nhash = {q(hashlib.sha256(opts.encode())
 for f,c in {'config/sta-visuals-prompt-seen':'','config/vista-client.toml':'[general]\n\tiris_warn_screen_off = true\n\tveil_warn_screen_off = true\n'}.items():
     os.makedirs(os.path.dirname(f'{OUT}/{f}'),exist_ok=True); open(f'{OUT}/{f}','w').write(c)
     it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(c.encode()).hexdigest())}\npreserve = true\n'
+# Files players need in step with the server: wine settings (tooltips) and the names jar. Replaced on every update.
+import subprocess
+shutil.copy('/home/user/neoplex/pack/server-config/vinery-common.toml',OUT+'/config/vinery-common.toml')
+subprocess.run(['python3','-I','/home/user/neoplex/pack/names/build.py',OUT+'/mods/neoplex-names-1.0.0.jar'],check=True)
+for f in ('config/vinery-common.toml','mods/neoplex-names-1.0.0.jar'):
+    it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(open(f"{OUT}/{f}","rb").read()).hexdigest())}\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()
-open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.25"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
+open(OUT+'/pack.toml','w').write(f'name = "Neoplex"\nauthor = "SpikemenDan"\nversion = "0.1.27"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {q(ih)}\n\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
 print(len(idx),'mod files')
