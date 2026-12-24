@@ -195,8 +195,11 @@ func (l *Look) MainButton(c *widget.Clickable, label string, quiet bool) layout.
 		b := material.ButtonLayout(l.Theme, c)
 		b.CornerRadius = 0
 		size := unit.Sp(46)
-		if len(label) > 6 {
+		switch n := len(label); {
+		case n > 7:
 			size = 23
+		case n > 6: // "Install"
+			size = 40
 		}
 		if quiet {
 			b.Background, size = Line, min(size, 30)

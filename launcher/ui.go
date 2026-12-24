@@ -102,11 +102,11 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 func (u *ui) handle(gtx layout.Context, v view) {
 	busy := v.phase == working || v.picking
 	if u.renew.Clicked(gtx) && !busy {
-		u.l.start(renew)
+		u.l.do(renew)
 		return
 	}
 	if u.play.Clicked(gtx) && !busy {
-		u.l.play()
+		u.l.do(play)
 		return
 	}
 	if u.openMC.Clicked(gtx) && !busy {
@@ -190,7 +190,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	case idle:
 		switch {
 		case v.installed == "":
-			s.title, s.label = "Up to 500 MB. Your own mods aren't touched.", "Install and play"
+			s.label, s.click = "Install", &u.renew
 		case v.latest != "" && v.latest != v.installed:
 			s.title, s.label = "Version "+v.latest+" is out", "Update"
 			s.body = "You have " + v.installed + "."
@@ -208,8 +208,8 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	case failed:
 		s.title, s.wide = v.err.Msg, true
 		if v.err.Err != nil {
-			s.tone, s.label = look.Red, "Try again"
-			if v.installed != "" && v.latest != "" && v.latest != v.installed {
+			s.tone, s.label = look.Red, "Retry"
+			if v.installed == "" || v.latest != "" && v.latest != v.installed {
 				s.click = &u.renew
 			}
 			s.body = look.Short(v.err.Err.Error())
@@ -227,7 +227,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 			s.title, s.tone = "Minecraft folder not found", look.Ink
 			s.body = "Open the Minecraft Launcher once and sign in. If your Minecraft folder is somewhere else, choose it."
 		}
-		s.click, s.label = &u.mcDir, "Choose Minecraft folder"
+		s.click, s.label = &u.mcDir, "Choose"
 		s.second, s.secondLabel = &u.openMC, "Open Minecraft Launcher"
 		if !core.LauncherInstalled() {
 			s.secondLabel = "Get Minecraft Launcher"
@@ -243,7 +243,7 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	var kids []layout.FlexChild
 	if !s.wide {
 		kids = append(kids,
-			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx, v) }), look.Gap(10),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx) }), look.Gap(10),
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.memory(gtx, v) }))
 		if s.title != "" {
 			kids = append(kids, look.Gap(12), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
@@ -262,21 +262,14 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	case s.second != nil:
 		kids = append(kids, look.Gap(8), layout.Rigid(u.Button(s.second, s.secondLabel, look.Line, look.Ink, 12, 8, 14)))
 	case v.phase == failed && v.err.Err == nil: // often about the folder, so it can be changed here
-		kids = append(kids, look.Gap(10), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx, v) }))
+		kids = append(kids, look.Gap(10), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx) }))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
 
 // folder is where Neoplex is, or will be.
-func (u *ui) folder(gtx layout.Context, v view) layout.Dimensions {
-	path := u.Path(&u.gameDir, u.l.core.GameDir(), "Change the Neoplex folder")
-	if v.installed != "" {
-		return path(gtx)
-	}
-	return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
-		layout.Rigid(u.Text(14, look.Muted, "Install in")),
-		layout.Rigid(layout.Spacer{Width: 8}.Layout),
-		layout.Rigid(path))
+func (u *ui) folder(gtx layout.Context) layout.Dimensions {
+	return u.Path(&u.gameDir, u.l.core.GameDir(), "Change the Neoplex folder")(gtx)
 }
 
 func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
