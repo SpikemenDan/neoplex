@@ -73,7 +73,7 @@ After the first time, a desktop also has it in the app menu. The terminal versio
 
 **Stop** saves the world first. **Console** shows what the server says and takes commands. **Start with the PC** opens the app and starts the server when you sign in to Windows or a Mac. Closing the window while the server is on asks first, and the PC doesn't go to sleep while it's on.
 
-On Linux, **Start with the PC** starts the server before anyone signs in, and the server keeps running when you close the window or the terminal. Opening the app again shows the same server. If Linux asks for permission first, run `sudo loginctl enable-linger $USER` once. It's a normal systemd service of your account: `systemctl --user status neoplex-server`.
+On Linux, **Start with the PC** starts the server before anyone signs in, and the server keeps running when you close the window or the terminal. Opening the app again shows the same server. If Linux asks for permission first, run `sudo loginctl enable-linger $USER` once. It's a normal systemd service of your account: `systemctl --user status neoplex-server`. Turn off automatic suspend in the PC's power settings, because Linux may not let the app keep the PC awake while nobody is signed in. Use a normal account, not root.
 
 Players still need a way in, such as playit.gg; the app doesn't open ports or change the router.
 

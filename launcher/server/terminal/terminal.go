@@ -129,7 +129,7 @@ func service(s *core.Server, version string, args []string) error {
 			s.Hold(false)
 			return err
 		}
-		s.Hold(false)
+		s.Leave()
 		return nil
 	}
 	go func() { <-ctx.Done(); s.Stop() }()
@@ -167,6 +167,9 @@ func (t *term) run(version string, args []string) error {
 		return &core.UserError{Msg: "Neoplex Server is already open in another window or terminal."}
 	}
 	first := t.InstalledVersion() == ""
+	if first && os.Geteuid() == 0 {
+		fmt.Println("Careful: you're root, so the server and its mods could change anything on this PC. A normal account is safer: press Ctrl+C, sign in to one and start again.")
+	}
 	ready, err := t.prepare(version, args, first)
 	if err != nil || !ready {
 		return err

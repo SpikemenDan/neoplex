@@ -338,3 +338,20 @@ func hashTree(t *testing.T, root string, tops ...string) map[string]string {
 	}
 	return m
 }
+
+func TestHold(t *testing.T) {
+	p := &Process{}
+	p.Hold(true)
+	if p.Status().Phase != Starting {
+		t.Fatal("not held")
+	}
+	p.Leave()
+	if st := p.Status(); st.Phase != Stopped || st.Crashed {
+		t.Errorf("stopped by the host: %+v", st)
+	}
+	p.Hold(true)
+	p.Hold(false)
+	if !p.Status().Crashed {
+		t.Error("a failed start has to show")
+	}
+}

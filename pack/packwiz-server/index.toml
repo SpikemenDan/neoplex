@@ -366,7 +366,7 @@ hash = "04cb1fb47c20fe95d2df774910581e9a086ef085fec5ec951cb473794b79ea98"
 
 [[files]]
 file = "config/recruits-server.toml"
-hash = "f41f4d44fd63b766ffe9fa117156ae7feb17978fbecd280c635df0e10a65388c"
+hash = "279247287342b247e3e275b00222fc386ac27528fae1880340c34632ebeb2693"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"

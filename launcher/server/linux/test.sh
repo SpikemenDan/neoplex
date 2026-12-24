@@ -32,6 +32,8 @@ pkill -INT -f "^$app\$" || true
 sleep 3
 systemctl --user is-active neoplex-server || fail "closing the terminal stopped the server"
 
+systemd-inhibit --list --no-pager || true # for information
+
 echo "== opening it again shows the same server"
 (sleep 3; echo "say hello"; sleep 4) | timeout -s INT 6 "$app" > out/again.txt 2>&1 || true
 grep -q "already running" out/again.txt || fail "didn't follow the server"

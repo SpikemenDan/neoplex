@@ -94,6 +94,16 @@ func (p *Process) Hold(on bool) {
 	p.notify()
 }
 
+// Leave ends a Hold because the host asked for it, so nothing went wrong.
+func (p *Process) Leave() {
+	p.mu.Lock()
+	if p.held {
+		p.status, p.held = ServerStatus{Since: time.Now()}, false
+	}
+	p.mu.Unlock()
+	p.notify()
+}
+
 // Since returns the lines after the first n, and how many there are by now.
 func (p *Process) Since(n int) ([]string, int) {
 	p.mu.Lock()
