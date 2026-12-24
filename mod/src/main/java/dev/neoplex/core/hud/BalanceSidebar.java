@@ -71,6 +71,12 @@ public final class BalanceSidebar {
         }
     }
 
+    /** The land's name where the player stands, or "Rogue Lands" for unclaimed land. */
+    public static String place(ServerPlayer p) {
+        var claim = dev.neoplex.core.opac.Opac.api(p.getServer()).getServerClaimsManager().get(p.serverLevel().dimension().location(), p.blockPosition());
+        return claim == null ? "Rogue Lands" : dev.neoplex.core.land.LandNames.name(p.getServer(), claim);
+    }
+
     static dev.neoplex.core.net.StatusPayload display(ServerPlayer p, PlayerRecord r) {
         boolean safe = dev.neoplex.core.rules.ZoneService.inSafeZone(p);
         var claim = dev.neoplex.core.opac.Opac.api(p.getServer()).getServerClaimsManager().get(p.serverLevel().dimension().location(), p.blockPosition());

@@ -3,5 +3,14 @@ package dev.neoplex.core.net;
 /** The last status the server sent this game (null when none: another server, or the rules are off). */
 public final class ClientStatus {
     public static volatile StatusPayload current;
+    /** The last Neoplex menu the server sent, and a counter that goes up with each one. */
+    public static volatile MenuPayload menu;
+    public static volatile int menuVersion;
+
+    static void menu(MenuPayload m) {
+        menu = m;
+        menuVersion++;
+    }
+
     private ClientStatus() {}
 }

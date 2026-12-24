@@ -37,6 +37,8 @@ public final class StatusDisplay {
     static final int CORAL = 0xFFFF8559, RED = 0xFFFF6B5E, GREEN = 0xFF7ED69B, WHITE = 0xFFFFFFFF, GREY = 0xFFD0D0D0;
     static final KeyMapping CYCLE = new KeyMapping("Neoplex status display (full, compact, hidden)",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "Neoplex");
+    static final KeyMapping MENU = new KeyMapping("Neoplex menu",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, "Neoplex");
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class ModEvents {
@@ -47,13 +49,20 @@ public final class StatusDisplay {
         }
 
         @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) { e.register(CYCLE); }
+        public static void keys(RegisterKeyMappingsEvent e) { e.register(CYCLE); e.register(MENU); }
     }
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
     public static final class GameEvents {
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post e) {
+            while (MENU.consumeClick()) {
+                var mc = Minecraft.getInstance();
+                if (mc.screen != null || mc.player == null) continue;
+                if (ClientStatus.current == null)
+                    mc.player.displayClientMessage(Component.literal("The Neoplex menu works where the Neoplex rules are on."), true);
+                else NeoplexScreen.open();
+            }
             while (CYCLE.consumeClick()) {
                 ClientConfig.Mode m = ClientConfig.MODE.get();
                 ClientConfig.Mode next = ClientConfig.Mode.values()[(m.ordinal() + 1) % ClientConfig.Mode.values().length];
@@ -88,11 +97,7 @@ public final class StatusDisplay {
     private static ItemStack coin;
 
     static ItemStack coin() {
-        if (coin == null) {
-            var id = ResourceLocation.fromNamespaceAndPath("numismatics", "sun");
-            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).orElse(Items.GOLD_NUGGET);
-            coin = new ItemStack(item);
-        }
+        if (coin == null) coin = new ItemStack(Items.GOLD_NUGGET); // Numismatics' coins look like grey gears at this size
         return coin;
     }
 
