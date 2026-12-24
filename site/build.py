@@ -18,9 +18,12 @@ from pathlib import Path
 DOWNLOADS = {
     "WINDOWS": ("Windows", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe"),
     "MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip"),
+    "SERVER_LINUX": ("Linux", ""),
+    "SERVER_WINDOWS": ("Windows", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server.exe"),
+    "SERVER_MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Mac.zip"),
 }
 
-TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods"])]
+TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods", "host"])]
 
 HERE = Path(__file__).parent
 ap = argparse.ArgumentParser()
@@ -54,7 +57,7 @@ for kind, mods in groups.items():
     items = "".join(f'<li>{l}{" <em>optional</em>" if o else ""}{f"<span>{esc(d)}</span>" if d else ""}</li>' for _, l, d, o in mods)
     out.append(f"<details open><summary><h2>{esc(kind)}</h2><span>{len(mods)}</span></summary><ul>{items}</ul></details>")
 
-buttons = {k: f'<a class="btn" href="{esc(url)}">Download for {os}</a>' if url else f'<p class="soon">{os} Is Coming Soon</p>'
+buttons = {k: f'<a class="btn" href="{esc(url)}">{"" if k.startswith("SERVER") else "Download for "}{os}</a>' if url else f'<p class="soon">{os} Is Coming Soon</p>'
            for k, (os, url) in DOWNLOADS.items()}
 count = sum(map(len, groups.values())) + len(libs)
 

@@ -110,6 +110,11 @@ footer{background:var(--hot);padding:36px max(4vw,16px,(100vw - 1240px)/2)}foote
 .who dt{font-size:15px}.who dd,.say dd{display:block;font-size:13px;line-height:1.5;color:var(--soft);margin-top:3px}.say code{color:var(--link);font-size:18px}
 .vs{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.vs th,.vs td{font-weight:400;text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-bottom:1px solid var(--line)}.vs thead th{font-size:clamp(20px,2.1vw,27px);border-bottom:4px solid var(--hot)}.vs thead td{border-bottom:2px solid var(--ink)}.vs thead th+th{border-color:var(--ink)}.vs tbody th{color:var(--soft);width:24%}.vs td{width:38%}
 .need{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin:34px 0 0}.need dt{font-size:18px;color:var(--link);margin-bottom:6px}.need dd{font-size:14px;line-height:1.55}
+/* The host's app: words and buttons beside a picture of its window */
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center;border-top:8px solid var(--hot);border-radius:10px;background:var(--tint);padding:clamp(20px,3.4vw,48px);margin-bottom:clamp(36px,4vw,56px)}
+.app h2{margin-bottom:14px}.app p{font-size:15px;line-height:1.65}.app>img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 14px 40px #231b182e}
+.app h3{font-size:17px;margin:26px 0 12px}.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gets .btn{margin:0;padding:18px 10px;text-align:center;font-size:17px}
+.fold>.steps{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0 clamp(32px,6vw,88px);margin:0}.fold>.steps li:nth-last-child(2){border:0}.fold>.steps li{padding:16px 0 16px 58px}.fold>.steps li::before{content:counter(n);top:16px;width:40px;height:40px;background:var(--mid)}
 .mods ul{columns:3;column-gap:48px;padding-bottom:26px}.mods li{break-inside:avoid}
 
 @media(max-width:860px){
@@ -133,6 +138,7 @@ footer{background:var(--hot);padding:36px max(4vw,16px,(100vw - 1240px)/2)}foote
   .intro{font-size:14px}.top{gap:4px 8px}.top h2{font-size:22px}.ver{font-size:14px}
   .acc>details>summary{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:16px 0}.acc summary h2{font-size:19px}.acc summary span{grid-row:2;text-align:left;font-size:12px}.acc summary::after{grid-area:1/2/3/3}
   .fold{padding-bottom:26px}.fold p,.fold ul{font-size:14px}.pair{gap:18px}.pair .pic{aspect-ratio:2/1}
+  .app{grid-template-columns:1fr;gap:22px}.app p{font-size:14px}.gets .btn{font-size:15px}.fold>.steps li:nth-last-child(2){border-bottom:1px solid var(--mid)}
   .mods ul{columns:1}.need{gap:18px}
   .vs,.vs tbody{display:block}.vs thead{display:none}.vs tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}.vs tbody th{grid-column:1/-1;width:auto;font-size:16px;color:var(--ink)}.vs th,.vs td{width:auto;padding:0;border:0;font-size:13px}.vs td::before{content:attr(data-for);display:block;color:var(--link);font-size:12px}
 }
