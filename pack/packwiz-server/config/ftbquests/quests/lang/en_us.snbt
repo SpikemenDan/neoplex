@@ -314,10 +314,6 @@
 		"Pick a ride and keep going."
 	]
 	"quest.1F77DE3457A7F466.title": "By Land, Sea and Air"
-	"quest.3016F272D762F46A.quest_desc": [
-		"Helps heavy ships fly steady."
-	]
-	"quest.3016F272D762F46A.title": "Flight Computer"
 	"quest.302BC55903302C19.title": "Piglin x25"
 	"quest.3079302C5D4EB30A.quest_desc": [
 		"The game counts in centimeters: 100 for each block."
@@ -464,7 +460,7 @@
 	]
 	"quest.3C0662C489A383D0.title": "Ferment"
 	"quest.3C1A26D919B94879.quest_desc": [
-		"Aeroworks controls and Create Flight Control computers. Having one in your inventory counts. The trophy is yours when the set is done."
+		"Every Aeroworks control for your cockpit. Having one in your inventory counts. The trophy is yours when the set is done."
 	]
 	"quest.3C1A26D919B94879.title": "Every Cockpit Control"
 	"quest.3CE490C23FAA6AF7.title": "Trade 500 Times with Villagers"
