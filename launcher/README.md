@@ -102,7 +102,7 @@ Every start updates the server first: NeoForge, the mods from their original sit
 
 - Every file needs a direct https link with a sha1, sha256 or sha512 hash.
 - `preserve = true` files are only written if they're missing.
-- Optional mods show as checkboxes, off by default. Files with the same option description share one checkbox, named by the text before the colon. Voxy is hidden on Macs, because it needs OpenGL 4.6 and macOS stops at 4.1.
+- Optional mods show as checkboxes in a row under Memory, off by default. Files with the same option description share one checkbox, named by the text before the colon. Voxy is hidden on Macs, because it needs OpenGL 4.6 and macOS stops at 4.1.
 
 ### Picture and Fonts
 
