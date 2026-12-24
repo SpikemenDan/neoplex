@@ -804,6 +804,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     const circ = () => (log.slice(t0).join(' ').match(/Coins in circulation ([\d,]+)/) || [0, '?'])[1];
     const c1 = circ();
     check('money still adds up after a government land purchase', c1 !== '?' && c1 === circBefore, `${circBefore} -> ${c1}`);
+    cmd('setblock 1401 -61 1401 minecraft:chest'); cmd('ppadmin counter intake farm 1401 -61 1401'); await sleep(600);
+    let s0 = log.length; cmd('execute as Bob run gov land sell'); await sleep(1200);
+    check('land holding government storage cannot be given up', log.slice(s0).some(l => /Remove it before giving the land up/.test(l)), log.slice(s0).join(' | '));
+    cmd('ppadmin counter intake farm 312 -61 301'); await sleep(600);
     cmd('execute as Bob run gov land sell'); await sleep(1200);
     t0 = log.length; cmd('ppadmin treasury'); await sleep(800);
     check('giving it up refunds half to the treasury', tr() === after + 64, `${after}->${tr()}`);

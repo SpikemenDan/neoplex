@@ -33,7 +33,9 @@ public final class GovLand {
 
     public static long price(MinecraftServer server, ServerLevel level, int cx, int cz) {
         return LandMath.price(Config.GOV_LAND_PRICE.get(), Config.GOV_LAND_PERCENT.get(), counted(server),
-                LandRules.hasUnopenedLoot(level, cx, cz), Config.LAND_LOOT_MULTIPLIER.get(), 0, Config.LAND_COMPOUND.get());
+                LandRules.hasUnopenedLoot(level, cx, cz), Config.LAND_LOOT_MULTIPLIER.get(),
+                LandRules.needsWarrant(level.dimension().location().toString()) ? Config.WARRANT_PRICE_PER_CHUNK.get() : 0, // it issues warrants, but pays the same extra
+                Config.LAND_COMPOUND.get());
     }
 
     /** Today's land spending limit, or -1 when there is none. */
@@ -79,6 +81,24 @@ public final class GovLand {
         return Component.literal("Bought.");
     }
 
+    /** Whether a government vault, counter, bank, dock or trade port sits in this chunk. */
+    static boolean holdsGovernmentStorage(MinecraftServer server, ServerLevel level, int cx, int cz) {
+        PPData d = PPData.get(server);
+        java.util.List<String> keys = new java.util.ArrayList<>(d.vaults);
+        for (PPData.Counter c : d.counters.values()) { keys.add(c.pos); keys.add(c.intake); keys.add(c.shelf); }
+        CompoundTag ship = d.extra.getCompound("shipping");
+        keys.addAll(ship.getCompound("docks").getAllKeys());
+        CompoundTag ports = ship.getCompound("ports");
+        for (String n : ports.getAllKeys()) keys.add(ports.getCompound(n).getString("pos"));
+        String dim = level.dimension().location() + "|";
+        for (String k : keys) {
+            if (k == null || !k.startsWith(dim)) continue;
+            var pos = Warehouse.pos(k);
+            if ((pos.getX() >> 4) == cx && (pos.getZ() >> 4) == cz) return true;
+        }
+        return false;
+    }
+
     public static Component sell(ServerPlayer official) {
         MinecraftServer server = official.getServer();
         ServerLevel level = official.serverLevel();
@@ -87,8 +107,12 @@ public final class GovLand {
         PPData d = PPData.get(server);
         String key = PPData.chunkKey(level.dimension().location().toString(), cx, cz);
         CompoundTag t = bought(d);
+        if (!t.contains(key) && !official.hasPermissions(2)) return Component.literal("Only an admin can give up land the government was given.");
+        if (holdsGovernmentStorage(server, level, cx, cz))
+            return Component.literal("A government vault, counter, bank, dock or trade port is in this chunk. Remove it before giving the land up.");
         long paid = t.contains(key) ? t.getLong(key) : 0; // land the admin set up for free refunds nothing
         Opac.api(server).getServerClaimsManager().unclaim(level.dimension().location(), cx, cz);
+        if (Opac.owner(level, official.blockPosition()) != null) return Component.literal("The chunk couldn't be given up.");
         t.remove(key); d.extra.put("govLand", t);
         long refund = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
         Treasury.refundToGovernment(server, refund);
