@@ -11,10 +11,10 @@ CHAPTERS = [
     # ---------------------------------------------------------------- Start Here
     ("Start Here", "Getting Started", "minecraft:grass_block", [
         ("Welcome to Neoplex", "check", 1, "Quests are optional. They show you what each mod does and give you a few useful items. They never pay Plex."),
-        ("Settler or Drifter", "check", 1, "You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day."),
-        ("Claim Your Land", "check", 1, "Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams."),
-        ("Visit the Bank", "check", 1, "Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance."),
-        ("Sell Something", "check", 1, "The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth."),
+        ("Settler or Drifter", "check", 1, "You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Claim Your Land", "check", 1, "Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Visit the Bank", "check", 1, "Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Sell Something", "check", 1, "The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
         ("Have Your Say", "check", 1, "Everyone can vote and run for office, Drifters too. Votes happen outside the game."),
         ("Your First Tools", "minecraft:stone_pickaxe", 1, "Mine some stone and make a pickaxe.", "minecraft:torch", 16),
         ("Carry More", "sophisticatedbackpacks:backpack", 1, "Craft a backpack. Wear it on your back so your hands stay free.", "minecraft:string", 8),
