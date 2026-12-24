@@ -1,0 +1,182 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "dinner_by_candlelight"
+	group: "1E6C6138406674A6"
+	icon: {
+		count: 1
+		id: "candlelight:wine_glass"
+	}
+	id: "1BFC6EF378EE6EE5"
+	order_index: 7
+	quest_links: []
+	quests: [
+		{
+			id: "77D0443DBE35247F"
+			rewards: [
+				{
+					id: "3FF9F42AE4F7E3D8"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "14BE88F2A4DFFB89"
+					count: 4
+					item: {
+						count: 1
+						id: "candlelight:napkin"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "522B80403951AC11"
+					count: 2L
+					item: {
+						count: 1
+						id: "candlelight:plate"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "12DBFEDB352CEDAC"
+			dependencies: [
+				"77D0443DBE35247F"
+			]
+			rewards: [
+				{
+					id: "34517F4085112219"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "18AD0DA387AE4BDD"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:candle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5960B1EE37482F8B"
+					item: {
+						count: 1
+						id: "candlelight:mozzarella"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "1775380230494EB7"
+			dependencies: [
+				"12DBFEDB352CEDAC"
+			]
+			rewards: [
+				{
+					id: "726B43C958B29C64"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "73EF04F028E701F0"
+					count: 4
+					item: {
+						count: 1
+						id: "candlelight:rose"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7D35D12BEFD9E3FB"
+					item: {
+						count: 1
+						id: "candlelight:beef_wellington"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "7872706A25B8F955"
+			dependencies: [
+				"1775380230494EB7"
+			]
+			rewards: [
+				{
+					id: "55BA16F4160AD5D7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "3301AFA6722013DA"
+					item: {
+						count: 1
+						id: "candlelight:jewelry_box"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1075496A57F06150"
+					item: {
+						count: 1
+						id: "candlelight:dress"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "52A6447BD42CA1E7"
+			dependencies: [
+				"7872706A25B8F955"
+			]
+			rewards: [
+				{
+					id: "1D83C683B6802F08"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7AAE30EF22764F29"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1644BF63F656C36B"
+					item: {
+						count: 1
+						id: "candlelight:note_paper_writeable"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+}

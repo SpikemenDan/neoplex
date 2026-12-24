@@ -1,0 +1,1177 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_cannon_and_shell"
+	group: "3BD2F24793FE076E"
+	icon: {
+		count: 1
+		id: "createbigcannons:cannon_mount"
+	}
+	id: "331FA06E1B4E113E"
+	order_index: 50
+	quest_links: []
+	quests: [
+		{
+			id: "5C3E6D7673001038"
+			rewards: [
+				{
+					id: "3336D0C125A18B10"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "308DA8736A8FD3AF"
+					item: {
+						count: 1
+						id: "createbigcannons:log_cannon_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "382ABDD35E945631"
+			rewards: [
+				{
+					id: "3EB9A2502E97D64B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "78427C6CD60EC8D4"
+					item: {
+						count: 1
+						id: "createbigcannons:log_cannon_end"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "1197C0D1ADB85901"
+			rewards: [
+				{
+					id: "3209BB43FC63A353"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7ED801002C47856F"
+					item: {
+						count: 1
+						id: "createbigcannons:wrought_iron_cannon_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "1CA4E180EC71369B"
+			rewards: [
+				{
+					id: "3BCC81B9C80A84E9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "300833A216D40F59"
+					item: {
+						count: 1
+						id: "createbigcannons:wrought_iron_cannon_end"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "537A84D1D876CDD7"
+			rewards: [
+				{
+					id: "3C953DCDB07C9D93"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "533B7A4976BA4AE4"
+					item: {
+						count: 1
+						id: "createbigcannons:wrought_iron_drop_mortar_end"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "54F2DEA791C52383"
+			rewards: [
+				{
+					id: "73C27658E11C8FA3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "12CC1DDDBE359C2F"
+					item: {
+						count: 1
+						id: "createbigcannons:cast_iron_cannon_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "348AA3F37AEA8369"
+			rewards: [
+				{
+					id: "54BDAF0F085B0000"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "788C2F67AA81C1CA"
+					item: {
+						count: 1
+						id: "createbigcannons:cast_iron_cannon_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "5E6F192A2CC4236B"
+			rewards: [
+				{
+					id: "767703C1AA13F5F4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7A14D60D678A317B"
+					item: {
+						count: 1
+						id: "createbigcannons:cast_iron_cannon_end"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "3CECFBE09ECDFA29"
+			rewards: [
+				{
+					id: "50ADD9141F65624F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "509CDD8CCB87DCC2"
+					item: {
+						count: 1
+						id: "createbigcannons:cast_iron_sliding_breech"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "7FA0A03BA30C8ED4"
+			rewards: [
+				{
+					id: "74A157E80F5E54A9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7FC4E49C6448F4AF"
+					item: {
+						count: 1
+						id: "createbigcannons:bronze_cannon_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "3526C07AA52E9E12"
+			rewards: [
+				{
+					id: "152326AEA7529D8A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7B623B018A32DC17"
+					item: {
+						count: 1
+						id: "createbigcannons:bronze_cannon_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "34A2DBDFE95A915A"
+			rewards: [
+				{
+					id: "10000FE219820FC1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "340B5883494CCA94"
+					item: {
+						count: 1
+						id: "createbigcannons:bronze_cannon_end"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "3A6D8F5506176F2F"
+			rewards: [
+				{
+					id: "1C0829FDFA1A223C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "19E84CAA14DEC18A"
+					item: {
+						count: 1
+						id: "createbigcannons:bronze_sliding_breech"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "7CD5A8242285B666"
+			rewards: [
+				{
+					id: "7C5EC7C49A7D16D0"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5A4708DF3C25F94B"
+					item: {
+						count: 1
+						id: "createbigcannons:steel_cannon_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "5616B2B6A4C1E4A7"
+			rewards: [
+				{
+					id: "1A183ADB41B63D24"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "321007390752CF86"
+					item: {
+						count: 1
+						id: "createbigcannons:steel_cannon_chamber"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "1C207737068E1CEE"
+			rewards: [
+				{
+					id: "1AA9DCEC51B3A788"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "10F382B1BF7C6384"
+					item: {
+						count: 1
+						id: "createbigcannons:steel_screw_breech"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "7DF5EE8EC33A265B"
+			rewards: [
+				{
+					id: "75FFB4BCA93B1A5E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "55A21600F21F06EE"
+					item: {
+						count: 1
+						id: "createbigcannons:cast_iron_autocannon_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "140AC06BC06EB1A9"
+			rewards: [
+				{
+					id: "1CA7E7D956E6F459"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "764F85C203054B50"
+					item: {
+						count: 1
+						id: "createbigcannons:cast_iron_autocannon_breech"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "7377E17EE63182A1"
+			rewards: [
+				{
+					id: "1D54126B7B3D921D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "593C80C93D544E7A"
+					item: {
+						count: 1
+						id: "createbigcannons:bronze_autocannon_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "1685A69E70A55540"
+			rewards: [
+				{
+					id: "16809733453F58AD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "51CC2E6A7928E006"
+					item: {
+						count: 1
+						id: "createbigcannons:bronze_autocannon_breech"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "5531B1CC7CFD257E"
+			rewards: [
+				{
+					id: "57FE7D9F55119D1D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "37618BEC98EDA251"
+					item: {
+						count: 1
+						id: "createbigcannons:steel_autocannon_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "17659E7D5F8DCB2C"
+			rewards: [
+				{
+					id: "38210FA34DFA6253"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "591388A4E4C397ED"
+					item: {
+						count: 1
+						id: "createbigcannons:steel_autocannon_breech"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "3FC9759A46795EC5"
+			rewards: [
+				{
+					id: "5E0EE647651FC755"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "568B157D47B14C6D"
+					item: {
+						count: 1
+						id: "createbigcannons:cannon_loader"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "75B564B93811D1E4"
+			rewards: [
+				{
+					id: "5D82F6BFDA70952C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "34B1F2D3367E2A4A"
+					item: {
+						count: 1
+						id: "createbigcannons:ram_head"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "545C479E7DABAF87"
+			rewards: [
+				{
+					id: "5C49C0C2344D8BF1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1D9036882C94DB80"
+					item: {
+						count: 1
+						id: "createbigcannons:worm_head"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "50FB1817617F92F9"
+			rewards: [
+				{
+					id: "3DDF5491AE65534D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "14DA82584813ACA1"
+					item: {
+						count: 1
+						id: "createbigcannons:cannon_mount"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "1EAC466146B1CB6F"
+			rewards: [
+				{
+					id: "52521BAD83E8303E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "51BF6BE0EE088FB0"
+					item: {
+						count: 1
+						id: "createbigcannons:cannon_mount_extension"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "5771A953C77B0DA1"
+			rewards: [
+				{
+					id: "78250A62DB62C395"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "38AA6E175AE58DF9"
+					item: {
+						count: 1
+						id: "createbigcannons:fixed_cannon_mount"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "5B28E399D186E7AD"
+			rewards: [
+				{
+					id: "5CD37B6C00D6DAD6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3A8F4E5E34BC5DDF"
+					item: {
+						count: 1
+						id: "createbigcannons:cannon_carriage"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "198643FD15728122"
+			rewards: [
+				{
+					id: "37F02EC33E9EB9AF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "754B9A5CFDBC17D2"
+					item: {
+						count: 1
+						id: "createbigcannons:cannon_drill"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "3792AD67F649DB02"
+			rewards: [
+				{
+					id: "17BCD0F4556895E6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1B90799E092B7AE2"
+					item: {
+						count: 1
+						id: "createbigcannons:cannon_builder"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "7586D8E70A4E5493"
+			rewards: [
+				{
+					id: "574182532F89D832"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1EE74E5FD9171F48"
+					item: {
+						count: 1
+						id: "createbigcannons:solid_shot"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "369AAB97F27BB176"
+			rewards: [
+				{
+					id: "5B39518E3DCDBD91"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3C1319BBF35255C6"
+					item: {
+						count: 1
+						id: "createbigcannons:he_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			id: "524D6EE7CBEDB48A"
+			rewards: [
+				{
+					id: "7F55ECBE22F7A81E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7DD5CB8D00E3CACE"
+					item: {
+						count: 1
+						id: "createbigcannons:shrapnel_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			id: "3F0FBC00AE25AF8A"
+			rewards: [
+				{
+					id: "311CB1E04634BD9A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72E273382D1ADB26"
+					item: {
+						count: 1
+						id: "createbigcannons:ap_shot"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			id: "57083E440443D9B0"
+			rewards: [
+				{
+					id: "344CF4F2E25C0739"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50BC3ACCA3BA03F8"
+					item: {
+						count: 1
+						id: "createbigcannons:ap_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			id: "39518FED12FC985C"
+			rewards: [
+				{
+					id: "5CBF7FAB567F714C"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "55CE6DD0A48E9EC0"
+					item: {
+						count: 1
+						id: "createbigcannons:fluid_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			id: "31E4A1DC69F906F5"
+			rewards: [
+				{
+					id: "10E042B9EA700639"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "514CE5A3BB706F20"
+					item: {
+						count: 1
+						id: "createbigcannons:smoke_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			id: "39309DFFD2BB78FF"
+			rewards: [
+				{
+					id: "3FA2A90B3E20AE42"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7971573EA22C70E9"
+					item: {
+						count: 1
+						id: "createbigcannons:bag_of_grapeshot"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			id: "5ED36FF12BF037A7"
+			rewards: [
+				{
+					id: "73B5CD6BD629CE59"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "15D3192460DF5C8E"
+					item: {
+						count: 1
+						id: "createbigcannons:mortar_stone"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			id: "3E0324E61FE78D7F"
+			rewards: [
+				{
+					id: "79DCB5996798D0EF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7F5C06CDDF855DDE"
+					item: {
+						count: 1
+						id: "createbigcannons:drop_mortar_shell"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			id: "1194AEAF564E3C3E"
+			rewards: [
+				{
+					id: "7B73E83EEC1E9973"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5CA280A4E9752DD3"
+					item: {
+						count: 1
+						id: "createbigcannons:powder_charge"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 10.5d
+		}
+		{
+			id: "7FA4304007114739"
+			rewards: [
+				{
+					id: "350AA6A512805D66"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5AA426848184547F"
+					item: {
+						count: 1
+						id: "createbigcannons:big_cartridge"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 10.5d
+		}
+		{
+			id: "5106BE0456718DDF"
+			rewards: [
+				{
+					id: "7913F25DF9FA15AC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72FCC7B294B55BF8"
+					item: {
+						count: 1
+						id: "createbigcannons:impact_fuze"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 10.5d
+		}
+		{
+			id: "32742E08DF4CB001"
+			rewards: [
+				{
+					id: "160A1FCCCAADA452"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "338F4DC50878B2EA"
+					item: {
+						count: 1
+						id: "createbigcannons:timed_fuze"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 10.5d
+		}
+		{
+			id: "1F20A5CF651B4D66"
+			rewards: [
+				{
+					id: "7D26BECB8D86BAC2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3719AC3165FF674D"
+					item: {
+						count: 1
+						id: "createbigcannons:proximity_fuze"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 10.5d
+		}
+		{
+			id: "3A622EE04908C658"
+			rewards: [
+				{
+					id: "57873FBEA6943549"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "594719507D07C598"
+					item: {
+						count: 1
+						id: "createbigcannons:delayed_impact_fuze"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 10.5d
+		}
+		{
+			id: "13631224C01A1427"
+			rewards: [
+				{
+					id: "7B7DC792229B4688"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FB01301A1099643"
+					item: {
+						count: 1
+						id: "createbigcannons:wired_fuze"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 10.5d
+		}
+		{
+			id: "786D1545F144CFDC"
+			rewards: [
+				{
+					id: "7202B22AA1C2F60E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "78597EA4A034DD0F"
+					item: {
+						count: 1
+						id: "createbigcannons:inertia_fuze"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"5C3E6D7673001038"
+				"382ABDD35E945631"
+				"1197C0D1ADB85901"
+				"1CA4E180EC71369B"
+				"537A84D1D876CDD7"
+				"54F2DEA791C52383"
+				"348AA3F37AEA8369"
+				"5E6F192A2CC4236B"
+				"3CECFBE09ECDFA29"
+				"7FA0A03BA30C8ED4"
+				"3526C07AA52E9E12"
+				"34A2DBDFE95A915A"
+				"3A6D8F5506176F2F"
+				"7CD5A8242285B666"
+				"5616B2B6A4C1E4A7"
+				"1C207737068E1CEE"
+				"7DF5EE8EC33A265B"
+				"140AC06BC06EB1A9"
+				"7377E17EE63182A1"
+				"1685A69E70A55540"
+				"5531B1CC7CFD257E"
+				"17659E7D5F8DCB2C"
+				"3FC9759A46795EC5"
+				"75B564B93811D1E4"
+				"545C479E7DABAF87"
+				"50FB1817617F92F9"
+				"1EAC466146B1CB6F"
+				"5771A953C77B0DA1"
+				"5B28E399D186E7AD"
+				"198643FD15728122"
+				"3792AD67F649DB02"
+				"7586D8E70A4E5493"
+				"369AAB97F27BB176"
+				"524D6EE7CBEDB48A"
+				"3F0FBC00AE25AF8A"
+				"57083E440443D9B0"
+				"39518FED12FC985C"
+				"31E4A1DC69F906F5"
+				"39309DFFD2BB78FF"
+				"5ED36FF12BF037A7"
+				"3E0324E61FE78D7F"
+				"1194AEAF564E3C3E"
+				"7FA4304007114739"
+				"5106BE0456718DDF"
+				"32742E08DF4CB001"
+				"1F20A5CF651B4D66"
+				"3A622EE04908C658"
+				"13631224C01A1427"
+				"786D1545F144CFDC"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:tnt"
+			}
+			id: "5955B44E1199C1F7"
+			rewards: [
+				{
+					id: "73B683F52A163A1E"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "33B46511A65DE3F8"
+					item: {
+						count: 1
+						id: "minecraft:tnt"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "78746FE7AEB5956A"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}
