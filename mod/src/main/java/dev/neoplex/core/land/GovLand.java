@@ -81,7 +81,7 @@ public final class GovLand {
         return Component.literal("Bought.");
     }
 
-    /** Whether a government vault, counter, bank, dock or trade port sits in this chunk. */
+    /** Whether a government vault, counter, bank, dock or trade port sits in this chunk or one next to it (big vaults cross borders). */
     static boolean holdsGovernmentStorage(MinecraftServer server, ServerLevel level, int cx, int cz) {
         PPData d = PPData.get(server);
         java.util.List<String> keys = new java.util.ArrayList<>(d.vaults);
@@ -94,7 +94,7 @@ public final class GovLand {
         for (String k : keys) {
             if (k == null || !k.startsWith(dim)) continue;
             var pos = Warehouse.pos(k);
-            if ((pos.getX() >> 4) == cx && (pos.getZ() >> 4) == cz) return true;
+            if (Math.abs((pos.getX() >> 4) - cx) <= 1 && Math.abs((pos.getZ() >> 4) - cz) <= 1) return true;
         }
         return false;
     }
@@ -109,7 +109,7 @@ public final class GovLand {
         CompoundTag t = bought(d);
         if (!t.contains(key) && !official.hasPermissions(2)) return Component.literal("Only an admin can give up land the government was given.");
         if (holdsGovernmentStorage(server, level, cx, cz))
-            return Component.literal("A government vault, counter, bank, dock or trade port is in this chunk. Remove it before giving the land up.");
+            return Component.literal("A government vault, counter, bank, dock or trade port is in this chunk or next to it. Remove it before giving the land up.");
         long paid = t.contains(key) ? t.getLong(key) : 0; // land the admin set up for free refunds nothing
         Opac.api(server).getServerClaimsManager().unclaim(level.dimension().location(), cx, cz);
         if (Opac.owner(level, official.blockPosition()) != null) return Component.literal("The chunk couldn't be given up.");
