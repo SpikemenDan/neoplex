@@ -1071,6 +1071,10 @@ hash = "9c640b6876daef7c98efc4a65b81fe408e260d3fbb850efacf526da3bce5cacf"
 metafile = true
 
 [[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/c/tags/item/hidden_from_recipe_viewers.json"
+hash = "c4b089a740577d33241a16e66e715eb8f3fa668293c8c137a5cc231c127eab0f"
+
+[[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/data/lootr/loot_table/reward/trophy.json"
 hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 
