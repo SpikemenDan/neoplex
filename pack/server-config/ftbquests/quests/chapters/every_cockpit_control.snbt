@@ -1,0 +1,809 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "every_cockpit_control"
+	group: "3BD2F24793FE076E"
+	icon: {
+		count: 1
+		id: "aeroworks:control_desk"
+	}
+	id: "5D8822757265C097"
+	order_index: 47
+	quest_links: []
+	quests: [
+		{
+			id: "30A57984A9E08488"
+			rewards: [
+				{
+					id: "33DB1E5458F6C3C5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "340C8656ED199CAF"
+					item: {
+						count: 1
+						id: "aeroworks:gyroscope"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "1A53439E4FEB6739"
+			rewards: [
+				{
+					id: "191823B5BA396C04"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1BDA71CF3C43ABDD"
+					item: {
+						count: 1
+						id: "aeroworks:joystick"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "1D4BBF26B18A50F1"
+			rewards: [
+				{
+					id: "78DCB894E04104EC"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3318B456D037D7C4"
+					item: {
+						count: 1
+						id: "aeroworks:mechanical_servo"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "10CB86148213F261"
+			rewards: [
+				{
+					id: "172C0D3B58641166"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "390A78558845A294"
+					item: {
+						count: 1
+						id: "aeroworks:stepper_servo"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "11A4B8E83035997F"
+			rewards: [
+				{
+					id: "389A11CABA29D7FF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "50F6F9D0EEB68FD3"
+					item: {
+						count: 1
+						id: "aeroworks:control_desk"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "1C998DF481CA3431"
+			rewards: [
+				{
+					id: "5F14C3A033DEB3D0"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "15D81C015989BD54"
+					item: {
+						count: 1
+						id: "aeroworks:control_stand"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "5FD6F08BE1C56362"
+			rewards: [
+				{
+					id: "1DAD29C1029E4B9E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7386AFACE05D3F02"
+					item: {
+						count: 1
+						id: "aeroworks:lever_module"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "3A4C68631C501530"
+			rewards: [
+				{
+					id: "10EE65191330CBA4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "316E92C29AE6C369"
+					item: {
+						count: 1
+						id: "aeroworks:button_panel_module"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "30D6B08C740AE032"
+			rewards: [
+				{
+					id: "775A302807A0C0E7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7F53FF99199604BE"
+					item: {
+						count: 1
+						id: "aeroworks:button_keypad_module"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "7585C33B0928E67F"
+			rewards: [
+				{
+					id: "532FAABA2A1C4DD6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "176E3137FCF8FD16"
+					item: {
+						count: 1
+						id: "aeroworks:joystick_module"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "14DCE16C93687613"
+			rewards: [
+				{
+					id: "5BC2E2F51714B7BB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "395CCE4F52DE8E44"
+					item: {
+						count: 1
+						id: "aeroworks:button_module"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "125985A92EC12FB2"
+			rewards: [
+				{
+					id: "7A57388ECEE22504"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FBEC42905AC3974"
+					item: {
+						count: 1
+						id: "aeroworks:wheel_module"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "1282B397A0C607AB"
+			rewards: [
+				{
+					id: "76441A00B6C004B1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5920F3A16D76D434"
+					item: {
+						count: 1
+						id: "aeroworks:throttle_quadrant_module"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "77FDF839A7DC9414"
+			rewards: [
+				{
+					id: "3E1F5B2D7E4183F8"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "769A36B6AFAEBCB4"
+					item: {
+						count: 1
+						id: "aeroworks:yoke_module"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "5E1001443E7C134F"
+			rewards: [
+				{
+					id: "384DC1B59DF237DE"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3AD407DB4FF7A3D4"
+					item: {
+						count: 1
+						id: "aeroworks:pedal_module"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "1DC84FC78C823E39"
+			rewards: [
+				{
+					id: "76EF54CD7C7BA74A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "336A68DAA57F0F36"
+					item: {
+						count: 1
+						id: "create_flight_control:attitude_hold"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "11FABAF7BF489FEE"
+			rewards: [
+				{
+					id: "149FEA2E4D469F9A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FA17258E471EDD3"
+					item: {
+						count: 1
+						id: "create_flight_control:mouse_flight_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "70E0348CAB97CB30"
+			rewards: [
+				{
+					id: "709E3459E5823B95"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "59047F1E90584FDF"
+					item: {
+						count: 1
+						id: "create_flight_control:altitude_hold"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "7EEE7366C0C59DE5"
+			rewards: [
+				{
+					id: "70C3D816BE98377B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "13DA281D7443DC3E"
+					item: {
+						count: 1
+						id: "create_flight_control:attitude_display"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "36B4761027DC6563"
+			rewards: [
+				{
+					id: "1D3681D7E0CA7979"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "35CDC966526AC085"
+					item: {
+						count: 1
+						id: "create_flight_control:hud_projector"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "7B8119C0C6E431CF"
+			rewards: [
+				{
+					id: "73AFDF89B5DA181E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F80EAC9ECB8B41D"
+					item: {
+						count: 1
+						id: "create_flight_control:forward_indicator"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "524E0183F4EE06E3"
+			rewards: [
+				{
+					id: "114D60CAEFC9BA71"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "570AFCBE018DDF69"
+					item: {
+						count: 1
+						id: "create_flight_control:velocity_coupler"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "51E2F4F8C3D9AFE2"
+			rewards: [
+				{
+					id: "3D64419561D1200B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "342EE36AD11B91C3"
+					item: {
+						count: 1
+						id: "create_flight_control:distance_coupler"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "347D58AAE1FCF5B8"
+			rewards: [
+				{
+					id: "7F0723377E208B77"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7BEDBCFBEBC48479"
+					item: {
+						count: 1
+						id: "create_flight_control:angular_velocity_coupler"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "58CA3D45C22D0D0C"
+			rewards: [
+				{
+					id: "50016B778412A8F9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3B0D6982F52919C0"
+					item: {
+						count: 1
+						id: "create_flight_control:control_unit"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "3CFAA322FF329769"
+			rewards: [
+				{
+					id: "5BBB113F806740F7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7286130A84EB8070"
+					item: {
+						count: 1
+						id: "create_flight_control:flight_control_computer"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "336E949B5CB9D689"
+			rewards: [
+				{
+					id: "15753B2F2A4AFDC2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "155E6FFA80A86D25"
+					item: {
+						count: 1
+						id: "create_flight_control:navigation_profile_builder"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "744254F163B6D810"
+			rewards: [
+				{
+					id: "726DF395C2A74DD3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "377A09D6F386ED62"
+					item: {
+						count: 1
+						id: "create_flight_control:navigation_terminal"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "7858AF8F1A591776"
+			rewards: [
+				{
+					id: "78051FCFF0AAED9E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "768104C21970489B"
+					item: {
+						count: 1
+						id: "create_flight_control:locator"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "193B6FE328F38A72"
+			rewards: [
+				{
+					id: "727A6C64701F17BF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "18B17FFD16620759"
+					item: {
+						count: 1
+						id: "create_flight_control:navigation_profile"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			id: "78363CD23EB7FB86"
+			rewards: [
+				{
+					id: "34068659E19C380D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "59380A48F8192661"
+					item: {
+						count: 1
+						id: "create_flight_control:aerodynamic_trail_creator"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 7.5d
+		}
+		{
+			id: "1D7B9D9AA02444C6"
+			rewards: [
+				{
+					id: "561DE08F1BD15F5B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "32B09EB148E7A8EF"
+					item: {
+						count: 1
+						id: "create_flight_control:arrester_hook"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 7.5d
+		}
+		{
+			id: "7E37AA1F48F57514"
+			rewards: [
+				{
+					id: "5AECB1302981ADDA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "591BBAE681C80505"
+					item: {
+						count: 1
+						id: "create_flight_control:arrester_wire"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"30A57984A9E08488"
+				"1A53439E4FEB6739"
+				"1D4BBF26B18A50F1"
+				"10CB86148213F261"
+				"11A4B8E83035997F"
+				"1C998DF481CA3431"
+				"5FD6F08BE1C56362"
+				"3A4C68631C501530"
+				"30D6B08C740AE032"
+				"7585C33B0928E67F"
+				"14DCE16C93687613"
+				"125985A92EC12FB2"
+				"1282B397A0C607AB"
+				"77FDF839A7DC9414"
+				"5E1001443E7C134F"
+				"1DC84FC78C823E39"
+				"11FABAF7BF489FEE"
+				"70E0348CAB97CB30"
+				"7EEE7366C0C59DE5"
+				"36B4761027DC6563"
+				"7B8119C0C6E431CF"
+				"524E0183F4EE06E3"
+				"51E2F4F8C3D9AFE2"
+				"347D58AAE1FCF5B8"
+				"58CA3D45C22D0D0C"
+				"3CFAA322FF329769"
+				"336E949B5CB9D689"
+				"744254F163B6D810"
+				"7858AF8F1A591776"
+				"193B6FE328F38A72"
+				"78363CD23EB7FB86"
+				"1D7B9D9AA02444C6"
+				"7E37AA1F48F57514"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:clock"
+			}
+			id: "3C1A26D919B94879"
+			rewards: [
+				{
+					id: "33C08AB0AD5B8F04"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5CDAB891C69D1AE4"
+					item: {
+						count: 1
+						id: "minecraft:clock"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "7D17C2DD329ECEBF"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

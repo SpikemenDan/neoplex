@@ -1,0 +1,740 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "create_deco_every_brick"
+	group: "3D7C4319E397A9A5"
+	icon: {
+		count: 1
+		id: "createdeco:dusk_bricks"
+	}
+	id: "5B07DFDAF687AD7C"
+	order_index: 55
+	quest_links: []
+	quests: [
+		{
+			id: "5129CDB1CE50DD36"
+			rewards: [
+				{
+					id: "1A0C89D004165679"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1D182E369B62DBED"
+					item: {
+						count: 1
+						id: "createdeco:pearl_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			id: "36316F40AACA8D27"
+			rewards: [
+				{
+					id: "72573C94824D2A5A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "78C8274336753E37"
+					item: {
+						count: 1
+						id: "createdeco:dean_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			id: "796D938DEF62AAC7"
+			rewards: [
+				{
+					id: "5D57F642B8D90374"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "31074C49AA996853"
+					item: {
+						count: 1
+						id: "createdeco:dusk_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			id: "3C819AC65F244004"
+			rewards: [
+				{
+					id: "3B83C0248B8B6333"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "780B830E8953907E"
+					item: {
+						count: 1
+						id: "createdeco:umber_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			id: "1C6DAD51F9DC6A99"
+			rewards: [
+				{
+					id: "55A06CC436A5F72D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7B60EC5E7E160EF8"
+					item: {
+						count: 1
+						id: "createdeco:scarlet_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			id: "5A3B8D949E53E33B"
+			rewards: [
+				{
+					id: "12F309B4A4B2E55A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "10E0EA658D5D4884"
+					item: {
+						count: 1
+						id: "createdeco:verdant_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			id: "38C7609741D4A1A8"
+			rewards: [
+				{
+					id: "32C5F1BA5D4D02E6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1C1CCE3DDD63F690"
+					item: {
+						count: 1
+						id: "createdeco:short_pearl_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "7A76D2BBFA77CA78"
+			rewards: [
+				{
+					id: "707D031B5E3423CF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5CE80DD9F9ABF35C"
+					item: {
+						count: 1
+						id: "createdeco:short_dean_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 3.0d
+		}
+		{
+			id: "5118862B09FFFC28"
+			rewards: [
+				{
+					id: "52B4D85B9F2FACA1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3102F4658DDAE756"
+					item: {
+						count: 1
+						id: "createdeco:short_dusk_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			id: "1F9D547F17F31D78"
+			rewards: [
+				{
+					id: "1DFFA2AE65219A44"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "793617CB88065CB9"
+					item: {
+						count: 1
+						id: "createdeco:short_umber_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			id: "38EC2CB639455775"
+			rewards: [
+				{
+					id: "14E391CC42B1A983"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5D813B623171C993"
+					item: {
+						count: 1
+						id: "createdeco:short_scarlet_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			id: "1723D9C6126B84E1"
+			rewards: [
+				{
+					id: "7C71DED0EB53728E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "12E4272434B6978E"
+					item: {
+						count: 1
+						id: "createdeco:short_verdant_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			id: "197C4E9A4D68897E"
+			rewards: [
+				{
+					id: "73AEA5F4EDC41C46"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7D46573E9D9F54FB"
+					item: {
+						count: 1
+						id: "createdeco:tiled_pearl_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "5C99855C857DAB3E"
+			rewards: [
+				{
+					id: "38FA29D06ED5F2B5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "326A5077FB0E0278"
+					item: {
+						count: 1
+						id: "createdeco:tiled_dean_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			id: "7E407E15301413BE"
+			rewards: [
+				{
+					id: "36ACC84D498D617B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "372922E8DF6A3F05"
+					item: {
+						count: 1
+						id: "createdeco:tiled_dusk_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			id: "3E284FAC0BF58A04"
+			rewards: [
+				{
+					id: "51655DC9860E2AB2"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5466EFEB30D5D7E1"
+					item: {
+						count: 1
+						id: "createdeco:tiled_umber_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			id: "74DC2351109806AB"
+			rewards: [
+				{
+					id: "3459C6C5E975CA0F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1DCA3FE2EED5CF3A"
+					item: {
+						count: 1
+						id: "createdeco:tiled_scarlet_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			id: "1F2F8934CD4A646E"
+			rewards: [
+				{
+					id: "1A7FAC2D73DB0959"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3F21AFC03CD552A5"
+					item: {
+						count: 1
+						id: "createdeco:tiled_verdant_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			id: "38B0A1AB16F06D0F"
+			rewards: [
+				{
+					id: "1A7FCA96FD7BE1AB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7A12C178285DE1E1"
+					item: {
+						count: 1
+						id: "createdeco:long_pearl_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			id: "188D6D7F3331CBD6"
+			rewards: [
+				{
+					id: "5E8CAD942EA63342"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "100ABBD6AE538B58"
+					item: {
+						count: 1
+						id: "createdeco:long_dean_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			id: "76BCE1BBC473C114"
+			rewards: [
+				{
+					id: "7BCD37D0FB24C1EF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72A06FF2D904F910"
+					item: {
+						count: 1
+						id: "createdeco:long_dusk_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			id: "7D06BA35F8C0F3B8"
+			rewards: [
+				{
+					id: "755D1068650BE43E"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "14490968B5CAFC03"
+					item: {
+						count: 1
+						id: "createdeco:long_umber_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			id: "78AB277EEBBC4C6D"
+			rewards: [
+				{
+					id: "1F1DEB6DC54AB629"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "131A300E1436F3DE"
+					item: {
+						count: 1
+						id: "createdeco:long_scarlet_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			id: "7FC25C704BF9AF5B"
+			rewards: [
+				{
+					id: "1F9AC08D0905109F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1BCA4C8D3B36196C"
+					item: {
+						count: 1
+						id: "createdeco:long_verdant_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 10.5d
+			y: 6.0d
+		}
+		{
+			id: "55F6F50D8EEA7D38"
+			rewards: [
+				{
+					id: "3EBA595FCA3E0BF6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "75708876D9B7670B"
+					item: {
+						count: 1
+						id: "createdeco:short_red_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			id: "1C65EFC7F9383166"
+			rewards: [
+				{
+					id: "11FECCB1EAC952AB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "1237A53E159E6D66"
+					item: {
+						count: 1
+						id: "createdeco:short_blue_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			id: "3361500C9D26A87F"
+			rewards: [
+				{
+					id: "5E467E45E320FB3A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3E718753FB12F4D0"
+					item: {
+						count: 1
+						id: "createdeco:tiled_red_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			id: "10A463E211DBBA0C"
+			rewards: [
+				{
+					id: "7CE7EBD4FF861FA5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "74FC4B24A7088CCB"
+					item: {
+						count: 1
+						id: "createdeco:tiled_blue_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			id: "542F50C948B560DA"
+			rewards: [
+				{
+					id: "509B0490978AE070"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "72CBE301BF89128F"
+					item: {
+						count: 1
+						id: "createdeco:long_red_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			id: "10342A5E702CA769"
+			rewards: [
+				{
+					id: "536581E8578850E6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "13E8C8B07D55DA97"
+					item: {
+						count: 1
+						id: "createdeco:long_blue_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5129CDB1CE50DD36"
+				"36316F40AACA8D27"
+				"796D938DEF62AAC7"
+				"3C819AC65F244004"
+				"1C6DAD51F9DC6A99"
+				"5A3B8D949E53E33B"
+				"38C7609741D4A1A8"
+				"7A76D2BBFA77CA78"
+				"5118862B09FFFC28"
+				"1F9D547F17F31D78"
+				"38EC2CB639455775"
+				"1723D9C6126B84E1"
+				"197C4E9A4D68897E"
+				"5C99855C857DAB3E"
+				"7E407E15301413BE"
+				"3E284FAC0BF58A04"
+				"74DC2351109806AB"
+				"1F2F8934CD4A646E"
+				"38B0A1AB16F06D0F"
+				"188D6D7F3331CBD6"
+				"76BCE1BBC473C114"
+				"7D06BA35F8C0F3B8"
+				"78AB277EEBBC4C6D"
+				"7FC25C704BF9AF5B"
+				"55F6F50D8EEA7D38"
+				"1C65EFC7F9383166"
+				"3361500C9D26A87F"
+				"10A463E211DBBA0C"
+				"542F50C948B560DA"
+				"10342A5E702CA769"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "createdeco:decal_warning"
+			}
+			id: "553CA1193E2EC740"
+			rewards: [
+				{
+					id: "700202FC24611C93"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5796252324E8E613"
+					item: {
+						count: 1
+						id: "createdeco:decal_warning"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "10C0F333089D25EF"
+					type: "checkmark"
+				}
+			]
+			x: 5.25d
+			y: 0.5d
+		}
+	]
+}

@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from chapters import CHAPTERS, COLLECTIONS, GROUPS
+from more_collections import MORE_COLLECTIONS
 
 COLUMNS = 8
 
@@ -106,23 +107,24 @@ def main(out):
         write(index, group, title, icon, made)
         index += 1
 
-    for title, icon, text, mod, items, trophy in COLLECTIONS:
-        made = []
-        items = items.split()
-        for n, item in enumerate(items):
-            key = f"{title}/{item}"
-            row, col = divmod(n, COLUMNS)
-            made.append({"id": uid(key), "rewards": [xp_reward(key, 10)],
-                         "tasks": [task(key, f"{mod}:{item}", 1)], "x": col * 1.5, "y": (row + 2) * 1.5})
-        key = f"{title}/trophy"
-        final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
-                 "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1)],
-                 "shape": "gear", "size": 2.0, "tasks": [task(key, "check", 1)],
-                 "x": (COLUMNS - 1) * 0.75, "y": 0.5}
-        lang[f"quest.{final['id']}.title"] = title
-        lang[f"quest.{final['id']}.quest_desc"] = [text + " Having one in your inventory counts. The trophy is yours when the set is done."]
-        write(index, "Collections", title, icon, made + [final])
-        index += 1
+    for group, sets in [("Food Collections", COLLECTIONS), *MORE_COLLECTIONS]:
+        for title, icon, text, mod, items, trophy in sets:
+            made = []
+            items = items.split()
+            for n, item in enumerate(items):
+                key = f"{title}/{item}"
+                row, col = divmod(n, COLUMNS)
+                made.append({"id": uid(key), "rewards": [xp_reward(key, 10)],
+                             "tasks": [task(key, item if ":" in item else f"{mod}:{item}", 1)], "x": col * 1.5, "y": (row + 2) * 1.5})
+            key = f"{title}/trophy"
+            final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
+                     "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1)],
+                     "shape": "gear", "size": 2.0, "tasks": [task(key, "check", 1)],
+                     "x": (COLUMNS - 1) * 0.75, "y": 0.5}
+            lang[f"quest.{final['id']}.title"] = title
+            lang[f"quest.{final['id']}.quest_desc"] = [text + " Having one in your inventory counts. The trophy is yours when the set is done."]
+            write(index, group, title, icon, made + [final])
+            index += 1
 
     (out / "chapter_groups.snbt").write_text(snbt({"chapter_groups": [{"id": i} for i in group_ids.values()]}) + "\n")
     (out / "data.snbt").write_text(snbt({

@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "every_candlelight_dish"
-	group: "5A03679255F0C2CA"
+	group: "3AAC59BB2C2944A8"
 	icon: {
 		count: 1
 		id: "candlelight:lasagne"
