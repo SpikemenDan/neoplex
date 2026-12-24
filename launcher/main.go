@@ -174,7 +174,7 @@ type job int
 
 const (
 	play   job = iota // opens the Minecraft Launcher at the end
-	renew             // only updates; the button then says Play
+	renew             // only installs or updates; the button then says Play
 	repair            // checks every file
 )
 
@@ -212,10 +212,10 @@ func (l *launcher) start(j job) {
 	}()
 }
 
-// play confirms the folder on screen, then installs or updates.
-func (l *launcher) play() {
+// do confirms the folder on screen, then starts the job.
+func (l *launcher) do(j job) {
 	if l.core.Settings.GameDir != "" || l.apply(&picked{exact: true, dir: l.core.GameDir()}) {
-		l.start(play)
+		l.start(j)
 	}
 }
 
