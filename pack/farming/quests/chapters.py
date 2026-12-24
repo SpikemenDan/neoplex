@@ -139,7 +139,6 @@ CHAPTERS = [
         ("Take the Wheel", "aeroworks:control_desk", 1, "Aeroworks adds cockpit parts like yokes and throttles.", "aeroworks:lever_module", 2),
         ("Claim Your Ship", "aeroclaims:claim_block", 1, "Claimed ships can still be damaged and looted in the Rogue Lands.", "create:super_glue", 1),
         ("Thrusters", "createpropulsion:thruster", 1, "For when propellers are too slow.", "createpropulsion:pine_resin", 8),
-        ("Flight Computer", "create_flight_control:flight_control_computer", 1, "Helps heavy ships fly steady.", "create:electron_tube", 4),
     ]),
     ("Machines and Ships", "Weapons and Radar", "cgs:revolver", [
         ("Revolver", "cgs:revolver", 1, "Create: Gunsmithing guns are built from parts.", "cgs:round_revolver", 16),

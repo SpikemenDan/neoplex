@@ -211,39 +211,5 @@
 			x: 8.0d
 			y: 2.0d
 		}
-		{
-			id: "3016F272D762F46A"
-			dependencies: [
-				"774A7C38BD229C93"
-			]
-			rewards: [
-				{
-					id: "5BB7B4F8E9071D36"
-					type: "xp"
-					xp: 25
-				}
-				{
-					id: "59E6032FE93C1988"
-					count: 4
-					item: {
-						count: 1
-						id: "create:electron_tube"
-					}
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "1A07685B85D6856B"
-					item: {
-						count: 1
-						id: "create_flight_control:flight_control_computer"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 2.0d
-		}
 	]
 }
