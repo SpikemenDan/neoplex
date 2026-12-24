@@ -19,6 +19,18 @@
 					type: "xp"
 					xp: 10
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1CA9271F1FD6859B"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -40,6 +52,18 @@
 					id: "3DFA60BD3FAA81DA"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "19E9F0AADB82DFF4"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -63,6 +87,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "71C27BD938689B6A"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -84,6 +120,18 @@
 					id: "7A8284843F6D3382"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "373BF393B497BC8F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -107,6 +155,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "71FF147432357089"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -128,6 +188,18 @@
 					id: "182DB3FDA2173BCF"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "16F798E4F2E11172"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -151,6 +223,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "14057D7FEA15D844"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -172,6 +256,18 @@
 					id: "5B27CCEAD1F39F35"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "79D4E81F0C74355A"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -195,6 +291,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5564578D66ECCC30"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -216,6 +324,18 @@
 					id: "37B42BF8A854644C"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5D0E52172BB65ADA"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -239,6 +359,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "18210F7A68D44C24"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -260,6 +392,18 @@
 					id: "34B26BE15F2643AE"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "364DFCDA6B0F9286"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -283,6 +427,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "71E796E9A593B7EE"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -304,6 +460,18 @@
 					id: "5F13A6641F0BA499"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "161EC381006D01BB"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -327,6 +495,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7715DF182A69702F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -348,6 +528,18 @@
 					id: "79D49F8BEB93E1F9"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "17A58D91F9CC2249"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -371,6 +563,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3729E247BB9E80C8"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -392,6 +596,18 @@
 					id: "7A280734BB2E4380"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "37C37600BDB48545"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -415,6 +631,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "50BC48BCB2A8E01D"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -436,6 +664,18 @@
 					id: "70598C7D905298D3"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7C0C4A1551BAB6D7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -459,6 +699,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7AFD2F1C0DAB3B47"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -480,6 +732,18 @@
 					id: "3EB2DDAF901A0CF4"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1EC2E6B0584484DA"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -503,6 +767,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7E5DDF04CDEDD400"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -524,6 +800,18 @@
 					id: "1DF2BD999C5E36A8"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3620925706245BA7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -547,6 +835,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "153B94C789242654"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -568,6 +868,18 @@
 					id: "57108C25ABD42D5E"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "562306BC05F05929"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -591,6 +903,18 @@
 					type: "xp"
 					xp: 25
 				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1BADC01D63478D43"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
 			]
 			tasks: [
 				{
@@ -612,6 +936,18 @@
 					id: "1487A20A56C53C0D"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "32BB47C7B899526F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			tasks: [
@@ -677,6 +1013,18 @@
 						id: "naturalist:plush_bear"
 					}
 					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "134FBAD44F55C2AA"
+					tags: [
+						"neoplex_plex_10"
+					]
+					team_reward: true
+					type: "custom"
 				}
 			]
 			shape: "gear"
