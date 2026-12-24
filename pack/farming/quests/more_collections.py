@@ -95,18 +95,9 @@ MACHINES = [
         simulated:redstone_inductor simulated:redstone_magnet simulated:contraption_diagram simulated:spring
         simulated:gyroscopic_mechanism simulated:engine_assembly simulated:honey_glue simulated:plunger_launcher
         """, "aeronautics:end_stone_powder"),
-    ("Every Cockpit Control", "aeroworks:control_desk", "Aeroworks controls and Create Flight Control computers.", "aeroworks", """
+    ("Every Cockpit Control", "aeroworks:control_desk", "Every Aeroworks control for your cockpit.", "aeroworks", """
         gyroscope joystick mechanical_servo stepper_servo control_desk control_stand lever_module button_panel_module
         button_keypad_module joystick_module button_module wheel_module throttle_quadrant_module yoke_module pedal_module
-        create_flight_control:attitude_hold create_flight_control:mouse_flight_controller
-        create_flight_control:altitude_hold create_flight_control:attitude_display create_flight_control:hud_projector
-        create_flight_control:forward_indicator create_flight_control:velocity_coupler
-        create_flight_control:distance_coupler create_flight_control:angular_velocity_coupler
-        create_flight_control:control_unit create_flight_control:flight_control_computer
-        create_flight_control:navigation_profile_builder create_flight_control:navigation_terminal
-        create_flight_control:locator create_flight_control:navigation_profile
-        create_flight_control:aerodynamic_trail_creator create_flight_control:arrester_hook
-        create_flight_control:arrester_wire
         """, "minecraft:clock"),
     ("Thrusters and Off-Road", "createpropulsion:thruster", "For builds that go fast, in the air or on wheels.", "createpropulsion", """
         hydropump rcs_thruster single_rcs_thruster thruster ion_thruster vector_thruster liquid_vector_thruster

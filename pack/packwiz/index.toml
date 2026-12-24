@@ -22,7 +22,7 @@ hash = "e49eaa2086c5c3d9bc4e532634dabf1491a865b868fff6c79855c176167d338b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/airships.snbt"
-hash = "0013b977b29cdbd637fc7f28a2a9eb9be3259d3f5988d4713d15efc8c75bb863"
+hash = "ffa08bde77108079bd255af8eea6d48b2da59b636ffc53638dd072f41bcfba76"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/art_music_and_film.snbt"
@@ -134,7 +134,7 @@ hash = "f25072b649440906bbd4a8a468c594b5287e8dd1bf647294964dc467b7a220e3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/every_cockpit_control.snbt"
-hash = "0ecf03ca45c0e473c47546bf70443e99f1631de023486bbb2bdc61087b175499"
+hash = "cd4b59f80de611ae412401c0ca3ffc720ca08d866ccdf50c835b96356a190fd0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/every_coin_and_shop_block.snbt"
@@ -330,7 +330,7 @@ hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "9f86f004a404f580c35ec641e1c52035e210ddf9fe52756416216b83f23cb373"
+hash = "706d65e31465e0b6dcae6399b1930b46c5a55aa2c6426ff8e5ef92db9c2b79d6"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -459,11 +459,6 @@ metafile = true
 [[files]]
 file = "mods/create-dupe-fix-1-21-1-1-2.pw.toml"
 hash = "e93b10912e9ffa0af413e29b6f0d1841c24cceed63fd5f0b687aba76ebd1d83b"
-metafile = true
-
-[[files]]
-file = "mods/create-flight-control-neoforge-0-9-1.pw.toml"
-hash = "88135c766693de1537bede31adfd2fe9f09a95542f5cd2b8acd0e54a43a4ac89"
 metafile = true
 
 [[files]]
@@ -1050,5 +1045,5 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "4763aed4543964ea91fdbbbcde3c5957487c441273839aff62c492909133a64c"
+hash = "7514e9a5dee7654536b1753c5d71d4d59b438b8bfa146e33dc0e448985cc645c"
 preserve = true
