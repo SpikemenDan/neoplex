@@ -2,6 +2,14 @@
 	#The trophy banner is only for show, so it does not decide fights
 	bannerGiveEffect = false
 
+#Each wine "year" is called a Vintage in game (pack/names) and takes 12 Minecraft days: 4 hours of the server running,
+#under 3 in a dark cellar. A fresh bottle lasts 90 seconds, Vintage 5 lasts 20 minutes at level II.
+#Effects that decide fights (strength, resistance, armor, extra hearts) are swapped for useful ones.
+#Players need this same file, or their tooltips show the wrong effect: pack/packwiz/config/vinery-common.toml.
 [Wine]
-	#Older wine lasts longer but gets no stronger, so it does not decide fights
-	maxLevel = 0
+	daysPerYear = 12
+	yearsPerEffectLevel = 5
+	maxLevel = 1
+	durationPerYear = 4440
+	maxDuration = 24000
+	effects = ["vinery:apple_cider|minecraft:speed|0|1800", "vinery:apple_wine|minecraft:luck|0|1800", "vinery:mead|minecraft:haste|0|1800", "vinery:glowing_wine|vinery:experience_effect|0|1800", "vinery:solaris_wine|farmersdelight:nourishment|0|1800", "vinery:kelp_cider|vinery:water_walker|0|1800", "vinery:eiswein|minecraft:dolphins_grace|0|1800", "vinery:aegis_wine|minecraft:fire_resistance|0|1800", "vinery:villagers_fright|minecraft:bad_omen|0|1800", "vinery:clark_wine|vinery:double_jump|0|1800", "vinery:jellie_wine|minecraft:conduit_power|0|1800", "vinery:noir_wine|minecraft:jump_boost|0|1800", "vinery:red_wine|minecraft:slow_falling|0|1800", "vinery:strad_wine|minecraft:night_vision|0|1800", "vinery:cherry_wine|minecraft:invisibility|0|1800", "vinery:cristel_wine|minecraft:water_breathing|0|1800", "vinery:lilitu_wine|vinery:party_effect|0|1800", "vinery:jo_special_mixture|vinery:climbing_effect|0|1800", "vinery:bolvar_wine|vinery:lava_walker|0|1800", "vinery:magnetic_wine|vinery:magnet|0|1800", "vinery:stal_wine|farmersdelight:comfort|0|1800", "vinery:chenet_wine|vinery:climbing_effect|0|1800", "vinery:bottle_mojang_noir|vinery:experience_effect|0|1800", "vinery:chorus_wine|vinery:teleport|0|10", "vinery:creepers_crush|vinery:creeper_effect|0|100", "vinery:mellohi_wine|minecraft:instant_health|0|1"]
