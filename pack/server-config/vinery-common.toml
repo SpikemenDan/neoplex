@@ -1,3 +1,7 @@
 [Effects."Completionist Banner Effect"]
 	#The trophy banner is only for show, so it does not decide fights
 	bannerGiveEffect = false
+
+[Wine]
+	#Older wine lasts longer but gets no stronger, so it does not decide fights
+	maxLevel = 0
