@@ -170,6 +170,9 @@ var (
 	busyMost  = 3 * time.Minute
 )
 
+// onBusy hears about every wait for a busy site.
+var onBusy = func(err error, wait time.Duration) {}
+
 func retry(ctx context.Context, f func(context.Context) error) error {
 	var waited time.Duration
 	pause := busyFirst
@@ -191,6 +194,7 @@ func retry(ctx context.Context, f func(context.Context) error) error {
 			if waited += wait; waited > busyMost {
 				return err
 			}
+			onBusy(err, wait)
 		} else {
 			if tries == 4 {
 				return err

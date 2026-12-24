@@ -348,7 +348,7 @@ func (l *Look) Checkboxes(options ...Option) layout.Widget {
 		row.Add(gtx.Ops)
 		at.Pop()
 		for i, o := range options {
-			if o.Check.help.Hovered() || gtx.Focused(&o.Check.help) {
+			if o.Check.help.Hovered() || keyFocused(gtx, &o.Check.help) {
 				m := op.Record(gtx.Ops)
 				l.tip(gtx, o.Help, left+ends[i]-gtx.Dp(9))
 				op.Defer(gtx.Ops, m.Stop()) // over the footer
@@ -369,10 +369,26 @@ func (l *Look) Button(c *widget.Clickable, label string, bg, fg color.NRGBA, siz
 	}
 }
 
+// clicked has the controls that are focused because they were clicked.
+var clicked = map[*widget.Clickable]bool{}
+
+// keyFocused reports whether the keyboard moved to c. A click focuses it too,
+// but then there's no need to show where the keyboard is.
+func keyFocused(gtx layout.Context, c *widget.Clickable) bool {
+	if !gtx.Focused(c) {
+		delete(clicked, c)
+		return false
+	}
+	if len(c.History()) > 0 { // presses of the last second
+		clicked[c] = true
+	}
+	return !clicked[c]
+}
+
 // FocusRing outlines whatever the keyboard is on.
 func FocusRing(gtx layout.Context, c *widget.Clickable, w layout.Widget) layout.Dimensions {
 	d := w(gtx)
-	if gtx.Focused(c) {
+	if keyFocused(gtx, c) {
 		o := gtx.Dp(3)
 		r := image.Rectangle{Min: image.Pt(-o, -o), Max: d.Size.Add(image.Pt(o, o))}
 		paint.FillShape(gtx.Ops, Ink, clip.Stroke{Path: clip.Rect(r).Path(), Width: float32(gtx.Dp(2))}.Op())
@@ -406,7 +422,7 @@ func (l *Look) step(c *widget.Clickable, icon []string, desc string) layout.Widg
 			semantic.DescriptionOp(desc).Add(gtx.Ops)
 			n := gtx.Dp(28)
 			bg, fg := Ink, White
-			if c.Hovered() || gtx.Focused(c) {
+			if c.Hovered() || keyFocused(gtx, c) {
 				bg = Coral
 			}
 			defer clip.Rect{Max: image.Pt(n, n)}.Push(gtx.Ops).Pop()
@@ -418,20 +434,22 @@ func (l *Look) step(c *widget.Clickable, icon []string, desc string) layout.Widg
 	}
 }
 
-// tip is a small dark note just below the option, pointing up at x. It ends
-// where the space it gets ends.
+// tip is a small dark note just below the options, pointing up at x. It's as
+// wide as the space it gets, so it lines up with the button, or wider if
+// the words need it.
 func (l *Look) tip(gtx layout.Context, s string, x int) {
+	size, pad := gtx.Constraints.Max, gtx.Dp(4)
 	m := op.Record(gtx.Ops)
 	tgtx := gtx
-	tgtx.Constraints = layout.Constraints{Min: image.Pt(gtx.Constraints.Max.X, 0), Max: image.Pt(gtx.Dp(400), gtx.Dp(100))}
-	d := layout.Inset{Top: 4, Bottom: 5, Left: 10, Right: 10}.Layout(tgtx, func(gtx layout.Context) layout.Dimensions {
-		t := material.Label(l.Theme, 10, s)
-		t.Color, t.Alignment = White, text.Middle
-		return t.Layout(gtx)
-	})
-	call := m.Stop()
-	left := gtx.Constraints.Max.X - d.Size.X
-	defer op.Offset(image.Pt(left, gtx.Constraints.Max.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
+	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(400), gtx.Dp(100))}
+	t := l.Text(10, White, s)(tgtx)
+	words := m.Stop()
+	d := layout.Dimensions{Size: image.Pt(max(size.X, t.Size.X+2*pad), t.Size.Y+gtx.Dp(9))}
+	left := (size.X - d.Size.X) / 2
+	if -left > gtx.Dp(Margin)-gtx.Dp(8) { // it would leave the window
+		left = size.X - d.Size.X
+	}
+	defer op.Offset(image.Pt(left, size.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
 	paint.FillShape(gtx.Ops, Ink, clip.Rect{Max: d.Size}.Op())
 	mid, h := float32(x-left), float32(gtx.Dp(5))
 	var p clip.Path
@@ -441,7 +459,8 @@ func (l *Look) tip(gtx layout.Context, s string, x int) {
 	p.LineTo(f32.Pt(mid+h, 0))
 	p.Close()
 	paint.FillShape(gtx.Ops, Ink, clip.Outline{Path: p.End()}.Op())
-	call.Add(gtx.Ops)
+	defer op.Offset(image.Pt((d.Size.X-t.Size.X)/2, gtx.Dp(4))).Push(gtx.Ops).Pop()
+	words.Add(gtx.Ops)
 }
 
 // box is a checkbox: coral with a thick white check when it's on.

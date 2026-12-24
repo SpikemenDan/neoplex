@@ -70,6 +70,7 @@ func New(icon string) (*App, error) {
 		return nil, err
 	}
 	a.openLog()
+	onBusy = func(err error, wait time.Duration) { a.Log("%v, waiting %v", err, wait.Round(time.Second)) }
 	if b, err := os.ReadFile(a.settingsPath()); err == nil {
 		_ = json.Unmarshal(b, &a.Settings)
 	}
