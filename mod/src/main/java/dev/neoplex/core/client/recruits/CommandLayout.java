@@ -116,7 +116,7 @@ public final class CommandLayout {
     public static void draw(GuiGraphics g) {
         for (Heading h : headings) g.drawString(Minecraft.getInstance().font, h.text, h.x, h.y, RecruitsLook.CORAL, true);
         if (ClientManager.groups == null) return;
-        List<RecruitsGroup> picked = ClientManager.groups.stream().filter(group -> !group.isDisabled()).toList();
+        List<RecruitsGroup> picked = ClientManager.groups.stream().filter(group -> !group.isDisabled() && group.getCount() > 0).toList();
         if (picked.isEmpty()) return;
         for (String behavior : TABS.getFirst().getFirst().orders)
             mark(behavior, picked, group -> {

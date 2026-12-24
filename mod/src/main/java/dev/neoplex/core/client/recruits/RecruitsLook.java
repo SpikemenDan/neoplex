@@ -4,6 +4,7 @@ import dev.neoplex.core.NeoplexCore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -79,7 +80,7 @@ public final class RecruitsLook {
         if (color == 0xFF00FF00) return CORAL;
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
         if (r != g || g != b) return color;
-        int v = r < 30 ? 0x0F : r < 90 ? 0x22 : r < 120 ? 0x3A : r < 145 ? 0x2A : 0x70;
+        int v = r < 30 ? 0x0F : r < 90 ? 0x22 : r < 120 ? 0x3A : r < 145 ? 0x2A : r == 160 ? 0x0F : 0x70; // 160 is the message box
         return 0xFF000000 | v << 16 | v + 1 << 8 | v + 6;
     }
 
@@ -91,7 +92,7 @@ public final class RecruitsLook {
         int fill, line;
         switch (sprite.getPath()) {
             case "widget/button" -> { fill = choice || now ? 0x40FF8559 : 0x66000000; line = choice || now ? CORAL : 0x66FFFFFF; }
-            case "widget/button_highlighted" -> { fill = 0x55FF8559; line = CORAL; }
+            case "widget/button_highlighted" -> { fill = choice || now ? 0x60FF8559 : 0x2EFFFFFF; line = choice || now ? CORAL : 0xDDFFFFFF; }
             case "widget/button_disabled" -> { fill = choice ? 0x66000000 : 0x40000000; line = choice ? 0x44FFFFFF : 0x22FFFFFF; }
             default -> { return false; }
         }
@@ -102,6 +103,14 @@ public final class RecruitsLook {
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
     public static final class GameEvents {
+        /** FTB Library puts its icons in the top left corner, which covers our panels on small windows. */
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void noSidebar(ScreenEvent.Init.Post e) {
+            if (!isRecruits(e.getScreen())) return;
+            for (GuiEventListener w : List.copyOf(e.getListenersList()))
+                if (w.getClass().getName().startsWith("dev.ftb.mods.ftblibrary.sidebar.")) e.removeListener(w);
+        }
+
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void before(ScreenEvent.Render.Pre e) {
             on = isRecruits(e.getScreen());
