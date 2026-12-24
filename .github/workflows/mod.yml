@@ -1,0 +1,66 @@
+name: Neoplex Core
+
+on:
+  pull_request:
+    paths: [mod/**, .github/workflows/mod.yml]
+  push:
+    branches: [main]
+    paths: [mod/**, .github/workflows/mod.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the jar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mod
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: ./gradlew build --no-daemon
+      - run: |
+          v=$(sed -n 's/^mod_version=//p' gradle.properties)
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          (cd build/libs && sha1sum "neoplex-core-$v.jar" | tee SHA1SUMS.txt)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: neoplex-core
+          path: |
+            mod/build/libs/neoplex-core-${{ env.VERSION }}.jar
+            mod/build/libs/SHA1SUMS.txt
+
+  release:
+    name: Release if the version is new
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: neoplex-core
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n 's/^mod_version=//p' mod/gradle.properties)
+          tag="core-v$v"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released. Raise mod_version in mod/gradle.properties to release again."
+            exit 0
+          fi
+          # --latest=false keeps the launcher's release as the repo's latest, which its download links and self-update use
+          cd dist && gh release create "$tag" "neoplex-core-$v.jar" SHA1SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest=false --title "Neoplex Core $v" \
+            --notes "The Neoplex server rules mod for NeoForge 21.1 and Minecraft 1.21.1. Server: put the jar in mods/ (needs Open Parties and Claims; Numismatics is optional). Players: optional, it adds the corner display and the Neoplex menu. In single-player and Essential worlds it stays off until the host runs /neoplex on. Commands and rules: https://spikemendan.github.io/neoplex/commands.html"
