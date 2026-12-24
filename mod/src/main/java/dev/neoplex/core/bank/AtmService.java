@@ -187,6 +187,7 @@ public final class AtmService {
         ownerPays(server, c, p.getUUID(), moved - fee);
         if (tax > 0) { Economies.get().withdrawBank(c.owner(), tax); Treasury.receive(server, Treasury.FEES, tax); }
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " deposited " + moved + " at " + c.drawer() + " fee " + fee);
+        noteDrawer(server, c.drawer());
         return "Deposited " + Economies.fmt(moved) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")." : ".");
     }
 
@@ -237,6 +238,7 @@ public final class AtmService {
         String coinName = stack.getHoverName().getString();
         if (!p.getInventory().add(stack)) p.drop(stack, false);
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " withdrew " + amount + " at " + c.drawer() + " fee " + fee);
+        noteDrawer(server, c.drawer());
         return "Withdrew " + got + " x " + coinName + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")" : "")
                 + ".";
     }
@@ -307,6 +309,62 @@ public final class AtmService {
                 + (a.owner == null ? "government" : d.player(a.owner).lastName) + " drawer " + value);
         }
         if (taken > 0) Warehouse.log(server, "[robbery] " + name + " took " + taken + " from ATM " + Warehouse.key(level, atmPos));
+    }
+
+    private static final Map<String, Long> SEEN = new java.util.HashMap<>(); // drawer key -> coins last seen there
+
+    /** Remembers what a drawer holds now (after a menu deposit or withdrawal, or its owner closing it). */
+    public static void noteDrawer(MinecraftServer server, String drawerKey) {
+        SEEN.put(drawerKey, drawerValue(server, drawerKey));
+    }
+
+    public static void forgetDrawer(String drawerKey) { SEEN.remove(drawerKey); }
+
+    /** After any player closes a container: drawers near them may have changed by hand. */
+    public static void noteDrawersNear(ServerPlayer p) {
+        PPData d = PPData.get(p.getServer());
+        for (String k : d.atms.keySet()) {
+            BlockPos pos = Warehouse.pos(k);
+            if (Warehouse.level(p.getServer(), k) == p.level() && pos.closerToCenterThan(p.position(), 9)) noteDrawer(p.getServer(), Warehouse.key(p.level(), pos.below()));
+        }
+    }
+
+    /**
+     * Every few seconds: a player ATM's drawer in the Rogue Lands that lost coins without the menu or a player
+     * opening it (hoppers, funnels, drills, explosions) raises the same alarm for the owner and the Sheriff.
+     */
+    public static void watchDrawers(MinecraftServer server) {
+        PPData d = PPData.get(server);
+        for (Map.Entry<String, PPData.Atm> e : d.atms.entrySet()) {
+            if (e.getValue().owner == null) continue;
+            ServerLevel level = Warehouse.level(server, e.getKey());
+            BlockPos atmPos = Warehouse.pos(e.getKey());
+            if (level == null || !level.isLoaded(atmPos.below())) continue;
+            String dk = Warehouse.key(level, atmPos.below());
+            if (browsing(level, atmPos)) continue; // a player has a container open nearby: closing it refreshes the count
+            boolean gone = drawer(server, dk) == null;
+            long now = gone ? 0 : drawerValue(server, dk);
+            Long before = SEEN.put(dk, now);
+            if (before == null || now >= before || dev.neoplex.core.opac.Opac.isSafeZone(level, atmPos)) continue;
+            long lost = before - now;
+            String where = atmPos.getX() + " " + atmPos.getY() + " " + atmPos.getZ();
+            Component alarm = Component.literal("[Alarm] " + Economies.fmt(lost) + " left the cash drawer of "
+                    + "your ATM at " + where + (gone ? " (the drawer was destroyed)." : " without anyone opening it.")).withStyle(ChatFormatting.RED);
+            ServerPlayer o = server.getPlayerList().getPlayer(e.getValue().owner);
+            if (o != null) o.sendSystemMessage(alarm);
+            Component sheriff = Component.literal("[Alarm] " + Economies.fmt(lost) + " left the cash drawer of an ATM at " + where + ".").withStyle(ChatFormatting.RED);
+            for (UUID s : Government.holdersWith(server, Role.Perm.ENFORCE)) {
+                ServerPlayer sp = server.getPlayerList().getPlayer(s);
+                if (sp != null && sp != o) sp.sendSystemMessage(sheriff);
+            }
+            Warehouse.log(server, "[robbery] " + lost + " left drawer " + dk + " without a player opening it" + (gone ? " (drawer destroyed)" : ""));
+        }
+    }
+
+    private static boolean browsing(ServerLevel level, BlockPos pos) {
+        for (ServerPlayer p : level.players())
+            if (p.containerMenu != p.inventoryMenu && pos.closerToCenterThan(p.position(), 9)) return true;
+        return false;
     }
 
     /** Robbery bounties were dropped (user 2026-12-23): the alarm and fight tag stay. Old saved bounties are cleared. */

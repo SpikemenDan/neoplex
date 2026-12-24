@@ -175,19 +175,6 @@ public final class Events {
         dev.neoplex.core.gov.FarmTax.mobDrops(lvl, e.getEntity().blockPosition(), e.getDrops());
     }
 
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
-    public static void onAnimalUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
-        if (e.isCanceled() || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel lvl)) return;
-        var held = e.getItemStack();
-        var t = e.getTarget();
-        net.minecraft.world.item.ItemStack product = net.minecraft.world.item.ItemStack.EMPTY;
-        if (held.is(net.minecraft.world.item.Items.SHEARS) && t instanceof net.minecraft.world.entity.animal.Sheep sh && sh.readyForShearing())
-            product = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHITE_WOOL, 2);
-        else if (held.is(net.minecraft.world.item.Items.BUCKET) && t instanceof net.minecraft.world.entity.animal.Cow c && !c.isBaby())
-            product = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MILK_BUCKET);
-        if (!product.isEmpty()) dev.neoplex.core.gov.FarmTax.animalProduct(lvl, t.blockPosition(), product);
-    }
-
     // ---- Login / logout ----
 
     @SubscribeEvent
@@ -202,7 +189,7 @@ public final class Events {
 
     @SubscribeEvent
     public static void onContainerClose(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close e) {
-        if (e.getEntity() instanceof ServerPlayer p) AtmService.robberyClosed(p);
+        if (e.getEntity() instanceof ServerPlayer p) { AtmService.robberyClosed(p); AtmService.noteDrawersNear(p); }
     }
 
     @SubscribeEvent
@@ -216,9 +203,6 @@ public final class Events {
                     Component.literal(p.getGameProfile().getName() + " logged out during a fight and died.").withStyle(ChatFormatting.RED), false);
             p.kill(); // same death rules as any other death; leaves a corpse for Plunderers
         }
-        dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
-        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
-        dev.neoplex.core.gov.Government.forget(p.getUUID());
         CombatTracker.clear(p.getUUID());
         ZoneService.forget(p.getUUID());
         dev.neoplex.core.land.LandNames.forget(p.getUUID());
@@ -255,6 +239,7 @@ public final class Events {
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
         Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
         Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
+        if (server.getTickCount() % 100 == 0) Perf.run("AtmDrawers", () -> AtmService.watchDrawers(server));
         if (server.getTickCount() % 1200 == 0) {
             Perf.run("BankService", () -> BankService.tick(server));
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
@@ -320,6 +305,7 @@ public final class Events {
             long inDrawer = AtmService.drawerValue(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos.below()));
             AtmService.robbery(p, level, atmPos, inDrawer, atm ? 0 : inDrawer); // breaking the drawer spills it all; the terminal alone holds no coins
         }
+        AtmService.forgetDrawer(dev.neoplex.core.market.Warehouse.key(level, atmPos.below())); // a player broke it: handled above
         if (atm) { PPData.get(p.getServer()).atms.remove(atmKey); PPData.get(p.getServer()).setDirty(); }
     }
 

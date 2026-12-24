@@ -74,8 +74,8 @@ public final class GovCommands {
                         .then(literal("pause").then(argument("hours", IntegerArgumentType.integer(1, 720)).executes(c ->
                                 say(c, BountyService.pause(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "hours"), c.getSource().getTextName())))))
                         .then(literal("resume").executes(c -> say(c, BountyService.pause(c.getSource().getServer(), 0, c.getSource().getTextName()))))
-                        .then(literal("cancel").then(argument("player", EntityArgument.player()).executes(c -> say(c,
-                                dev.neoplex.core.rules.PlacedBounties.cancel(c.getSource().getServer(), null, true, EntityArgument.getPlayer(c, "player").getUUID())))))
+                        .then(literal("cancel").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> say(c,
+                                dev.neoplex.core.rules.PlacedBounties.cancel(c.getSource().getServer(), null, true, net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles(c, "player").iterator().next().getId())))))
                         .then(argument("player", EntityArgument.player()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> say(c,
                                 dev.neoplex.core.rules.PlacedBounties.placeByGovernment(c.getSource().getServer(), c.getSource().getTextName(),
                                         c.getSource().getPlayerOrException().getUUID(), EntityArgument.getPlayer(c, "player"),

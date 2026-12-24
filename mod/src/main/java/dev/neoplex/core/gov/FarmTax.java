@@ -45,38 +45,48 @@ public final class FarmTax {
     /** Takes the government's share of drops produced at pos, if it's on a player's claim. */
     public static void take(ServerLevel level, BlockPos pos, Collection<ItemEntity> drops, double rate) {
         if (rate <= 0 || drops.isEmpty()) return;
+        for (ItemEntity e : drops) {
+            ItemStack st = e.getItem();
+            ItemStack left = take(level, pos, st, rate);
+            if (left != st) e.setItem(left);
+        }
+    }
+
+    /** Takes the tax share of one stack into the vaults; returns what's left (the same stack when nothing is taken). */
+    public static ItemStack take(ServerLevel level, BlockPos pos, ItemStack st, double rate) {
+        if (rate <= 0 || st.isEmpty() || !Warehouse.tradable(st)) return st;
         UUID owner = Opac.owner(level, pos);
         MinecraftServer server = level.getServer();
         PPData d = PPData.get(server);
-        if (owner == null || !d.players.containsKey(owner)) return; // wilderness or server/government claims
-        if (d.vaults.isEmpty()) return;
+        if (owner == null || !d.players.containsKey(owner)) return st; // wilderness or server/government claims
+        if (d.vaults.isEmpty()) return st;
         CompoundTag frac = d.extra.getCompound("taxFrac");
-        long taken = 0;
-        for (ItemEntity e : drops) {
-            ItemStack st = e.getItem();
-            if (st.isEmpty() || !Warehouse.tradable(st)) continue;
-            String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
-            String key = owner + "|" + id;
-            double total = st.getCount() * rate + frac.getDouble(key);
-            int want = (int) Math.min(st.getCount(), Math.floor(total + 1e-9));
-            if (want <= 0) { frac.putDouble(key, total); continue; }
-            int in = Warehouse.depositToVaults(server, st.copyWithCount(want));
-            frac.putDouble(key, in < want ? frac.getDouble(key) : total - want); // full vaults: nothing taken, nothing owed
-            if (in <= 0) continue;
-            st.shrink(in);
-            e.setItem(st);
-            Warehouse.stockMoved(server, id, in);
-            taken += in;
-        }
+        String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+        String key = owner + "|" + id;
+        double total = st.getCount() * rate + frac.getDouble(key);
+        int want = (int) Math.min(st.getCount(), Math.floor(total + 1e-9));
+        if (want <= 0) { frac.putDouble(key, total); d.extra.put("taxFrac", frac); d.setDirty(); return st; }
+        int in = Warehouse.depositToVaults(server, st.copyWithCount(want));
+        frac.putDouble(key, in < want ? frac.getDouble(key) : total - want); // full vaults: nothing taken, nothing owed
         d.extra.put("taxFrac", frac);
-        if (taken > 0) {
-            CompoundTag t = d.extra.getCompound("taxTaken");
-            long today = PriceHistory.dayNow();
-            if (t.getLong("day") != today) { t = new CompoundTag(); t.putLong("day", today); }
-            t.putLong(owner.toString(), t.getLong(owner.toString()) + taken);
-            d.extra.put("taxTaken", t);
-        }
         d.setDirty();
+        if (in <= 0) return st;
+        Warehouse.stockMoved(server, id, in);
+        CompoundTag t = d.extra.getCompound("taxTaken");
+        long today = PriceHistory.dayNow();
+        if (t.getLong("day") != today) { t = new CompoundTag(); t.putLong("day", today); }
+        t.putLong(owner.toString(), t.getLong(owner.toString()) + in);
+        d.extra.put("taxTaken", t);
+        return st.copyWithCount(st.getCount() - in);
+    }
+
+    /** Crops broken by Create machines: their drops skip the usual drop event, so each stack is taxed here. */
+    public static java.util.function.Consumer<ItemStack> machineDrops(net.minecraft.world.level.Level level, BlockPos pos, java.util.function.Consumer<ItemStack> out) {
+        if (out == null || !(level instanceof ServerLevel sl) || !isCrop(level.getBlockState(pos))) return out;
+        double rate = Config.TAX_CROPS.get();
+        if (rate <= 0) return out;
+        BlockPos at = pos.immutable();
+        return st -> { ItemStack left = take(sl, at, st, rate); if (!left.isEmpty()) out.accept(left); };
     }
 
     public static void crops(ServerLevel level, BlockPos pos, BlockState state, Collection<ItemEntity> drops) {
@@ -86,9 +96,6 @@ public final class FarmTax {
     public static void mobDrops(ServerLevel level, BlockPos pos, Collection<ItemEntity> drops) {
         take(level, pos, drops, Config.TAX_MOBS.get());
     }
-
-    /** Animal products from interactions (milk) aren't drops, so there's nothing to take: kept for the event hook. */
-    public static void animalProduct(ServerLevel level, BlockPos pos, ItemStack product) {}
 
     /** Once a minute: clears any money tax still owed from before farm tax became goods. */
     public static void tick(MinecraftServer server) {
