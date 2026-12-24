@@ -784,6 +784,15 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     cmd('ppadmin debt Alice 0'); cmd('clear Alice');
   }
 
+  // Drinks stamped with a year or quality still trade as plain goods
+  { cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 2'); await sleep(1500);
+    const fw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
+    let q = null;
+    if (fw) { B.chatLog.length = 0; await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1); q = await said(B, /Sold|doesn't|can't|only buys/); B.closeWindow(fw); await sleep(500); }
+    check('drinks stamped with a brewing quality still sell', q && /Sold 2 Bread for \d+/.test(q), q);
+    cmd('clear Bob');
+  }
+
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);
   const perf = log.slice(p0).join('\n');
   console.log('PERF ' + perf.replace(/\n/g, ' | '));

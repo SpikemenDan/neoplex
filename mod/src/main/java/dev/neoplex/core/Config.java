@@ -86,7 +86,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS, PLAIN_COMPONENTS, PLAIN_DATA_KEYS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
     public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
@@ -258,6 +258,10 @@ public final class Config {
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
                 .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
+        PLAIN_COMPONENTS = b.comment("Item data the markets ignore, so these items still trade as plain goods (Vinery stamps every wine's year)")
+                .defineListAllowEmpty("plainComponents", List.of("vinery:wine_year"), () -> "", o -> o instanceof String);
+        PLAIN_DATA_KEYS = b.comment("Custom data keys the markets ignore (Brewery stamps a beer's quality)")
+                .defineListAllowEmpty("plainDataKeys", List.of("brewery.beer_quality"), () -> "", o -> o instanceof String);
         DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
                         "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
         FARM_IMPORTS = b.comment("What the farmer's market sells from the Mainland, never runs out of, and never buys back. The money",

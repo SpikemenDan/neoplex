@@ -321,7 +321,7 @@ public final class Shipping {
         data.putString("neoplexReceiptToken", root(server).getString("token").isEmpty() ? token(server) : root(server).getString("token"));
         st.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(data));
         st.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Shipping receipt #" + id + ": " + Economies.fmt(value))
-                .withStyle(s -> s.withItalic(false).withColor(0xF26B1D)));
+                .withStyle(s -> s.withItalic(false).withColor(dev.neoplex.core.Theme.ORANGE_RGB)));
         st.set(net.minecraft.core.component.DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(
                 net.minecraft.network.chat.Component.literal("Paid by " + Config.MAINLAND_NAME.get() + " for goods shipped at " + port).withStyle(net.minecraft.ChatFormatting.GRAY),
                 net.minecraft.network.chat.Component.literal("Cash it at a government bank. Whoever hands it in").withStyle(net.minecraft.ChatFormatting.GRAY),

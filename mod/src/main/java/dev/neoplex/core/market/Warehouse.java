@@ -232,10 +232,27 @@ public final class Warehouse {
 
     /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
     public static boolean tradable(ItemStack s) {
-        if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged() || !s.getComponentsPatch().isEmpty()) return false;
+        if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged()) return false;
+        if (!s.getComponentsPatch().isEmpty() && !plainData(s)) return false;
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
         String id = PriceBook.id(s);
         return traded(id) && !NumismaticsEconomy.COINS.containsKey(id);
+    }
+
+    /** Item data the markets ignore: a wine's year (Vinery) and the plainDataKeys in custom data (a beer's quality). */
+    public static boolean plainData(ItemStack s) {
+        for (var e : s.getComponentsPatch().entrySet()) {
+            if (e.getValue().isEmpty()) return false;
+            var type = e.getKey();
+            var key = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type);
+            if (key != null && Config.PLAIN_COMPONENTS.get().contains(key.toString())) continue;
+            if (type == DataComponents.CUSTOM_DATA) {
+                var tag = ((net.minecraft.world.item.component.CustomData) e.getValue().get()).copyTag();
+                if (Config.PLAIN_DATA_KEYS.get().containsAll(tag.getAllKeys())) continue;
+            }
+            return false;
+        }
+        return true;
     }
 
     public static boolean bought(String id) {
