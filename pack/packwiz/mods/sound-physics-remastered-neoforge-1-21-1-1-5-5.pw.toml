@@ -1,0 +1,17 @@
+name = "sound-physics-remastered-neoforge-1.21.1-1.5.5"
+filename = "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar"
+hash-format = "sha1"
+hash = "e6e44dad18ace04a0fe7579a54af65a983a9b7bb"
+
+[option]
+optional = true
+default = false
+description = "Sound Physics: Cave echoes and muffled sounds."
+
+[update.modrinth]
+mod-id = "qyVF9oeo"
+version = "FzWntP3D"
