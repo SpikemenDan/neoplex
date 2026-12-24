@@ -33,7 +33,7 @@ import java.util.List;
  */
 public final class StatusDisplay {
     static final int CORAL = 0xFFFF8559, RED = 0xFFFF6B5E, GREEN = 0xFF7ED69B, WHITE = 0xFFFFFFFF, GREY = 0xFFD0D0D0;
-    static final KeyMapping CYCLE = new KeyMapping("Neoplex: status display (full, compact, hidden)",
+    static final KeyMapping CYCLE = new KeyMapping("Neoplex status display (full, compact, hidden)",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "Neoplex");
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
