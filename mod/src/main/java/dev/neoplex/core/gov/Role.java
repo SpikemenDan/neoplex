@@ -27,7 +27,7 @@ public final class Role {
         TREASURY("treasury", "see the treasury"),
         WAREHOUSE("warehouse", "run the warehouse and market counters"),
         BANK("bank", "certify bank books"),
-        LAND_WARRANTS("landwarrants", "give Drifters land warrants"),
+        LAND_WARRANTS("landwarrants", "give land warrants and buy government land"),
         COURT("court", "charge and fine players, issue and revoke Sheriff warrants, reverse overrides"),
         ENFORCE("enforce", "start bounties, get robbery alarms and use Sheriff warrants"),
         PROPOSE("propose", "propose /handle changes");
