@@ -793,6 +793,22 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     cmd('clear Bob');
   }
 
+  // The government buys land from the treasury; the money leaves the economy, and giving it up refunds half
+  { cmd('tp Bob 1400 -60 1400'); await sleep(2500);
+    let t0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+    const tr = () => +((log.slice(t0).join(' ').match(/Treasury ([\d,]+)/) || [0, '0'])[1].replace(/,/g, ''));
+    const before = tr(); const circBefore = (log.slice(t0).join(' ').match(/Coins in circulation ([\d,]+)/) || [0, '!'])[1]; B.chatLog.length = 0;
+    cmd('execute as Bob run gov land buy'); await sleep(1200);
+    t0 = log.length; cmd('ppadmin treasury'); await sleep(800); const after = tr();
+    check('the government buys the chunk it stands in from the treasury, and it is announced', after === before - 128 && B.chatLog.some(x => /\[Government\] Bob bought chunk .* for the government for 128 Plex/.test(x)), `${before}->${after} ` + B.chatLog.join(' | '));
+    const circ = () => (log.slice(t0).join(' ').match(/Coins in circulation ([\d,]+)/) || [0, '?'])[1];
+    const c1 = circ();
+    check('money still adds up after a government land purchase', c1 !== '?' && c1 === circBefore, `${circBefore} -> ${c1}`);
+    cmd('execute as Bob run gov land sell'); await sleep(1200);
+    t0 = log.length; cmd('ppadmin treasury'); await sleep(800);
+    check('giving it up refunds half to the treasury', tr() === after + 64, `${after}->${tr()}`);
+  }
+
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);
   const perf = log.slice(p0).join('\n');
   console.log('PERF ' + perf.replace(/\n/g, ' | '));

@@ -66,6 +66,10 @@ public final class GovCommands {
                 .then(literal("treasury").requires(perm(Role.Perm.TREASURY)).executes(MarketCommands::treasury))
                 // Officials can never take money out of the treasury (user 2026-12-23); anyone can give to it.
                 .then(literal("donate").then(argument("amount", LongArgumentType.longArg(1)).executes(GovCommands::donate)))
+                .then(literal("land").requires(perm(Role.Perm.LAND_WARRANTS))
+                        .then(literal("price").executes(c -> say(c, dev.neoplex.core.land.GovLand.quote(c.getSource().getPlayerOrException()).getString())))
+                        .then(literal("buy").executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(c.getSource().getPlayerOrException()).getString())))
+                        .then(literal("sell").executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(c.getSource().getPlayerOrException()).getString()))))
                 .then(literal("roles").executes(c -> say(c, rolesInfo(c.getSource().getServer()))))
                 .then(literal("fine").requires(perm(Role.Perm.COURT))
                         .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", LongArgumentType.longArg(1))
