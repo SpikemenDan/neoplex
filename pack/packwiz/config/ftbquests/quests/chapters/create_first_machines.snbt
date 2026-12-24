@@ -22,6 +22,18 @@
 					xp: 10
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5428E2760A8BFDA9"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "7EC3B8DAAD606535"
 					count: 8
 					item: {
@@ -55,6 +67,18 @@
 					id: "501B85E2E9AD0D8E"
 					type: "xp"
 					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7EC64CA2413284B5"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "30F48FD4C598B110"
@@ -92,6 +116,18 @@
 					xp: 10
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "769609CF9BB07B44"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "1586366F7F38D5AE"
 					count: 8
 					item: {
@@ -126,6 +162,18 @@
 					xp: 25
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5F03D374873CECDB"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "1D1DEB46226291FB"
 					count: 8
 					item: {
@@ -158,6 +206,18 @@
 					id: "53E6E06171C86DE3"
 					type: "xp"
 					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3DBE5A3B4EABC3ED"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "559CD675DFD3D824"
@@ -196,6 +256,18 @@
 					xp: 25
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "127A886F057FB437"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "72087248DA77119B"
 					count: 8
 					item: {
@@ -228,6 +300,18 @@
 					id: "1B2941A421572573"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1C250D15BA492DB4"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "7CE39F8EED2BBF5D"
@@ -263,6 +347,18 @@
 					xp: 25
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3DA73228383C25C1"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "5F4810321D2E371C"
 					item: {
 						count: 1
@@ -294,6 +390,18 @@
 					id: "71220334C7854EC4"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "74CB3D8D694CA9CA"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "1215237B17EACF4F"
@@ -330,6 +438,18 @@
 					xp: 10
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "16919CF2171D87F6"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "738E8C759ECC2D8E"
 					count: 16
 					item: {
@@ -362,6 +482,18 @@
 					id: "5BA71E16A8B69CCA"
 					type: "xp"
 					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B882A44C33628FA"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "39514ED3678FA30D"
@@ -399,6 +531,18 @@
 					xp: 10
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "54046EE5829E99C5"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "569D34EE206EF4DC"
 					item: {
 						count: 1
@@ -432,6 +576,18 @@
 					id: "7AACBE6037DA53BA"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "74B624CB1F713C6B"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "5E9DD9A02B8ADC41"
@@ -469,6 +625,18 @@
 					xp: 25
 				}
 				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "738213FDCE67760C"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
 					id: "1F51ED7E87F6FF05"
 					item: {
 						count: 1
@@ -501,6 +669,18 @@
 					id: "7432389A6238B9DA"
 					type: "xp"
 					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "154AE52DB5704B89"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
 				}
 				{
 					id: "174E16F8053C1E85"
