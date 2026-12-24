@@ -12,7 +12,7 @@ import hashlib, json, os, re, shutil, sys, tomllib, urllib.request
 PACK = os.path.dirname(os.path.abspath(__file__))
 OUT = f'{PACK}/packwiz-server'
 MODS = os.path.join(sys.argv[1], 'mods')
-OURS = re.compile(r'neoplex-(core|farming)-[0-9.]+\.jar')
+OURS = re.compile(r'neoplex-(core|farming|fixes)-[0-9.]+\.jar')
 LINKS = {}  # file name: direct https link
 # The server app never touches these either (see protected in launcher/core/server.go, checkServerPack).
 NEVER = {'neoplexcore-server.toml', 'neoplexcore-base-values.csv'}
