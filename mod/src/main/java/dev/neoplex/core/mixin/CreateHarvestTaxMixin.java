@@ -18,6 +18,7 @@ import java.util.function.Consumer;
 public abstract class CreateHarvestTaxMixin {
     @ModifyVariable(method = "destroyBlockAs", at = @At("HEAD"), argsOnly = true, require = 0)
     private static Consumer<ItemStack> neoplex$farmTax(Consumer<ItemStack> out, Level level, BlockPos pos, Player player, ItemStack tool, float chance, Consumer<ItemStack> same) {
+        if (!dev.neoplex.core.Gate.on) return out;
         return FarmTax.machineDrops(level, pos, out);
     }
 }

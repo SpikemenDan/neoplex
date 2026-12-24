@@ -18,12 +18,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CheeseSliceMixin {
     @ModifyArg(method = "tryEat", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;popResourceFromFace(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/world/item/ItemStack;)V"), index = 3, require = 0)
     private ItemStack neoplex$slice(Level level, BlockPos pos, Direction face, ItemStack slice) {
+        if (!dev.neoplex.core.Gate.on) return slice;
         return Vintage.fromPlaced(level, pos, slice);
     }
 
     @Inject(method = "tryEat", at = @At("RETURN"), require = 0)
     private void neoplex$bitten(net.minecraft.world.level.LevelAccessor level, BlockPos pos, net.minecraft.world.level.block.state.BlockState state,
                                 net.minecraft.world.entity.player.Player player, CallbackInfoReturnable<net.minecraft.world.InteractionResult> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (level instanceof Level l) Vintage.afterBite(l, pos);
     }
 }

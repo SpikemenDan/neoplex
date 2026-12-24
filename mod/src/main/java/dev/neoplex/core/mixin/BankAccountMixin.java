@@ -40,6 +40,7 @@ public abstract class BankAccountMixin implements BalanceAccess {
 
     @Inject(method = "getMaxWithdrawal", at = @At("RETURN"), cancellable = true)
     private void neoplex$addCredit(CallbackInfoReturnable<Integer> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         if (!neoplex$isPlayerAccount()) return;
         long withCredit = (long) cir.getReturnValueI() + CreditHooks.creditLeft(id);
         cir.setReturnValue((int) Math.min(Integer.MAX_VALUE, withCredit));
@@ -47,11 +48,13 @@ public abstract class BankAccountMixin implements BalanceAccess {
 
     @Inject(method = "deduct(ILdev/ithundxr/createnumismatics/content/backend/ReasonHolder;)Z", at = @At("HEAD"), cancellable = true)
     private void neoplex$deductOnCredit(int amount, ReasonHolder reason, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         neoplex$tryCredit(amount, cir);
     }
 
     @Inject(method = "deduct(Ldev/ithundxr/createnumismatics/content/backend/Coin;ILdev/ithundxr/createnumismatics/content/backend/ReasonHolder;)Z", at = @At("HEAD"), cancellable = true)
     private void neoplex$deductCoinOnCredit(Coin coin, int count, ReasonHolder reason, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
         neoplex$tryCredit(coin.toSpurs(count), cir);
     }
 

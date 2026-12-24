@@ -25,27 +25,35 @@ public final class NeoplexCore {
 
     public NeoplexCore(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
-        NeoForge.EVENT_BUS.register(Events.class);
         NeoForge.EVENT_BUS.register(Commands.class);
         CuriosCompat.register();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onWandererTrades);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, FoodTrades::onInteract);
-        NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStarted);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
     }
 
-    private static void onServerStarted(ServerStartedEvent e) {
-        Economies.init(e.getServer());
-        dev.neoplex.core.market.BaseValues.compute(e.getServer());
-        dev.neoplex.core.economy.Treasury.init(e.getServer());
-        dev.neoplex.core.bank.AtmService.removeRecipes(e.getServer());
-        dev.neoplex.core.market.Warehouse.forceLoadAll(e.getServer());
-        Opac.api(e.getServer()).getServerClaimsManager().getActionListenerManager().register(new ClaimListener());
+    private static boolean claimListenerAdded;
+
+    /** One-time setup for a world where the rules are on (see {@link Gate}). */
+    static void setUp(net.minecraft.server.MinecraftServer server) {
+        Economies.init(server);
+        dev.neoplex.core.market.BaseValues.compute(server);
+        dev.neoplex.core.economy.Treasury.init(server);
+        dev.neoplex.core.bank.AtmService.removeRecipes(server);
+        dev.neoplex.core.market.Warehouse.forceLoadAll(server);
+        if (!claimListenerAdded) {
+            Opac.api(server).getServerClaimsManager().getActionListenerManager().register(new ClaimListener());
+            claimListenerAdded = true;
+        }
         LOGGER.info("Neoplex Core loaded");
     }
 
     private static void onServerStopped(ServerStoppedEvent e) {
         LandRules.clearCache();
+        claimListenerAdded = false;
+        Gate.stopped();
     }
 }

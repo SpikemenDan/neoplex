@@ -6,7 +6,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 ## Ground rules
 
-* **Server-side only.** No items, blocks, packets, sounds or language files, so vanilla and modded clients join without it. A fix is one jar swap plus a restart.
+* **Server rules, also in the player pack.** No items, blocks, packets, sounds or language files, so clients join with or without it. On a dedicated server the rules always run. In a single-player, LAN or Essential world they are off until the host runs `/neoplex on` (it leaves a `neoplexcore-enabled` file in the world folder; `/neoplex off` removes it). While off, Core does nothing in that world: no commands, rules or mod hooks. Admin commands there still need cheats on (op).
 * **Builds on existing mods.** Open Parties and Claims (OPAC) handles claims and parties, Numismatics handles coins and bank accounts, Ragdoll Corpse handles corpses and AeroClaims handles ship claims.
 * **Every number is a setting** in `config/neoplexcore-server.toml`, changeable in game with `/ppadmin config list|get|set` (lists use `;`). Money is Plex (`currencyName`); 1 Plex = 1 spur, Numismatics' smallest coin. Before opening day, delete the config file after an upgrade so it gets the current defaults. After opening day, keep it: deleting it wipes settings changed in game.
 * **Chat text is plain English** (no translation keys), themed orange and white in `Theme.java`; green and red only mean safe vs Rogue and good vs bad.
@@ -28,7 +28,6 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 * **Government land.** The admin sets up the first government land before opening day for free (Open Parties and Claims server claims). After that, the President or Infrastructure Minister buys it with `/gov land buy` in the chunk they stand in (`/gov land price` shows the price). The treasury pays `govLandPrice` (128) per chunk, rising `govLandPercentPerChunk` (0%) for each chunk already bought (`govLandCountFree` false: free land doesn't count), with the same loot markup, refused chunks and Nether and End extra (`warrantPricePerChunk`) as players; it needs no warrant. The money leaves the economy. `/gov land sell` gives a chunk up: bought land refunds half to the treasury; free land refunds nothing and only an admin can give it up. A chunk holding, or next to, a government vault, counter, bank, dock or trade port can't be given up. `govLandDailyPerPlayer` caps daily land spending (0, off). Every purchase and sale is announced and logged.
 * `/land name <name>` names the land you stand in. Walking into a different land shows its name, owner and party; all wilderness reads "Rogue Lands".
 * Ships claimed with AeroClaims can be broken, shot and looted in the Rogue Lands (`rogueShipsUnprotected`). In Safe Zones only the owner's team, or the Sheriff with a warrant, can touch them.
-* Split the Atom blasts don't break Safe Zone blocks, and players standing in a Safe Zone take no blast damage, heat, instant radiation or fallout. Reactors, waste and carried sources are dangerous everywhere.
 
 ### Money
 * Money is Numismatics coins or a bank balance. Coins turn into bank money and back at the **government bank** (a certified bank book on a lectern) or at a player's ATM. The government bank is the mint: deposits go into its vault (or are melted if it's full) and withdrawals come from the vault or are minted, so it always works and the treasury is never involved.
@@ -111,6 +110,5 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 * **Real ships.** Sheriff warrants and `/warrant unclaim` on Aeronautics ships, and ship looting in the Rogue Lands.
 * **Real time.** Wages over an hour, daily bills, day-change shipping and charts over days. The bot test runs these early with admin commands.
 * **Create machines** harvesting crops on claimed land, and machines emptying an ATM drawer, with real Create blocks.
-* **Split the Atom blasts** near a Safe Zone.
 * **Recruits costs** change live, but Recruits may keep an old value until it next reads its config. Coins paid to Recruits leave the money supply without showing in the conservation check.
 * **Curios slots** (the backpack back slot) are kept on a Settler death through Curios' drop rules.
