@@ -180,7 +180,11 @@ public final class Events {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (e.getEntity() instanceof ServerPlayer p) joined(p);
+    }
+
+    /** What happens when a player joins, also run for everyone online when the rules are turned on mid-game. */
+    public static void joined(ServerPlayer p) {
         PPData d = PPData.get(p.getServer());
         d.player(p.getUUID()).lastName = p.getGameProfile().getName();
         d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
@@ -340,4 +344,9 @@ public final class Events {
     }
 
     private Events() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        ROBBED.clear();
+    }
 }

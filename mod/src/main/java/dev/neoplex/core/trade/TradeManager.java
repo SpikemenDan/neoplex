@@ -91,4 +91,10 @@ public final class TradeManager {
     }
 
     private TradeManager() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        REQUESTS.clear();
+        SESSIONS.clear();
+    }
 }

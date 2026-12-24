@@ -271,4 +271,10 @@ public final class Government {
     }
 
     private Government() {}
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() {
+        LAST_POS.clear();
+        LAST_MOVE.clear();
+    }
 }

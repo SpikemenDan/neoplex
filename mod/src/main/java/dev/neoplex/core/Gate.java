@@ -31,8 +31,13 @@ public final class Gate {
         return server.getWorldPath(LevelResource.ROOT).resolve(MARKER);
     }
 
+    /** Test hook: -Dneoplexcore.testBuiltIn=true makes a dedicated server behave like a single-player world's. */
+    static boolean dedicated(MinecraftServer server) {
+        return server.isDedicatedServer() && !Boolean.getBoolean("neoplexcore.testBuiltIn");
+    }
+
     public static boolean wanted(MinecraftServer server) {
-        return server.isDedicatedServer() || Files.exists(marker(server));
+        return dedicated(server) || Files.exists(marker(server));
     }
 
     /** Called before the world loads its data. */
@@ -77,7 +82,7 @@ public final class Gate {
 
     private static boolean host(CommandSourceStack s) {
         MinecraftServer server = s.getServer();
-        if (server.isDedicatedServer()) return false;
+        if (dedicated(server)) return false;
         if (s.hasPermission(2)) return true;
         var p = s.getPlayer();
         return p != null && server.isSingleplayerOwner(p.getGameProfile());
@@ -93,15 +98,17 @@ public final class Gate {
     }
 
     private static int status(CommandSourceStack s) {
-        s.sendSuccess(() -> Theme.msg(on
-                ? "Neoplex rules are on in this world. /neoplex off turns them off."
+        boolean marked = Files.exists(marker(s.getServer()));
+        s.sendSuccess(() -> Theme.msg(on && !marked
+                ? "Neoplex rules are on until this world is closed, then they turn off. /neoplex on keeps them."
+                : on ? "Neoplex rules are on in this world. /neoplex off turns them off."
                 : "Neoplex rules are off in this world. /neoplex on turns on insurance, land prices, the government and the rest of the server's rules here."), false);
         return 1;
     }
 
     private static int set(CommandSourceStack s, boolean want) {
         MinecraftServer server = s.getServer();
-        if (want == on) return status(s);
+        if (want == Files.exists(marker(server))) return status(s);
         try {
             if (want) Files.writeString(marker(server), "Neoplex Core rules are on in this world. Delete this file, or run /neoplex off, to turn them off.\n");
             else Files.deleteIfExists(marker(server));
@@ -109,19 +116,21 @@ public final class Gate {
             s.sendFailure(Component.literal("Couldn't save the setting: " + e.getMessage()));
             return 0;
         }
-        if (want) {
+        NeoplexCore.LOGGER.info("Neoplex Core turned {} in this world by {}", want ? "on" : "off", s.getTextName());
+        if (!want) {
+            // Turning off takes effect when the world is next opened, so nothing is left half done
+            // (open trades, kept items, forced chunks, removed recipes).
+            s.sendSuccess(() -> Theme.msg("Neoplex rules turn off when this world is next opened. /neoplex on before then keeps them."), false);
+            return 1;
+        }
+        if (!on) {
             on = true;
             registerEvents();
             NeoplexCore.setUp(server);
-        } else {
-            on = false;
-            unregisterEvents();
+            for (var p : server.getPlayerList().getPlayers()) Events.joined(p);
         }
         for (var p : server.getPlayerList().getPlayers()) server.getCommands().sendCommands(p);
-        NeoplexCore.LOGGER.info("Neoplex Core turned {} in this world by {}", want ? "on" : "off", s.getTextName());
-        server.getPlayerList().broadcastSystemMessage(Theme.msg(want
-                ? "Neoplex rules are now on in this world. Type /pp to see your status."
-                : "Neoplex rules are now off in this world."), false);
+        server.getPlayerList().broadcastSystemMessage(Theme.msg("Neoplex rules are now on in this world. Type /pp to see your status."), false);
         return 1;
     }
 }

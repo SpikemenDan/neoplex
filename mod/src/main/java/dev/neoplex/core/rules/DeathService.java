@@ -99,10 +99,22 @@ public final class DeathService {
         PlayerRecord r = data.player(player.getUUID());
         if (r.keptInventory == null && r.keptXp < 0) return;
         if (r.keptInventory != null) {
-            player.getInventory().load(r.keptInventory);
+            var inv = player.getInventory();
+            if (inv.isEmpty()) inv.load(r.keptInventory); // the usual respawn: every item back in its own slot
+            else { // they already carry things (the rules were off for a while): never overwrite, add or drop
+                var kept = new net.minecraft.world.entity.player.Inventory(player);
+                kept.load(r.keptInventory);
+                for (int i = 0; i < kept.getContainerSize(); i++) {
+                    var st = kept.getItem(i);
+                    if (st.isEmpty()) continue;
+                    if (inv.getItem(i).isEmpty()) inv.setItem(i, st);
+                    else if (!inv.add(st)) player.drop(st, false);
+                }
+            }
             r.keptInventory = null;
         }
-        if (r.keptLevel >= 0) { // level and bar exactly as they were (totalExperience isn't reliable after enchanting)
+        boolean fresh = player.experienceLevel == 0 && player.experienceProgress == 0;
+        if (r.keptLevel >= 0 && fresh) { // level and bar exactly as they were (totalExperience isn't reliable after enchanting)
             player.setExperienceLevels(r.keptLevel);
             player.experienceProgress = r.keptProgress;
             player.totalExperience = Math.max(0, r.keptXp);
@@ -112,6 +124,7 @@ public final class DeathService {
         } else if (r.keptXp >= 0) {
             player.giveExperiencePoints(r.keptXp);
             r.keptXp = -1;
+            r.keptLevel = -1;
         }
         player.inventoryMenu.broadcastChanges();
         data.setDirty();

@@ -55,5 +55,19 @@ public final class NeoplexCore {
         LandRules.clearCache();
         claimListenerAdded = false;
         Gate.stopped();
+        // One game run can open several worlds: forget everything this one held in memory.
+        dev.neoplex.core.land.LandNames.resetForNewWorld();
+        dev.neoplex.core.rules.ZoneService.resetForNewWorld();
+        Events.resetForNewWorld();
+        dev.neoplex.core.hud.BalanceSidebar.resetForNewWorld();
+        dev.neoplex.core.gov.Government.resetForNewWorld();
+        dev.neoplex.core.bank.AtmService.resetForNewWorld();
+        dev.neoplex.core.rules.CombatTracker.resetForNewWorld();
+        dev.neoplex.core.market.Warehouse.resetForNewWorld();
+        dev.neoplex.core.gov.Law.resetForNewWorld();
+        dev.neoplex.core.trade.TradeManager.resetForNewWorld();
+        dev.neoplex.core.market.Vintage.resetForNewWorld();
+        dev.neoplex.core.gov.Role.resetForNewWorld();
+        Perf.reset();
     }
 }
