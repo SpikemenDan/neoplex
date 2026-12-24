@@ -546,7 +546,7 @@ func (u *ui) step(c *widget.Clickable, icon []string, desc string) layout.Widget
 type optionWidgets struct{ check, info widget.Clickable }
 
 // option is a checkbox for an optional mod, centered under the main button.
-// Its info icon explains the mod while the pointer or keyboard is on it.
+// Its question mark explains the mod while the pointer or keyboard is on it.
 func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions {
 	w := u.optional[o.ID]
 	if w == nil {
@@ -583,7 +583,11 @@ func (u *ui) option(gtx layout.Context, v view, o core.Option) layout.Dimensions
 					return w.info.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 						semantic.DescriptionOp(o.Detail).Add(gtx.Ops)
 						// The room around it makes it easier to point at.
-						return layout.UniformInset(4).Layout(gtx, centered(10, 13, info))
+						col := coralText
+						if w.info.Hovered() {
+							col = ink
+						}
+						return layout.UniformInset(4).Layout(gtx, u.text(13, col, "?"))
 					})
 				})
 			}),

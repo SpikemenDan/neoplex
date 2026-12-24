@@ -104,9 +104,6 @@ func (l *launcher) run() error {
 		switch e := l.win.Event().(type) {
 		case app.DestroyEvent:
 			return e.Err
-		case app.ConfigEvent:
-			ui.whimsy.focused = e.Config.Focused
-			l.win.Invalidate()
 		case app.FrameEvent:
 			gtx := app.NewContext(&ops, e)
 			ui.layout(gtx)
