@@ -11,7 +11,7 @@ import net.minecraft.network.chat.TextColor;
  * something (safe vs Rogue, good vs bad).
  */
 public final class Theme {
-    public static final int ORANGE_RGB = 0xF26B1D;
+    public static final int ORANGE_RGB = 0xFF8559;
     public static final TextColor ORANGE = TextColor.fromRgb(ORANGE_RGB);
     public static final Style ACCENT = Style.EMPTY.withColor(ORANGE);
 

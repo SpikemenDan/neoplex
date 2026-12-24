@@ -27,6 +27,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 * Drifters need a land warrant per chunk (`/gov warrant <player> land <chunks>`) and pay 256 extra per chunk. Their land stays a Safe Zone but pays 32 per chunk a day. A Settler who becomes a Drifter keeps their land and starts paying. While their debt is over 1,024 (`landRepossessDebt`), each daily bill takes back a chunk with no refund.
 * `/land name <name>` names the land you stand in. Walking into a different land shows its name, owner and party; all wilderness reads "Rogue Lands".
 * Ships claimed with AeroClaims can be broken, shot and looted in the Rogue Lands (`rogueShipsUnprotected`). In Safe Zones only the owner's team, or the Sheriff with a warrant, can touch them.
+* Split the Atom blasts don't break Safe Zone blocks, and players standing in a Safe Zone take no blast damage, heat, instant radiation or fallout. Reactors, waste and carried sources are dangerous everywhere.
 
 ### Money
 * Money is Numismatics coins or a bank balance. Coins turn into bank money and back at the **government bank** (a certified bank book on a lectern) or at a player's ATM. The government bank is the mint: deposits go into its vault (or are melted if it's full) and withdrawals come from the vault or are minted, so it always works and the treasury is never involved.
@@ -94,7 +95,7 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 ## Tested
 
 * 27 unit tests: land price maths, stock-based prices (flipping and splitting gain nothing), shipping pay, base values from recipes, price history and chart drawing.
-* A two-player bot test passes 174 of 174 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, placed bounties, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
+* A two-player bot test passes 176 of 176 checks on a minimal server (OPAC plus this mod, ledger economy): claims and prices, Safe Zone PvP, grace period, combat logging, insurance and the 24 h switch, deaths and recovery fees, the bank, the market and the farmer's market (counters, stock prices, imports, money conservation, audit), shipping docks and receipts, economy warrants, donations, roles and employees, farm tax, placed bounties, ATMs and robbery alarms, the bounty, warrants, Drifter land, the sidebar, `/trade`, `/price`, `/chart` and `/economy`.
 * The full server pack boots with it, and `/ppadmin selftest credit` passes against the installed Numismatics.
 * On the full pack, base values come out for about 2,000 items from 6,700 recipes in about 0.2 s.
 

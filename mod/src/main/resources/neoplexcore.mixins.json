@@ -11,7 +11,9 @@
     "OpacBreakMixin",
     "CreateHarvestTaxMixin",
     "NukeSafeZoneMixin",
-    "NukeEntityMixin"
+    "NukeEntityMixin",
+    "NukeFalloutMixin",
+    "NukePromptMixin"
   ],
   "injectors": {
     "defaultRequire": 1
