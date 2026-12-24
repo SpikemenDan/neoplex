@@ -1,0 +1,8 @@
+name = "recruits-1.21.1-1.15.2"
+filename = "recruits-1.21.1-1.15.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/WOg9lm4u/versions/IYZdzeH9/recruits-1.21.1-1.15.2.jar"
+hash-format = "sha1"
+hash = "950b96c29619523c517133f01bc4a7347e9c050b"

@@ -1,0 +1,8 @@
+name = "vista-1.21.1-7.0.0-neoforge"
+filename = "vista-1.21.1-7.0.0-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/zuARv1N7/versions/5aCndswx/vista-1.21.1-7.0.0-neoforge.jar"
+hash-format = "sha1"
+hash = "c7299e0b393256c69189c10756b98970ef0fafe1"

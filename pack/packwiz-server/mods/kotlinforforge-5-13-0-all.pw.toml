@@ -1,0 +1,8 @@
+name = "kotlinforforge-5.13.0-all"
+filename = "kotlinforforge-5.13.0-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar"
+hash-format = "sha1"
+hash = "b1d5563f4e3db9ec4a4a2b371560aa171d6de237"

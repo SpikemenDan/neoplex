@@ -1,0 +1,1033 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/bakery-common.toml"
+hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
+
+[[files]]
+file = "config/candlelight-common.toml"
+hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
+
+[[files]]
+file = "config/coreprotectneo-common.toml"
+hash = "5a7ebaff8077bc13a1a452bc443dc3a8212662a83f44cee1bfb997b1a7e7025d"
+
+[[files]]
+file = "config/farmersdelight-common.toml"
+hash = "289e31ae23559b505075f453c3d5529d8d3d8c658a2d05a8fca33358c1333d33"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "9a02c45a23feaf1ae991906cb3818cfc143a5950fe3551c69bdaa62ff0c4d372"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/a_life_well_lived.snbt"
+hash = "e49eaa2086c5c3d9bc4e532634dabf1491a865b868fff6c79855c176167d338b"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/airships.snbt"
+hash = "0013b977b29cdbd637fc7f28a2a9eb9be3259d3f5988d4713d15efc8c75bb863"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/art_music_and_film.snbt"
+hash = "e067578cbe7aa2aab90fd7f915bb34253bf611c9502c807b5a504e7599c31f39"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/bakery_and_sweets.snbt"
+hash = "2a122744794f2b08e7ef9ba733fdf2168551aa1dbbf6535560f43fb6244165e4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/by_land_sea_and_air.snbt"
+hash = "7633ba2068ad3137cfe9501ef566fc5ae9accda3bdb570ebf484fe90e235f67c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_connected.snbt"
+hash = "8264926e9ae332ab56b9b02ae822dba3a478c6a67cd98c36a140c82d683b8f10"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_deco_every_brick.snbt"
+hash = "2e6e8262b13a78c647e8b6b251db676672a81643d6aa7a51427afe38640d6d1b"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_deco_every_metal_piece.snbt"
+hash = "adfbaed4c3167db2681f130934955869249599d1738aeaee6520d7cd54f9c630"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_every_machine.snbt"
+hash = "966891a1cfd0146eacc8f8deb17b56a672a4632fc59d1431900353005a47750b"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_every_material_and_treat.snbt"
+hash = "c882691710b5909ae245051d9bdd0e4c86b20bdb463dedf277caa135dcbbbc17"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_every_moving_part.snbt"
+hash = "577dadba21d8c19061cd6583eb14ec61ecbc45800aef344613c304a4b43895f7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_every_signal_and_display.snbt"
+hash = "d4dcf76bdcfe91b62752d9ed7486451ca35664fa59f0436cc73e6d900df5f4dd"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_every_tool_and_gadget.snbt"
+hash = "a4754c4e88fc45855825395ceec4a6b99473733a2271af524fcc853d1c5b31ab"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_first_machines.snbt"
+hash = "f5f96a444fc4827badc873b78e4bf9397377064850d8b2290d0d07158913544f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_fluids_and_contraptions.snbt"
+hash = "f18016d3a2a5a1fde4e6fe34faafd97d7a51e247859bf6463cd708f4a39fdae5"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/diesel_generators.snbt"
+hash = "6ab63f784815fd37ccd4e44172efc6c4367d0d1682960412cc9bd27dcccc3191"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/dinner_by_candlelight.snbt"
+hash = "08e6f4940eb91f62a5fa76a75e659c9afb58be13a20115554dd57bc5a0d1bdbe"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/eat_different_foods.snbt"
+hash = "23edfb8e2cb687cbb2e96f514ed94881e5b0560c01c788db28b885eb1e81caa8"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_airship_part.snbt"
+hash = "3160c5a367d44e26b417944943b474b2bcc40767b23cafb00dfbc6f2b67fb476"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_armor_trim.snbt"
+hash = "2ef16806a4d093c63a2ebd2a509d8b91e8fc30fe5d2c617ecbbdabaef7206929"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_art_and_film_tool.snbt"
+hash = "fb20fd214dbf22e5d7c4e8f51131de4237de7c772c83db3441a4ae3b9688b337"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_backpack_and_upgrade.snbt"
+hash = "6f39168812162476ca0f906902b88c5d04cbf7d27acfed90666c90162af14c73"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_bakery_bar_and_cellar_piece.snbt"
+hash = "9b653fabee2a689f91d4c3b072a6477f02d629badd01bc88fd57302d933d6e20"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_bakery_treat.snbt"
+hash = "e66efa2171e2325388fc93079dff6c26f6ad1e6c65dd99b5b1f1256be5a93890"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_beer_whiskey_and_pub_meal.snbt"
+hash = "3c397ca7f6c9321bf3bbc7de0b9fea0d33182c75427e310049b414b4f9164c2a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_boss.snbt"
+hash = "40a99b11f9d31f6572ff9ab0fdfc948e79e5d66f26a5aab742f6cf85a2f28bc3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_candlelight_dish.snbt"
+hash = "0c26279ed60ac94bc47425e2f522d591a42f6e552e94357753240237f5bed477"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_cannon_and_shell.snbt"
+hash = "5fe5f834537114a8d147e31ee6d53e1321a4228d02cbbcd6479ddd2af3934026"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_cheese.snbt"
+hash = "f25072b649440906bbd4a8a468c594b5287e8dd1bf647294964dc467b7a220e3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_cockpit_control.snbt"
+hash = "0ecf03ca45c0e473c47546bf70443e99f1631de023486bbb2bdc61087b175499"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_coin_and_shop_block.snbt"
+hash = "802aa083f1fe360d85e17a2b48f6184836b6116f5f0a871567331339b2c78f59"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_color.snbt"
+hash = "a7aa3d7db96b8af6d75a3ceaee4f76c0a09e6ee61c21f2d3398b11fa5347bb40"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_copycat.snbt"
+hash = "21062194b775f458d7bc8c3ab563300b37862892bbeb2a5e7efc5928db5d036a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_cozy_meadow_thing.snbt"
+hash = "afe6e19d3974b5c5bb45076879225ce4731f4a350b23fa0d6c77ad3d76f0a95d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_crop.snbt"
+hash = "435087903ab415e13862c3da120e65d9e4a56fb09ab26b0ded8420ec15c50f49"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_desi_delight_dish.snbt"
+hash = "ba099a78dd12654244c93650a6c9c43a1fcd5e463a63679d99657ee35b417bd4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_end_s_delight_meal.snbt"
+hash = "0ceb8de234c338d69ae38282f1cbc4e70d1264c93d46c0a391d538c100253cc9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_farm_charm_dish.snbt"
+hash = "18b8228ab08738adadb62abcb4b3a1a0b3701f35a17aea5ffdb9f2ca0431d7da"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_farmer_s_delight_meal.snbt"
+hash = "7666eede6691513d7d5971202ce1a789401cc0bc2b44aa3c7e0f7daaca002514"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_fish.snbt"
+hash = "619c91d74b331014faed4bc414f2e2fe18adcb54bb65a475885609b50bbb231a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_flower_and_sapling.snbt"
+hash = "7c35fc785c1232efe8dad09dc707f27649791d11253e9494bc56fd141ed33942"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_great_treasure.snbt"
+hash = "a5b756faba2eaf02caafd1ba58d23129b086188ff91c1ce2d59ae9332176606d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_gun_and_upgrade.snbt"
+hash = "04fdf9fa5d823f9c9046531125e787bfc2dfc51a670726d2a273b5666eaf93cc"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_kitchen.snbt"
+hash = "b2a9a23e32badd3fa88a6f6f3a8bb844058e6114ec2e34899965f60750ba7d64"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_little_creature.snbt"
+hash = "0922630f5c43c75b565f877a4eea7fd25b190bc5f37149ed3517c6a929297a2c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_miner_s_delight_meal.snbt"
+hash = "35bc1e1a57fc6f97f9609b5d3f2190d075ebfcecae0e81bcbd0abe51006f6e43"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_mob_drop.snbt"
+hash = "52d4a6f9567caa0baa25bdfd8e92b771fefe0d1f4b8d1667987aa3a184a5ba68"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_more_delight_meal.snbt"
+hash = "5d83fa663b234550fd50edda0b02ec1696674a6934cbe413ba9494f442967715"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_music_disc.snbt"
+hash = "86620c0b356ee1b4371eb7e9b7d58ea21ad625a4100631338fbdd408c413734d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_nether_s_delight_meal.snbt"
+hash = "ff2b734162820243d0cfcd2f6bf4f37ab0ddc1486a3ccdc7adbd176f76a5d15d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_ocean_s_delight_meal.snbt"
+hash = "3ab55493bc1ec7b33f513d6b1fef863650618206f2f2664256729f1bbe35663f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_outfit.snbt"
+hash = "cbd688ccd374dd6abe26e51f17e72836c7c62d41823ff9c0b644c5e01c250fa6"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_pottery_sherd.snbt"
+hash = "2115bbaddd191d94fc3cd573c30f5d31901561023b48bbf237ed5caa5a4b8caa"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_radar_part.snbt"
+hash = "01957994bf0dd366aa8440a40c00d3e32b33b12bf068974b7715aad6e67dfcb4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_rod_part_and_fish_mount.snbt"
+hash = "4ab6ea8784abc041900081baac3019f4cecb3d4d78a0317533d16bb3c7888166"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_table_and_chair.snbt"
+hash = "0eec46414c9c49a4719e6100bf6cdfde9bdf3c45b52c39fb394269e9a605e786"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_tea_and_coffee.snbt"
+hash = "b39d3f814049781bdea5601c912419d951e3969c9fe0d5ea877dad8071376a27"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_train_part.snbt"
+hash = "1063d2196640d4093a40e31ab4daba7946157e7ea2a67675da4826c7798ad648"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_ube_s_delight_dish.snbt"
+hash = "2e6a2f4434c030b96450461ef41051a87c0a28b4cb22c6eb3915d6b30f238e53"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/every_wine.snbt"
+hash = "0007260d0ae42c8861a7fd1228e31fdca4420ca81402366f4aa7a65dfe417b04"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/explore.snbt"
+hash = "c2b4414300c48102ecd0e17df1f4e6bcbc9edaefb71ea4d22ba6e8592bcee329"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/fishing.snbt"
+hash = "c1e76b1dbf4004556121eb4b5f807a8057992d4151f48ff8181b4caefc032c0f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/food_from_everywhere.snbt"
+hash = "91d81fc8bb9b3b78a6e2626824118ee836691bdb56cac137bffd061e0b04c236"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/fuel_and_power.snbt"
+hash = "dce9d5db5294bbf82380228f6becbe0c0695515788abeae1790c359dad9cb763"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/getting_started.snbt"
+hash = "7e4ee37724003745cd0ee4cb155ae94fb661ecbce15f25a643171e373eb7cedb"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/meadow_and_cheese.snbt"
+hash = "1aeab74dded4f03be2935155754b79e09a1a17d04de069a9cb95c90e132909e0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/monster_hunter.snbt"
+hash = "ba4ed4d372e89538b9bc859e92d7a41a2202a1c4f96374b448e7b4e467b77530"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/more_create_parts.snbt"
+hash = "17051ce4dd2d53c4a5ba82ce20f5a95233d7f0e6a5dac25324ce4dc6a7288051"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/on_your_own_two_feet.snbt"
+hash = "403237589ed0af9d23ccc5664f5896937d81d48fd01d8716ce42287790541a14"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/recruits.snbt"
+hash = "e3e2053704def4073214294af0186a5c799317e7bd925b830567d91dc3e5975e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/seasons_and_crops.snbt"
+hash = "5df8895c9730dc1cc7ebecb6f9a3b37865bdd05b8b2c980599ccd234f9e9c89b"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/the_kitchen.snbt"
+hash = "2a020ce411a8f0ff6b61c24c9e7dad2fbaa416497c5333ae34b77395967559a2"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/thrusters_and_off_road.snbt"
+hash = "788c3348609e3d738cefbb3f74368448a99b8c5a84b376cb17a7161b25fc14a7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/trains.snbt"
+hash = "e30335d1d018f9be9aa56f834275c21b8ef5de3356d1b0c61ee8a0e9b5567c4c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/weapons_and_radar.snbt"
+hash = "78d5cdb9f9c40ac112b91d126b87635530fe5f9647c9bdc486847c19beb5551d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/wildlife.snbt"
+hash = "fb46cd9df3cc6c1874fd395ea691f59457e6cbbd5a29afcdf07bcfbe73670b97"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/wine_beer_and_tea.snbt"
+hash = "89d4b0d074dc4e3c9e863144e716e42705aa30449b4fddb2ea0c803fd72d96ad"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "643581f819343f21f406142156f7c9dc91d0770a86500330235edd04ebee295a"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "9f86f004a404f580c35ec641e1c52035e210ddf9fe52756416216b83f23cb373"
+
+[[files]]
+file = "config/handson_fishing-server.toml"
+hash = "600a4137ea0632e6f08931873772f730a51ada798ee672dd3fb9cae57a16f5ca"
+
+[[files]]
+file = "config/herbalbrews-common.toml"
+hash = "efc0997b4982c680c0ff4b0b5e6dd827e9de16d183f49f7eba0d971d5cab6d9d"
+
+[[files]]
+file = "config/immersive_paintings/common_config.toml"
+hash = "be4e32810d12ba72078ad16823d0d0cefffc22b92a380565d0af7d092b026e00"
+
+[[files]]
+file = "config/meadow-common.toml"
+hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
+
+[[files]]
+file = "config/mixauth-server.toml"
+hash = "197a917fdc25433c1c2b67f77cc3af420a5c5d9592f153679a7b76631d30104f"
+
+[[files]]
+file = "config/mynethersdelight-common.toml"
+hash = "97964f6f88577ecb6498750ad0dc7e8edd9b5ecc6abe18f45606a726406ed84b"
+
+[[files]]
+file = "config/ragdoll_corpse-common.toml"
+hash = "04cb1fb47c20fe95d2df774910581e9a086ef085fec5ec951cb473794b79ea98"
+
+[[files]]
+file = "config/recruits-server.toml"
+hash = "279247287342b247e3e275b00222fc386ac27528fae1880340c34632ebeb2693"
+
+[[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
+
+[[files]]
+file = "config/solclassic-server.toml"
+hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
+
+[[files]]
+file = "config/ubesdelight.json"
+hash = "1d684604123e09e86518166a05369b23ebe7a50238508ad4be6604c59386f2a6"
+
+[[files]]
+file = "config/vinery-common.toml"
+hash = "6674f824fdba3ca1a972e811cca0321d674ea3b2e0d03475e77e53d570221f0f"
+
+[[files]]
+file = "mods/aeroclaims-0-9-5.pw.toml"
+hash = "1191188993520a668562d4ccf07ac28463c147b8a6c8ae19ba3fd3c81d08f0b5"
+metafile = true
+
+[[files]]
+file = "mods/aerocopycats-1-1-1.pw.toml"
+hash = "dc374ba8b3c47a474811d4ecb9efea6094b5c3faea45b4487693d5fa46d8c1d9"
+metafile = true
+
+[[files]]
+file = "mods/aeroworks-1-5-0.pw.toml"
+hash = "85c047e1c5469f4ee616fad55bfda4502cec648804f04a068dc264f24b52fdf5"
+metafile = true
+
+[[files]]
+file = "mods/ai-improvements-1-21-0-5-3.pw.toml"
+hash = "8b84109ee1ca30ef14fa1327588666dda03cff9bb67c1f43a3d678815b0a630d"
+metafile = true
+
+[[files]]
+file = "mods/aileron-1-21-1-neoforge-1-1-4.pw.toml"
+hash = "a98b2d06487f872e57b6ea46691b5386b39c4d8fd18752e4019f9063cdd488e6"
+metafile = true
+
+[[files]]
+file = "mods/appleskin-neoforge-mc1-21-3-0-9.pw.toml"
+hash = "dacbc17346463c02da20c4807343aa5f40d3962937bfb64b58c35d8769ceacef"
+metafile = true
+
+[[files]]
+file = "mods/aquaculture-1-21-1-2-7-22.pw.toml"
+hash = "e380c41d20d335caa0ef7d9f23c68ae9fd9e88f9fa10ee3daf1f9f9b5b0d4f7c"
+metafile = true
+
+[[files]]
+file = "mods/architectury-13-0-12-neoforge.pw.toml"
+hash = "5bffcaf824d494df9d79360510d68ba21199004124a4a4e72bbee4399c8de02a"
+metafile = true
+
+[[files]]
+file = "mods/balm-neoforge-1-21-1-21-0-68.pw.toml"
+hash = "c3fd0c2392f9b8648d8963f7aa8fe0fdaaa7c43eec1ea3f8787489c682ff7b1a"
+metafile = true
+
+[[files]]
+file = "mods/c2me-neoforge-mc1-21-1-0-4-0-alpha-0-124.pw.toml"
+hash = "3a8bbf1e3a423933f77f200aa8e3b05e26e1e1f90fe24f07926bee45813190f9"
+metafile = true
+
+[[files]]
+file = "mods/cgs-aeronautics-compat-1-1-0.pw.toml"
+hash = "246ff558c69fe8fd4489ee56675838bb3f7080f1e71ea245b3f278861aecdf89"
+metafile = true
+
+[[files]]
+file = "mods/chunky-neoforge-1-4-23.pw.toml"
+hash = "b845b069153d26e036e92e14fb84d38678e9aac4a6e97538f6661187956291eb"
+metafile = true
+
+[[files]]
+file = "mods/chunkyborder-1-2-18.pw.toml"
+hash = "6f8d012aaae99b464b0da2da3a4305fa6c1c75f0a16a7ea296a0ab5ef3467cdc"
+metafile = true
+
+[[files]]
+file = "mods/copycats-3-0-11-mc-1-21-1-neoforge.pw.toml"
+hash = "866e9ccaa47bfba9ff1ef17827f213aca3cb7bbf39df19b38949022feb1dff42"
+metafile = true
+
+[[files]]
+file = "mods/coreprotectneo-1-0.pw.toml"
+hash = "ddae3b58740320534671c6b53eb4ef313288771b7fee4cb844269246b04227cb"
+metafile = true
+
+[[files]]
+file = "mods/create-1-21-1-6-0-10.pw.toml"
+hash = "369e152747dd81307e9a347ed771640eea44f05ddc94321a642ea196eb772b11"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-bundled-1-21-1-1-3-3.pw.toml"
+hash = "2c595adc44c2ac9e85d3bb38e0b7723725a9ad002fb5ec2e517aa23cebb68676"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-lift-patch-1-1-0.pw.toml"
+hash = "bf8694208ccb2f8f3c2059988467f875e95505e087f564fbf8f8f8998297e4d4"
+metafile = true
+
+[[files]]
+file = "mods/create-connected-1-3-4-mc1-21-1.pw.toml"
+hash = "808b3bb94543de0d92a650cab888e41cfa80daa82010f0c514454fecacadca42"
+metafile = true
+
+[[files]]
+file = "mods/create-dupe-fix-1-21-1-1-2.pw.toml"
+hash = "bb0b86f249657beb41c084249f4d337601c79827abd2d958eaf65afd69ef221b"
+metafile = true
+
+[[files]]
+file = "mods/create-flight-control-neoforge-0-9-1.pw.toml"
+hash = "06ab11400fad384455496746b903959ae63ec6e3d2ffa79ef53bc41910a27d2d"
+metafile = true
+
+[[files]]
+file = "mods/create-gunsmithing-1-21-1-1-4-9.pw.toml"
+hash = "c7282ccd6757ebae59c024f782d74b66412d81da51a40bc365e57485cc166aa7"
+metafile = true
+
+[[files]]
+file = "mods/create-radar-5-1-3-1-21-1.pw.toml"
+hash = "52133f0758ed175c012f30165e6a8c91efba39418ec0176a6e8287397a578ca7"
+metafile = true
+
+[[files]]
+file = "mods/createbigcannons-5-11-7-mc-1-21-1.pw.toml"
+hash = "b293512c4a88fd439300850720fe96d2eb3e8f31797cb9f0a25ed73dc7681bec"
+metafile = true
+
+[[files]]
+file = "mods/createdeco-2-1-3.pw.toml"
+hash = "aa71524676ec878d39f52da708a15895fc8e986da81f41463f630c80f3c4e8d2"
+metafile = true
+
+[[files]]
+file = "mods/createdieselgenerators-1-21-1-1-3-16.pw.toml"
+hash = "586597e289f38189e842973326b938edee56624145ccb921a95150d7774a10ce"
+metafile = true
+
+[[files]]
+file = "mods/createlazytick-2-7-36-6-0-10-neoforge-1-21-1.pw.toml"
+hash = "90102f6101d454521a5d2d43ecb1abffbe71f7cb5619bc47373db9fd0c392786"
+metafile = true
+
+[[files]]
+file = "mods/createnumismatics-1-1-0-neoforge-mc1-21-1.pw.toml"
+hash = "5ba7b4f83b46d00eed33c11e24315e0befd75b7593a83e02b30bc283e9d5f90d"
+metafile = true
+
+[[files]]
+file = "mods/createpropulsion-2-1.pw.toml"
+hash = "cc4005591b0af342303c3426f47ba8551c5f019d40fd4bd61a2cb53083fd82b3"
+metafile = true
+
+[[files]]
+file = "mods/createrailwaysnavigator-0-10-1-beta-mc1-21-1-neoforge.pw.toml"
+hash = "973aecf1df80a5cb389f5b8a8aa222e7a1230fc3832a5042a37aab591946d160"
+metafile = true
+
+[[files]]
+file = "mods/cristellib-neoforge-1-21-1-3-1-7.pw.toml"
+hash = "0af0000fa5bd85ee3bcfa259d0246277a57b96d4ddd8cbd4523a3a258b584a59"
+metafile = true
+
+[[files]]
+file = "mods/curios-neoforge-9-6-1-1-21-1.pw.toml"
+hash = "75b8fc4228ef999f5c58a8f083fdf7c855360f25917434f837431cf60da4da5e"
+metafile = true
+
+[[files]]
+file = "mods/delightlib-26-05-18-1-21-neoforge.pw.toml"
+hash = "7bbd59bd0578e66198a4cec5e339f3251f04328693fdd47953945ec82871e66d"
+metafile = true
+
+[[files]]
+file = "mods/diegesis-neoforge-1-21-1-1-0-0-beta-29.pw.toml"
+hash = "4a656ac200808cbdf7d1352afd0d6aea3e432ed012e1813a3fc4a6085b73712b"
+metafile = true
+
+[[files]]
+file = "mods/displaydelight-1-7-0.pw.toml"
+hash = "41a721455f64f0def47c59a282552f193c7f5568b55dd0120110bd722d752632"
+metafile = true
+
+[[files]]
+file = "mods/dragonlib-3-1-0-beta-3-mc1-21-1-neoforge.pw.toml"
+hash = "936a80fc60a8c08eae0ddf42addb64f3f15b4dd4887274adbbf821a6081458fd"
+metafile = true
+
+[[files]]
+file = "mods/ends-delight-2-6-1-neoforge-1-21-1.pw.toml"
+hash = "939144a4999ce9f45127d1560317f7be6488520bfa4c111e373f3b49763ff820"
+metafile = true
+
+[[files]]
+file = "mods/etched-5-1-0.pw.toml"
+hash = "7399222e9d064a36136a934a7950fd11ab45eff3786a67e0420864ae7fb74ff6"
+metafile = true
+
+[[files]]
+file = "mods/farmersdelight-1-21-1-1-3-4.pw.toml"
+hash = "97a5875f20b9a163196d303cc4958b6f72124b973eda80d9bc6a429a3433e4af"
+metafile = true
+
+[[files]]
+file = "mods/fastsuite-1-21-1-6-0-7.pw.toml"
+hash = "84377f89b28115120cff9a5e493e3bd415bdcc8f4d73831eabf5c3f235b82d87"
+metafile = true
+
+[[files]]
+file = "mods/fastworkbench-1-21-1-9-1-3.pw.toml"
+hash = "a466e16b7e323504d861426c69fdf202ec0b575dcb43f4fc259f0fa651ff9adf"
+metafile = true
+
+[[files]]
+file = "mods/ferritecore-7-0-3-neoforge.pw.toml"
+hash = "25dd6f99e3e851db6b072a7539a02fece3501a59cc20c330920d91e12a3bd89d"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library-neoforge-2101-1-37.pw.toml"
+hash = "7845eb8b671f6d40dd9b9c0051b8f03e485112d3b7b96736f0e85f3c83e17133"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-neoforge-2101-1-28.pw.toml"
+hash = "57e8d3726cd9284d35d8b5dd50b0e640321ec22ecb6e1d679d25c7c47c94b579"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-neoforge-2101-1-11.pw.toml"
+hash = "f3b06e374beb20ff4d75f49f76dfa28d5b1dff9cf85e05b78bef7e4b2776ef61"
+metafile = true
+
+[[files]]
+file = "mods/fzzy-config-0-7-7-fix1-1-21-neoforge.pw.toml"
+hash = "59a007c7544d81e3ec12136e12e5cf8bdd814716b9a927014489018f35dc770a"
+metafile = true
+
+[[files]]
+file = "mods/geckolib-neoforge-1-21-1-4-9-6.pw.toml"
+hash = "607a0c89b3c88886e9a87f6b483346c361bc5d52ac946b6aec225f120ff50f23"
+metafile = true
+
+[[files]]
+file = "mods/glitchcore-neoforge-1-21-1-2-1-0-2.pw.toml"
+hash = "f3f158e73047a615e589fe5de30ae4ef5c0ef77ab4f599a52054d684559d23e0"
+metafile = true
+
+[[files]]
+file = "mods/handson-delight-neoforge-1-21-1-1-10-1.pw.toml"
+hash = "9d447768ee0d10ba2f97b9fad6b93b40b441521510fb6b715d3195cfb250fd09"
+metafile = true
+
+[[files]]
+file = "mods/handson-fishing-neoforge-1-21-1-1-2-0.pw.toml"
+hash = "68044b0cd9d4a63b22f895a5fc5f652284a730331b1b5d04c7d32e0905385c62"
+metafile = true
+
+[[files]]
+file = "mods/handson-letsdo-neoforge-1-21-1-1-3-5.pw.toml"
+hash = "2c3521f904d3316e2e0c516fac7455c7ca8cc910c45b4789c0216b3649982fbf"
+metafile = true
+
+[[files]]
+file = "mods/immersive-paintings-neoforge-1-21-1-0-8-2.pw.toml"
+hash = "0d8858471a8dca951558af663fa70a4e0c69aca93445da739e32ab6d91c7f2ce"
+metafile = true
+
+[[files]]
+file = "mods/incendium-1-21-x-v5-4-4.pw.toml"
+hash = "f68114a69329601182a501e02e80f1905a7f3c204ebc494b5bf601b434d4fc7f"
+metafile = true
+
+[[files]]
+file = "mods/jade-1-21-1-neoforge-15-11-0.pw.toml"
+hash = "1ced97465cf3f5765616eabbf09f129e94da9949f94f673f500d76525d4ebd82"
+metafile = true
+
+[[files]]
+file = "mods/jei-1-21-1-neoforge-19-76-1-484.pw.toml"
+hash = "018b17fa5bc2013e20d80dacbd34bf45ba1ab14d65cfdcbe4b6d19804103cc35"
+metafile = true
+
+[[files]]
+file = "mods/kotlinforforge-5-13-0-all.pw.toml"
+hash = "99920676b72027dd9ad914b4bfcb34fff7b34e919f64b31680816d62aedc9c58"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-bakery-neoforge-2-1-12.pw.toml"
+hash = "855d366f6ad49b1b64e8138cf6307fa77f489ce4a1016269fdd301de70a00302"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-brewery-neoforge-2-1-15.pw.toml"
+hash = "68c1558900e98364abfe8b904ecbe4797619cf865776f62138ef2a9e1f0fbb7c"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-candlelight-neoforge-2-1-17.pw.toml"
+hash = "3488f14fbe8629e56ae9bf587afa23dd3fd60526c19a1109d3d8ad0d3eaee84d"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-farm-and-charm-neoforge-1-1-31.pw.toml"
+hash = "3c109ca2578193f6bb94239e3455d8b75b71ef28b57440f108f7ac4fefe8197c"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-foundation-neoforge-1-1-3.pw.toml"
+hash = "ac2fc4bdce3c81603172855ba5faf0667799af7fd1768b807bcadd5503137256"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-herbalbrews-neoforge-1-1-4.pw.toml"
+hash = "e92c07e7c2cfcdf8407bdce6ad64470ed5d8775b2051c741eedbb01962eef6aa"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-meadow-neoforge-1-4-13.pw.toml"
+hash = "b6a27283ca11f55deebc3c24f5a82f6d2666d145c1a3e739ac786f24aee9e746"
+metafile = true
+
+[[files]]
+file = "mods/letsdo-vinery-neoforge-1-5-7.pw.toml"
+hash = "5344f6f325bdd8a37ac3fb3a6031f8fe9744dc3a9846e9e22419c4aa216bcd69"
+metafile = true
+
+[[files]]
+file = "mods/lithium-neoforge-0-15-4-mc1-21-1.pw.toml"
+hash = "115a06cd96017ec4c96fa9d2de56fc33683fd69fd7f96de5d2af6f7a9de3be86"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched-1-8-1-neoforge-21-1.pw.toml"
+hash = "7f88b493c5a2baa9e2f8c48365d183f9afc65de22569453885d831af618c7912"
+metafile = true
+
+[[files]]
+file = "mods/loconautics-0-1-4beta.pw.toml"
+hash = "cf85b50b56ee71eedd5a310d615d77130fdae9c466cc13189d4e0e6d1d9f50be"
+metafile = true
+
+[[files]]
+file = "mods/lodestone-1-21-1-1-8-2.pw.toml"
+hash = "8c2f4bba9409566b337f95d7e54dea444cb22d0b120b2559c1add840b7d833b0"
+metafile = true
+
+[[files]]
+file = "mods/lootr-neoforge-1-21-1-1-11-38-128.pw.toml"
+hash = "480bb7db869208337c50f9c0b1ca7d2cd9b5655333cf8dbfa50581607ab74700"
+metafile = true
+
+[[files]]
+file = "mods/luckperms-neoforge-5-4-140.pw.toml"
+hash = "630f2eae75a5a2fb748f68535baa380f6cae954b233ccdbcfaf29b28a69dd1e3"
+metafile = true
+
+[[files]]
+file = "mods/mezz-config-1-21-1-neoforge-0-7-6-standalone.pw.toml"
+hash = "ddf214fc8b5504dd61c5b523bed54f3e78b1becf26224ec48d6b08e168e2397b"
+metafile = true
+
+[[files]]
+file = "mods/minersdelight-1-21-1-1-4-5.pw.toml"
+hash = "8f462fc9f34c5965594728bb97744d4c41d93057c5ee064848f59908b1e17c2b"
+metafile = true
+
+[[files]]
+file = "mods/mixauth-1-21-1-1-4-0.pw.toml"
+hash = "b36cd56411d495aad349d4689b466b50d8dceb519d7365d4e12a5d04f2aa3373"
+metafile = true
+
+[[files]]
+file = "mods/modernfix-neoforge-5-28-0-mc1-21-1.pw.toml"
+hash = "6d52e8aace4dee5fd11d682ea2d3c9a633454c1386ef60908f66121810659d29"
+metafile = true
+
+[[files]]
+file = "mods/moonlight-1-21-1-3-9-6-neoforge.pw.toml"
+hash = "a9fe98fefe40cda6f60b54d80e5d744543dac7fc02151764f9ddc8bcc3bbe2c9"
+metafile = true
+
+[[files]]
+file = "mods/moredelight-26-05-20a-1-21-neoforge.pw.toml"
+hash = "157310e48506564284cc99fc535a02c1fd74e02aac205f85c34d845077d1f30d"
+metafile = true
+
+[[files]]
+file = "mods/mynethersdelight-1-21-1-1-10-4-1.pw.toml"
+hash = "5261325ceb09d0c9c876544e2b5eed965be810723d6999658d1c875dc6737bbb"
+metafile = true
+
+[[files]]
+file = "mods/naturalist-2-0-7-neoforge-1-21-1.pw.toml"
+hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
+metafile = true
+
+[[files]]
+file = "mods/neoplex-core-0.18.0.jar"
+hash = "84c2c1b569f86711030a4589e88d93c767785054e34858c1aa5075155012a3bd"
+
+[[files]]
+file = "mods/neoplex-farming-1.1.1.jar"
+hash = "416b06eeed4461afe64a5b325a09b6f6e9561a6a673f175ec2e3b79b0371656c"
+
+[[files]]
+file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
+hash = "06b864284f7e80a29fbd2124ce2a59d137943fd4612a4bc741067d3be9fad0b5"
+metafile = true
+
+[[files]]
+file = "mods/nochatreports-neoforge-1-21-1-v2-9-1.pw.toml"
+hash = "15917dd63b6556d8357d8862060efe35a31468e1bd24d078efb5a7c12f7f1ff3"
+metafile = true
+
+[[files]]
+file = "mods/noisium-neoforge-2-3-0-mc1-21-1-21-1.pw.toml"
+hash = "205d46daa428118db2aa8f9ca02069e40b6defe716ceb39d5d9a51c679bd6af0"
+metafile = true
+
+[[files]]
+file = "mods/ntgl-1-21-1-3-2-0.pw.toml"
+hash = "1c2c04c30d91cb4bb653edfdc7b946321eb38bc035dfeac4a2f5ac274d20a881"
+metafile = true
+
+[[files]]
+file = "mods/nullscape-1-21-x-v1-2-14.pw.toml"
+hash = "323be466e31e6d77d19c69ad0db831fe5c15ac25bb8c0695c250bb473e5e0a69"
+metafile = true
+
+[[files]]
+file = "mods/oceansdelight-neoforge-1-0-4-1-21-1.pw.toml"
+hash = "3f4866e539a0a372304c64d2d991f7bc3bbaf81f7dae6641f9bb21595bdbdb4a"
+metafile = true
+
+[[files]]
+file = "mods/oelib-neoforge-1-21-1-0-2-3.pw.toml"
+hash = "5eb6ff828eef7bc8211b1847783b9eb9bf0e5555c3b17eefd526a07408cffb58"
+metafile = true
+
+[[files]]
+file = "mods/oneenoughitem-neoforge-1-21-1-1-0-8.pw.toml"
+hash = "5d580305d3ec7f3d7f269b5ed8eb670f7580869ad74747af7235c8ac962797ce"
+metafile = true
+
+[[files]]
+file = "mods/open-parties-and-claims-neoforge-1-21-1-0-34-1.pw.toml"
+hash = "26b449d3d27ef487a606c0de05c18dfd18d0d18ace95407785d7edd8cf1b7905"
+metafile = true
+
+[[files]]
+file = "mods/placebo-1-21-1-9-9-4.pw.toml"
+hash = "e065c1a4ed4456d9ff52fca4ca443be3c0327710a9a5d0b46e65134def2fa9ee"
+metafile = true
+
+[[files]]
+file = "mods/polymorph-neoforge-1-2-0-1-21-1.pw.toml"
+hash = "66c17989cdf4a557550b92209860a7e0d952b8116908b4d35fb5fce766475321"
+metafile = true
+
+[[files]]
+file = "mods/ragdoll-corpse-1-21-1-0-4-0.pw.toml"
+hash = "8dbf5ae0bc475c6ed631c048e1085ba25e5e50f219fbb7d5980a1edf01dcc97b"
+metafile = true
+
+[[files]]
+file = "mods/recruits-1-21-1-1-15-2.pw.toml"
+hash = "b08d1f4170bf249f63d5285c50ce18ad18ffcd0defaeee567f0e913868cde7d5"
+metafile = true
+
+[[files]]
+file = "mods/ritchiesprojectilelib-2-1-2-mc-1-21-1-neoforge.pw.toml"
+hash = "2c373cd1b98338ddf778d491a995957afdb84598265996af214d54d708264298"
+metafile = true
+
+[[files]]
+file = "mods/sable-neoforge-1-21-1-2-0-7.pw.toml"
+hash = "b24c0873df5deb992f03cfee448d5c468b9226b62067cbb35fec2c4d0566945e"
+metafile = true
+
+[[files]]
+file = "mods/sable-player-ragdoll-1-21-1-0-8-1.pw.toml"
+hash = "e331f0847d16ffa3849b0ce365701029ac5fbf930576c5f161b26b381713671a"
+metafile = true
+
+[[files]]
+file = "mods/sereneseasons-neoforge-1-21-1-10-1-0-9.pw.toml"
+hash = "1d249522309bb7c0036686a3a2d1a9c40515b738d355616497c226b8ede212c1"
+metafile = true
+
+[[files]]
+file = "mods/simplebackups-1-21-4-0-30.pw.toml"
+hash = "90a9c3996a69515a4636bf1ee1cb1b6100751725f911398ba5d5db65520a1216"
+metafile = true
+
+[[files]]
+file = "mods/skinrestorer-2-11-1-1-21-neoforge.pw.toml"
+hash = "b5f6aadb2120a7d58500c500c478a4cc78879b3b084967f5ee6862e036ecf949"
+metafile = true
+
+[[files]]
+file = "mods/sophisticatedbackpacks-1-21-1-3-26-27-2292.pw.toml"
+hash = "632b01a5464a9a267c8d017dabe1606288a49a75dc272c5fde498bdfb358a735"
+metafile = true
+
+[[files]]
+file = "mods/sophisticatedcore-1-21-1-1-5-52-2544.pw.toml"
+hash = "e3fd876cbc1ec43f55072ecec2e3529ff564766a0d2d01d337aa9fbd0a734c62"
+metafile = true
+
+[[files]]
+file = "mods/spark-1-10-124-neoforge.pw.toml"
+hash = "ed3ed3d108d36499054be038ace8711810878b57be2ee9dcaa2ee1807205a32c"
+metafile = true
+
+[[files]]
+file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
+hash = "9a6708df8bf3e637d74fddb6ae63643ee4b211bc7105a1b3006ad42cb4af8f8b"
+metafile = true
+
+[[files]]
+file = "mods/structory-26-2-v1-3-7.pw.toml"
+hash = "46ea2b3554b68437b2c085fb258cc9dc16426d999cf8b55e22aa0dea2e60eadf"
+metafile = true
+
+[[files]]
+file = "mods/structory-towers-1-21-x-v1-0-15.pw.toml"
+hash = "dc173b881a6a7cd6e24f420e0534060f6dd5f7b5792d2828112cd30df4a557d4"
+metafile = true
+
+[[files]]
+file = "mods/t-and-t-fabric-neoforge-1-13-11.pw.toml"
+hash = "a576456c19f610a3943ca7f796f5a7ceda73b5b387dc0edaf633b259a4a6f755"
+metafile = true
+
+[[files]]
+file = "mods/tectonic-3-0-28-neoforge-21-1.pw.toml"
+hash = "d2f77d7c01f3deb1f4ab418a8b237bd5120c821afea05a33391aec8147bf71c5"
+metafile = true
+
+[[files]]
+file = "mods/terrablender-neoforge-1-21-1-4-1-0-8.pw.toml"
+hash = "504db4935567af6a6220f0e961afe565c6963292cf846d7ecf60ba7e2335ec1e"
+metafile = true
+
+[[files]]
+file = "mods/terralith-1-21-1-v2-6-2-neoforge.pw.toml"
+hash = "03526c4f3fd334cc2a718bd19b81d80a2f47d4d46663c800baf8c906d5a8f89c"
+metafile = true
+
+[[files]]
+file = "mods/ubesdelight-neoforge-1-21-1-0-4-16.pw.toml"
+hash = "a4ebcaaa881c5f89c8276af739c38ed239391a74a283e86c63196b69c85a4c8e"
+metafile = true
+
+[[files]]
+file = "mods/vista-1-21-1-7-0-0-neoforge.pw.toml"
+hash = "d7345eacf5c2141165498beba7735aa2c4e665b93b64dcab4625f36520840b45"
+metafile = true
+
+[[files]]
+file = "mods/voicechat-neoforge-1-21-1-2-6-28.pw.toml"
+hash = "302419fe8df5a842b44c72d7627ddd136d382e7bf7a7a6a3d678861d6a199181"
+metafile = true
+
+[[files]]
+file = "mods/xaerominimap-neoforge-1-21-1-26-6-0.pw.toml"
+hash = "dec07e0606dcb40e2325e8c266d8c281729278a52a56c297caf73fc1ff297e72"
+metafile = true
+
+[[files]]
+file = "mods/xaeroworldmap-neoforge-1-21-1-1-47-0.pw.toml"
+hash = "a482be0ecaa88a7515191e610c9453f329d028be485fee3d6e3a2b6a95adf1c2"
+metafile = true
+
+[[files]]
+file = "mods/xercapaint-neoforge-1-21-1-3-0-0.pw.toml"
+hash = "577f8098c5fadced6e2724e141aa1d717f446e2850a348db77a38bb56c7c31f7"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-caves-neoforge-1-21-1-3-1-7.pw.toml"
+hash = "cafa62a56b39c1ab81a590aed26ba96343431da3bb2fed4e78dec2dd67b61328"
+metafile = true
+
+[[files]]
+file = "mods/yungsapi-1-21-1-neoforge-5-1-9.pw.toml"
+hash = "d48ae0558e4d21b6ca8a3494e4036263dd79a71c8442b9ceb958fba868146eaa"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetterdeserttemples-1-21-1-neoforge-4-1-5.pw.toml"
+hash = "2a45681f820d65d3db88dda517b6e48565f4ff99651e8ecf4a9aaaf0c640b308"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetterdungeons-1-21-1-neoforge-5-1-4.pw.toml"
+hash = "6b6980b2abf5b7713dd902451c686835438ccc55dccfb8a0aa945938e6d3f9ae"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetterendisland-1-21-1-neoforge-3-1-2.pw.toml"
+hash = "47fea4ee1345dcd1c6cccab49cc4389447a44e1196c782d923ef2259147dd143"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetterjungletemples-1-21-1-neoforge-3-1-2.pw.toml"
+hash = "dd4e9b907d834451f2a53d7a296238c3093819df9d67a53ec55538b30a3a0e87"
+metafile = true
+
+[[files]]
+file = "mods/yungsbettermineshafts-1-21-1-neoforge-5-1-1.pw.toml"
+hash = "b6120325a99c1669e4db3bf0040ced7ad15c827d33abee93b971010c2afca708"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetternetherfortresses-1-21-1-neoforge-3-1-5.pw.toml"
+hash = "c1af1d958bc1d13eddd8206bde45f1eeb1094d00684b302ec77af39e9badd517"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetteroceanmonuments-1-21-1-neoforge-4-1-2.pw.toml"
+hash = "dbc41ee3d5ccdb46fa71c713b1f7eba4d498f19f5b2f0d4d6934028d0f5ec055"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetterstrongholds-1-21-1-neoforge-5-1-3.pw.toml"
+hash = "9d6a63c3290bb31beb6e5a911e5da92af5a82849c803a2836255696e3f2bd914"
+metafile = true
+
+[[files]]
+file = "mods/yungsbetterwitchhuts-1-21-1-neoforge-4-1-1.pw.toml"
+hash = "815018bc6faaff62c5d9107b8dd78b3544e6ee8be577deae23ce932b0039face"
+metafile = true
+
+[[files]]
+file = "mods/yungsbridges-1-21-1-neoforge-5-1-1.pw.toml"
+hash = "fc8b18b47e7c5cce43c05ce48ed1306812c2827299a8cc898bacccfd98194571"
+metafile = true
+
+[[files]]
+file = "mods/yungscavebiomes-1-21-1-neoforge-3-1-1.pw.toml"
+hash = "cc11e7fe3c1edfef3932fd22311054d037e84655b1702eb82ad2234254007c2d"
+metafile = true
+
+[[files]]
+file = "mods/yungsextras-1-21-1-neoforge-5-1-1.pw.toml"
+hash = "d8189f9a0920bc7dc94610f2fd85b62919b8ef1db9e80cd9f38262bdb4ea4067"
+metafile = true
+
+[[files]]
+file = "mods/zenadesidelight-1-21-1-0-2.pw.toml"
+hash = "00d1c4d33ba3f14e7c014752df67cee074f375907e8fbbe02e3501652c296d36"
+metafile = true

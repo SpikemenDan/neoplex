@@ -54,13 +54,48 @@ With no internet, it opens the pack that's already installed.
 
 To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher, and the app.
 
+## Neoplex Server, for the Host
+
+A second app with the same look that installs, updates and runs the server on Linux, Windows or a Mac. Players don't need it.
+
+On Linux (64-bit Intel or AMD, Ubuntu 22.04 or later), open a terminal and paste this. It downloads the app into the folder you're in and opens it, as a window on a desktop or in the terminal without one:
+
+```
+curl -L https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Linux.tar.gz | tar xz && ./neoplex-server
+```
+
+After the first time, a desktop also has it in the app menu. The terminal version asks the same things as the steps below; `./neoplex-server --terminal` picks it on a desktop.
+
+1. Open Neoplex-Server.exe on Windows, or unzip Neoplex-Server-Mac.zip and move the app to Applications. The security warnings are the same as above.
+2. Press **Install server**. It goes into a `Neoplex Server` folder in your user folder; the pencil picks another place.
+3. Read Minecraft's EULA and press **Accept and start**.
+4. Add the players, including yourself, because the whitelist is on. When the server is on, open **Console** and type `auth whitelist add ONLINE <name>` for someone who owns Minecraft, or `auth whitelist add OFFLINE <name>` for someone who doesn't.
+
+**Stop** saves the world first. **Console** shows what the server says and takes commands. **Start with the PC** opens the app and starts the server when you sign in to Windows or a Mac. Closing the window while the server is on asks first, and the PC doesn't go to sleep while it's on.
+
+On Linux, **Start with the PC** starts the server before anyone signs in, and the server keeps running when you close the window or the terminal. Opening the app again shows the same server. If Linux asks for permission first, run `sudo loginctl enable-linger $USER` once. It's a normal systemd service of your account: `systemctl --user status neoplex-server`. Turn off automatic suspend in the PC's power settings, because Linux may not let the app keep the PC awake while nobody is signed in. Use a normal account, not root.
+
+Players still need a way in, such as playit.gg; the app doesn't open ports or change the router.
+
+Every start updates the server first: NeoForge, the mods from their original sites, and the configs from `pack/packwiz-server`. An update never changes:
+
+- the world, `server.properties`, the whitelist, the operators or the EULA file
+- `config/neoplexcore-server.toml`, which holds what players voted on
+- a config that the pack didn't change. If the pack did change one that you edited, yours is kept next to it with `.old1` added to its name.
+- mods you added yourself
+
+| What's in it | Windows | Mac | Linux |
+|---|---|---|---|
+| The server, unless the host chose another folder | `%USERPROFILE%\Neoplex Server` | `~/Neoplex Server` | `~/Neoplex Server` |
+| The app's own settings, log and Java | `%APPDATA%\Neoplex Server` | `~/Library/Application Support/Neoplex Server` | `~/.config/Neoplex Server` |
+
 ## For Developers
 
-- Build: `./build-windows.sh` works on any system with Go. `./build-mac.sh` needs a Mac with Xcode's tools. The apps land in `dist/`.
-- Test: `go test ./...`. `NEOPLEX_LIVE=1 go test ./core -run Live -v` installs the real pack into a temporary folder.
+- Build: `./build-windows.sh` works on any system with Go. `./build-mac.sh` needs a Mac with Xcode's tools. The apps land in `dist/`. `./build-linux.sh` builds the host's app for Linux. Add `server` to the others to build the host's app, which is in `server/`. Both share `look/` (what's on screen) and `core/` (the work).
+- Test: `go test ./...`. `NEOPLEX_LIVE=1 go test ./core -run Live -v` installs the real pack into a temporary folder. With `NEOPLEX_SERVER_PACK_URL` set to a server pack, `-run ServerLive` installs, starts, updates and repairs the real server and checks that its world and settings stayed the same.
 - Try an unpublished pack: set `NEOPLEX_PACK_URL` to another branch's `pack.toml` before starting the app.
-- Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release. The app updates itself the next time a player opens it (`core/selfupdate.go`), and shows a "New launcher" link if it can't. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
-- The lines shown while installing are a list at the top of `whimsy.go`. Animations rest while another window is in use, and stay off if the player turned them off in Windows or macOS.
+- Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release with both apps. They share one version number. The app updates itself the next time a player opens it (`core/selfupdate.go`), and shows a "New launcher" link if it can't. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
+- The lines shown while installing are a list at the top of `whimsy.go`. The fireworks stay off if the player turned them off in Windows or macOS.
 - Icon: `python3 assets/icon.py`.
 
 ### What the Pack Must Keep
@@ -71,6 +106,6 @@ To uninstall, delete both folders, the Neoplex profile in the Minecraft Launcher
 
 ### Picture and Fonts
 
-- `assets/harbor.jpg` is Novigrad, a harbor city, from the gallery of [Noble Shaders](https://modrinth.com/shader/noble) by BelmuTM (GPL-3.0-only). It's the same picture as on the website's main page.
-- Bungee, under the SIL Open Font License (`assets/Bungee-OFL.txt`).
-- The small icons are drawn in `icons.go`.
+- `look/assets/harbor.jpg` is Novigrad, a harbor city, from the gallery of [Noble Shaders](https://modrinth.com/shader/noble) by BelmuTM (GPL-3.0-only). It's the same picture as on the website's main page.
+- Bungee and Exo 2, under the SIL Open Font License (`look/assets/`).
+- The small icons are drawn in `look/icons.go`.

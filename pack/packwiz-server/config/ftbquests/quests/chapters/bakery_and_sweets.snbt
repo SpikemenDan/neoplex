@@ -1,0 +1,184 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bakery_and_sweets"
+	group: "1E6C6138406674A6"
+	icon: {
+		count: 1
+		id: "bakery:strawberry_cake_slice"
+	}
+	id: "77867BAE7F4DD408"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			id: "7CF86BA07C640CC5"
+			rewards: [
+				{
+					id: "5222CEF25FEEF37F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7633CE13B1594B50"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A34D105681F2C36"
+					item: {
+						count: 1
+						id: "bakery:baker_station"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5677CFF62E0FF6BA"
+			dependencies: [
+				"7CF86BA07C640CC5"
+			]
+			rewards: [
+				{
+					id: "798004B0F0E07B64"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "351A87BD888D9E07"
+					count: 8
+					item: {
+						count: 1
+						id: "farm_and_charm:flour"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "36BC9714AC8A13E1"
+					count: 4L
+					item: {
+						count: 1
+						id: "farm_and_charm:yeast"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "5A06A8424C75FA6A"
+			dependencies: [
+				"5677CFF62E0FF6BA"
+			]
+			rewards: [
+				{
+					id: "7A78D7438C060F59"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5990766149C7F6D1"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10A70C0275BA000F"
+					item: {
+						count: 1
+						id: "bakery:crusty_bread"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "5D65A89D0E5CB2D8"
+			dependencies: [
+				"5A06A8424C75FA6A"
+			]
+			rewards: [
+				{
+					id: "33B944DEE2C632C5"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7EBD11E11B8CE907"
+					count: 4
+					item: {
+						count: 1
+						id: "bakery:jar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3B893B4EDE90F613"
+					item: {
+						count: 1
+						id: "bakery:strawberry_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "1283C692025C5C08"
+			dependencies: [
+				"5D65A89D0E5CB2D8"
+			]
+			rewards: [
+				{
+					id: "752E29C505AE8B2A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "5505A83F24C3CEA3"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "736CDF64D875C76E"
+					count: 4L
+					item: {
+						count: 1
+						id: "bakery:chocolate_truffle"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+}

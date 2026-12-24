@@ -1,0 +1,88 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "recruits"
+	group: "1328117EFB9A6308"
+	icon: {
+		count: 1
+		id: "minecraft:iron_sword"
+	}
+	id: "5B89A10FD1D2D3FD"
+	order_index: 18
+	quest_links: []
+	quests: [
+		{
+			id: "5A8BCD2BB57F4CCC"
+			rewards: [
+				{
+					id: "59D845C26FC4B9DA"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "311BFE353CF6F7CB"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5B9A3F6C16B5657E"
+			dependencies: [
+				"5A8BCD2BB57F4CCC"
+			]
+			rewards: [
+				{
+					id: "34D874E4A20EF9BA"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3EF8ED4AC963A56D"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "582F7FC0724B5F18"
+			dependencies: [
+				"5B9A3F6C16B5657E"
+			]
+			rewards: [
+				{
+					id: "559D18A055B174E0"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "54C166098D9B3F6B"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A524765323D397E"
+					item: {
+						count: 1
+						id: "minecraft:shield"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,8 @@
+name = "create_flight_control-neoforge-0.9.1"
+filename = "create_flight_control-neoforge-0.9.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/IGVrnkhH/versions/H2LM8jVe/create_flight_control-neoforge-0.9.1.jar"
+hash-format = "sha1"
+hash = "df3c2a801aa4952fc7ebcb449af5f99104b4105a"

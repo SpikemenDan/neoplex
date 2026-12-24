@@ -1,0 +1,8 @@
+name = "dragonlib-3.1.0-beta.3+mc1.21.1-neoforge"
+filename = "dragonlib-3.1.0-beta.3+mc1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/sbIsGaOV/versions/afL4RKxC/dragonlib-3.1.0-beta.3%2Bmc1.21.1-neoforge.jar"
+hash-format = "sha1"
+hash = "743bb59133c0b127549deca550ebae38d49ae08d"

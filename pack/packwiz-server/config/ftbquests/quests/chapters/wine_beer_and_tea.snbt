@@ -1,0 +1,286 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "wine_beer_and_tea"
+	group: "1E6C6138406674A6"
+	icon: {
+		count: 1
+		id: "vinery:red_wine"
+	}
+	id: "52F9A06E6F19C9FD"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			id: "7CDD2C89CFD2AA12"
+			rewards: [
+				{
+					id: "3A3E49714ECEBFA7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "3ED7FEA6BF1030D6"
+					count: 4
+					item: {
+						count: 1
+						id: "vinery:red_grape_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "130CA896469067B9"
+					count: 4L
+					item: {
+						count: 1
+						id: "vinery:red_grape"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5B2182C8E3E601E3"
+			dependencies: [
+				"7CDD2C89CFD2AA12"
+			]
+			rewards: [
+				{
+					id: "131E72C08780A810"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "10C326304C3C6166"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3CA064A7E614ED36"
+					item: {
+						count: 1
+						id: "vinery:apple_press"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "3C0662C489A383D0"
+			dependencies: [
+				"5B2182C8E3E601E3"
+			]
+			rewards: [
+				{
+					id: "7B8F6133AF1CBAF7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "38F73554ACD4249A"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "38EB71BE406D6AFA"
+					item: {
+						count: 1
+						id: "vinery:fermentation_barrel"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "501139A2F863CA3E"
+			dependencies: [
+				"3C0662C489A383D0"
+			]
+			rewards: [
+				{
+					id: "35CD3A0F512F29C3"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "32E2F5336AC99F89"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "384F93723FBAC968"
+					item: {
+						count: 1
+						id: "vinery:red_wine"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "5A5BE2A4D6676FA4"
+			dependencies: [
+				"501139A2F863CA3E"
+			]
+			rewards: [
+				{
+					id: "11A362B2B9B077F6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "58BEBBE8D3AFCF9E"
+					count: 8
+					item: {
+						count: 1
+						id: "farm_and_charm:rope"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "79755B5870F9948E"
+					count: 4L
+					item: {
+						count: 1
+						id: "brewery:hops"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			id: "139FD8BCAC8499F8"
+			dependencies: [
+				"5A5BE2A4D6676FA4"
+			]
+			rewards: [
+				{
+					id: "1376B28E565A5672"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "3B49800B16E2E2FC"
+					count: 4
+					item: {
+						count: 1
+						id: "brewery:beer_mug"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5B85586C1D954614"
+					item: {
+						count: 1
+						id: "brewery:wooden_brewingstation"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "7D9A72F8C264138E"
+			dependencies: [
+				"139FD8BCAC8499F8"
+			]
+			rewards: [
+				{
+					id: "1370E763CB8C6032"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "7758EDE92D8971BF"
+					count: 8
+					item: {
+						count: 1
+						id: "herbalbrews:green_tea_leaf"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3DF27B541FFC2F15"
+					item: {
+						count: 1
+						id: "herbalbrews:tea_kettle"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			id: "3B412FD8817DC1D0"
+			dependencies: [
+				"7D9A72F8C264138E"
+			]
+			rewards: [
+				{
+					id: "10F34C7ACB1845B8"
+					type: "xp"
+					xp: 25
+				}
+				{
+					id: "18FB1E9FB651ADEE"
+					count: 8
+					item: {
+						count: 1
+						id: "herbalbrews:coffee_beans"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "14EF23DA84903A81"
+					item: {
+						count: 1
+						id: "herbalbrews:coffee"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+}

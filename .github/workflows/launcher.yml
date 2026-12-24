@@ -2,7 +2,7 @@ name: Launcher
 
 on:
   pull_request:
-    paths: [launcher/**, .github/workflows/launcher.yml]
+    paths: [launcher/**, pack/packwiz-server/**, .github/workflows/launcher.yml]
   push:
     branches: [main]
     paths: [launcher/**, .github/workflows/launcher.yml]
@@ -27,7 +27,7 @@ jobs:
           go-version-file: launcher/go.mod
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
-      - run: ./build-windows.sh
+      - run: ./build-windows.sh && ./build-windows.sh server
       - name: Open the app, click Play and take pictures
         shell: pwsh
         run: |
@@ -68,6 +68,42 @@ jobs:
           Get-Content $log
           # A working click starts the install, which logs the pack version.
           if (-not (Select-String -Path $log -Pattern " pack " -SimpleMatch)) { throw "Clicking Play did nothing" }
+      - name: Open the server app and press its buttons
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Picture($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+            $i.Save("$PWD/dist/$name.png")
+          }
+          function Keys($keys) { foreach ($k in $keys) { [System.Windows.Forms.SendKeys]::SendWait($k); Start-Sleep -Milliseconds 300 } }
+          $env:NEOPLEX_SERVER_PACK_URL = "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/pack/packwiz-server/pack.toml"
+          $log = "$env:APPDATA/Neoplex Server/launcher.log"
+          $p = Start-Process dist/Neoplex-Server.exe -PassThru
+          Start-Sleep 10
+          (New-Object -ComObject WScript.Shell).AppActivate($p.Id) | Out-Null
+          Picture server-window
+          # Past the folder and the memory buttons to the main button, then on to the checkbox.
+          Keys "{TAB}", "{TAB}", "{TAB}", "{TAB}", "{TAB}", " "
+          Start-Sleep 2
+          Get-ItemProperty "HKCU:/Software/Microsoft/Windows/CurrentVersion/Run" | Format-List "Neoplex Server"
+          $run = (Get-ItemProperty "HKCU:/Software/Microsoft/Windows/CurrentVersion/Run")."Neoplex Server"
+          Picture server-start-with-pc
+          Keys " "
+          Start-Sleep 2
+          $after = (Get-ItemProperty "HKCU:/Software/Microsoft/Windows/CurrentVersion/Run")."Neoplex Server"
+          Keys "+{TAB}", "{ENTER}"
+          Start-Sleep 5
+          Picture server-installing
+          $gone = $p.HasExited
+          if (-not $gone) { Stop-Process $p }
+          Get-Content $log
+          if ($gone) { throw "The server app closed by itself" }
+          if ($run -notlike '*Neoplex-Server.exe" --start') { throw "Start with the PC wrote: $run" }
+          if ($after) { throw "Start with the PC didn't turn off" }
+          if (-not (Select-String -Path $log -Pattern "server pack " -SimpleMatch)) { throw "Install did nothing" }
       - name: Update an old version to the released one
         shell: pwsh
         run: |
@@ -109,7 +145,7 @@ jobs:
           go-version-file: launcher/go.mod
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
-      - run: ./build-mac.sh
+      - run: ./build-mac.sh && ./build-mac.sh server
       - name: Unzip like a player would, and open it
         run: |
           mkdir /tmp/player && ditto -x -k dist/Neoplex-Launcher-Mac.zip /tmp/player
@@ -122,6 +158,16 @@ jobs:
           pgrep -f "Neoplex Launcher.app" || { echo "The app closed by itself"; exit 1; }
           screencapture -x dist/window-mac.png || true
           rm -rf "dist/Neoplex Launcher.app"
+          app="/tmp/player/Neoplex Server.app"
+          ditto -x -k dist/Neoplex-Server-Mac.zip /tmp/player
+          codesign --verify --strict --verbose=2 "$app"
+          open "$app"
+          sleep 8
+          cat "$HOME/Library/Application Support/Neoplex Server/launcher.log"
+          pgrep -f "Neoplex Server.app" || { echo "The server app closed by itself"; exit 1; }
+          screencapture -x dist/server-window-mac.png || true
+          pkill -f "Neoplex Server.app"
+          rm -rf "dist/Neoplex Server.app"
       - name: Update an old version to the released one
         run: |
           # The same app, but calling itself 1.0.0, has to become the latest release.
@@ -165,14 +211,99 @@ jobs:
         with:
           go-version-file: launcher/go.mod
           cache-dependency-path: launcher/go.sum
-      - run: go test ./core -run Live -v
+      - run: go test ./core -run "^TestLive" -v
         env:
           NEOPLEX_LIVE: "1"
+
+  server:
+    name: Install and run the real server (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The short form of the name used to break the server's mods.
+          - {os: windows-latest, dir: 'C:\Users\RUNNER~1\live'}
+          - {os: macos-latest, dir: /Users/runner/live}
+          - {os: ubuntu-latest, dir: /home/runner/live}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: launcher
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: go test ./core -run ServerLive -v -timeout 25m
+        env:
+          NEOPLEX_LIVE: "1"
+          NEOPLEX_SERVER_PACK_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/pack/packwiz-server/pack.toml
+          NEOPLEX_LIVE_DIR: ${{ matrix.dir }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: server-logs-${{ matrix.os }}
+          retention-days: 5
+          path: |
+            ${{ matrix.dir }}/Neoplex Server/logs
+            ${{ matrix.dir }}/Neoplex Server/crash-reports
+
+  linux:
+    name: Build for Linux
+    runs-on: ubuntu-22.04 # the oldest one it has to run on
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache-dependency-path: launcher/go.sum
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq gcc pkg-config libwayland-dev libx11-dev libx11-xcb-dev libxkbcommon-x11-dev libxcursor-dev libxfixes-dev libegl-dev libgles-dev libvulkan-dev
+      - run: ./build-linux.sh
+      - run: go vet ./core ./server/... && go test ./core
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Neoplex-Launcher-Linux
+          path: launcher/dist/
+
+  linux-run:
+    name: Run in the background on Linux (${{ matrix.os }})
+    needs: linux
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: Neoplex-Launcher-Linux
+          path: dist
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb imagemagick libxkbcommon-x11-0 libxcursor1 libxfixes3 libx11-xcb1 libegl1 libgles2 # a desktop has these
+      - run: bash launcher/server/linux/test.sh dist/Neoplex-Server-Linux.tar.gz
+        env:
+          NEOPLEX_SERVER_PACK_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/pack/packwiz-server/pack.toml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: linux-run-${{ matrix.os }}
+          retention-days: 5
+          path: out/
 
   release:
     name: Release if the version is new
     if: github.ref == 'refs/heads/main'
-    needs: [build, mac, install]
+    needs: [build, mac, install, server, linux, linux-run]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -191,7 +322,8 @@ jobs:
             echo "$tag is already released. Raise launcher/VERSION to release again."
             exit 0
           fi
-          (cd dist && sha256sum Neoplex-Launcher.exe Neoplex-Launcher-Mac.zip > SHA256SUMS.txt)
-          gh release create "$tag" dist/Neoplex-Launcher.exe dist/Neoplex-Launcher-Mac.zip dist/SHA256SUMS.txt \
-            --target "$GITHUB_SHA" --latest --title "Neoplex Launcher $(cat launcher/VERSION)" \
-            --notes "Windows: Neoplex-Launcher.exe. Mac: Neoplex-Launcher-Mac.zip. How to install, and what to do about the security warnings: https://spikemendan.github.io/neoplex"
+          files="Neoplex-Launcher.exe Neoplex-Launcher-Mac.zip Neoplex-Server.exe Neoplex-Server-Mac.zip Neoplex-Server-Linux.tar.gz"
+          (cd dist && sha256sum $files > SHA256SUMS.txt)
+          cd dist && gh release create "$tag" $files SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest --title "Neoplex Launcher ${tag#launcher-v}" \
+            --notes "Players: Neoplex-Launcher.exe on Windows, Neoplex-Launcher-Mac.zip on a Mac. The Neoplex-Server files are only for the host. How to install, and what to do about the security warnings: https://spikemendan.github.io/neoplex"

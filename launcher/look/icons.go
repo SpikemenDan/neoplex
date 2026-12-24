@@ -1,4 +1,4 @@
-package main
+package look
 
 import (
 	"image"
@@ -91,6 +91,6 @@ func pencil(gtx layout.Context, d int) {
 		return f32.Pt((along+side)*d, 20+(side-along)*d)
 	}
 	const half, end = 3.9, 24.38
-	shape(gtx, d, ink, at(0, 0), at(6.4, -half), at(17.8, -half), at(17.8, half), at(6.4, half))
-	shape(gtx, d, coral, at(19.8, -half), at(end, -half), at(end, half), at(19.8, half))
+	shape(gtx, d, Ink, at(0, 0), at(6.4, -half), at(17.8, -half), at(17.8, half), at(6.4, half))
+	shape(gtx, d, Coral, at(19.8, -half), at(end, -half), at(end, half), at(19.8, half))
 }

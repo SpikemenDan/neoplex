@@ -115,7 +115,7 @@ func totalMemoryMB() int {
 // SingleInstance reports whether this is the only running copy.
 func SingleInstance() bool {
 	var err error
-	instance, err = windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("NeoplexLauncher"))
+	instance, err = windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("Neoplex"+Product))
 	return err != windows.ERROR_ALREADY_EXISTS
 }
 
@@ -130,4 +130,24 @@ func ReducedMotion() bool {
 	on := int32(1)
 	r, _, _ := windows.NewLazySystemDLL("user32.dll").NewProc("SystemParametersInfoW").Call(spiGetClientAreaAnimation, 0, uintptr(unsafe.Pointer(&on)), 0)
 	return r != 0 && on == 0
+}
+
+// longPath spells out shortened names such as RUNNER~1. The server's mods
+// fail to load from a folder that's written that way.
+func longPath(p string) string {
+	rest := ""
+	for dir := p; ; {
+		if u, err := windows.UTF16PtrFromString(dir); err == nil {
+			buf := make([]uint16, windows.MAX_LONG_PATH)
+			if n, err := windows.GetLongPathName(u, &buf[0], uint32(len(buf))); err == nil && n > 0 && int(n) < len(buf) {
+				return filepath.Join(windows.UTF16ToString(buf[:n]), rest)
+			}
+		}
+		// It may not exist yet; its parent does.
+		up := filepath.Dir(dir)
+		if up == dir {
+			return p
+		}
+		rest, dir = filepath.Join(filepath.Base(dir), rest), up
+	}
 }
