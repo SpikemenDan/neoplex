@@ -49,7 +49,7 @@ public final class MenuData {
         if (r.pendingStatus != null) {
             Duration left = Duration.ofMillis(Math.max(0, r.switchAtMillis - System.currentTimeMillis()));
             after.add(Row.row("minecraft:clock", "Becoming " + r.pendingStatus.pretty(), "in " + left.toHours() + "h " + left.toMinutesPart() + "m", CORAL));
-            top.add(Row.action("Cancel the switch", "pp status " + (settler ? "settler" : "drifter")));
+            top.add(Row.action("Cancel Switch", "pp status " + (settler ? "settler" : "drifter")));
         } else {
             int hours = Config.SWITCH_DELAY_HOURS.get();
             long join = Config.PROTECTION_DAILY_FEE.get() * Config.PROTECTION_JOIN_DAYS.get();
@@ -57,7 +57,7 @@ public final class MenuData {
                     : "Become a Settler (" + Economies.fmt(join) + ")", "pp status " + (settler ? "drifter" : "settler")));
             if (!settler && join > 0) after.add(Row.note("Joining costs " + Economies.fmt(join) + " now, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played." + (hours > 0 ? " It starts in " + hours + " h, and cancelling before then refunds it." : "")));
         }
-        if (r.debt > 0) top.add(Row.action("Pay my debt from the bank", "pp debt pay " + r.debt));
+        if (r.debt > 0) top.add(Row.action("Pay Debt", "pp debt pay " + r.debt));
         st.addAll(1, top);
         st.addAll(after);
         tabs.add(new Tab("Status", st));

@@ -143,10 +143,18 @@ public final class NeoplexScreen extends Screen {
                     g.pose().popPose();
                     List<MenuPayload.Row> actions = new ArrayList<>();
                     for (int k = rows.indexOf(r) + 1; k < rows.size() && rows.get(k).kind() == MenuPayload.ACTION; k++) actions.add(rows.get(k));
+                    int nameEnd = hx + Math.round(font.width(r.label()) * 1.6f);
                     if (!r.value().isEmpty()) {
                         if (actions.isEmpty()) g.drawString(font, r.value(), left + w - font.width(r.value()), y + 5, 0xFF000000 | r.color(), true);
-                        else g.drawString(font, r.value(), hx + Math.round(font.width(r.label()) * 1.6f) + 10, y + 5, 0xFF000000 | r.color(), true);
+                        else {
+                            g.drawString(font, r.value(), nameEnd + 10, y + 5, 0xFF000000 | r.color(), true);
+                            nameEnd += 10 + font.width(r.value());
+                        }
                     }
+                    int need = 0;
+                    for (MenuPayload.Row a : actions) need += font.width(a.label()) + 26;
+                    boolean below = !actions.isEmpty() && left + w - need < nameEnd + 8; // no room beside the name: put them on a line of their own
+                    if (below) y += 24;
                     int ax = left + w;
                     for (MenuPayload.Row a : actions) {
                         int bw = font.width(a.label()) + 20, bh = 18;
@@ -223,7 +231,9 @@ public final class NeoplexScreen extends Screen {
 
     /** A server reply that arrived while the menu is open, shown at its foot since chat is hidden behind it. */
     void reply(Component message) {
-        reply = message;
+        String text = message.getString();
+        if (text.startsWith("\u258D")) text = text.substring(1).stripLeading(); // the chat marker has no glyph here
+        reply = Component.literal(text);
         replyAt = net.minecraft.Util.getMillis();
     }
 
