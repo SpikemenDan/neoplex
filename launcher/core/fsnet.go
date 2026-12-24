@@ -13,10 +13,12 @@ import (
 	"fmt"
 	"hash"
 	"io"
+	"math/rand/v2"
 	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -98,6 +100,24 @@ var allowHTTP = false
 
 type permanentError struct{ error }
 
+// busyError is a site asking for fewer requests. wait is how long it wants us
+// to stay away, 0 if it didn't say.
+type busyError struct {
+	error
+	wait time.Duration
+}
+
+func busy(res *http.Response, err error) error {
+	after := res.Header.Get("Retry-After")
+	if s, e := strconv.Atoi(after); e == nil && s > 0 {
+		return busyError{err, time.Duration(s) * time.Second}
+	}
+	if t, e := http.ParseTime(after); e == nil {
+		return busyError{err, max(time.Until(t), 0)}
+	}
+	return busyError{err, 0}
+}
+
 func open(ctx context.Context, rawURL string) (io.ReadCloser, int64, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil {
@@ -121,6 +141,9 @@ func open(ctx context.Context, rawURL string) (io.ReadCloser, int64, error) {
 		if res.StatusCode == 404 || res.StatusCode == 403 || res.StatusCode == 410 {
 			return nil, 0, permanentError{err}
 		}
+		if res.StatusCode == 429 || res.StatusCode == 503 {
+			return nil, 0, busy(res, err)
+		}
 		return nil, 0, err
 	}
 	return res.Body, res.ContentLength, nil
@@ -140,25 +163,47 @@ func (s stallReader) Read(p []byte) (int, error) {
 	return n, err
 }
 
+// A busy site gets longer and longer breaks, up to busyMost in all. The pack
+// is hundreds of small files from GitHub, which limits requests per address.
+var (
+	busyFirst = 5 * time.Second
+	busyMost  = 3 * time.Minute
+)
+
 func retry(ctx context.Context, f func(context.Context) error) error {
-	var err error
-	for i := 0; i < 4; i++ {
-		if i > 0 {
-			select {
-			case <-time.After(time.Duration(i*i) * time.Second):
-			case <-ctx.Done():
-				return ctx.Err()
-			}
-		}
-		if err = f(ctx); err == nil {
+	var waited time.Duration
+	pause := busyFirst
+	for tries := 1; ; {
+		err := f(ctx)
+		if err == nil {
 			return nil
 		}
 		var p permanentError
 		if errors.As(err, &p) || ctx.Err() != nil {
 			return err
 		}
+		var wait time.Duration
+		var b busyError
+		if errors.As(err, &b) {
+			// The extra bit keeps parallel downloads from all coming back at once.
+			wait = max(b.wait, pause) + rand.N(pause/2)
+			pause *= 2
+			if waited += wait; waited > busyMost {
+				return err
+			}
+		} else {
+			if tries == 4 {
+				return err
+			}
+			wait = time.Duration(tries*tries) * time.Second
+			tries++
+		}
+		select {
+		case <-time.After(wait):
+		case <-ctx.Done():
+			return ctx.Err()
+		}
 	}
-	return err
 }
 
 func fetchBytes(ctx context.Context, rawURL string) ([]byte, error) {
