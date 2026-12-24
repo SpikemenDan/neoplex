@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -144,6 +145,69 @@ func TestBadDownloadLeavesGameAlone(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "game", "mods")); err == nil {
 		t.Fatal("game folder changed after a failed download")
+	}
+}
+
+// GitHub answers 429 when one address asks for many files in a short time.
+func TestBusySiteIsWaitedFor(t *testing.T) {
+	allowHTTP = true
+	first, most := busyFirst, busyMost
+	busyFirst, busyMost = 10*time.Millisecond, 3*time.Second
+	defer func() { allowHTTP, busyFirst, busyMost = false, first, most }()
+	var hits atomic.Int32
+	refuse, after := int32(6), ""
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if hits.Add(1) <= refuse {
+			if after != "" {
+				w.Header().Set("Retry-After", after)
+			}
+			w.WriteHeader(429)
+			return
+		}
+		fmt.Fprint(w, "good")
+	}))
+	defer srv.Close()
+	dest := filepath.Join(t.TempDir(), "x")
+	get := func() error { return download(context.Background(), srv.URL, dest, "sha256", sum("good"), nil) }
+	if err := get(); err != nil {
+		t.Fatalf("gave up after %d tries: %v", hits.Load(), err)
+	}
+
+	// It stays away as long as the site asks.
+	hits.Store(0)
+	refuse, after = 1, "1"
+	start := time.Now()
+	if err := get(); err != nil || time.Since(start) < time.Second {
+		t.Fatalf("came back after %v: %v", time.Since(start), err)
+	}
+
+	// Too long a wait is an error right away, not a frozen window.
+	hits.Store(0)
+	after = "3600"
+	start = time.Now()
+	if err := get(); err == nil || time.Since(start) > time.Second || hits.Load() != 1 {
+		t.Fatalf("err %v after %v and %d tries", err, time.Since(start), hits.Load())
+	}
+}
+
+// With Neoplex installed, a busy site may not keep anyone from playing.
+func TestBusySiteDoesNotHoldUpPlaying(t *testing.T) {
+	allowHTTP = true
+	limit := checkFor
+	checkFor = 200 * time.Millisecond
+	defer func() { allowHTTP, checkFor = false, limit }()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(429) }))
+	defer srv.Close()
+	a := &App{PackURL: srv.URL + "/pack.toml", DataDir: t.TempDir()}
+	start := time.Now()
+	if _, err := a.checkPack(context.Background(), true); err == nil || time.Since(start) > 2*time.Second {
+		t.Fatalf("err %v after %v", err, time.Since(start))
+	}
+	// Without an install, it keeps waiting.
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	if _, err := a.checkPack(ctx, false); ctx.Err() == nil {
+		t.Fatalf("gave up early: %v", err)
 	}
 }
 

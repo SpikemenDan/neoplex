@@ -92,12 +92,9 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		Status: func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) },
 		Main:   u.MainButton(s.click, s.label, s.quiet),
 		Footer: func(gtx layout.Context) layout.Dimensions { return u.footer(gtx, v) },
-		Rows:   len(v.options),
 	}
-	if !s.wide {
-		for _, o := range v.options {
-			w.Options = append(w.Options, u.option(v, o))
-		}
+	if !s.wide && len(v.options) > 0 {
+		w.Options = u.mods(v)
 	}
 	return w.Layout(gtx)
 }
@@ -172,6 +169,10 @@ func (u *ui) handle(gtx layout.Context, v view) {
 }
 
 // screen is what to say and what the main button does.
+//
+// While the settings are on screen, title and body share one line below them,
+// so they never move anything. Otherwise they take the place of the
+// settings.
 type screen struct {
 	title, body string
 	tone        color.NRGBA
@@ -181,7 +182,6 @@ type screen struct {
 	second      *widget.Clickable
 	secondLabel string
 	wide        bool // no settings on screen
-	beside      bool // body goes next to title
 }
 
 func (u *ui) screen(gtx layout.Context, v view) screen {
@@ -190,26 +190,21 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	case idle:
 		switch {
 		case v.installed == "":
-			s.title, s.label = "Where should Neoplex go?", "Install and play"
-			s.body = "Up to 500 MB. Your own mods aren't touched."
+			s.title, s.label = "Up to 500 MB. Your own mods aren't touched.", "Install and play"
 		case v.latest != "" && v.latest != v.installed:
 			s.title, s.label = "Version "+v.latest+" is out", "Update"
-			s.body, s.beside = "You have "+v.installed+".", true
+			s.body = "You have " + v.installed + "."
 			s.click = &u.renew
 		}
 		if v.note != "" {
-			s.title, s.body, s.beside = v.note, "", false
+			s.title, s.body = v.note, ""
 		}
 	case working:
 		s.title, s.body, s.wide = v.progress.Step, u.whimsy.errand(gtx.Now), true
 		s.click, s.label, s.quiet = &u.cancel, "Stop", true
 		gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(time.Second)})
 	case ready:
-		s.title, s.label = "Press Play in the Minecraft Launcher", "Open"
-		s.body = "Choose the Neoplex profile if it isn't selected."
-		if v.note != "" {
-			s.body = v.note
-		}
+		s.title, s.label = v.note, "Open"
 	case failed:
 		s.title, s.wide = v.err.Msg, true
 		if v.err.Err != nil {
@@ -242,24 +237,46 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	return s
 }
 
-// status says what's happening, on the left of the bar.
+// status is the settings, or what's happening while they can't be changed.
 func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	gtx.Constraints.Min = image.Point{}
 	var kids []layout.FlexChild
-	kids = append(kids, u.Headline(s.tone, s.title, s.body, s.beside)...)
+	if !s.wide {
+		kids = append(kids,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx, v) }), look.Gap(10),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.memory(gtx, v) }))
+		if s.title != "" {
+			kids = append(kids, look.Gap(12), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+					layout.Rigid(u.Text(13, s.tone, s.title)),
+					layout.Rigid(layout.Spacer{Width: 9}.Layout),
+					layout.Rigid(u.Text(11, look.Muted, s.body)))
+			}))
+		}
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+	}
+	kids = append(kids, u.Headline(s.tone, s.title, s.body, false)...)
 	switch {
 	case v.phase == working:
 		kids = append(kids, look.Gap(14), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.Bar(gtx, v.progress.Done, v.progress.Total) }))
 	case s.second != nil:
 		kids = append(kids, look.Gap(8), layout.Rigid(u.Button(s.second, s.secondLabel, look.Line, look.Ink, 12, 8, 14)))
-	case v.phase == failed && v.err.Err != nil: // a long message needs the room
-	default:
-		if s.title != "" {
-			kids = append(kids, look.Gap(8))
-		}
-		kids = append(kids, layout.Rigid(u.Path(&u.gameDir, u.l.core.GameDir(), "Change the Neoplex folder")), look.Gap(10), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.memory(gtx, v) }))
+	case v.phase == failed && v.err.Err == nil: // often about the folder, so it can be changed here
+		kids = append(kids, look.Gap(10), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.folder(gtx, v) }))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+}
+
+// folder is where Neoplex is, or will be.
+func (u *ui) folder(gtx layout.Context, v view) layout.Dimensions {
+	path := u.Path(&u.gameDir, u.l.core.GameDir(), "Change the Neoplex folder")
+	if v.installed != "" {
+		return path(gtx)
+	}
+	return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+		layout.Rigid(u.Text(14, look.Muted, "Install in")),
+		layout.Rigid(layout.Spacer{Width: 8}.Layout),
+		layout.Rigid(path))
 }
 
 func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
@@ -269,19 +286,26 @@ func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	return u.Stepper("Memory", fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024), &u.less, &u.more)(gtx)
 }
 
-// option is a checkbox for an optional mod.
-func (u *ui) option(v view, o core.Option) layout.Widget {
-	c := u.optional[o.ID]
-	if c == nil {
-		c = new(look.Check)
-		u.optional[o.ID] = c
+// mods is a row of checkboxes for the optional mods.
+func (u *ui) mods(v view) layout.Widget {
+	var row []look.Option
+	for _, o := range v.options {
+		label := o.Label
+		if len(v.options) == 1 { // there's room to say what it does
+			label = "Play with " + label
+		}
+		c := u.optional[o.ID]
+		if c == nil {
+			c = new(look.Check)
+			u.optional[o.ID] = c
+		}
+		row = append(row, look.Option{Check: c, On: slices.Contains(u.l.core.Settings.Optional, o.ID), Label: label, Help: o.Detail})
 	}
-	w := u.Checkbox(c, slices.Contains(u.l.core.Settings.Optional, o.ID), "Play with "+o.Label, o.Detail)
 	return func(gtx layout.Context) layout.Dimensions {
 		if v.picking {
 			gtx = gtx.Disabled()
 		}
-		return w(gtx)
+		return u.Checkboxes(row...)(gtx)
 	}
 }
 
