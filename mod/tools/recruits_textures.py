@@ -1,0 +1,106 @@
+"""Draws the panels and formation icons for the Villager Recruits screens (needs Pillow).
+
+Everything is drawn here from coordinates; the only thing shared with the mod is where its slots and fields sit.
+Run from mod/: python3 tools/recruits_textures.py
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+OUT = Path("src/main/resources/resourcepacks/recruits_look/assets/recruits/textures/gui")
+PANEL, EDGE = "#1a1b20", "#4a4c57"
+FIELD, FIELD_EDGE = "#101115", "#34363f"
+CORAL, WHITE = "#ff8559", "#ffffff"
+
+
+def rows(x, y, w, h, step, count):
+    return [(x, y + i * step, w, h) for i in range(count)]
+
+
+def slots(x, y, columns, lines):
+    return [(x + 18 * c, y + 18 * r, 18, 18) for r in range(lines) for c in range(columns)]
+
+
+def inventory(x, y):
+    return slots(x, y, 9, 3) + slots(x, y + 58, 9, 1)
+
+
+# name: (canvas size, panels, fields), each box as (x, y, width, height)
+SCREENS = {
+    "assassin_gui": ((256, 256), [(0, 0, 176, 84)], [(29, 29, 118, 18)]),
+    "debug_gui": ((256, 256), [(0, 0, 176, 222)], slots(7, 92, 9, 2) + inventory(7, 139)),
+    "gui_big": ((256, 256), [(0, 0, 195, 160)], []),
+    "gui_small": ((256, 256), [(0, 0, 246, 84)], []),
+    "hire_gui": ((256, 256), [(0, 0, 176, 222)], [(7, 17, 49, 71), (56, 17, 115, 71)] + inventory(7, 139)),
+    "noble_villager": ((256, 256), [(0, 0, 256, 196)], [(4, 17, 87, 172), (97, 90, 152, 99)]),
+    "recruit_gui": ((256, 256), [(0, 0, 176, 222)],
+                    [(25, 17, 51, 72), (76, 17, 42, 54)] + slots(7, 17, 1, 4) + slots(25, 89, 2, 1) + slots(117, 17, 3, 3)
+                    + rows(76, 74, 95, 13, 13, 4) + inventory(7, 139)),
+    "select_player": ((256, 256), [(0, 0, 236, 66)], [(7, 15, 222, 20)]),
+    "select_with_filter": ((256, 256), [(0, 0, 236, 82)], [(7, 31, 222, 20)]),
+    "team/team_create_gui": ((256, 256), [(0, 0, 222, 240)], [(4, 23, 42, 74), (16, 99, 18, 18)] + inventory(30, 159)),
+    "team/team_inspect": ((256, 256), [(0, 0, 236, 180)], [(7, 129, 222, 20)]),
+    "team/team_inspect_gui": ((256, 256), [(0, 0, 220, 245)],
+                              [(15, 7, 190, 14), (15, 21, 72, 92), (87, 21, 46, 92), (133, 21, 72, 92), (15, 113, 190, 14), (15, 126, 190, 89)]),
+    "team/team_list_gui": ((256, 256), [(0, 0, 198, 245)], [(15, 7, 168, 14)] + rows(15, 21, 168, 24, 23, 9)),
+    "team/team_manage_player_gui": ((256, 256), [(0, 0, 176, 222)], [(15, 8, 146, 14), (15, 22, 146, 58), (15, 79, 146, 14), (15, 93, 146, 114)]),
+    "professions/blank_gui": ((256, 256), [(0, 0, 192, 222)], []),
+    "professions/professions_main_gui": ((256, 256), [(0, 0, 198, 245)], [(15, 7, 168, 22)] + rows(15, 29, 168, 24, 23, 9)),
+    "professions/waypoint_list_gui": ((384, 256), [(0, 0, 211, 248), (212, 57, 114, 137)],
+                                      [(15, 7, 181, 28), (15, 35, 181, 22)] + rows(15, 57, 181, 18, 17, 10)),
+}
+
+# Formation icons: # is a soldier, ^ the leader in front.
+ICONS = {
+    "line": ["...^...", "#######", "#######"],
+    "square": ["..^..", "#####", "#####", "#####", "#####"],
+    "hsquare": ["..^..", "#####", "#...#", "#...#", "#####"],
+    "triangle": ["...^...", "...#...", "..###..", ".#####."],
+    "vform": ["...^...", "#.....#", ".#...#.", "..#.#..", "...#..."],
+    "circle": ["..^..", ".###.", "#####", "#####", ".###."],
+    "hcircle": ["..^..", ".###.", "#...#", "#...#", ".###."],
+    "movement": [".^.", "###", "###", "###", "###"],
+}
+
+
+def panel(draw, box, fill, edge):
+    x, y, w, h = box
+    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=fill, outline=edge)
+
+
+def main():
+    for name, (size, panels, fields) in SCREENS.items():
+        image = Image.new("RGBA", size)
+        draw = ImageDraw.Draw(image)
+        for box in panels:
+            panel(draw, box, PANEL, EDGE)
+        for box in fields:
+            panel(draw, box, FIELD, FIELD_EDGE)
+        save(image, name)
+
+    for name, grid in ICONS.items():
+        image = Image.new("RGBA", (21, 21))
+        draw = ImageDraw.Draw(image)
+        left = (21 - (len(grid[0]) * 3 - 1)) // 2
+        top = (21 - (len(grid) * 3 - 1)) // 2
+        for r, line in enumerate(grid):
+            for c, mark in enumerate(line):
+                if mark == ".":
+                    continue
+                x, y = left + c * 3, top + r * 3
+                draw.rectangle((x, y, x + 1, y + 1), fill=CORAL if mark == "^" else WHITE)
+        save(image, "image/" + name)
+
+    # "No formation": a single dash.
+    image = Image.new("RGBA", (21, 21))
+    ImageDraw.Draw(image).rectangle((6, 10, 14, 11), fill=WHITE)
+    save(image, "image/none")
+
+
+def save(image, name):
+    path = OUT / f"{name}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+
+
+if __name__ == "__main__":
+    main()
