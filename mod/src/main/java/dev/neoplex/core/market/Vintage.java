@@ -201,18 +201,40 @@ public final class Vintage {
 
     // ---- Crafting: shift-click hands out copies, so the crafter's next tick stamps fresh slices with the wheel's day ----
 
-    private static final Map<java.util.UUID, Long> PENDING = new HashMap<>();
+    private record Pending(long made, String id, int count, int unstampedBefore) {}
+    private static final Map<java.util.UUID, Pending> PENDING = new HashMap<>();
 
-    public static void crafted(ServerPlayer p, long made) { if (made != NONE) PENDING.put(p.getUUID(), made); }
-
-    public static void pending(ServerPlayer p) {
-        if (PENDING.isEmpty()) return;
-        Long made = PENDING.remove(p.getUUID());
-        if (made == null) return;
+    private static int unstamped(ServerPlayer p, String id) {
+        int n = 0;
         var inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
-            if (!s.isEmpty() && cheese(PriceBook.id(s)) && tag(s) == null) stamp(s, made, p.level());
+            if (!s.isEmpty() && PriceBook.id(s).equals(id) && tag(s) == null) n += s.getCount();
+        }
+        return n;
+    }
+
+    /** Remembers a craft: only slices of this kind that reach the inventory right after it, at most the number crafted, take the wheel's day. */
+    public static void crafted(ServerPlayer p, long made, ItemStack out) {
+        if (made == NONE || out.isEmpty()) return;
+        String id = PriceBook.id(out);
+        Pending old = PENDING.get(p.getUUID());
+        int count = out.getCount() + (old != null && old.id.equals(id) && old.made == made ? old.count : 0);
+        int before = old != null && old.id.equals(id) && old.made == made ? old.unstampedBefore : unstamped(p, id);
+        PENDING.put(p.getUUID(), new Pending(made, id, count, before));
+    }
+
+    public static void pending(ServerPlayer p) {
+        if (PENDING.isEmpty()) return;
+        Pending pd = PENDING.remove(p.getUUID());
+        if (pd == null) return;
+        int left = Math.min(pd.count, unstamped(p, pd.id) - pd.unstampedBefore);
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize() && left > 0; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.isEmpty() || !PriceBook.id(s).equals(pd.id) || tag(s) != null) continue;
+            if (s.getCount() > left) { ItemStack part = s.split(left); stamp(part, pd.made, p.level()); if (!inv.add(part)) p.drop(part, false); left = 0; }
+            else { left -= s.getCount(); stamp(s, pd.made, p.level()); }
         }
     }
 
