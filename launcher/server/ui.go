@@ -98,7 +98,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		},
 		Status:  func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) },
 		Main:    u.MainButton(s.click, s.label, s.quiet),
-		Options: []layout.Widget{u.Checkbox(&u.auto, v.autoStart, "Start with the "+pc, help)},
+		Options: u.Checkboxes(look.Option{Check: &u.auto, On: v.autoStart, Label: "Start with the " + pc, Help: help}),
 		Footer:  func(gtx layout.Context) layout.Dimensions { return u.footer(gtx, v, s) },
 	}.Layout(gtx)
 }

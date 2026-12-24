@@ -89,10 +89,9 @@ const (
 // Window is everything on screen.
 type Window struct {
 	Picture layout.Widget
-	Status  layout.Widget   // on the left of the white bar
-	Main    layout.Widget   // the big button
-	Options []layout.Widget // below the big button
-	Rows    int             // room for this many options, at least 1
+	Status  layout.Widget // on the left of the white bar
+	Main    layout.Widget // the big button
+	Options layout.Widget // a row of Checkboxes below the big button, if any
 	Footer  layout.Widget
 }
 
@@ -100,8 +99,7 @@ type Window struct {
 func (w Window) Layout(gtx layout.Context) layout.Dimensions {
 	paint.Fill(gtx.Ops, White)
 	size := gtx.Constraints.Max
-	extra := max(0, w.Rows-1) * gtx.Dp(optionHeight)
-	bar := gtx.Dp(barHeight) + extra
+	bar := gtx.Dp(barHeight)
 	m := gtx.Dp(Margin)
 	at := func(r image.Rectangle, w layout.Widget) {
 		defer op.Offset(r.Min).Push(gtx.Ops).Pop()
@@ -110,13 +108,13 @@ func (w Window) Layout(gtx layout.Context) layout.Dimensions {
 		w(gtx)
 	}
 	at(image.Rect(0, 0, size.X, size.Y-bar), w.Picture)
-	right := image.Rect(size.X-m-gtx.Dp(mainWidth), 0, size.X-m, size.Y-gtx.Dp(mainBottom)-extra)
+	right := image.Rect(size.X-m-gtx.Dp(mainWidth), 0, size.X-m, size.Y-gtx.Dp(mainBottom))
 	right.Min.Y = right.Max.Y - gtx.Dp(mainHeight)
 	at(image.Rect(m, size.Y-bar+gtx.Dp(18), right.Min.X-gtx.Dp(24), size.Y), w.Status)
 	at(right, w.Main)
-	for i, o := range w.Options {
-		y := right.Max.Y + gtx.Dp(7) + i*gtx.Dp(optionHeight)
-		at(image.Rect(right.Min.X, y, right.Max.X, y+gtx.Dp(optionHeight)), o)
+	if w.Options != nil {
+		y := right.Max.Y + gtx.Dp(7)
+		at(image.Rect(right.Min.X, y, right.Max.X, y+gtx.Dp(optionHeight)), w.Options)
 	}
 	at(image.Rect(m, size.Y-gtx.Dp(38), size.X-m, size.Y), func(gtx layout.Context) layout.Dimensions {
 		gtx.Constraints.Min.Y = 0
@@ -269,55 +267,94 @@ func (l *Look) Stepper(label, value string, less, more *widget.Clickable) layout
 // question mark next to it.
 type Check struct{ Click, help widget.Clickable }
 
-// Checkbox is centered in the space it gets. The question mark shows help
-// while the pointer or keyboard is on it.
-func (l *Look) Checkbox(c *Check, on bool, label, help string) layout.Widget {
+// check is a checkbox and its question mark. tight leaves less room between
+// the parts.
+func (l *Look) check(c *Check, on bool, label, help string, tight bool) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		boxGap, helpGap := unit.Dp(7), unit.Dp(3)
+		if tight {
+			boxGap, helpGap = 5, 2
+		}
+		return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return FocusRing(gtx, &c.Click, func(gtx layout.Context) layout.Dimensions {
+					return c.Click.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+						semantic.CheckBox.Add(gtx.Ops)
+						semantic.SelectedOp(on).Add(gtx.Ops)
+						d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+							layout.Rigid(centered(20, 13, func(gtx layout.Context, d int) { box(gtx, d, on) })),
+							layout.Rigid(layout.Spacer{Width: boxGap}.Layout),
+							layout.Rigid(l.Text(13, Ink, label)))
+						defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
+						pointer.CursorPointer.Add(gtx.Ops)
+						return d
+					})
+				})
+			}),
+			layout.Rigid(layout.Spacer{Width: helpGap}.Layout),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return FocusRing(gtx, &c.help, func(gtx layout.Context) layout.Dimensions {
+					return c.help.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+						semantic.DescriptionOp(help).Add(gtx.Ops)
+						col := CoralText
+						if c.help.Hovered() {
+							col = Ink
+						}
+						// The room around it makes it easier to point at.
+						return layout.UniformInset(4).Layout(gtx, l.Text(13, col, "?"))
+					})
+				})
+			}),
+		)
+	}
+}
+
+// Option is a checkbox with its label and help.
+type Option struct {
+	Check       *Check
+	On          bool
+	Label, Help string
+}
+
+// Checkboxes is a row of checkboxes, centered in the space it gets. A question
+// mark shows its help while the pointer or keyboard is on it.
+func (l *Look) Checkboxes(options ...Option) layout.Widget {
 	return func(gtx layout.Context) layout.Dimensions {
 		size := gtx.Constraints.Max
-		var row int
-		d := layout.Center.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-			// A long label may be wider than the button above it.
-			gtx.Constraints.Max.X = size.X + 2*gtx.Dp(Margin)
-			d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
-				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-					return FocusRing(gtx, &c.Click, func(gtx layout.Context) layout.Dimensions {
-						return c.Click.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-							semantic.CheckBox.Add(gtx.Ops)
-							semantic.SelectedOp(on).Add(gtx.Ops)
-							d := layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
-								layout.Rigid(centered(20, 13, func(gtx layout.Context, d int) { box(gtx, d, on) })),
-								layout.Rigid(layout.Spacer{Width: 7}.Layout),
-								layout.Rigid(l.Text(13, Ink, label)))
-							defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
-							pointer.CursorPointer.Add(gtx.Ops)
-							return d
-						})
-					})
-				}),
-				layout.Rigid(layout.Spacer{Width: 3}.Layout),
-				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-					return FocusRing(gtx, &c.help, func(gtx layout.Context) layout.Dimensions {
-						return c.help.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-							semantic.DescriptionOp(help).Add(gtx.Ops)
-							col := CoralText
-							if c.help.Hovered() {
-								col = Ink
-							}
-							// The room around it makes it easier to point at.
-							return layout.UniformInset(4).Layout(gtx, l.Text(13, col, "?"))
-						})
-					})
-				}),
-			)
-			row = d.Size.X
-			return d
-		})
-		if c.help.Hovered() || gtx.Focused(&c.help) {
-			m := op.Record(gtx.Ops)
-			l.tip(gtx, help, (size.X+row-gtx.Dp(18))/2)
-			op.Defer(gtx.Ops, m.Stop()) // over the footer
+		ends := make([]int, len(options)) // where each one ends in the row
+		// Long labels may be wider than the button above them.
+		rgtx := gtx
+		rgtx.Constraints = layout.Constraints{Max: image.Pt(size.X+2*gtx.Dp(Margin), size.Y)}
+		var kids []layout.FlexChild
+		for i, o := range options {
+			kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				d := l.check(o.Check, o.On, o.Label, o.Help, len(options) > 1)(gtx)
+				if i > 0 {
+					ends[i] = ends[i-1] + gtx.Dp(3)
+				}
+				ends[i] += d.Size.X
+				if i < len(options)-1 {
+					d.Size.X += gtx.Dp(3)
+				}
+				return d
+			}))
 		}
-		return d
+		m := op.Record(gtx.Ops)
+		d := layout.Flex{Alignment: layout.Baseline}.Layout(rgtx, kids...)
+		row := m.Stop()
+		// The last question mark has room after it that doesn't count.
+		left := (size.X - d.Size.X + gtx.Dp(4)) / 2
+		at := op.Offset(image.Pt(left, (size.Y-d.Size.Y)/2)).Push(gtx.Ops)
+		row.Add(gtx.Ops)
+		at.Pop()
+		for i, o := range options {
+			if o.Check.help.Hovered() || keyFocused(gtx, &o.Check.help) {
+				m := op.Record(gtx.Ops)
+				l.tip(gtx, o.Help, left+ends[i]-gtx.Dp(9))
+				op.Defer(gtx.Ops, m.Stop()) // over the footer
+			}
+		}
+		return layout.Dimensions{Size: size}
 	}
 }
 
@@ -332,10 +369,26 @@ func (l *Look) Button(c *widget.Clickable, label string, bg, fg color.NRGBA, siz
 	}
 }
 
+// clicked has the controls that are focused because they were clicked.
+var clicked = map[*widget.Clickable]bool{}
+
+// keyFocused reports whether the keyboard moved to c. A click focuses it too,
+// but then there's no need to show where the keyboard is.
+func keyFocused(gtx layout.Context, c *widget.Clickable) bool {
+	if !gtx.Focused(c) {
+		delete(clicked, c)
+		return false
+	}
+	if len(c.History()) > 0 { // presses of the last second
+		clicked[c] = true
+	}
+	return !clicked[c]
+}
+
 // FocusRing outlines whatever the keyboard is on.
 func FocusRing(gtx layout.Context, c *widget.Clickable, w layout.Widget) layout.Dimensions {
 	d := w(gtx)
-	if gtx.Focused(c) {
+	if keyFocused(gtx, c) {
 		o := gtx.Dp(3)
 		r := image.Rectangle{Min: image.Pt(-o, -o), Max: d.Size.Add(image.Pt(o, o))}
 		paint.FillShape(gtx.Ops, Ink, clip.Stroke{Path: clip.Rect(r).Path(), Width: float32(gtx.Dp(2))}.Op())
@@ -369,7 +422,7 @@ func (l *Look) step(c *widget.Clickable, icon []string, desc string) layout.Widg
 			semantic.DescriptionOp(desc).Add(gtx.Ops)
 			n := gtx.Dp(28)
 			bg, fg := Ink, White
-			if c.Hovered() || gtx.Focused(c) {
+			if c.Hovered() || keyFocused(gtx, c) {
 				bg = Coral
 			}
 			defer clip.Rect{Max: image.Pt(n, n)}.Push(gtx.Ops).Pop()
@@ -381,19 +434,22 @@ func (l *Look) step(c *widget.Clickable, icon []string, desc string) layout.Widg
 	}
 }
 
-// tip is a small dark note just below the option, pointing up at x.
+// tip is a small dark note just below the options, pointing up at x. It's as
+// wide as the space it gets, so it lines up with the button, or wider if
+// the words need it.
 func (l *Look) tip(gtx layout.Context, s string, x int) {
+	size, pad := gtx.Constraints.Max, gtx.Dp(4)
 	m := op.Record(gtx.Ops)
 	tgtx := gtx
-	tgtx.Constraints = layout.Constraints{Min: image.Pt(gtx.Constraints.Max.X, 0), Max: image.Pt(gtx.Dp(400), gtx.Dp(100))}
-	d := layout.Inset{Top: 4, Bottom: 5, Left: 10, Right: 10}.Layout(tgtx, func(gtx layout.Context) layout.Dimensions {
-		t := material.Label(l.Theme, 10, s)
-		t.Color, t.Alignment = White, text.Middle
-		return t.Layout(gtx)
-	})
-	call := m.Stop()
-	left := gtx.Constraints.Max.X - d.Size.X
-	defer op.Offset(image.Pt(left, gtx.Constraints.Max.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
+	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(400), gtx.Dp(100))}
+	t := l.Text(10, White, s)(tgtx)
+	words := m.Stop()
+	d := layout.Dimensions{Size: image.Pt(max(size.X, t.Size.X+2*pad), t.Size.Y+gtx.Dp(9))}
+	left := (size.X - d.Size.X) / 2
+	if -left > gtx.Dp(Margin)-gtx.Dp(8) { // it would leave the window
+		left = size.X - d.Size.X
+	}
+	defer op.Offset(image.Pt(left, size.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
 	paint.FillShape(gtx.Ops, Ink, clip.Rect{Max: d.Size}.Op())
 	mid, h := float32(x-left), float32(gtx.Dp(5))
 	var p clip.Path
@@ -403,7 +459,8 @@ func (l *Look) tip(gtx layout.Context, s string, x int) {
 	p.LineTo(f32.Pt(mid+h, 0))
 	p.Close()
 	paint.FillShape(gtx.Ops, Ink, clip.Outline{Path: p.End()}.Op())
-	call.Add(gtx.Ops)
+	defer op.Offset(image.Pt((d.Size.X-t.Size.X)/2, gtx.Dp(4))).Push(gtx.Ops).Pop()
+	words.Add(gtx.Ops)
 }
 
 // box is a checkbox: coral with a thick white check when it's on.

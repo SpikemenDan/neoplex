@@ -1,6 +1,6 @@
 name = "Neoplex Server"
 author = "SpikemenDan"
-version = "0.1.32"
+version = "0.1.33"
 pack-format = "packwiz:1.1.0"
 
 [index]

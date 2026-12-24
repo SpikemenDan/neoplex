@@ -70,6 +70,7 @@ func New(icon string) (*App, error) {
 		return nil, err
 	}
 	a.openLog()
+	onBusy = func(err error, wait time.Duration) { a.Log("%v, waiting %v", err, wait.Round(time.Second)) }
 	if b, err := os.ReadFile(a.settingsPath()); err == nil {
 		_ = json.Unmarshal(b, &a.Settings)
 	}
@@ -128,6 +129,21 @@ func (a *App) FetchPack(ctx context.Context) (*Pack, error) {
 	return FetchPack(ctx, a.PackURL, a.cacheDir())
 }
 
+// checkFor is how long a look for updates may hold up someone who can play
+// without one.
+var checkFor = 20 * time.Second
+
+// checkPack reads the current pack before playing. If canPlay, it soon gives
+// up; ctx is still fine then.
+func (a *App) checkPack(ctx context.Context, canPlay bool) (*Pack, error) {
+	if canPlay {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, checkFor)
+		defer cancel()
+	}
+	return a.FetchPack(ctx)
+}
+
 // SuggestMemory leaves room for Windows on small PCs.
 func SuggestMemory(totalMB int) int {
 	switch {
@@ -161,7 +177,7 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 		return "", err
 	}
 	report(Progress{Step: "Checking for updates"})
-	pack, err := a.FetchPack(ctx)
+	pack, err := a.checkPack(ctx, !verify && a.InstalledVersion() != "" && a.installedNeoForge() != "")
 	if err != nil {
 		if ctx.Err() != nil {
 			return "", ctx.Err()
