@@ -18,7 +18,7 @@ from pathlib import Path
 DOWNLOADS = {
     "WINDOWS": ("Windows", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher.exe"),
     "MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Launcher-Mac.zip"),
-    "SERVER_LINUX": ("Linux", ""),
+    "SERVER_LINUX": ("Linux", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Linux.tar.gz"),
     "SERVER_WINDOWS": ("Windows", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server.exe"),
     "SERVER_MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Mac.zip"),
 }

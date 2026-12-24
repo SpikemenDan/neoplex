@@ -18,15 +18,21 @@ lead: Only the host needs this app. If you just want to play, get the <a href="i
     <details name="topic" id="set-up" open>
       <summary><h2>Set It Up</h2><span>From download to running</span></summary>
       <div class="fold"><ol class="steps">
-        <li><b>Open It</b><span>On Windows, open <b>Neoplex-Server.exe</b>. On a Mac, unzip it and drag it to <b>Applications</b> first. On Linux, allow the file to run, then open it.</span></li>
+        <li><b>Open It</b><span>On Windows, open <b>Neoplex-Server.exe</b>. On a Mac, unzip it and drag it to <b>Applications</b> first. On Linux, use <a href="#linux">one line in the terminal</a>.</span></li>
         <li><b>Install</b><span>Press <b>Install server</b> and wait. The pencil picks another folder.</span></li>
         <li><b>Accept the Rules</b><span>Read Minecraft's EULA, then press <b>Accept and start</b>.</span></li>
         <li><b>Add Players</b><span>Open <b>Console</b> and type <code>auth whitelist add ONLINE &lt;name&gt;</code> for each player, yourself included.</span></li>
       </ol></div>
     </details>
+    <details name="topic" id="linux">
+      <summary><h2>On Linux</h2><span>One line in the terminal</span></summary>
+      <div class="fold"><p>Paste this into a terminal on a 64-bit Intel or AMD computer:</p>
+        <pre><code>curl -L https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Linux.tar.gz | tar xz &amp;&amp; ./neoplex-server</code></pre>
+        <ul><li>It opens the window and adds itself to your app menu. Without a desktop, it asks its questions in the terminal.</li><li>If you used the button instead, extract the file, open a terminal in that folder and run <code>./neoplex-server</code>.</li><li>If Linux asks for permission to start with the PC, run <code>sudo loginctl enable-linger $USER</code> once.</li></ul></div>
+    </details>
     <details name="topic" id="running">
       <summary><h2>Running It</h2><span>Start, stop and console</span></summary>
-      <div class="fold"><ul><li><b>Stop</b> saves the world first.</li><li><b>Console</b> shows what the server says and takes commands.</li><li><b>Start with the PC</b> starts the server when you sign in.</li><li>The computer stays awake while the server is on.</li></ul></div>
+      <div class="fold"><ul><li><b>Stop</b> saves the world first.</li><li><b>Console</b> shows what the server says and takes commands.</li><li><b>Start with the PC</b> starts the server when you sign in. On Linux, it starts even before that.</li><li>The computer stays awake while the server is on.</li></ul></div>
     </details>
     <details name="topic" id="friends">
       <summary><h2>Letting Friends In</h2><span>They need an address</span></summary>

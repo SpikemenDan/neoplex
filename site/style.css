@@ -104,7 +104,7 @@ footer{background:var(--hot);padding:36px max(4vw,16px,(100vw - 1240px)/2)}foote
 .fold{padding:4px 0 34px;animation:show .35s}@keyframes show{from{opacity:0;transform:translateY(-8px)}}
 .pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}.pair .pic{margin:0}
 .fold p,.fold ul{font-size:15px;line-height:1.65;max-width:62ch}.fold ul{list-style:none;padding:0}.fold li{position:relative;margin:0 0 12px;padding-left:22px}.fold li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--hot)}
-.fold p.why{font-size:13px;margin-top:18px}
+.fold pre{margin:0 0 18px;padding:16px 18px;border-radius:8px;background:var(--ink);color:#fff;user-select:all}.fold pre code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.55}.fold p.why{font-size:13px;margin-top:18px}
 .who,.say{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,88px)}
 .who div,.say div{padding:13px 0;border-top:1px solid var(--line)}
 .who dt{font-size:15px}.who dd,.say dd{display:block;font-size:13px;line-height:1.5;color:var(--soft);margin-top:3px}.say code{color:var(--link);font-size:18px}
