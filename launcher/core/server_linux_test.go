@@ -36,6 +36,9 @@ while read -r l; do echo "got $l"; [ "$l" = stop ] && exit 0; done
 	if !b.Follow() || !b.Following() || a.Following() {
 		t.Fatal("couldn't follow")
 	}
+	if b.Status().Phase == Stopped {
+		t.Fatal("following, but the status isn't there yet")
+	}
 	wait := func(what string, ok func() bool) {
 		t.Helper()
 		for range 250 {

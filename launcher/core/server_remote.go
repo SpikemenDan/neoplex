@@ -91,18 +91,23 @@ func (p *Process) follow(c net.Conn) error {
 	p.mu.Lock()
 	p.remote, p.done = &remote{conn: c, enc: json.NewEncoder(c)}, done
 	p.mu.Unlock()
+	take := func() {
+		p.mu.Lock()
+		p.status = n.Status
+		for _, l := range n.Lines {
+			p.add(l)
+		}
+		p.mu.Unlock()
+		p.notify()
+	}
+	take() // the caller looks at the status right away
 	go func() {
-		var err error
-		for err == nil {
-			p.mu.Lock()
-			p.status = n.Status
-			for _, l := range n.Lines {
-				p.add(l)
-			}
-			p.mu.Unlock()
-			p.notify()
+		for {
 			n = news{}
-			err = d.Decode(&n)
+			if d.Decode(&n) != nil {
+				break
+			}
+			take()
 		}
 		c.Close()
 		p.mu.Lock()
