@@ -1,0 +1,1587 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "fuel_trains_and_airships"
+	group: "3EDFD0F0BE2AB36C"
+	icon: {
+		count: 1
+		id: "aeronautics:propeller_bearing"
+	}
+	id: "32E58F90324008DB"
+	images: [
+		{
+			color: 4870234
+			height: 8.9367d
+			id: "7CA2D2E099FEA4A4"
+			image: "color:#FFFFFF"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 18.27d
+			x: 7.75d
+			y: 3.7499999999999996d
+		}
+		{
+			color: 1974566
+			height: 8.75d
+			id: "10B42B1DD388748A"
+			image: "color:#FFFFFF"
+			order: 1
+			position_locked: true
+			rotation: 0.0d
+			width: 18.0833d
+			x: 7.75d
+			y: 3.7499999999999996d
+		}
+		{
+			color: 3422530
+			height: 1.5167d
+			id: "19C1F002CA83018A"
+			image: "color:#FFFFFF"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 18.0833d
+			x: 7.75d
+			y: 0.65d
+		}
+		{
+			color: 3422530
+			height: 0.9333d
+			id: "7766C207C5B01151"
+			image: "color:#FFFFFF"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 4.0133d
+			x: 2.2199999999999998d
+			y: 0.65d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			color: 4870234
+			height: 8.9367d
+			id: "1122B88324E9F5A6"
+			image: "color:#FFFFFF"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 18.27d
+			x: 7.75d
+			y: 11.749999999999998d
+		}
+		{
+			color: 1974566
+			height: 8.75d
+			id: "59AEBDE55178BF7A"
+			image: "color:#FFFFFF"
+			order: 1
+			position_locked: true
+			rotation: 0.0d
+			width: 18.0833d
+			x: 7.75d
+			y: 11.749999999999998d
+		}
+		{
+			color: 3422530
+			height: 1.5167d
+			id: "32BFDB09F6B4D4AA"
+			image: "color:#FFFFFF"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 18.0833d
+			x: 7.75d
+			y: 8.649999999999999d
+		}
+		{
+			color: 3422530
+			height: 0.9333d
+			id: "35A52DD2F0E3C6BE"
+			image: "color:#FFFFFF"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 3.01d
+			x: 1.79d
+			y: 8.65d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			color: 4870234
+			height: 8.9367d
+			id: "1933BD1E55F4D871"
+			image: "color:#FFFFFF"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 18.27d
+			x: 7.75d
+			y: 19.749999999999996d
+		}
+		{
+			color: 1974566
+			height: 8.75d
+			id: "31547A8AA11F65D4"
+			image: "color:#FFFFFF"
+			order: 1
+			position_locked: true
+			rotation: 0.0d
+			width: 18.0833d
+			x: 7.75d
+			y: 19.749999999999996d
+		}
+		{
+			color: 3422530
+			height: 1.5167d
+			id: "36070067AAA5CAB0"
+			image: "color:#FFFFFF"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 18.0833d
+			x: 7.75d
+			y: 16.65d
+		}
+		{
+			color: 3422530
+			height: 0.9333d
+			id: "10318EB7841E523C"
+			image: "color:#FFFFFF"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 7.0233d
+			x: 3.51d
+			y: 16.65d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+	]
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			id: "78D5CD36A89A0B1F"
+			x: 1.1d
+			y: 5.2749999999999995d
+			shape: "hexagon"
+			size: 1.25d
+			rewards: [
+				{
+					id: "746DB17E115C5428"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "75DC8613E15717B7"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "73B3EAFE3D7C0B8C"
+					count: 8
+					item: {
+						count: 1
+						id: "aeronautics:white_envelope"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "371C66C123D782D8"
+					count: 16L
+					item: {
+						count: 1
+						id: "aeronautics:white_envelope"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "18EF112C22B2B193"
+			x: 3.0d
+			y: 5.2749999999999995d
+			dependencies: [
+				"78D5CD36A89A0B1F"
+				"5E2FB68912896FA5"
+			]
+			rewards: [
+				{
+					id: "7F7583506B80C4F9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7B9250BCEDD6FFD4"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "399A5FC48795EFD6"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "16569C9C5FF02632"
+					item: {
+						count: 1
+						id: "aeronautics:adjustable_burner"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "38CA28EF52389C83"
+			x: 4.9d
+			y: 5.2749999999999995d
+			dependencies: [
+				"18EF112C22B2B193"
+			]
+			rewards: [
+				{
+					id: "3767DDDD23D54957"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1B5AFCA3032F09C0"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3A0D25266451F1D5"
+					item: {
+						count: 1
+						id: "create:super_glue"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A53D40AF3CD067E"
+					item: {
+						count: 1
+						id: "simulated:physics_assembler"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "75DDD1A762CD9FD4"
+			x: 6.799999999999999d
+			y: 4.05d
+			dependencies: [
+				"38CA28EF52389C83"
+			]
+			rewards: [
+				{
+					id: "7EA2BAFB29A236F1"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3EAE3AB85BC37CCF"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "397B984314CDDFA5"
+					item: {
+						count: 1
+						id: "aeronautics:wooden_propeller"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7820DEFAB6109FEA"
+					item: {
+						count: 1
+						id: "aeronautics:propeller_bearing"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "5CD8C4CD20922040"
+			x: 6.799999999999999d
+			y: 6.499999999999999d
+			dependencies: [
+				"38CA28EF52389C83"
+			]
+			rewards: [
+				{
+					id: "30CA8AD5BE12FA67"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3C3279D9C1AE32CF"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "50BD3F859AC290F2"
+					item: {
+						count: 1
+						id: "create:super_glue"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7435A426841A9758"
+					item: {
+						count: 1
+						id: "aeroclaims:claim_block"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "73FDBD1BEED4DA11"
+			x: 8.7d
+			y: 3.0d
+			dependencies: [
+				"75DDD1A762CD9FD4"
+				"541BB3513F773400"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "747FFE03CF06BD19"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "759363DEF4474CCF"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "572D97B37034E770"
+					count: 2
+					item: {
+						count: 1
+						id: "aeroworks:lever_module"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3F13F2BDCF9C4B90"
+					item: {
+						count: 1
+						id: "aeroworks:control_desk"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "5449CAB13E015CC2"
+			x: 10.6d
+			y: 2.3d
+			dependencies: [
+				"73FDBD1BEED4DA11"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "3A1FA8BEC1D778A7"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1190293CF2294619"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5CB18D9132CC4B89"
+					count: 4
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3053914279EF601B"
+					item: {
+						count: 1
+						id: "aeroworks:gyroscope"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "1D97A99328FE78E1"
+			x: 8.7d
+			y: 5.1d
+			dependencies: [
+				"75DDD1A762CD9FD4"
+			]
+			rewards: [
+				{
+					id: "17DD32AAF1DA9FB1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1FAB60CCEF99ADFC"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "305946816A9A4277"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:spruce_sapling"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3D6DD06A5BEACE0D"
+					count: 8L
+					item: {
+						count: 1
+						id: "createpropulsion:pine_resin"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "774A7C38BD229C93"
+			x: 10.6d
+			y: 5.1d
+			dependencies: [
+				"1D97A99328FE78E1"
+				"17D70A9B00FA0099"
+			]
+			rewards: [
+				{
+					id: "35C08DC981B06013"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B8AC95D12F9F6D2"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7F3047123320AF69"
+					count: 8
+					item: {
+						count: 1
+						id: "createpropulsion:pine_resin"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5901DE1841B49DB1"
+					item: {
+						count: 1
+						id: "createpropulsion:thruster"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "77961EF30562F383"
+			x: 12.499999999999998d
+			y: 5.1d
+			dependencies: [
+				"774A7C38BD229C93"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "3C011A41EBCE3AAA"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "32B1541C64F3E5CE"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "12120AA506BA0A4E"
+					count: 8
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A26CCA162259A9F"
+					item: {
+						count: 1
+						id: "createpropulsion:vector_thruster"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "757CA4123DA3C24D"
+			x: 14.399999999999999d
+			y: 5.1d
+			dependencies: [
+				"77961EF30562F383"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "71E9B111615C29CE"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B2BD6E952CD87AD"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "52E03F100066ED71"
+					count: 4
+					item: {
+						count: 1
+						id: "createpropulsion:platinum_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1BAACE2BCB2E2795"
+					item: {
+						count: 1
+						id: "createpropulsion:ion_thruster"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "5CC858F822976D77"
+			x: 8.7d
+			y: 6.499999999999999d
+			icon: {
+				count: 1
+				id: "create:cardboard_package_12x12"
+			}
+			dependencies: [
+				"5CD8C4CD20922040"
+				"7A1DAFACD9AF02BE"
+			]
+			rewards: [
+				{
+					id: "3EEDDDF9B3CB196D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "10B0A7FB0DC15B0F"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "712D4B86E0A69523"
+					type: "checkmark"
+				}
+			]
+		}
+		{
+			id: "79331B3A39B421CF"
+			x: 10.6d
+			y: 3.6999999999999997d
+			icon: {
+				count: 1
+				id: "createbigcannons:cannon_mount"
+			}
+			dependencies: [
+				"73FDBD1BEED4DA11"
+				"3292B699B6F88AE5"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "7D8D1063E92438D2"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "16CF544DB96A11FC"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "31DA42BAA9B5BA0C"
+					type: "checkmark"
+				}
+			]
+		}
+		{
+			id: "5FC909CDF2CCE5E3"
+			x: 1.1d
+			y: 12.749999999999998d
+			dependencies: [
+				"32748F13A6FFFE53"
+			]
+			shape: "hexagon"
+			size: 1.25d
+			rewards: [
+				{
+					id: "3A5F41AC94AFF88D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7617EA77A2022FA1"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "1A9E76137CF5EDE6"
+					count: 16
+					item: {
+						count: 1
+						id: "create:track"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "37C8379B5A67B771"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:track"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "19E98764C1F250A2"
+			x: 3.0d
+			y: 12.749999999999998d
+			dependencies: [
+				"5FC909CDF2CCE5E3"
+				"31D0C9424E447710"
+			]
+			rewards: [
+				{
+					id: "1227CC826EC240DB"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "56D1284C801DBA48"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7FD2F1F369636C65"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7676A6C8985EC68E"
+					count: 4L
+					item: {
+						count: 1
+						id: "create:sturdy_sheet"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "14F155BDD5805DA8"
+			x: 4.9d
+			y: 12.749999999999998d
+			dependencies: [
+				"19E98764C1F250A2"
+			]
+			rewards: [
+				{
+					id: "5CC5B8576CFFAF24"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "39B38D9EB73FCECC"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "177241EDF20AE4B0"
+					item: {
+						count: 1
+						id: "create:train_door"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "331DDFCBCBF68FB6"
+					item: {
+						count: 1
+						id: "create:track_station"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "743115FEF72D1ED4"
+			x: 6.799999999999999d
+			y: 10.999999999999998d
+			dependencies: [
+				"14F155BDD5805DA8"
+				"541BB3513F773400"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "3C4D183BF44FB318"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3EFFE90A1EE989B5"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3E6C158D7DF7274C"
+					count: 2
+					item: {
+						count: 1
+						id: "create:railway_casing"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5447AF265657FC6B"
+					item: {
+						count: 1
+						id: "create:controls"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "77FC7AA97AA5647E"
+			x: 6.799999999999999d
+			y: 13.099999999999998d
+			dependencies: [
+				"14F155BDD5805DA8"
+			]
+			rewards: [
+				{
+					id: "3985EF4236EF2E45"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "786D1DC1DBF1C18C"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "37A0FBBF292DB282"
+					item: {
+						count: 1
+						id: "create:schedule"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "53B6885678D463A7"
+					item: {
+						count: 1
+						id: "create:schedule"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "1401C6B7342900A6"
+			x: 8.7d
+			y: 13.099999999999998d
+			dependencies: [
+				"77FC7AA97AA5647E"
+			]
+			rewards: [
+				{
+					id: "55A09627308D9450"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "748F2DF038AA626F"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "58F4BE24ACEC951B"
+					count: 4
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3B071E38761968F8"
+					count: 2L
+					item: {
+						count: 1
+						id: "create:track_signal"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "3B4E8BA7A432F769"
+			x: 8.7d
+			y: 10.299999999999999d
+			dependencies: [
+				"743115FEF72D1ED4"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "1C9D8392D27E2C63"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "343753A769E44931"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "565BA3638DDF9BE2"
+					count: 32
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "304676AEF1770D2F"
+					item: {
+						count: 1
+						id: "loconautics:locomotive_gauge"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "3F0F25074D46247A"
+			x: 6.799999999999999d
+			y: 14.499999999999998d
+			dependencies: [
+				"14F155BDD5805DA8"
+				"7A1DAFACD9AF02BE"
+			]
+			rewards: [
+				{
+					id: "71151B128A5E395D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "739A9210A7B93E99"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "73C0654E2B65A838"
+					count: 2L
+					item: {
+						count: 1
+						id: "create:portable_storage_interface"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "18E0F0D2BD922B25"
+			x: 8.7d
+			y: 11.7d
+			icon: {
+				count: 1
+				id: "farmersdelight:roast_chicken_block"
+			}
+			dependencies: [
+				"743115FEF72D1ED4"
+				"77D0443DBE35247F"
+			]
+			rewards: [
+				{
+					id: "3D4027F536367163"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "32228D558709B1ED"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3220BA471971B0AB"
+					type: "checkmark"
+				}
+			]
+		}
+		{
+			id: "7C315D80AA4525D9"
+			x: 1.1d
+			y: 21.275d
+			dependencies: [
+				"55BB7A1797C8257E"
+			]
+			shape: "hexagon"
+			size: 1.25d
+			rewards: [
+				{
+					id: "392FE59DF8B26E9B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5CAE4839F05D15D7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3440716494C0C0E0"
+					count: 8
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5C628F7F21C00102"
+					item: {
+						count: 1
+						id: "createdieselgenerators:oil_scanner"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "3A4F969168D22091"
+			x: 3.0d
+			y: 20.049999999999997d
+			dependencies: [
+				"7C315D80AA4525D9"
+			]
+			rewards: [
+				{
+					id: "35A1DED38F36043A"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7B16A96EAA1A2616"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7E162457B6D31005"
+					item: {
+						count: 1
+						id: "createdieselgenerators:pumpjack_hole"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1CAF8D495AE02D71"
+					item: {
+						count: 1
+						id: "createdieselgenerators:pumpjack_bearing"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "7A4B3A1541313B27"
+			x: 4.9d
+			y: 18.999999999999996d
+			dependencies: [
+				"3A4F969168D22091"
+			]
+			rewards: [
+				{
+					id: "3615777AC2B29E06"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1786BD97C4E109A7"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "1F400442D3A926AB"
+					count: 2
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "13F791253B4400F8"
+					item: {
+						count: 1
+						id: "createdieselgenerators:distillation_controller"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "19B8791AE1558296"
+			x: 6.799999999999999d
+			y: 18.999999999999996d
+			dependencies: [
+				"7A4B3A1541313B27"
+			]
+			rewards: [
+				{
+					id: "36083E9348EA289B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7E8A758F2183D211"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3727BC395B362029"
+					item: {
+						count: 1
+						id: "createdieselgenerators:canister"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10180E4E704F178F"
+					item: {
+						count: 1
+						id: "createdieselgenerators:diesel_engine"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "12C2E08D4FA48C52"
+			x: 8.7d
+			y: 18.299999999999997d
+			dependencies: [
+				"19B8791AE1558296"
+			]
+			rewards: [
+				{
+					id: "5DA1C4A8D99B6C50"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "735F22D0835C7002"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3849C7359C35B8CF"
+					count: 2
+					item: {
+						count: 1
+						id: "createdieselgenerators:engine_piston"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "55A7E1EE88D95E29"
+					item: {
+						count: 1
+						id: "createdieselgenerators:engine_turbocharger"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "56B55CA2AA8B81FF"
+			x: 8.7d
+			y: 19.699999999999996d
+			dependencies: [
+				"19B8791AE1558296"
+				"30E0B038BD5133DB"
+			]
+			shape: "gear"
+			size: 1.25d
+			rewards: [
+				{
+					id: "1C17DAF2F8C6949B"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "17CE59C2FBE4A589"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7A6BE76AC3E932EB"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:iron_block"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5723027EC2547BE8"
+					item: {
+						count: 1
+						id: "createdieselgenerators:huge_diesel_engine"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "5FAFADA1249A7C45"
+			x: 3.0d
+			y: 22.499999999999996d
+			dependencies: [
+				"7C315D80AA4525D9"
+				"543F470A56A5463B"
+			]
+			rewards: [
+				{
+					id: "5D24AA96954DFC23"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3ED9F2E54504DE15"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "58B41F2B2BD850CF"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:sugar_cane"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5F9071B58F8FCDFF"
+					item: {
+						count: 1
+						id: "createdieselgenerators:bulk_fermenter"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "5FD5C73C2BA9BD93"
+			x: 4.9d
+			y: 21.099999999999998d
+			dependencies: [
+				"3A4F969168D22091"
+			]
+			rewards: [
+				{
+					id: "7A39640DB960C491"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "36FE86DEB5C1EB0D"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3B6F6E27C5C17626"
+					count: 32
+					item: {
+						count: 1
+						id: "minecraft:gravel"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1C2CB6FCF02579B9"
+					count: 16L
+					item: {
+						count: 1
+						id: "createdieselgenerators:asphalt_block"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			id: "598816E93513ECB9"
+			x: 4.9d
+			y: 22.499999999999996d
+			dependencies: [
+				"5FAFADA1249A7C45"
+			]
+			rewards: [
+				{
+					id: "34F72F8A464B1CF6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7C594ED43E10B778"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5F9489ABCE7F0D81"
+					item: {
+						count: 1
+						id: "createdieselgenerators:plant_oil_bucket"
+					}
+					type: "item"
+				}
+			]
+		}
+	]
+}

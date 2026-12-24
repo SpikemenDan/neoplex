@@ -1,20 +1,77 @@
 {
 	default_hide_dependency_lines: false
-	default_quest_shape: ""
+	default_quest_shape: "rsquare"
 	filename: "fishing"
-	group: "1E6C6138406674A6"
+	group: "5579894E33ACF6DC"
 	icon: {
 		count: 1
 		id: "aquaculture:tuna"
 	}
-	id: "58C94366496D6891"
-	order_index: 9
+	id: "3C38982D93F824E4"
+	images: [
+		{
+			color: 4870234
+			height: 8.9367d
+			id: "3905007238358C9E"
+			image: "color:#FFFFFF"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 11.62d
+			x: 4.9d
+			y: 3.7499999999999996d
+		}
+		{
+			color: 1974566
+			height: 8.75d
+			id: "10D95EBE86A087E0"
+			image: "color:#FFFFFF"
+			order: 1
+			position_locked: true
+			rotation: 0.0d
+			width: 11.4333d
+			x: 4.9d
+			y: 3.7499999999999996d
+		}
+		{
+			color: 3422530
+			height: 1.5167d
+			id: "7A876ED94AC75528"
+			image: "color:#FFFFFF"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 11.4333d
+			x: 4.9d
+			y: 0.65d
+		}
+		{
+			color: 3422530
+			height: 0.9333d
+			id: "132A6FE86C967299"
+			image: "color:#FFFFFF"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 3.5117d
+			x: 2.005d
+			y: 0.65d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+	]
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
 			id: "5C2FE99A9B2556F7"
-			x: 0.0d
-			y: 2.625d
+			x: 1.1d
+			y: 4.3999999999999995d
+			shape: "hexagon"
+			size: 1.25d
 			rewards: [
 				{
 					id: "305CE40A87F09B80"
@@ -55,8 +112,8 @@
 		}
 		{
 			id: "70275F37622B0957"
-			x: 2.5d
-			y: 0.0d
+			x: 3.0d
+			y: 2.3d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -102,8 +159,8 @@
 		}
 		{
 			id: "1B4A554EDFDD7D44"
-			x: 5.0d
-			y: 0.0d
+			x: 4.9d
+			y: 2.3d
 			dependencies: [
 				"70275F37622B0957"
 			]
@@ -148,10 +205,11 @@
 		}
 		{
 			id: "355189B0FDCC314A"
-			x: 2.5d
-			y: 1.75d
+			x: 3.0d
+			y: 3.6999999999999997d
 			dependencies: [
 				"5C2FE99A9B2556F7"
+				"7422BFFD1E1E80BD"
 			]
 			rewards: [
 				{
@@ -194,10 +252,11 @@
 		}
 		{
 			id: "1D0BA659B6794CE4"
-			x: 5.0d
-			y: 1.75d
+			x: 4.9d
+			y: 3.6999999999999997d
 			dependencies: [
 				"355189B0FDCC314A"
+				"353AB8C0CCA0FE99"
 			]
 			rewards: [
 				{
@@ -240,8 +299,8 @@
 		}
 		{
 			id: "1BFEB222EF44CD17"
-			x: 2.5d
-			y: 3.5d
+			x: 3.0d
+			y: 5.1d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -286,8 +345,8 @@
 		}
 		{
 			id: "528369F3B60AB97F"
-			x: 2.5d
-			y: 5.25d
+			x: 3.0d
+			y: 6.499999999999999d
 			dependencies: [
 				"5C2FE99A9B2556F7"
 			]
@@ -331,8 +390,8 @@
 		}
 		{
 			id: "3EE0EF8C5ACB6A75"
-			x: 5.0d
-			y: 5.25d
+			x: 4.9d
+			y: 6.499999999999999d
 			dependencies: [
 				"528369F3B60AB97F"
 			]
@@ -376,8 +435,8 @@
 		}
 		{
 			id: "1BB6EDB1483688A3"
-			x: 7.5d
-			y: 5.25d
+			x: 6.799999999999999d
+			y: 6.499999999999999d
 			dependencies: [
 				"3EE0EF8C5ACB6A75"
 			]
@@ -421,11 +480,13 @@
 		}
 		{
 			id: "1FD67DB76B240FC7"
-			x: 10.0d
-			y: 5.25d
+			x: 8.7d
+			y: 6.499999999999999d
 			dependencies: [
 				"1BB6EDB1483688A3"
 			]
+			shape: "gear"
+			size: 1.25d
 			rewards: [
 				{
 					id: "13DC578F1C66C7BD"

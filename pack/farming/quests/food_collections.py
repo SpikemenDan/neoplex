@@ -1,8 +1,5 @@
 """The food collections: every listed item once, then a trophy. paths.py has the step-by-step chapters."""
 
-GROUPS = ["Start Here", "Farming and Food", "Machines and Ships", "The World", "Milestones and Fighting",
-          "Food Collections", "Machine Collections", "Building Collections", "World Collections"]
-
 COLLECTIONS = [
     # (title, icon, text, items, trophy)
     ("Every Farm & Charm Dish", "farm_and_charm:goulash", "Cook every Farm & Charm dish.", "farm_and_charm", """
