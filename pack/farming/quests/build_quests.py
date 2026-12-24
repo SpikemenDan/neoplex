@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from chapters import CHAPTERS, COLLECTIONS, GROUPS
-from journeys import JOURNEYS
+from milestones import MILESTONES
 from more_collections import MORE_COLLECTIONS
 
 COLUMNS = 8
@@ -52,8 +52,8 @@ def task(key, what, count):
     for kind in ("structure", "dimension"):
         if what.startswith(kind + ":"):
             return {**t, "type": kind, kind: what.split(":", 1)[1]}
-    if what.startswith("biome:"):
-        return {**t, "biome": what[6:], "type": "biome"}
+    if what.startswith("stat:"):
+        return {**t, "stat": what[5:], "type": "stat", "value": count}
     if what.startswith("kill:"):
         return {**t, "entity": what[5:], "type": "kill", "value": Long(count)}
     if count > 1:
@@ -131,30 +131,35 @@ def main(out):
             write(index, group, title, icon, made + [final])
             index += 1
 
-    for title, icon, text, kind, needed, entries, trophy in JOURNEYS:
+    for title, icon, text, kind, entries, trophy in MILESTONES:
+        goals = []  # (name, what, count)
+        if kind == "stat":
+            for name, stat, amounts in entries:
+                scale = 100 if stat.endswith("_one_cm") else 1
+                goals += [(name.format(f"{n:,}"), f"minecraft:{stat}", n * scale) for n in amounts]
+        else:
+            for entry in entries.split():
+                what, _, count = entry.partition("*")
+                name = what.split(":")[1].replace("_", " ").title()
+                goals.append((f"{name} x{count}" if count else name, what, int(count or 1)))
         made = []
-        for n, entry in enumerate(entries.split()):
-            what, _, name = entry.partition("=")
-            what, _, count = what.partition("*")
-            name = (name or what.split(":")[1].split("/")[-1]).replace("_", " ").title()
-            count = int(count or 1)
-            key = f"{title}/{what}"
+        for n, (name, what, count) in enumerate(goals):
+            key = f"{title}/{what}/{count}"
             row, col = divmod(n, COLUMNS)
             q = {"id": uid(key), "rewards": [xp_reward(key, 50)], "tasks": [task(key, f"{kind}:{what}", count)],
                  "x": col * 1.5, "y": (row + 2) * 1.5}
-            lang[f"quest.{q['id']}.title"] = f"{name} x{count}" if count > 1 else name
+            lang[f"quest.{q['id']}.title"] = name
+            if what.endswith("_one_cm"):
+                lang[f"quest.{q['id']}.quest_desc"] = ["The game counts in centimeters: 100 for each block."]
             made.append(q)
         key = f"{title}/trophy"
         final = {"dependencies": [q["id"] for q in made], "hide_dependency_lines": True, "icon": stack(trophy),
                  "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1)],
                  "shape": "gear", "size": 2.0, "tasks": [task(key, "check", 1)],
                  "x": (COLUMNS - 1) * 0.75, "y": 0.5}
-        if needed:
-            final["min_required_dependencies"] = needed
-            text += f" Find any {needed} of the {len(made)} for the trophy."
         lang[f"quest.{final['id']}.title"] = title
         lang[f"quest.{final['id']}.quest_desc"] = [text]
-        write(index, "Exploring and Fighting", title, icon, made + [final])
+        write(index, "Milestones and Fighting", title, icon, made + [final])
         index += 1
 
     (out / "chapter_groups.snbt").write_text(snbt({"chapter_groups": [{"id": i} for i in group_ids.values()]}) + "\n")

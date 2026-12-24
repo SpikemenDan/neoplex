@@ -4,7 +4,7 @@ Quest:      (title, item or task, count, text[, reward item, reward count])
 Collection: every listed item once, then a trophy.
 """
 
-GROUPS = ["Start Here", "Farming and Food", "Machines and Ships", "The World", "Exploring and Fighting",
+GROUPS = ["Start Here", "Farming and Food", "Machines and Ships", "The World", "Milestones and Fighting",
           "Food Collections", "Machine Collections", "Building Collections", "World Collections"]
 
 CHAPTERS = [
