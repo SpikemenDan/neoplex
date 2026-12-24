@@ -12,7 +12,7 @@ lead: Only the host needs this app. If you just want to play, get the <a href="i
       <h3>Download for</h3>
       <div class="gets">{{SERVER_WINDOWS}}{{SERVER_MAC}}{{SERVER_LINUX}}</div>
     </div>
-    <img src="img/server-app.webp" width="900" height="580" alt="The Neoplex Server app with the server on, its player count, and a Stop button">
+    <img src="img/server-app.webp" width="1800" height="1160" alt="The Neoplex Server app with the server on, its player count, and a Stop button">
   </div>
   <div class="acc">
     <details name="topic" id="set-up" open>
@@ -28,11 +28,11 @@ lead: Only the host needs this app. If you just want to play, get the <a href="i
       <summary><h2>On Linux</h2><span>One line in the terminal</span></summary>
       <div class="fold"><p>Paste this into a terminal on a 64-bit Intel or AMD computer:</p>
         <pre><code>curl -L https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Linux.tar.gz | tar xz &amp;&amp; ./neoplex-server</code></pre>
-        <ul><li>It opens the window and adds itself to your app menu. Without a desktop, it asks its questions in the terminal.</li><li>If you used the button instead, extract the file, open a terminal in that folder and run <code>./neoplex-server</code>.</li><li>If Linux asks for permission to start with the PC, run <code>sudo loginctl enable-linger $USER</code> once.</li></ul></div>
+        <ul><li>It opens the window and adds itself to your app menu. Without a desktop, it asks its questions in the terminal.</li><li>If you used the button instead, extract the file, open a terminal in that folder and run <code>./neoplex-server</code>.</li><li>Use your normal account, not root.</li><li>If Linux asks for permission to start with the PC, run <code>sudo loginctl enable-linger $USER</code> once.</li></ul></div>
     </details>
     <details name="topic" id="running">
       <summary><h2>Running It</h2><span>Start, stop and console</span></summary>
-      <div class="fold"><ul><li><b>Stop</b> saves the world first.</li><li><b>Console</b> shows what the server says and takes commands.</li><li><b>Start with the PC</b> starts the server when you sign in. On Linux, it starts even before that.</li><li>The computer stays awake while the server is on.</li></ul></div>
+      <div class="fold"><ul><li><b>Stop</b> saves the world first.</li><li><b>Console</b> shows what the server says and takes commands.</li><li><b>Start with the PC</b> starts the server when you sign in. On Linux, it starts even before that.</li><li>Windows and Macs stay awake while the server is on. On Linux, turn off automatic suspend yourself.</li></ul></div>
     </details>
     <details name="topic" id="friends">
       <summary><h2>Letting Friends In</h2><span>They need an address</span></summary>
@@ -47,4 +47,5 @@ lead: Only the host needs this app. If you just want to play, get the <a href="i
       <div class="fold"><ul><li><b>Windows:</b> click <b>More info</b>, then <b>Run anyway</b>.</li><li><b>Mac:</b> click <b>Done</b>, open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, and click <b>Open Anyway</b> next to Neoplex Server.</li></ul></div>
     </details>
   </div>
+  <p class="go"><a href="https://github.com/SpikemenDan/neoplex/blob/main/launcher/README.md#neoplex-server-for-the-host">The full host guide, with every whitelist command</a></p>
 </section>
