@@ -3,6 +3,10 @@
   "minVersion": "0.8",
   "package": "dev.neoplex.core.mixin.recruits",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NobleHireMixin",
+    "VillagerNobleMixin"
+  ],
   "client": [
     "CategoryButtonMixin",
     "ChoiceButtonMixin",

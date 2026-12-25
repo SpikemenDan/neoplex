@@ -6,12 +6,15 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -62,6 +65,15 @@ public final class RecruitsLook {
     static void box(GuiGraphics g, int x, int y, int w, int h, int fill, int edge) {
         g.fill(x, y, x + w, y + h, fill);
         g.renderOutline(x, y, w, h, edge);
+    }
+
+    /** The recruit, looking at the mouse. Its name tag is left out: it shows when you aim at the recruit, and gets cut off. */
+    static void portrait(GuiGraphics g, int left, int top, int right, int bottom, int size, int mouseX, int mouseY, LivingEntity recruit) {
+        Minecraft mc = Minecraft.getInstance();
+        Entity aimedAt = mc.crosshairPickEntity;
+        mc.crosshairPickEntity = null;
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, top, right, bottom, size, 0.0625F, mouseX, mouseY, recruit);
+        mc.crosshairPickEntity = aimedAt;
     }
 
     static boolean isRecruits(Screen s) {

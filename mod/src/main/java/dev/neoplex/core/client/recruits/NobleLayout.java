@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -33,9 +32,9 @@ public final class NobleLayout {
     /** Taller where there's room, so the text about a recruit fits without scrolling. */
     public static int height(int screenHeight) { return height = Mth.clamp(screenHeight - 28, 212, 242); }
 
-    public static int width(int screenWidth) { return Math.min(screenWidth - 10, 416); }
+    public static int width(int screenWidth) { return Math.min(screenWidth - 10, 426); }
 
-    private static int list(int width) { return Math.max(168, Math.min(206, width / 2)); }
+    private static int list(int width) { return Math.max(168, Math.min(216, width / 2 + 8)); }
 
     /** Runs after the mod has made its widgets. The message box is a new one, because its text can't be rewrapped. */
     public static void apply(int left, int top, int width, AbstractWidget offers, AbstractWidget hire, AbstractWidget group, AbstractWidget inventory) {
@@ -84,7 +83,7 @@ public final class NobleLayout {
             return;
         }
         LivingEntity recruit = model(trade.resourceLocation);
-        if (recruit != null) InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 1, top + 35, x + box - 1, top + 99, 27, 0.0625F, mouseX, mouseY, recruit);
+        if (recruit != null) RecruitsLook.portrait(g, x + 1, top + 35, x + box - 1, top + 99, 27, mouseX, mouseY, recruit);
         int tx = x + box + 8, room = w - box - 8;
         g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), room), tx, top + 38, 0xFFFFFFFF, false);
         String worth = RecruitPrices.worth(trade.cost);

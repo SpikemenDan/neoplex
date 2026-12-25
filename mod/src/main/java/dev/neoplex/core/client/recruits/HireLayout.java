@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -51,7 +50,7 @@ public final class HireLayout {
 
         g.drawString(font, font.plainSubstrByWidth(recruit.getDisplayName().getString(), INNER), left, y + 8, 0xFFFFFFFF, false);
         RecruitsLook.box(g, left, y + 22, INNER, TRADE - 30, RecruitsLook.FIELD, RecruitsLook.FIELD_EDGE);
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, left + 1, y + 23, left + INNER - 1, y + TRADE - 9, 48, 0.0625F, mouseX, mouseY, recruit);
+        RecruitsLook.portrait(g, left + 1, y + 23, left + INNER - 1, y + TRADE - 9, 48, mouseX, mouseY, recruit);
         RecruitsLook.box(g, left, y + TRADE, INNER, TRADE_HEIGHT, RecruitsLook.FIELD, RecruitsLook.FIELD_EDGE);
         RecruitPrices.trade(g, font, recruit.getCost(), true, RecruitPrices.icon(BuiltInRegistries.ENTITY_TYPE.getKey(recruit.getType())), false,
                 coinX(s, recruit), y + TRADE + 7);
