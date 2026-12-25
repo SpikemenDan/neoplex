@@ -10,8 +10,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04]
-        limit: [asis, "120"]
+        os: [ubuntu-24.04]
+        limit: ["120"]
+        pack: [8a59567, 63dca7c]
+        n: [1, 2]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -24,7 +26,7 @@ jobs:
           grep -rn "Timeout" /etc/systemd /run/systemd/system /usr/lib/systemd/system.conf.d /usr/lib/systemd/user.conf.d 2>/dev/null | grep -v ":#" || true
           curl -sSfL https://github.com/SpikemenDan/neoplex/releases/download/launcher-v1.3.4/Neoplex-Server-Linux.tar.gz | tar xz -C "$HOME"
           mkdir -p ~/.config/environment.d
-          export NEOPLEX_SERVER_PACK_URL=https://raw.githubusercontent.com/SpikemenDan/neoplex/63dca7c/pack/packwiz-server/pack.toml
+          export NEOPLEX_SERVER_PACK_URL=https://raw.githubusercontent.com/SpikemenDan/neoplex/${{ matrix.pack }}/pack/packwiz-server/pack.toml
           echo "NEOPLEX_SERVER_PACK_URL=$NEOPLEX_SERVER_PACK_URL" > ~/.config/environment.d/neoplex-test.conf
           if [ "${{ matrix.limit }}" != asis ]; then
             sudo mkdir -p /etc/systemd/system/user@.service.d
@@ -39,8 +41,11 @@ jobs:
           sleep 8; set -x
           systemctl show user@$U -p TimeoutStopUSec -p DropInPaths
           systemctl --user show neoplex-server -p TimeoutStopUSec -p Before -p Conflicts
-          date +%T.%N; sudo systemctl stop user@$U; date +%T.%N
-          pgrep -a java | cut -c1-80 || echo "no java left"
-          grep "server:" "$log"
-          tail -25 "$HOME/Neoplex Server/logs/latest.log" | cut -c1-200
-          sudo journalctl --no-pager --since "-3min" | grep -i "user@$U\|systemd\[.*neoplex\|exit.target\|SIGKILL\|timed out\|shutdown" | tail -30
+          set +x
+          P=$(pgrep -f "Neoplex Server/java/bin/java" | head -1)
+          (for t in 3 6 15; do sleep $((t - ${l:-0})); l=$t; echo "@@DUMP $t $(date +%T)"; "$JAVA_HOME_21_X64/bin/jstack" -l $P 2>&1; done) > /tmp/dump.txt &
+          (while kill -0 $P 2>/dev/null; do sleep .2; done; echo "java gone $(date +%T.%N)") > /tmp/gone.txt &
+          echo "stop at $(date +%T.%N)"; sudo systemctl stop user@$U; echo "stopped at $(date +%T.%N)"
+          sleep 1; cat /tmp/gone.txt; grep "server:" "$log"
+          tail -15 "$HOME/Neoplex Server/logs/latest.log" | grep -v "Storage thread" | cut -c1-200
+          echo "@@@"; cat /tmp/dump.txt | cut -c1-170
