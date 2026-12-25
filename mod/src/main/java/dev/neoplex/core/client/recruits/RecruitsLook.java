@@ -4,8 +4,10 @@ import dev.neoplex.core.NeoplexCore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -24,8 +26,11 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
+import org.joml.Matrix4f;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Draws Villager Recruits' screens in the style of the Neoplex menu. The panels are our own pictures in the
@@ -33,9 +38,7 @@ import java.util.List;
  * Buttons, text and list colours are swapped while one of its screens is being drawn, so no other screen changes.
  */
 public final class RecruitsLook {
-    public static final int CORAL = 0xFFFF8559, TEXT = 0xFFE0E0E0, DIM = 0xFFA0A0A0;
-    private static final int LABEL_GREY = 0x404040; // the colour the mod writes its labels in, for light panels
-    private static final int STATE_RED = 0xFFE0534A; // what a group is doing, in tiny letters under it
+    public static final int CORAL = 0xFFFF8559;
 
     /** True only while a Recruits screen is being drawn. */
     public static boolean on;
@@ -57,13 +60,20 @@ public final class RecruitsLook {
         return text.getContents() instanceof TranslatableContents t ? t.getKey() : text.getString();
     }
 
+    private static final Set<String> SMALL_WORDS = Set.of("a", "an", "and", "at", "for", "in", "of", "or", "the", "to", "with");
+
+    /** The mod's own labels in title case. Names, numbers and anything else it didn't translate stay as they are. */
+    public static Component titled(Component text) {
+        return text.getContents() instanceof TranslatableContents ? label(text).copy().withStyle(text.getStyle()) : text;
+    }
+
     /** "Hold my Position!" becomes "Hold My Position". Only English is recapitalised. */
     static Component label(Component text) {
         String s = text.getString().replaceFirst("!$", "");
         if (!Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en_")) return Component.literal(s);
         String[] words = s.split(" ");
         for (int i = 0; i < words.length; i++)
-            if (!words[i].isEmpty() && (i == 0 || !words[i].equals("at") && !words[i].equals("to")))
+            if (!words[i].isEmpty() && (i == 0 || !SMALL_WORDS.contains(words[i])))
                 words[i] = Character.toUpperCase(words[i].charAt(0)) + words[i].substring(1);
         return Component.literal(String.join(" ", words));
     }
@@ -80,21 +90,58 @@ public final class RecruitsLook {
         return n.startsWith("com.talhanation.recruits.client.gui.") && !n.contains(".worldmap.");
     }
 
-    /** Dark label text and the tiny red notes become light; any other colour is kept. */
-    public static int text(int color) {
-        if (!on) return color;
-        return (color & 0xFFFFFF) == LABEL_GREY ? TEXT : color == STATE_RED ? 0xFFFFA796 : color;
+    /** Buttons drawn in coral this frame, as x, y, right, bottom. Their text stays white. */
+    private static final List<int[]> coral = new ArrayList<>();
+    /** True while an item's count is drawn, which stays white too. */
+    public static boolean count;
+
+    /** Whether text at x, y is on one of the mod's panels, and not in another mod's list beside it. */
+    private static boolean ours(float x, float y) {
+        if (PanelStyle.on) return PanelStyle.inPanel(x, y);
+        return !(Minecraft.getInstance().screen instanceof AbstractContainerScreen<?> s)
+                || x >= s.getGuiLeft() && y >= s.getGuiTop() && x < s.getGuiLeft() + s.getXSize() && y < s.getGuiTop() + s.getYSize();
     }
 
-    /** Opaque greys of lists and dropdowns become shades of black, and the noble's bright green bar becomes coral. */
+    private static boolean onCoral(float x, float y) {
+        for (int[] b : coral) if (x >= b[0] && y >= b[1] && x < b[2] && y < b[3]) return true;
+        return false;
+    }
+
+    /** The mod writes in white and greys meant for dark buttons and grey panels; on paper that becomes ink. */
+    public static int text(GuiGraphics g, int color, float textX, float textY) {
+        if (!on || count || color == PanelStyle.WHITE) return color;
+        Matrix4f m = g.pose().last().pose();
+        float x = m.m30() + textX * m.m00(), y = m.m31() + textY * m.m11();
+        if (!ours(x, y)) return color;
+        if (onCoral(x, y)) return PanelStyle.WHITE;
+        int red = color >> 16 & 255, green = color >> 8 & 255, blue = color & 255;
+        if (red == green && green == blue) return red < 80 || red >= 200 ? PanelStyle.INK : red == 160 ? PanelStyle.HINT : PanelStyle.MUTED;
+        if (color == PanelStyle.HINT || (red * 3 + green * 6 + blue) / 10 < 150) return red > 200 ? PanelStyle.DARK : color;
+        return PanelStyle.MUTED;
+    }
+
+    /** Dark text looks smudged with a shadow. */
+    public static boolean shadow(GuiGraphics g, boolean shadow, float textX, float textY) {
+        if (!on || count || !shadow) return shadow;
+        Matrix4f m = g.pose().last().pose();
+        float x = m.m30() + textX * m.m00(), y = m.m31() + textY * m.m11();
+        return !ours(x, y) || onCoral(x, y);
+    }
+
+    /** The opaque greys of lists and drop-downs become paper, and the noble's bright green bar becomes coral. */
     public static int fill(int color) {
         if (!on || (color >>> 24) != 0xFF) return color;
         if (color == 0xFF00FF00) return CORAL;
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
         if (r != g || g != b) return color;
-        if (r > 200 && PanelStyle.on) return 0xFFFFFFFF; // the arrow of the group list
-        int v = r < 30 || r == 160 ? 0x12 : r < 90 ? 0x1F : r < 120 ? 0x3A : r < 145 ? 0x2B : 0x70; // 160 is the message box
-        return 0xFF000000 | v << 16 | v << 8 | v;
+        if (r > 200) return PanelStyle.INK; // arrows and text cursors
+        if (r < 30 || r == 160) return PanelStyle.PAPER; // 160 is the message box
+        return r < 90 ? PanelStyle.WHITE : r < 120 ? 0xFFF4E3D8 : r < 145 ? PanelStyle.WHITE : 0xFFBDB6AA;
+    }
+
+    public static void tab(GuiGraphics g, Component name, int x, int y, int w, boolean open, boolean hovered) {
+        g.drawString(Minecraft.getInstance().font, name, x, y, open || hovered ? PanelStyle.INK : PanelStyle.MUTED, false);
+        if (open) g.fill(x, y + 11, x + w, y + 13, CORAL);
     }
 
     /** Draws a button background or a scroll bar. Returns false if the sprite is neither. */
@@ -107,8 +154,13 @@ public final class RecruitsLook {
             case "widget/button" -> { enabled = true; hovered = false; }
             case "widget/button_highlighted" -> { enabled = true; hovered = true; }
             case "widget/button_disabled" -> { enabled = false; hovered = false; }
+            case "widget/text_field", "widget/text_field_highlighted" -> {
+                g.fill(x, y, x + w, y + h, PanelStyle.WHITE);
+                g.renderOutline(x, y, w, h, sprite.getPath().endsWith("ed") ? CORAL : PanelStyle.LINE);
+                return true;
+            }
             case "widget/scroller" -> {
-                g.fill(x + w - 3, y, x + w - 1, y + h, 0xFF5E5E5E);
+                g.fill(x + w - 3, y, x + w - 1, y + h, 0xFFBDB6AA);
                 return true;
             }
             case "widget/scroller_background" -> { return true; }
@@ -116,8 +168,10 @@ public final class RecruitsLook {
         }
         if (PanelStyle.on && !PanelStyle.inPanel(x, y)) return false; // another mod's button, such as JEI's
         if (!PanelStyle.on) h--; // the mod stacks its buttons without a gap
-        if (main != null && main.getX() == x && main.getY() == y) PanelStyle.mainButton(g, x, y, w, h, enabled, hovered);
-        else PanelStyle.button(g, x, y, w, h, enabled || choice, hovered, now || choice && enabled);
+        boolean isMain = main != null && main.getX() == x && main.getY() == y, on = now || choice && enabled;
+        if (isMain) PanelStyle.mainButton(g, x, y, w, h, enabled, hovered);
+        else PanelStyle.button(g, x, y, w, h, enabled || choice, hovered, on);
+        if (isMain && enabled || !isMain && on && h <= 30) coral.add(new int[]{x, y, x + w, y + h});
         return true;
     }
 
@@ -131,6 +185,20 @@ public final class RecruitsLook {
                 if (w.getClass().getName().startsWith("dev.ftb.mods.ftblibrary.sidebar.")) e.removeListener(w);
         }
 
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void titleCase(ScreenEvent.Init.Post e) {
+            if (!isRecruits(e.getScreen())) return;
+            boolean promote = e.getScreen().getClass().getSimpleName().contains("Promote"); // its one column of buttons has room to spare
+            for (GuiEventListener w : e.getListenersList()) {
+                if (!(w instanceof Button b)) continue;
+                b.setMessage(titled(b.getMessage()));
+                int missing = Minecraft.getInstance().font.width(b.getMessage()) + 8 - b.getWidth();
+                if (!promote || missing <= 0) continue;
+                b.setX(b.getX() - missing / 2);
+                b.setWidth(b.getWidth() + missing);
+            }
+        }
+
         @SubscribeEvent
         public static void noNameTag(RenderNameTagEvent e) {
             if (portrait) e.setCanRender(TriState.FALSE);
@@ -142,6 +210,8 @@ public final class RecruitsLook {
             PanelStyle.start(e.getScreen());
             picked.clear();
             main = null;
+            coral.clear();
+            count = false;
         }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)

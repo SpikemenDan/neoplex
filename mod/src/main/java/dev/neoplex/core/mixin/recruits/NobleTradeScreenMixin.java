@@ -44,7 +44,7 @@ public abstract class NobleTradeScreenMixin extends RecruitsScreenBase {
     @Inject(method = "init", at = @At("HEAD"))
     private void neoplex$size(CallbackInfo ci) {
         xSize = NobleLayout.width(width);
-        ySize = NobleLayout.height(height);
+        ySize = NobleLayout.height();
     }
 
     @ModifyConstant(method = "init", constant = @Constant(intValue = 40))
@@ -58,12 +58,7 @@ public abstract class NobleTradeScreenMixin extends RecruitsScreenBase {
             else if (child instanceof Button b && b.getMessage().getContents() instanceof TranslatableContents t && t.getKey().endsWith(".openInventory")) inventory = b;
         }
         NobleLayout.apply(guiLeft, guiTop, xSize, neoplex$offers, hireButton, groupSelectionDropDownMenu, inventory);
-        removeWidget(descriptionBox);
-        descriptionBox = NobleLayout.text(guiLeft, guiTop, xSize);
-        descriptionBox.setValue(selection == null ? "" : selection.description.getString());
-        descriptionBox.setEnableEditing(false);
-        descriptionBox.setScrollAmount(0);
-        addRenderableWidget(descriptionBox);
+        removeWidget(descriptionBox); // one short line on the panel instead of the long text
     }
 
     /** Picks the first offer, so the right side isn't empty when the screen opens. */
@@ -73,13 +68,9 @@ public abstract class NobleTradeScreenMixin extends RecruitsScreenBase {
             neoplex$offers.children().get(0).mouseClicked(0, 0, 0);
     }
 
-    /** A new text is shown from its start; the mod leaves it scrolled to the end. */
-    @Inject(method = "onSelected", at = @At("RETURN"))
-    private void neoplex$top(CallbackInfo ci) { descriptionBox.setScrollAmount(0); }
-
     @Inject(method = "renderBackground", at = @At("HEAD"), cancellable = true)
     private void neoplex$panel(GuiGraphics g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        NobleLayout.draw(g, villagerNoble, selection, villagerList == null ? 0 : villagerList.size(), hireButton, guiLeft, guiTop, xSize, mouseX, mouseY);
+        NobleLayout.draw(g, villagerNoble, selection, villagerList == null ? 0 : villagerList.size(), hireButton, guiLeft, guiTop, xSize, height, mouseX, mouseY);
         ci.cancel();
     }
 

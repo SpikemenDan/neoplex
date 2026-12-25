@@ -16,13 +16,14 @@ import net.minecraft.world.inventory.Slot;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * One recruit's screen as a single panel: behavior and mounts on the left, the recruit and both inventories in the
  * middle, orders and settings on the right. Positions are relative to the middle part, which keeps the mod's size.
  */
 public final class RecruitLayout {
-    private static final int MIDDLE = 176, HEIGHT = 222, PAD = 7, RISE = 8, STAT = 72, ROW = 20, BUTTON_HEIGHT = 18, FIRST = 18, SECOND = 134;
+    private static final int MIDDLE = 176, HEIGHT = 222, PAD = 12, STAT = 72, ROW = 20, BUTTON_HEIGHT = 18, FIRST = 18, SECOND = 130;
     private static final List<String> BEHAVIORS = List.of("neutral", "aggressive", "raid", "passive"); // by state number
     private static final List<String> ORDERS = List.of("wander", "follow", "holdPos", "backToPos", "holdMyPos");
 
@@ -34,9 +35,12 @@ public final class RecruitLayout {
         return Mth.clamp((screenWidth - MIDDLE) / 2 - 2 * PAD - 2, 60, 108);
     }
 
+    /** How far the panel reaches above the mod's own. */
+    private static int rise(RecruitInventoryScreen s) { return PanelStyle.roomy(s.height) ? 20 : 4; }
+
     public static Rect2i panel(RecruitInventoryScreen s) {
         int side = side(s.width) + 2 * PAD;
-        return new Rect2i(s.getGuiLeft() - side, s.getGuiTop() - RISE, MIDDLE + 2 * side, HEIGHT + RISE);
+        return new Rect2i(s.getGuiLeft() - side, s.getGuiTop() - rise(s), MIDDLE + 2 * side, HEIGHT + rise(s));
     }
 
     /** Runs after the mod has made its buttons. */
@@ -74,14 +78,14 @@ public final class RecruitLayout {
     }
 
     private static void column(int x, int y, int width, String... names) {
-        for (String name : names) {
-            AbstractWidget w = buttons.get(name);
-            if (w == null) continue;
+        List<AbstractWidget> there = Stream.of(names).map(buttons::get).filter(w -> w != null && w.visible).toList();
+        int step = names[0].equals("listen") && there.size() > 4 ? 17 : ROW; // five don't fit there at full height
+        for (AbstractWidget w : there) {
             w.setX(x);
             w.setY(y);
             w.setWidth(width);
-            w.setHeight(BUTTON_HEIGHT);
-            y += ROW;
+            w.setHeight(step - ROW + BUTTON_HEIGHT);
+            y += step;
         }
     }
 
@@ -99,10 +103,10 @@ public final class RecruitLayout {
         PanelStyle.panel(g, panel.getX(), panel.getY(), panel.getWidth(), panel.getHeight());
 
         int left = panel.getX() + PAD, right = x + MIDDLE + PAD, follow = recruit.getFollowState();
-        heading(g, font, "Behavior", left, y - 1);
+        heading(g, font, "Behavior", left, y + 5);
         heading(g, font, "Mount", left, y + SECOND - 12);
-        heading(g, font, follow == 5 ? "Orders: Protecting" : follow == 6 ? "Orders: Working" : "Orders", right, y - 1);
-        heading(g, font, "Recruit", right, y + SECOND - 12);
+        heading(g, font, follow == 5 ? "Orders: Protecting" : follow == 6 ? "Orders: Working" : "Orders", right, y + 5);
+        heading(g, font, recruit.getType().getDescription().getString(), right, y + SECOND - 12);
         pick(BEHAVIORS, recruit.getState());
         pick(ORDERS, follow);
         AbstractWidget listen = buttons.get("listen");
@@ -111,14 +115,10 @@ public final class RecruitLayout {
             if (recruit.getListen()) RecruitsLook.picked.add(listen);
         }
 
-        String kind = recruit.getType().getDescription().getString(), name = recruit.getDisplayName().getString();
-        int room = MIDDLE - 16;
-        if (!kind.equals(name)) {
-            room -= font.width(kind) + 6;
-            g.drawString(font, kind, x + MIDDLE - 8 - font.width(kind), y - 1, RecruitsLook.DIM, false);
-        }
-        PanelStyle.title(g, font, name, x + 9, y - 5, room);
-
+        boolean big = PanelStyle.roomy(s.height);
+        PanelStyle.ribbon(g, font, recruit.getDisplayName().getString(), x + MIDDLE / 2, panel.getY() - (big ? 9 : 5), MIDDLE + 40, big);
+        PanelStyle.down(g, x - 1, y + FIRST, HEIGHT - FIRST - 12);
+        PanelStyle.down(g, x + MIDDLE, y + FIRST, HEIGHT - FIRST - 12);
         RecruitsLook.portrait(g, x + 26, y + 18, x + 81, y + 88, 30, mouseX, mouseY, recruit);
         for (Slot slot : s.getMenu().slots)
             PanelStyle.slot(g, x + slot.x, y + slot.y);
@@ -127,6 +127,7 @@ public final class RecruitLayout {
             group.setX(x + 89);
             group.setY(y + 76);
             group.setWidth(80);
+            if (group.visible) g.renderOutline(x + 88, y + 75, 82, 14, PanelStyle.LINE);
         }
 
         int one = x + 8, two = x + 96;
@@ -139,7 +140,7 @@ public final class RecruitLayout {
     }
 
     private static void heading(GuiGraphics g, Font font, String text, int x, int y) {
-        g.drawString(font, text, x, y, RecruitsLook.DIM, false);
+        g.drawString(font, text, x, y, PanelStyle.MUTED, false);
     }
 
     private static void pick(List<String> names, int state) {

@@ -24,9 +24,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** Sorts the command screen: tabs in the header, then the groups, then the orders in named columns by what they do. */
+/** Sorts the command screen: a ribbon, tabs, then the groups, then the orders in named columns by what they do. */
 public final class CommandLayout {
-    private static final int LEFT = 194, GAP = 8, ROW_STEP = 21, BUTTON_HEIGHT = 18;
+    private static final int LEFT = 194, GAP = 8, TAB_GAP = 16, ROW_STEP = 20, BUTTON_HEIGHT = 18;
     private static final String KEY = "gui.recruits.command.text.";
 
     /** A named column and its orders from top to bottom, by the end of the mod's text key. */
@@ -51,6 +51,9 @@ public final class CommandLayout {
     private static final List<Heading> headings = new ArrayList<>();
     private static final Map<String, AbstractWidget> orders = new HashMap<>();
 
+    /** The Hold and Tight buttons, while they are on. */
+    private static final List<AbstractWidget> switchedOn = new ArrayList<>();
+
     private CommandLayout() {}
 
     public static void apply(CommandScreen screen) {
@@ -58,6 +61,7 @@ public final class CommandLayout {
         List<AbstractWidget> formations = new ArrayList<>(), tabs = new ArrayList<>(), unknown = new ArrayList<>();
         headings.clear();
         orders.clear();
+        switchedOn.clear();
         for (GuiEventListener child : screen.children()) {
             if (!(child instanceof AbstractWidget w)) continue;
             int middle = w.getX() + w.getWidth() / 2;
@@ -71,7 +75,7 @@ public final class CommandLayout {
             }
             else if (w instanceof RecruitsGroupButton) {
                 w.setX(x - LEFT + (w.getX() - x + 200) / 45 * 43);
-                w.setY(y - 92);
+                w.setY(y - 82);
             }
             else other(w, x, y, middle);
         }
@@ -82,40 +86,50 @@ public final class CommandLayout {
         int width = (2 * LEFT + GAP) / Math.max(3, tab.size()) - GAP, column = 0, row = 0;
         for (Column c : tab) {
             int left = x - LEFT + column++ * (width + GAP);
-            headings.add(new Heading(c.name, left, y - 33));
+            headings.add(new Heading(c.name, left, y - 21));
             row = 0;
             for (String order : c.orders) {
                 AbstractWidget w = orders.get(order);
                 if (w == null || !placed.add(order)) continue;
-                place(w, left, y - 21 + row++ * ROW_STEP, width, BUTTON_HEIGHT);
+                place(w, left, y - 9 + row++ * ROW_STEP, width, BUTTON_HEIGHT);
             }
         }
         // Orders this list doesn't know (a newer version, an add-on) go under the last column.
         orders.forEach((order, w) -> { if (!placed.contains(order)) unknown.add(w); });
         for (AbstractWidget w : unknown)
-            place(w, x - LEFT + (column - 1) * (width + GAP), y - 21 + row++ * ROW_STEP, width, BUTTON_HEIGHT);
-        if (!formations.isEmpty()) headings.add(new Heading("Formation", x - LEFT, y + 48));
+            place(w, x - LEFT + (column - 1) * (width + GAP), y - 9 + row++ * ROW_STEP, width, BUTTON_HEIGHT);
+        if (!formations.isEmpty()) headings.add(new Heading("Formation", x - LEFT, y + 56));
 
         formations.sort(Comparator.comparingInt(AbstractWidget::getX));
         for (int i = 0; i < formations.size(); i++)
-            place(formations.get(i), x - (formations.size() * 23 - 2) / 2 + i * 23, y + 62, 21, 21);
+            place(formations.get(i), x - (formations.size() * 23 - 2) / 2 + i * 23, y + 67, 21, 21);
 
         List<ICommandCategory> categories = CommandCategoryManager.getCategories();
-        int tabX = x - LEFT + 2;
+        int tabX = x - tabsWidth(tabs.size(), categories) / 2;
         for (int i = 0; i < tabs.size() && i < categories.size(); i++) {
-            String name = categories.get(i).getToolTipName().getString().replaceFirst(" Commands$", "");
+            String name = name(categories.get(i));
             AbstractWidget button = tabs.get(i);
             button.setMessage(Component.literal(name));
             button.setTooltip(null);
-            place(button, tabX, y - 115, 16 + Minecraft.getInstance().font.width(name), PanelStyle.RIBBON);
-            tabX += button.getWidth() + 8;
+            place(button, tabX, y - 98, Minecraft.getInstance().font.width(name), 13);
+            tabX += button.getWidth() + TAB_GAP;
         }
+    }
+
+    private static String name(ICommandCategory category) { return category.getToolTipName().getString().replaceFirst(" Commands$", ""); }
+
+    private static int tabsWidth(int tabs, List<ICommandCategory> categories) {
+        return categories.stream().limit(tabs).mapToInt(c -> Minecraft.getInstance().font.width(name(c)) + TAB_GAP).sum() - TAB_GAP;
     }
 
     /** Draws the panel and the column names, and marks the orders that every picked group is following, as far as the mod tells us. */
     public static void draw(GuiGraphics g, int x, int y) {
-        PanelStyle.panel(g, x - LEFT - 8, y - 120, 2 * LEFT + 16, 211);
-        for (Heading h : headings) g.drawString(Minecraft.getInstance().font, h.text, h.x, h.y, RecruitsLook.DIM, false);
+        boolean big = PanelStyle.roomy(2 * y);
+        int top = y - (big ? 130 : 115);
+        PanelStyle.panel(g, x - LEFT - 13, top, 2 * LEFT + 26, y + 98 - top);
+        PanelStyle.ribbon(g, Minecraft.getInstance().font, "Orders", x, top - (big ? 9 : 5), 200, big);
+        for (Heading h : headings) g.drawString(Minecraft.getInstance().font, h.text, h.x, h.y, PanelStyle.MUTED, false);
+        RecruitsLook.picked.addAll(switchedOn);
         if (ClientManager.groups == null) return;
         List<RecruitsGroup> picked = ClientManager.groups.stream().filter(group -> !group.isDisabled() && group.getCount() > 0).toList();
         if (picked.isEmpty()) return;
@@ -142,11 +156,12 @@ public final class CommandLayout {
             boolean tight = middle > x;
             boolean on = tight ? CommandScreen.tightFormation : CommandScreen.holdFormation;
             Component name = Component.translatable(tight ? "gui.recruits.command.text.tight" : "gui.recruits.command.text.hold_formation");
-            w.setMessage(name.copy().append(on ? ": On" : ": Off").withStyle(s -> on ? s.withColor(RecruitsLook.CORAL & 0xFFFFFF) : s));
-            place(w, tight ? x + LEFT - 78 : x - LEFT, y + 63, 78, BUTTON_HEIGHT);
+            w.setMessage(name.copy().append(on ? ": On" : ": Off"));
+            if (on) switchedOn.add(w);
+            place(w, tight ? x + LEFT - 78 : x - LEFT, y + 68, 78, BUTTON_HEIGHT);
         } else if (w.getY() == y - 100) {
             w.setMessage(Component.literal("Edit Groups"));
-            place(w, x + LEFT - 76, y - 115, 76, 16);
+            place(w, x + LEFT - 76, y - 101, 76, BUTTON_HEIGHT);
         }
     }
 

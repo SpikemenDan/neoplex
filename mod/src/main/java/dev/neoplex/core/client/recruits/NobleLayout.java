@@ -1,7 +1,6 @@
 package dev.neoplex.core.client.recruits;
 
 import com.talhanation.recruits.client.ClientManager;
-import com.talhanation.recruits.client.gui.component.RecruitsMultiLineEditBox;
 import com.talhanation.recruits.entities.VillagerNobleEntity;
 import com.talhanation.recruits.world.RecruitsHireTrade;
 import net.minecraft.client.Minecraft;
@@ -11,48 +10,43 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.List;
+
 /** The noble's screen: its offers as a list of trades on the left, the picked recruit on the right. */
 public final class NobleLayout {
-    public static final int ROW = 38; // a row is 4 lower than this, the rest is the gap between rows
-    private static final int PAD = 10, TOP = 27, BUTTONS = 108, TEXT = 138;
+    public static final int ROW = 30; // a row is 4 lower than this, the rest is the gap between rows
+    private static final int HEIGHT = 216, TOP = 44, BUTTONS = 178;
 
     /** The offer shown on the right. The mod forgets which row is picked every tick, so this marks it instead. */
     private static ResourceLocation picked;
     private static LivingEntity model;
     private static ResourceLocation modelOf;
 
-    private static int height;
-
     private NobleLayout() {}
 
-    /** Taller where there's room, so the text about a recruit fits without scrolling. */
-    public static int height(int screenHeight) { return height = Mth.clamp(screenHeight - 28, 212, 242); }
+    public static int height() { return HEIGHT; }
 
-    public static int width(int screenWidth) { return Math.min(screenWidth - 10, 426); }
+    public static int width(int screenWidth) { return Math.min(screenWidth - 14, 460); }
 
-    private static int list(int width) { return Math.max(168, Math.min(216, width / 2 + 8)); }
+    private static int margin(int width) { return width < 380 ? 12 : 20; }
 
-    /** The group list and the hire button share a line; on small windows the list needs more of it. */
-    private static int groupWidth(int w) { return w < 130 ? w * 6 / 10 : (w - 6) / 2; }
+    private static int list(int width) { return width < 380 ? 140 : width < 440 ? 182 : 190; }
 
-    /** Runs after the mod has made its widgets. The message box is a new one, because its text can't be rewrapped. */
+    private static int detail(int width) { return margin(width) + list(width) + (width < 380 ? 12 : 24); }
+
+    /** Runs after the mod has made its widgets. */
     public static void apply(int left, int top, int width, AbstractWidget offers, AbstractWidget hire, AbstractWidget group, AbstractWidget inventory) {
-        int list = list(width), x = left + list + 2 * PAD, w = width - list - 3 * PAD, groupWidth = groupWidth(w);
-        place(offers, left + PAD, top + TOP, list, height - TOP - PAD);
-        place(group, x + 1, top + BUTTONS, groupWidth - 2, 20);
-        place(hire, x + groupWidth + 6, top + BUTTONS - 1, w - groupWidth - 6, 22);
+        int x = left + detail(width), w = width - detail(width) - margin(width), half = (w - 10) / 2;
+        place(offers, left + margin(width), top + TOP, list(width), HEIGHT - TOP - 12);
+        place(group, x + 1, top + BUTTONS + 1, half - 2, 18);
+        place(hire, x + w - half, top + BUTTONS, half, 20);
         hire.setMessage(Component.literal("Hire"));
-        if (inventory != null) place(inventory, left + PAD + list - 60, top + 3, 60, 14);
-    }
-
-    public static RecruitsMultiLineEditBox text(int left, int top, int width) {
-        int list = list(width);
-        return new RecruitsMultiLineEditBox(Minecraft.getInstance().font, left + list + 2 * PAD, top + TEXT, width - list - 3 * PAD,
-                height - TEXT - PAD, Component.empty(), Component.empty());
+        if (inventory != null) place(inventory, x, top + BUTTONS - 26, w, 18);
     }
 
     private static void place(AbstractWidget w, int x, int y, int width, int height) {
@@ -62,52 +56,64 @@ public final class NobleLayout {
         w.setHeight(height);
     }
 
-    public static void draw(GuiGraphics g, VillagerNobleEntity noble, RecruitsHireTrade trade, int villagers, AbstractWidget hire, int left, int top, int width, int mouseX, int mouseY) {
+    public static void draw(GuiGraphics g, VillagerNobleEntity noble, RecruitsHireTrade trade, int villagers, AbstractWidget hire, int left, int top, int width, int screenHeight, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
-        int list = list(width), x = left + list + 2 * PAD, w = width - list - 3 * PAD;
+        int m = margin(width), x = left + detail(width), w = width - detail(width) - m;
+        boolean big = PanelStyle.roomy(screenHeight);
         RecruitsLook.main = hire;
         picked = trade == null ? null : trade.resourceLocation;
-        PanelStyle.panel(g, left, top, width, height);
-        PanelStyle.title(g, font, noble.getDisplayName().getString(), left + PAD + 2, top + 6, list - 64);
+        PanelStyle.panel(g, left, top, width, HEIGHT);
+        PanelStyle.ribbon(g, font, noble.getDisplayName().getString(), left + width / 2, top - (big ? 9 : 5), width - 40, big);
 
-        g.drawString(font, "Level " + noble.getTraderLevel(), x, top + 7, 0xFFFFFFFF, false);
+        String level = "Level " + noble.getTraderLevel();
+        g.drawString(font, level, left + m, top + 25, PanelStyle.MUTED, false);
+        int bar = left + m + font.width(level) + 8;
+        g.fill(bar, top + 28, bar + 50, top + 30, PanelStyle.LINE);
+        g.fill(bar, top + 28, bar + Mth.clamp(noble.getTraderProgress(), 0, 100) / 2, top + 30, RecruitsLook.CORAL);
         if (ClientManager.configValueNobleNeedsVillagers) {
-            String near = "Villagers: " + villagers;
-            g.drawString(font, near, x + w - font.width(near), top + 7, RecruitsLook.DIM, false);
+            boolean enough = villagers > 2; // what the mod's hire button asks for
+            String near = enough ? villagers + " Villagers Nearby" : "Needs 3 Villagers Nearby";
+            g.drawString(font, near, left + width - m - font.width(near), top + 25, enough ? PanelStyle.MUTED : PanelStyle.DARK, false);
         }
-        g.fill(x, top + TOP, x + w, top + TOP + 2, PanelStyle.HOVER);
-        g.fill(x, top + TOP, x + w * Mth.clamp(noble.getTraderProgress(), 0, 100) / 100, top + TOP + 2, RecruitsLook.CORAL);
-
-        int box = w < 130 ? 40 : 60;
+        PanelStyle.across(g, left + m, top + 40, width - 2 * m);
+        PanelStyle.down(g, x - (width < 380 ? 6 : 12), top + 50, HEIGHT - 66);
+        g.renderOutline(x, top + BUTTONS, (w - 10) / 2, 20, PanelStyle.LINE);
         if (trade == null) {
-            g.drawString(font, "No offers", x + box + 8, top + 38, RecruitsLook.DIM, false);
+            g.drawString(font, "No Offers", x, top + 54, PanelStyle.MUTED, false);
             return;
         }
+
+        int box = w < 150 ? 40 : 64, tx = x + box + 8, room = w - box - 8, ty = top + 70;
         LivingEntity recruit = model(trade.resourceLocation);
-        if (recruit != null) RecruitsLook.portrait(g, x + 1, top + 37, x + box - 1, top + 99, 27, mouseX, mouseY, recruit);
-        int tx = x + box + 8, room = w - box - 8;
-        g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), room), tx, top + 38, 0xFFFFFFFF, false);
-        String worth = RecruitPrices.worth(trade.cost);
-        if (worth != null) g.drawString(font, worth, tx, top + 54, RecruitsLook.CORAL, false);
+        if (recruit != null) RecruitsLook.portrait(g, x, top + 50, x + box, top + 150, w < 150 ? 30 : 40, mouseX, mouseY, recruit);
+        String name = trade.title.getString();
+        boolean large = font.width(name) * 3 / 2 <= room;
+        g.pose().pushPose();
+        g.pose().translate(tx, ty, 0);
+        if (large) g.pose().scale(1.5F, 1.5F, 1);
+        g.drawString(font, font.plainSubstrByWidth(name, room), 0, 0, PanelStyle.INK, false);
+        g.pose().popPose();
+        String about = RecruitPrices.about(trade.resourceLocation);
+        List<FormattedCharSequence> lines = font.split(about == null ? trade.description : Component.literal(about), room);
+        for (int i = 0; i < Math.min(5, lines.size()); i++) g.drawString(font, lines.get(i), tx, ty + 18 + i * 11, PanelStyle.MUTED, false);
     }
 
     /** One offer. */
     public static void row(GuiGraphics g, RecruitsHireTrade trade, int x, int y, int w, int h, int mouseX, int mouseY, boolean hovered) {
         Font font = Minecraft.getInstance().font;
-        boolean soldOut = trade.uses <= 0, on = trade.resourceLocation.equals(picked), wide = w >= 180;
-        if (on || hovered) g.fill(x, y, x + w, y + h, on ? PanelStyle.HOVER : PanelStyle.SOFT_BLACK);
+        boolean soldOut = trade.uses <= 0, on = trade.resourceLocation.equals(picked), tight = w < 160;
+        if (on) g.fill(x, y, x + w, y + h, PanelStyle.WHITE);
+        else if (hovered) g.fill(x, y, x + w, y + h, 0x90FFFFFF);
         if (on) g.fill(x, y, x + 2, y + h, RecruitsLook.CORAL);
-        int tx = x + 8, ty = y + (h - 16) / 2;
-        RecruitPrices.trade(g, font, trade.cost, wide, null, soldOut, tx, ty);
-        PanelStyle.ringed(g, RecruitPrices.icon(trade.resourceLocation), tx + RecruitPrices.width(font, trade.cost, wide) - 16, ty - 4, on || hovered);
-        int nx = tx + RecruitPrices.width(font, trade.cost, wide) + 15;
-        g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), x + w - 2 - nx), nx, y + h / 2 - 10, soldOut ? RecruitsLook.DIM : 0xFFFFFFFF, false);
-        g.drawString(font, left(trade), nx, y + h / 2 + 2, RecruitsLook.DIM, false);
+        int coin = x + (tight ? 5 : 8), middle = y + h / 2, arrow = coin + (tight ? 62 : 70), icon = arrow + (tight ? 0 : 20), name = icon + 22;
+        RecruitPrices.price(g, font, trade.cost, coin, middle - 9, soldOut);
+        if (!tight) PanelStyle.arrow(g, arrow, middle - 5, on);
+        g.renderFakeItem(RecruitPrices.icon(trade.resourceLocation), icon, middle - 8);
+        g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), x + w - name), name, middle - 9, soldOut ? PanelStyle.HINT : PanelStyle.INK, false);
+        g.drawString(font, soldOut ? "Sold Out" : trade.uses + " Left", name, middle + 1, soldOut ? PanelStyle.HINT : PanelStyle.MUTED, false);
         // The list clips what it draws, so the coin's tooltip is left to the screen.
-        if (hovered && RecruitPrices.over(tx, ty, mouseX, mouseY)) RecruitPrices.tooltipLater(trade.cost);
+        if (hovered && RecruitPrices.over(coin, middle - 8, mouseX, mouseY)) RecruitPrices.tooltipLater(trade.cost);
     }
-
-    private static String left(RecruitsHireTrade trade) { return trade.uses <= 0 ? "Sold Out" : trade.uses + " Left"; }
 
     /** A recruit of this kind to look at, made on this side only. */
     private static LivingEntity model(ResourceLocation kind) {
