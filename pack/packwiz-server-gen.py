@@ -12,7 +12,7 @@ import hashlib, json, os, re, shutil, sys, tomllib, urllib.request
 PACK = os.path.dirname(os.path.abspath(__file__))
 OUT = f'{PACK}/packwiz-server'
 MODS = os.path.join(sys.argv[1], 'mods')
-OURS = re.compile(r'neoplex-(core|farming)-[0-9.]+\.jar')
+OURS = re.compile(r'neoplex-(core|farming|fixes)-[0-9.]+\.jar')
 LINKS = {}  # file name: direct https link
 # The server app never touches these either (see protected in launcher/core/server.go, checkServerPack).
 NEVER = {'neoplexcore-server.toml', 'neoplexcore-base-values.csv'}
@@ -57,6 +57,12 @@ for d, _, names in os.walk(f'{PACK}/server-config'):
         src = os.path.join(d, n)
         rel = 'config/' + os.path.relpath(src, f'{PACK}/server-config').replace(os.sep, '/')
         if n not in NEVER: index.append((rel, write(rel, read(src)), False))
+# Global datapacks (Moonlight loads them into every world) are shared with the player pack.
+for d, _, names in os.walk(f'{PACK}/packwiz/moonlight-global-datapacks'):
+    for n in names:
+        src = os.path.join(d, n)
+        rel = os.path.relpath(src, f'{PACK}/packwiz').replace(os.sep, '/')
+        index.append((rel, write(rel, read(src)), False))
 index.sort()
 if len({f for f, _, _ in index}) != len(index): sys.exit('two files ended up with the same name')
 t = 'hash-format = "sha256"\n' + ''.join(f'\n[[files]]\nfile = {q(f)}\nhash = {q(h)}\n' + 'metafile = true\n' * m for f, h, m in index)

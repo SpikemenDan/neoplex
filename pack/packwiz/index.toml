@@ -377,6 +377,10 @@ file = "config/solclassic-server.toml"
 hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
 [[files]]
+file = "config/supplementaries-common.toml"
+hash = "27d6bc4d48778941cf5c622f6aae8a27c8221e461347c8f9e02599df1fcbb297"
+
+[[files]]
 file = "config/ubesdelight.json"
 hash = "1d684604123e09e86518166a05369b23ebe7a50238508ad4be6604c59386f2a6"
 
@@ -392,6 +396,11 @@ preserve = true
 [[files]]
 file = "mods/aeroclaims-0-9-5.pw.toml"
 hash = "e44ac51d23c5d12a2d8ffb202aacf68e230c34aadac7f9d0fbda0f6ec727225c"
+metafile = true
+
+[[files]]
+file = "mods/aeroconnectedfluidvessel-1-0-0.pw.toml"
+hash = "9755283ba2dcf2ad4d9dd4e0a8afb66a39655dd810e1dc4bac80083d273b6295"
 metafile = true
 
 [[files]]
@@ -475,6 +484,11 @@ hash = "946ad51b8a059c385ae76e86bab0741d4b72e14d707ba10300ee1048353ce1a9"
 metafile = true
 
 [[files]]
+file = "mods/create-marketplace-0-5-2.pw.toml"
+hash = "eebf83995d6b1c536e9dd364fccc45ecb628e2d96b89188c09ca820f4dda9da5"
+metafile = true
+
+[[files]]
 file = "mods/create-radar-5-1-3-1-21-1.pw.toml"
 hash = "6a1251f38bf9c8ecd38e9f8e0787326b5b28c148dd60fe81f0f78cf446343370"
 metafile = true
@@ -552,6 +566,11 @@ metafile = true
 [[files]]
 file = "mods/etched-5-1-0.pw.toml"
 hash = "d9ef882c167840c2e6811ad53f88fc5c77867944811d3c7e330b945b9ee3413d"
+metafile = true
+
+[[files]]
+file = "mods/exposure-neoforge-1-21-1-1-9-21.pw.toml"
+hash = "b054372f7e75733abc838c211fe55da7c7e1bf5fc25f72c814c65743d0b22e22"
 metafile = true
 
 [[files]]
@@ -765,12 +784,16 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.21.0.jar"
-hash = "33ca7da9f6963c213f83cdc651fc6713083cd2a5c6cabd299f907bd14d452f01"
+file = "mods/neoplex-core-0.23.1.jar"
+hash = "0a0a20a1be3354d14e1ca146619d67054b63ffea6e9f11324af60b0d27895eb0"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
 hash = "416b06eeed4461afe64a5b325a09b6f6e9561a6a673f175ec2e3b79b0371656c"
+
+[[files]]
+file = "mods/neoplex-fixes-1.0.0.jar"
+hash = "4c4d3d85913a1e0ae5182a2b997e17e482e5c23ac7f489171d4d23fb0164cb79"
 
 [[files]]
 file = "mods/neoplex-names-1.0.0.jar"
@@ -904,6 +927,11 @@ metafile = true
 [[files]]
 file = "mods/structory-towers-1-21-x-v1-0-15.pw.toml"
 hash = "eca134e2a1cc0758b3f3eff52418f999da3f53866f7700e41df0a32d8d29cb6f"
+metafile = true
+
+[[files]]
+file = "mods/supplementaries-1-21-1-4-1-8-neoforge.pw.toml"
+hash = "82d72b5ea6dbd57b8bb43d49c25d25bf3908249abe36fd9a42d6368b66fb5f48"
 metafile = true
 
 [[files]]
@@ -1047,6 +1075,18 @@ hash = "9c640b6876daef7c98efc4a65b81fe408e260d3fbb850efacf526da3bce5cacf"
 metafile = true
 
 [[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/c/tags/item/hidden_from_recipe_viewers.json"
+hash = "c4b089a740577d33241a16e66e715eb8f3fa668293c8c137a5cc231c127eab0f"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/lootr/loot_table/reward/trophy.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"
+hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
+
+[[files]]
 file = "options.txt"
-hash = "7514e9a5dee7654536b1753c5d71d4d59b438b8bfa146e33dc0e448985cc645c"
+hash = "dbd92a925700628aa7b68bba6fe23bcda2e9f5ad1bd7d35f0eac5f45bbe1607c"
 preserve = true
