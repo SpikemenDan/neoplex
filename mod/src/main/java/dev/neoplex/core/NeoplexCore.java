@@ -31,10 +31,10 @@ public final class NeoplexCore {
         CuriosCompat.register();
         dev.neoplex.core.quest.QuestMoney.init();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onWandererTrades);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, FoodTrades::onInteract);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> emeraldsOut(e.getServer()));
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
     }
 
@@ -73,4 +73,18 @@ public final class NeoplexCore {
         dev.neoplex.core.gov.Role.resetForNewWorld();
         Perf.reset();
     }
+
+    /** Once per world: emeralds leave the government market's list (villagers and loot hand them out freely). */
+    static void emeraldsOut(net.minecraft.server.MinecraftServer server) {
+        var d = dev.neoplex.core.data.PPData.get(server);
+        if (d.extra.getBoolean("emeraldsOut")) return;
+        d.extra.putBoolean("emeraldsOut", true);
+        d.setDirty();
+        var list = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+        if (list.remove("minecraft:emerald")) {
+            Config.RAW_GOODS.set(list);
+            LOGGER.info("Removed minecraft:emerald from rawGoods");
+        }
+    }
+
 }

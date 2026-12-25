@@ -58,6 +58,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue PLUNDERER_LAND_NEEDS_WARRANT;
     public static final ModConfigSpec.BooleanValue LAND_TITLES;
     public static final ModConfigSpec.BooleanValue NO_FOOD_TRADES;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> TRADE_REPLACEMENTS;
     public static final ModConfigSpec.BooleanValue ROGUE_SHIPS_UNPROTECTED;
     public static final ModConfigSpec.IntValue WARRANT_DEFAULT_HOURS;
     public static final ModConfigSpec.IntValue WARRANT_MAX_HOURS;
@@ -223,7 +224,18 @@ public final class Config {
         WARRANT_DEFAULT_HOURS = b.comment("How long a warrant lasts when the justice doesn't say").defineInRange("warrantDefaultHours", 24, 1, 720);
         WARRANT_MAX_HOURS = b.comment("Longest warrant a justice can issue").defineInRange("warrantMaxHours", 168, 1, 720);
         ROGUE_KILL_KILLER_SHARE = b.comment("Share of a Drifter kill's money that goes to the killer; the rest goes to the government treasury").defineInRange("rogueKillKillerShare", 0.5, 0.0, 1.0);
-        NO_FOOD_TRADES = b.comment("Villagers and wandering traders never sell food (all food is player-made)").define("noFoodTrades", true);
+        NO_FOOD_TRADES = b.comment("Villagers never sell food or crops (all food is player-made). Wandering traders may: they're rare, so it's a gift").define("noFoodTrades", true);
+        TRADE_REPLACEMENTS = b.comment("What a villager sells instead of food: \"item=count item\", first match wins. * matches any part of an id; alternatives are split by |. The emerald price and uses stay; food or crops it asked for are dropped.")
+                .defineListAllowEmpty("tradeReplacements", java.util.List.of(
+                        "minecraft:bread=8 minecraft:bone_meal", "minecraft:pumpkin_pie=4 minecraft:flower_pot", "minecraft:apple=4 farmersdelight:rope",
+                        "minecraft:cookie=1 farm_and_charm:feeding_trough", "minecraft:cake=1 farmersdelight:canvas_rug", "minecraft:suspicious_stew=1 farmersdelight:basket",
+                        "minecraft:golden_carrot=1 farm_and_charm:scarecrow", "farm_and_charm:farmer_salad=1 minecraft:composter",
+                        "farm_and_charm:oat=8 farm_and_charm:oat_seeds", "farm_and_charm:barley=8 farm_and_charm:barley_seeds",
+                        "minecraft:rabbit_stew=1 minecraft:campfire", "minecraft:cooked_porkchop=1 farmersdelight:cutting_board", "minecraft:cooked_chicken=1 minecraft:smoker",
+                        "minecraft:cooked_cod=8 aquaculture:worm", "minecraft:cooked_salmon=2 aquaculture:fishing_line",
+                        "meadow:*cheese_wheel=1 meadow:pine_cheese_rack|1 meadow:milk_can|1 meadow:wooden_flower_box", "meadow:cheese_sandwich=1 meadow:oil_lantern",
+                        "vinery:*_wine=1 vinery:oak_wine_rack_small", "vinery:apple_mash=2 vinery:oak_lattice",
+                        "*=4 minecraft:paper"), o -> o instanceof String s && s.contains("="));
         LAND_TITLES = b.comment("Show a title with the land's name and owner when a player walks into a different land").define("landTitles", true);
         GOV_LAND_PRICE = b.comment("What one chunk costs the government (/gov land buy). Paid from the treasury; the money leaves the economy")
                 .defineInRange("govLandPrice", 128L, 0L, Long.MAX_VALUE);
@@ -324,7 +336,7 @@ public final class Config {
                         "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff", "minecraft:calcite", "minecraft:soul_sand",
                         "minecraft:soul_soil", "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:ice",
                         "minecraft:coal", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:copper_ingot", "create:zinc_ingot",
-                        "minecraft:diamond", "minecraft:emerald", "minecraft:lapis_lazuli", "minecraft:redstone", "minecraft:quartz",
+                        "minecraft:diamond", "minecraft:lapis_lazuli", "minecraft:redstone", "minecraft:quartz",
                         "minecraft:amethyst_shard", "minecraft:ancient_debris", "minecraft:glowstone_dust",
                         "minecraft:string", "minecraft:bone", "minecraft:gunpowder", "minecraft:rotten_flesh", "minecraft:spider_eye",
                         "minecraft:ender_pearl", "minecraft:blaze_rod", "minecraft:slime_ball", "minecraft:leather", "minecraft:feather",

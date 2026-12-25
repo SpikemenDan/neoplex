@@ -712,7 +712,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('summon minecraft:villager 702 -60 700 {NoAI:1b,Tags:["vf"],VillagerData:{profession:"minecraft:farmer",level:5,type:"minecraft:plains"}}');
   cmd('summon minecraft:villager 700 -60 702 {NoAI:1b,Tags:["vo"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Offers:{Recipes:[{buy:{id:"minecraft:emerald",count:1},sell:{id:"minecraft:bread",count:6},maxUses:16},{buy:{id:"minecraft:wheat",count:20},sell:{id:"minecraft:emerald",count:1},maxUses:16}]}}');
   await sleep(2500);
-  for (const [tag, label] of [['vf', 'a new farmer sells no food'], ['vo', "a villager's old food trades are removed"]]) {
+  for (const [tag, label] of [['vf', 'a new farmer sells no food'], ['vo', "a villager's old food trades are replaced"]]) {
     const v = Object.values(A.entities).find(en => en.name === 'villager' && en.position.distanceTo(A.entity.position) < 5 && (tag === 'vf' ? en.position.x > 701 : en.position.z > 701));
     let sells = 'no window';
     if (v) {
@@ -722,6 +722,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       } catch (err) { sells = 'error ' + err.message; }
     }
     check(label, sells !== 'no window' && !/bread|pie|cookie|cake|golden_carrot|stew/.test(sells) && sells.length > 0, sells);
+    if (tag === 'vo') check('the old bread trade becomes 8 bone meal, same emerald price', /bone_meal/.test(sells), sells);
   }
 
   // Warrants: the Sheriff only gets access to someone's things with a justice's warrant
