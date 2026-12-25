@@ -1,0 +1,46 @@
+name: Temporary Linux stop check
+on:
+  push:
+    branches: [claude/project-thread-man6qz]
+    paths: [.github/workflows/tmp-linux-stop.yml]
+permissions:
+  contents: read
+jobs:
+  stop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+        limit: [asis, "120"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - run: |
+          set -x
+          U=$(id -u); export XDG_RUNTIME_DIR=/run/user/$U
+          systemctl show user@$U -p TimeoutStopUSec -p KillMode -p DropInPaths -p FragmentPath
+          systemctl show -p DefaultTimeoutStopUSec
+          systemctl cat user@$U
+          grep -rn "Timeout" /etc/systemd /run/systemd/system /usr/lib/systemd/system.conf.d /usr/lib/systemd/user.conf.d 2>/dev/null | grep -v ":#" || true
+          curl -sSfL https://github.com/SpikemenDan/neoplex/releases/download/launcher-v1.3.4/Neoplex-Server-Linux.tar.gz | tar xz -C "$HOME"
+          mkdir -p ~/.config/environment.d
+          export NEOPLEX_SERVER_PACK_URL=https://raw.githubusercontent.com/SpikemenDan/neoplex/63dca7c/pack/packwiz-server/pack.toml
+          echo "NEOPLEX_SERVER_PACK_URL=$NEOPLEX_SERVER_PACK_URL" > ~/.config/environment.d/neoplex-test.conf
+          if [ "${{ matrix.limit }}" != asis ]; then
+            sudo mkdir -p /etc/systemd/system/user@.service.d
+            printf '[Service]\nTimeoutStopSec=${{ matrix.limit }}\n' | sudo tee /etc/systemd/system/user@.service.d/zz-test.conf
+            sudo systemctl daemon-reload
+          fi
+          unset DISPLAY; log="$HOME/.config/Neoplex Server/launcher.log"
+          sudo loginctl enable-linger "$USER"; sleep 3
+          (printf '\nyes\ny\n'; sleep 420) | timeout -s INT 400 "$HOME/neoplex-server" > /tmp/t.txt 2>&1 &
+          set +x
+          for _ in $(seq 180); do grep -q "server: running" "$log" 2>/dev/null && break; sleep 2; done
+          sleep 8; set -x
+          systemctl show user@$U -p TimeoutStopUSec -p DropInPaths
+          systemctl --user show neoplex-server -p TimeoutStopUSec -p Before -p Conflicts
+          date +%T.%N; sudo systemctl stop user@$U; date +%T.%N
+          pgrep -a java | cut -c1-80 || echo "no java left"
+          grep "server:" "$log"
+          tail -25 "$HOME/Neoplex Server/logs/latest.log" | cut -c1-200
+          sudo journalctl --no-pager --since "-3min" | grep -i "user@$U\|systemd\[.*neoplex\|exit.target\|SIGKILL\|timed out\|shutdown" | tail -30
