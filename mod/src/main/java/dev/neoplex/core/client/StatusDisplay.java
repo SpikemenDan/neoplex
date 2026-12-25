@@ -57,6 +57,7 @@ public final class StatusDisplay {
     public static final class GameEvents {
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post e) {
+            TerrainMap.tick();
             while (MENU.consumeClick()) {
                 var mc = Minecraft.getInstance();
                 if (mc.screen != null || mc.player == null) continue;

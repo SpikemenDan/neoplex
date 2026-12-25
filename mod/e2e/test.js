@@ -62,11 +62,21 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   // Land (Plunderers need a land warrant, tested further down; Alice buys as Protected here)
   cmd('ppadmin setstatus Alice protected'); await sleep(300);
   m = await run(A, '/land price', /costs|not for sale/);
-  check('/land price quotes base price', m && /128/.test(m), m);
+  check('/land price quotes base price', m && /\b32\b/.test(m), m);
   m = await run(A, '/oclaims claim', /Bought chunk|can't afford|not for sale/, 6000);
-  check('claim charges the price', m && /Bought chunk .* 128/.test(m), m);
+  check('claim charges the price', m && /Bought chunk .* 32/.test(m), m);
   m = await run(A, '/pp', /Bank:/);
-  check('bank reduced after claim', m && /Bank: 872/.test(m), m);
+  check('bank reduced after claim', m && /Bank: 968/.test(m), m);
+  {
+    const cx = Math.floor(A.entity.position.x / 16), cz = Math.floor(A.entity.position.z / 16);
+    m = await run(A, `/land buy ${cx + 5},${cz}`, /Bought|touch|afford|belong/);
+    check('chunks bought from the map must touch your land', m && /touch/.test(m), m);
+    m = await run(A, `/land buy ${cx + 1},${cz} ${cx + 2},${cz}`, /Bought|touch|afford|belong/);
+    check('several touching chunks are bought together, each a little dearer', m && /Bought 2 chunks for 67/.test(m), m);
+    m = await run(A, `/land sell ${cx + 2},${cz}`, /Gave up|own/);
+    check('giving up a chunk refunds half', m && /Gave up 1 chunk.*Refund: 17/.test(m), m);
+    m = await run(A, `/land sell ${cx + 1},${cz}`, /Gave up|own/);
+  }
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);
   cmd('ppadmin setstatus Alice plunderer'); await sleep(300);
@@ -550,7 +560,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('/handle shows unused economy warrants', !!m, m);
 
   m = await run(A, '/oclaims unclaim', /Refund|returned/, 6000);
-  check('unclaim refunds 50%', m && /Refund: 64/.test(m), m);
+  check('unclaim refunds 50%', m && /Refund: 16/.test(m), m);
 
   { const n1 = log.length; cmd('scoreboard players get Alice networth'); await sleep(800);
     check('net worth scoreboard for Create display boards', log.slice(n1).some(l => /Alice has \d+ \[Net worth\]/.test(l)), log.slice(n1).join(' | ')); }
@@ -652,10 +662,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(B, '/oclaims claim', /land warrant|Bought|not for sale|afford/, 6000);
   check('Plunderers need a land warrant to buy land', m && /land warrant/.test(m), m);
   m = await run(B, '/land price', /land warrant|costs/);
-  check('/land price tells a Plunderer the warrant, price and daily fee', m && /384/.test(m) && /\d+ Plex a day/.test(m), m);
+  check('/land price tells a Plunderer the warrant, price and daily fee', m && /\b96\b/.test(m) && /\d+ Plex a day/.test(m), m);
   cmd('ppadmin warrant Bob land 1'); await sleep(500);
   m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
-  check('a land warrant lets a Plunderer buy a chunk (price + warrant fee)', m && /Bought chunk .*384/.test(m), m);
+  check('a land warrant lets a Plunderer buy a chunk (price + warrant fee)', m && /Bought chunk .*\b96\b/.test(m), m);
   cmd('tp Bob 216 -60 200'); await sleep(1500);
   m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
   check('each land warrant covers one chunk', m && /land warrant/.test(m), m);

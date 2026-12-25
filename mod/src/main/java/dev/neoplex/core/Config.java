@@ -48,6 +48,8 @@ public final class Config {
 
     // Land
     public static final ModConfigSpec.LongValue LAND_BASE_PRICE;
+    public static final ModConfigSpec.IntValue PLOTS_PER_PURCHASE;
+    public static final ModConfigSpec.BooleanValue PLOTS_NEARBY_ONLY;
     public static final ModConfigSpec.DoubleValue LAND_PERCENT_PER_OWNED;
     public static final ModConfigSpec.DoubleValue LAND_LOOT_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue LAND_DONATION_REFUND;
@@ -133,6 +135,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue PROTECTION_CHARGE_LOGIN_DAYS_ONLY;
     public static final ModConfigSpec.LongValue PROTECTION_RESERVE_DAYS;
     public static final ModConfigSpec.DoubleValue DEATH_CARRIED_PERCENT;
+    public static final ModConfigSpec.BooleanValue DEATH_COUNTS_CONTAINERS;
     public static final ModConfigSpec.BooleanValue FINES_REVOKE_PROTECTION;
     public static final ModConfigSpec.IntValue FINES_GRACE_HOURS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ROLE_SEATS;
@@ -207,13 +210,15 @@ public final class Config {
         b.pop();
 
         b.push("land");
-        LAND_BASE_PRICE = b.comment("Base price of one chunk").defineInRange("basePrice", 128L, 0L, Long.MAX_VALUE);
-        LAND_PERCENT_PER_OWNED = b.comment("Price rises by this percent for every chunk the buyer already owns").defineInRange("percentPerOwnedChunk", 5.0, 0.0, 1000.0);
+        LAND_BASE_PRICE = b.comment("Base price of one chunk").defineInRange("basePrice", 32L, 0L, Long.MAX_VALUE);
+        LAND_PERCENT_PER_OWNED = b.comment("Price rises by this percent for every chunk the buyer already owns").defineInRange("percentPerOwnedChunk", 3.56, 0.0, 1000.0);
+        PLOTS_NEARBY_ONLY = b.comment("Chunks bought together must touch the chunk you stand in or land you own, as one connected group").define("buyNearbyOnly", true);
+        PLOTS_PER_PURCHASE = b.comment("Most chunks one purchase can include").defineInRange("chunksPerPurchase", 64, 1, 256);
         LAND_LOOT_MULTIPLIER = b.comment("Price multiplier for a chunk that still holds unopened loot chests (villages, temples)").defineInRange("unlootedMultiplier", 3.0, 1.0, 100.0);
         LAND_DONATION_REFUND = b.comment("Share of the price paid that is refunded when a chunk is unclaimed (government can change)").defineInRange("donationRefund", 0.5, 0.0, 1.0);
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")
                 .defineListAllowEmpty("warrantDimensions", List.of("minecraft:the_nether", "minecraft:the_end"), () -> "", o -> o instanceof String);
-        WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 1024L, 0L, Long.MAX_VALUE);
+        WARRANT_PRICE_PER_CHUNK = b.comment("Extra price per chunk claimed under a warrant (placeholder, undecided)").defineInRange("warrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
         ROGUE_SHIPS_UNPROTECTED = b.comment("Ships claimed with AeroClaims can be broken, shot and looted while they're in the Rogue Lands (safe-zone ships stay protected)").define("rogueShipsUnprotected", true);
         WARRANT_DEFAULT_HOURS = b.comment("How long a warrant lasts when the justice doesn't say").defineInRange("warrantDefaultHours", 24, 1, 720);
         WARRANT_MAX_HOURS = b.comment("Longest warrant a justice can issue").defineInRange("warrantMaxHours", 168, 1, 720);
@@ -230,8 +235,8 @@ public final class Config {
         GOV_LAND_DAILY_MIN_PLAYERS = b.comment("The daily land limit counts at least this many active players").defineInRange("govLandDailyMinPlayers", 8, 1, 10000);
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
         PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Drifters need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
-        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 256L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 32L, 0L, Long.MAX_VALUE);
+        PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 64L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 8L, 0L, Long.MAX_VALUE);
         PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
                 .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold"), () -> "", o -> o instanceof String);
@@ -442,6 +447,7 @@ public final class Config {
 
         b.push("death_cost");
         DEATH_CARRIED_PERCENT = b.comment("Every Settler death costs this percent of what the player carries (items at base value, coins at face value), bank first. A Drifter killer who isn't a teammate gets rogueKillKillerShare of it; the rest goes to the treasury.").defineInRange("deathCarriedPercent", 10.0, 0.0, 100.0);
+        DEATH_COUNTS_CONTAINERS = b.comment("Whether the death cost also counts what's inside backpacks, shulker boxes, sacks and bundles (off: they count as the empty item)").define("deathCountsContainers", true);
         b.pop();
 
         b.push("court");

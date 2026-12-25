@@ -95,6 +95,13 @@ public final class Commands {
         d.register(chart);
 
         d.register(literal("land").then(literal("price").executes(Commands::landPrice))
+                .then(literal("buy").then(argument("chunks", StringArgumentType.greedyString()).executes(c ->
+                        say(c, dev.neoplex.core.land.Plots.buy(c.getSource().getPlayerOrException(), dev.neoplex.core.land.Plots.picked(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chunks"), false))))))
+                .then(literal("sell").then(argument("chunks", StringArgumentType.greedyString()).executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    var list = dev.neoplex.core.land.Plots.picked(p, StringArgumentType.getString(c, "chunks"), true);
+                    return say(c, dev.neoplex.core.land.Plots.sellMany(p, list));
+                })))
                 .then(literal("name").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
                     c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
                     return 1;

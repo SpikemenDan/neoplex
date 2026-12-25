@@ -40,7 +40,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
     @Override
     public ClaimActionPermissionOverride overrideClaimingActionPermission(UUID playerId, ResourceLocation dim, int cx, int cz,
             ClaimingAction action, IServerClaimsManagerAPI claims, ClaimActionPermissionOverride current, MinecraftServer server) {
-        if (!dev.neoplex.core.Gate.on || action != ClaimingAction.CLAIM) return current;
+        if (!dev.neoplex.core.Gate.on || action != ClaimingAction.CLAIM || Plots.BUSY.get()) return current;
         ServerPlayer player = server.getPlayerList().getPlayer(playerId);
         if (player == null) return current; // server claims, expired-claim cleanup, etc.
         IPlayerChunkClaimAPI existing = claims.get(dim, cx, cz);
@@ -74,7 +74,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
     @Override
     public void handleSuccessfulClaimingAction(UUID playerId, ResourceLocation dim, int cx, int cz,
             ClaimingAction action, IServerClaimsManagerAPI claims, MinecraftServer server) {
-        if (!dev.neoplex.core.Gate.on) return;
+        if (!dev.neoplex.core.Gate.on || Plots.BUSY.get()) return;
         String key = PPData.chunkKey(dim.toString(), cx, cz);
         PPData data = PPData.get(server);
         if (action == ClaimingAction.CLAIM) {

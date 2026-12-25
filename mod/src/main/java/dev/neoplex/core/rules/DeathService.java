@@ -98,7 +98,7 @@ public final class DeathService {
         Integer coin = coins.get(id);
         if (coin != null) return topLevel ? 0 : (double) coin * st.getCount();
         double v = dev.neoplex.core.market.BaseValues.of(id) * st.getCount();
-        if (depth >= CONTENTS_DEPTH) return v;
+        if (depth >= CONTENTS_DEPTH || !dev.neoplex.core.Config.DEATH_COUNTS_CONTAINERS.get()) return v;
         var handler = st.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM);
         if (handler != null) {
             for (int i = 0; i < handler.getSlots(); i++) v += stackValue(handler.getStackInSlot(i), coins, depth + 1, budget, false);

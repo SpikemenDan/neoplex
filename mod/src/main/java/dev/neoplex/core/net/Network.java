@@ -8,7 +8,7 @@ public final class Network {
     private static final java.util.Map<java.util.UUID, Long> LAST_MENU = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void register(RegisterPayloadHandlersEvent e) {
-        var reg = e.registrar("2").optional();
+        var reg = e.registrar("3").optional();
         reg.playToClient(StatusPayload.TYPE, StatusPayload.CODEC, (payload, ctx) -> ClientStatus.current = payload);
         reg.playToClient(MenuPayload.TYPE, MenuPayload.CODEC, (payload, ctx) -> ClientStatus.menu(payload));
         reg.playToServer(MenuRequestPayload.TYPE, MenuRequestPayload.CODEC, (payload, ctx) -> {

@@ -67,7 +67,7 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     static MenuPayload read(ByteBuf raw) {
         FriendlyByteBuf b = new FriendlyByteBuf(raw);
         int open = b.readVarInt();
-        String page = b.readUtf(256);
+        String page = b.readUtf(2048);
         int n = Math.min(b.readVarInt(), 16);
         List<Tab> tabs = new ArrayList<>();
         for (int i = 0; i < n; i++) {

@@ -82,6 +82,7 @@ public final class NeoplexScreen extends Screen {
                     if (r.kind() == MenuPayload.INPUT) input.setValue(r.value());
         }
         if (refreshIn > 0 && --refreshIn == 0) request(tab, page);
+        if (onLand() && LandMap.due()) { page = LandMap.page(); request(tab, page); }
         if (ClientStatus.current == null) onClose(); // left the server, or the rules went off
     }
 
@@ -102,8 +103,13 @@ public final class NeoplexScreen extends Screen {
         return super.keyPressed(key, scan, mods);
     }
 
+    private boolean onLand() {
+        return data != null && tab < data.tabs().size() && data.tabs().get(tab).title().equals("Land");
+    }
+
     @Override
     public void onClose() {
+        TerrainMap.save();
         lastTab = tab;
         super.onClose();
     }
@@ -141,7 +147,7 @@ public final class NeoplexScreen extends Screen {
             g.drawString(font, t, tx, top, i == tab ? WHITE : hover ? 0xFFDDDDDD : DIM, true);
             if (i == tab) { selX = tx; selW = tw; }
             final int idx = i;
-            hits.add(new Hit(tx - 2, top - 2, tx + tw + 2, top + 12, () -> { if (tab != idx || !page.isEmpty()) { tab = idx; scroll = 0; page = ""; request(tab, page); } }));
+            hits.add(new Hit(tx - 2, top - 2, tx + tw + 2, top + 12, () -> { if (tab != idx || !page.isEmpty()) { tab = idx; scroll = 0; page = data.tabs().get(idx).title().equals("Land") ? LandMap.page() : ""; request(tab, page); } }));
             tx += tw + 14;
         }
         if (underlineX < 0) { underlineX = selX; underlineW = selW; }
@@ -264,56 +270,7 @@ public final class NeoplexScreen extends Screen {
                     y += 26;
                 }
                 case MenuPayload.MAP -> {
-                    String[] lines = r.value().split("/");
-                    int cw = lines.length == 0 ? 0 : lines[0].length(), ch = lines.length;
-                    int cell = 20, mw = cw * cell, mh = ch * cell;
-                    int my0 = y;
-                    boolean terrain = TerrainMap.update(cw, ch);
-                    if (terrain) g.blit(TerrainMap.ID, left, y, mw, mh, 0, 0, TerrainMap.textureWidth(), TerrainMap.textureHeight(), TerrainMap.textureWidth(), TerrainMap.textureHeight());
-                    else g.fill(left, y, left + mw, y + mh, 0xFF202020);
-                    // claims on top: a tint plus an outline where the owner changes
-                    for (int zi = 0; zi < ch; zi++)
-                        for (int xi = 0; xi < cw; xi++) {
-                            char c = lines[zi].charAt(xi);
-                            int cx = left + xi * cell, cy = y + zi * cell;
-                            int tint = claimColor(c);
-                            if (c == 'r') { g.fill(cx, cy, cx + cell, cy + cell, 0x30000000); continue; }
-                            g.fill(cx, cy, cx + cell, cy + cell, (tint & 0xFFFFFF) | 0x66000000);
-                            int edge = tint | 0xFF000000;
-                            if (zi == 0 || lines[zi - 1].charAt(xi) != c) g.fill(cx, cy, cx + cell, cy + 1, edge);
-                            if (zi == ch - 1 || lines[zi + 1].charAt(xi) != c) g.fill(cx, cy + cell - 1, cx + cell, cy + cell, edge);
-                            if (xi == 0 || lines[zi].charAt(xi - 1) != c) g.fill(cx, cy, cx + 1, cy + cell, edge);
-                            if (xi == cw - 1 || lines[zi].charAt(xi + 1) != c) g.fill(cx + cell - 1, cy, cx + cell, cy + cell, edge);
-                        }
-                    // faint chunk grid
-                    for (int xi = 1; xi < cw; xi++) g.fill(left + xi * cell, y, left + xi * cell + 1, y + mh, 0x18FFFFFF);
-                    for (int zi = 1; zi < ch; zi++) g.fill(left, y + zi * cell, left + mw, y + zi * cell + 1, 0x18FFFFFF);
-                    g.renderOutline(left - 1, y - 1, mw + 2, mh + 2, 0x55FFFFFF);
-                    // you: a small arrow where you stand, pointing the way you face
-                    if (minecraft != null && minecraft.player != null) {
-                        var pl = minecraft.player;
-                        double ox = (pl.chunkPosition().x - cw / 2) * 16, oz = (pl.chunkPosition().z - ch / 2) * 16;
-                        float px = left + (float) ((pl.getX() - ox) / 16.0 * cell), pz = y + (float) ((pl.getZ() - oz) / 16.0 * cell);
-                        g.pose().pushPose();
-                        g.pose().translate(px, pz, 0);
-                        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(pl.getYRot() + 180f));
-                        g.fill(-1, -4, 1, 4, 0xFF000000); g.fill(-3, -2, 3, 0, 0xFF000000);
-                        g.fill(-1, -3, 1, 3, WHITE); g.fill(-2, -2, 2, -1, WHITE); g.fill(-3, -1, 3, 0, WHITE);
-                        g.pose().popPose();
-                    }
-                    String[] names = r.label().split("\\|");
-                    char[] codes = {'m', 'g', 'o', 'r'};
-                    int lx = left + mw + 18, ly = y + 4;
-                    for (int k = 0; k < names.length && k < codes.length; k++) {
-                        int col = claimColor(codes[k]);
-                        if (codes[k] == 'r') g.renderOutline(lx, ly, 9, 9, 0x88FFFFFF);
-                        else { g.fill(lx, ly, lx + 9, ly + 9, (col & 0xFFFFFF) | 0x88000000); g.renderOutline(lx, ly, 9, 9, col | 0xFF000000); }
-                        g.drawString(font, names[k], lx + 15, ly + 1, GREY, true);
-                        ly += 16;
-                    }
-                    g.fill(lx + 3, ly + 1, lx + 6, ly + 9, WHITE); g.fill(lx + 1, ly + 3, lx + 8, ly + 5, WHITE);
-                    g.drawString(font, "You", lx + 15, ly + 1, GREY, true);
-                    y = my0 + mh + 8;
+                    y += LandMap.render(g, font, left, y, w, mx, my, r.value(), r.label(), areaTop, areaBottom);
                 }
                 default -> {}
             }
@@ -404,7 +361,12 @@ public final class NeoplexScreen extends Screen {
 
     private void run(String command) {
         if (command.equals("\u0000input")) { submitInput(); return; }
-        if (command.startsWith(MenuPayload.PAGE)) { page = command.substring(MenuPayload.PAGE.length()); scroll = 0; request(tab, page); return; }
+        if (command.startsWith(MenuPayload.PAGE)) {
+            page = command.substring(MenuPayload.PAGE.length());
+            if (onLand()) LandMap.adoptPage(page); else scroll = 0;
+            request(tab, page);
+            return;
+        }
         if (command.startsWith(MenuPayload.CONFIRM)) {
             String[] parts = command.substring(MenuPayload.CONFIRM.length()).split("\\|", 4);
             if (parts.length == 4) { asking = parts; return; }
@@ -415,6 +377,7 @@ public final class NeoplexScreen extends Screen {
     private void send(String command) {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
+        if (command.startsWith("land buy") || command.startsWith("land sell")) { LandMap.clearPicked(); page = LandMap.page(); }
         refreshIn = 6; // ask for fresh numbers once the command has run
     }
 
@@ -425,6 +388,7 @@ public final class NeoplexScreen extends Screen {
             input.setFocused(in);
             if (in) { input.mouseClicked(mx, my, button); return true; }
         }
+        if (asking == null && onLand() && LandMap.mousePressed(mx, my, button)) return true;
         if (button == 0) {
             for (Hit h : hits) {
                 if (mx >= h.x0() && mx <= h.x1() && my >= h.y0() && my <= h.y1()) {
@@ -444,8 +408,21 @@ public final class NeoplexScreen extends Screen {
     }
 
     @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (asking == null && LandMap.mouseDragged(mx, my)) return true;
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        if (LandMap.mouseReleased(mx, my)) return true;
+        return super.mouseReleased(mx, my, button);
+    }
+
+    @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         if (asking != null) return true;
+        if (onLand() && LandMap.mouseScrolled(mx, my, dy)) return true;
         scroll = Math.max(0, Math.min(maxScroll, scroll - dy * 22));
         return true;
     }

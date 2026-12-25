@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public record MenuRequestPayload(int tab, String page) implements CustomPacketPayload {
     public static final Type<MenuRequestPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "menu_request"));
     public static final StreamCodec<ByteBuf, MenuRequestPayload> CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, MenuRequestPayload::tab, ByteBufCodecs.stringUtf8(256), MenuRequestPayload::page, MenuRequestPayload::new);
+            ByteBufCodecs.VAR_INT, MenuRequestPayload::tab, ByteBufCodecs.stringUtf8(2048), MenuRequestPayload::page, MenuRequestPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() { return TYPE; }
