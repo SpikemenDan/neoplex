@@ -35,7 +35,7 @@ public abstract class RecruitHireScreenMixin extends AbstractContainerScreen<Rec
 
     @Inject(method = "renderBg", at = @At("HEAD"), cancellable = true)
     private void neoplex$panel(GuiGraphics g, float delta, int mouseX, int mouseY, CallbackInfo ci) {
-        HireLayout.draw(g, neoplex$self(), recruit, mouseX, mouseY);
+        HireLayout.draw(g, neoplex$self(), recruit, hireButton, mouseX, mouseY);
         ci.cancel();
     }
 

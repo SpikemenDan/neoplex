@@ -31,7 +31,7 @@ public final class RecruitPrices {
         return ITEM + (worth == null ? 0 : GAP + font.width(worth)) + GAP + ARROW_WIDTH + GAP + ITEM;
     }
 
-    /** The coins, their value, an arrow and an item that stands for the recruit, 16 high. */
+    /** The coins, their value, an arrow and an item that stands for the recruit (null leaves its place empty), 16 high. */
     static void trade(GuiGraphics g, Font font, int cost, boolean showWorth, ItemStack icon, boolean soldOut, int x, int y) {
         if (cost > 0 && ClientManager.currency != null) {
             ItemStack price = ClientManager.currency.copyWithCount(cost);
@@ -45,7 +45,7 @@ public final class RecruitPrices {
             x += font.width(worth) + GAP;
         }
         g.blitSprite(soldOut ? NO_ARROW : ARROW, x, y + 4, ARROW_WIDTH, ARROW_HEIGHT);
-        g.renderFakeItem(icon, x + ARROW_WIDTH + GAP, y);
+        if (icon != null) g.renderFakeItem(icon, x + ARROW_WIDTH + GAP, y);
     }
 
     /** What a kind of recruit fights or works with. */
