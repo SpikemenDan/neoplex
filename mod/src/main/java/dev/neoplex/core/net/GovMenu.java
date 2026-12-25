@@ -73,7 +73,7 @@ final class GovMenu {
         boolean runs = Buildings.canRun(server, p.getUUID(), id);
         boolean official = Government.can(server, p.getUUID(), Buildings.perm(kind));
         boolean sees = runs || Government.can(server, p.getUUID(), Role.Perm.COURT);
-        rows.add(Row.heading(name, Buildings.pretty(kind), GREY));
+        rows.add(Row.heading(name, name.equals(Buildings.pretty(kind)) ? "" : Buildings.pretty(kind), GREY));
         if (runs) rows.add(Row.action("Link a Chest", Row.confirm("Link a Chest?", "Look at a chest, barrel or vault inside " + name + "'s plot first. Storage placed inside links by itself.", "Link It", "gov building " + id + " link")));
 
         List<String> alerts = Buildings.alerts(server, id);

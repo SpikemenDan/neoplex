@@ -57,7 +57,7 @@ public final class MenuData {
             long bank = eco.bank(p.getUUID());
             String when = hours > 0 ? " in " + hours + " hours" : " now";
             top.add(Row.action(settler ? "Switch to Drifter" : "Become a Settler",
-                    settler ? Row.confirm("Become a Drifter?", "You stop being insured" + when + ". After that, dying drops what you carry, and your land starts costing " + Economies.fmt(LandRules.plundererFee(server)) + " a day per plot. You can cancel until then.", "Become a Drifter", "pp status drifter")
+                    settler ? Row.confirm("Become a Drifter?", "You stop being insured" + when + ". After that, dying drops what you carry, and your land starts costing " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk. You can cancel until then.", "Become a Drifter", "pp status drifter")
                             : Row.confirm("Become a Settler?", "You pay " + Economies.fmt(join) + " now (bank " + Economies.fmt(bank) + " → " + Economies.fmt(bank - join) + "), then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " for each day you play. Insurance starts" + when + ", and cancelling before then refunds the " + Economies.fmt(join) + ".", "Pay " + Economies.fmt(join), "pp status settler")));
             if (!settler && join > 0) after.add(Row.note("Joining costs " + Economies.fmt(join) + " now, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played." + (hours > 0 ? " It starts in " + hours + " h, and cancelling before then refunds it." : "")));
         }
@@ -67,7 +67,8 @@ public final class MenuData {
         tabs.add(new Tab("Status", st));
 
         // Land
-        tabs.add(new Tab("Land", LandMenu.rows(p, r, open == 1 ? page : "")));
+        final String landPage = open == 1 ? page : "", govPage = open == 4 ? page : "", adminPage = open == 5 ? page : "";
+        tabs.add(new Tab("Land", safe(() -> LandMenu.rows(p, r, landPage))));
 
         // Bounties
         List<Row> b = new ArrayList<>();
@@ -109,8 +110,8 @@ public final class MenuData {
         tabs.add(new Tab("Prices", pr));
 
         // Government
-        tabs.add(new Tab("Government", GovMenu.rows(p, open == 4 ? page : "")));
-        if (p.hasPermissions(2)) tabs.add(new Tab("Admin", AdminMenu.rows(p, open == 5 ? page : "")));
+        tabs.add(new Tab("Government", safe(() -> GovMenu.rows(p, govPage))));
+        if (p.hasPermissions(2)) tabs.add(new Tab("Admin", safe(() -> AdminMenu.rows(p, adminPage))));
 
         return new MenuPayload(Math.max(0, Math.min(open, tabs.size() - 1)), page, tabs);
     }
@@ -127,4 +128,15 @@ public final class MenuData {
     }
 
     private MenuData() {}
+
+    /** A tab that fails to build shows a short note instead of breaking the whole menu. */
+    static List<Row> safe(java.util.function.Supplier<List<Row>> build) {
+        try {
+            return build.get();
+        } catch (RuntimeException e) {
+            dev.neoplex.core.NeoplexCore.LOGGER.error("Neoplex menu page failed", e);
+            return new ArrayList<>(List.of(Row.note("This page couldn't load. Try again in a moment.")));
+        }
+    }
+
 }

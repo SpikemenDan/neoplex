@@ -81,7 +81,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = VIEW_H; clipTop = areaTop; clipBottom = areaBottom;
+        vx = left; vy = y; vw = w; vh = Math.max(110, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading and controls
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
@@ -262,7 +262,7 @@ final class LandMap {
                     if ((code == 'r' || code == 'm') && PICKED.size() < MAX_PICKED) PICKED.add(k);
                 }
             }
-        wantAt = net.minecraft.Util.getMillis() + 250;
+        wantAt = net.minecraft.Util.getMillis() + 300;
         if (Minecraft.getInstance() != null)
             Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, remove ? 0.8f : 1.1f));
     }
@@ -273,7 +273,7 @@ final class LandMap {
         double gcx = ox + gw / 2.0, gcz = oz + gh / 2.0;
         double reachX = gw / 2.0 - vw / 2.0 / cell() - 2, reachZ = gh / 2.0 - vh / 2.0 / cell() - 2;
         if (Math.abs(viewX - gcx) > Math.max(4, reachX) || Math.abs(viewZ - gcz) > Math.max(4, reachZ))
-            wantAt = net.minecraft.Util.getMillis() + 250;
+            wantAt = net.minecraft.Util.getMillis() + 300;
     }
 
     /** True once, when the screen should ask the server for this map's page again. */

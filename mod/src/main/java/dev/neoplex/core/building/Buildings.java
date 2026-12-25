@@ -325,6 +325,7 @@ public final class Buildings {
         CompoundTag b = get(server, id);
         List<String> out = new ArrayList<>();
         if (b == null) return out;
+        for (Object[] step : checklist(server, id)) if (!(Boolean) step[1]) return out; // no alerts while it's still being set up
         PPData.Counter c = PPData.get(server).counters.get(id);
         if (c != null && (kind(b).equals("market") || kind(b).equals("farm"))) {
             var shelf = c.shelf == null || c.shelf.isEmpty() ? null : Warehouse.handler(server, c.shelf);
@@ -357,6 +358,8 @@ public final class Buildings {
         Set<String> ids = new TreeSet<>(Warehouse.allStock().keySet());
         for (String id : dev.neoplex.core.Config.RAW_GOODS.get()) if (!id.startsWith("#")) ids.add(id);
         for (String id : ids) {
+            var rl = net.minecraft.resources.ResourceLocation.tryParse(id); // lists can hold patterns such as *:*_log
+            if (rl == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(rl)) continue;
             boolean farmItem = Warehouse.farmGood(id);
             if (kind.equals("market") && (!Warehouse.rawGood(id) || farmItem)) continue;
             if (kind.equals("farm") && !farmItem) continue;

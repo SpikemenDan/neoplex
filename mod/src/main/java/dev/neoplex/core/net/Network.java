@@ -15,7 +15,7 @@ public final class Network {
             if (!(ctx.player() instanceof ServerPlayer p) || !dev.neoplex.core.Gate.on) return;
             long now = System.currentTimeMillis();
             Long last = LAST_MENU.get(p.getUUID());
-            if (last != null && now - last < 250) return; // a held key or a spammed button can't flood the server
+            if (last != null && now - last < 150) return; // a held key or a spammed button can't flood the server
             LAST_MENU.put(p.getUUID(), now);
             PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab(), payload.page()));
         });

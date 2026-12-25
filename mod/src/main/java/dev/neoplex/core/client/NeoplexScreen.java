@@ -378,6 +378,7 @@ public final class NeoplexScreen extends Screen {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
         if (command.startsWith("land buy") || command.startsWith("land sell")) { LandMap.clearPicked(); page = LandMap.page(); }
+        if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
         refreshIn = 6; // ask for fresh numbers once the command has run
     }
 
