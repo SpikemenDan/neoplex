@@ -6,18 +6,22 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 import java.util.ArrayList;
@@ -36,6 +40,9 @@ public final class RecruitsLook {
     public static boolean on;
     /** True while a button that shows a choice (group, formation) draws itself: enabled means picked. */
     public static boolean choice;
+
+    /** True while a recruit is drawn on a panel. */
+    private static boolean portrait;
 
     /** Order buttons that show what the recruits are doing right now. Filled again for every frame. */
     public static final List<AbstractWidget> picked = new ArrayList<>();
@@ -64,6 +71,13 @@ public final class RecruitsLook {
         g.renderOutline(x, y, w, h, edge);
     }
 
+    /** The recruit, looking at the mouse, without its name tag, which would be cut off. */
+    static void portrait(GuiGraphics g, int left, int top, int right, int bottom, int size, int mouseX, int mouseY, LivingEntity recruit) {
+        portrait = true;
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, top, right, bottom, size, 0.0625F, mouseX, mouseY, recruit);
+        portrait = false;
+    }
+
     static boolean isRecruits(Screen s) {
         String n = s.getClass().getName();
         return n.startsWith("com.talhanation.recruits.client.gui.") && !n.contains(".worldmap.");
@@ -80,6 +94,7 @@ public final class RecruitsLook {
         if (color == 0xFF00FF00) return CORAL;
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
         if (r != g || g != b) return color;
+        if (OpenField.on) return OpenField.shade(r);
         int v = r < 30 ? 0x0F : r < 90 ? 0x22 : r < 120 ? 0x3A : r < 145 ? 0x2A : r == 160 ? 0x0F : 0x70; // 160 is the message box
         return 0xFF000000 | v << 16 | v + 1 << 8 | v + 6;
     }
@@ -96,6 +111,11 @@ public final class RecruitsLook {
             case "widget/button_disabled" -> { fill = choice ? 0x66000000 : 0x40000000; line = choice ? 0x44FFFFFF : 0x22FFFFFF; }
             default -> { return false; }
         }
+        if (OpenField.on) {
+            if (!OpenField.inPanel(x, y)) return false; // another mod's button, such as JEI's
+            OpenField.button(g, x, y, w, h, !sprite.getPath().equals("widget/button_disabled"), sprite.getPath().equals("widget/button_highlighted"));
+            return true;
+        }
         g.fill(x, y, x + w, y + h, fill);
         g.renderOutline(x, y, w, h, line);
         return true;
@@ -111,14 +131,20 @@ public final class RecruitsLook {
                 if (w.getClass().getName().startsWith("dev.ftb.mods.ftblibrary.sidebar.")) e.removeListener(w);
         }
 
+        @SubscribeEvent
+        public static void noNameTag(RenderNameTagEvent e) {
+            if (portrait) e.setCanRender(TriState.FALSE);
+        }
+
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void before(ScreenEvent.Render.Pre e) {
             on = isRecruits(e.getScreen());
+            OpenField.on = OpenField.uses(e.getScreen());
             picked.clear();
         }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)
-        public static void after(ScreenEvent.Render.Post e) { on = false; }
+        public static void after(ScreenEvent.Render.Post e) { on = OpenField.on = false; }
     }
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)

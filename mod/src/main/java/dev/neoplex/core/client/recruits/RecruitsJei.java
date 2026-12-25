@@ -1,6 +1,7 @@
 package dev.neoplex.core.client.recruits;
 
 import com.talhanation.recruits.client.gui.CommandScreen;
+import com.talhanation.recruits.client.gui.RecruitHireScreen;
 import com.talhanation.recruits.client.gui.RecruitInventoryScreen;
 import dev.neoplex.core.NeoplexCore;
 import mezz.jei.api.IModPlugin;
@@ -31,6 +32,12 @@ public final class RecruitsJei implements IModPlugin {
                 @Override
                 public List<Rect2i> getGuiExtraAreas(RecruitInventoryScreen screen) {
                     return List.of(RecruitLayout.panel(screen));
+                }
+            });
+            registration.addGuiContainerHandler(RecruitHireScreen.class, new IGuiContainerHandler<>() {
+                @Override
+                public List<Rect2i> getGuiExtraAreas(RecruitHireScreen screen) {
+                    return List.of(HireLayout.panel(screen));
                 }
             });
             registration.addGuiContainerHandler(CommandScreen.class, new IGuiContainerHandler<>() {
