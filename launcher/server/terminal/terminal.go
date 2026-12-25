@@ -22,6 +22,9 @@ const help = `Neoplex Server installs, updates and runs the Neoplex Minecraft se
 
   neoplex-server             open the window, or this if there's no screen
   neoplex-server --terminal  stay in the terminal
+  sudo neoplex-server --setup
+                             make the PC wait for the server to save when it
+                             shuts down, and let it start before you sign in
 
 While the server is on, type commands such as: auth whitelist add ONLINE Steve
   stop    save the world and stop the server
@@ -36,6 +39,14 @@ func Main(version string, args []string) int {
 		return 0
 	case slices.Contains(args, "--help"), slices.Contains(args, "-h"):
 		fmt.Print(help)
+		return 0
+	}
+	if slices.Contains(args, core.SetupArg) { // before anything makes files as root
+		if err := core.SetUp(); err != nil {
+			fmt.Fprintln(os.Stderr, describe(err))
+			return 1
+		}
+		fmt.Println("Done. When this PC shuts down, it now waits for the server to save.")
 		return 0
 	}
 	s, err := core.NewServer()
@@ -63,6 +74,9 @@ func describe(err error) string {
 	var u *core.UserError
 	if !errors.As(err, &u) {
 		return err.Error()
+	}
+	if u.Command != "" {
+		return u.Msg + "\n" + u.Command
 	}
 	if u.Err != nil {
 		return u.Msg + "\n(" + u.Err.Error() + ")"
@@ -275,6 +289,10 @@ func progress() func(core.Progress) {
 func (t *term) console(background bool) error {
 	if background {
 		fmt.Println("Type stop to stop it. Ctrl+C closes this and leaves it running.")
+		if c := core.SetupCommand(); c != "" {
+			fmt.Println("This PC only gives the server a few seconds to save when it shuts down. To fix that, run this once in another terminal: " + c)
+			fmt.Println("Until then, type stop before you turn the PC off.")
+		}
 	} else {
 		fmt.Println("Type stop, or press Ctrl+C, to save the world and stop.")
 	}

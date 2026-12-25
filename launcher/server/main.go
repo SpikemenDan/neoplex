@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"sync"
 	"time"
@@ -44,8 +45,9 @@ type model struct {
 	autoStart bool
 	picking   bool // the folder window is open
 	picked    string
-	closing   bool // the host tried to close the window while the server is on
-	quit      bool // close once the server is off
+	setup     string // a command the host still has to run
+	closing   bool   // the host tried to close the window while the server is on
+	quit      bool   // close once the server is off
 	seen      core.ServerPhase
 }
 
@@ -92,6 +94,7 @@ func main() {
 	}
 	fixed := look.NewFixed(h.win, "Neoplex Server")
 	go h.opened()
+	go h.watchSetup()
 	go func() {
 		err := h.run(fixed)
 		// The window can also go away without asking, so never leave the
@@ -136,6 +139,14 @@ func (h *host) run(fixed *look.Fixed) error {
 // refresh reads what's on disk.
 func (h *host) refresh(m *model) {
 	m.installed, m.accepted, m.autoStart = h.core.InstalledVersion(), h.core.EULAAccepted(), core.AutoStart()
+}
+
+// watchSetup notices when the host has run the command that the window shows.
+func (h *host) watchSetup() {
+	for ; runtime.GOOS == "linux"; time.Sleep(15 * time.Second) {
+		c := core.SetupCommand()
+		h.update(func(m *model) { m.setup = c })
+	}
 }
 
 // serverChanged runs when the server says something, starts or stops.

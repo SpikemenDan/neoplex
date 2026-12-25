@@ -26,10 +26,11 @@ import (
 
 // UserError is a problem the player can do something about.
 type UserError struct {
-	Msg   string
-	Label string // optional button
-	URL   string // what the button opens
-	Err   error
+	Msg     string
+	Label   string // optional button
+	URL     string // what the button opens
+	Err     error
+	Command string // what to run in a terminal, if that helps
 }
 
 func (e *UserError) Error() string {

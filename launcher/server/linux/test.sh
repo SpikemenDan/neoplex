@@ -41,11 +41,22 @@ date; pkill -INT -f "^$app\$" || true
 grep -q "already running" out/again.txt || fail "didn't follow the server"
 grep "hello" out/again.txt || fail "the command didn't arrive"
 
+echo "== more time to save when the PC shuts down"
+grep -q "sudo ~/neoplex-server --setup" out/terminal.txt || fail "didn't say that the PC gives it too little time"
+"$app" --setup && fail "the setup worked without sudo"
+sudo "$app" --setup || fail "the setup didn't work"
+systemctl show "user@$(id -u)" -p TimeoutStopUSec -p DropInPaths
+[ "$(systemctl show "user@$(id -u)" -p TimeoutStopUSec --value)" = "3min 20s" ] || fail "the PC still doesn't wait"
+[ -z "$(find "$HOME/.config" "$HOME/Neoplex Server" -user root 2>/dev/null | head -1)" ] || fail "the setup left files of root"
+
 echo "== turning the PC off and on"
 sudo systemctl stop "user@$(id -u)"
 grep -q "server: exited: <nil>" "$log" || fail "the server didn't stop properly"
 sudo systemctl start "user@$(id -u)"
 running 2
+(sleep 25) | timeout -s INT 15 "$app" > out/later.txt 2>&1 || true
+grep -q "already running" out/later.txt || fail "didn't follow it again"
+grep -q -- "--setup" out/later.txt && fail "still asks for the setup"
 
 echo "== after a crash"
 pkill -9 -f "Neoplex Server/java/bin/java" || fail "no Java to end"

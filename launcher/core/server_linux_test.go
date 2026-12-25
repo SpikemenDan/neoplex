@@ -64,6 +64,29 @@ while read -r l; do echo "got $l"; [ "$l" = stop ] && exit 0; done
 	}
 }
 
+func TestParseSpan(t *testing.T) {
+	for s, want := range map[string]time.Duration{"5s\n": 5 * time.Second, "3min 20s": 200 * time.Second, "2min": 2 * time.Minute, "infinity": 1 << 62} {
+		if d, ok := parseSpan(s); !ok || d != want {
+			t.Errorf("%q is %v", s, d)
+		}
+	}
+	if _, ok := parseSpan(""); ok {
+		t.Error("nothing is a time")
+	}
+}
+
+func TestShellPath(t *testing.T) {
+	for p, want := range map[string]string{
+		"/home/a/neoplex-server":    "~/neoplex-server",
+		"/opt/neoplex-server":       "/opt/neoplex-server",
+		"/home/a/my apps/it's/here": `'/home/a/my apps/it'\''s/here'`,
+	} {
+		if got := shellPath(p, "/home/a"); got != want {
+			t.Errorf("%s became %s", p, got)
+		}
+	}
+}
+
 func TestUnitText(t *testing.T) {
 	if u := unitText(`/home/a b/100%/neoplex-server`); !strings.Contains(u, `ExecStart="/home/a b/100%%/neoplex-server" --service`) {
 		t.Error(u)
