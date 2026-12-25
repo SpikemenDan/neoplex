@@ -35,6 +35,7 @@ import java.util.List;
 public final class RecruitsLook {
     public static final int CORAL = 0xFFFF8559, TEXT = 0xFFD8D8DC, DIM = 0xFFA0A0A6;
     private static final int LABEL_GREY = 0x404040; // the colour the mod writes its labels in, for light panels
+    private static final int STATE_RED = 0xFFE0534A; // what a group is doing, in tiny letters under it
 
     /** True only while a Recruits screen is being drawn. */
     public static boolean on;
@@ -83,9 +84,10 @@ public final class RecruitsLook {
         return n.startsWith("com.talhanation.recruits.client.gui.") && !n.contains(".worldmap.");
     }
 
-    /** Dark label text becomes light; any other colour is kept. */
+    /** Dark label text and the tiny red notes become light; any other colour is kept. */
     public static int text(int color) {
-        return on && (color & 0xFFFFFF) == LABEL_GREY ? TEXT : color;
+        if (!on) return color;
+        return (color & 0xFFFFFF) == LABEL_GREY ? TEXT : color == STATE_RED ? 0xFFFFA796 : color;
     }
 
     /** Opaque greys of lists and dropdowns become panel shades, and the noble's bright green bar becomes coral. */
@@ -113,7 +115,9 @@ public final class RecruitsLook {
         }
         if (OpenField.on) {
             if (!OpenField.inPanel(x, y)) return false; // another mod's button, such as JEI's
-            OpenField.button(g, x, y, w, h, !sprite.getPath().equals("widget/button_disabled"), sprite.getPath().equals("widget/button_highlighted"));
+            boolean enabled = !sprite.getPath().equals("widget/button_disabled"), hovered = sprite.getPath().equals("widget/button_highlighted");
+            if (OpenField.orders) OpenField.order(g, x, y, w, h, enabled || choice, hovered, now || choice && enabled);
+            else OpenField.button(g, x, y, w, h, enabled, hovered);
             return true;
         }
         g.fill(x, y, x + w, y + h, fill);
@@ -139,7 +143,7 @@ public final class RecruitsLook {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void before(ScreenEvent.Render.Pre e) {
             on = isRecruits(e.getScreen());
-            OpenField.on = OpenField.uses(e.getScreen());
+            OpenField.start(e.getScreen());
             picked.clear();
         }
 

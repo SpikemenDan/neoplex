@@ -14,6 +14,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -24,29 +26,29 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** Sorts the command screen: groups on top, then tabs, then the orders in named columns by what they do. */
+/** Sorts the command screen: tabs in the header, then the groups, then the orders in named columns by what they do. */
 public final class CommandLayout {
     private static final int LEFT = 194, GAP = 8, ROW_STEP = 21, BUTTON_HEIGHT = 18;
     private static final String KEY = "gui.recruits.command.text.";
 
     /** A named column and its orders from top to bottom, by the end of the mod's text key. */
-    private record Column(String name, List<String> orders) {
-        Column(String name, String... orders) { this(name, List.of(orders)); }
+    private record Column(String name, ItemLike icon, int color, List<String> orders) {
+        Column(String name, ItemLike icon, int color, String... orders) { this(name, icon, color, List.of(orders)); }
     }
 
     private static final List<List<Column>> TABS = List.of(
-            List.of(new Column("Behavior", "passive", "neutral", "aggressive", "raid"),
-                    new Column("Attack", "attack", "clearTargets"),
-                    new Column("Ranged Fire", "fire_at_will", "hold_fire", "strategic_fire", "hold_strategic_fire"),
-                    new Column("Shields", "shields_up", "shields_down")),
-            List.of(new Column("Go", "move", "forward", "backward"),
-                    new Column("Stay", "holdPos", "backToPos", "face"),
-                    new Column("Follow or Roam", "follow", "wander")),
-            List.of(new Column("Mount", "mount", "backToMount", "dismount"),
-                    new Column("Supplies", "upkeep", "clear_upkeep", "rest"),
-                    new Column("More", "protect", "team")));
+            List.of(new Column("Behavior", Items.IRON_SWORD, OpenField.RED, "passive", "neutral", "aggressive", "raid"),
+                    new Column("Attack", Items.TARGET, OpenField.GOLD, "attack", "clearTargets"),
+                    new Column("Ranged Fire", Items.BOW, OpenField.GREEN, "fire_at_will", "hold_fire", "strategic_fire", "hold_strategic_fire"),
+                    new Column("Shields", Items.IRON_CHESTPLATE, OpenField.BLUE, "shields_up", "shields_down")),
+            List.of(new Column("Go", Items.LEATHER_BOOTS, OpenField.GREEN, "move", "forward", "backward"),
+                    new Column("Stay", Items.RED_BANNER, OpenField.BLUE, "holdPos", "backToPos", "face"),
+                    new Column("Follow or Roam", Items.COMPASS, OpenField.GOLD, "follow", "wander")),
+            List.of(new Column("Mount", Items.SADDLE, OpenField.GOLD, "mount", "backToMount", "dismount"),
+                    new Column("Supplies", Items.BREAD, OpenField.GREEN, "upkeep", "clear_upkeep", "rest"),
+                    new Column("More", Items.WRITABLE_BOOK, OpenField.BLUE, "protect", "team")));
 
-    private record Heading(String text, int x, int y) {}
+    private record Heading(ItemLike icon, String text, int x, int y) {}
 
     private static final List<Heading> headings = new ArrayList<>();
     private static final Map<String, AbstractWidget> orders = new HashMap<>();
@@ -58,6 +60,7 @@ public final class CommandLayout {
         List<AbstractWidget> formations = new ArrayList<>(), tabs = new ArrayList<>(), unknown = new ArrayList<>();
         headings.clear();
         orders.clear();
+        OpenField.clearTints();
         for (GuiEventListener child : screen.children()) {
             if (!(child instanceof AbstractWidget w)) continue;
             int middle = w.getX() + w.getWidth() / 2;
@@ -71,22 +74,23 @@ public final class CommandLayout {
             }
             else if (w instanceof RecruitsGroupButton) {
                 w.setX(x - LEFT + (w.getX() - x + 200) / 45 * 43);
-                w.setY(y - 114);
+                w.setY(y - 95);
             }
             else other(w, x, y, middle);
         }
 
         List<Column> tab = TABS.stream().filter(t -> t.stream().anyMatch(c -> c.orders.stream().anyMatch(orders::containsKey)))
-                .findFirst().orElse(List.of(new Column("Orders")));
+                .findFirst().orElse(List.of(new Column("Orders", Items.WRITABLE_BOOK, OpenField.BLUE)));
         Set<String> placed = new HashSet<>();
         int width = (2 * LEFT + GAP) / Math.max(3, tab.size()) - GAP, column = 0, row = 0;
         for (Column c : tab) {
             int left = x - LEFT + column++ * (width + GAP);
-            headings.add(new Heading(c.name, left, y - 33));
+            headings.add(new Heading(c.icon, c.name, left, y - 33));
             row = 0;
             for (String order : c.orders) {
                 AbstractWidget w = orders.get(order);
                 if (w == null || !placed.add(order)) continue;
+                OpenField.tint(w, c.color);
                 place(w, left, y - 21 + row++ * ROW_STEP, width, BUTTON_HEIGHT);
             }
         }
@@ -94,7 +98,7 @@ public final class CommandLayout {
         orders.forEach((order, w) -> { if (!placed.contains(order)) unknown.add(w); });
         for (AbstractWidget w : unknown)
             place(w, x - LEFT + (column - 1) * (width + GAP), y - 21 + row++ * ROW_STEP, width, BUTTON_HEIGHT);
-        if (!formations.isEmpty()) headings.add(new Heading("Formation", x - LEFT, y + 48));
+        if (!formations.isEmpty()) headings.add(new Heading(Items.WHITE_BANNER, "Formation", x - LEFT, y + 48));
 
         formations.sort(Comparator.comparingInt(AbstractWidget::getX));
         for (int i = 0; i < formations.size(); i++)
@@ -107,14 +111,16 @@ public final class CommandLayout {
             AbstractWidget button = tabs.get(i);
             button.setMessage(Component.literal(name));
             button.setTooltip(null);
-            place(button, tabX, y - 58, 20 + Minecraft.getInstance().font.width(name), 18);
-            tabX += button.getWidth() + 14;
+            place(button, tabX, y - 118, 32 + Minecraft.getInstance().font.width(name), 19);
+            tabX += button.getWidth() + 2;
         }
     }
 
-    /** Draws the column names and marks the orders that every picked group is following, as far as the mod tells us. */
-    public static void draw(GuiGraphics g) {
-        for (Heading h : headings) g.drawString(Minecraft.getInstance().font, h.text, h.x, h.y, RecruitsLook.CORAL, true);
+    /** Draws the panel and the column names, and marks the orders that every picked group is following, as far as the mod tells us. */
+    public static void draw(GuiGraphics g, int x, int y) {
+        OpenField.panel(g, x - LEFT - 8, y - 120, 2 * LEFT + 16, 211);
+        g.fill(x - LEFT, y - 38, x + LEFT, y - 37, RecruitsLook.FIELD_EDGE);
+        for (Heading h : headings) OpenField.heading(g, Minecraft.getInstance().font, h.icon, h.text, h.x, h.y);
         if (ClientManager.groups == null) return;
         List<RecruitsGroup> picked = ClientManager.groups.stream().filter(group -> !group.isDisabled() && group.getCount() > 0).toList();
         if (picked.isEmpty()) return;
@@ -145,7 +151,7 @@ public final class CommandLayout {
             place(w, tight ? x + LEFT - 78 : x - LEFT, y + 63, 78, BUTTON_HEIGHT);
         } else if (w.getY() == y - 100) {
             w.setMessage(Component.literal("Edit Groups"));
-            place(w, x + LEFT - 76, y - 61, 76, BUTTON_HEIGHT);
+            place(w, x + LEFT - 76, y - 118, 76, 16);
         }
     }
 
