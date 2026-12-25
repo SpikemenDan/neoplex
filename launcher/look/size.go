@@ -65,7 +65,7 @@ func (f *Fixed) settle() {
 	if w, h, ok := f.screen.room(); ok {
 		f.sized = f.perDp
 		f.win.Option(sized(fit(w, h, f.perDp))...)
-		f.screen.bringIn()
+		f.win.Run(f.screen.bringIn) // only the window's own thread can move it without waiting for us
 	}
 }
 
