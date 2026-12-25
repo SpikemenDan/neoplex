@@ -64,6 +64,8 @@ public final class NeoplexScreen extends Screen {
     @Override
     protected void init() {
         input = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 150, 16, Component.literal("Text"));
+        input.setBordered(false); // drawn as a white field with an ink outline instead
+        input.setTextColor(INK);
         input.setMaxLength(160);
         input.visible = false;
         addWidget(input);
@@ -283,11 +285,17 @@ public final class NeoplexScreen extends Screen {
                     String saveLabel = r.icon().isEmpty() ? "Save" : r.icon(); // an input row's icon field names its button
                     int bw = font.width(saveLabel) + 20;
                     int iw = Math.min(180, w - font.width(r.label()) - bw - 24);
-                    input.setX(left + w - bw - 8 - iw); input.setY(y); input.setWidth(iw);
+                    int fx = left + w - bw - 8 - iw;
+                    input.setX(fx + 4); input.setY(y + 4); input.setWidth(iw - 8);
                     input.visible = y >= areaTop && y + 16 <= areaBottom;
                     inputShown = input.visible;
                     inputCommand = r.command();
-                    if (input.visible) input.render(g, mx, my, delta);
+                    if (input.visible) {
+                        g.fill(fx, y - 1, fx + iw, y + 17, input.isFocused() ? CORAL : INK);
+                        g.fill(fx + 1, y, fx + iw - 1, y + 16, WHITE);
+                        if (input.isFocused()) input.render(g, mx, my, delta);
+                        else g.drawString(font, font.plainSubstrByWidth(input.getValue(), iw - 8), fx + 4, y + 4, INK, false); // flat text, no shadow, until typing
+                    }
                     drawButton(g, saveLabel, "\u0000input", left + w - bw, y - 1, bw, 18, mx, my, areaTop, areaBottom);
                     y += 26;
                 }
