@@ -16,6 +16,7 @@ final class OpenField {
 
     /** True only while one of the hiring screens is being drawn. */
     static boolean on;
+    private static int left, top, right, bottom;
 
     private OpenField() {}
 
@@ -24,7 +25,13 @@ final class OpenField {
         return n.equals("com.talhanation.recruits.client.gui.NobleTradeScreen") || n.equals("com.talhanation.recruits.client.gui.RecruitHireScreen");
     }
 
+    static boolean inPanel(int x, int y) { return x >= left && y >= top && x < right && y < bottom; }
+
     static void panel(GuiGraphics g, int x, int y, int w, int h) {
+        left = x;
+        top = y;
+        right = x + w;
+        bottom = y + h;
         g.fillGradient(x, y, x + w, y + h, 0xFF23293A, 0xFF14161F);
         g.fillGradient(x, y, x + w, y + HEADER, 0xFFE46F45, 0xFFB44A29);
         g.fill(x, y, x + w, y + 1, 0xFFFFB391);

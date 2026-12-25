@@ -13,14 +13,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 import java.util.ArrayList;
@@ -39,6 +40,9 @@ public final class RecruitsLook {
     public static boolean on;
     /** True while a button that shows a choice (group, formation) draws itself: enabled means picked. */
     public static boolean choice;
+
+    /** True while a recruit is drawn on a panel. */
+    private static boolean portrait;
 
     /** Order buttons that show what the recruits are doing right now. Filled again for every frame. */
     public static final List<AbstractWidget> picked = new ArrayList<>();
@@ -67,13 +71,11 @@ public final class RecruitsLook {
         g.renderOutline(x, y, w, h, edge);
     }
 
-    /** The recruit, looking at the mouse. Its name tag is left out: it shows when you aim at the recruit, and gets cut off. */
+    /** The recruit, looking at the mouse, without its name tag, which would be cut off. */
     static void portrait(GuiGraphics g, int left, int top, int right, int bottom, int size, int mouseX, int mouseY, LivingEntity recruit) {
-        Minecraft mc = Minecraft.getInstance();
-        Entity aimedAt = mc.crosshairPickEntity;
-        mc.crosshairPickEntity = null;
+        portrait = true;
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, top, right, bottom, size, 0.0625F, mouseX, mouseY, recruit);
-        mc.crosshairPickEntity = aimedAt;
+        portrait = false;
     }
 
     static boolean isRecruits(Screen s) {
@@ -110,6 +112,7 @@ public final class RecruitsLook {
             default -> { return false; }
         }
         if (OpenField.on) {
+            if (!OpenField.inPanel(x, y)) return false; // another mod's button, such as JEI's
             OpenField.button(g, x, y, w, h, !sprite.getPath().equals("widget/button_disabled"), sprite.getPath().equals("widget/button_highlighted"));
             return true;
         }
@@ -126,6 +129,11 @@ public final class RecruitsLook {
             if (!isRecruits(e.getScreen())) return;
             for (GuiEventListener w : List.copyOf(e.getListenersList()))
                 if (w.getClass().getName().startsWith("dev.ftb.mods.ftblibrary.sidebar.")) e.removeListener(w);
+        }
+
+        @SubscribeEvent
+        public static void noNameTag(RenderNameTagEvent e) {
+            if (portrait) e.setCanRender(TriState.FALSE);
         }
 
         @SubscribeEvent(priority = EventPriority.LOWEST)
