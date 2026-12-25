@@ -81,7 +81,7 @@ public final class PanelStyle {
         int w = Math.max(1, font.width(title));
         if (y - top < 20 && x - left < 40) { // at the top of the sheet: a coral header with a seal
             float scale = Math.min(1.6F * size, (room - 22) / (float) w);
-            int line = y + Math.round(10.6F * scale), band = line + 2;
+            int line = y + Math.round(10.6F * scale), band = line + 5;
             g.fill(left + 2, top, right - 2, band, RecruitsLook.CORAL);
             g.fill(left, top + 2, right, band, RecruitsLook.CORAL);
             g.fill(left + 1, top + 1, right - 1, band, RecruitsLook.CORAL);
@@ -95,6 +95,7 @@ public final class PanelStyle {
             g.drawString(font, title, 1, 1, DARK, false);
             g.drawString(font, title, 0, 0, WHITE, false);
             g.pose().popPose();
+            RecruitsLook.coralArea(left, top, right, band); // after our own title, so only the mod's text on it turns white
             return;
         }
         float scale = Math.min(1.6F * size, room / (float) w);
