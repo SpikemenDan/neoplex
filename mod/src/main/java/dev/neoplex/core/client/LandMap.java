@@ -144,7 +144,7 @@ final class LandMap {
             g.pose().popPose();
         }
         g.disableScissor();
-        g.renderOutline(vx - 1, vy - 1, vw + 2, vh + 2, 0x55FFFFFF);
+        g.renderOutline(vx - 1, vy - 1, vw + 2, vh + 2, NeoplexScreen.INK);
         if (over) {
             int[] b = brushAt(mx, my);
             String at = "Chunk " + b[0] + ", " + b[1];
@@ -154,7 +154,7 @@ final class LandMap {
         // controls: brush sizes on the left, zoom and centre on the right
         int cy = vy + vh + 6;
         int x = vx;
-        g.drawString(font, "Brush", x, cy + 4, NeoplexScreen.GREY, true);
+        g.drawString(font, "Brush", x, cy + 4, NeoplexScreen.GREY, false);
         x += font.width("Brush") + 8;
         for (int b = 1; b <= 4; b++) {
             final int size = b;
@@ -168,7 +168,7 @@ final class LandMap {
         if (!PICKED.isEmpty()) {
             rx = chipRight(g, font, "Clear", rx - 10, cy, false, mx, my, () -> { PICKED.clear(); wantAt = net.minecraft.Util.getMillis(); });
             String n = PICKED.size() + " Picked";
-            if (rx - 6 - font.width(n) > x + 4) g.drawString(font, n, rx - 6 - font.width(n), cy + 4, NeoplexScreen.CORAL, true);
+            if (rx - 6 - font.width(n) > x + 4) g.drawString(font, n, rx - 6 - font.width(n), cy + 4, NeoplexScreen.CORAL_TEXT, false);
         }
 
         if (compact(areaTop, areaBottom)) return vh + 6 + 22; // short windows: no legend, so Buy stays in view
@@ -178,9 +178,9 @@ final class LandMap {
         char[] codes = {'m', 'g', 'o', 'r'};
         for (int k = 0; k < names.length && k < codes.length; k++) {
             int col = NeoplexScreen.claimColor(codes[k]);
-            if (codes[k] == 'r') g.renderOutline(lx, ly, 8, 8, 0x88FFFFFF);
+            if (codes[k] == 'r') g.renderOutline(lx, ly, 8, 8, NeoplexScreen.GREY);
             else { g.fill(lx, ly, lx + 8, ly + 8, (col & 0xFFFFFF) | 0x88000000); g.renderOutline(lx, ly, 8, 8, col | 0xFF000000); }
-            g.drawString(font, names[k], lx + 12, ly, NeoplexScreen.GREY, true);
+            g.drawString(font, names[k], lx + 12, ly, NeoplexScreen.GREY, false);
             lx += 12 + font.width(names[k]) + 12;
         }
         return vh + 6 + 22 + 16;
@@ -189,9 +189,9 @@ final class LandMap {
     private static int chip(GuiGraphics g, Font font, String label, int x, int y, boolean on, int mx, int my, Runnable run) {
         int w = font.width(label) + 12, h = 16;
         boolean hover = mx >= x && mx < x + w && my >= y && my < y + h;
-        g.fill(x, y, x + w, y + h, on ? 0xFFFF8559 : hover ? 0xFF2B2B2B : 0xFF1F1F1F);
-        if (hover && !on) g.fill(x, y + h - 1, x + w, y + h, 0xFFFF8559);
-        g.drawString(font, label, x + 6, y + 4, 0xFFFFFFFF, on);
+        if (on) g.fill(x, y, x + w, y + h, NeoplexScreen.CORAL);
+        else { g.fill(x, y, x + w, y + h, hover ? NeoplexScreen.CORAL : NeoplexScreen.LINE); g.fill(x + 1, y + 1, x + w - 1, y + h - 1, NeoplexScreen.WHITE); }
+        g.drawString(font, label, x + 6, y + 4, on ? NeoplexScreen.WHITE : NeoplexScreen.INK, false);
         if (y >= clipTop && y + h <= clipBottom) BUTTONS.add(new Btn(x, y, x + w, y + h, run));
         return x + w;
     }

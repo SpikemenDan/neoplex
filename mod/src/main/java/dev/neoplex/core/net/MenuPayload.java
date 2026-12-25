@@ -23,7 +23,27 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     /** "confirm|Title|Body|Button label|command": ask first, run the command only after Confirm. */
     public static final String CONFIRM = "confirm|";
 
+    private static final java.util.Set<String> SMALL = java.util.Set.of("a", "an", "the", "of", "in", "on", "to", "for", "and", "or", "at", "by", "as", "per");
+
+    /** Title Case for labels, values and buttons (not for notes, which are sentences). */
+    public static String tc(String s) {
+        if (s == null || s.isEmpty()) return s;
+        StringBuilder b = new StringBuilder(s.length());
+        boolean first = true;
+        for (String word : s.split(" ", -1)) {
+            if (b.length() > 0) b.append(' ');
+            if (word.isEmpty()) { b.append(word); continue; }
+            char c = word.charAt(0);
+            boolean small = !first && SMALL.contains(word.toLowerCase(java.util.Locale.ROOT));
+            b.append(Character.isLowerCase(c) && !small ? Character.toUpperCase(c) + word.substring(1) : word);
+            first = false;
+        }
+        return b.toString();
+    }
+
     public record Row(int kind, String icon, String label, String value, int color, String command) {
+        /** The same row with its words in Title Case, as the menu shows them. */
+        public Row titled() { return new Row(kind, icon, tc(label), tc(value), color, command); }
         public static Row heading(String label, String value, int color) { return new Row(HEADING, "", label, value, color, ""); }
         public static Row row(String icon, String label, String value, int color) { return new Row(ROW, icon, label, value, color, ""); }
         public static Row button(String label, String command) { return new Row(BUTTON, "", label, "", 0, command); }

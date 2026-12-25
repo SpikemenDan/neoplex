@@ -36,7 +36,7 @@ final class LandMenu {
         UUID me = p.getUUID();
         List<Row> land = new ArrayList<>();
         int owned = Opac.ownedChunks(server, me);
-        land.add(Row.heading("Land", owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
+        land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
 
         // page: "c=x,z;s=x,z,x,z,..." centre of the map and the chunks picked on it
         ChunkPos cp = p.chunkPosition();
@@ -124,7 +124,6 @@ final class LandMenu {
                 }
             } else if (toBuy.isEmpty() && toGive.isEmpty())
                 land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
-            land.add(Row.button("Clear", MenuPayload.PAGE + "c=" + cx + "," + cz));
         } else {
             Plots.PICKED.remove(me);
             land.add(Row.section("Where You Stand"));
