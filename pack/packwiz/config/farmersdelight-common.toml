@@ -1,8 +1,8 @@
 [settings]
 	#If enabled, Novice and Apprentice Farmer villagers will have a chance to buy crops from this mod.
-	enableFarmerFDTrades = false
+	enableFarmerFDTrades = true
 	#If enabled, the Wandering Trader will have a chance to sell seeds and plantables from this mod.
-	enableWanderingTraderFDTrades = false
+	enableWanderingTraderFDTrades = true
 	#If enabled, players will be able to reel back rope, bottom to top, when sneak-using with an empty hand on them.
 	enableRopeReeling = true
 	#A list of dye colors that, when used as the background color of a Canvas Sign, should default to white text when placed.
