@@ -131,7 +131,7 @@ public final class NeoplexScreen extends Screen {
         g.fill(0, 0, width, height, 0x60101014); // darker than the blur alone, so the text reads over bright sky
         hits.clear();
         boolean inputShown = false;
-        int w = Math.min(440, width - 40), left = (width - w) / 2, top = Math.max(34, height / 2 - 110);
+        int w = Math.min(440, width - 40), left = (width - w) / 2, top = height < 420 ? 34 : height / 2 - 110; // short windows use the full height
         panel(g, left - 14, top - 22, w + 28, height - 10 - (top - 22));
 
         if (data == null || data.tabs().isEmpty()) {
@@ -154,7 +154,7 @@ public final class NeoplexScreen extends Screen {
 
         // Rows, scrolled inside the area below the tabs.
         boolean showReply = reply != null && net.minecraft.Util.getMillis() - replyAt < 10000;
-        int areaTop = top + 16, areaBottom = height - 56; // room for a reply is always kept, so nothing moves when one arrives
+        int areaTop = top + 16, areaBottom = height - 42; // room for a reply is always kept, so nothing moves when one arrives
         int y = areaTop - (int) scroll;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int contentStart = y;
@@ -277,11 +277,11 @@ public final class NeoplexScreen extends Screen {
         if (scroll > maxScroll) scroll = maxScroll;
 
         if (showReply) {
-            int ry = height - 44;
-            g.fill(left - 4, ry - 4, left + w + 4, ry + 18, 0xFF1A1A1A);
-            g.fill(left - 4, ry - 4, left - 2, ry + 18, CORAL);
+            int ry = height - 38;
+            g.fill(left - 4, ry - 3, left + w + 4, ry + 11, 0xFF1A1A1A);
+            g.fill(left - 4, ry - 3, left - 2, ry + 11, CORAL);
             var lines = font.split(reply, w);
-            for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), left + 2, ry + i * 10, WHITE, true);
+            if (!lines.isEmpty()) g.drawString(font, lines.get(0), left + 2, ry, WHITE, true);
         }
         if (asking != null) drawConfirm(g, mx, my);
         String hint = "Esc to Close · Press " + StatusDisplay.CYCLE.getTranslatedKeyMessage().getString() + " to Change the Corner Display";
@@ -433,7 +433,7 @@ public final class NeoplexScreen extends Screen {
     private void send(String command) {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
-        if (command.startsWith("land buy") || command.startsWith("land sell")) { LandMap.clearPicked(); page = LandMap.page(); }
+        if (command.startsWith("land buy") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
         if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
         refreshIn = 6; // ask for fresh numbers once the command has run
     }

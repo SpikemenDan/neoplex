@@ -84,8 +84,7 @@ final class LandMenu {
             if (!toBuy.isEmpty()) {
                 Plots.Quote q = Plots.quote(p, toBuy);
                 String n = toBuy.size() + (toBuy.size() == 1 ? " Chunk" : " Chunks");
-                if (q.error() == null) {
-                    land.add(Row.row(COIN, "Buy " + n, Economies.fmt(q.total()), CORAL));
+                if (q.error() == null) { // the Buy button carries the price, so it sits right under the heading
                     int looted = 0;
                     for (long[] c : toBuy) if (LandRules.hasUnopenedLoot(level, (int) c[0], (int) c[1])) looted++;
                     if (looted > 0) land.add(Row.note("Includes " + AdminMenu.trim(dev.neoplex.core.Config.LAND_LOOT_MULTIPLIER.get()) + "× the price for " + looted + (looted == 1 ? " chunk" : " chunks") + " with unopened chests."));
@@ -113,7 +112,6 @@ final class LandMenu {
             for (String k : dev.neoplex.core.building.Buildings.KINDS) builds |= dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k));
             if (!toGov.isEmpty() && toGov.size() == picked.size() && builds) {
                 String n = toGov.size() + (toGov.size() == 1 ? " Government Chunk" : " Government Chunks");
-                land.add(Row.row("minecraft:bell", n, "", WHITE));
                 for (String k : dev.neoplex.core.building.Buildings.KINDS) {
                     if (!dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k))) continue;
                     String pretty = dev.neoplex.core.building.Buildings.pretty(k);
@@ -124,7 +122,8 @@ final class LandMenu {
                     if (bt.getString("dim").equals(dim.toString()) && dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(dev.neoplex.core.building.Buildings.kind(bt))))
                         land.add(Row.button("Add to " + dev.neoplex.core.building.Buildings.name(bt), "gov building " + id + " extend"));
                 }
-            } else if (toBuy.isEmpty() && toGive.isEmpty()) land.add(Row.note("Those chunks belong to someone else."));
+            } else if (toBuy.isEmpty() && toGive.isEmpty())
+                land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
             land.add(Row.button("Clear", MenuPayload.PAGE + "c=" + cx + "," + cz));
         } else {
             Plots.PICKED.remove(me);

@@ -81,7 +81,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = Math.max(96, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46 - 64)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
+        vx = left; vy = y; vw = w; vh = Math.max(80, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46 - 80)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));

@@ -165,6 +165,7 @@ public final class Buildings {
         }
         dirty(server);
         log(server, id, p.getGameProfile().getName() + " made this plot a " + pretty(kind));
+        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
         return "This plot (" + plot.size() + (plot.size() == 1 ? " chunk" : " chunks") + ") is now a " + pretty(kind) + ". Storage you place inside links itself.";
     }
 
@@ -220,6 +221,7 @@ public final class Buildings {
         b.putLongArray("chunks", new ArrayList<>(mine));
         dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
         dirty(server);
+        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
         log(server, id, p.getGameProfile().getName() + " added " + plot.size() + (plot.size() == 1 ? " chunk" : " chunks"));
         return name(b) + " now has " + mine.size() + " chunks.";
     }
