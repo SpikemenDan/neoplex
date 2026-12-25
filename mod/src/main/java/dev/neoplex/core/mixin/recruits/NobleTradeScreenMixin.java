@@ -24,7 +24,9 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Comparator;
 import java.util.List;
 
 /** Gives the noble's screen a wider panel with its offers drawn as trades; NobleLayout does the work. */
@@ -59,6 +61,12 @@ public abstract class NobleTradeScreenMixin extends RecruitsScreenBase {
         }
         NobleLayout.apply(guiLeft, guiTop, xSize, neoplex$offers, hireButton, groupSelectionDropDownMenu, inventory);
         removeWidget(descriptionBox); // one short line on the panel instead of the long text
+    }
+
+    /** Cheapest first. The mod lists offers in the order the noble learned them; ones that cost the same keep it. */
+    @Inject(method = "copyTrades", at = @At("RETURN"))
+    private void neoplex$byPrice(List<RecruitsHireTrade> original, CallbackInfoReturnable<List<RecruitsHireTrade>> ci) {
+        ci.getReturnValue().sort(Comparator.comparingInt(offer -> offer.cost));
     }
 
     /** Picks the first offer, so the right side isn't empty when the screen opens. */
