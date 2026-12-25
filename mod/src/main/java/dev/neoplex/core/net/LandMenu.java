@@ -150,22 +150,6 @@ final class LandMenu {
                 land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
         } else {
             Plots.PICKED.remove(me);
-            land.add(Row.section("Where You Stand"));
-            var here = claims.get(dim, cp);
-            UUID owner = here == null ? null : here.getPlayerId();
-            if (owner != null) {
-                String name = LandNames.name(server, here);
-                boolean mine = owner.equals(me);
-                land.add(Row.row("minecraft:filled_map", "Name", name, WHITE));
-                land.add(Row.row("minecraft:player_head", "Owner", mine ? "You" : xaero.pac.common.server.player.config.PlayerConfig.SERVER_CLAIM_UUID.equals(owner) ? "The Government" : LandNames.ownerName(server, owner), mine ? GREEN : WHITE));
-                if (mine) land.add(Row.input("Rename", name, "land name {}"));
-            } else {
-                land.add(Row.row("minecraft:filled_map", "Name", "Unclaimed · Rogue Lands", RED));
-                LandRules.Verdict v = LandRules.check(server, me, level, cp.x, cp.z);
-                if (v == LandRules.Verdict.OK || v == LandRules.Verdict.NEEDS_LAND_WARRANT)
-                    land.add(Row.row(COIN, "Next Chunk Costs", Economies.fmt(LandRules.price(server, me, level, cp.x, cp.z)), CORAL));
-                if (v == LandRules.Verdict.NEEDS_LAND_WARRANT) land.add(Row.note("Drifters need a land warrant from the government to buy land."));
-            }
         }
 
         land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and click a color square under the map to change your color."));

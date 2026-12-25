@@ -199,6 +199,42 @@ public final class NeoplexScreen extends Screen {
                         y += r.value().isEmpty() && acts.isEmpty() ? 0 : 24;
                         continue;
                     }
+                    if (tab == 0 && minecraft != null && minecraft.player != null) { // the player's own card: who you are, apart from the numbers below
+                        List<MenuPayload.Row> acts = new ArrayList<>();
+                        for (int k = rows.indexOf(r) + 1; k < rows.size() && rows.get(k).kind() == MenuPayload.ACTION; k++) acts.add(rows.get(k));
+                        int cx0 = left - 3, cx1 = left + w + 3, cy0 = y - 1, cy1 = y + 45; // inside the scroll clip, so the outline shows
+                        g.fill(cx0 - 1, cy0, cx1 + 1, cy1, INK);
+                        g.fill(cx0, cy0 - 1, cx1, cy1 + 1, INK);
+                        g.fill(cx0, cy0, cx1, cy1, WHITE);
+                        g.fill(cx0, cy1 - 3, cx1, cy1, LINE);                   // a little depth at the foot
+                        g.fill(cx0, cy0, cx0 + 4, cy1, CORAL);                  // coral spine
+                        g.fill(cx0, cy1 - 3, cx0 + 4, cy1, CORAL_DARK);
+                        int fx = left + 6, fy = y + 3;
+                        g.fill(fx - 1, fy - 1, fx + 33, fy + 33, INK);
+                        PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), fx, fy, 32);
+                        int nx = fx + 42;
+                        g.pose().pushPose();
+                        g.pose().translate(nx, y + 6, 0);
+                        g.pose().scale(1.6f, 1.6f, 1f);
+                        g.drawString(font, r.label(), 0, 0, INK, false);
+                        g.pose().popPose();
+                        if (!r.value().isEmpty()) { // status as a small badge under the name
+                            int bc = value(r.color());
+                            int bw = font.width(r.value()) + 10;
+                            g.fill(nx, y + 23, nx + bw, y + 35, INK);
+                            g.fill(nx + 1, y + 24, nx + bw - 1, y + 34, bc == INK ? GREY : bc);
+                            g.drawString(font, r.value(), nx + 5, y + 26, WHITE, false);
+                        }
+                        int ax = left + w;
+                        for (MenuPayload.Row a0 : acts) {
+                            int bw = font.width(a0.label()) + 20;
+                            ax -= bw;
+                            drawButton(g, a0.label(), a0.command(), ax - 4, y + 10, bw, 18, mx, my, areaTop, areaBottom);
+                            ax -= 6;
+                        }
+                        y += 60;
+                        continue;
+                    }
                     int hx = left;
                     { // the player's own header gets a card of its own, so it stands apart from the numbers below
                         List<MenuPayload.Row> acts0 = new ArrayList<>();
