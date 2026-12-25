@@ -352,8 +352,9 @@ def main(out, art_out):
         for file, drawing in page.files.items():
             drawing.save(art_out / file)
         # Open the page at its top, not in the middle: the book centers on this invisible picture.
+        # 3.5 below the top keeps the first title in view down to 270 GUI pixels (1080p at GUI scale 4).
         left, right = min(b[0] for b in page.boxes), max(b[0] + b[2] for b in page.boxes)
-        page.add("color:#00FFFFFF", (left + right) / 2, min(b[1] for b in page.boxes) + 7, 0.1, 0.1, 5)
+        page.add("color:#00FFFFFF", (left + right) / 2, min(b[1] for b in page.boxes) + 3.5, 0.1, 0.1, 5)
         data = {"autofocus_id": page.pictures[-1]["id"], "default_hide_dependency_lines": False, "default_quest_shape": "circle", "filename": name,
                 "group": group_ids[group], "icon": stack(icon), "id": cid, "images": page.pictures, "order_index": next(pages),
                 "quest_links": [], "quests": quests}

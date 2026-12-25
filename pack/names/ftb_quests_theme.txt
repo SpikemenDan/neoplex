@@ -14,3 +14,6 @@ dependency_line_uncompleted_color: #FFFFE9A8
 dependency_line_unavailable_color: #B4E8ECF8
 dependency_line_unselected_speed: 0.35
 dependency_line_thickness: 0.15
+quest_view_background: #F21C2233 + hollow_rectangle:#FFB03C14
+context_menu: #F21C2233 + hollow_rectangle:#FFB03C14
+quest_view_title: #FFFFFFFF
