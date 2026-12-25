@@ -63,6 +63,7 @@ final class LandMenu {
         StringBuilder cells = new StringBuilder(GRID * (GRID + 1) + 32);
         cells.append(ox).append(',').append(oz).append(';');
         Map<String, Character> landChar = new LinkedHashMap<>();
+        var myParty = Opac.api(server).getPartyManager().getPartyByMember(me);
         StringBuilder table = new StringBuilder();
         for (int z = 0; z < GRID; z++) {
             if (z > 0) cells.append('/');
@@ -76,8 +77,10 @@ final class LandMenu {
                     ch = (char) (0x100 + landChar.size());
                     landChar.put(key, ch);
                     boolean gov = PlayerConfig.SERVER_CLAIM_UUID.equals(o);
-                    char kind = o.equals(me) ? 'm' : gov ? 'g' : 'o';
-                    int rgb = gov ? dev.neoplex.core.land.MapColors.GOVERNMENT : dev.neoplex.core.land.MapColors.rgb(server, o);
+                    boolean mate = !o.equals(me) && !gov && myParty != null && myParty.getMemberInfo(o) != null;
+                    char kind = o.equals(me) ? 'm' : gov ? 'g' : mate ? 't' : 'o';
+                    int rgb = gov ? dev.neoplex.core.land.MapColors.GOVERNMENT : o.equals(me) ? dev.neoplex.core.land.MapColors.rgb(server, o)
+                            : mate ? dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()) : dev.neoplex.core.land.MapColors.shownRgb(server, o);
                     String who = o.equals(me) ? "You" : gov ? "The Government" : LandNames.owner(server, o);
                     table.append('\n').append(ch).append('\t').append(kind).append('\t').append(Integer.toHexString(rgb)).append('\t')
                             .append(clean(LandNames.name(server, c))).append('\t').append(clean(who)).append('\t').append(chunks(claims, o, dim, c.getSubConfigIndex()));
@@ -86,7 +89,11 @@ final class LandMenu {
             }
         }
         cells.append(table);
-        land.add(Row.map(cells.toString(), Integer.toHexString(dev.neoplex.core.land.MapColors.rgb(server, me))));
+        // legend: your colour | your party's colour (empty if none) | "Faction" or "Gang" | 1 if you may change the party's colour
+        String legend = Integer.toHexString(dev.neoplex.core.land.MapColors.rgb(server, me)) + "|"
+                + (myParty == null ? "" : Integer.toHexString(dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()))) + "|"
+                + dev.neoplex.core.land.MapColors.teamWord(server, me) + "|" + (dev.neoplex.core.land.MapColors.canEditTeam(p) ? "1" : "0");
+        land.add(Row.map(cells.toString(), legend));
         long bank = eco.bank(me);
 
         if (!picked.isEmpty()) {
@@ -161,13 +168,7 @@ final class LandMenu {
             }
         }
 
-        // Your colour on the map.
-        int mine = dev.neoplex.core.land.MapColors.index(server, me);
-        StringBuilder hex = new StringBuilder();
-        for (int v : dev.neoplex.core.land.MapColors.RGB) hex.append(hex.isEmpty() ? "" : ",").append(Integer.toHexString(v));
-        land.add(Row.section("Your Map Color"));
-        land.add(new Row(MenuPayload.SWATCH, "", String.join("|", dev.neoplex.core.land.MapColors.NAMES), hex.toString(), mine, "land color {}"));
-        land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around."));
+        land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and click a color square under the map to change your color."));
         return land;
     }
 

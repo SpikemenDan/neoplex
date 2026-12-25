@@ -146,22 +146,30 @@ public final class NeoplexScreen extends Screen {
             return;
         }
 
-        // The open tab's name sits on a coral banner centred on the frame; the tabs are a plain centred row below it.
-        banner(g, width / 2, top - 38, data.tabs().get(tab).title());
-        int total = 0;
-        for (var t0 : data.tabs()) total += font.width(t0.title());
-        total += 16 * (data.tabs().size() - 1);
-        int tx = (width - total) / 2;
-        for (int i = 0; i < data.tabs().size(); i++) {
+        // The open tab's name as a big title inside the page; the tabs are folder tabs standing on the frame's top edge, right side.
+        title(g, left, top - 13, data.tabs().get(tab).title());
+        int edge = top - 22 - 3; // outer edge of the coral frame
+        int tx = left + w + 6;
+        for (int i = data.tabs().size() - 1; i >= 0; i--) {
             String t = data.tabs().get(i).title();
-            int tw = font.width(t);
-            boolean hover = mx >= tx - 4 && mx <= tx + tw + 4 && my >= top - 8 && my <= top + 8;
-            g.drawString(font, t, tx, top - 4, i == tab || hover ? INK : GREY, false);
-            if (i == tab) g.fill(tx, top + 6, tx + tw, top + 8, CORAL);
-            else if (hover) g.fill(tx, top + 7, tx + tw, top + 8, LINE);
+            int tw = font.width(t) + 16, th = i == tab ? 19 : 16;
+            tx -= tw;
+            boolean on = i == tab;
+            boolean hover = !on && mx >= tx && mx <= tx + tw && my >= edge - th && my <= edge;
+            int y0 = edge - th;
+            g.fill(tx + 1, y0 - 1, tx + tw - 1, edge + (on ? 4 : 0), INK);   // outline with cut top corners
+            g.fill(tx, y0, tx + tw, edge + (on ? 4 : 0), INK);
+            if (on) {
+                g.fill(tx + 1, y0, tx + tw - 1, y0 + 3, CORAL);               // the open folder: coral lip, paper body joined to the page
+                g.fill(tx + 1, y0 + 3, tx + tw - 1, edge + 4, PAPER);
+            } else {
+                g.fill(tx + 1, y0, tx + tw - 1, edge, hover ? HOVER_FACE : 0xFFE9E1D4);
+                g.fill(tx + 1, edge - 1, tx + tw - 1, edge, 0xFFD6CCBC);
+            }
+            g.drawString(font, t, tx + 8, y0 + (on ? 7 : 5), on ? INK : hover ? INK : GREY, false);
             final int idx = i;
-            hits.add(new Hit(tx - 4, top - 8, tx + tw + 4, top + 8, () -> { if (tab != idx || !page.isEmpty()) { tab = idx; scroll = 0; page = data.tabs().get(idx).title().equals("Land") ? LandMap.page() : ""; request(tab, page); } }));
-            tx += tw + 16;
+            hits.add(new Hit(tx, y0, tx + tw, edge, () -> { if (tab != idx || !page.isEmpty()) { tab = idx; scroll = 0; page = data.tabs().get(idx).title().equals("Land") ? LandMap.page() : ""; request(tab, page); } }));
+            tx -= 2;
         }
 
         // Rows, scrolled inside the area below the tabs.
@@ -192,8 +200,22 @@ public final class NeoplexScreen extends Screen {
                         continue;
                     }
                     int hx = left;
+                    { // the player's own header gets a card of its own, so it stands apart from the numbers below
+                        List<MenuPayload.Row> acts0 = new ArrayList<>();
+                        for (int k = rows.indexOf(r) + 1; k < rows.size() && rows.get(k).kind() == MenuPayload.ACTION; k++) acts0.add(rows.get(k));
+                        int end0 = left + (tab == 0 ? 22 : 0) + Math.round(font.width(r.label()) * 1.6f) + (acts0.isEmpty() || r.value().isEmpty() ? 0 : 10 + font.width(r.value()));
+                        int need0 = 0;
+                        for (MenuPayload.Row a0 : acts0) need0 += font.width(a0.label()) + 26;
+                        boolean below0 = !acts0.isEmpty() && left + w - need0 < end0 + 8;
+                        int cb = y + (below0 ? 46 : 22);
+                        g.fill(left - 7, y - 6, left + w + 7, cb, INK);
+                        g.fill(left - 6, y - 5, left + w + 6, cb - 1, WHITE);
+                        g.fill(left - 6, y - 5, left - 3, cb - 1, CORAL);
+                        g.fill(left - 6, cb - 3, left + w + 6, cb - 1, LINE);
+                        y += 2; hx += 2;
+                    }
                     if (tab == 0 && minecraft != null && minecraft.player != null) {
-                        PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), left, y, 16);
+                        PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), hx, y, 16);
                         hx += 22;
                     }
                     g.pose().pushPose();
@@ -358,11 +380,11 @@ public final class NeoplexScreen extends Screen {
         var body = new ArrayList<>(font.split(Component.literal(asking[1]), bw - 24));
         int maxLines = Math.max(1, (height - 20 - 34 - 44) / 11); // always fits on screen
         while (body.size() > maxLines) body.remove(body.size() - 1);
-        int bh = 24 + body.size() * 11 + 14 + 18 + 12;
+        int bh = 34 + body.size() * 11 + 14 + 18 + 12;
         int x = (width - bw) / 2, y = (height - bh) / 2;
         panel(g, x, y, bw, bh);
-        banner(g, x + bw / 2, y - 16, font.plainSubstrByWidth(asking[0], (bw - 60) / 2));
-        int ty = y + 24;
+        title(g, x + 12, y + 9, asking[0]);
+        int ty = y + 34;
         for (var line : body) { g.drawString(font, line, x + 12, ty, GREY, false); ty += 11; }
         int by = y + bh - 30;
         int okW = font.width(asking[2]) + 24, noW = font.width("Cancel") + 24;
@@ -446,29 +468,17 @@ public final class NeoplexScreen extends Screen {
         g.fill(x + w, y, x + w + 1, y + h + 1, WHITE);
     }
 
-    /** The coral ribbon, centred on cx, outlined in ink like a pixel sprite, with notched tails behind it. */
-    void banner(GuiGraphics g, int cx, int y, String text) {
-        int tw2 = font.width(text) * 2;
-        int w = tw2 + 32, h = 26, x = cx - w / 2;
-        for (int i = -1; i <= h; i++) { // tails, notched on the outside, ink first then coral
-            int d = Math.abs(i - h / 2), notch = d < h / 2 - 1 ? 6 - d * 6 / (h / 2) : 0;
-            g.fill(x - 13 + notch, y + 5 + i, x + 4, y + 6 + i, INK);
-            g.fill(x + w - 4, y + 5 + i, x + w + 13 - notch, y + 6 + i, INK);
-        }
-        for (int i = 0; i < h; i++) {
-            int d = Math.abs(i - h / 2), notch = d < h / 2 - 1 ? 6 - d * 6 / (h / 2) : 0;
-            g.fill(x - 12 + notch, y + 5 + i, x + 4, y + 6 + i, CORAL_DARK);
-            g.fill(x + w - 4, y + 5 + i, x + w + 12 - notch, y + 6 + i, CORAL_DARK);
-        }
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, INK);
-        g.fill(x, y, x + w, y + h, CORAL);
-        g.fill(x, y + h - 2, x + w, y + h, 0xFFE87449);
+    static final ResourceLocation BUNGEE = ResourceLocation.fromNamespaceAndPath("neoplexcore", "bungee");
+
+    /** A screen title: big dark Bungee letters with a short coral underline. */
+    void title(GuiGraphics g, int x, int y, String text) {
+        Component c = Component.literal(text.toUpperCase(java.util.Locale.ROOT)).withStyle(st -> st.withFont(BUNGEE));
         g.pose().pushPose();
-        g.pose().translate(x + (w - tw2) / 2f, y + 6, 0);
-        g.pose().scale(2f, 2f, 1f);
-        g.drawString(font, text, 1, 1, CORAL_DARK, false);
-        g.drawString(font, text, 0, 0, WHITE, false);
+        g.pose().translate(x, y, 0);
+        g.pose().scale(1.6f, 1.6f, 1f);
+        g.drawString(font, c, 0, 0, INK, false);
         g.pose().popPose();
+        g.fill(x, y + 17, x + Math.round(font.width(c) * 1.6f), y + 19, CORAL);
     }
 
     /** Coral button for the main action: ink outline, light top edge, dark bottom edge. */
@@ -569,7 +579,11 @@ public final class NeoplexScreen extends Screen {
             input.setFocused(in);
             if (in) { input.mouseClicked(mx, my, button); return true; }
         }
-        if (asking == null && onLand() && LandMap.mousePressed(mx, my, button)) return true;
+        if (asking == null && onLand() && LandMap.mousePressed(mx, my, button)) {
+            String c = LandMap.takeCommand();
+            if (c != null) run(c);
+            return true;
+        }
         if (button == 0) {
             for (Hit h : hits) {
                 if (mx >= h.x0() && mx <= h.x1() && my >= h.y0() && my <= h.y1()) {

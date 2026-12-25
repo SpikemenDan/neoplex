@@ -33,6 +33,32 @@ final class LandMap {
     private record Btn(int x0, int y0, int x1, int y1, Runnable run) {}
     private static final List<Btn> BUTTONS = new ArrayList<>();
     private static char hoverLand;
+    /** Which colour picker is open under the legend: 0 none, 1 your land, 2 your party. */
+    private static int picker, myX, teamX;
+    private static String pending;
+    static final String[] COLOR_NAMES = {"Red", "Orange", "Yellow", "Lime", "Green", "Cyan", "Blue", "Purple", "Magenta", "Pink", "Brown", "Gray", "Light Gray", "Black"};
+    static final int[] COLORS = {0xB02E26, 0xF9801D, 0xFED83D, 0x80C71F, 0x5E7C16, 0x169C9C, 0x3C44AA, 0x8932B8, 0xC74EBD, 0xF38BAA, 0x835432, 0x474F52, 0x9D9D97, 0x1D1D21};
+
+    /** A command the map wants run (a colour picked), taken by the screen after a click. */
+    static String takeCommand() { String c = pending; pending = null; return c; }
+
+    private static int hex(String s, int dflt) {
+        try { return s.isEmpty() ? dflt : Integer.parseInt(s, 16); } catch (NumberFormatException e) { return dflt; }
+    }
+
+    /** One legend entry: a square in the colour and its name. Clickable squares get a coral edge on hover. */
+    private static int legendItem(GuiGraphics g, Font font, int x, int y, int rgb, String name, int mx, int my, Runnable click) {
+        boolean hov = click != null && mx >= x - 2 && mx < x + 12 + font.width(name) && my >= y - 2 && my < y + 10;
+        g.fill(x - 1, y - 1, x + 9, y + 9, hov ? NeoplexScreen.CORAL : NeoplexScreen.INK);
+        g.fill(x, y, x + 8, y + 8, rgb < 0 ? NeoplexScreen.PAPER : 0xFF000000 | rgb);
+        g.drawString(font, name, x + 13, y, click != null ? NeoplexScreen.INK : NeoplexScreen.GREY, false);
+        if (click != null) {
+            if (name.equals("Your Land")) myX = x; else teamX = x;
+            if (hov) { NeoplexScreen.tip = List.of("Click to Change the Color"); NeoplexScreen.tipColor = 0; }
+            if (y >= clipTop && y + 10 <= clipBottom) BUTTONS.add(new Btn(x - 2, y - 2, x + 12 + font.width(name), y + 10, click));
+        }
+        return x + 13 + font.width(name) + 14;
+    }
 
     /** One land on the map: kind (m yours, g government, o someone else's), colour, name, owner, chunks in this dimension. */
     private record Land(char kind, int rgb, String name, String owner, int chunks) {}
@@ -108,7 +134,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = Math.max(80, Math.min(VIEW_H, areaBottom - y - (compact(areaTop, areaBottom) ? 22 + 36 : 22 + 16 + 36))); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
+        vx = left; vy = y; vw = w; vh = Math.max(80, Math.min(VIEW_H, areaBottom - areaTop - (compact(areaTop, areaBottom) ? 28 : 24 + 44) - 46)); clipTop = areaTop; clipBottom = areaBottom; // room for the Buy button below; sized from the area, not the scrolled position, so it never grows while scrolling
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
@@ -131,8 +157,8 @@ final class LandMap {
                 int sx = (int) Math.round(cxs + (cx - viewX) * cell), sy = (int) Math.round(cys + (cz - viewZ) * cell);
                 int ex = (int) Math.round(cxs + (cx + 1 - viewX) * cell), ey = (int) Math.round(cys + (cz + 1 - viewZ) * cell);
                 Land l = LANDS.get(c);
-                int tint = l == null ? NeoplexScreen.claimColor(c) : l.rgb();
-                boolean lit = hoverLand == c; // the land under the mouse stands out
+                boolean lit = hoverLand == c; // the land under the mouse stands out, in its owner's colour
+                int tint = l == null ? NeoplexScreen.claimColor(c) : l.kind() == 'o' && !lit ? 0xFFFFFF : l.rgb(); // other players' land is white until hovered
                 g.fill(sx, sy, ex, ey, (tint & 0xFFFFFF) | (lit ? 0x99000000 : 0x60000000));
                 int edge = tint | 0xFF000000;
                 if (raw(cx, cz - 1) != c) g.fill(sx, sy, ex, sy + 1, edge);
@@ -210,17 +236,35 @@ final class LandMap {
         }
 
         if (compact(areaTop, areaBottom)) return vh + 6 + 22; // short windows: no legend, so Buy stays in view
-        // legend: your colour, the government's, unclaimed; everyone else's shows when you hover it
+        // legend: your colour and your party's (click to change), other players (white until hovered), government, unclaimed
         int ly = cy + 22, lx = vx;
-        int myRgb;
-        try { myRgb = Integer.parseInt(legend, 16); } catch (NumberFormatException e) { myRgb = 0xFF8559; }
-        String[] names = {"Your Land", "Government", "Rogue Lands (Unclaimed)"};
-        int[] cols = {myRgb, 0x5FA8E8, -1};
-        for (int k = 0; k < names.length; k++) {
-            g.fill(lx, ly, lx + 8, ly + 8, NeoplexScreen.INK);
-            g.fill(lx + 1, ly + 1, lx + 7, ly + 7, cols[k] < 0 ? NeoplexScreen.PAPER : 0xFF000000 | cols[k]);
-            g.drawString(font, names[k], lx + 12, ly, NeoplexScreen.GREY, false);
-            lx += 12 + font.width(names[k]) + 14;
+        String[] lg = (legend + "|||").split("\\|", -1);
+        int myRgb = hex(lg[0], 0xFF8559), teamRgb = hex(lg[1], -1);
+        boolean canTeam = lg[3].equals("1");
+        lx = legendItem(g, font, lx, ly, myRgb, "Your Land", mx, my, () -> picker = picker == 1 ? 0 : 1);
+        if (teamRgb >= 0) lx = legendItem(g, font, lx, ly, teamRgb, "Your " + (lg[2].isEmpty() ? "Faction" : lg[2]), mx, my, canTeam ? () -> picker = picker == 2 ? 0 : 2 : null);
+        lx = legendItem(g, font, lx, ly, 0xFFFFFF, "Other Players", mx, my, null);
+        lx = legendItem(g, font, lx, ly, 0x5FA8E8, "Government", mx, my, null);
+        legendItem(g, font, lx, ly, -1, "Rogue Lands", mx, my, null);
+        if (picker != 0) { // the dye colours, over whatever is below the legend
+            int px = (picker == 1 ? myX : teamX) - 3, py = ly + 12, pw = COLORS.length * 14 + 4;
+            if (px + pw > vx + vw) px = vx + vw - pw;
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 250);
+            g.fill(px - 1, py - 1, px + pw + 1, py + 19, NeoplexScreen.INK);
+            g.fill(px, py, px + pw, py + 18, NeoplexScreen.PAPER);
+            int cur = picker == 1 ? myRgb : teamRgb;
+            for (int k = 0; k < COLORS.length; k++) {
+                int sx = px + 3 + k * 14, sy = py + 3;
+                boolean hov = mx >= sx && mx < sx + 12 && my >= sy && my < sy + 12;
+                if (COLORS[k] == cur) g.fill(sx - 1, sy - 1, sx + 13, sy + 13, NeoplexScreen.CORAL);
+                g.fill(sx, sy, sx + 12, sy + 12, NeoplexScreen.INK);
+                g.fill(sx + 1, sy + 1, sx + 11, sy + 11, 0xFF000000 | COLORS[k]);
+                if (hov) { g.renderOutline(sx, sy, 12, 12, NeoplexScreen.WHITE); NeoplexScreen.tip = List.of(COLOR_NAMES[k]); NeoplexScreen.tipColor = 0xFF000000 | COLORS[k]; }
+                String cmd = (picker == 1 ? "land color " : "land teamcolor ") + COLOR_NAMES[k];
+                BUTTONS.add(0, new Btn(sx, sy, sx + 12, sy + 12, () -> { pending = cmd; picker = 0; }));
+            }
+            g.pose().popPose();
         }
         return vh + 6 + 22 + 16;
     }
@@ -274,6 +318,7 @@ final class LandMap {
     static boolean mousePressed(double mx, double my, int button) {
         if (button != 0) return false;
         for (Btn b : BUTTONS) if (mx >= b.x0() && mx < b.x1() && my >= b.y0() && my < b.y1()) { b.run().run(); return true; }
+        if (picker != 0) { picker = 0; return true; }
         if (!inView(mx, my)) return false;
         pressed = true; dragged = false;
         pressX = lastX = mx; pressY = lastY = my;

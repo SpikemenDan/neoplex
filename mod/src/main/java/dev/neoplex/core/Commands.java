@@ -106,6 +106,12 @@ public final class Commands {
                     c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
                     return 1;
                 })))
+                .then(literal("teamcolor").then(argument("color", StringArgumentType.greedyString())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(dev.neoplex.core.land.MapColors.NAMES).map(n -> n.replace(' ', '_')), sb))
+                        .executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.land.MapColors.setTeam(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "color")));
+                    return 1;
+                })))
                 .then(literal("color").then(argument("color", StringArgumentType.greedyString())
                         .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(dev.neoplex.core.land.MapColors.NAMES).map(n -> n.replace(' ', '_')), sb))
                         .executes(c -> {
