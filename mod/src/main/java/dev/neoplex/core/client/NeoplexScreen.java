@@ -52,6 +52,7 @@ public final class NeoplexScreen extends Screen {
     static void open() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         mc.setScreen(new NeoplexScreen());
+        LandMap.onOpen();
         request(lastTab, lastTab == 1 ? LandMap.page() : ""); // the Land tab keeps what was picked on its map
     }
 
@@ -153,7 +154,7 @@ public final class NeoplexScreen extends Screen {
 
         // Rows, scrolled inside the area below the tabs.
         boolean showReply = reply != null && net.minecraft.Util.getMillis() - replyAt < 10000;
-        int areaTop = top + 16, areaBottom = height - (showReply ? 56 : 30);
+        int areaTop = top + 16, areaBottom = height - 56; // room for a reply is always kept, so nothing moves when one arrives
         int y = areaTop - (int) scroll;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int contentStart = y;

@@ -266,7 +266,14 @@ final class LandMap {
                 if (remove) PICKED.remove(k);
                 else {
                     char code = code(at[0] + dx, at[1] + dz);
-                    if ((code == 'r' || code == 'm') && PICKED.size() < MAX_PICKED) PICKED.add(k);
+                    if (code != 'r' && code != 'm' && code != 'g') continue;
+                    // government chunks are picked on their own, to make or extend a building
+                    if (!PICKED.isEmpty()) {
+                        long first = PICKED.iterator().next();
+                        boolean firstGov = code(ChunkPos.getX(first), ChunkPos.getZ(first)) == 'g';
+                        if (firstGov != (code == 'g')) PICKED.clear();
+                    }
+                    if (PICKED.size() < MAX_PICKED) PICKED.add(k);
                 }
             }
         wantAt = net.minecraft.Util.getMillis() + 300;
@@ -317,6 +324,16 @@ final class LandMap {
     }
 
     static void clearPicked() { PICKED.clear(); }
+
+    /** When the menu opens far from where the map was left, start over around the player. */
+    static void onOpen() {
+        var pl = Minecraft.getInstance().player;
+        if (pl == null || Double.isNaN(viewX)) return;
+        if (Math.abs(pl.getX() / 16.0 - viewX) > 32 || Math.abs(pl.getZ() / 16.0 - viewZ) > 32) {
+            center();
+            PICKED.clear();
+        }
+    }
 
     private LandMap() {}
 }
