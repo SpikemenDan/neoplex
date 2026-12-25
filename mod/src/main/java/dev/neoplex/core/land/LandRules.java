@@ -75,7 +75,7 @@ public final class LandRules {
     }
 
     /** Decoys: a fixed, seed-based scatter of refused chunks so the real stronghold refusals blend in. */
-    static boolean isDecoy(ServerLevel level, int cx, int cz) {
+    public static boolean isDecoy(ServerLevel level, int cx, int cz) {
         int perMille = Config.DECOY_CHUNKS_PER_1000.get();
         if (perMille <= 0) return false;
         int g = Math.max(1, Config.DECOY_GROUP_SIZE.get()); // decoys come in square groups, like a stronghold's buffer
@@ -88,7 +88,7 @@ public final class LandRules {
         return Math.floorMod(h, 1000) < perMille;
     }
 
-    static boolean nearForbiddenStructure(ServerLevel level, int cx, int cz) {
+    public static boolean nearForbiddenStructure(ServerLevel level, int cx, int cz) {
         List<? extends String> ids = Config.NEVER_CLAIMABLE_STRUCTURES.get();
         if (ids.isEmpty()) return false;
         int r = Config.STRUCTURE_BUFFER_CHUNKS.get();
@@ -120,7 +120,7 @@ public final class LandRules {
     }
 
     /** True while the chunk still has a loot chest/barrel that nobody has opened (villages, temples, etc.). */
-    static boolean hasUnopenedLoot(ServerLevel level, int cx, int cz) {
+    public static boolean hasUnopenedLoot(ServerLevel level, int cx, int cz) {
         LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
         if (chunk == null) chunk = level.getChunk(cx, cz);
         for (BlockEntity be : chunk.getBlockEntities().values()) {

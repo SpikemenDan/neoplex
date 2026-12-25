@@ -57,6 +57,7 @@ public final class StatusDisplay {
     public static final class GameEvents {
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post e) {
+            TerrainMap.tick();
             while (MENU.consumeClick()) {
                 var mc = Minecraft.getInstance();
                 if (mc.screen != null || mc.player == null) continue;
@@ -95,9 +96,12 @@ public final class StatusDisplay {
     private static long bankTarget = Long.MIN_VALUE, bankShownFrom, bankDelta;
     private static long bankChangedAt;
     private static String bankSuffix = "";
-    // Zone flash when stepping into the Rogue Lands.
+    // Zone changes: the place row slides in and a note under it says what that means, then folds away.
+    private static String lastPlace;
     private static Boolean lastSafe;
-    private static long flashAt;
+    private static long placeAt = 0, roguedAt = 0; // 0, not MIN_VALUE: now - MIN_VALUE overflows
+    private static float safeMix = 1f; // 1 = green, 0 = red, eased between
+    static final long NOTE_MS = 4000;
 
     private static final ItemStack CLOCK = new ItemStack(Items.CLOCK);
     private static ItemStack coin;
@@ -156,52 +160,72 @@ public final class StatusDisplay {
         if (season.endsWith(" · ")) season = season.substring(0, season.length() - 3);
         String clock = overworld ? time(mc.level) : "";
 
-        if (s == null) { lastSafe = null; bankTarget = Long.MIN_VALUE; }
+        if (s == null) { lastSafe = null; lastPlace = null; bankTarget = Long.MIN_VALUE; }
         else {
-            if (Boolean.TRUE.equals(lastSafe) && !s.safe()) flashAt = now;
+            if (lastPlace != null && !s.place().equals(lastPlace)) placeAt = now;
+            if (Boolean.TRUE.equals(lastSafe) && !s.safe()) roguedAt = now;
+            lastPlace = s.place();
             lastSafe = s.safe();
+            float goal = s.safe() ? 1f : 0f;
+            safeMix += (goal - safeMix) * 0.12f;
+            if (Math.abs(goal - safeMix) < 0.01f) safeMix = goal;
         }
+        int zoneColor = s == null ? CORAL : lerp(RED, GREEN, safeMix);
 
+        int pad = 6, lh = 18, gap = 4;
+        boolean compact = mode == ClientConfig.Mode.COMPACT;
+        // The note under the place name: what this land is, for a few seconds after walking in
+        long sincePlace = now - placeAt;
+        float note = s == null || compact ? 0f : sincePlace < 250 ? sincePlace / 250f : sincePlace < NOTE_MS - 400 ? 1f : sincePlace < NOTE_MS ? (NOTE_MS - sincePlace) / 400f : 0f;
+        int graceLeft = s == null || s.safe() ? 0 : (int) Math.ceil((roguedAt + s.grace() * 1000L - now) / 1000.0);
+        Component noteText = s == null ? Component.empty() : s.safe()
+                ? Component.literal("Safe Zone").withColor(GREEN).append(Component.literal(s.owner().isEmpty() ? "" : " · " + s.owner()).withColor(GREY))
+                : Component.literal(graceLeft > 0 ? "Grace " + graceLeft + "s" : "Anything goes").withColor(graceLeft > 0 ? CORAL : GREY);
+
+        // Rows: place, bank, then season and time
         List<List<Seg>> rows = new ArrayList<>();
-        List<Seg> whenRow = new ArrayList<>();
-        if (overworld) {
-            ItemStack icon = seasonIcon(season);
-            if (!icon.isEmpty()) whenRow.add(Seg.item(icon));
-            if (!season.isEmpty()) whenRow.add(Seg.text(Component.literal(season).withColor(GREY)));
-            whenRow.add(Seg.item(CLOCK));
-            whenRow.add(Seg.text(Component.literal(clock).withColor(GREY)));
-        }
         List<Seg> bankRow = new ArrayList<>();
         if (s != null) {
             bankRow.add(Seg.item(coin()));
             bankRow.add(Seg.text(Component.literal(bankText(s.bank(), now)).withColor(WHITE)));
-            if (bankDelta != 0 && now - bankChangedAt < 3000)
-                bankRow.add(Seg.text(Component.literal((bankDelta > 0 ? "+" : "−") + String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta)))
-                        .withColor(bankDelta > 0 ? GREEN : RED)));
+            if (!s.debt().isEmpty()) bankRow.add(Seg.text(Component.literal("owes " + s.debt()).withColor(RED)));
         }
-        if (mode == ClientConfig.Mode.COMPACT) {
+        List<Seg> whenRow = new ArrayList<>();
+        if (overworld) {
+            ItemStack icon = seasonIcon(season);
+            if (!icon.isEmpty()) whenRow.add(Seg.item(icon));
+            String day = "Day " + (mc.level.getDayTime() / 24000L + 1);
+            whenRow.add(Seg.text(Component.literal(compact ? clock : (season.isEmpty() ? day : season)).withColor(GREY)));
+            if (!compact) {
+                whenRow.add(Seg.text(Component.literal("   "))); // breathing room before the time
+                whenRow.add(Seg.text(Component.literal(clock).withColor(WHITE))); // right-aligned below
+            }
+        }
+        if (compact) {
             List<Seg> row = new ArrayList<>();
             if (s != null) { row.add(Seg.shield(s.safe())); row.addAll(bankRow); }
-            if (!whenRow.isEmpty()) row.addAll(whenRow.subList(whenRow.size() - 2, whenRow.size()));
+            if (overworld) { row.add(Seg.item(CLOCK)); row.add(Seg.text(Component.literal(clock).withColor(GREY))); }
             if (!row.isEmpty()) rows.add(row);
         } else {
             if (s != null) {
-                rows.add(List.of(Seg.shield(s.safe()), Seg.text(Component.literal(s.safe() ? "Safe Zone" : "Rogue Lands").withColor(s.safe() ? GREEN : RED))));
+                rows.add(List.of(Seg.shield(s.safe()), Seg.text(Component.literal(s.place()).withColor(s.safe() ? WHITE : RED))));
                 rows.add(bankRow);
-                if (!s.debt().isEmpty()) rows.add(List.of(Seg.text(Component.literal("Debt " + s.debt()).withColor(RED))));
             }
             if (!whenRow.isEmpty()) rows.add(whenRow);
         }
         if (rows.isEmpty()) return;
 
-        int gap = 4, pad = 5, lh = 18, strip = 3;
         int w = 0;
         for (List<Seg> r : rows) {
             int rw = 0;
             for (Seg seg : r) rw += seg.width(font) + gap;
             w = Math.max(w, rw - gap);
         }
-        int boxW = w + pad * 2 + strip, boxH = rows.size() * lh + pad * 2 - 2;
+        if (note > 0) w = Math.max(w, 20 + font.width(noteText));
+        if (!compact && overworld) w = Math.max(w, 104);
+        boolean dayBar = !compact && overworld;
+        int noteH = Math.round(note * 11);
+        int boxW = w + pad * 2, boxH = rows.size() * lh + pad * 2 - 2 + noteH + (dayBar ? 2 : 0);
         int sw = g.guiWidth(), sh = g.guiHeight();
         int ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
         ClientConfig.Corner c = ClientConfig.CORNER.get();
@@ -209,28 +233,108 @@ public final class StatusDisplay {
         int y = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT) ? oy : sh - boxH - oy;
         if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc); // stay below the potion effect icons
 
-        int stripColor = s == null ? CORAL : s.safe() ? GREEN : RED;
-        long since = now - flashAt;
-        boolean flashing = s != null && !s.safe() && since < 1800;
-        g.fill(x, y, x + boxW, y + boxH, 0x73000000);
-        if (flashing && (since / 300) % 2 == 0) g.fill(x, y, x + boxW, y + boxH, 0x40FF3030);
-        g.fill(x, y, x + strip, y + boxH, 0xFF000000 | stripColor);
+        // Panel: dark glass with clipped corners and a zone-coloured top edge
+        g.fill(x + 1, y, x + boxW - 1, y + boxH, 0x80101418);
+        g.fill(x, y + 1, x + 1, y + boxH - 1, 0x80101418);
+        g.fill(x + boxW - 1, y + 1, x + boxW, y + boxH - 1, 0x80101418);
+        g.fill(x + 1, y, x + boxW - 1, y + 1, 0xFF000000 | zoneColor);
+        // A soft glow of the zone colour that fades in when you cross into a new land
+        float glow = s == null ? 0f : Math.max(0f, 1f - sincePlace / 1200f);
+        if (glow > 0) g.fillGradient(x + 1, y + 1, x + boxW - 1, y + 14, ((int) (glow * 0x60) << 24) | (zoneColor & 0xFFFFFF), 0x00000000);
 
         int ty = y + pad;
-        for (List<Seg> r : rows) {
-            int tx = x + strip + pad;
-            for (Seg seg : r) {
+        for (int ri = 0; ri < rows.size(); ri++) {
+            List<Seg> r = rows.get(ri);
+            boolean placeRow = !compact && s != null && ri == 0;
+            int tx = x + pad;
+            // The place name slides in from the right when it changes
+            float slide = placeRow && sincePlace < 300 ? 1f - ease(sincePlace / 300f) : 0f;
+            g.pose().pushPose();
+            if (slide > 0) g.pose().translate(slide * 24, 0, 0);
+            boolean whenRowFull = dayBar && ri == rows.size() - 1;
+            for (int si = 0; si < r.size(); si++) {
+                Seg seg = r.get(si);
+                if (whenRowFull && si == r.size() - 1) tx = x + boxW - pad - seg.width(font); // the time sits at the right edge
                 if (seg.item() != null) g.renderItem(seg.item(), tx, ty);
-                else if (seg.shield() != 0) drawShield(g, tx, ty, seg.shield() == 1);
-                else g.drawString(font, seg.text(), tx, ty + 4, WHITE, true);
+                else if (seg.shield() != 0) drawShield(g, tx, ty, seg.shield() == 1, placeRow ? pulse(now - placeAt) : 0f);
+                else g.drawString(font, seg.text(), tx, ty + 4, alpha(WHITE, 1f - slide), true);
                 tx += seg.width(font) + gap;
             }
+            g.pose().popPose();
+            // The bank change floats up and fades beside the balance
+            if (!compact && s != null && ri == 1 && bankDelta != 0 && now - bankChangedAt < 2500) {
+                float t = (now - bankChangedAt) / 2500f;
+                String d = (bankDelta > 0 ? "+" : "−") + String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta));
+                int col = bankDelta > 0 ? GREEN : RED;
+                g.drawString(font, d, x + boxW - pad - font.width(d), ty + 4 - Math.round(t * 6), alpha(col, 1f - t * t), true);
+            }
             ty += lh;
+            if (placeRow && noteH > 0) {
+                g.enableScissor(x, ty - 4, x + boxW, ty - 4 + noteH);
+                g.drawString(font, noteText, x + pad + 20, ty - 4 + (noteH - 11), alpha(WHITE, note), true);
+                g.disableScissor();
+                ty += noteH;
+            }
         }
+        // Grace: a coral bar along the bottom that drains while you can't be hurt yet
+        if (s != null && graceLeft > 0) {
+            float left = Math.max(0f, (roguedAt + s.grace() * 1000L - now) / (s.grace() * 1000f));
+            g.fill(x + 1, y + boxH - 2, x + 1 + Math.round((boxW - 2) * left), y + boxH - 1, 0xFF000000 | CORAL);
+        }
+        if (dayBar) drawDay(g, x + pad, y + pad + noteH + rows.size() * lh - 3, boxW - pad * 2, mc.level.getDayTime() % 24000L);
+    }
+
+    /** The day as a thin sky that changes colour, with the sun or moon riding along it. */
+    static void drawDay(GuiGraphics g, int x, int y, int bw, long ticks) {
+        // 0 ticks = 6 AM; the bar runs midnight to midnight
+        float dayPos = ((ticks + 6000) % 24000) / 24000f;
+        for (int i = 0; i < bw; i++) g.fill(x + i, y, x + i + 1, y + 2, 0xFF000000 | sky(i / (float) bw));
+        int mx = x + Math.round(dayPos * (bw - 1));
+        boolean sun = dayPos > 0.25f && dayPos < 0.77f;
+        g.fill(mx - 1, y - 1, mx + 2, y + 3, sun ? 0xFFFFD45E : 0xFFE6ECFF);
+    }
+
+    /** Sky colour across a day, midnight to midnight. */
+    static int sky(float t) {
+        int night = 0x1B2340, dawn = 0xFF8559, day = 0x7EC8F2;
+        if (t < 0.20f) return night;
+        if (t < 0.27f) return lerp(night, dawn, (t - 0.20f) / 0.07f);
+        if (t < 0.33f) return lerp(dawn, day, (t - 0.27f) / 0.06f);
+        if (t < 0.71f) return day;
+        if (t < 0.76f) return lerp(day, dawn, (t - 0.71f) / 0.05f);
+        if (t < 0.82f) return lerp(dawn, night, (t - 0.76f) / 0.06f);
+        return night;
+    }
+
+    static int lerp(int a, int b, float t) {
+        t = Math.max(0f, Math.min(1f, t));
+        int r = (int) (((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t);
+        int gg = (int) (((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t);
+        int bb = (int) ((a & 255) + ((b & 255) - (a & 255)) * t);
+        return (r << 16) | (gg << 8) | bb;
+    }
+
+    static int alpha(int rgb, float a) {
+        int al = Math.max(8, Math.min(255, Math.round(a * 255)));
+        return (al << 24) | (rgb & 0xFFFFFF);
+    }
+
+    static float ease(float t) { t = Math.max(0f, Math.min(1f, t)); return 1 - (1 - t) * (1 - t) * (1 - t); }
+
+    /** A single soft beat of the shield when you walk into a new land. */
+    static float pulse(long since) {
+        if (since < 0 || since > 600) return 0f;
+        return (float) Math.sin(Math.PI * since / 600.0);
     }
 
     /** A small pixel shield, green for Safe Zones and red for the Rogue Lands. */
-    static void drawShield(GuiGraphics g, int x, int y, boolean safe) {
+    static void drawShield(GuiGraphics g, int x, int y, boolean safe) { drawShield(g, x, y, safe, 0f); }
+
+    static void drawShield(GuiGraphics g, int x, int y, boolean safe, float pulse) {
+        if (pulse > 0) {
+            int halo = ((int) (pulse * 0x70) << 24) | ((safe ? GREEN : RED) & 0xFFFFFF);
+            g.fill(x - 2, y - 1, x + 18, y + 17, halo);
+        }
         int dark = safe ? 0xFF1F5A33 : 0xFF5A1A1C, main = safe ? 0xFF5FC27E : 0xFFE5484D;
         int[][] rows = {{0, 16}, {0, 16}, {0, 16}, {0, 16}, {0, 16}, {0, 16}, {0, 16}, {0, 16}, {0, 16}, {0, 16}, {2, 14}, {2, 14}, {4, 12}, {4, 12}, {6, 10}, {6, 10}};
         for (int i = 0; i < 16; i++) g.fill(x + rows[i][0], y + i, x + rows[i][1], y + i + 1, dark);

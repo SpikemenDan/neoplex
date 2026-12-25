@@ -31,10 +31,10 @@ public final class NeoplexCore {
         CuriosCompat.register();
         dev.neoplex.core.quest.QuestMoney.init();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onWandererTrades);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, FoodTrades::onInteract);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
     }
 
@@ -73,4 +73,40 @@ public final class NeoplexCore {
         dev.neoplex.core.gov.Role.resetForNewWorld();
         Perf.reset();
     }
+
+    /** One-time changes to a world's existing settings, each run once and remembered in the world's data. */
+    static void migrate(net.minecraft.server.MinecraftServer server) {
+        var d = dev.neoplex.core.data.PPData.get(server);
+        boolean changed = false;
+        // Emeralds leave the government market (villagers and loot hand them out freely)
+        if (!d.extra.getBoolean("emeraldsOut")) {
+            d.extra.putBoolean("emeraldsOut", true);
+            changed = true;
+            var list = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            if (list.remove("minecraft:emerald")) Config.RAW_GOODS.set(list);
+        }
+        // The pack's strongholds come from YUNG's Better Strongholds
+        if (!d.extra.getBoolean("betterStrongholds")) {
+            d.extra.putBoolean("betterStrongholds", true);
+            changed = true;
+            var list = new java.util.ArrayList<String>(Config.NEVER_CLAIMABLE_STRUCTURES.get());
+            if (!list.contains("betterstrongholds:stronghold")) { list.add("betterstrongholds:stronghold"); Config.NEVER_CLAIMABLE_STRUCTURES.set(list); }
+        }
+        // Land per chunk got cheaper: move settings still at the old defaults, leave ones an admin changed
+        if (!d.extra.getBoolean("landPerChunk32")) {
+            d.extra.putBoolean("landPerChunk32", true);
+            changed = true;
+            if (Config.LAND_BASE_PRICE.get() == 128L) Config.LAND_BASE_PRICE.set(32L);
+            if (Math.abs(Config.LAND_PERCENT_PER_OWNED.get() - 5.0) < 1e-9) Config.LAND_PERCENT_PER_OWNED.set(3.56);
+            if (Config.WARRANT_PRICE_PER_CHUNK.get() == 1024L) Config.WARRANT_PRICE_PER_CHUNK.set(256L);
+            if (Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.get() == 256L) Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.set(64L);
+            if (Config.PLUNDERER_LAND_FEE_PER_CHUNK.get() == 32L) Config.PLUNDERER_LAND_FEE_PER_CHUNK.set(8L);
+        }
+        if (changed) {
+            d.setDirty();
+            Config.SPEC.save();
+            LOGGER.info("Updated this world's Neoplex settings to the current defaults where they were unchanged");
+        }
+    }
+
 }

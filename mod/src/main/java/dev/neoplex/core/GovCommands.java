@@ -98,7 +98,8 @@ public final class GovCommands {
                 }))
                 .then(MarketCommands.warehouseNode().requires(perm(Role.Perm.WAREHOUSE)))
                 .then(MarketCommands.counterNode().requires(perm(Role.Perm.WAREHOUSE)))
-                .then(MarketCommands.bankNode().requires(perm(Role.Perm.BANK))));
+                .then(MarketCommands.bankNode().requires(perm(Role.Perm.BANK)))
+                .then(buildingNode()));
 
         // Settings change only with an economy warrant from a justice (user 2026-12-23); votes happen outside the game.
         d.register(literal("handle").executes(c -> list(c, true))
@@ -149,6 +150,43 @@ public final class GovCommands {
                     int n = PriceIndex.applyRecruits(c.getSource().getServer());
                     return say(c, PriceIndex.describe(c.getSource().getServer()) + " Recruits costs set: " + n + ".");
                 })));
+    }
+
+    /** /gov building: government buildings, mostly used from the Neoplex menu. Each action checks its own power. */
+    static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> buildingNode() {
+        return literal("building")
+                .then(literal("new").then(argument("kind", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.KINDS, b))
+                        .executes(c -> say(c, dev.neoplex.core.building.Buildings.create(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "kind"))))))
+                .then(argument("id", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.ids(c.getSource().getServer()), b))
+                        .then(literal("name").then(argument("name", StringArgumentType.greedyString())
+                                .executes(c -> say(c, dev.neoplex.core.building.Buildings.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "name"))))))
+                        .then(literal("link").executes(c -> {
+                            var p = c.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(c, "id");
+                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can link storage.");
+                            var hit = p.pick(6, 0, false);
+                            if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return say(c, "Look at a chest, barrel or vault inside the plot.");
+                            return say(c, dev.neoplex.core.building.Buildings.link(p.getServer(), p.getGameProfile().getName(), p.getUUID(), id, p.serverLevel(), bh.getBlockPos()));
+                        }))
+                        .then(literal("book").executes(c -> {
+                            var p = c.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(c, "id");
+                            var b = dev.neoplex.core.building.Buildings.get(p.getServer(), id);
+                            if (b == null) return say(c, "No such building.");
+                            String kind = dev.neoplex.core.building.Buildings.kind(b);
+                            if (!kind.equals("market") && !kind.equals("farm") && !kind.equals("bank")) return say(c, "Only markets and banks have a book.");
+                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can make its book.");
+                            String err = dev.neoplex.core.market.CounterBook.certify(p, id, kind);
+                            if (err != null) return say(c, err);
+                            dev.neoplex.core.building.Buildings.log(p.getServer(), id, p.getGameProfile().getName() + " made the counter book");
+                            return say(c, "Here's " + dev.neoplex.core.building.Buildings.name(b) + "'s book. Put it on a lectern inside the plot.");
+                        }))
+                        .then(literal("manager").then(argument("player", StringArgumentType.word())
+                                .executes(c -> say(c, dev.neoplex.core.building.Buildings.setManager(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "player"))))))
+                        .then(literal("extend").executes(c -> say(c, dev.neoplex.core.building.Buildings.extend(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id")))))
+                        .then(literal("remove").executes(c -> say(c, dev.neoplex.core.building.Buildings.remove(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"))))));
     }
 
     private static int say(CommandContext<CommandSourceStack> c, String msg) {

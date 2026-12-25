@@ -4,9 +4,6 @@ import dev.neoplex.core.Config;
 import dev.neoplex.core.opac.Opac;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import xaero.pac.common.claims.player.api.IPlayerChunkClaimAPI;
@@ -19,7 +16,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Names of lands and a title when a player walks into a different one. A "land" is one owner's claims that share a
+ * Names of lands and one quiet line when a player walks into a different one. A "land" is one owner's claims that share a
  * name (an Open Parties and Claims sub-config). Wilderness is always just "Rogue Lands", so strongholds, buffers and
  * decoy chunks look exactly like any other wild chunk.
  */
@@ -33,17 +30,17 @@ public final class LandNames {
         String key = claim == null ? "wild" : claim.getPlayerId() + "#" + claim.getSubConfigIndex();
         String was = LAST.put(p.getUUID(), key);
         if (key.equals(was)) return;
-        Component title, subtitle;
+        if (dev.neoplex.core.net.Network.hasDisplay(p)) return; // their corner display shows the change itself
+        // Players without Core: one quiet line above the hotbar, no title over the screen
+        Component line;
         if (claim == null) {
-            title = Component.literal("Rogue Lands").withStyle(ChatFormatting.RED);
-            subtitle = Component.literal("Unclaimed").withStyle(ChatFormatting.GRAY).append(Component.literal(" · ").withStyle(dev.neoplex.core.Theme.ACCENT)).append(Component.literal("anything goes").withStyle(ChatFormatting.GRAY));
+            line = Component.literal("Rogue Lands").withStyle(ChatFormatting.RED)
+                    .append(Component.literal("  ·  " + Config.GRACE_SECONDS.get() + "s grace").withStyle(ChatFormatting.GRAY));
         } else {
-            title = Component.literal(name(p.getServer(), claim)).withStyle(ChatFormatting.WHITE);
-            subtitle = Component.literal("Safe zone").withStyle(ChatFormatting.GREEN).append(Component.literal(" · ").withStyle(dev.neoplex.core.Theme.ACCENT)).append(Component.literal(owner(p.getServer(), claim.getPlayerId())).withStyle(ChatFormatting.GRAY));
+            line = Component.literal(name(p.getServer(), claim)).withStyle(ChatFormatting.WHITE)
+                    .append(Component.literal("  ·  Safe Zone").withStyle(ChatFormatting.GREEN));
         }
-        p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 10));
-        p.connection.send(new ClientboundSetTitleTextPacket(title));
-        p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
+        p.displayClientMessage(line, true);
     }
 
     public static void forget(UUID id) {
@@ -73,7 +70,7 @@ public final class LandNames {
     }
 
     /** "Name" or "Name of Party" (a party with allies is shown as a nation). */
-    static String owner(MinecraftServer server, UUID id) {
+    public static String owner(MinecraftServer server, UUID id) {
         if (isServerClaim(server, id)) return "the government";
         String who = ownerName(server, id);
         var party = Opac.api(server).getPartyManager().getPartyByMember(id);

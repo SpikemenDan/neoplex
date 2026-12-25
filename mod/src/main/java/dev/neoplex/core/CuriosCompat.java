@@ -48,5 +48,22 @@ public final class CuriosCompat {
         }
     }
 
+    /** Everything worn in Curios slots, for the death cost. Empty without Curios. */
+    public static java.util.List<net.minecraft.world.item.ItemStack> worn(ServerPlayer p) {
+        java.util.List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
+        if (!ModList.get().isLoaded("curios")) return out;
+        try {
+            Class<?> api = Class.forName("top.theillusivec4.curios.api.CuriosApi");
+            Object opt = api.getMethod("getCuriosInventory", net.minecraft.world.entity.LivingEntity.class).invoke(null, p);
+            if (!(opt instanceof java.util.Optional<?> o) || o.isEmpty()) return out;
+            Object h = o.get().getClass().getMethod("getEquippedCurios").invoke(o.get());
+            if (h instanceof net.neoforged.neoforge.items.IItemHandler items)
+                for (int i = 0; i < items.getSlots(); i++) if (!items.getStackInSlot(i).isEmpty()) out.add(items.getStackInSlot(i));
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            LOG.debug("Neoplex Core: couldn't read Curios slots for {}", p.getGameProfile().getName(), ex);
+        }
+        return out;
+    }
+
     private CuriosCompat() {}
 }

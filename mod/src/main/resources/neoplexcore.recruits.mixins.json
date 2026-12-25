@@ -1,0 +1,29 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.neoplex.core.mixin.recruits",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NobleHireMixin",
+    "VillagerNobleMixin"
+  ],
+  "client": [
+    "CategoryButtonMixin",
+    "ChoiceButtonMixin",
+    "CommandScreenMixin",
+    "FactionEditScreenMixin",
+    "GroupButtonMixin",
+    "GroupListMixin",
+    "GuiGraphicsMixin",
+    "NobleTradeEntryMixin",
+    "NobleTradeListMixin",
+    "NobleTradeScreenMixin",
+    "RecruitHireScreenMixin",
+    "RecruitInventoryScreenMixin",
+    "SelectionListMixin",
+    "SlotAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

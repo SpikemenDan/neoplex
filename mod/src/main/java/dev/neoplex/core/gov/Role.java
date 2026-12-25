@@ -49,7 +49,7 @@ public final class Role {
     public static final Role MINISTER = builtIn("MINISTER", "Infrastructure Minister", 1, "Runs the warehouse, counters, trains and roads; hires employees",
             Perm.LAND_WARRANTS, Perm.WAREHOUSE, Perm.BANK);
     public static final Role SHERIFF = builtIn("SHERIFF", "Sheriff", 1, "Starts bounties and carries out court warrants", Perm.ENFORCE);
-    public static final Role JUSTICE = builtIn("JUSTICE", "Supreme Court justice", 3, "Hears cases, sets fines, issues warrants and can reverse an override", Perm.COURT);
+    public static final Role JUSTICE = builtIn("JUSTICE", "Supreme Court Justice", 3, "Hears cases, sets fines, issues warrants and can reverse an override", Perm.COURT);
 
     private static final Map<String, Role> BUILT_IN = new LinkedHashMap<>();
     private static final Map<String, Role> CUSTOM = new LinkedHashMap<>();

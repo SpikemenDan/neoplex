@@ -1,0 +1,150 @@
+package dev.neoplex.core.client.recruits;
+
+import com.talhanation.recruits.client.gui.RecruitInventoryScreen;
+import com.talhanation.recruits.entities.AbstractRecruitEntity;
+import dev.neoplex.core.mixin.recruits.SlotAccessor;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.inventory.Slot;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+/**
+ * One recruit's screen as a single panel: behavior and mounts on the left, the recruit and both inventories in the
+ * middle, orders and settings on the right. Positions are relative to the middle part, which keeps the mod's size.
+ */
+public final class RecruitLayout {
+    private static final int MIDDLE = 176, HEIGHT = 222, PAD = 12, STAT = 72, ROW = 19, BUTTON_HEIGHT = 17, FIRST = 18, SECOND = 130;
+    private static final List<String> BEHAVIORS = List.of("neutral", "aggressive", "raid", "passive"); // by state number
+    private static final List<String> ORDERS = List.of("wander", "follow", "holdPos", "backToPos", "holdMyPos");
+
+    private static final Map<String, AbstractWidget> buttons = new HashMap<>();
+
+    private RecruitLayout() {}
+
+    private static int side(int screenWidth) {
+        return Mth.clamp((screenWidth - MIDDLE) / 2 - 2 * PAD - 2, 60, 108);
+    }
+
+    /** How far the panel reaches above the mod's own. */
+    private static int rise(RecruitInventoryScreen s) { return PanelStyle.roomy(s.height) ? 34 : 4; }
+
+    public static Rect2i panel(RecruitInventoryScreen s) {
+        int side = side(s.width) + 2 * PAD;
+        return new Rect2i(s.getGuiLeft() - side, s.getGuiTop() - rise(s), MIDDLE + 2 * side, HEIGHT + rise(s));
+    }
+
+    /** Runs after the mod has made its buttons. */
+    public static void apply(RecruitInventoryScreen s) {
+        buttons.clear();
+        for (GuiEventListener child : s.children()) {
+            if (!(child instanceof AbstractWidget w)) continue;
+            String key = RecruitsLook.key(w.getMessage());
+            buttons.put(key.startsWith("gui.recruits.") ? key.substring(key.lastIndexOf('.') + 1) : key, w);
+        }
+        AbstractWidget more = buttons.remove("..."), listen = buttons.remove("<"), listenToo = buttons.remove(">");
+        buttons.values().forEach(w -> w.setMessage(RecruitsLook.label(w.getMessage())));
+        if (more != null) {
+            more.setMessage(Component.literal("More"));
+            buttons.put("more", more);
+        }
+        if (listen != null) buttons.put("listen", listen);
+        if (listenToo != null) listenToo.visible = false; // both arrows do the same, so one button is enough
+
+        int w = side(s.width), left = s.getGuiLeft() - PAD - w, right = s.getGuiLeft() + MIDDLE + PAD, top = s.getGuiTop();
+        column(left, top + FIRST, w, "passive", "neutral", "aggressive", "raid", "clearTargets");
+        column(left, top + SECOND, w, "mount", "backToMount", "dismount");
+        column(right, top + FIRST, w, "follow", "wander", "holdPos", "holdMyPos", "backToPos");
+        column(right, top + SECOND, w, "listen", "promote", "special", "clearUpkeep", "more");
+
+        // The recruit's own slots: 0-3 armor (stays), 4 off hand, 5 main hand, 6-14 its pack.
+        AbstractRecruitEntity recruit = s.getMenu().getRecruit();
+        for (Slot slot : s.getMenu().slots) {
+            if (slot.container != recruit.getInventory()) continue;
+            int i = slot.getContainerSlot();
+            if (i == 5) move(slot, 89, 18);
+            else if (i == 4) move(slot, 89, 36);
+            else if (i >= 6 && i < 15) move(slot, 116 + (i - 6) % 3 * 18, 18 + (i - 6) / 3 * 18);
+        }
+    }
+
+    private static void column(int x, int y, int width, String... names) {
+        List<AbstractWidget> there = Stream.of(names).map(buttons::get).filter(w -> w != null && w.visible).toList();
+        int step = names[0].equals("listen") && there.size() > 4 ? 17 : ROW; // five don't fit there at full height
+        for (AbstractWidget w : there) {
+            w.setX(x);
+            w.setY(y);
+            w.setWidth(width);
+            w.setHeight(step - ROW + BUTTON_HEIGHT);
+            y += step;
+        }
+    }
+
+    private static void move(Slot slot, int x, int y) {
+        ((SlotAccessor) slot).neoplex$setX(x);
+        ((SlotAccessor) slot).neoplex$setY(y);
+    }
+
+    /** The panel, everything on it that isn't a button or an item, and the marks on the current orders. */
+    public static void draw(GuiGraphics g, RecruitInventoryScreen s, AbstractWidget group, int mouseX, int mouseY) {
+        Font font = Minecraft.getInstance().font;
+        AbstractRecruitEntity recruit = s.getMenu().getRecruit();
+        int x = s.getGuiLeft(), y = s.getGuiTop();
+        Rect2i panel = panel(s);
+        PanelStyle.panel(g, panel.getX(), panel.getY(), panel.getWidth(), panel.getHeight());
+
+        int left = panel.getX() + PAD, right = x + MIDDLE + PAD, follow = recruit.getFollowState();
+        heading(g, font, "Behavior", left, y + 5);
+        heading(g, font, "Mount", left, y + SECOND - 12);
+        heading(g, font, follow == 5 ? "Orders: Protecting" : follow == 6 ? "Orders: Working" : "Orders", right, y + 5);
+        heading(g, font, recruit.getType().getDescription().getString(), right, y + SECOND - 12);
+        pick(BEHAVIORS, recruit.getState());
+        pick(ORDERS, follow);
+        AbstractWidget listen = buttons.get("listen");
+        if (listen != null) {
+            listen.setMessage(Component.literal(recruit.getListen() ? "Listening: On" : "Listening: Off"));
+            if (recruit.getListen()) RecruitsLook.picked.add(listen);
+        }
+
+        boolean big = PanelStyle.roomy(s.height);
+        String name = recruit.getDisplayName().getString();
+        if (big) PanelStyle.title(g, font, name, panel.getX() + PAD, panel.getY() + 13, 240, 1);
+        else PanelStyle.title(g, font, name, x + 8, y + 3, 160, 0.6F);
+        RecruitsLook.portrait(g, x + 26, y + 18, x + 81, y + 88, 30, mouseX, mouseY, recruit);
+        for (Slot slot : s.getMenu().slots)
+            PanelStyle.slot(g, x + slot.x, y + slot.y);
+
+        if (group != null) { // the mod makes it a moment later, and forgets it when the window changes size
+            group.setX(x + 89);
+            group.setY(y + 76);
+            group.setWidth(80);
+            if (group.visible) g.renderOutline(x + 88, y + 75, 82, 14, PanelStyle.INK);
+        }
+
+        int one = x + 8, two = x + 96;
+        PanelStyle.stat(g, font, "Health", Mth.ceil(recruit.getHealth()) + "/" + Mth.ceil(recruit.getMaxHealth()), one, y + 95, STAT);
+        PanelStyle.stat(g, font, "Hunger", Mth.ceil(recruit.getHunger()) + "%", one, y + 109, STAT);
+        PanelStyle.stat(g, font, "Morale", Mth.ceil(recruit.getMorale()) + "%", one, y + 123, STAT);
+        PanelStyle.stat(g, font, "Level", recruit.getXpLevel() + "", two, y + 95, STAT);
+        PanelStyle.stat(g, font, "XP", recruit.getXp() + "", two, y + 109, STAT);
+        PanelStyle.stat(g, font, "Kills", recruit.getKills() + "", two, y + 123, STAT);
+    }
+
+    private static void heading(GuiGraphics g, Font font, String text, int x, int y) {
+        g.drawString(font, text, x, y, PanelStyle.MUTED, false);
+    }
+
+    private static void pick(List<String> names, int state) {
+        AbstractWidget w = state >= 0 && state < names.size() ? buttons.get(names.get(state)) : null;
+        if (w != null) RecruitsLook.picked.add(w);
+    }
+}

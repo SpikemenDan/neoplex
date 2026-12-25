@@ -62,11 +62,23 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   // Land (Plunderers need a land warrant, tested further down; Alice buys as Protected here)
   cmd('ppadmin setstatus Alice protected'); await sleep(300);
   m = await run(A, '/land price', /costs|not for sale/);
-  check('/land price quotes base price', m && /128/.test(m), m);
+  check('/land price quotes base price', m && /\b32\b/.test(m), m);
   m = await run(A, '/oclaims claim', /Bought chunk|can't afford|not for sale/, 6000);
-  check('claim charges the price', m && /Bought chunk .* 128/.test(m), m);
+  check('claim charges the price', m && /Bought chunk .* 32/.test(m), m);
   m = await run(A, '/pp', /Bank:/);
-  check('bank reduced after claim', m && /Bank: 872/.test(m), m);
+  check('bank reduced after claim', m && /Bank: 968/.test(m), m);
+  {
+    const cx = Math.floor(A.entity.position.x / 16), cz = Math.floor(A.entity.position.z / 16);
+    m = await run(A, `/land buy ${cx + 5},${cz}`, /Bought|touch|afford|belong/);
+    check('chunks bought from the map must touch your land', m && /touch/.test(m), m);
+    m = await run(A, `/land buy ${cx + 20},${cz}`, /Bought|touch|within|afford|belong|can't/);
+    check('far chunks are refused before anything else is checked', m && /within 6 chunks/.test(m), m);
+    m = await run(A, `/land buy ${cx + 1},${cz} ${cx + 2},${cz}`, /Bought|touch|afford|belong/);
+    check('several touching chunks are bought together, each a little dearer', m && /Bought 2 chunks for 67/.test(m), m);
+    m = await run(A, `/land sell ${cx + 2},${cz}`, /Gave up|own/);
+    check('giving up a chunk refunds half', m && /Gave up 1 chunk.*Refund: 17/.test(m), m);
+    m = await run(A, `/land sell ${cx + 1},${cz}`, /Gave up|own/);
+  }
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);
   cmd('ppadmin setstatus Alice plunderer'); await sleep(300);
@@ -138,6 +150,16 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('Protected keeps items on death', dia === 5, `diamonds=${dia}`);
   const drops = Object.values(B.entities).filter(e => e.name === 'item').length;
   check('Protected drops nothing', drops === 0, `item entities nearby=${drops}`);
+  { // what's inside a carried container counts too
+    const feeOf = t => +(((t || '').match(/Recovery fee: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, ''));
+    const loose = feeOf(m);
+    cmd('clear Bob'); cmd('give Bob minecraft:shulker_box[container=[{slot:0,item:{id:"minecraft:diamond",count:5}}]] 1'); await sleep(800);
+    B.chatLog.length = 0; cmd('kill Bob');
+    const mb = await said(B, /Recovery fee/);
+    check('items inside a carried shulker box count toward the death cost', loose > 0 && feeOf(mb) >= loose, `loose=${loose} boxed=${feeOf(mb)} ${mb}`);
+    await sleep(1000); B.respawn(); await sleep(2000); cmd('clear Bob');
+    if (feeOf(mb) > 0) cmd(`ppadmin pay Bob ${feeOf(mb)}`); // leave the bank as the later checks expect
+  }
 
   // Debt
   cmd('ppadmin debt Bob 0');
@@ -148,7 +170,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
 
   // Bank: a certified bank book on a lectern (no /bank command; ledger backend here, so no coin buttons)
   const V = require('vec3');
-  cmd('ppadmin debt Bob 100'); await sleep(500);
+  cmd('ppadmin config set autoRepayFromBank false'); cmd('ppadmin debt Bob 100'); await sleep(500); // the once-a-minute repayment would pay it before the lectern opens
   const bankBefore = +(((await run(B, '/pp', /Bank:/)) || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
   m = await run(B, '/bank', /Unknown|incorrect|Bank/i);
   check('/bank command is gone', m && /Unknown|incorrect/i.test(m), m);
@@ -162,6 +184,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   if (win) {
     const label = i => { const it = win.slots[i]; return it ? JSON.stringify(it.customName || it.nbt || it.components || it.name) : ''; };
     check('menu shows debt', /Debt: 100/.test(label(3)), label(3));
+    cmd('ppadmin config set autoRepayFromBank true');
     check('menu says cards spend only what is in the bank (no credit)', /spend what/.test(label(5)), label(5));
     check('menu shows the payment order', /Pay with: bank first/.test(label(19)), label(19));
     B.chatLog.length = 0;
@@ -540,7 +563,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('/handle shows unused economy warrants', !!m, m);
 
   m = await run(A, '/oclaims unclaim', /Refund|returned/, 6000);
-  check('unclaim refunds 50%', m && /Refund: 64/.test(m), m);
+  check('unclaim refunds 50%', m && /Refund: 16/.test(m), m);
 
   { const n1 = log.length; cmd('scoreboard players get Alice networth'); await sleep(800);
     check('net worth scoreboard for Create display boards', log.slice(n1).some(l => /Alice has \d+ \[Net worth\]/.test(l)), log.slice(n1).join(' | ')); }
@@ -642,10 +665,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(B, '/oclaims claim', /land warrant|Bought|not for sale|afford/, 6000);
   check('Plunderers need a land warrant to buy land', m && /land warrant/.test(m), m);
   m = await run(B, '/land price', /land warrant|costs/);
-  check('/land price tells a Plunderer the warrant, price and daily fee', m && /384/.test(m) && /\d+ Plex a day/.test(m), m);
+  check('/land price tells a Plunderer the warrant, price and daily fee', m && /\b96\b/.test(m) && /\d+ Plex a day/.test(m), m);
   cmd('ppadmin warrant Bob land 1'); await sleep(500);
   m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
-  check('a land warrant lets a Plunderer buy a chunk (price + warrant fee)', m && /Bought chunk .*384/.test(m), m);
+  check('a land warrant lets a Plunderer buy a chunk (price + warrant fee)', m && /Bought chunk .*\b96\b/.test(m), m);
   cmd('tp Bob 216 -60 200'); await sleep(1500);
   m = await run(B, '/oclaims claim', /Bought|land warrant|afford/, 6000);
   check('each land warrant covers one chunk', m && /land warrant/.test(m), m);
@@ -680,19 +703,21 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(A, '/oclaims claim', /Bought|afford|not for sale/, 6000);
   m = await run(A, '/land name Alice Town', /now called|Stand in/);
   check('/land name names your land', m && /now called Alice Town/.test(m), m);
-  const titles = [];
+  const titles = [], bars = [];
   A.on('title', (t) => titles.push(typeof t === 'string' ? t : JSON.stringify(t)));
+  A.on('actionBar', (t) => bars.push(t.toString()));
   cmd('tp Alice 440 -60 408'); await sleep(1500);
   cmd('tp Alice 408 -60 408'); await sleep(1500);
-  check('walking into wild land shows Rogue Zone', titles.some(t => /Rogue Lands/.test(t)), titles.join(' | '));
-  check("walking into a named land shows its name", titles.some(t => /Alice Town/.test(t)), titles.join(' | '));
+  check('walking into wild land shows Rogue Lands and the grace time, in one quiet line', bars.some(t => /Rogue Lands.*\ds grace/.test(t)), bars.join(' | '));
+  check("walking into a named land shows its name", bars.some(t => /Alice Town.*Safe Zone/.test(t)), bars.join(' | '));
+  check('no title over the screen', titles.length === 0, titles.join(' | '));
 
   // No food from villagers: new trades and trades a villager already had
   cmd('execute in minecraft:overworld run tp Alice 700 -60 700');
   cmd('summon minecraft:villager 702 -60 700 {NoAI:1b,Tags:["vf"],VillagerData:{profession:"minecraft:farmer",level:5,type:"minecraft:plains"}}');
   cmd('summon minecraft:villager 700 -60 702 {NoAI:1b,Tags:["vo"],VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"},Offers:{Recipes:[{buy:{id:"minecraft:emerald",count:1},sell:{id:"minecraft:bread",count:6},maxUses:16},{buy:{id:"minecraft:wheat",count:20},sell:{id:"minecraft:emerald",count:1},maxUses:16}]}}');
   await sleep(2500);
-  for (const [tag, label] of [['vf', 'a new farmer sells no food'], ['vo', "a villager's old food trades are removed"]]) {
+  for (const [tag, label] of [['vf', 'a new farmer sells no food'], ['vo', "a villager's old food trades are replaced"]]) {
     const v = Object.values(A.entities).find(en => en.name === 'villager' && en.position.distanceTo(A.entity.position) < 5 && (tag === 'vf' ? en.position.x > 701 : en.position.z > 701));
     let sells = 'no window';
     if (v) {
@@ -702,6 +727,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       } catch (err) { sells = 'error ' + err.message; }
     }
     check(label, sells !== 'no window' && !/bread|pie|cookie|cake|golden_carrot|stew/.test(sells) && sells.length > 0, sells);
+    if (tag === 'vo') check('the old bread trade becomes 8 bone meal, same emerald price', /bone_meal/.test(sells), sells);
   }
 
   // Warrants: the Sheriff only gets access to someone's things with a justice's warrant

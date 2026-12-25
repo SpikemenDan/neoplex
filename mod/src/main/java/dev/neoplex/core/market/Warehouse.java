@@ -359,6 +359,7 @@ public final class Warehouse {
         long credited = Treasury.payOut(server, Treasury.GOV_PURCHASE, player.getUUID(), pay);
         afterTrade(server, id, k, full);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
+        dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " sold " + k + " " + name + " for " + Economies.fmt(pay));
         String msg = "Sold " + k + " " + name + Vintage.saleNote(vintage) + " for " + Economies.fmt(pay) + ".";
         if (k < want) msg += " (" + (want - k) + " kept: not enough room or money.)";
         return Component.literal(msg);
@@ -438,6 +439,7 @@ public final class Warehouse {
         for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
         afterTrade(server, id, -taken, cost);
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
+        dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost));
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
                 + (Vintage.ages(id) ? " (includes the aged-goods surcharge; it comes out fresh)" : food ? " (includes the food surcharge)" : "") + ".");
     }

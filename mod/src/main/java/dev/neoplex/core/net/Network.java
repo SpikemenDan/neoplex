@@ -8,26 +8,40 @@ public final class Network {
     private static final java.util.Map<java.util.UUID, Long> LAST_MENU = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void register(RegisterPayloadHandlersEvent e) {
+        // Version "1" channels never change, so any Core version can join any server (see LegacyPayloads)
+        var old = e.registrar("1").optional();
+        old.playToClient(LegacyPayloads.Status.TYPE, LegacyPayloads.Status.CODEC, (payload, ctx) -> ClientStatus.current = payload.upgrade());
+        old.playToClient(LegacyPayloads.Menu.TYPE, LegacyPayloads.Menu.CODEC, (payload, ctx) -> ClientStatus.menu(payload.upgrade()));
+        old.playToServer(LegacyPayloads.MenuRequest.TYPE, LegacyPayloads.MenuRequest.CODEC, (payload, ctx) -> {
+            if (ctx.player() instanceof ServerPlayer p && allowed(p)) PacketDistributor.sendToPlayer(p, LegacyPayloads.Menu.of(MenuData.build(p, payload.tab(), "", true)));
+        });
+        // Newer channels: new names, so an older game simply doesn't have them. Change a codec = new name.
         var reg = e.registrar("1").optional();
         reg.playToClient(StatusPayload.TYPE, StatusPayload.CODEC, (payload, ctx) -> ClientStatus.current = payload);
         reg.playToClient(MenuPayload.TYPE, MenuPayload.CODEC, (payload, ctx) -> ClientStatus.menu(payload));
         reg.playToServer(MenuRequestPayload.TYPE, MenuRequestPayload.CODEC, (payload, ctx) -> {
-            if (!(ctx.player() instanceof ServerPlayer p) || !dev.neoplex.core.Gate.on) return;
-            long now = System.currentTimeMillis();
-            Long last = LAST_MENU.get(p.getUUID());
-            if (last != null && now - last < 250) return; // a held key or a spammed button can't flood the server
-            LAST_MENU.put(p.getUUID(), now);
-            PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab()));
+            if (ctx.player() instanceof ServerPlayer p && allowed(p)) PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab(), payload.page()));
         });
+    }
+
+    /** A held key or a spammed button can't flood the server. */
+    private static boolean allowed(ServerPlayer p) {
+        if (!dev.neoplex.core.Gate.on) return false;
+        long now = System.currentTimeMillis();
+        Long last = LAST_MENU.get(p.getUUID());
+        if (last != null && now - last < 150) return false;
+        LAST_MENU.put(p.getUUID(), now);
+        return true;
     }
 
     /** Whether this player's game has Neoplex Core and can show the status display. */
     public static boolean hasDisplay(ServerPlayer p) {
-        return p.connection.hasChannel(StatusPayload.TYPE);
+        return p.connection.hasChannel(StatusPayload.TYPE) || p.connection.hasChannel(LegacyPayloads.Status.TYPE);
     }
 
     public static void send(ServerPlayer p, StatusPayload s) {
-        PacketDistributor.sendToPlayer(p, s);
+        if (p.connection.hasChannel(StatusPayload.TYPE)) PacketDistributor.sendToPlayer(p, s);
+        else if (p.connection.hasChannel(LegacyPayloads.Status.TYPE)) PacketDistributor.sendToPlayer(p, LegacyPayloads.Status.of(s));
     }
 
     private Network() {}

@@ -81,8 +81,9 @@ public final class BalanceSidebar {
         boolean safe = dev.neoplex.core.rules.ZoneService.inSafeZone(p);
         var claim = dev.neoplex.core.opac.Opac.api(p.getServer()).getServerClaimsManager().get(p.serverLevel().dimension().location(), p.blockPosition());
         String place = claim == null ? "Rogue Lands" : dev.neoplex.core.land.LandNames.name(p.getServer(), claim);
-        return new dev.neoplex.core.net.StatusPayload(safe, place, Economies.fmt(Economies.get().bank(p.getUUID())),
-                r.debt > 0 ? Economies.fmt(r.debt) : "");
+        String owner = claim == null ? "" : dev.neoplex.core.land.LandNames.owner(p.getServer(), claim.getPlayerId());
+        return new dev.neoplex.core.net.StatusPayload(safe, place, owner, Economies.fmt(Economies.get().bank(p.getUUID())),
+                r.debt > 0 ? Economies.fmt(r.debt) : "", dev.neoplex.core.Config.GRACE_SECONDS.get());
     }
 
     private static void line(ServerPlayer p, String owner, int order, Component text) {
