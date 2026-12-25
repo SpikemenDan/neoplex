@@ -591,8 +591,8 @@ file = "mods/neoplex-farming-1.1.1.jar"
 hash = "416b06eeed4461afe64a5b325a09b6f6e9561a6a673f175ec2e3b79b0371656c"
 
 [[files]]
-file = "mods/neoplex-fixes-1.0.0.jar"
-hash = "4c4d3d85913a1e0ae5182a2b997e17e482e5c23ac7f489171d4d23fb0164cb79"
+file = "mods/neoplex-fixes-1.1.0.jar"
+hash = "e154acc67cecb217cfb2d45affbbad088bfc43d137bc6f13138089317aa9f4d9"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
@@ -848,6 +848,38 @@ metafile = true
 file = "mods/zenadesidelight-1-21-1-0-2.pw.toml"
 hash = "00d1c4d33ba3f14e7c014752df67cee074f375907e8fbbe02e3501652c296d36"
 metafile = true
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/animal_spawn_chance.json"
+hash = "44f93c1bab1719fa9b75947d37c5f472e247feedb10e41b98f4064e2790c1325"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/more_animals_forest.json"
+hash = "b86e8acfa176704107bf3722207656785e5c7847194d0809361f7c705cb69ef1"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/more_animals_hills.json"
+hash = "3043d1611052d73d88828df92bcafdcdbc146cad1ee8732bd734f9f5e8f3e170"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/more_animals_plains.json"
+hash = "96e54d87f8bbb71389f37b9c0be220e0fb4c8f455f591c32dc89d240caf5a85d"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/more_animals_slopes.json"
+hash = "1bc84e275e3dc0477396305ee3e11044e075c73348ed6188d72fa80fee1b3cf1"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/more_animals_snowy.json"
+hash = "33bf8290a3a0edceb87cb90cbadbdbfa13896d40d3babb31d819ad05566e1b98"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/data/neoplex/neoforge/biome_modifier/more_animals_taiga.json"
+hash = "b5c4b705051a1c370cc04af57fa13eeee9b0e025ba6494ababe5f4a4b20b22ca"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-animals/pack.mcmeta"
+hash = "0a842bf6a494b876a0fb4b715eb6d5ead3e5dd5a8096af821a6ee47ece6a6cc4"
 
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/data/c/tags/item/hidden_from_recipe_viewers.json"

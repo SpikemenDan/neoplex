@@ -1,0 +1,7 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#c:is_mountain/slope",
+  "spawners": [
+    {"type": "minecraft:goat", "weight": 10, "minCount": 2, "maxCount": 4}
+  ]
+}
