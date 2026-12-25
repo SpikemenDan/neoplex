@@ -35,6 +35,8 @@ dependencies {
     compileOnly 'maven.modrinth:open-parties-and-claims:ZekDWLzZ'   // neoforge-1.21.1-0.34.1
     compileOnly 'maven.modrinth:numismatics:kVi3TESX'               // 1.1.0+neoforge-mc1.21.1
     compileOnly 'maven.modrinth:create:UjX6dr61'                    // 6.0.10, only so Numismatics' coin class resolves
+    compileOnly 'maven.modrinth:villager-recruits:IYZdzeH9'         // 1.15.2, for the client restyle of its screens (optional)
+    compileOnly 'maven.modrinth:jei:Eynzc0hl'                       // 19.76.1.484, only to keep its item list off those screens (optional)
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
