@@ -7,9 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path("src/main/resources/resourcepacks/recruits_look/assets/recruits/textures/gui")
-PANEL, EDGE = "#1a1b20", "#4a4c57"
-FIELD, FIELD_EDGE = "#101115", "#34363f"
-HINT = "#5b5e6b"
+PANEL, FIELD, HINT = "#121212", "#1f1f1f", "#5e5e5e"
 CORAL, WHITE = "#ff8559", "#ffffff"
 
 
@@ -65,9 +63,15 @@ HORSE = ["......#.#....", ".....####....", "....######...", "...##o#####..", "..
 ARROW = ["....@@@", ".....@@", "....@.@", "...@...", "..@....", "@@.....", "@@....."]
 
 
-def panel(draw, box, fill, edge):
+def panel(draw, box):
     x, y, w, h = box
-    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=fill, outline=edge)
+    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=PANEL, outline=CORAL, width=2)
+    draw.point([(x, y), (x + w - 1, y), (x, y + h - 1), (x + w - 1, y + h - 1)], fill=(0, 0, 0, 0))
+
+
+def field(draw, box):
+    x, y, w, h = box
+    draw.rectangle((x + 1, y + 1, x + w - 2, y + h - 2), fill=FIELD)
 
 
 def main():
@@ -75,9 +79,9 @@ def main():
         image = Image.new("RGBA", size)
         draw = ImageDraw.Draw(image)
         for box in panels:
-            panel(draw, box, PANEL, EDGE)
+            panel(draw, box)
         for box in fields:
-            panel(draw, box, FIELD, FIELD_EDGE)
+            field(draw, box)
         if name == "team/team_create_gui":  # a hanging banner, to show what the lone slot is for
             draw.line((20, 101, 29, 101), fill=HINT)
             draw.line([(21, 102), (21, 114), (24, 111), (25, 111), (28, 114), (28, 102)], fill=HINT)

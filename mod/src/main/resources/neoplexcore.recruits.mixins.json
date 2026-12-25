@@ -12,6 +12,8 @@
     "ChoiceButtonMixin",
     "CommandScreenMixin",
     "FactionEditScreenMixin",
+    "GroupButtonMixin",
+    "GroupListMixin",
     "GuiGraphicsMixin",
     "NobleTradeEntryMixin",
     "NobleTradeListMixin",

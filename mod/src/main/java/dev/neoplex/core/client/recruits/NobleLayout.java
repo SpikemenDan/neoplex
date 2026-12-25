@@ -62,25 +62,23 @@ public final class NobleLayout {
         w.setHeight(height);
     }
 
-    public static void draw(GuiGraphics g, VillagerNobleEntity noble, RecruitsHireTrade trade, int villagers, int left, int top, int width, int mouseX, int mouseY) {
+    public static void draw(GuiGraphics g, VillagerNobleEntity noble, RecruitsHireTrade trade, int villagers, AbstractWidget hire, int left, int top, int width, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
         int list = list(width), x = left + list + 2 * PAD, w = width - list - 3 * PAD;
+        RecruitsLook.main = hire;
         picked = trade == null ? null : trade.resourceLocation;
-        OpenField.panel(g, left, top, width, height);
-        g.drawString(font, noble.getDisplayName(), left + PAD, top + 7, 0xFFFFFFFF, false);
-        OpenField.field(g, left + PAD, top + TOP, list, height - TOP - PAD);
+        PanelStyle.panel(g, left, top, width, height);
+        PanelStyle.title(g, font, noble.getDisplayName().getString(), left + PAD + 2, top + 6, list - 64);
 
         g.drawString(font, "Level " + noble.getTraderLevel(), x, top + 7, 0xFFFFFFFF, false);
         if (ClientManager.configValueNobleNeedsVillagers) {
             String near = "Villagers: " + villagers;
-            g.drawString(font, near, x + w - font.width(near), top + 7, OpenField.ON_CORAL, false);
+            g.drawString(font, near, x + w - font.width(near), top + 7, RecruitsLook.DIM, false);
         }
-        g.fill(x, top + TOP, x + w, top + TOP + 3, RecruitsLook.FIELD);
-        g.fill(x, top + TOP, x + w * Mth.clamp(noble.getTraderProgress(), 0, 100) / 100, top + TOP + 3, RecruitsLook.CORAL);
+        g.fill(x, top + TOP, x + w, top + TOP + 2, PanelStyle.HOVER);
+        g.fill(x, top + TOP, x + w * Mth.clamp(noble.getTraderProgress(), 0, 100) / 100, top + TOP + 2, RecruitsLook.CORAL);
 
         int box = w < 130 ? 40 : 60;
-        OpenField.field(g, x, top + 36, box, 64);
-        g.renderOutline(x, top + BUTTONS - 1, groupWidth(w), 22, RecruitsLook.EDGE);
         if (trade == null) {
             g.drawString(font, "No offers", x + box + 8, top + 38, RecruitsLook.DIM, false);
             return;
@@ -91,19 +89,20 @@ public final class NobleLayout {
         g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), room), tx, top + 38, 0xFFFFFFFF, false);
         String worth = RecruitPrices.worth(trade.cost);
         if (worth != null) g.drawString(font, worth, tx, top + 54, RecruitsLook.CORAL, false);
-        g.drawString(font, left(trade), tx, top + 70, RecruitsLook.DIM, false);
     }
 
     /** One offer. */
     public static void row(GuiGraphics g, RecruitsHireTrade trade, int x, int y, int w, int h, int mouseX, int mouseY, boolean hovered) {
         Font font = Minecraft.getInstance().font;
         boolean soldOut = trade.uses <= 0, on = trade.resourceLocation.equals(picked), wide = w >= 180;
-        OpenField.row(g, trade.resourceLocation, x, y, w, h, on, hovered);
+        if (on || hovered) g.fill(x, y, x + w, y + h, on ? PanelStyle.HOVER : PanelStyle.SOFT_BLACK);
+        if (on) g.fill(x, y, x + 2, y + h, RecruitsLook.CORAL);
         int tx = x + 8, ty = y + (h - 16) / 2;
-        RecruitPrices.trade(g, font, trade.cost, wide, RecruitPrices.icon(trade.resourceLocation), soldOut, tx, ty);
-        int nx = tx + RecruitPrices.width(font, trade.cost, wide) + 7;
+        RecruitPrices.trade(g, font, trade.cost, wide, null, soldOut, tx, ty);
+        PanelStyle.ringed(g, RecruitPrices.icon(trade.resourceLocation), tx + RecruitPrices.width(font, trade.cost, wide) - 16, ty - 4, on || hovered);
+        int nx = tx + RecruitPrices.width(font, trade.cost, wide) + 15;
         g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), x + w - 2 - nx), nx, y + h / 2 - 10, soldOut ? RecruitsLook.DIM : 0xFFFFFFFF, false);
-        g.drawString(font, left(trade), nx, y + h / 2 + 2, OpenField.SOFT, false);
+        g.drawString(font, left(trade), nx, y + h / 2 + 2, RecruitsLook.DIM, false);
         // The list clips what it draws, so the coin's tooltip is left to the screen.
         if (hovered && RecruitPrices.over(tx, ty, mouseX, mouseY)) RecruitPrices.tooltipLater(trade.cost);
     }
