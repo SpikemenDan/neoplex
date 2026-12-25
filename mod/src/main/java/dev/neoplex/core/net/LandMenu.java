@@ -152,7 +152,7 @@ final class LandMenu {
             Plots.PICKED.remove(me);
         }
 
-        land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and click a color square under the map to change your color."));
+        land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and use the menu button in the map's corner to change your color."));
         return land;
     }
 

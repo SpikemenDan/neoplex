@@ -44,11 +44,13 @@ public final class MenuData {
         // Status
         List<Row> st = new ArrayList<>();
         boolean settler = r.status == Status.PROTECTED;
+        st.add(Row.heading("Status", Economies.fmt(eco.bank(p.getUUID())), WHITE)); // the count on the folder's corner
         st.add(Row.heading(p.getGameProfile().getName(), settler ? "Settler" : "Drifter", settler ? GREEN : RED));
         st.add(Row.row(COIN, "Bank", Economies.fmt(eco.bank(p.getUUID())), WHITE));
         st.add(Row.row("minecraft:bundle", "Carried", Economies.fmt(eco.carried(p)), WHITE));
-        st.add(Row.row("minecraft:paper", "Debt", r.debt > 0 ? Economies.fmt(r.debt) : "None", r.debt > 0 ? RED : GREEN));
-        st.add(Row.row("minecraft:totem_of_undying", "Insurance", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played" : "Not insured", settler ? WHITE : GREY));
+        st.add(Row.section(""));
+        st.add(Row.row("minecraft:totem_of_undying", settler ? "Insurance per Play Day" : "Insurance", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) : "Not insured", settler ? WHITE : GREY));
+        st.add(Row.row("minecraft:paper", "Debt", Economies.fmt(Math.max(0, r.debt)), r.debt > 0 ? RED : GREEN));
         List<Row> top = new ArrayList<>(), after = new ArrayList<>();
         if (r.pendingStatus != null) {
             Duration left = Duration.ofMillis(Math.max(0, r.switchAtMillis - System.currentTimeMillis()));
@@ -65,7 +67,7 @@ public final class MenuData {
             if (!settler && join > 0) after.add(Row.note("Joining costs " + Economies.fmt(join) + " now, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played." + (hours > 0 ? " It starts in " + hours + " h, and cancelling before then refunds it." : "")));
         }
         if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
-        st.addAll(1, top);
+        st.addAll(2, top);
         st.addAll(after);
         tabs.add(new Tab("Status", st));
 
@@ -75,11 +77,13 @@ public final class MenuData {
 
         // Bounties
         List<Row> b = new ArrayList<>();
-        b.add(Row.heading("Bounties", "", WHITE));
-        b.add(Row.section("Today's bounty"));
-        b.add(Row.note(BountyService.describe(server).getString()));
         List<String> placed = PlacedBounties.describe(server);
-        b.add(Row.section("Placed by players"));
+        String today = BountyService.describe(server).getString();
+        int openB = placed.size() + (today.startsWith("No ") ? 0 : 1);
+        b.add(Row.heading("Bounties", openB + (openB == 1 ? " Open Bounty" : " Open Bounties"), WHITE));
+        b.add(Row.section("Today's Bounty"));
+        b.add(Row.note(today));
+        b.add(Row.section("Placed by Players"));
         if (placed.isEmpty()) b.add(Row.note("None right now."));
         for (String line : placed) {
             int i = line.indexOf(" on "), j = line.lastIndexOf(": ");
