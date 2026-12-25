@@ -76,14 +76,15 @@ func TestServerUpdateKeepsWhatIsTheirs(t *testing.T) {
 			t.Fatalf("verify=%v overwrote a config that the pack didn't change", verify)
 		}
 	}
-	f.publishServer("2", map[string]string{"mods/a.jar": "a2", "config/same.toml": "same", "config/twin.toml": "same", "config/new.toml": "v2", "config/edited.toml": "v2"})
+	f.publishServer("2", map[string]string{"mods/a.jar": "a2", "config/same.toml": "same", "config/twin.toml": "same", "config/new.toml": "v2", "config/edited.toml": "v2",
+		"moonlight-global-datapacks/neoplex-overrides/data/lootr/a.json": "{}"})
 	update(false)
 	for rel, body := range theirs {
 		if read(rel) != body {
 			t.Errorf("%s became %q", rel, read(rel))
 		}
 	}
-	for rel, body := range map[string]string{"mods/a.jar": "a2", "mods/gone.jar": "missing", "config/new.toml": "v2", "config/new.toml.old1": "missing", "config/twin.toml": "same",
+	for rel, body := range map[string]string{"mods/a.jar": "a2", "mods/gone.jar": "missing", "config/new.toml": "v2", "config/new.toml.old1": "missing", "moonlight-global-datapacks/neoplex-overrides/data/lootr/a.json": "{}", "config/twin.toml": "same",
 		"config/edited.toml": "v2", "config/edited.toml.old1": "changed by the host",
 		"config/dropped.toml": "missing", "config/dropped.toml.old1": "changed by the host"} {
 		if read(rel) != body {
@@ -94,12 +95,14 @@ func TestServerUpdateKeepsWhatIsTheirs(t *testing.T) {
 
 func TestServerPackMayNotTouch(t *testing.T) {
 	for _, p := range []string{"world/level.dat", "server.properties", "eula.txt", "ops.json", "config/neoplexcore-server.toml",
-		"config/NeoplexCore-server.toml", "config/../server.properties", "mods/../world/level.dat", "run.bat"} {
+		"config/NeoplexCore-server.toml", "config/../server.properties", "mods/../world/level.dat", "run.bat",
+		"moonlight-global-datapacks/hosts-own/pack.mcmeta", "moonlight-global-datapacks/neoplex-overrides/../../server.properties"} {
 		if checkServerPack(&Pack{Files: []PackFile{{Path: p}}}) == nil {
 			t.Errorf("%s was allowed", p)
 		}
 	}
-	if err := checkServerPack(&Pack{Files: []PackFile{{Path: "mods/a.jar"}, {Path: "config/ftbquests/quests/data.snbt"}}}); err != nil {
+	if err := checkServerPack(&Pack{Files: []PackFile{{Path: "mods/a.jar"}, {Path: "config/ftbquests/quests/data.snbt"},
+		{Path: "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"}}}); err != nil {
 		t.Error(err)
 	}
 }

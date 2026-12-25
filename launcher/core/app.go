@@ -35,7 +35,8 @@ type Settings struct {
 	GameDir      string `json:"gameDir,omitempty"`      // "" until the player confirms one
 	MinecraftDir string `json:"minecraftDir,omitempty"` // "" for the usual place
 
-	KeysFixed bool `json:"keysFixed,omitempty"` // see fixKeys
+	KeysFixed bool `json:"keysFixed,omitempty"` // how 1.3.1 to 1.3.3 said that the first 3 are done
+	KeysDone  int  `json:"keysDone,omitempty"`  // how many of keyFixes are done
 }
 
 // App holds the folders. Nothing outside DataDir, MinecraftDir and GameDir is touched.

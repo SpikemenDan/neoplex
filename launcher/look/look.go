@@ -304,13 +304,18 @@ func (l *Look) check(c *Check, on bool, label, help string, tight bool) layout.W
 							col = Ink
 						}
 						// The room around it makes it easier to point at.
-						return layout.UniformInset(4).Layout(gtx, l.Text(13, col, "?"))
+						d := layout.UniformInset(markRoom).Layout(gtx, l.Text(10, col, "?"))
+						d.Baseline -= gtx.Dp(1) // the middle of the bigger letters beside it
+						return d
 					})
 				})
 			}),
 		)
 	}
 }
+
+// markRoom is the room around a question mark.
+const markRoom = unit.Dp(5)
 
 // Option is a checkbox with its label and help.
 type Option struct {
@@ -324,38 +329,36 @@ type Option struct {
 func (l *Look) Checkboxes(options ...Option) layout.Widget {
 	return func(gtx layout.Context) layout.Dimensions {
 		size := gtx.Constraints.Max
-		ends := make([]int, len(options)) // where each one ends in the row
+		room := gtx.Dp(markRoom) // after the last question mark; it doesn't count
+		rows := make([]op.CallOp, len(options))
+		dims := make([]layout.Dimensions, len(options))
 		// Long labels may be wider than the button above them.
-		rgtx := gtx
-		rgtx.Constraints = layout.Constraints{Max: image.Pt(size.X+2*gtx.Dp(Margin), size.Y)}
-		var kids []layout.FlexChild
+		ogtx := gtx
+		ogtx.Constraints = layout.Constraints{Max: image.Pt(size.X+2*gtx.Dp(Margin), size.Y)}
+		width := -room
 		for i, o := range options {
-			kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-				d := l.check(o.Check, o.On, o.Label, o.Help, len(options) > 1)(gtx)
-				if i > 0 {
-					ends[i] = ends[i-1] + gtx.Dp(3)
-				}
-				ends[i] += d.Size.X
-				if i < len(options)-1 {
-					d.Size.X += gtx.Dp(3)
-				}
-				return d
-			}))
+			m := op.Record(gtx.Ops)
+			dims[i] = l.check(o.Check, o.On, o.Label, o.Help, len(options) > 1)(ogtx)
+			rows[i] = m.Stop()
+			width += dims[i].Size.X
 		}
-		m := op.Record(gtx.Ops)
-		d := layout.Flex{Alignment: layout.Baseline}.Layout(rgtx, kids...)
-		row := m.Stop()
-		// The last question mark has room after it that doesn't count.
-		left := (size.X - d.Size.X + gtx.Dp(4)) / 2
-		at := op.Offset(image.Pt(left, (size.Y-d.Size.Y)/2)).Push(gtx.Ops)
-		row.Add(gtx.Ops)
-		at.Pop()
+		// Several options spread out to the edges of the button.
+		x, gap := (size.X-width)/2, 0
+		if n := len(options) - 1; n > 0 {
+			gap = max(gtx.Dp(2), (size.X-width)/n)
+			x = (size.X - width - n*gap) / 2
+		}
 		for i, o := range options {
+			at := op.Offset(image.Pt(x, (size.Y-dims[i].Size.Y)/2)).Push(gtx.Ops)
+			rows[i].Add(gtx.Ops)
+			at.Pop()
+			x += dims[i].Size.X
 			if o.Check.help.Hovered() || keyFocused(gtx, &o.Check.help) {
 				m := op.Record(gtx.Ops)
-				l.tip(gtx, o.Help, left+ends[i]-gtx.Dp(9))
+				l.tip(gtx, o.Help, x-room-gtx.Dp(3))
 				op.Defer(gtx.Ops, m.Stop()) // over the footer
 			}
+			x += gap
 		}
 		return layout.Dimensions{Size: size}
 	}
@@ -445,7 +448,7 @@ func (l *Look) tip(gtx layout.Context, s string, x int) {
 	m := op.Record(gtx.Ops)
 	tgtx := gtx
 	tgtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(400), gtx.Dp(100))}
-	t := l.Text(10, White, s)(tgtx)
+	t := l.Text(9, White, s)(tgtx)
 	words := m.Stop()
 	d := layout.Dimensions{Size: image.Pt(max(size.X, t.Size.X+2*pad), t.Size.Y+gtx.Dp(9))}
 	left := (size.X - d.Size.X) / 2
@@ -454,7 +457,8 @@ func (l *Look) tip(gtx layout.Context, s string, x int) {
 	}
 	defer op.Offset(image.Pt(left, size.Y+gtx.Dp(3))).Push(gtx.Ops).Pop()
 	paint.FillShape(gtx.Ops, Ink, clip.Rect{Max: d.Size}.Op())
-	mid, h := float32(x-left), float32(gtx.Dp(5))
+	h := float32(gtx.Dp(5))
+	mid := min(float32(x-left), float32(d.Size.X)-h) // inside the note
 	var p clip.Path
 	p.Begin(gtx.Ops)
 	p.MoveTo(f32.Pt(mid-h, 0))

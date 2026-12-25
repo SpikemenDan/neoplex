@@ -79,7 +79,7 @@ On Linux, **Start with the PC** starts the server before anyone signs in, and th
 
 Players still need a way in, such as playit.gg; the app doesn't open ports or change the router.
 
-Every start updates the server first: NeoForge, the mods from their original sites, and the configs from `pack/packwiz-server`. An update never changes:
+Every start updates the server first: NeoForge, the mods from their original sites, and the configs and Neoplex datapacks from `pack/packwiz-server`. An update never changes:
 
 - the world, `server.properties`, the whitelist, the operators or the EULA file
 - `config/neoplexcore-server.toml`, which holds what players voted on
