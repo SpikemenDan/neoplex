@@ -1,20 +1,183 @@
 {
+	autofocus_id: "5E5DE098C7D23473"
 	default_hide_dependency_lines: false
-	default_quest_shape: ""
+	default_quest_shape: "circle"
 	filename: "getting_started"
 	group: "522308E8B78762C5"
 	icon: {
 		count: 1
 		id: "minecraft:grass_block"
 	}
-	id: "3876A2005017FAD6"
+	id: "5BDC24FCA95044FA"
+	images: [
+		{
+			height: 1.6917d
+			id: "72FF5A26EA840A12"
+			image: "neoplexnames:textures/quests/getting_started_0.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 9.1389d
+			x: 4.4d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "7ECDD48A02C9A2FB"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 7.0d
+			x: 4.4d
+			y: 0.62d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 15.4d
+			id: "1465A5313B00EA0D"
+			image: "neoplexnames:textures/quests/getting_started_1.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 12.8333d
+			x: 5.5d
+			y: 6.6d
+		}
+		{
+			height: 1.6917d
+			id: "530DFB2053667F76"
+			image: "neoplexnames:textures/quests/getting_started_2.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 11.0056d
+			x: 5.2d
+			y: 16.1d
+		}
+		{
+			height: 0.875d
+			id: "79A3ECB3FB42DEC2"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 8.8667d
+			x: 5.2d
+			y: 16.02d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 8.05d
+			id: "143AB99FDF2D39BE"
+			image: "neoplexnames:textures/quests/getting_started_3.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 12.8333d
+			x: 5.5d
+			y: 18.85d
+		}
+		{
+			height: 42.35d
+			id: "7DD5C040AF78FEA3"
+			image: "neoplexnames:textures/quests/getting_started_4.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 5.5d
+			y: 11.15d
+		}
+		{
+			height: 4.9d
+			id: "195B495A6B2D4B9F"
+			image: "item:minecraft:golden_carrot"
+			order: 1
+			position_locked: true
+			rotation: -14.781103789842874d
+			width: 4.9d
+			x: 14.5d
+			y: 9.2d
+		}
+		{
+			height: 4.9d
+			id: "1C0A6516B397F1DF"
+			image: "item:minecraft:compass"
+			order: 1
+			position_locked: true
+			rotation: 12.784153299718444d
+			width: 4.9d
+			x: -3.0d
+			y: 9.2d
+		}
+		{
+			height: 4.9d
+			id: "55BA34B89D29362F"
+			image: "item:minecraft:writable_book"
+			order: 1
+			position_locked: true
+			rotation: -11.893778056430182d
+			width: 4.9d
+			x: 14.5d
+			y: 15.5d
+		}
+		{
+			height: 4.9d
+			id: "3FDD24C4B2835FA5"
+			image: "item:numismatics:cog"
+			order: 1
+			position_locked: true
+			rotation: -14.322113382241668d
+			width: 4.9d
+			x: -3.0d
+			y: 16.2d
+		}
+		{
+			height: 4.9d
+			id: "1C44D8BF1352AE71"
+			image: "item:minecraft:diamond_pickaxe"
+			order: 1
+			position_locked: true
+			rotation: -8.5249306247134d
+			width: 4.9d
+			x: 13.1d
+			y: 5.0d
+		}
+		{
+			height: 0.1167d
+			id: "5E5DE098C7D23473"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 5.5d
+			y: 7.0d
+		}
+	]
 	order_index: 0
 	quest_links: []
 	quests: [
 		{
+			icon_scale: 1.2d
 			id: "3D24CA268B83DAF0"
-			x: 0.0d
-			y: 3.5d
+			x: 2.0d
+			y: 7.2d
+			icon: {
+				count: 1
+				id: "ftbquests:book"
+			}
+			shape: "hexagon"
+			size: 1.8d
 			rewards: [
 				{
 					id: "16CE0062D50FE651"
@@ -42,12 +205,18 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1ECF19707DD27E97"
-			x: 2.5d
-			y: 0.875d
+			x: 4.25d
+			y: 4.05d
+			icon: {
+				count: 1
+				id: "minecraft:shield"
+			}
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "51B9EF442E8BF451"
@@ -75,9 +244,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "36840558D3872914"
-			x: 5.0d
-			y: 0.0d
+			x: 6.5d
+			y: 3.0d
+			icon: {
+				count: 1
+				id: "minecraft:oak_fence_gate"
+			}
 			dependencies: [
 				"1ECF19707DD27E97"
 			]
@@ -108,9 +282,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "5EA529A0672C5097"
-			x: 2.5d
-			y: 3.5d
+			x: 4.25d
+			y: 7.2d
+			icon: {
+				count: 1
+				id: "numismatics:bank_terminal"
+			}
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
@@ -141,9 +320,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "1B800F996D413D75"
-			x: 5.0d
-			y: 3.5d
+			x: 6.5d
+			y: 7.2d
+			icon: {
+				count: 1
+				id: "numismatics:cog"
+			}
 			dependencies: [
 				"5EA529A0672C5097"
 			]
@@ -174,9 +358,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "30E6A9BCE5E12D4C"
-			x: 5.0d
-			y: 1.75d
+			x: 6.5d
+			y: 5.1d
+			icon: {
+				count: 1
+				id: "minecraft:writable_book"
+			}
 			dependencies: [
 				"1ECF19707DD27E97"
 			]
@@ -207,9 +396,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "52A81A535D1BE337"
-			x: 2.5d
-			y: 6.125d
+			x: 4.25d
+			y: 10.350000000000001d
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
@@ -253,12 +443,14 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "55A13FFBC25736CD"
-			x: 5.0d
-			y: 6.125d
+			x: 6.5d
+			y: 10.350000000000001d
 			dependencies: [
 				"52A81A535D1BE337"
 			]
+			size: 1.5d
 			rewards: [
 				{
 					id: "7E3DC06C93F2492A"
@@ -299,9 +491,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "32C0D81A49B531EA"
-			x: 7.5d
-			y: 5.25d
+			x: 8.75d
+			y: 9.3d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
@@ -345,9 +538,10 @@
 			]
 		}
 		{
+			icon_scale: 1.2d
 			id: "50510E702B8F0B7A"
-			x: 7.5d
-			y: 7.0d
+			x: 8.75d
+			y: 11.4d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
@@ -384,6 +578,223 @@
 					item: {
 						count: 1
 						id: "sophisticatedbackpacks:pickup_upgrade"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "12454DBC227B9D7C"
+			x: 8.75d
+			y: 7.2d
+			icon: {
+				count: 1
+				id: "farm_and_charm:corn"
+			}
+			dependencies: [
+				"1B800F996D413D75"
+				"72EE174AB1179074"
+			]
+			rewards: [
+				{
+					id: "337BFA14F94F6199"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7F09C2D53B9B592A"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "75AEE9FD17719C28"
+					type: "checkmark"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "750A0582B36B96D1"
+			x: 2.0d
+			y: 19.450000000000003d
+			icon: {
+				count: 1
+				id: "minecraft:rabbit_stew"
+			}
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "7266B63C0583DD2C"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "54715DEAC3EB104C"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3746413EEC66C658"
+					type: "checkmark"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5985B361F35F652C"
+			x: 4.25d
+			y: 18.400000000000002d
+			dependencies: [
+				"750A0582B36B96D1"
+			]
+			rewards: [
+				{
+					id: "528DBA18F1A96F47"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5C6BD07E5B6CAEEE"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "78E987DE66E70FB1"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:wheat_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10FEDDA3C35783EC"
+					item: {
+						count: 1
+						id: "solclassic:food_history_book"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "78AF58F86912E55A"
+			x: 4.25d
+			y: 20.5d
+			dependencies: [
+				"750A0582B36B96D1"
+			]
+			rewards: [
+				{
+					id: "56ACE5ADC15AC9CF"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1C6487D37DC7DDB5"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5254196FCC2000FC"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "735462B9471F878A"
+					item: {
+						count: 1
+						id: "solclassic:basket"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "175C9486578D16FF"
+			x: 6.5d
+			y: 20.5d
+			dependencies: [
+				"78AF58F86912E55A"
+			]
+			rewards: [
+				{
+					id: "12E39264253CDC03"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "13DD771752A60D03"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "175D0EC3F732DA33"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "131D4EB75A2CF7EF"
+					item: {
+						count: 1
+						id: "solclassic:wicker_basket"
 					}
 					type: "item"
 				}

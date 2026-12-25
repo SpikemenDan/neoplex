@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Builds neoplex-names.jar, the player-side jar that renames things from other mods.
+"""Builds neoplex-names.jar, the player-side jar that renames things from other mods and holds the quest book's look.
 
     python3 -I build.py <output jar>
 
-Wine "years" are called Vintages.
+Wine "years" are called Vintages. quests/ holds the quest book's pictures, drawn by ../farming/quests/build_quests.py,
+and ftb_quests_theme.txt its colors and arrows.
 """
 import json
 import sys
 import zipfile
+from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 NAMES = {
     "vinery": {
         "tooltip.vinery.age": "Vintage %s",
@@ -27,7 +29,7 @@ license = "MIT"
 modId = "neoplexnames"
 version = "{VERSION}"
 displayName = "Neoplex Names"
-description = "Names for things from other mods."
+description = "Names for things from other mods, and the look of the quest book."
 
 [[dependencies.neoplexnames]]
 modId = "vinery"
@@ -47,6 +49,10 @@ def main(output):
         for mod, names in NAMES.items():
             for language in LANGUAGES:
                 add(f"assets/{mod}/lang/{language}.json", json.dumps(names, indent=2) + "\n")
+        here = Path(__file__).parent
+        add("assets/ftbquests/ftb_quests_theme.txt", (here / "ftb_quests_theme.txt").read_text())
+        for picture in sorted((here / "quests").glob("*.png")):
+            add(f"assets/neoplexnames/textures/quests/{picture.name}", picture.read_bytes())
 
 
 if __name__ == "__main__":

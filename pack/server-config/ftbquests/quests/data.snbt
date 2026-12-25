@@ -19,6 +19,6 @@
 	lock_message: ""
 	pause_game: false
 	progression_mode: "flexible"
-	show_lock_icons: true
+	show_lock_icons: false
 	version: 13
 }

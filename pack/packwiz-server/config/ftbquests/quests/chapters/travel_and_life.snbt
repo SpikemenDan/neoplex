@@ -1,0 +1,3543 @@
+{
+	autofocus_id: "5E2DE2AD19D9A57A"
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "travel_and_life"
+	group: "7985A2AE0C4D083F"
+	icon: {
+		count: 1
+		id: "minecraft:leather_boots"
+	}
+	id: "308D1EA5B8556856"
+	images: [
+		{
+			height: 14.0d
+			id: "5445B4CC7F84428E"
+			image: "neoplexnames:textures/quests/travel_and_life_0.png"
+			order: 2
+			position_locked: true
+			rotation: -1.6d
+			width: 13.5333d
+			x: 5.8d
+			y: 6.0d
+		}
+		{
+			height: 0.875d
+			id: "324FD80FC7B5F40F"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: -1.6d
+			width: 3.2667d
+			x: 2.3589d
+			y: 0.9941d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 12.1333d
+			id: "3380BACA8785ACE4"
+			image: "neoplexnames:textures/quests/travel_and_life_1.png"
+			order: 2
+			position_locked: true
+			rotation: 1.8d
+			width: 13.5333d
+			x: 19.8d
+			y: 5.2d
+		}
+		{
+			height: 0.875d
+			id: "7A4C0ABA543B5C83"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 1.8d
+			width: 2.3333d
+			x: 16.2369d
+			y: 0.7859d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 15.8667d
+			id: "11B1805093E643BA"
+			image: "neoplexnames:textures/quests/travel_and_life_2.png"
+			order: 2
+			position_locked: true
+			rotation: 1.3d
+			width: 13.5333d
+			x: 19.8d
+			y: 19.6d
+		}
+		{
+			height: 0.875d
+			id: "3F8D3F6EE98C659E"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 1.3d
+			width: 6.0667d
+			x: 17.8344d
+			y: 13.6539d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 47.1333d
+			id: "34FCCF53A581BA69"
+			image: "neoplexnames:textures/quests/travel_and_life_3.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 46.2d
+			x: 12.8d
+			y: 13.2d
+		}
+		{
+			height: 4.9d
+			id: "10A4BA748EE66457"
+			image: "item:minecraft:golden_boots"
+			order: 1
+			position_locked: true
+			rotation: -12.642641718265192d
+			width: 4.9d
+			x: 11.3d
+			y: 14.8d
+		}
+		{
+			height: 4.9d
+			id: "5175338904439BBF"
+			image: "item:minecraft:elytra"
+			order: 1
+			position_locked: true
+			rotation: 12.899631130458651d
+			width: 4.9d
+			x: 5.7d
+			y: 14.8d
+		}
+		{
+			height: 4.9d
+			id: "5730ADAE3DA65D5E"
+			image: "item:minecraft:oak_boat"
+			order: 1
+			position_locked: true
+			rotation: -11.924577407382147d
+			width: 4.9d
+			x: 9.2d
+			y: 20.4d
+		}
+		{
+			height: 4.9d
+			id: "7DD76BFD1DBAEF35"
+			image: "item:minecraft:emerald"
+			order: 1
+			position_locked: true
+			rotation: -15.906908240083327d
+			width: 4.9d
+			x: 2.9d
+			y: 20.4d
+		}
+		{
+			height: 0.1167d
+			id: "5E2DE2AD19D9A57A"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 12.8d
+			y: 7.0d
+		}
+	]
+	order_index: 8
+	quest_links: []
+	quests: [
+		{
+			icon_scale: 1.3d
+			id: "71685AF0CA1B3E3B"
+			rewards: [
+				{
+					id: "13C2877A819C04D7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "12B01C8280269031"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1B3626A5967F5CE2"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 1.7345d
+			y: 3.7126d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7F69959DEF3E3884"
+			rewards: [
+				{
+					id: "5702AEAA63B9D41B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "39D787C0BE0AD374"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "58B49F4FC0F4CD05"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 3.3339d
+			y: 3.6679d
+		}
+		{
+			icon_scale: 1.3d
+			id: "373694A7203D53CE"
+			rewards: [
+				{
+					id: "17C96576947EA526"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5F9942612C5C1FF5"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3C716E5F27304534"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 4.9333d
+			y: 3.6233d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3711DE32EF7B3134"
+			rewards: [
+				{
+					id: "5169C93C20AD6EE5"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7ECF189EC5668FDA"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "77431636E4E25C19"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 2500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 6.5327d
+			y: 3.5786d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1CC15E8E5CFAE7BA"
+			rewards: [
+				{
+					id: "3C67D5B6912BD5BC"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "72322EEFB0DA1964"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5DA892F514817677"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 8.1321d
+			y: 3.5339d
+		}
+		{
+			icon_scale: 1.3d
+			id: "320C5A765F2BD309"
+			rewards: [
+				{
+					id: "1721022DC4B917B1"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3C3AA7EA01A7FE49"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "39B85018D5BDBF18"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 9.7314d
+			y: 3.4892d
+		}
+		{
+			icon_scale: 1.3d
+			id: "712ADA480EF037CA"
+			rewards: [
+				{
+					id: "384DF7D2644B25DA"
+					type: "xp"
+					xp: 400
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "31E10A1301A03148"
+					tags: [
+						"neoplex_plex_40"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "19F1AE44356A98DE"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 25000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_boots"
+			}
+			shape: "none"
+			x: 1.7792d
+			y: 5.312d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5A1EC1ED99DE7E86"
+			rewards: [
+				{
+					id: "1A224E68AA95660F"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5C1D12C710669461"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3051281118F607AA"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 3.3786d
+			y: 5.2673d
+		}
+		{
+			icon_scale: 1.3d
+			id: "781FC13884D13BB9"
+			rewards: [
+				{
+					id: "72E0B940E84C3F61"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "77FBF549EECC5501"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "19AFAF61E5DB7512"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 4.978d
+			y: 5.2226d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1B3518C13AAAD0AD"
+			rewards: [
+				{
+					id: "32B369EA5ABC37B1"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7BAACBE71BD39103"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "531D513F54E582F2"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 6.5774d
+			y: 5.178d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3FD4E8AD29FCF1D4"
+			rewards: [
+				{
+					id: "1C9D506D308EECA6"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "31330E5AE25275AE"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1E332108F71CE3D0"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 2500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 8.1767d
+			y: 5.1333d
+		}
+		{
+			icon_scale: 1.3d
+			id: "384DAE4E56009AFE"
+			rewards: [
+				{
+					id: "7561A6A06C643CEC"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "30BD04FA9A86B2CB"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "13CB0F81783039F2"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 9.7761d
+			y: 5.0886d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7E9548300635F354"
+			rewards: [
+				{
+					id: "79719EE73DB7318F"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "70471B8CB9671A26"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "30018181F9F257CD"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 1.8239d
+			y: 6.9114d
+		}
+		{
+			icon_scale: 1.3d
+			id: "13EB0A445321DED7"
+			rewards: [
+				{
+					id: "5707325688E17D19"
+					type: "xp"
+					xp: 400
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7BBEFDDDD3FD76AB"
+					tags: [
+						"neoplex_plex_40"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5CABB8A613DE0D9B"
+					stat: "minecraft:sprint_one_cm"
+					type: "stat"
+					value: 25000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			shape: "none"
+			x: 3.4233d
+			y: 6.8667d
+		}
+		{
+			icon_scale: 1.3d
+			id: "78CF67111E754074"
+			rewards: [
+				{
+					id: "7300F7512D22921A"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5DD7B5C151EE2C3F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1D0B6B5A2F9C0A0F"
+					stat: "minecraft:swim_one_cm"
+					type: "stat"
+					value: 50000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:water_bucket"
+			}
+			shape: "none"
+			x: 5.0226d
+			y: 6.822d
+		}
+		{
+			icon_scale: 1.3d
+			id: "58DD2549505FDCB1"
+			rewards: [
+				{
+					id: "70BA6CCAC0651B94"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "108D6650976BBDBC"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "558873DF49C25453"
+					stat: "minecraft:swim_one_cm"
+					type: "stat"
+					value: 250000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:water_bucket"
+			}
+			shape: "none"
+			x: 6.622d
+			y: 6.7774d
+		}
+		{
+			icon_scale: 1.3d
+			id: "747BE8A7E9370AD6"
+			rewards: [
+				{
+					id: "3CD1FC19780BB198"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7C916EEC5AD5DF84"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5E38B26133FFC564"
+					stat: "minecraft:swim_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:water_bucket"
+			}
+			shape: "none"
+			x: 8.2214d
+			y: 6.7327d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5C831969559CDC99"
+			rewards: [
+				{
+					id: "3CC201AB8EF59B36"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5A0053A5CA153AE3"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1BCFCE2231F77670"
+					stat: "minecraft:walk_under_water_one_cm"
+					type: "stat"
+					value: 25000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:turtle_helmet"
+			}
+			shape: "none"
+			x: 9.8208d
+			y: 6.688d
+		}
+		{
+			icon_scale: 1.3d
+			id: "76EFF61F19C5F78C"
+			rewards: [
+				{
+					id: "79C1C0D0605654DB"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3C91F9DB1824E94A"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3E423021C82AA63D"
+					stat: "minecraft:walk_under_water_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:turtle_helmet"
+			}
+			shape: "none"
+			x: 1.8686d
+			y: 8.5108d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5492790EDE9379A2"
+			rewards: [
+				{
+					id: "145BA13A8C098093"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7B624FC1C38E4812"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7E0065AA2924F9D7"
+					stat: "minecraft:walk_under_water_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:turtle_helmet"
+			}
+			shape: "none"
+			x: 3.4679d
+			y: 8.4661d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3F1BFF628A6DAA88"
+			rewards: [
+				{
+					id: "5B2B5E43B5905FA3"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7A0A5F923CB64CBE"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1D470D4BEAF45207"
+					stat: "minecraft:climb_one_cm"
+					type: "stat"
+					value: 25000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:ladder"
+			}
+			shape: "none"
+			x: 5.0673d
+			y: 8.4214d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3FA6E5997C835871"
+			rewards: [
+				{
+					id: "185F3C04A25356A7"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1F3DBED67115AD39"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "139DEC3BAACA6E8A"
+					stat: "minecraft:climb_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:ladder"
+			}
+			shape: "none"
+			x: 6.6667d
+			y: 8.3767d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7BDBCE2803B55332"
+			rewards: [
+				{
+					id: "57B9DE585C4BBCAA"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7B92B0E5604F5D12"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7C1F3CA175CF298B"
+					stat: "minecraft:climb_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:ladder"
+			}
+			shape: "none"
+			x: 8.2661d
+			y: 8.3321d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5EAA777599606103"
+			rewards: [
+				{
+					id: "5CDEA12A4EF49EE7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "798A36A67E413E4F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1EE4B78674C09BD5"
+					stat: "minecraft:crouch_one_cm"
+					type: "stat"
+					value: 50000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_leggings"
+			}
+			shape: "none"
+			x: 9.8655d
+			y: 8.2874d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1B7E6EFFE0EA9B87"
+			rewards: [
+				{
+					id: "7856EDBE14764F14"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "30BA03035BC67D0B"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1E2674C39C72615F"
+					stat: "minecraft:crouch_one_cm"
+					type: "stat"
+					value: 250000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_leggings"
+			}
+			shape: "none"
+			x: 1.9132d
+			y: 10.1101d
+		}
+		{
+			icon_scale: 1.3d
+			id: "13FFCD2852DCDB1F"
+			rewards: [
+				{
+					id: "30044DFBCE76F0DF"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "18682283CF5FE5B7"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "719F9038B2108337"
+					stat: "minecraft:crouch_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_leggings"
+			}
+			shape: "none"
+			x: 3.5126d
+			y: 10.0655d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3B1821A8069FA564"
+			rewards: [
+				{
+					id: "191C659DBE20CF78"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "19F6BA19A9DDEC2F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3721E7F972602821"
+					stat: "minecraft:jump"
+					type: "stat"
+					value: 1000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:rabbit_foot"
+			}
+			shape: "none"
+			x: 5.112d
+			y: 10.0208d
+		}
+		{
+			icon_scale: 1.3d
+			id: "573549E31E21C5DA"
+			rewards: [
+				{
+					id: "5409060A5275BF53"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "524F7681012E10EB"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "35E70626A35AE278"
+					stat: "minecraft:jump"
+					type: "stat"
+					value: 10000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:rabbit_foot"
+			}
+			shape: "none"
+			x: 6.7114d
+			y: 9.9761d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5ED50272093BC5B1"
+			rewards: [
+				{
+					id: "3C53B23C68978194"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5F3AC8E00E488392"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5DE17FF4082A1D8B"
+					stat: "minecraft:jump"
+					type: "stat"
+					value: 50000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:rabbit_foot"
+			}
+			shape: "none"
+			x: 8.3108d
+			y: 9.9314d
+		}
+		{
+			dependencies: [
+				"71685AF0CA1B3E3B"
+				"7F69959DEF3E3884"
+				"373694A7203D53CE"
+				"3711DE32EF7B3134"
+				"1CC15E8E5CFAE7BA"
+				"320C5A765F2BD309"
+				"712ADA480EF037CA"
+				"5A1EC1ED99DE7E86"
+				"781FC13884D13BB9"
+				"1B3518C13AAAD0AD"
+				"3FD4E8AD29FCF1D4"
+				"384DAE4E56009AFE"
+				"7E9548300635F354"
+				"13EB0A445321DED7"
+				"78CF67111E754074"
+				"58DD2549505FDCB1"
+				"747BE8A7E9370AD6"
+				"5C831969559CDC99"
+				"76EFF61F19C5F78C"
+				"5492790EDE9379A2"
+				"3F1BFF628A6DAA88"
+				"3FA6E5997C835871"
+				"7BDBCE2803B55332"
+				"5EAA777599606103"
+				"1B7E6EFFE0EA9B87"
+				"13FFCD2852DCDB1F"
+				"3B1821A8069FA564"
+				"573549E31E21C5DA"
+				"5ED50272093BC5B1"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:golden_boots"
+			}
+			id: "772D77CA1724E558"
+			rewards: [
+				{
+					id: "1062C7CF1C11D1F8"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7C5CDD813C0491DA"
+					item: {
+						count: 1
+						id: "minecraft:golden_boots"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7A76B31ADFB15A36"
+					tags: [
+						"neoplex_plex_50"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "566FA409F1E56EC3"
+					type: "checkmark"
+				}
+			]
+			x: 9.8629d
+			y: 1.0346d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3079302C5D4EB30A"
+			rewards: [
+				{
+					id: "5B269EF3BC7DE40D"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1C4C6D23F05D9C7B"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1270D22BC51D3D12"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:oak_boat"
+			}
+			shape: "none"
+			x: 15.8522d
+			y: 3.4751d
+		}
+		{
+			icon_scale: 1.3d
+			id: "17C7B4EDC72890F8"
+			rewards: [
+				{
+					id: "1955DDD726E2FFE7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "56795CA017C38066"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "75B02E24E1601E16"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:oak_boat"
+			}
+			shape: "none"
+			x: 17.4514d
+			y: 3.5254d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7B298AF763FBEE00"
+			rewards: [
+				{
+					id: "10277AEEF9EDABAB"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "31F195C80445F8B2"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1E302C0EB21099BF"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:oak_boat"
+			}
+			shape: "none"
+			x: 19.0507d
+			y: 3.5757d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1F182CD6AC0937E2"
+			rewards: [
+				{
+					id: "3BA713C45303C26B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7E66335F3565B108"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "11CBA5E9B3A3EC83"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 2500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:oak_boat"
+			}
+			shape: "none"
+			x: 20.6499d
+			y: 3.6259d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3E2F501B71CA03EB"
+			rewards: [
+				{
+					id: "1139F2DC3A4ACCB6"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1E3E81C40D08EB31"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "13EAED2F0548A766"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:oak_boat"
+			}
+			shape: "none"
+			x: 22.2491d
+			y: 3.6762d
+		}
+		{
+			icon_scale: 1.3d
+			id: "151A9E0959AFC541"
+			rewards: [
+				{
+					id: "5A52CEB54F14B91E"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "71F75F6F87A452A7"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "11B2BE8EAB7F601E"
+					stat: "minecraft:horse_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:saddle"
+			}
+			shape: "none"
+			x: 23.8483d
+			y: 3.7264d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7A6104AB0FFCFE89"
+			rewards: [
+				{
+					id: "3DFB30E714733C48"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5DD7D1CF476E879C"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3F9115013569533B"
+					stat: "minecraft:horse_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:saddle"
+			}
+			shape: "none"
+			x: 15.802d
+			y: 5.0744d
+		}
+		{
+			icon_scale: 1.3d
+			id: "74DC21078C99A57D"
+			rewards: [
+				{
+					id: "1F1F153DF979D359"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7686B19D45BF5B09"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "385E082ACC4BD9A1"
+					stat: "minecraft:horse_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:saddle"
+			}
+			shape: "none"
+			x: 17.4012d
+			y: 5.1246d
+		}
+		{
+			icon_scale: 1.3d
+			id: "30851D38AFF9A8B2"
+			rewards: [
+				{
+					id: "368A16AC7685DF04"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "178F3B2380B1B1DB"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3A22E34D2A3BF800"
+					stat: "minecraft:horse_one_cm"
+					type: "stat"
+					value: 2500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:saddle"
+			}
+			shape: "none"
+			x: 19.0004d
+			y: 5.1749d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7F440DC295AF88D7"
+			rewards: [
+				{
+					id: "323B31E059FA98CF"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "724DE743750A6BAB"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "135D52B36706B7C2"
+					stat: "minecraft:horse_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:saddle"
+			}
+			shape: "none"
+			x: 20.5996d
+			y: 5.2251d
+		}
+		{
+			icon_scale: 1.3d
+			id: "16DCA40574B6A6FF"
+			rewards: [
+				{
+					id: "7ECFB47DE1274FCC"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1A0703B82634169F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1EE2B8B4E155C36B"
+					stat: "minecraft:minecart_one_cm"
+					type: "stat"
+					value: 50000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:minecart"
+			}
+			shape: "none"
+			x: 22.1988d
+			y: 5.2754d
+		}
+		{
+			icon_scale: 1.3d
+			id: "780273EAE90FF216"
+			rewards: [
+				{
+					id: "13EDD08E5781B004"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7110A8E8592778AE"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "73BD2B6174BD4603"
+					stat: "minecraft:minecart_one_cm"
+					type: "stat"
+					value: 250000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:minecart"
+			}
+			shape: "none"
+			x: 23.798d
+			y: 5.3256d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1B2EA946ED11559E"
+			rewards: [
+				{
+					id: "32D936628BD02BE6"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1E1FABFEDEB2CAE8"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "785497AB911490BF"
+					stat: "minecraft:minecart_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:minecart"
+			}
+			shape: "none"
+			x: 15.7517d
+			y: 6.6736d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3230EDD4B1E74392"
+			rewards: [
+				{
+					id: "5892B1C65FAA2B90"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "74F96D33E035752B"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "527B08B261CCF4D6"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:elytra"
+			}
+			shape: "none"
+			x: 17.3509d
+			y: 6.7238d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5BCD2D47511EAACA"
+			rewards: [
+				{
+					id: "77445DC80BF5314B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "15804BB5FEA3617C"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "73EC7878A99850F3"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:elytra"
+			}
+			shape: "none"
+			x: 18.9501d
+			y: 6.7741d
+		}
+		{
+			icon_scale: 1.3d
+			id: "351EA0ECD06903D1"
+			rewards: [
+				{
+					id: "1404F7A312F3CACF"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "110F43B79EFA32AD"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "70B3DBEC14435C99"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 5000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:elytra"
+			}
+			shape: "none"
+			x: 20.5493d
+			y: 6.8243d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1E81479B9DA0BEF1"
+			rewards: [
+				{
+					id: "5A346E2B35663DC2"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "730B44D5E8770AC0"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3EEFDD811B383F3E"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:elytra"
+			}
+			shape: "none"
+			x: 22.1486d
+			y: 6.8746d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7BF6CFC5A86B59F0"
+			rewards: [
+				{
+					id: "19DCCA5D5AA0F766"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "363E5C9E87FE9600"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1C0D308C3EFA8D68"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 25000000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:elytra"
+			}
+			shape: "none"
+			x: 23.7478d
+			y: 6.9249d
+		}
+		{
+			icon_scale: 1.3d
+			id: "54B07AD061E500E5"
+			rewards: [
+				{
+					id: "53A95466391950F7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7FFD0FAD03FB14DC"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7ED08FA60BF5B62F"
+					stat: "minecraft:strider_one_cm"
+					type: "stat"
+					value: 25000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:warped_fungus_on_a_stick"
+			}
+			shape: "none"
+			x: 15.7015d
+			y: 8.2728d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7E7B257184AF2860"
+			rewards: [
+				{
+					id: "72663A57A53E866B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1CFAAE399913D6A5"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3C8BC83705A33D5B"
+					stat: "minecraft:strider_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:warped_fungus_on_a_stick"
+			}
+			shape: "none"
+			x: 17.3007d
+			y: 8.323d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3B46519562AA3D62"
+			rewards: [
+				{
+					id: "3CA2A9D62E1DF265"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "353AD821F750D593"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "71E8235B249C5716"
+					stat: "minecraft:strider_one_cm"
+					type: "stat"
+					value: 500000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:warped_fungus_on_a_stick"
+			}
+			shape: "none"
+			x: 18.8999d
+			y: 8.3733d
+		}
+		{
+			icon_scale: 1.3d
+			id: "34CEB6AC02556F18"
+			rewards: [
+				{
+					id: "18B211E6CC3BB6EB"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3E5858DC3A9AC928"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5A4C503CA6904273"
+					stat: "minecraft:pig_one_cm"
+					type: "stat"
+					value: 10000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:carrot_on_a_stick"
+			}
+			shape: "none"
+			x: 20.4991d
+			y: 8.4235d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1291BE68AC9BE404"
+			rewards: [
+				{
+					id: "58BE5F3300F7F673"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "733ECB6A508F6226"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5C3F66867C4F5CCF"
+					stat: "minecraft:pig_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:carrot_on_a_stick"
+			}
+			shape: "none"
+			x: 22.0983d
+			y: 8.4738d
+		}
+		{
+			dependencies: [
+				"3079302C5D4EB30A"
+				"17C7B4EDC72890F8"
+				"7B298AF763FBEE00"
+				"1F182CD6AC0937E2"
+				"3E2F501B71CA03EB"
+				"151A9E0959AFC541"
+				"7A6104AB0FFCFE89"
+				"74DC21078C99A57D"
+				"30851D38AFF9A8B2"
+				"7F440DC295AF88D7"
+				"16DCA40574B6A6FF"
+				"780273EAE90FF216"
+				"1B2EA946ED11559E"
+				"3230EDD4B1E74392"
+				"5BCD2D47511EAACA"
+				"351EA0ECD06903D1"
+				"1E81479B9DA0BEF1"
+				"7BF6CFC5A86B59F0"
+				"54B07AD061E500E5"
+				"7E7B257184AF2860"
+				"3B46519562AA3D62"
+				"34CEB6AC02556F18"
+				"1291BE68AC9BE404"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:saddle"
+			}
+			id: "1F77DE3457A7F466"
+			rewards: [
+				{
+					id: "17B4299D136E06B5"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "32D877E72258BE40"
+					item: {
+						count: 1
+						id: "minecraft:saddle"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3D301065B23E04BE"
+					tags: [
+						"neoplex_plex_25"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "76DC961CA630A290"
+					type: "checkmark"
+				}
+			]
+			x: 24.1251d
+			y: 1.2839d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3355016BB1F14D0E"
+			rewards: [
+				{
+					id: "16879BB740F06179"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3051B0856387357B"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7DD38067411CAB5E"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 10
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:fishing_rod"
+			}
+			shape: "none"
+			x: 15.8736d
+			y: 16.3101d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3410F9A0D0F8A8D6"
+			rewards: [
+				{
+					id: "5A8D4274BB5A01C5"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1713B4D8EB3D2DF2"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "109FD525909B2928"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:fishing_rod"
+			}
+			shape: "none"
+			x: 17.4732d
+			y: 16.3464d
+		}
+		{
+			icon_scale: 1.3d
+			id: "59EB2E1509219107"
+			rewards: [
+				{
+					id: "760B7B90D8B99503"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5459B5FEEA115593"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "56DE42C02E19C43A"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 500
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:fishing_rod"
+			}
+			shape: "none"
+			x: 19.0728d
+			y: 16.3827d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3F071F0F69A8A436"
+			rewards: [
+				{
+					id: "3C17A28F1925A1FA"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "526FE56055894DBC"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "72127EAEBB7364D8"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 1000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:fishing_rod"
+			}
+			shape: "none"
+			x: 20.6724d
+			y: 16.419d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1E326C7B4F704EC4"
+			rewards: [
+				{
+					id: "15AB72F7589C9826"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B8E70E2E618976E"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7987DFA79F3B154C"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 10
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:wheat"
+			}
+			shape: "none"
+			x: 22.272d
+			y: 16.4553d
+		}
+		{
+			icon_scale: 1.3d
+			id: "53BFE86A9B783ED3"
+			rewards: [
+				{
+					id: "5F22E49A19A998A5"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5C218E13DE997D90"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "563E845219BC4277"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 50
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:wheat"
+			}
+			shape: "none"
+			x: 23.8716d
+			y: 16.4916d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1B0AFDC17CDA913B"
+			rewards: [
+				{
+					id: "59FF4D95F9861355"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "13E8FBCCD703AAE2"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7FC053F5A090F9CE"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 250
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:wheat"
+			}
+			shape: "none"
+			x: 15.8373d
+			y: 17.9097d
+		}
+		{
+			icon_scale: 1.3d
+			id: "36AC33B34B2B1F3F"
+			rewards: [
+				{
+					id: "1ACB0BAC044DAE05"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "761B50A1E7021EE1"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3F688FD46E06C6E1"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 1000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:wheat"
+			}
+			shape: "none"
+			x: 17.4369d
+			y: 17.946d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1791F54A20AD6FE4"
+			rewards: [
+				{
+					id: "52B0020F1C3835D1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "12298F943289F5B0"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "182754A9440A6182"
+					stat: "minecraft:traded_with_villager"
+					type: "stat"
+					value: 10
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:emerald"
+			}
+			shape: "none"
+			x: 19.0365d
+			y: 17.9823d
+		}
+		{
+			icon_scale: 1.3d
+			id: "17744606909473C4"
+			rewards: [
+				{
+					id: "318D828BF3E87E76"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "768DAA746680100D"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "38245E9A9AE18620"
+					stat: "minecraft:traded_with_villager"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:emerald"
+			}
+			shape: "none"
+			x: 20.6361d
+			y: 18.0186d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3CE490C23FAA6AF7"
+			rewards: [
+				{
+					id: "3EC5A89052246436"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "503A859721B69906"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "55BACDA8D844C821"
+					stat: "minecraft:traded_with_villager"
+					type: "stat"
+					value: 500
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:emerald"
+			}
+			shape: "none"
+			x: 22.2357d
+			y: 18.0549d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3A315D2D4EAE1538"
+			rewards: [
+				{
+					id: "3A1DE228DF30DC39"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3473F9D39068F519"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "52EBBA947F706939"
+					stat: "minecraft:sleep_in_bed"
+					type: "stat"
+					value: 5
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:red_bed"
+			}
+			shape: "none"
+			x: 23.8353d
+			y: 18.0912d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3E151CB402C0F510"
+			rewards: [
+				{
+					id: "764596E014E1B8C2"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "157A3961AF875E2C"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "34E2110F48048370"
+					stat: "minecraft:sleep_in_bed"
+					type: "stat"
+					value: 25
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:red_bed"
+			}
+			shape: "none"
+			x: 15.801d
+			y: 19.5093d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1F0A8B2F9D281188"
+			rewards: [
+				{
+					id: "38AF549A01A2DA5F"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "10E69EA209083B18"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3BE968C21D7342F5"
+					stat: "minecraft:sleep_in_bed"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:red_bed"
+			}
+			shape: "none"
+			x: 17.4006d
+			y: 19.5456d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7B0F81B471789037"
+			rewards: [
+				{
+					id: "19FDEE0CBF2A3FD4"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "331CD74B2F9C834F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "14A2AB00B75631D1"
+					stat: "minecraft:enchant_item"
+					type: "stat"
+					value: 5
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:enchanting_table"
+			}
+			shape: "none"
+			x: 19.0002d
+			y: 19.5819d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7B6282227BDFA54D"
+			rewards: [
+				{
+					id: "55F49A72D81227E8"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3DFB2670B46AB951"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7507C31940773B43"
+					stat: "minecraft:enchant_item"
+					type: "stat"
+					value: 25
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:enchanting_table"
+			}
+			shape: "none"
+			x: 20.5998d
+			y: 19.6181d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5655E1993481F4E3"
+			rewards: [
+				{
+					id: "18EAB1936E27ECCE"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3D9B11321FC60762"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5397D1009B056FFF"
+					stat: "minecraft:enchant_item"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:enchanting_table"
+			}
+			shape: "none"
+			x: 22.1994d
+			y: 19.6544d
+		}
+		{
+			icon_scale: 1.3d
+			id: "58384232E16B8E74"
+			rewards: [
+				{
+					id: "7F319BC4CF80BFC6"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7C525F5755793FF1"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3E6A638FC0E26E68"
+					stat: "minecraft:open_chest"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:chest"
+			}
+			shape: "none"
+			x: 23.799d
+			y: 19.6907d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5B1606E18B5BFC73"
+			rewards: [
+				{
+					id: "790041D88F22EF36"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "30E24BB7A1DBD285"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "70449F3025CCB4A4"
+					stat: "minecraft:open_chest"
+					type: "stat"
+					value: 1000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:chest"
+			}
+			shape: "none"
+			x: 15.7647d
+			y: 21.1088d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5362942D3F5F9B51"
+			rewards: [
+				{
+					id: "5E3D0E72A8BD7DF0"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1422FB6BF5C5CDB3"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "79FBA89192D7E958"
+					stat: "minecraft:open_chest"
+					type: "stat"
+					value: 5000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:chest"
+			}
+			shape: "none"
+			x: 17.3643d
+			y: 21.1451d
+		}
+		{
+			icon_scale: 1.3d
+			id: "34C838C01BD9530B"
+			rewards: [
+				{
+					id: "7DACB21FA97D9D31"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1D56ACFABB05EF2C"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7C2226CCD840414F"
+					stat: "minecraft:target_hit"
+					type: "stat"
+					value: 10
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:target"
+			}
+			shape: "none"
+			x: 18.9639d
+			y: 21.1814d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5D1AFA4244E76638"
+			rewards: [
+				{
+					id: "3D524131D6B0E8CC"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "52A18EA643E33AC5"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "74B13B1591E120AF"
+					stat: "minecraft:target_hit"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:target"
+			}
+			shape: "none"
+			x: 20.5635d
+			y: 21.2177d
+		}
+		{
+			icon_scale: 1.3d
+			id: "55FBDF2536685B4B"
+			rewards: [
+				{
+					id: "5E0E930B333ADEBE"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1BD2ACDE9C5A85A3"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1A666EA93EC653C0"
+					stat: "minecraft:target_hit"
+					type: "stat"
+					value: 500
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:target"
+			}
+			shape: "none"
+			x: 22.1631d
+			y: 21.254d
+		}
+		{
+			icon_scale: 1.3d
+			id: "726FD06AE9AF323F"
+			rewards: [
+				{
+					id: "7BCE8C194CC5D3FB"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "780681D0D337A798"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7852BF498793CB3C"
+					stat: "minecraft:bell_ring"
+					type: "stat"
+					value: 10
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:bell"
+			}
+			shape: "none"
+			x: 23.7627d
+			y: 21.2903d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7F2635E56C18B009"
+			rewards: [
+				{
+					id: "11643306B650B685"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3CBEEEAD048DEA7D"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "71233B7400BC4F69"
+					stat: "minecraft:bell_ring"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:bell"
+			}
+			shape: "none"
+			x: 15.7284d
+			y: 22.7084d
+		}
+		{
+			icon_scale: 1.3d
+			id: "739FC4078F15884B"
+			rewards: [
+				{
+					id: "74364D5DE275210F"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "79850C2EE0DDFE6C"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "17EE2FF2AB84ACC3"
+					stat: "minecraft:raid_win"
+					type: "stat"
+					value: 1
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:crossbow"
+			}
+			shape: "none"
+			x: 17.328d
+			y: 22.7447d
+		}
+		{
+			icon_scale: 1.3d
+			id: "755E74AA8C91E15E"
+			rewards: [
+				{
+					id: "303E3E5332F22C46"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7E9800EB108CF3CB"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "71F1CC25EA43B11C"
+					stat: "minecraft:raid_win"
+					type: "stat"
+					value: 5
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:crossbow"
+			}
+			shape: "none"
+			x: 18.9276d
+			y: 22.781d
+		}
+		{
+			icon_scale: 1.3d
+			id: "573B9DB74D59868F"
+			rewards: [
+				{
+					id: "14BE9EFF7F01FB79"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "10A56644D29D3172"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "72967C93BD8218A9"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 100
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:iron_sword"
+			}
+			shape: "none"
+			x: 20.5272d
+			y: 22.8173d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7F7E5DABD4C390D2"
+			rewards: [
+				{
+					id: "17068654343DD052"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "18E5E16D634626A7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1F7C1B923D6B9C43"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 1000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:iron_sword"
+			}
+			shape: "none"
+			x: 22.1268d
+			y: 22.8536d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5C35D9A5ECE81BE4"
+			rewards: [
+				{
+					id: "318F57E8DF7210F7"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5AD3C19F91E9BCE2"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "39E95D58561E5BEA"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 5000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:iron_sword"
+			}
+			shape: "none"
+			x: 23.7264d
+			y: 22.8899d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1B26200688C84CB9"
+			rewards: [
+				{
+					id: "369F4992D8C0907E"
+					type: "xp"
+					xp: 150
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "189053E20BB89198"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "11B59E01D74AD2B3"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 10000
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:iron_sword"
+			}
+			shape: "none"
+			x: 15.6921d
+			y: 24.308d
+		}
+		{
+			dependencies: [
+				"3355016BB1F14D0E"
+				"3410F9A0D0F8A8D6"
+				"59EB2E1509219107"
+				"3F071F0F69A8A436"
+				"1E326C7B4F704EC4"
+				"53BFE86A9B783ED3"
+				"1B0AFDC17CDA913B"
+				"36AC33B34B2B1F3F"
+				"1791F54A20AD6FE4"
+				"17744606909473C4"
+				"3CE490C23FAA6AF7"
+				"3A315D2D4EAE1538"
+				"3E151CB402C0F510"
+				"1F0A8B2F9D281188"
+				"7B0F81B471789037"
+				"7B6282227BDFA54D"
+				"5655E1993481F4E3"
+				"58384232E16B8E74"
+				"5B1606E18B5BFC73"
+				"5362942D3F5F9B51"
+				"34C838C01BD9530B"
+				"5D1AFA4244E76638"
+				"55FBDF2536685B4B"
+				"726FD06AE9AF323F"
+				"7F2635E56C18B009"
+				"739FC4078F15884B"
+				"755E74AA8C91E15E"
+				"573B9DB74D59868F"
+				"7F7E5DABD4C390D2"
+				"5C35D9A5ECE81BE4"
+				"1B26200688C84CB9"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "minecraft:cake"
+			}
+			id: "3E119809020326D1"
+			rewards: [
+				{
+					id: "33FAD5140EE5CAF7"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "7E72398F572CE612"
+					item: {
+						count: 1
+						id: "minecraft:cake"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3692B9CDD5192EC9"
+					tags: [
+						"neoplex_plex_30"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "1F52DE2297315A7B"
+					type: "checkmark"
+				}
+			]
+			x: 24.1271d
+			y: 14.0467d
+		}
+	]
+}

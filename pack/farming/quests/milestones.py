@@ -10,6 +10,14 @@ def each(names, pattern):
     return " ".join(pattern.format(n) for n in names.split())
 
 
+ICONS = {"walk_one_cm": "leather_boots", "sprint_one_cm": "golden_boots", "swim_one_cm": "water_bucket",
+         "walk_under_water_one_cm": "turtle_helmet", "climb_one_cm": "ladder", "crouch_one_cm": "leather_leggings",
+         "jump": "rabbit_foot", "boat_one_cm": "oak_boat", "horse_one_cm": "saddle", "minecart_one_cm": "minecart",
+         "aviate_one_cm": "elytra", "strider_one_cm": "warped_fungus_on_a_stick", "pig_one_cm": "carrot_on_a_stick",
+         "fish_caught": "fishing_rod", "animals_bred": "wheat", "traded_with_villager": "emerald", "sleep_in_bed": "red_bed",
+         "enchant_item": "enchanting_table", "open_chest": "chest", "target_hit": "target", "bell_ring": "bell",
+         "raid_win": "crossbow", "mob_kills": "iron_sword"}
+
 MILESTONES = [
     ("On Your Own Two Feet", "minecraft:leather_boots", "Every step counts, wherever you go.", "stat", [
         ("Walk {} Blocks", "walk_one_cm", (1000, 5000, 10000, 25000, 50000, 100000, 250000)),

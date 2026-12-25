@@ -1,0 +1,6625 @@
+{
+	autofocus_id: "52C618B8BEBBF51E"
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_parts"
+	group: "3BD2F24793FE076E"
+	icon: {
+		count: 1
+		id: "create:large_cogwheel"
+	}
+	id: "7E0B3B0335C0405B"
+	images: [
+		{
+			height: 12.1333d
+			id: "59C487C19966EDA3"
+			image: "neoplexnames:textures/quests/create_parts_0.png"
+			order: 2
+			position_locked: true
+			rotation: -1.6d
+			width: 13.5333d
+			x: 5.8d
+			y: 5.2d
+		}
+		{
+			height: 0.875d
+			id: "51C79CC01B53A139"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: -1.6d
+			width: 5.6d
+			x: 3.3808d
+			y: 0.9659d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 17.7333d
+			id: "37EDE7A32D866486"
+			image: "neoplexnames:textures/quests/create_parts_1.png"
+			order: 2
+			position_locked: true
+			rotation: 1.8d
+			width: 13.5333d
+			x: 19.8d
+			y: 7.6d
+		}
+		{
+			height: 0.875d
+			id: "388EE6B6C50CB3E8"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 1.8d
+			width: 3.7333d
+			x: 16.912d
+			y: 0.8059d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 15.8667d
+			id: "17917FF55403C921"
+			image: "neoplexnames:textures/quests/create_parts_2.png"
+			order: 2
+			position_locked: true
+			rotation: 1.3d
+			width: 13.5333d
+			x: 33.8d
+			y: 6.8d
+		}
+		{
+			height: 0.875d
+			id: "1E4331A3D2E2578E"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 1.3d
+			width: 8.1667d
+			x: 32.7342d
+			y: 0.8743d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 10.2667d
+			id: "542D3FD8785CFD3C"
+			image: "neoplexnames:textures/quests/create_parts_3.png"
+			order: 2
+			position_locked: true
+			rotation: -1.9d
+			width: 13.5333d
+			x: 5.8d
+			y: 17.2d
+		}
+		{
+			height: 0.875d
+			id: "5395DF2478A92EE1"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: -1.9d
+			width: 8.1667d
+			x: 4.4846d
+			y: 13.7417d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 12.1333d
+			id: "5B043346B1EBD045"
+			image: "neoplexnames:textures/quests/create_parts_4.png"
+			order: 2
+			position_locked: true
+			rotation: -1.6d
+			width: 13.5333d
+			x: 33.8d
+			y: 21.2d
+		}
+		{
+			height: 0.875d
+			id: "34690D1B3239294B"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: -1.6d
+			width: 7.9333d
+			x: 32.3804d
+			y: 16.938d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 15.8667d
+			id: "56CC5F4AD1F68B55"
+			image: "neoplexnames:textures/quests/create_parts_5.png"
+			order: 2
+			position_locked: true
+			rotation: 1.8d
+			width: 13.5333d
+			x: 19.8d
+			y: 24.4d
+		}
+		{
+			height: 0.875d
+			id: "1834E59688BCA1E3"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 1.8d
+			width: 8.1667d
+			x: 18.7859d
+			y: 18.4652d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 52.7333d
+			id: "5B93F712C774EC57"
+			image: "neoplexnames:textures/quests/create_parts_6.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 62.5333d
+			x: 19.8d
+			y: 15.6d
+		}
+		{
+			height: 4.9d
+			id: "135EFE6CC7DE5489"
+			image: "item:create:goggles"
+			order: 1
+			position_locked: true
+			rotation: -8.680036105168503d
+			width: 4.9d
+			x: 11.3d
+			y: 24.6d
+		}
+		{
+			height: 4.9d
+			id: "746A70A79A94E81F"
+			image: "item:create:wrench"
+			order: 1
+			position_locked: true
+			rotation: -15.020158971027064d
+			width: 4.9d
+			x: 28.1d
+			y: 29.5d
+		}
+		{
+			height: 4.9d
+			id: "3F12F820292C50DB"
+			image: "item:create:precision_mechanism"
+			order: 1
+			position_locked: true
+			rotation: -10.10324247172868d
+			width: 4.9d
+			x: 6.4d
+			y: 23.9d
+		}
+		{
+			height: 4.9d
+			id: "1DB016EEC90E95F6"
+			image: "item:create:andesite_alloy"
+			order: 1
+			position_locked: true
+			rotation: 15.987307516700792d
+			width: 4.9d
+			x: 12.0d
+			y: 28.8d
+		}
+		{
+			height: 0.1167d
+			id: "52C618B8BEBBF51E"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 19.8d
+			y: 7.0d
+		}
+	]
+	order_index: 16
+	quest_links: []
+	quests: [
+		{
+			icon_scale: 1.3d
+			id: "3D763BDFA7714F2D"
+			rewards: [
+				{
+					id: "59B63F74DCA2D295"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5314837944C449BB"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7BAB2734DC2B8DBB"
+					item: {
+						count: 1
+						id: "create:belt_connector"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.7569d
+			y: 3.7123d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5B25D3360BEC82EE"
+			rewards: [
+				{
+					id: "7AB7A2946126C2B5"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1C4B927708A200E7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1731E93523B03032"
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.3563d
+			y: 3.6676d
+		}
+		{
+			icon_scale: 1.3d
+			id: "783C01803DA96A57"
+			rewards: [
+				{
+					id: "36B1B7A03547F509"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7E80C7377934AE2E"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "125B98D07BE98F78"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 4.9556d
+			y: 3.623d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3B4E776F64F1A2B5"
+			rewards: [
+				{
+					id: "594329AFA50FEA00"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7D5A5A2E87AD290D"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "59B481D1836FD899"
+					item: {
+						count: 1
+						id: "create:large_cogwheel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.555d
+			y: 3.5783d
+		}
+		{
+			icon_scale: 1.3d
+			id: "38709C51D372B6D2"
+			rewards: [
+				{
+					id: "56F44DC4EC506CE3"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5838D466E021C928"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "168204D9951C3531"
+					item: {
+						count: 1
+						id: "create:clutch"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.1544d
+			y: 3.5336d
+		}
+		{
+			icon_scale: 1.3d
+			id: "572B7BA9C6B0A963"
+			rewards: [
+				{
+					id: "134F34810F6F0CC4"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "58BFA97EC2039DB9"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "72EE207D0A40A62E"
+					item: {
+						count: 1
+						id: "create:encased_chain_drive"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 9.7538d
+			y: 3.4889d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1D1740AED04B8849"
+			rewards: [
+				{
+					id: "317B967F18F08077"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7121A6F8897ED292"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "589B83AF39134044"
+					item: {
+						count: 1
+						id: "create:speedometer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.8016d
+			y: 5.3117d
+		}
+		{
+			icon_scale: 1.3d
+			id: "74BC3FED2C153071"
+			rewards: [
+				{
+					id: "56E027CBC1650DBD"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1A7909782DED92E5"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "37EB86C70AD5A42A"
+					item: {
+						count: 1
+						id: "create:hand_crank"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.4009d
+			y: 5.267d
+		}
+		{
+			icon_scale: 1.3d
+			id: "575A2BD3C40D7C08"
+			rewards: [
+				{
+					id: "320A544A62BEEDC3"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3C0214DCCB00D85C"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "769F74B43042C6B7"
+					item: {
+						count: 1
+						id: "create:water_wheel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 5.0003d
+			y: 5.2223d
+		}
+		{
+			icon_scale: 1.3d
+			id: "517B192BA65DCE41"
+			rewards: [
+				{
+					id: "7DD798D69ACFDB59"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "399640E9321F0FA3"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3F87C425BE377E3E"
+					item: {
+						count: 1
+						id: "create:windmill_bearing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.5997d
+			y: 5.1777d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5FF4D6585FC46A74"
+			rewards: [
+				{
+					id: "779BE552B62E481F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5432DAB8CC689B08"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5AD433642E6A6203"
+					item: {
+						count: 1
+						id: "create:flywheel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.1991d
+			y: 5.133d
+		}
+		{
+			icon_scale: 1.3d
+			id: "72A3A08CDEAF85B9"
+			rewards: [
+				{
+					id: "3F46326F6C1C5390"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "144DB6673B1170A9"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "35A8DD866B4CC73C"
+					item: {
+						count: 1
+						id: "create:goggles"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 9.7984d
+			y: 5.0883d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3E557E0DA1A1E188"
+			rewards: [
+				{
+					id: "1B6F73E7A304B501"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "352ADC63654E8AE0"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5321EAD59A5AC759"
+					item: {
+						count: 1
+						id: "create:gearbox"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.8462d
+			y: 6.9111d
+		}
+		{
+			icon_scale: 1.3d
+			id: "16A9F5C2A2C85AD2"
+			rewards: [
+				{
+					id: "5A19144CC9EC0EEA"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3BD6B98B700EA405"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3E99415E6584855F"
+					item: {
+						count: 1
+						id: "create:vertical_gearbox"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.4456d
+			y: 6.8664d
+		}
+		{
+			icon_scale: 1.3d
+			id: "76656DC412E3122F"
+			rewards: [
+				{
+					id: "52449859B9BC0EB1"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7A3FCFC1DF25A358"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1ABFF338F38F1DDA"
+					item: {
+						count: 1
+						id: "create:gearshift"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 5.045d
+			y: 6.8217d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3C9AC800EBB90B0D"
+			rewards: [
+				{
+					id: "37E641FF3425AA7D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "161B114F4D8F3B5E"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "50665FC8F798EF8A"
+					item: {
+						count: 1
+						id: "create:adjustable_chain_gearshift"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.6444d
+			y: 6.777d
+		}
+		{
+			icon_scale: 1.3d
+			id: "340C10A7726FB403"
+			rewards: [
+				{
+					id: "199254D74EE85FFD"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "36C7EC7CBCC9E5E2"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1B828190EFB99AA4"
+					item: {
+						count: 1
+						id: "create:chain_conveyor"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.2437d
+			y: 6.7324d
+		}
+		{
+			icon_scale: 1.3d
+			id: "79F162E3CBDC506D"
+			rewards: [
+				{
+					id: "19146AC38E94CA1B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "77EC897F850CE412"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "162162FA5A5B1C84"
+					item: {
+						count: 1
+						id: "create:sequenced_gearshift"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 9.8431d
+			y: 6.6877d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5912944D20310633"
+			rewards: [
+				{
+					id: "10C0E46058756A2C"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "50AAB0660C6E724A"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "332A8D8DBCD6EA1F"
+					item: {
+						count: 1
+						id: "create:rotation_speed_controller"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.8909d
+			y: 8.5104d
+		}
+		{
+			icon_scale: 1.3d
+			id: "586B195C92D0BA6E"
+			rewards: [
+				{
+					id: "5A21106173219F50"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "354EA3ACCAA469C7"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3B20A559661EE969"
+					item: {
+						count: 1
+						id: "create:stressometer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.4903d
+			y: 8.4658d
+		}
+		{
+			icon_scale: 1.3d
+			id: "57C8C63C2ACB220E"
+			rewards: [
+				{
+					id: "10A94F459FF9D2DA"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "796CDD73084E892E"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1A539163354DF811"
+					item: {
+						count: 1
+						id: "create:large_water_wheel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 5.0897d
+			y: 8.4211d
+		}
+		{
+			icon_scale: 1.3d
+			id: "53AA538C1270687D"
+			rewards: [
+				{
+					id: "10A7C9EF8FEAE529"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3DD4FC2035C88C76"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3BECC7E7A990F4C5"
+					item: {
+						count: 1
+						id: "create:steam_engine"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.689d
+			y: 8.3764d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3C152BC9A5D67B91"
+			rewards: [
+				{
+					id: "11BAF601C16B9400"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "37375998AA07373A"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "593A3AC88AE88BD9"
+					item: {
+						count: 1
+						id: "create:wrench"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.2884d
+			y: 8.3317d
+		}
+		{
+			dependencies: [
+				"3D763BDFA7714F2D"
+				"5B25D3360BEC82EE"
+				"783C01803DA96A57"
+				"3B4E776F64F1A2B5"
+				"38709C51D372B6D2"
+				"572B7BA9C6B0A963"
+				"1D1740AED04B8849"
+				"74BC3FED2C153071"
+				"575A2BD3C40D7C08"
+				"517B192BA65DCE41"
+				"5FF4D6585FC46A74"
+				"72A3A08CDEAF85B9"
+				"3E557E0DA1A1E188"
+				"16A9F5C2A2C85AD2"
+				"76656DC412E3122F"
+				"3C9AC800EBB90B0D"
+				"340C10A7726FB403"
+				"79F162E3CBDC506D"
+				"5912944D20310633"
+				"586B195C92D0BA6E"
+				"57C8C63C2ACB220E"
+				"53AA538C1270687D"
+				"3C152BC9A5D67B91"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:cuckoo_clock"
+			}
+			id: "7502B0F9E4C7876F"
+			rewards: [
+				{
+					id: "7F3E293F5FE8AEF3"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "53597959E73E9FAD"
+					item: {
+						count: 1
+						id: "create:cuckoo_clock"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "389DB850FF86A87E"
+					tags: [
+						"neoplex_plex_15"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "71E9B2D314F85DCF"
+					type: "checkmark"
+				}
+			]
+			x: 9.8853d
+			y: 1.0343d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5860A6E7A321D733"
+			rewards: [
+				{
+					id: "319837BA1C3FC653"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5D9C793F62AEE500"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "567864B70A5BE787"
+					item: {
+						count: 1
+						id: "create:mechanical_crafter"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.9276d
+			y: 3.4763d
+		}
+		{
+			icon_scale: 1.3d
+			id: "18998B3D0FF3A8AF"
+			rewards: [
+				{
+					id: "7FC4B06C910DDC02"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7008A13996EBB885"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3D916F80A4692758"
+					item: {
+						count: 1
+						id: "create:chute"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.5268d
+			y: 3.5266d
+		}
+		{
+			icon_scale: 1.3d
+			id: "31B83DD7571857A4"
+			rewards: [
+				{
+					id: "3588ACDC982F37F1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B10608D9BF64374"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "300B962597CD17E7"
+					item: {
+						count: 1
+						id: "create:filter"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 19.126d
+			y: 3.5768d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5FD9EF554ABF7E8D"
+			rewards: [
+				{
+					id: "50AD080E6F621160"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "37665F74814A62BE"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1E786CCBFA5526EE"
+					item: {
+						count: 1
+						id: "create:attribute_filter"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.7252d
+			y: 3.6271d
+		}
+		{
+			icon_scale: 1.3d
+			id: "795BD2FC7AA8F558"
+			rewards: [
+				{
+					id: "358039A0EB6BDC79"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "52FEE1C1C2AFBDBC"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7F4B008E013774C5"
+					item: {
+						count: 1
+						id: "create:package_filter"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.3245d
+			y: 3.6774d
+		}
+		{
+			icon_scale: 1.3d
+			id: "76ABE67B6DFA8395"
+			rewards: [
+				{
+					id: "541C67C338432CF0"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7509AB5FCD2A5EE8"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "32C272516A26CD37"
+					item: {
+						count: 1
+						id: "create:crushing_wheel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.9237d
+			y: 3.7276d
+		}
+		{
+			icon_scale: 1.3d
+			id: "30CDE8AF8D29A022"
+			rewards: [
+				{
+					id: "7A2C93380225FD1A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1AF5CE81170D8FE1"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "12435E20113634A0"
+					item: {
+						count: 1
+						id: "create:basin"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.8774d
+			y: 5.0755d
+		}
+		{
+			icon_scale: 1.3d
+			id: "100076CF382A7826"
+			rewards: [
+				{
+					id: "30F892D5D5773CB0"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3457555FB1D6E667"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "76EFCC7758BB84B7"
+					item: {
+						count: 1
+						id: "create:empty_blaze_burner"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.4766d
+			y: 5.1258d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7002EEFEBDA2516B"
+			rewards: [
+				{
+					id: "3188714F6E1583D6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "769039C12B86BF75"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "36D1B0377E1793E8"
+					item: {
+						count: 1
+						id: "create:depot"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 19.0758d
+			y: 5.1761d
+		}
+		{
+			icon_scale: 1.3d
+			id: "51EBA0D03F34CF41"
+			rewards: [
+				{
+					id: "14ADF21FA9AB97E5"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "37828CE37B44F4AA"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "71C85711F880AEFB"
+					item: {
+						count: 1
+						id: "create:encased_fan"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.675d
+			y: 5.2263d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5B98B0598213B8ED"
+			rewards: [
+				{
+					id: "7A8D997A6B345DD1"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "10B4BB36134735F0"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3D2CCE1F713A7D50"
+					item: {
+						count: 1
+						id: "create:nozzle"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.2742d
+			y: 5.2766d
+		}
+		{
+			icon_scale: 1.3d
+			id: "50B57CFB74A699F0"
+			rewards: [
+				{
+					id: "5B8B5341A45EC44A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "387D1CE994511435"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5E70DA0BB9992EB4"
+					item: {
+						count: 1
+						id: "create:turntable"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.8734d
+			y: 5.3268d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7B984E4DDD1EB45C"
+			rewards: [
+				{
+					id: "11525E79D05B20FF"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "70319684655D9108"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1BE15A275689F869"
+					item: {
+						count: 1
+						id: "create:mechanical_drill"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.8271d
+			y: 6.6748d
+		}
+		{
+			icon_scale: 1.3d
+			id: "17583CA08FDE6458"
+			rewards: [
+				{
+					id: "5148657AC54428D4"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "334B11861AD58F31"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1FDC8311F8DC4D97"
+					item: {
+						count: 1
+						id: "create:mechanical_saw"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.4263d
+			y: 6.725d
+		}
+		{
+			icon_scale: 1.3d
+			id: "707034D97AF6FCFE"
+			rewards: [
+				{
+					id: "191D6F88D846B62B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5CF657F0570B0F0E"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "30D1A736FADA6B9D"
+					item: {
+						count: 1
+						id: "create:mechanical_harvester"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 19.0255d
+			y: 6.7753d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5A38D52C95959770"
+			rewards: [
+				{
+					id: "14DE39FB4417C54B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "16DD1C519DA5FB98"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "37AE070E79698264"
+					item: {
+						count: 1
+						id: "create:mechanical_plough"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.6247d
+			y: 6.8255d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3E533D17734D761C"
+			rewards: [
+				{
+					id: "39E5998064BC8524"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "16D9A47830E45279"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "713D70AE26616E72"
+					item: {
+						count: 1
+						id: "create:mechanical_roller"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.2239d
+			y: 6.8758d
+		}
+		{
+			icon_scale: 1.3d
+			id: "12B68A92CB880009"
+			rewards: [
+				{
+					id: "1E70B787337261E2"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1429DD9B02DDBDCB"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "33AB30FE5C08825E"
+					item: {
+						count: 1
+						id: "create:smart_chute"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.8232d
+			y: 6.926d
+		}
+		{
+			icon_scale: 1.3d
+			id: "57C962A115775B8B"
+			rewards: [
+				{
+					id: "13827803E90A7FAB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7043968542B71766"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "34D1449EDB5C47A7"
+					item: {
+						count: 1
+						id: "create:andesite_funnel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.7768d
+			y: 8.274d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5D0D19979F38673C"
+			rewards: [
+				{
+					id: "5218440415245FA6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "744520DB081597F6"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "36572095940F72C6"
+					item: {
+						count: 1
+						id: "create:brass_funnel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.3761d
+			y: 8.3242d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1474E3B46339A582"
+			rewards: [
+				{
+					id: "721FC6B549B9991C"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "701A7DA7E289EF53"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5983BE5F4413A6CA"
+					item: {
+						count: 1
+						id: "create:andesite_tunnel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 18.9753d
+			y: 8.3745d
+		}
+		{
+			icon_scale: 1.3d
+			id: "13A0796D9AF1A44A"
+			rewards: [
+				{
+					id: "58C25D515521C031"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "56E365ADAB7D0C1E"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "19B1E31295749D1C"
+					item: {
+						count: 1
+						id: "create:brass_tunnel"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.5745d
+			y: 8.4247d
+		}
+		{
+			icon_scale: 1.3d
+			id: "56F3B27F78398648"
+			rewards: [
+				{
+					id: "7A9743AA680CB72A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "770FAB0580D65E3F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "73F668F0B7447826"
+					item: {
+						count: 1
+						id: "create:item_vault"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.1737d
+			y: 8.475d
+		}
+		{
+			icon_scale: 1.3d
+			id: "31E98E477EC540F6"
+			rewards: [
+				{
+					id: "145740CF77587C5E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "78F611CD4A15EE3A"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "314F018133318744"
+					item: {
+						count: 1
+						id: "create:item_hatch"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.7729d
+			y: 8.5252d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1DE19EA20D8AD9BA"
+			rewards: [
+				{
+					id: "5587FE11CA94E151"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "34B45DCFEF6717B7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7EDC456E55E0FE84"
+					item: {
+						count: 1
+						id: "create:packager"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.7266d
+			y: 9.8732d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1430BFAFC0278484"
+			rewards: [
+				{
+					id: "57691C68529D2850"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "319B67ADFA63AB19"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5B0824DD38A9D9B2"
+					item: {
+						count: 1
+						id: "create:repackager"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.3258d
+			y: 9.9234d
+		}
+		{
+			icon_scale: 1.3d
+			id: "59F5A805641459A2"
+			rewards: [
+				{
+					id: "5DC391134854586D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5FAAA4F80FD8706D"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3F95C6D366677BD0"
+					item: {
+						count: 1
+						id: "create:package_frogport"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 18.925d
+			y: 9.9737d
+		}
+		{
+			icon_scale: 1.3d
+			id: "14002203694A178E"
+			rewards: [
+				{
+					id: "5807976167692875"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "11D75AFA941B4933"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "74A05B4E50C4D03A"
+					item: {
+						count: 1
+						id: "create:stock_link"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.5242d
+			y: 10.0239d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3BD5F5E348D8B8AA"
+			rewards: [
+				{
+					id: "19D487A02A36BA14"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7A0204B56EB20F60"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "190073941CFF970D"
+					item: {
+						count: 1
+						id: "create:millstone"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.1234d
+			y: 10.0742d
+		}
+		{
+			icon_scale: 1.3d
+			id: "13EAA21FA27800F9"
+			rewards: [
+				{
+					id: "5BEC2183D8D4273C"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1BED90B196A2B04D"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5DCD729E3BADF0A4"
+					item: {
+						count: 1
+						id: "create:mechanical_press"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.7226d
+			y: 10.1245d
+		}
+		{
+			icon_scale: 1.3d
+			id: "72A8EEFB9F511378"
+			rewards: [
+				{
+					id: "7C4855EF499ABD0C"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7F5AC02E1336C490"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1DCFCE92A480F09F"
+					item: {
+						count: 1
+						id: "create:mechanical_mixer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.6763d
+			y: 11.4724d
+		}
+		{
+			icon_scale: 1.3d
+			id: "532A59506C606434"
+			rewards: [
+				{
+					id: "3B8ABFE1BA1BEF9A"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "35A3C5F24D1FD297"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5A6B849460FE4527"
+					item: {
+						count: 1
+						id: "create:weighted_ejector"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.2755d
+			y: 11.5226d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5A6E7A24D2AF1BE4"
+			rewards: [
+				{
+					id: "53D04C0405FABB56"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "34F78E8EE0A349BD"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1E93CC57DC6CB61C"
+					item: {
+						count: 1
+						id: "create:deployer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 18.8748d
+			y: 11.5729d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7BA1A8357D6FB4DB"
+			rewards: [
+				{
+					id: "1BDF06C9736998F8"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5F91425407C5BDF3"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3F54CCF3AA8A4A44"
+					item: {
+						count: 1
+						id: "create:mechanical_arm"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.474d
+			y: 11.6232d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1018D5821481BA34"
+			rewards: [
+				{
+					id: "1FE4E21A8DEE2C74"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "10C532497B97B9C3"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1BF1258C061EFBD7"
+					item: {
+						count: 1
+						id: "create:stock_ticker"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.0732d
+			y: 11.6734d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7FDBCF48E4079F49"
+			rewards: [
+				{
+					id: "735ED11EFCCEE460"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "316D9A92F993FCDD"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7C0E8C8B4897C3A8"
+					item: {
+						count: 1
+						id: "create:redstone_requester"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.6724d
+			y: 11.7237d
+		}
+		{
+			icon_scale: 1.3d
+			id: "317673AE9541B46A"
+			rewards: [
+				{
+					id: "3C4DF3DD71A1F7E8"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "79B6085B8AD6FD19"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3FB1A71803EB47A2"
+					item: {
+						count: 1
+						id: "create:factory_gauge"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.6261d
+			y: 13.0716d
+		}
+		{
+			dependencies: [
+				"5860A6E7A321D733"
+				"18998B3D0FF3A8AF"
+				"31B83DD7571857A4"
+				"5FD9EF554ABF7E8D"
+				"795BD2FC7AA8F558"
+				"76ABE67B6DFA8395"
+				"30CDE8AF8D29A022"
+				"100076CF382A7826"
+				"7002EEFEBDA2516B"
+				"51EBA0D03F34CF41"
+				"5B98B0598213B8ED"
+				"50B57CFB74A699F0"
+				"7B984E4DDD1EB45C"
+				"17583CA08FDE6458"
+				"707034D97AF6FCFE"
+				"5A38D52C95959770"
+				"3E533D17734D761C"
+				"12B68A92CB880009"
+				"57C962A115775B8B"
+				"5D0D19979F38673C"
+				"1474E3B46339A582"
+				"13A0796D9AF1A44A"
+				"56F3B27F78398648"
+				"31E98E477EC540F6"
+				"1DE19EA20D8AD9BA"
+				"1430BFAFC0278484"
+				"59F5A805641459A2"
+				"14002203694A178E"
+				"3BD5F5E348D8B8AA"
+				"13EAA21FA27800F9"
+				"72A8EEFB9F511378"
+				"532A59506C606434"
+				"5A6E7A24D2AF1BE4"
+				"7BA1A8357D6FB4DB"
+				"1018D5821481BA34"
+				"7FDBCF48E4079F49"
+				"317673AE9541B46A"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:desk_bell"
+			}
+			id: "7A7B0A55EF1E9554"
+			rewards: [
+				{
+					id: "5244E04EECD583C9"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1BB4B7F312C2A338"
+					item: {
+						count: 1
+						id: "create:desk_bell"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5FCC3959C858640F"
+					tags: [
+						"neoplex_plex_20"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "50787F97FAA8D7A5"
+					type: "checkmark"
+				}
+			]
+			x: 24.2005d
+			y: 1.2851d
+		}
+		{
+			icon_scale: 1.3d
+			id: "310DE3760F8C6550"
+			rewards: [
+				{
+					id: "5C753C5F3545B3F1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1DF352DC4A69C050"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5484D742471D1FBE"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.8736d
+			y: 3.5101d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7A21B27538B6A52F"
+			rewards: [
+				{
+					id: "122F3EB2BBEC67DC"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5149B197FB32C0C5"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "72BAF0BA99D49B81"
+					item: {
+						count: 1
+						id: "create:fluid_valve"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.4732d
+			y: 3.5464d
+		}
+		{
+			icon_scale: 1.3d
+			id: "34C2C890B8FA88AB"
+			rewards: [
+				{
+					id: "764DEED29E3F1B1F"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1AEA45F2FF6C89AB"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5DD902BE42178019"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 33.0728d
+			y: 3.5827d
+		}
+		{
+			icon_scale: 1.3d
+			id: "31E88D6EC8B50CF4"
+			rewards: [
+				{
+					id: "16BD1B9393D8917B"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5D5737A468A135E7"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "50E4FEF543EC0388"
+					item: {
+						count: 1
+						id: "create:hose_pulley"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.6724d
+			y: 3.619d
+		}
+		{
+			icon_scale: 1.3d
+			id: "174ED6698CB5E039"
+			rewards: [
+				{
+					id: "56BE3D544E455DC4"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7127B0B46D93018F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7EEA52B624A61C91"
+					item: {
+						count: 1
+						id: "create:item_drain"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.272d
+			y: 3.6553d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7F693AEB34235205"
+			rewards: [
+				{
+					id: "53844D39074941F0"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1D0C51951C23EA5C"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "589AA7AFB13098C2"
+					item: {
+						count: 1
+						id: "create:spout"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.8716d
+			y: 3.6916d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7597E94A5E5E41E8"
+			rewards: [
+				{
+					id: "5872AD90A573C644"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "58AD9D5A364A0935"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "569DFFEDF868A717"
+					item: {
+						count: 1
+						id: "create:portable_fluid_interface"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.8373d
+			y: 5.1097d
+		}
+		{
+			icon_scale: 1.3d
+			id: "36C36929191FF052"
+			rewards: [
+				{
+					id: "130679578112D31E"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "17BD0315651901A8"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7568BCB51E79AE80"
+					item: {
+						count: 1
+						id: "create:redstone_contact"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.4369d
+			y: 5.146d
+		}
+		{
+			icon_scale: 1.3d
+			id: "167A2AC0F3A4E13E"
+			rewards: [
+				{
+					id: "52349AAE0E5B0E7E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3913A52480CB1744"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "58715EE7E012EB26"
+					item: {
+						count: 1
+						id: "create:smart_fluid_pipe"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 33.0365d
+			y: 5.1823d
+		}
+		{
+			icon_scale: 1.3d
+			id: "53148129E194BE85"
+			rewards: [
+				{
+					id: "712C5D62CC9279D8"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "100BAF900E01B779"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5CBE5C567BC7E863"
+					item: {
+						count: 1
+						id: "create:copper_valve_handle"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.6361d
+			y: 5.2186d
+		}
+		{
+			icon_scale: 1.3d
+			id: "324FD0A4496CD51B"
+			rewards: [
+				{
+					id: "50C3E6DB2D1D5BD0"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1011F54F92CEABE3"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "18CF21A039429611"
+					item: {
+						count: 1
+						id: "create:steam_whistle"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.2357d
+			y: 5.2549d
+		}
+		{
+			icon_scale: 1.3d
+			id: "51DAA5A5A8FBA0AB"
+			rewards: [
+				{
+					id: "1ABAE73510E772ED"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "183030872E726601"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5CF00835614D3C4B"
+					item: {
+						count: 1
+						id: "create:mechanical_piston"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.8353d
+			y: 5.2912d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1B64DBDD74D5E67A"
+			rewards: [
+				{
+					id: "38762F14647A1F47"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1DD98FEB24D7E171"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "38C6A9C6905A266E"
+					item: {
+						count: 1
+						id: "create:piston_extension_pole"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.801d
+			y: 6.7093d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5DE6F99FF514B212"
+			rewards: [
+				{
+					id: "1FBDE20C6A2DD5B1"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1A21486201CDC37C"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "59358DC9512E32FF"
+					item: {
+						count: 1
+						id: "create:gantry_shaft"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.4006d
+			y: 6.7456d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5C6DD6307FB9AD1C"
+			rewards: [
+				{
+					id: "14AE7F980E9F3C7C"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "35DCACED5E105E6C"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1A63480657FB3D2B"
+					item: {
+						count: 1
+						id: "create:mechanical_bearing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 33.0002d
+			y: 6.7819d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7AF9E83C38D90B0B"
+			rewards: [
+				{
+					id: "1ACD09AB9F703049"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "18833B1B71C7670D"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "36933070C641DC3A"
+					item: {
+						count: 1
+						id: "create:clockwork_bearing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.5998d
+			y: 6.8181d
+		}
+		{
+			icon_scale: 1.3d
+			id: "18275D237C3BC129"
+			rewards: [
+				{
+					id: "71D599FD721A6D42"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "33EF5A54E6AB449D"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3025B7D2BB7950A4"
+					item: {
+						count: 1
+						id: "create:rope_pulley"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.1994d
+			y: 6.8544d
+		}
+		{
+			icon_scale: 1.3d
+			id: "56336360B124DD5B"
+			rewards: [
+				{
+					id: "337E67449C1F5C6A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3BCEFE875E99E2A7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "70D3E4CA1C688272"
+					item: {
+						count: 1
+						id: "create:elevator_pulley"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.799d
+			y: 6.8907d
+		}
+		{
+			icon_scale: 1.3d
+			id: "54CF96087335C31F"
+			rewards: [
+				{
+					id: "13B389AAB8D96753"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7F26B9A6ECAA5487"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "51037C7718464542"
+					item: {
+						count: 1
+						id: "create:cart_assembler"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.7647d
+			y: 8.3088d
+		}
+		{
+			icon_scale: 1.3d
+			id: "398A02EB2C402C7C"
+			rewards: [
+				{
+					id: "194D9D7E38DB3EB9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "39C83DBBB7C89FDC"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "572A2EB9DD794390"
+					item: {
+						count: 1
+						id: "create:controller_rail"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.3643d
+			y: 8.3451d
+		}
+		{
+			icon_scale: 1.3d
+			id: "39CAEB7019B9A0BE"
+			rewards: [
+				{
+					id: "59D809ABA07677FA"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "70DCF7A7B1FFFE01"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3FD804951BC54D3B"
+					item: {
+						count: 1
+						id: "create:linear_chassis"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 32.9639d
+			y: 8.3814d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5D33021D39C62392"
+			rewards: [
+				{
+					id: "332863A72F5BD055"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "31CF6DB4C2C19061"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "125D646011701984"
+					item: {
+						count: 1
+						id: "create:secondary_linear_chassis"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.5635d
+			y: 8.4177d
+		}
+		{
+			icon_scale: 1.3d
+			id: "55F5520865846204"
+			rewards: [
+				{
+					id: "1DAE88D98A816FF2"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1DFB9CFBD88AA43F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "52626FF483C34467"
+					item: {
+						count: 1
+						id: "create:radial_chassis"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.1631d
+			y: 8.454d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1D7CB7F2CA422CBD"
+			rewards: [
+				{
+					id: "51A1E84095E44C86"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "34E20F3B0153E3A3"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "56607A15A5788EC7"
+					item: {
+						count: 1
+						id: "create:sticker"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.7627d
+			y: 8.4903d
+		}
+		{
+			icon_scale: 1.3d
+			id: "51DB5DFFFDEA5343"
+			rewards: [
+				{
+					id: "3EACC83A30B29CAE"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "152E4AC2A5B4E685"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5EEDFC08F238AE91"
+					item: {
+						count: 1
+						id: "create:contraption_controls"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.7284d
+			y: 9.9084d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5E1298AEEFFA45CC"
+			rewards: [
+				{
+					id: "38C347F463BD0C55"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "73436ECF9BC0938F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "580292195262F7A3"
+					item: {
+						count: 1
+						id: "create:portable_storage_interface"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.328d
+			y: 9.9447d
+		}
+		{
+			icon_scale: 1.3d
+			id: "57D46E69E2FAF6E9"
+			rewards: [
+				{
+					id: "3D8B8C4BDD2B32D7"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "55F23869D0A34319"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3CC27D1C8FAEC811"
+					item: {
+						count: 1
+						id: "create:sail_frame"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 32.9276d
+			y: 9.981d
+		}
+		{
+			icon_scale: 1.3d
+			id: "542133EA9BC53DF1"
+			rewards: [
+				{
+					id: "707C6BF3C8F2C079"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "301A5A2A497B783E"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5686545B9CBEBB48"
+					item: {
+						count: 1
+						id: "create:white_sail"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.5272d
+			y: 10.0173d
+		}
+		{
+			icon_scale: 1.3d
+			id: "72816676695FFBAE"
+			rewards: [
+				{
+					id: "3BCC313BA519E6FA"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "119D2BB5A3268F45"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "51C1C1C892AB6092"
+					item: {
+						count: 1
+						id: "create:super_glue"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.1268d
+			y: 10.0536d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3FD3B1031566CB3A"
+			rewards: [
+				{
+					id: "39B04DEE71404EFA"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "73B9AC050CCF0285"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "381A8F839E347022"
+					item: {
+						count: 1
+						id: "create:mechanical_pump"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.7264d
+			y: 10.0899d
+		}
+		{
+			icon_scale: 1.3d
+			id: "77393796034F61BA"
+			rewards: [
+				{
+					id: "3AEACFB48B4926E8"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1A723328E557C6A2"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "307AB101174F641A"
+					item: {
+						count: 1
+						id: "create:sticky_mechanical_piston"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.6921d
+			y: 11.508d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5FBA1EAF7CE0D79A"
+			rewards: [
+				{
+					id: "70FE8207BBD61F36"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "793458BFFB22EA80"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "34365B9666BA482C"
+					item: {
+						count: 1
+						id: "create:gantry_carriage"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.2917d
+			y: 11.5443d
+		}
+		{
+			dependencies: [
+				"310DE3760F8C6550"
+				"7A21B27538B6A52F"
+				"34C2C890B8FA88AB"
+				"31E88D6EC8B50CF4"
+				"174ED6698CB5E039"
+				"7F693AEB34235205"
+				"7597E94A5E5E41E8"
+				"36C36929191FF052"
+				"167A2AC0F3A4E13E"
+				"53148129E194BE85"
+				"324FD0A4496CD51B"
+				"51DAA5A5A8FBA0AB"
+				"1B64DBDD74D5E67A"
+				"5DE6F99FF514B212"
+				"5C6DD6307FB9AD1C"
+				"7AF9E83C38D90B0B"
+				"18275D237C3BC129"
+				"56336360B124DD5B"
+				"54CF96087335C31F"
+				"398A02EB2C402C7C"
+				"39CAEB7019B9A0BE"
+				"5D33021D39C62392"
+				"55F5520865846204"
+				"1D7CB7F2CA422CBD"
+				"51DB5DFFFDEA5343"
+				"5E1298AEEFFA45CC"
+				"57D46E69E2FAF6E9"
+				"542133EA9BC53DF1"
+				"72816676695FFBAE"
+				"3FD3B1031566CB3A"
+				"77393796034F61BA"
+				"5FBA1EAF7CE0D79A"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:peculiar_bell"
+			}
+			id: "7068AEBDBCAE76D9"
+			rewards: [
+				{
+					id: "1F5C8262B9E3349F"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1D38DF58DB4AD0D4"
+					item: {
+						count: 1
+						id: "create:peculiar_bell"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "76CB3DE70CD905B0"
+					tags: [
+						"neoplex_plex_15"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "30AD1A4BF0710EA4"
+					type: "checkmark"
+				}
+			]
+			x: 38.1271d
+			y: 1.2467d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1E9604FBD3A042AF"
+			rewards: [
+				{
+					id: "1C37953C079433C9"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1C2B68D00CC09C87"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1C12B48866F861BF"
+					item: {
+						count: 1
+						id: "create:placard"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.7757d
+			y: 16.5331d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3EFD609B3D1C669C"
+			rewards: [
+				{
+					id: "7BD61017B3A96B97"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3A175F89626ACB24"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1CB73C1325770050"
+					item: {
+						count: 1
+						id: "create:pulse_repeater"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.3748d
+			y: 16.48d
+		}
+		{
+			icon_scale: 1.3d
+			id: "538AB50A89DC0EBE"
+			rewards: [
+				{
+					id: "353919DCA9689801"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "74420A9E00102316"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "56C30C724E3D214C"
+					item: {
+						count: 1
+						id: "create:pulse_extender"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 4.9739d
+			y: 16.427d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5794DDB3713887C2"
+			rewards: [
+				{
+					id: "128B38778145AB7A"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "32F1D1624F63AB74"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3D93F0B6E5473C11"
+					item: {
+						count: 1
+						id: "create:pulse_timer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.573d
+			y: 16.3739d
+		}
+		{
+			icon_scale: 1.3d
+			id: "76BF7DA05BE6DC17"
+			rewards: [
+				{
+					id: "7DEC883CA4BFE5A8"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1A671C8E5AE27663"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5080694552C03AB0"
+					item: {
+						count: 1
+						id: "create:powered_latch"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.1722d
+			y: 16.3209d
+		}
+		{
+			icon_scale: 1.3d
+			id: "59A88664F37C71A7"
+			rewards: [
+				{
+					id: "12FC3BFC98721546"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1505EF980715CDF8"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3DBD89EB3063D134"
+					item: {
+						count: 1
+						id: "create:powered_toggle_latch"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 9.7713d
+			y: 16.2678d
+		}
+		{
+			icon_scale: 1.3d
+			id: "11566EDFE282425F"
+			rewards: [
+				{
+					id: "1D069D4C2811256E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5777834142DC9B45"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "171FE0DD1A2255DC"
+					item: {
+						count: 1
+						id: "create:content_observer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.8287d
+			y: 18.1322d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7E6C69B750EB5A79"
+			rewards: [
+				{
+					id: "3F1A937AC1302FBB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3DB8EDE8E11E728F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "73C2B40ECCFAAA27"
+					item: {
+						count: 1
+						id: "create:display_link"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.4278d
+			y: 18.0791d
+		}
+		{
+			icon_scale: 1.3d
+			id: "318E50C217316A1C"
+			rewards: [
+				{
+					id: "37EF48DA1CC5D643"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5CB08AF8F4C28559"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "77AA57BAD42456BD"
+					item: {
+						count: 1
+						id: "create:display_board"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 5.027d
+			y: 18.0261d
+		}
+		{
+			icon_scale: 1.3d
+			id: "34EEFE25EE8FD24C"
+			rewards: [
+				{
+					id: "7EF6F5165C094BF9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3A75C418890E24F2"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5636EA93DCFB2A20"
+					item: {
+						count: 1
+						id: "create:nixie_tube"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.6261d
+			y: 17.973d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7ED3B73E83C0F0F5"
+			rewards: [
+				{
+					id: "585456AAA184C6FB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "759C644BC56B5EB8"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "765872E2C00054B3"
+					item: {
+						count: 1
+						id: "create:rose_quartz_lamp"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.2252d
+			y: 17.92d
+		}
+		{
+			icon_scale: 1.3d
+			id: "11DF533EE131F49F"
+			rewards: [
+				{
+					id: "1CF0BF3356CC28D9"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1C3573FF5C66B3D7"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5095A7CAF327D3CF"
+					item: {
+						count: 1
+						id: "create:redstone_link"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 9.8243d
+			y: 17.8669d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3E3D94C4B2FA546D"
+			rewards: [
+				{
+					id: "523D575C545DCFEB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "388E1E91F76D4A75"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "37149560D6E83077"
+					item: {
+						count: 1
+						id: "create:analog_lever"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 1.8818d
+			y: 19.7313d
+		}
+		{
+			icon_scale: 1.3d
+			id: "39A7021F985FB288"
+			rewards: [
+				{
+					id: "19F696EF755D51DC"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "32F5C81DCBC3F2F3"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3C6361CBAD0942C5"
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 3.4809d
+			y: 19.6783d
+		}
+		{
+			icon_scale: 1.3d
+			id: "13DD53F03744377A"
+			rewards: [
+				{
+					id: "1FDDEA9E2EF55B81"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "54B1C3B37E4716CF"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "39FA3A3788798FDA"
+					item: {
+						count: 1
+						id: "create:transmitter"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 5.08d
+			y: 19.6252d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3FC583BF91092926"
+			rewards: [
+				{
+					id: "3F689FB5050DA67B"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3FCFFBABE8C631C2"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "170DECEE1F8E29BF"
+					item: {
+						count: 1
+						id: "create:clipboard"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 6.6791d
+			y: 19.5722d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3DEDD832A4F84596"
+			rewards: [
+				{
+					id: "1F4D42ABE325528C"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1182279C649A81EA"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "54029813359299DA"
+					item: {
+						count: 1
+						id: "create:stockpile_switch"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 8.2783d
+			y: 19.5191d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1163AD87BE1C77E8"
+			rewards: [
+				{
+					id: "57176AD086BF3D67"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B06DDDB5E5C84E0"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3923E3CE67A467C3"
+					item: {
+						count: 1
+						id: "create:linked_controller"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 9.8774d
+			y: 19.4661d
+		}
+		{
+			dependencies: [
+				"1E9604FBD3A042AF"
+				"3EFD609B3D1C669C"
+				"538AB50A89DC0EBE"
+				"5794DDB3713887C2"
+				"76BF7DA05BE6DC17"
+				"59A88664F37C71A7"
+				"11566EDFE282425F"
+				"7E6C69B750EB5A79"
+				"318E50C217316A1C"
+				"34EEFE25EE8FD24C"
+				"7ED3B73E83C0F0F5"
+				"11DF533EE131F49F"
+				"3E3D94C4B2FA546D"
+				"39A7021F985FB288"
+				"13DD53F03744377A"
+				"3FC583BF91092926"
+				"3DEDD832A4F84596"
+				"1163AD87BE1C77E8"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:haunted_bell"
+			}
+			id: "37F9D4B0B8A01735"
+			rewards: [
+				{
+					id: "7F51492F3393756C"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "57290A13B0D9AC1D"
+					item: {
+						count: 1
+						id: "create:haunted_bell"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "73C5C1949E942772"
+					tags: [
+						"neoplex_plex_10"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "7DD4D81929C6B408"
+					type: "checkmark"
+				}
+			]
+			x: 9.8899d
+			y: 13.8125d
+		}
+		{
+			icon_scale: 1.3d
+			id: "70A17BFF72E0FE07"
+			rewards: [
+				{
+					id: "3EA5A28667FE941F"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "191ECCAA77F11A5A"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "52153BDF67CC3578"
+					item: {
+						count: 1
+						id: "create:cardboard_helmet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.7569d
+			y: 19.7123d
+		}
+		{
+			icon_scale: 1.3d
+			id: "799A7172324A91CA"
+			rewards: [
+				{
+					id: "584D3424EC436C73"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1B8B833B0108054D"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "134AE3BBE0A26AA3"
+					item: {
+						count: 1
+						id: "create:cardboard_chestplate"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.3563d
+			y: 19.6676d
+		}
+		{
+			icon_scale: 1.3d
+			id: "326A567989F1A498"
+			rewards: [
+				{
+					id: "343910C87A9E78F6"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "757995FC65E67617"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "75C92292AB8B4395"
+					item: {
+						count: 1
+						id: "create:cardboard_leggings"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 32.9556d
+			y: 19.623d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3FF7951842E25DC4"
+			rewards: [
+				{
+					id: "5797493F90AD5C7A"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5674EF08DA94CACB"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "58B668F6CF2FE0E7"
+					item: {
+						count: 1
+						id: "create:cardboard_boots"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.555d
+			y: 19.5783d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3FF62AE72BE849E4"
+			rewards: [
+				{
+					id: "7B4EA0994E8D8CC3"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5589BD2EC47A7800"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3DA4271181D004F0"
+					item: {
+						count: 1
+						id: "create:cardboard_sword"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.1544d
+			y: 19.5336d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1E00D9EC341A1330"
+			rewards: [
+				{
+					id: "58EB3A201A78E202"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "16CBA4F2A0221DD4"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "70719C97D1A2CD7A"
+					item: {
+						count: 1
+						id: "create:sand_paper"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.7538d
+			y: 19.4889d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7EB323BEE710500C"
+			rewards: [
+				{
+					id: "76779556583B42DF"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5C49E94C2ACCE4F9"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5DE5C75C37827DEC"
+					item: {
+						count: 1
+						id: "create:tree_fertilizer"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.8016d
+			y: 21.3117d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7AA4881DEB0EB9B7"
+			rewards: [
+				{
+					id: "3225D4BD1340DB03"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7F99C2366288363B"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "17AE8B77CD06C1AA"
+					item: {
+						count: 1
+						id: "create:crafting_blueprint"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.4009d
+			y: 21.267d
+		}
+		{
+			icon_scale: 1.3d
+			id: "329A89AE35491051"
+			rewards: [
+				{
+					id: "76ABA08161DE8562"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "35C7A964ED7F364D"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1BE8BB9157AC35E3"
+					item: {
+						count: 1
+						id: "create:empty_schematic"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 33.0003d
+			y: 21.2223d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5308E660A4FCEA73"
+			rewards: [
+				{
+					id: "131B4B830635EE6B"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "552275F63E2EC5C0"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "17E60EB4576D5317"
+					item: {
+						count: 1
+						id: "create:schematic_and_quill"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.5997d
+			y: 21.1777d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3849C822464C2DEB"
+			rewards: [
+				{
+					id: "182E051A672675D5"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3D4797CC45622B14"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "38CB406AE9D7E76F"
+					item: {
+						count: 1
+						id: "create:schematic_table"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.1991d
+			y: 21.133d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1472B12DC3C9DDC7"
+			rewards: [
+				{
+					id: "3967DCA2AC30AE0C"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3B6DA069CB57DF6B"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "197AE09569C3797F"
+					item: {
+						count: 1
+						id: "create:copper_backtank"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.7984d
+			y: 21.0883d
+		}
+		{
+			icon_scale: 1.3d
+			id: "75DA867FA9FD71D1"
+			rewards: [
+				{
+					id: "1B7889A6E5521B81"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1468A833F5E3FF2E"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "731ABC801FA007B9"
+					item: {
+						count: 1
+						id: "create:copper_diving_helmet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.8462d
+			y: 22.9111d
+		}
+		{
+			icon_scale: 1.3d
+			id: "343941057C4BDEC9"
+			rewards: [
+				{
+					id: "5F94E977BF327E39"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1D51ABB031E64966"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "700E06A41A6151ED"
+					item: {
+						count: 1
+						id: "create:copper_diving_boots"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.4456d
+			y: 22.8664d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1686B9440F2EBD18"
+			rewards: [
+				{
+					id: "39C39982D7F79034"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "779CC19BC205C035"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "388F4F7B727B30AE"
+					item: {
+						count: 1
+						id: "create:minecart_coupling"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 33.045d
+			y: 22.8217d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5537809A334F7A75"
+			rewards: [
+				{
+					id: "5D7B417AB061A8D1"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5478E87CA6832CFD"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7CF5DBDEEEF833B0"
+					item: {
+						count: 1
+						id: "create:potato_cannon"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.6444d
+			y: 22.777d
+		}
+		{
+			icon_scale: 1.3d
+			id: "188DB12375DBFCF5"
+			rewards: [
+				{
+					id: "11AB6650D75DC4DD"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7F68BB2C6730947D"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "578D1238CE011DA8"
+					item: {
+						count: 1
+						id: "create:extendo_grip"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.2437d
+			y: 22.7324d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7A06F393BAF3CEC6"
+			rewards: [
+				{
+					id: "784D03B82EEE4AE1"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7ECFF43DE7886BAF"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "32869D0A7C12DE18"
+					item: {
+						count: 1
+						id: "create:wand_of_symmetry"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 37.8431d
+			y: 22.6877d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5D57AEB0B8F66B8A"
+			rewards: [
+				{
+					id: "1E2FC30271FD6867"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5BBB53DE804DD9E1"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "31C799B202238F6D"
+					item: {
+						count: 1
+						id: "create:schematicannon"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 29.8909d
+			y: 24.5104d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7FE1AFDE8621D2D1"
+			rewards: [
+				{
+					id: "1A3AE6CAF88F0662"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7311B67D3A7482E6"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1CC3DF0BF945EC37"
+					item: {
+						count: 1
+						id: "create:brown_toolbox"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 31.4903d
+			y: 24.4658d
+		}
+		{
+			icon_scale: 1.3d
+			id: "58C5E544E1DFB4B9"
+			rewards: [
+				{
+					id: "7E1F6C37BE929597"
+					type: "xp"
+					xp: 400
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3F20D0DF24E727B1"
+					tags: [
+						"neoplex_plex_40"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "553DF2BC2492BBDC"
+					item: {
+						count: 1
+						id: "create:netherite_backtank"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 33.0897d
+			y: 24.4211d
+		}
+		{
+			icon_scale: 1.3d
+			id: "336EB7178E983E40"
+			rewards: [
+				{
+					id: "50735273C244B1A9"
+					type: "xp"
+					xp: 400
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "119293F311E3C646"
+					tags: [
+						"neoplex_plex_40"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "123BFECDDB497B9E"
+					item: {
+						count: 1
+						id: "create:netherite_diving_helmet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 34.689d
+			y: 24.3764d
+		}
+		{
+			icon_scale: 1.3d
+			id: "72616E5AD8309FBE"
+			rewards: [
+				{
+					id: "796C8B184D83F1A4"
+					type: "xp"
+					xp: 400
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "51E6C930D8F65791"
+					tags: [
+						"neoplex_plex_40"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "596FC44AC589B0B4"
+					item: {
+						count: 1
+						id: "create:netherite_diving_boots"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 36.2884d
+			y: 24.3317d
+		}
+		{
+			dependencies: [
+				"70A17BFF72E0FE07"
+				"799A7172324A91CA"
+				"326A567989F1A498"
+				"3FF7951842E25DC4"
+				"3FF62AE72BE849E4"
+				"1E00D9EC341A1330"
+				"7EB323BEE710500C"
+				"7AA4881DEB0EB9B7"
+				"329A89AE35491051"
+				"5308E660A4FCEA73"
+				"3849C822464C2DEB"
+				"1472B12DC3C9DDC7"
+				"75DA867FA9FD71D1"
+				"343941057C4BDEC9"
+				"1686B9440F2EBD18"
+				"5537809A334F7A75"
+				"188DB12375DBFCF5"
+				"7A06F393BAF3CEC6"
+				"5D57AEB0B8F66B8A"
+				"7FE1AFDE8621D2D1"
+				"58C5E544E1DFB4B9"
+				"336EB7178E983E40"
+				"72616E5AD8309FBE"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:pink_toolbox"
+			}
+			id: "7ED14EADB7A33142"
+			rewards: [
+				{
+					id: "343EE906D07ED639"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "38D402C156E133FE"
+					item: {
+						count: 1
+						id: "create:pink_toolbox"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7C24FCB4C578E090"
+					tags: [
+						"neoplex_plex_35"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "34D34B6A91F05781"
+					type: "checkmark"
+				}
+			]
+			x: 37.8853d
+			y: 17.0343d
+		}
+		{
+			icon_scale: 1.3d
+			id: "13225C1150D03129"
+			rewards: [
+				{
+					id: "151AF529745634C7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7316232B8E2DF09B"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "76064C5258653810"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.9025d
+			y: 21.0759d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7A82FC100108C422"
+			rewards: [
+				{
+					id: "55C15BB60F57DB63"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3E6014760C1E7E77"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3F5F7AB070D70645"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:zinc_ingot"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.5017d
+			y: 21.1262d
+		}
+		{
+			icon_scale: 1.3d
+			id: "58C8A75353694251"
+			rewards: [
+				{
+					id: "1F278807FB1EB8E8"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "15965BBDAD05D3B1"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "590AABD00DE15E54"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 19.1009d
+			y: 21.1765d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1C5EB11468C63E8E"
+			rewards: [
+				{
+					id: "76FCB1C139E52D7B"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3BEEBE10C3F964E3"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "571CC13D6D8C5830"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:copper_sheet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.7001d
+			y: 21.2267d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5E8D96D2C729BEF2"
+			rewards: [
+				{
+					id: "1E2CA3663D1FCAEF"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1AB7C16A3E4AA391"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7395180818293A0A"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.2993d
+			y: 21.277d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5E80F776FB473BB1"
+			rewards: [
+				{
+					id: "374E1CB38921ACA0"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5EA47109FC0254AF"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3299E96599C10BDE"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:iron_sheet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.8985d
+			y: 21.3272d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5BE224F8EAD800D9"
+			rewards: [
+				{
+					id: "347A868A3069B735"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1089392751960A38"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3E0ADA637136D20D"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:cinder_flour"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.8522d
+			y: 22.6751d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1AE28A9716D18031"
+			rewards: [
+				{
+					id: "3DA28840BEACAAC4"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "38B41D5D34AFDD1C"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "107B2E2043ED10B5"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:pulp"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.4514d
+			y: 22.7254d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1437C463E522D079"
+			rewards: [
+				{
+					id: "734C7A4B0FDD79D1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5F5E1E7044454FE8"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3AF9F85DFBBE50FF"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:cardboard"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 19.0507d
+			y: 22.7757d
+		}
+		{
+			icon_scale: 1.3d
+			id: "76FABAC5A3DFC057"
+			rewards: [
+				{
+					id: "31975D9E3B343307"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1E2EF8ACE0350840"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "11C7822852A122B3"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:experience_nugget"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.6499d
+			y: 22.8259d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7B258294820052E0"
+			rewards: [
+				{
+					id: "3F8808E00D864995"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "388B20AA61567AFA"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1300F4D39D7549E1"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:brass_casing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.2491d
+			y: 22.8762d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5B51382B16976774"
+			rewards: [
+				{
+					id: "1CC8CB965D03FD33"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "30E141F19DA438C8"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5A1DDAC0280F0A04"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:copper_casing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.8483d
+			y: 22.9264d
+		}
+		{
+			icon_scale: 1.3d
+			id: "1D82B3C145555345"
+			rewards: [
+				{
+					id: "3B8391F6081DDA20"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "79EF9F5096C2CDCC"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1E9CD75050809602"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:blaze_cake"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.802d
+			y: 24.2744d
+		}
+		{
+			icon_scale: 1.3d
+			id: "76B71174882DDE40"
+			rewards: [
+				{
+					id: "738A06D3A48A42D5"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5168771243A2D0CC"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5C1C37AB92C6925D"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:bar_of_chocolate"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.4012d
+			y: 24.3246d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7E249277AD25DE4E"
+			rewards: [
+				{
+					id: "73F861B0BD299365"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "518FE524776F3E90"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7C379C1A8723348C"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 19.0004d
+			y: 24.3749d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7A5520EA3266D4B6"
+			rewards: [
+				{
+					id: "18A7E6EB6D002510"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3D46DCCE39C70213"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "759A9B26D39DE09D"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:chocolate_glazed_berries"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.5996d
+			y: 24.4251d
+		}
+		{
+			icon_scale: 1.3d
+			id: "306E93EF38644689"
+			rewards: [
+				{
+					id: "36DA05EEF9E24B67"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5B4ADCA5CF6A3CED"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5062D73C69943634"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:honeyed_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.1988d
+			y: 24.4754d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7ADFB82BB6317761"
+			rewards: [
+				{
+					id: "7614C0AE400A8235"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "162AFDFEC3FD6B04"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "786FAC60471CB4D2"
+					count: 32L
+					item: {
+						count: 1
+						id: "create:builders_tea"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.798d
+			y: 24.5256d
+		}
+		{
+			icon_scale: 1.3d
+			id: "542C2274B09FDFB6"
+			rewards: [
+				{
+					id: "3E776B3C762498F0"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7C9512B51819CCF5"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7F8B64A379C40D24"
+					item: {
+						count: 1
+						id: "create:chocolate_bucket"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.7517d
+			y: 25.8736d
+		}
+		{
+			icon_scale: 1.3d
+			id: "184BB2DC09F67738"
+			rewards: [
+				{
+					id: "528141B5605E918E"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "729DDC6C655CEF40"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "70F132E7AAD6453F"
+					item: {
+						count: 1
+						id: "create:honey_bucket"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.3509d
+			y: 25.9238d
+		}
+		{
+			icon_scale: 1.3d
+			id: "74AE2A89CF6E000B"
+			rewards: [
+				{
+					id: "7D998A59BAC5DE25"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "531F7D5CFBC61475"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "11CD41189A0311DE"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:golden_sheet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 18.9501d
+			y: 25.9741d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5BD122C03CC016B7"
+			rewards: [
+				{
+					id: "58AE5C0492C85557"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "594CE53B5DDC1FE3"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1029DCCFF58215EB"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:sturdy_sheet"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.5493d
+			y: 26.0243d
+		}
+		{
+			icon_scale: 1.3d
+			id: "11DAD204B49CD297"
+			rewards: [
+				{
+					id: "145D07218BEC9033"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1457A3EDD01098E2"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "163EC36645CDF876"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:rose_quartz"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.1486d
+			y: 26.0746d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3357E2161719E8BB"
+			rewards: [
+				{
+					id: "125070AE26E97F78"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5A6EAD0E8C08DF88"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "58E260223B4609B8"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:polished_rose_quartz"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.7478d
+			y: 26.1249d
+		}
+		{
+			icon_scale: 1.3d
+			id: "53DDD921CB9AE259"
+			rewards: [
+				{
+					id: "31FC52FFBD1F954E"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "70C787A7EB41FB89"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "72E3504714FC5348"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:powdered_obsidian"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.7015d
+			y: 27.4728d
+		}
+		{
+			icon_scale: 1.3d
+			id: "5C4FD63F3253D9CA"
+			rewards: [
+				{
+					id: "557E9FDBECDCD96D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "56E7841130D4E3D1"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "35802EDFBA233BBE"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:propeller"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 17.3007d
+			y: 27.523d
+		}
+		{
+			icon_scale: 1.3d
+			id: "7CC913B7B941B322"
+			rewards: [
+				{
+					id: "3A140E6FA3B1AC76"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3A8AF5A924956D90"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3EF6AD39617474F8"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:whisk"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 18.8999d
+			y: 27.5733d
+		}
+		{
+			icon_scale: 1.3d
+			id: "55E54EA704E354FE"
+			rewards: [
+				{
+					id: "53E26886429F2D50"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5A7772D12EDEC758"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "3E0BB50E7960AC00"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:brass_hand"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 20.4991d
+			y: 27.6235d
+		}
+		{
+			icon_scale: 1.3d
+			id: "329079CFCA5A0D3F"
+			rewards: [
+				{
+					id: "3AC502BDECEFB4BB"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "755F18C957A1E020"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1EACBB7E198F141B"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:andesite_casing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 22.0983d
+			y: 27.6738d
+		}
+		{
+			icon_scale: 1.3d
+			id: "3BFED5E7557E3A86"
+			rewards: [
+				{
+					id: "3C9FC0E887058D2D"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5CDA1D53FEEE7B29"
+					tags: [
+						"neoplex_plex_8"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "5EA2B42CAA969120"
+					count: 16L
+					item: {
+						count: 1
+						id: "create:railway_casing"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 23.6975d
+			y: 27.7241d
+		}
+		{
+			icon_scale: 1.3d
+			id: "52910CEE22960A0E"
+			rewards: [
+				{
+					id: "3C30AEA94F550F2B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5A229D5B4D72E1B3"
+					tags: [
+						"neoplex_plex_12"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "1AB87978796EBE73"
+					count: 4L
+					item: {
+						count: 1
+						id: "create:precision_mechanism"
+					}
+					type: "item"
+				}
+			]
+			shape: "none"
+			x: 15.6512d
+			y: 29.072d
+		}
+		{
+			dependencies: [
+				"13225C1150D03129"
+				"7A82FC100108C422"
+				"58C8A75353694251"
+				"1C5EB11468C63E8E"
+				"5E8D96D2C729BEF2"
+				"5E80F776FB473BB1"
+				"5BE224F8EAD800D9"
+				"1AE28A9716D18031"
+				"1437C463E522D079"
+				"76FABAC5A3DFC057"
+				"7B258294820052E0"
+				"5B51382B16976774"
+				"1D82B3C145555345"
+				"76B71174882DDE40"
+				"7E249277AD25DE4E"
+				"7A5520EA3266D4B6"
+				"306E93EF38644689"
+				"7ADFB82BB6317761"
+				"542C2274B09FDFB6"
+				"184BB2DC09F67738"
+				"74AE2A89CF6E000B"
+				"5BD122C03CC016B7"
+				"11DAD204B49CD297"
+				"3357E2161719E8BB"
+				"53DDD921CB9AE259"
+				"5C4FD63F3253D9CA"
+				"7CC913B7B941B322"
+				"55E54EA704E354FE"
+				"329079CFCA5A0D3F"
+				"3BFED5E7557E3A86"
+				"52910CEE22960A0E"
+			]
+			hide_dependency_lines: true
+			icon: {
+				count: 1
+				id: "create:experience_block"
+			}
+			id: "76F573FB9E27F7E4"
+			rewards: [
+				{
+					id: "18674283161C3262"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "3F7BA3739C4C3CAA"
+					item: {
+						count: 1
+						id: "create:experience_block"
+					}
+					type: "item"
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "70EAF725C747E7C3"
+					tags: [
+						"neoplex_plex_35"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			shape: "none"
+			size: 1.4d
+			tasks: [
+				{
+					id: "1A9C953799DA920D"
+					type: "checkmark"
+				}
+			]
+			x: 24.1754d
+			y: 18.8847d
+		}
+	]
+}

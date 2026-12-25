@@ -1,0 +1,16 @@
+// The quest book's colors and arrows. Anything left out keeps FTB Quests' own look.
+[*]
+background: #FF1C2233
+chapter_panel_background: hollow_rectangle:#FFB03C14 + ftblibrary:textures/gui/background_squares.png; color=#FF3A2B2E; tile_size=64
+selected_chapter_highlight_1: #C8F27F56
+selected_chapter_highlight_2: #5AF27F56
+hover_text_color: #FFE08A
+quest_completed_color: #FF8FE36A
+quest_started_color: #FFFFD75E
+quest_not_started_color: #FFFFFFFF
+quest_locked_color: #FFC4CBDD
+dependency_line_completed_color: #8FE36A
+dependency_line_uncompleted_color: #FFFFE9A8
+dependency_line_unavailable_color: #B4E8ECF8
+dependency_line_unselected_speed: 0.35
+dependency_line_thickness: 0.15
