@@ -23,19 +23,21 @@ public final class RecruitPrices {
         return cost <= 0 || ClientManager.currency == null ? null : CoinValues.worth(ClientManager.currency.copyWithCount(cost));
     }
 
-    /** How wide the coin and its two lines of text are. */
+    /** How wide the coin and its value are. */
     static int width(Font font, int cost) {
         String worth = worth(cost);
-        return ITEM + 5 + Math.max(font.width("" + cost), worth == null ? 0 : font.width(worth));
+        return ITEM + (worth == null ? 0 : 6 + font.width(worth));
     }
 
-    /** The coin, how many of them, and under that what they're worth. 18 high. */
+    /** A slot with the coins in it, counted like any stack, and what they're worth beside it. 18 high. */
     static void price(GuiGraphics g, Font font, int cost, int x, int y, boolean soldOut) {
         if (cost <= 0 || ClientManager.currency == null) return;
-        g.renderFakeItem(ClientManager.currency.copyWithCount(1), x, y + 1);
+        ItemStack coins = ClientManager.currency.copyWithCount(cost);
+        PanelStyle.framedSlot(g, x, y + 1);
+        g.renderFakeItem(coins, x, y + 1);
+        g.renderItemDecorations(font, coins, x, y + 1);
         String worth = worth(cost);
-        g.drawString(font, "" + cost, x + ITEM + 5, worth == null ? y + 5 : y, soldOut ? PanelStyle.HINT : PanelStyle.INK, false);
-        if (worth != null) g.drawString(font, worth, x + ITEM + 5, y + 10, soldOut ? PanelStyle.HINT : PanelStyle.MUTED, false);
+        if (worth != null) g.drawString(font, worth, x + ITEM + 6, y + 5, soldOut ? PanelStyle.HINT : PanelStyle.INK, false);
     }
 
     /** What a kind of recruit fights or works with. */

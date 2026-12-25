@@ -56,26 +56,25 @@ public final class NobleLayout {
         w.setHeight(height);
     }
 
-    public static void draw(GuiGraphics g, VillagerNobleEntity noble, RecruitsHireTrade trade, int villagers, AbstractWidget hire, int left, int top, int width, int screenHeight, int mouseX, int mouseY) {
+    public static void draw(GuiGraphics g, VillagerNobleEntity noble, RecruitsHireTrade trade, int villagers, AbstractWidget hire, int left, int top, int width, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
         int m = margin(width), x = left + detail(width), w = width - detail(width) - m;
-        boolean big = PanelStyle.roomy(screenHeight);
         RecruitsLook.main = hire;
         picked = trade == null ? null : trade.resourceLocation;
         PanelStyle.panel(g, left, top, width, HEIGHT);
-        PanelStyle.ribbon(g, font, noble.getDisplayName().getString(), left + width / 2, top - (big ? 9 : 5), width - 40, big);
+        PanelStyle.title(g, font, noble.getDisplayName().getString(), left + m, top + 13, width - 2 * m - 130, 1);
 
-        String level = "Level " + noble.getTraderLevel();
-        g.drawString(font, level, left + m, top + 25, PanelStyle.MUTED, false);
-        int bar = left + m + font.width(level) + 8;
-        g.fill(bar - 1, top + 26, bar + 51, top + 31, PanelStyle.INK);
-        g.fill(bar, top + 27, bar + 50, top + 30, PanelStyle.LINE);
-        g.fill(bar, top + 27, bar + Mth.clamp(noble.getTraderProgress(), 0, 100) / 2, top + 30, RecruitsLook.CORAL);
+        int right = left + width - m;
         if (ClientManager.configValueNobleNeedsVillagers) {
             boolean enough = villagers > 2; // what the mod's hire button asks for
             String near = enough ? villagers + " Villagers Nearby" : "Needs 3 Villagers Nearby";
-            g.drawString(font, near, left + width - m - font.width(near), top + 25, enough ? PanelStyle.MUTED : PanelStyle.DARK, false);
+            g.drawString(font, near, right - font.width(near), top + 13, enough ? PanelStyle.MUTED : PanelStyle.DARK, false);
         }
+        String level = "Level " + noble.getTraderLevel();
+        g.drawString(font, level, right - 58 - font.width(level), top + 25, PanelStyle.MUTED, false);
+        g.fill(right - 52, top + 26, right, top + 31, PanelStyle.INK);
+        g.fill(right - 51, top + 27, right - 1, top + 30, PanelStyle.LINE);
+        g.fill(right - 51, top + 27, right - 51 + Mth.clamp(noble.getTraderProgress(), 0, 100) / 2, top + 30, RecruitsLook.CORAL);
         g.drawString(font, "Group", x, top + TOP + 6, PanelStyle.MUTED, false);
         g.renderOutline(x + LABEL, top + TOP, w - LABEL, 20, PanelStyle.INK);
         if (trade == null) {

@@ -36,7 +36,7 @@ public final class RecruitLayout {
     }
 
     /** How far the panel reaches above the mod's own. */
-    private static int rise(RecruitInventoryScreen s) { return PanelStyle.roomy(s.height) ? 20 : 4; }
+    private static int rise(RecruitInventoryScreen s) { return PanelStyle.roomy(s.height) ? 34 : 4; }
 
     public static Rect2i panel(RecruitInventoryScreen s) {
         int side = side(s.width) + 2 * PAD;
@@ -116,7 +116,9 @@ public final class RecruitLayout {
         }
 
         boolean big = PanelStyle.roomy(s.height);
-        PanelStyle.ribbon(g, font, recruit.getDisplayName().getString(), x + MIDDLE / 2, panel.getY() - (big ? 9 : 5), MIDDLE + 40, big);
+        String name = recruit.getDisplayName().getString();
+        if (big) PanelStyle.title(g, font, name, panel.getX() + PAD, panel.getY() + 13, 240, 1);
+        else PanelStyle.title(g, font, name, x + 8, y + 3, 160, 0.6F);
         RecruitsLook.portrait(g, x + 26, y + 18, x + 81, y + 88, 30, mouseX, mouseY, recruit);
         for (Slot slot : s.getMenu().slots)
             PanelStyle.slot(g, x + slot.x, y + slot.y);

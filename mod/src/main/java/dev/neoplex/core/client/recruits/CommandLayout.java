@@ -24,9 +24,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** Sorts the command screen: a ribbon, tabs, then the groups, then the orders in named columns by what they do. */
+/** Sorts the command screen: a title and folder tabs, then the groups, then the orders in named columns by what they do. */
 public final class CommandLayout {
-    private static final int LEFT = 194, GAP = 8, TAB_GAP = 16, ROW_STEP = 20, BUTTON_HEIGHT = 18;
+    private static final int LEFT = 194, GAP = 8, TAB_GAP = 2, ROW_STEP = 20, BUTTON_HEIGHT = 18;
     private static final String KEY = "gui.recruits.command.text.";
 
     /** A named column and its orders from top to bottom, by the end of the mod's text key. */
@@ -105,29 +105,32 @@ public final class CommandLayout {
             place(formations.get(i), x - (formations.size() * 23 - 2) / 2 + i * 23, y + 67, 21, 21);
 
         List<ICommandCategory> categories = CommandCategoryManager.getCategories();
-        int tabX = x - tabsWidth(tabs.size(), categories) / 2;
-        for (int i = 0; i < tabs.size() && i < categories.size(); i++) {
+        int tabX = x + LEFT + 5, tabY = top(y) - 16;
+        for (int i = Math.min(tabs.size(), categories.size()) - 1; i >= 0; i--) {
             String name = name(categories.get(i));
             AbstractWidget button = tabs.get(i);
             button.setMessage(Component.literal(name));
             button.setTooltip(null);
-            place(button, tabX, y - 98, Minecraft.getInstance().font.width(name), 13);
-            tabX += button.getWidth() + TAB_GAP;
+            int wide = Minecraft.getInstance().font.width(name) + 16;
+            tabX -= wide;
+            place(button, tabX, tabY, wide, 16);
+            tabX -= TAB_GAP;
         }
     }
 
-    private static String name(ICommandCategory category) { return category.getToolTipName().getString().replaceFirst(" Commands$", ""); }
+    /** Whether the tabs and a big title both fit above the groups. */
+    private static boolean roomy(int y) { return y >= 150; }
 
-    private static int tabsWidth(int tabs, List<ICommandCategory> categories) {
-        return categories.stream().limit(tabs).mapToInt(c -> Minecraft.getInstance().font.width(name(c)) + TAB_GAP).sum() - TAB_GAP;
-    }
+    private static int top(int y) { return y - (roomy(y) ? 130 : 102); }
+
+    private static String name(ICommandCategory category) { return category.getToolTipName().getString().replaceFirst(" Commands$", ""); }
 
     /** Draws the panel and the column names, and marks the orders that every picked group is following, as far as the mod tells us. */
     public static void draw(GuiGraphics g, int x, int y) {
-        boolean big = PanelStyle.roomy(2 * y);
-        int top = y - (big ? 130 : 115);
+        boolean big = roomy(y);
+        int top = top(y);
         PanelStyle.panel(g, x - LEFT - 13, top, 2 * LEFT + 26, y + 98 - top);
-        PanelStyle.ribbon(g, Minecraft.getInstance().font, "Orders", x, top - (big ? 9 : 5), 200, big);
+        PanelStyle.title(g, Minecraft.getInstance().font, "Orders", x - LEFT, top + (big ? 13 : 7), 200, big ? 1 : 0.6F);
         for (Heading h : headings) g.drawString(Minecraft.getInstance().font, h.text, h.x, h.y, PanelStyle.MUTED, false);
         RecruitsLook.picked.addAll(switchedOn);
         if (ClientManager.groups == null) return;
@@ -161,7 +164,7 @@ public final class CommandLayout {
             place(w, tight ? x + LEFT - 78 : x - LEFT, y + 68, 78, BUTTON_HEIGHT);
         } else if (w.getY() == y - 100) {
             w.setMessage(Component.literal("Edit Groups"));
-            place(w, x + LEFT - 76, y - 101, 76, BUTTON_HEIGHT);
+            place(w, x + LEFT - 76, top(y) + (roomy(y) ? 12 : 5), 76, roomy(y) ? BUTTON_HEIGHT : 14);
         }
     }
 

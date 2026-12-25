@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path("src/main/resources/resourcepacks/recruits_look/assets/recruits/textures/gui")
-PAPER, FIELD, LINE, SLOT, HINT, SLOT_EDGE = "#f7f3ec", "#ffffff", "#e4ddd2", "#a89c8a", "#aaa399", "#6f6455"
+PAPER, FIELD, LINE, SLOT, HINT, SLOT_EDGE = "#f7f3ec", "#ffffff", "#e4ddd2", "#968a78", "#aaa399", "#62584a"
 LIGHT, DARK, INK = "#ffb092", "#b9502c", "#1a1a1a"
 CORAL = "#ff8559"
 
@@ -83,7 +83,7 @@ def panel(draw, box):
 def field(draw, box):
     x, y, w, h = box
     if (w, h) == (18, 18):
-        bevel(draw, box, SLOT, SLOT_EDGE, FIELD)
+        bevel(draw, box, SLOT, SLOT_EDGE, "#cdc3b4")
     else:
         draw.rectangle((x, y, x + w - 1, y + h - 1), fill=FIELD, outline=SLOT)
 
