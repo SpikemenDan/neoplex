@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path("src/main/resources/resourcepacks/recruits_look/assets/recruits/textures/gui")
-PAPER, FIELD, LINE, SLOT, HINT, SLOT_EDGE = "#f7f3ec", "#ffffff", "#e4ddd2", "#a89c8a", "#aaa399", "#8f8371"
+PAPER, FIELD, LINE, SLOT, HINT, SLOT_EDGE = "#f7f3ec", "#ffffff", "#e4ddd2", "#a89c8a", "#aaa399", "#6f6455"
 LIGHT, DARK, INK = "#ffb092", "#b9502c", "#1a1a1a"
 CORAL = "#ff8559"
 
@@ -64,26 +64,28 @@ HORSE = ["......#.#....", ".....####....", "....######...", "...##o#####..", "..
 ARROW = ["....@@@", ".....@@", "....@.@", "...@...", "..@....", "@@.....", "@@....."]
 
 
-def panel(draw, box):
-    """Paper in a stitched coral frame."""
+def bevel(draw, box, face, top_left, bottom_right):
     x, y, w, h = box
-    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=PAPER, outline=CORAL, width=3)
-    for i in range(x + 4, x + w - 6, 6):
-        draw.line((i, y + 1, i + 2, y + 1), fill=LIGHT)
-        draw.line((i, y + h - 2, i + 2, y + h - 2), fill=LIGHT)
-    for i in range(y + 4, y + h - 6, 6):
-        draw.line((x + 1, i, x + 1, i + 2), fill=LIGHT)
-        draw.line((x + w - 2, i, x + w - 2, i + 2), fill=LIGHT)
-    draw.line((x, y + h - 1, x + w - 1, y + h - 1), fill=DARK)
+    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=bottom_right)
+    draw.rectangle((x, y, x + w - 2, y + h - 2), fill=top_left)
+    draw.rectangle((x + 1, y + 1, x + w - 2, y + h - 2), fill=face)
+
+
+def panel(draw, box):
+    """Paper in a bevelled coral frame with a dark outline and cut corners."""
+    x, y, w, h = box
+    draw.rectangle((x + 1, y, x + w - 2, y + h - 1), fill=INK)
+    draw.rectangle((x, y + 1, x + w - 1, y + h - 2), fill=INK)
+    bevel(draw, (x + 1, y + 1, w - 2, h - 2), CORAL, LIGHT, DARK)
+    draw.rectangle((x + 4, y + 4, x + w - 5, y + h - 5), fill=PAPER)
 
 
 def field(draw, box):
     x, y, w, h = box
     if (w, h) == (18, 18):
-        draw.rectangle((x, y, x + w - 1, y + h - 1), fill=SLOT_EDGE)
-        draw.rectangle((x + 1, y + 1, x + w - 2, y + h - 2), fill=SLOT)
+        bevel(draw, box, SLOT, SLOT_EDGE, FIELD)
     else:
-        draw.rectangle((x, y, x + w - 1, y + h - 1), fill=FIELD, outline=LINE)
+        draw.rectangle((x, y, x + w - 1, y + h - 1), fill=FIELD, outline=SLOT)
 
 
 def main():

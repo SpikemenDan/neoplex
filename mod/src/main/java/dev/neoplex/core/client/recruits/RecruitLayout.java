@@ -23,7 +23,7 @@ import java.util.stream.Stream;
  * middle, orders and settings on the right. Positions are relative to the middle part, which keeps the mod's size.
  */
 public final class RecruitLayout {
-    private static final int MIDDLE = 176, HEIGHT = 222, PAD = 12, STAT = 72, ROW = 20, BUTTON_HEIGHT = 18, FIRST = 18, SECOND = 130;
+    private static final int MIDDLE = 176, HEIGHT = 222, PAD = 12, STAT = 72, ROW = 19, BUTTON_HEIGHT = 17, FIRST = 18, SECOND = 130;
     private static final List<String> BEHAVIORS = List.of("neutral", "aggressive", "raid", "passive"); // by state number
     private static final List<String> ORDERS = List.of("wander", "follow", "holdPos", "backToPos", "holdMyPos");
 
@@ -117,8 +117,6 @@ public final class RecruitLayout {
 
         boolean big = PanelStyle.roomy(s.height);
         PanelStyle.ribbon(g, font, recruit.getDisplayName().getString(), x + MIDDLE / 2, panel.getY() - (big ? 9 : 5), MIDDLE + 40, big);
-        PanelStyle.down(g, x - 1, y + FIRST, HEIGHT - FIRST - 12);
-        PanelStyle.down(g, x + MIDDLE, y + FIRST, HEIGHT - FIRST - 12);
         RecruitsLook.portrait(g, x + 26, y + 18, x + 81, y + 88, 30, mouseX, mouseY, recruit);
         for (Slot slot : s.getMenu().slots)
             PanelStyle.slot(g, x + slot.x, y + slot.y);
@@ -127,7 +125,7 @@ public final class RecruitLayout {
             group.setX(x + 89);
             group.setY(y + 76);
             group.setWidth(80);
-            if (group.visible) g.renderOutline(x + 88, y + 75, 82, 14, PanelStyle.LINE);
+            if (group.visible) g.renderOutline(x + 88, y + 75, 82, 14, PanelStyle.INK);
         }
 
         int one = x + 8, two = x + 96;

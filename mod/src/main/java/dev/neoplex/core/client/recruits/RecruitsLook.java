@@ -1,5 +1,6 @@
 package dev.neoplex.core.client.recruits;
 
+import com.talhanation.recruits.client.ClientManager;
 import dev.neoplex.core.NeoplexCore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -94,15 +95,19 @@ public final class RecruitsLook {
     private static final List<int[]> coral = new ArrayList<>();
     /** True while an item's count is drawn, which stays white too. */
     public static boolean count;
+    /** True while a drop-down list draws itself. Its open part can hang over the edge of the panel. */
+    public static boolean list;
 
     /** Whether text at x, y is on one of the mod's panels, and not in another mod's list beside it. */
     private static boolean ours(float x, float y) {
+        if (list) return true;
         if (PanelStyle.on) return PanelStyle.inPanel(x, y);
         return !(Minecraft.getInstance().screen instanceof AbstractContainerScreen<?> s)
                 || x >= s.getGuiLeft() && y >= s.getGuiTop() && x < s.getGuiLeft() + s.getXSize() && y < s.getGuiTop() + s.getYSize();
     }
 
     private static boolean onCoral(float x, float y) {
+        if (list) return false;
         for (int[] b : coral) if (x >= b[0] && y >= b[1] && x < b[2] && y < b[3]) return true;
         return false;
     }
@@ -115,7 +120,7 @@ public final class RecruitsLook {
         if (!ours(x, y)) return color;
         if (onCoral(x, y)) return PanelStyle.WHITE;
         int red = color >> 16 & 255, green = color >> 8 & 255, blue = color & 255;
-        if (red == green && green == blue) return red < 80 || red >= 200 ? PanelStyle.INK : red == 160 ? PanelStyle.HINT : PanelStyle.MUTED;
+        if (red == green && green == blue) return red < 80 || red >= 200 ? PanelStyle.INK : red == 160 ? 0xFF8F877B : PanelStyle.MUTED;
         if (color == PanelStyle.HINT || (red * 3 + green * 6 + blue) / 10 < 150) return red > 200 ? PanelStyle.DARK : color;
         return PanelStyle.MUTED;
     }
@@ -155,8 +160,7 @@ public final class RecruitsLook {
             case "widget/button_highlighted" -> { enabled = true; hovered = true; }
             case "widget/button_disabled" -> { enabled = false; hovered = false; }
             case "widget/text_field", "widget/text_field_highlighted" -> {
-                g.fill(x, y, x + w, y + h, PanelStyle.WHITE);
-                g.renderOutline(x, y, w, h, sprite.getPath().endsWith("ed") ? CORAL : PanelStyle.LINE);
+                PanelStyle.field(g, x, y, w, h, sprite.getPath().endsWith("ed"));
                 return true;
             }
             case "widget/scroller" -> {
@@ -169,8 +173,7 @@ public final class RecruitsLook {
         if (PanelStyle.on && !PanelStyle.inPanel(x, y)) return false; // another mod's button, such as JEI's
         if (!PanelStyle.on) h--; // the mod stacks its buttons without a gap
         boolean isMain = main != null && main.getX() == x && main.getY() == y, on = now || choice && enabled;
-        if (isMain) PanelStyle.mainButton(g, x, y, w, h, enabled, hovered);
-        else PanelStyle.button(g, x, y, w, h, enabled || choice, hovered, on);
+        PanelStyle.button(g, x, y, w, h, enabled || choice, hovered, isMain || on);
         if (isMain && enabled || !isMain && on && h <= 30) coral.add(new int[]{x, y, x + w, y + h});
         return true;
     }
@@ -199,6 +202,12 @@ public final class RecruitsLook {
             }
         }
 
+        /** The mod's faction screen can leave the shared coin at a count of 0, which reads as no coin at all. */
+        @SubscribeEvent
+        public static void coin(ScreenEvent.Init.Pre e) {
+            if (isRecruits(e.getScreen()) && ClientManager.currency != null && ClientManager.currency.getCount() == 0) ClientManager.currency.setCount(1);
+        }
+
         @SubscribeEvent
         public static void noNameTag(RenderNameTagEvent e) {
             if (portrait) e.setCanRender(TriState.FALSE);
@@ -211,7 +220,7 @@ public final class RecruitsLook {
             picked.clear();
             main = null;
             coral.clear();
-            count = false;
+            count = list = false;
         }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)

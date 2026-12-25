@@ -53,7 +53,6 @@ public final class HireLayout {
         boolean big = PanelStyle.roomy(s.height);
         PanelStyle.panel(g, panel.getX(), panel.getY(), panel.getWidth(), panel.getHeight());
         PanelStyle.ribbon(g, font, recruit.getDisplayName().getString(), panel.getX() + panel.getWidth() / 2, panel.getY() - (big ? 9 : 5), 240, big);
-        PanelStyle.down(g, x - 4, y + 22, HEIGHT - 38);
 
         RecruitsLook.portrait(g, left, y + 22, left + INNER, y + TRADE - 8, 50, mouseX, mouseY, recruit);
         int coin = coinX(s, recruit), arrow = coin + RecruitPrices.width(font, recruit.getCost()) + 8;
@@ -72,8 +71,7 @@ public final class HireLayout {
         PanelStyle.stat(g, font, "XP", recruit.getXp() + "", two, y + 66, STAT);
 
         g.drawString(font, "Group", x + 8, y + GROUP + 6, PanelStyle.MUTED, false);
-        g.renderOutline(x + 67, y + GROUP - 1, 102, 22, PanelStyle.LINE);
-        PanelStyle.across(g, x + 8, y + 122, 160);
+        g.renderOutline(x + 67, y + GROUP - 1, 102, 22, PanelStyle.INK);
         for (Slot slot : s.getMenu().slots)
             PanelStyle.slot(g, x + slot.x, y + slot.y);
     }
