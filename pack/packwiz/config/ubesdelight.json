@@ -1,7 +1,7 @@
 {
   "enableUDCropCrates": true,
-  "farmersBuyUDCrops": false,
-  "wanderingTraderSellsUDItems": false,
+  "farmersBuyUDCrops": true,
+  "wanderingTraderSellsUDItems": true,
   "generateUDChestLoot": true,
   "generateWildUbe": true,
   "generateWildGarlic": true,

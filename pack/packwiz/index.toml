@@ -10,7 +10,7 @@ hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
 
 [[files]]
 file = "config/farmersdelight-common.toml"
-hash = "289e31ae23559b505075f453c3d5529d8d3d8c658a2d05a8fca33358c1333d33"
+hash = "1eecc5b541b94652f11619de138f2f958a71034e3466a7d7096f1b739060dce6"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -361,6 +361,10 @@ file = "config/mynethersdelight-common.toml"
 hash = "97964f6f88577ecb6498750ad0dc7e8edd9b5ecc6abe18f45606a726406ed84b"
 
 [[files]]
+file = "config/openpartiesandclaims-server.toml"
+hash = "610233ba7bcd97f8e2766afde8bd5bc5c6d47ae7d361680267e5fb1757c270f0"
+
+[[files]]
 file = "config/ragdoll_corpse-common.toml"
 hash = "04cb1fb47c20fe95d2df774910581e9a086ef085fec5ec951cb473794b79ea98"
 
@@ -382,7 +386,7 @@ hash = "27d6bc4d48778941cf5c622f6aae8a27c8221e461347c8f9e02599df1fcbb297"
 
 [[files]]
 file = "config/ubesdelight.json"
-hash = "1d684604123e09e86518166a05369b23ebe7a50238508ad4be6604c59386f2a6"
+hash = "704f492b2034f3cd28f72b18febbc5e1ea9f829b453fa41fc1cb0faa9e871143"
 
 [[files]]
 file = "config/vinery-common.toml"
@@ -784,8 +788,8 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.23.1.jar"
-hash = "0a0a20a1be3354d14e1ca146619d67054b63ffea6e9f11324af60b0d27895eb0"
+file = "mods/neoplex-core-0.24.0.jar"
+hash = "29e17efb5e5ae590b6de234d53d14883810b3c73de12b974a307cd620d670454"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
