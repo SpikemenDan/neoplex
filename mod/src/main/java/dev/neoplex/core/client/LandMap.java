@@ -81,7 +81,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = Math.max(80, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46 - 80)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
+        vx = left; vy = y; vw = w; vh = compact(areaTop, areaBottom) ? Math.max(56, areaBottom - areaTop - 28 - 70) : Math.max(80, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46 - 80)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
@@ -171,6 +171,7 @@ final class LandMap {
             if (rx - 6 - font.width(n) > x + 4) g.drawString(font, n, rx - 6 - font.width(n), cy + 4, NeoplexScreen.CORAL, true);
         }
 
+        if (compact(areaTop, areaBottom)) return vh + 6 + 22; // short windows: no legend, so Buy stays in view
         // legend
         int ly = cy + 22, lx = vx;
         String[] names = legend.split("\\|");
@@ -257,9 +258,13 @@ final class LandMap {
         return true;
     }
 
+    /** Short windows (Minecraft's default 854x480) drop the heading and legend and shrink the map. */
+    static boolean compact(int areaTop, int areaBottom) { return areaBottom - areaTop < 250; }
+
     private static void toggle(int[] at) {
         long clicked = ChunkPos.asLong(at[0] + (brush - 1) / 2, at[1] + (brush - 1) / 2);
         boolean remove = PICKED.contains(clicked);
+        boolean govBrush = code(ChunkPos.getX(clicked), ChunkPos.getZ(clicked)) == 'g'; // the clicked chunk decides the kind
         for (int dz = 0; dz < brush; dz++)
             for (int dx = 0; dx < brush; dx++) {
                 long k = ChunkPos.asLong(at[0] + dx, at[1] + dz);
@@ -267,6 +272,7 @@ final class LandMap {
                 else {
                     char code = code(at[0] + dx, at[1] + dz);
                     if (code != 'r' && code != 'm' && code != 'g') continue;
+                    if ((code == 'g') != govBrush) continue;
                     // government chunks are picked on their own, to make or extend a building
                     if (!PICKED.isEmpty()) {
                         long first = PICKED.iterator().next();

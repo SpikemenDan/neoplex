@@ -162,6 +162,7 @@ public final class NeoplexScreen extends Screen {
         for (MenuPayload.Row r : rows) {
             switch (r.kind()) {
                 case MenuPayload.HEADING -> {
+                    if (onLand() && LandMap.compact(areaTop, areaBottom)) continue;
                     int hx = left;
                     if (tab == 0 && minecraft != null && minecraft.player != null) {
                         PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), left, y, 16);
@@ -277,15 +278,16 @@ public final class NeoplexScreen extends Screen {
         if (scroll > maxScroll) scroll = maxScroll;
 
         if (showReply) {
-            int ry = height - 38;
-            g.fill(left - 4, ry - 3, left + w + 4, ry + 11, 0xFF1A1A1A);
-            g.fill(left - 4, ry - 3, left - 2, ry + 11, CORAL);
+            int ry = height - 38; // a second line covers the key hint while the reply shows
             var lines = font.split(reply, w);
-            if (!lines.isEmpty()) g.drawString(font, lines.get(0), left + 2, ry, WHITE, true);
+            int bottom = ry + (lines.size() > 1 ? 21 : 11);
+            g.fill(left - 4, ry - 3, left + w + 4, bottom, 0xFF1A1A1A);
+            g.fill(left - 4, ry - 3, left - 2, bottom, CORAL);
+            for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), left + 2, ry + i * 10, WHITE, true);
         }
         if (asking != null) drawConfirm(g, mx, my);
         String hint = "Esc to Close · Press " + StatusDisplay.CYCLE.getTranslatedKeyMessage().getString() + " to Change the Corner Display";
-        g.drawString(font, hint, left + w - font.width(hint), height - 22, DIM, false);
+        if (!(showReply && font.split(reply, w).size() > 1)) g.drawString(font, hint, left + w - font.width(hint), height - 22, DIM, false);
     }
 
     static int claimColor(char c) {
