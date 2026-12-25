@@ -135,7 +135,7 @@ public final class NeoplexScreen extends Screen {
         hits.clear();
         tip = null; tipColor = 0;
         boolean inputShown = false;
-        int w = Math.min(440, width - 40), left = (width - w) / 2, top = height < 420 ? 48 : height / 2 - 100; // short windows use the full height
+        int w = Math.min(onLand() ? 640 : 440, width - 40), left = (width - w) / 2, top = height < 420 ? 48 : height / 2 - 100; // short windows use the full height
         // the page fits what's on it (the Land tab always takes the full height, its map sizes itself to the space)
         int fullBottom = height - 10;
         int panelBottom = onLand() || lastContentH <= 0 ? fullBottom : Math.min(fullBottom, top + 18 + lastContentH + 28);

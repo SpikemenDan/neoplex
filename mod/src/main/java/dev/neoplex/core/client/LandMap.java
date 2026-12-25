@@ -15,7 +15,7 @@ import java.util.List;
  */
 final class LandMap {
     static final int[] ZOOMS = {4, 6, 8, 12, 16, 24, 32};
-    static final int VIEW_H = 210, MAX_PICKED = 150;
+    static final int VIEW_H = 420, MAX_PICKED = 150;
     private static int zoom = 4;
     private static double viewX = Double.NaN, viewZ;
     private static String viewDim;
@@ -108,7 +108,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = compact(areaTop, areaBottom) ? Math.max(56, areaBottom - areaTop - 28 - 70) : Math.max(80, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46 - 80)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
+        vx = left; vy = y; vw = w; vh = Math.max(80, Math.min(VIEW_H, areaBottom - y - (compact(areaTop, areaBottom) ? 22 + 36 : 22 + 16 + 36))); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
