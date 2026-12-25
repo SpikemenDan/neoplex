@@ -29,7 +29,7 @@ func main() {
 	core.Product = "Server"
 	args := os.Args[1:]
 	plain := slices.ContainsFunc(args, func(a string) bool {
-		return slices.Contains([]string{"--terminal", core.ServiceArg, "--version", "--help", "-h"}, a)
+		return slices.Contains([]string{"--terminal", core.ServiceArg, core.SetupArg, "--version", "--help", "-h"}, a)
 	})
 	if !plain && os.Getenv("DISPLAY") != "" {
 		err := openWindow(args)

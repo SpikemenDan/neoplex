@@ -4,10 +4,13 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"io"
 	"os"
 	"runtime"
+	"strings"
 	"time"
 
+	"gioui.org/io/clipboard"
 	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -40,6 +43,8 @@ type ui struct {
 	console bool
 	list    widget.List
 	command widget.Editor
+	copy    widget.Clickable
+	copied  time.Time // when the command was copied
 }
 
 func newUI(h *host) *ui {
@@ -51,12 +56,12 @@ func newUI(h *host) *ui {
 
 // view is a copy of the model, so drawing never waits for the workers.
 type view struct {
-	phase                                     phase
-	progress                                  core.Progress
-	err                                       *core.UserError
-	note, installed, latest, minecraft, newer string
-	accepted, autoStart, picking, closing     bool
-	server                                    core.ServerStatus
+	phase                                            phase
+	progress                                         core.Progress
+	err                                              *core.UserError
+	note, installed, latest, minecraft, newer, setup string
+	accepted, autoStart, picking, closing            bool
+	server                                           core.ServerStatus
 }
 
 func (v view) on() bool   { return v.server.Phase != core.Stopped }
@@ -67,7 +72,7 @@ func (u *ui) snapshot() view {
 	m := &u.h.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.minecraft, m.newer,
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.minecraft, m.newer, m.setup,
 		m.accepted, m.autoStart, m.picking, m.closing, st}
 }
 
@@ -212,6 +217,7 @@ type screen struct {
 	bar         bool // show progress
 	beside      bool // body goes next to title
 	second      *widget.Clickable
+	copy        string // a command for the host to run
 	secondLabel string
 }
 
@@ -240,6 +246,10 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		if v.latest != "" && v.latest != v.installed {
 			s.body += " Version " + v.latest + " is out. Stop and start to update."
 		}
+		if v.setup != "" {
+			s.body += " Press Stop before you turn this PC off. It can wait for the server to save if you run a command once in a terminal."
+			s.copy = v.setup
+		}
 		s.click, s.label, s.quiet = &u.stop, "Stop", true
 		console()
 	case v.server.Phase == core.Stopping:
@@ -260,6 +270,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		if v.installed == "" {
 			s.click = &u.install
 		}
+		s.copy = v.err.Command
 		if v.err.Label != "" {
 			s.second, s.secondLabel = &u.action, v.err.Label
 		}
@@ -299,8 +310,26 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 			}
 			return u.Bar(gtx, v.progress.Done, v.progress.Total)
 		}))
-	case s.second != nil:
-		kids = append(kids, look.Gap(8), layout.Rigid(u.Button(s.second, s.secondLabel, look.Line, look.Ink, 12, 8, 14)))
+	case s.second != nil || s.copy != "":
+		var row []layout.FlexChild
+		if s.second != nil {
+			row = append(row, layout.Rigid(u.Button(s.second, s.secondLabel, look.Line, look.Ink, 12, 8, 14)), layout.Rigid(layout.Spacer{Width: 8}.Layout))
+		}
+		if s.copy != "" {
+			label := "Copy command"
+			if gtx.Now.Sub(u.copied) < 3*time.Second {
+				label = "Copied"
+				gtx.Execute(op.InvalidateCmd{At: u.copied.Add(3 * time.Second)})
+			}
+			if u.copy.Clicked(gtx) {
+				u.copied = gtx.Now
+				gtx.Execute(clipboard.WriteCmd{Type: "application/text", Data: io.NopCloser(strings.NewReader(s.copy))})
+			}
+			row = append(row, layout.Rigid(u.Button(&u.copy, label, look.Line, look.Ink, 12, 8, 14)))
+		}
+		kids = append(kids, look.Gap(8), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{}.Layout(gtx, row...)
+		}))
 	case v.phase == failed && v.err.Err != nil: // a long message needs the room
 	default:
 		if s.title != "" {

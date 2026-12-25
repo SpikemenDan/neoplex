@@ -175,7 +175,7 @@ func linuxSetAutoStart(on bool) error {
 	}
 	if _, err := os.Stat("/var/lib/systemd/linger/" + me.Username); err != nil {
 		if out, err := exec.Command("loginctl", "--no-ask-password", "enable-linger").CombinedOutput(); err != nil {
-			return &UserError{Msg: "Linux wants your permission first. Open a terminal, run this once, then try again: sudo loginctl enable-linger " + me.Username,
+			return &UserError{Msg: "Linux wants your permission first. Open a terminal, run this command once, then try again.", Command: setupCommand(),
 				Err: fmt.Errorf("%w: %s", err, strings.TrimSpace(string(out)))}
 		}
 	}
