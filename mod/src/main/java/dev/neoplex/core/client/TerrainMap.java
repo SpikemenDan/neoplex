@@ -51,10 +51,12 @@ final class TerrainMap {
                 for (int dz = -ring; dz <= ring && budget > 0; dz++) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
                     int x = cp.x + dx, z = cp.z + dz;
-                    if (!level.hasChunk(x, z)) continue;
+                    if (!loaded(level, x, z)) continue;
                     long k = ChunkPos.asLong(x, z);
                     if (ring > 1 && SEEN.containsKey(k)) continue; // close chunks refresh, far ones are done once
-                    SEEN.put(k, scan(level, x, z));
+                    byte[] scanned = scan(level, x, z);
+                    if (scanned == null) continue; // nothing in it yet
+                    SEEN.put(k, scanned);
                     changed = true;
                     budget--;
                 }
@@ -73,12 +75,14 @@ final class TerrainMap {
         byte[] out = new byte[256];
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int bx0 = cx * 16, bz0 = cz * 16;
-        boolean north = level.hasChunk(cx, cz - 1);
+        boolean north = loaded(level, cx, cz - 1);
+        int filled = 0;
         for (int x = 0; x < 16; x++) {
             int prevY = north ? level.getHeight(Heightmap.Types.WORLD_SURFACE, bx0 + x, bz0 - 1) - 1 : Integer.MIN_VALUE;
             for (int z = 0; z < 16; z++) {
                 int bx = bx0 + x, bz = bz0 + z;
                 int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, bx, bz) - 1;
+                if (y >= level.getMinBuildHeight()) filled++;
                 pos.set(bx, y, bz);
                 MapColor col = level.getBlockState(pos).getMapColor(level, pos);
                 int water = 0;
@@ -96,7 +100,13 @@ final class TerrainMap {
                 out[z * 16 + x] = col.getPackedId(br);
             }
         }
-        return out;
+        return filled == 0 ? null : out;
+    }
+
+    /** ClientLevel.hasChunk is true everywhere; only a chunk the server actually sent has terrain to draw. */
+    static boolean loaded(ClientLevel level, int x, int z) {
+        var c = level.getChunkSource().getChunk(x, z, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false);
+        return c != null && !(c instanceof net.minecraft.world.level.chunk.EmptyLevelChunk);
     }
 
     /** Builds the picture for the w×h chunks starting at chunk (ox, oz). Returns false without a level. */
@@ -143,7 +153,7 @@ final class TerrainMap {
     }
 
     private static Path file(String key) {
-        return Minecraft.getInstance().gameDirectory.toPath().resolve("neoplexcore").resolve("maps").resolve(key + ".bin.gz");
+        return Minecraft.getInstance().gameDirectory.toPath().resolve("neoplexcore").resolve("maps").resolve(key + ".v2.bin.gz");
     }
 
     private static void ensureLoaded(Minecraft mc) {

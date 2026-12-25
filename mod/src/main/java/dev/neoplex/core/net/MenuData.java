@@ -30,7 +30,10 @@ public final class MenuData {
     static final int WHITE = 0xFFFFFF, GREEN = 0x7ED69B, RED = 0xFF6B5E, CORAL = 0xFF8559, GREY = 0xB8B8B8;
     static final String COIN = "minecraft:gold_nugget";
 
-    public static MenuPayload build(ServerPlayer p, int open, String page) {
+    public static MenuPayload build(ServerPlayer p, int open, String page) { return build(p, open, page, false); }
+
+    /** Only the open tab's heavy contents are built (the client asks again when another tab is picked), unless {@code all}. */
+    public static MenuPayload build(ServerPlayer p, int open, String page, boolean all) {
         if (page == null) page = "";
         var server = p.getServer();
         PPData d = PPData.get(server);
@@ -68,7 +71,7 @@ public final class MenuData {
 
         // Land
         final String landPage = open == 1 ? page : "", govPage = open == 4 ? page : "", adminPage = open == 5 ? page : "";
-        tabs.add(new Tab("Land", safe(() -> LandMenu.rows(p, r, landPage))));
+        tabs.add(new Tab("Land", all || open == 1 ? safe(() -> LandMenu.rows(p, r, landPage)) : List.of()));
 
         // Bounties
         List<Row> b = new ArrayList<>();
@@ -110,8 +113,8 @@ public final class MenuData {
         tabs.add(new Tab("Prices", pr));
 
         // Government
-        tabs.add(new Tab("Government", safe(() -> GovMenu.rows(p, govPage))));
-        if (p.hasPermissions(2)) tabs.add(new Tab("Admin", safe(() -> AdminMenu.rows(p, adminPage))));
+        tabs.add(new Tab("Government", all || open == 4 ? safe(() -> GovMenu.rows(p, govPage)) : List.of()));
+        if (p.hasPermissions(2)) tabs.add(new Tab("Admin", all || open == 5 ? safe(() -> AdminMenu.rows(p, adminPage)) : List.of()));
 
         return new MenuPayload(Math.max(0, Math.min(open, tabs.size() - 1)), page, tabs);
     }

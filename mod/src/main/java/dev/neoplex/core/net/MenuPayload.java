@@ -34,6 +34,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
         public static Row map(String cells, String legend) { return new Row(MAP, "", legend, cells, 0, ""); }
         public static Row back(String label, String page) { return new Row(BACK, "", label, "", 0, PAGE + page); }
         public static Row input(String label, String current, String command) { return new Row(INPUT, "", label, current, 0, command); }
+        /** The same, with its button named (older games show "Save"). */
+        public static Row input(String label, String current, String button, String command) { return new Row(INPUT, button, label, current, 0, command); }
         public static Row link(String icon, String label, String value, int color, String command) { return new Row(LINK, icon, label, value, color, command); }
         public static String confirm(String title, String body, String button, String command) {
             return CONFIRM + String.join("|", title.replace("|", "/"), body.replace("|", "/"), button.replace("|", "/"), command);
@@ -42,7 +44,7 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
 
     public record Tab(String title, List<Row> rows) {}
 
-    public static final Type<MenuPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "menu"));
+    public static final Type<MenuPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "menu2"));
     public static final StreamCodec<ByteBuf, MenuPayload> CODEC = StreamCodec.of(MenuPayload::write, MenuPayload::read);
 
     static void write(ByteBuf raw, MenuPayload m) {

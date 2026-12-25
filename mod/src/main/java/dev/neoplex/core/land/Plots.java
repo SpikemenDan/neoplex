@@ -110,14 +110,18 @@ public final class Plots {
             return new Quote(List.of(), 0, "Land here needs a government warrant, and yours covers " + Math.max(0, LandRules.warrantChunksLeft(server, me, dim)) + " more chunk(s).");
         if (LandRules.needsLandWarrant(server, me) && LandRules.warrantChunksLeft(server, me, LandRules.LAND_WARRANT) < want.size())
             return new Quote(List.of(), 0, "Drifters need a land warrant from the government to buy land.");
+        // Nearby first, so a far chunk is refused before anything about it is looked up (or generated)
+        Set<Long> seeds = new HashSet<>(ownedCells(server, me).getOrDefault(dim, Set.of()));
+        seeds.add(ChunkPos.asLong(cell(p.chunkPosition().x), cell(p.chunkPosition().z)));
+        int reach = Config.PLOTS_MAX_AWAY.get();
         for (long k : want) {
-            String why = blocked(server, me, level, ChunkPos.getX(k), ChunkPos.getZ(k));
-            if (why != null) return new Quote(List.of(), 0, why);
+            boolean close = false;
+            for (long sd : seeds)
+                if (Math.max(Math.abs(ChunkPos.getX(k) - ChunkPos.getX(sd)), Math.abs(ChunkPos.getZ(k) - ChunkPos.getZ(sd))) <= reach) { close = true; break; }
+            if (!close) return new Quote(List.of(), 0, "The chunks have to be within " + reach + " chunks of where you're standing or land you own.");
         }
         if (Config.PLOTS_NEARBY_ONLY.get()) {
             // Connected to where you stand or to land you own, through the picked plots themselves.
-            Set<Long> seeds = new HashSet<>(ownedCells(server, me).getOrDefault(dim, Set.of()));
-            seeds.add(ChunkPos.asLong(cell(p.chunkPosition().x), cell(p.chunkPosition().z)));
             Set<Long> reached = new HashSet<>();
             ArrayDeque<Long> q = new ArrayDeque<>();
             for (long k : want) if (seeds.contains(k) || touches(k, seeds)) { reached.add(k); q.add(k); }
@@ -126,6 +130,10 @@ public final class Plots {
                 for (long n : neighbours(k)) if (want.contains(n) && reached.add(n)) q.add(n);
             }
             if (reached.size() < want.size()) return new Quote(List.of(), 0, "The chunks have to touch the one you're standing in or land you own.");
+        }
+        for (long k : want) {
+            String why = blocked(server, me, level, ChunkPos.getX(k), ChunkPos.getZ(k));
+            if (why != null) return new Quote(List.of(), 0, why);
         }
         int owned = owned(server, me);
         List<long[]> out = new ArrayList<>();

@@ -79,6 +79,15 @@ final class AdminMenu {
         if (cur instanceof Boolean b) {
             a.add(Row.button(b ? "Turn Off" : "Turn On", Row.confirm((b ? "Turn Off " : "Turn On ") + name + "?",
                     "This changes it for everyone, right away.", b ? "Turn It Off" : "Turn It On", "ppadmin config set " + key + " " + !b)));
+        } else if (cur instanceof List<?> list) {
+            // Lists are long: shown here, changed one way only, so nothing gets cut short
+            a.add(Row.section(list.size() + (list.size() == 1 ? " Entry" : " Entries")));
+            int shown = 0;
+            for (Object o : list) { if (shown++ == 40) { a.add(Row.note("… and " + (list.size() - 40) + " more.")); break; } a.add(Row.note(String.valueOf(o))); }
+            a.add(Row.note("Lists are changed in the server's settings file, or with /ppadmin config set " + key + " followed by the entries separated by ;"));
+        } else if (ConfigCommands.show(cur).length() > 120) {
+            a.add(Row.note(ConfigCommands.show(cur)));
+            a.add(Row.note("This one is too long to edit here. Change it in the server's settings file, or with /ppadmin config set " + key + "."));
         } else {
             a.add(Row.input("New Value", cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur), Row.confirm("Change " + name + "?",
                     "From " + (cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur)) + " to {}. This changes it for everyone, right away.", "Change It", "ppadmin config set " + key + " {}")));

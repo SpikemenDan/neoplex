@@ -55,7 +55,7 @@ final class GovMenu {
             g.add(Row.row("minecraft:leather_chestplate", "Employees", String.join(", ", d.employees.keySet().stream().map(u -> d.player(u).lastName).toList()), WHITE));
 
         g.add(Row.section("Donate"));
-        g.add(Row.input("Plex to Give", "", Row.confirm("Donate {} Plex?", "It goes into the treasury and can't be taken back.", "Donate", "gov donate {}")));
+        g.add(Row.input("Plex to Give", "", "Donate", Row.confirm("Donate {} Plex?", "It goes into the treasury and can't be taken back.", "Donate", "gov donate {}")));
         return g;
     }
 
@@ -146,7 +146,9 @@ final class GovMenu {
         List<Row> b = new ArrayList<>();
         b.add(Row.back("Government", ""));
         b.add(Row.heading("New Building", "", WHITE));
-        b.add(Row.note("Stand on government land. The connected government chunks around you become the building, and storage placed inside links itself."));
+        int picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).size();
+        b.add(Row.note(picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked on the Land map become the building. Storage placed inside links itself."
+                : "The government chunk you're standing on becomes the building. To use more chunks, pick them on the Land map first. Storage placed inside links itself."));
         String[][] kinds = {
                 {"market", "Buys and sells raw materials"},
                 {"farm", "Crops, food and drinks"},
@@ -157,7 +159,7 @@ final class GovMenu {
             if (!Government.can(server, p.getUUID(), Buildings.perm(k[0]))) continue;
             String pretty = Buildings.pretty(k[0]);
             b.add(Row.link(icon(k[0]), pretty, k[1], GREY, Row.confirm("Make This Plot a " + pretty + "?",
-                    "The government land you're standing on, and every government chunk joined to it, becomes a " + pretty + ". You can name it and link storage next.",
+                    (picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked become" : "The government chunk you're standing on becomes") + " a " + pretty + ". You can name it and link storage next.",
                     "Make It a " + pretty, "gov building new " + k[0])));
         }
         return b;

@@ -56,13 +56,13 @@ public final class NeoplexScreen extends Screen {
     }
 
     static void request(int tab, String page) {
-        PacketDistributor.sendToServer(new MenuRequestPayload(tab, page));
+        ClientNet.requestMenu(tab, page);
     }
 
     @Override
     protected void init() {
         input = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 150, 16, Component.literal("Text"));
-        input.setMaxLength(48);
+        input.setMaxLength(160);
         input.visible = false;
         addWidget(input);
     }
@@ -259,14 +259,15 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.INPUT -> {
                     y += 2;
                     g.drawString(font, r.label(), left, y + 4, GREY, true);
-                    int bw = font.width("Save") + 20;
+                    String saveLabel = r.icon().isEmpty() ? "Save" : r.icon(); // an input row's icon field names its button
+                    int bw = font.width(saveLabel) + 20;
                     int iw = Math.min(180, w - font.width(r.label()) - bw - 24);
                     input.setX(left + w - bw - 8 - iw); input.setY(y); input.setWidth(iw);
                     input.visible = y >= areaTop && y + 16 <= areaBottom;
                     inputShown = input.visible;
                     inputCommand = r.command();
                     if (input.visible) input.render(g, mx, my, delta);
-                    drawButton(g, "Save", "\u0000input", left + w - bw, y - 1, bw, 18, mx, my, areaTop, areaBottom);
+                    drawButton(g, saveLabel, "\u0000input", left + w - bw, y - 1, bw, 18, mx, my, areaTop, areaBottom);
                     y += 26;
                 }
                 case MenuPayload.MAP -> {
@@ -304,7 +305,9 @@ public final class NeoplexScreen extends Screen {
         g.pose().translate(0, 0, 400);
         g.fill(0, 0, width, height, 0x99000000);
         int bw = Math.min(300, width - 40);
-        var body = font.split(Component.literal(asking[1]), bw - 24);
+        var body = new ArrayList<>(font.split(Component.literal(asking[1]), bw - 24));
+        int maxLines = Math.max(1, (height - 20 - 34 - 44) / 11); // always fits on screen
+        while (body.size() > maxLines) body.remove(body.size() - 1);
         int bh = 34 + body.size() * 11 + 14 + 18 + 12;
         int x = (width - bw) / 2, y = (height - bh) / 2;
         g.fill(x, y, x + bw, y + bh, 0xF01A1A1E);
@@ -312,7 +315,8 @@ public final class NeoplexScreen extends Screen {
         g.renderOutline(x, y, bw, bh, 0x33FFFFFF);
         g.pose().pushPose();
         g.pose().translate(x + 12, y + 12, 0);
-        g.pose().scale(1.4f, 1.4f, 1f);
+        float ts = Math.min(1.4f, (bw - 24) / (float) Math.max(1, font.width(asking[0])));
+        g.pose().scale(ts, ts, 1f);
         g.drawString(font, asking[0], 0, 0, WHITE, true);
         g.pose().popPose();
         int ty = y + 34;

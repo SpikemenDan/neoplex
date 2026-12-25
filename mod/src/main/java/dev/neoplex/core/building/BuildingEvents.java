@@ -18,7 +18,7 @@ public final class BuildingEvents {
         if (id == null || !Buildings.canRun(server, p.getUUID(), id)) return;
         BlockPos at = pos.immutable();
         server.execute(() -> { // next tick: the block entity exists by then
-            if (level.getCapability(Capabilities.ItemHandler.BLOCK, at, null) == null) return;
+            if (!Buildings.isStorage(level, at) || !Buildings.autoLinks(server, id)) return;
             String msg = Buildings.link(server, p.getGameProfile().getName(), p.getUUID(), id, level, at);
             if (msg.startsWith("Linked")) p.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
         });

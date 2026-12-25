@@ -54,11 +54,8 @@ public final class ZoneService {
         if (was == null || was == safe) return;
         if (safe) {
             GRACE_UNTIL.remove(p.getUUID());
-            p.displayClientMessage(Component.literal("Safe zone").withStyle(ChatFormatting.GREEN), true);
         } else {
-            int s = Config.GRACE_SECONDS.get();
-            GRACE_UNTIL.put(p.getUUID(), System.currentTimeMillis() + s * 1000L);
-            p.displayClientMessage(Component.literal("Rogue Lands: " + s + "s grace").withStyle(ChatFormatting.RED), true);
+            GRACE_UNTIL.put(p.getUUID(), System.currentTimeMillis() + Config.GRACE_SECONDS.get() * 1000L); // LandNames tells them
         }
     }
 

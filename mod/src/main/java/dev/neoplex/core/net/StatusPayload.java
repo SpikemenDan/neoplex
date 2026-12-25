@@ -10,13 +10,15 @@ import net.minecraft.resources.ResourceLocation;
  * What the status display shows, sent by the server whenever it changes. Optional: players
  * without Neoplex Core on their game never get it and keep the sidebar instead.
  */
-public record StatusPayload(boolean safe, String place, String bank, String debt) implements CustomPacketPayload {
-    public static final Type<StatusPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "status"));
+public record StatusPayload(boolean safe, String place, String owner, String bank, String debt, int grace) implements CustomPacketPayload {
+    public static final Type<StatusPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "status2"));
     public static final StreamCodec<ByteBuf, StatusPayload> CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL, StatusPayload::safe,
             ByteBufCodecs.STRING_UTF8, StatusPayload::place,
+            ByteBufCodecs.STRING_UTF8, StatusPayload::owner,
             ByteBufCodecs.STRING_UTF8, StatusPayload::bank,
             ByteBufCodecs.STRING_UTF8, StatusPayload::debt,
+            ByteBufCodecs.VAR_INT, StatusPayload::grace,
             StatusPayload::new);
 
     @Override

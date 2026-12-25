@@ -71,6 +71,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     const cx = Math.floor(A.entity.position.x / 16), cz = Math.floor(A.entity.position.z / 16);
     m = await run(A, `/land buy ${cx + 5},${cz}`, /Bought|touch|afford|belong/);
     check('chunks bought from the map must touch your land', m && /touch/.test(m), m);
+    m = await run(A, `/land buy ${cx + 20},${cz}`, /Bought|touch|within|afford|belong|can't/);
+    check('far chunks are refused before anything else is checked', m && /within 6 chunks/.test(m), m);
     m = await run(A, `/land buy ${cx + 1},${cz} ${cx + 2},${cz}`, /Bought|touch|afford|belong/);
     check('several touching chunks are bought together, each a little dearer', m && /Bought 2 chunks for 67/.test(m), m);
     m = await run(A, `/land sell ${cx + 2},${cz}`, /Gave up|own/);
@@ -700,12 +702,14 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(A, '/oclaims claim', /Bought|afford|not for sale/, 6000);
   m = await run(A, '/land name Alice Town', /now called|Stand in/);
   check('/land name names your land', m && /now called Alice Town/.test(m), m);
-  const titles = [];
+  const titles = [], bars = [];
   A.on('title', (t) => titles.push(typeof t === 'string' ? t : JSON.stringify(t)));
+  A.on('actionBar', (t) => bars.push(t.toString()));
   cmd('tp Alice 440 -60 408'); await sleep(1500);
   cmd('tp Alice 408 -60 408'); await sleep(1500);
-  check('walking into wild land shows Rogue Zone', titles.some(t => /Rogue Lands/.test(t)), titles.join(' | '));
-  check("walking into a named land shows its name", titles.some(t => /Alice Town/.test(t)), titles.join(' | '));
+  check('walking into wild land shows Rogue Lands and the grace time, in one quiet line', bars.some(t => /Rogue Lands.*\ds grace/.test(t)), bars.join(' | '));
+  check("walking into a named land shows its name", bars.some(t => /Alice Town.*Safe Zone/.test(t)), bars.join(' | '));
+  check('no title over the screen', titles.length === 0, titles.join(' | '));
 
   // No food from villagers: new trades and trades a villager already had
   cmd('execute in minecraft:overworld run tp Alice 700 -60 700');

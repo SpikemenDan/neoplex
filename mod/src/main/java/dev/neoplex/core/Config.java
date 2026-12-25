@@ -49,6 +49,7 @@ public final class Config {
     // Land
     public static final ModConfigSpec.LongValue LAND_BASE_PRICE;
     public static final ModConfigSpec.IntValue PLOTS_PER_PURCHASE;
+    public static final ModConfigSpec.IntValue PLOTS_MAX_AWAY;
     public static final ModConfigSpec.BooleanValue PLOTS_NEARBY_ONLY;
     public static final ModConfigSpec.DoubleValue LAND_PERCENT_PER_OWNED;
     public static final ModConfigSpec.DoubleValue LAND_LOOT_MULTIPLIER;
@@ -215,6 +216,7 @@ public final class Config {
         LAND_PERCENT_PER_OWNED = b.comment("Price rises by this percent for every chunk the buyer already owns").defineInRange("percentPerOwnedChunk", 3.56, 0.0, 1000.0);
         PLOTS_NEARBY_ONLY = b.comment("Chunks bought together must touch the chunk you stand in or land you own, as one connected group").define("buyNearbyOnly", true);
         PLOTS_PER_PURCHASE = b.comment("Most chunks one purchase can include").defineInRange("chunksPerPurchase", 64, 1, 256);
+        PLOTS_MAX_AWAY = b.comment("Bought chunks must be within this many chunks of where the buyer stands or land they own").defineInRange("buyMaxChunksAway", 6, 1, 64);
         LAND_LOOT_MULTIPLIER = b.comment("Price multiplier for a chunk that still holds unopened loot chests (villages, temples)").defineInRange("unlootedMultiplier", 3.0, 1.0, 100.0);
         LAND_DONATION_REFUND = b.comment("Share of the price paid that is refunded when a chunk is unclaimed (government can change)").defineInRange("donationRefund", 0.5, 0.0, 1.0);
         WARRANT_DIMENSIONS = b.comment("Dimensions where claiming needs a government warrant")
@@ -251,7 +253,7 @@ public final class Config {
         PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 8L, 0L, Long.MAX_VALUE);
         PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
-                .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold"), () -> "", o -> o instanceof String);
+                .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold", "betterstrongholds:stronghold"), () -> "", o -> o instanceof String);
         STRUCTURE_BUFFER_CHUNKS = b.comment("Also refuse this many chunks around those structures, so the edge cannot be mapped").defineInRange("structureBufferChunks", 2, 0, 16);
         DECOY_CHUNKS_PER_1000 = b.comment("Random unclaimable decoy chunks per 1000 chunks, fixed by world seed").defineInRange("decoyChunksPer1000", 4, 0, 100);
         REFUSAL_MESSAGE = b.comment("The one message every unclaimable chunk gives").define("refusalMessage", "This land is not for sale.");

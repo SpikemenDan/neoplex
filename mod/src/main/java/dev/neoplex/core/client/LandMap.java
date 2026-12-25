@@ -81,7 +81,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = Math.max(110, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading and controls
+        vx = left; vy = y; vw = w; vh = Math.max(96, Math.min(VIEW_H, areaBottom - areaTop - 28 - 46 - 64)); clipTop = areaTop; clipBottom = areaBottom; // fits with the heading, controls, and the price and Buy button below
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
@@ -163,7 +163,13 @@ final class LandMap {
         int rx = vx + vw;
         rx = chipRight(g, font, "Center", rx, cy, false, mx, my, () -> { center(); maybeRecentre(); });
         rx = chipRight(g, font, "+", rx - 4, cy, false, mx, my, () -> zoomBy(1, vx + vw / 2.0, vy + vh / 2.0));
-        chipRight(g, font, "−", rx - 4, cy, false, mx, my, () -> zoomBy(-1, vx + vw / 2.0, vy + vh / 2.0));
+        rx = chipRight(g, font, "−", rx - 4, cy, false, mx, my, () -> zoomBy(-1, vx + vw / 2.0, vy + vh / 2.0));
+        // how many are picked, even ones scrolled out of view, and a quick way to drop them
+        if (!PICKED.isEmpty()) {
+            rx = chipRight(g, font, "Clear", rx - 10, cy, false, mx, my, () -> { PICKED.clear(); wantAt = net.minecraft.Util.getMillis(); });
+            String n = PICKED.size() + " Picked";
+            if (rx - 6 - font.width(n) > x + 4) g.drawString(font, n, rx - 6 - font.width(n), cy + 4, NeoplexScreen.CORAL, true);
+        }
 
         // legend
         int ly = cy + 22, lx = vx;

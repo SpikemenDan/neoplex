@@ -80,12 +80,15 @@ final class LandMenu {
                 if (cl == null) toBuy.add(c);
                 else if (me.equals(cl.getPlayerId())) toGive.add(c);
             }
-            land.add(Row.section("Picked on the Map"));
+            land.add(Row.section("Picked on the Map: " + picked.size() + (picked.size() == 1 ? " Chunk" : " Chunks")));
             if (!toBuy.isEmpty()) {
                 Plots.Quote q = Plots.quote(p, toBuy);
                 String n = toBuy.size() + (toBuy.size() == 1 ? " Chunk" : " Chunks");
                 if (q.error() == null) {
                     land.add(Row.row(COIN, "Buy " + n, Economies.fmt(q.total()), CORAL));
+                    int looted = 0;
+                    for (long[] c : toBuy) if (LandRules.hasUnopenedLoot(level, (int) c[0], (int) c[1])) looted++;
+                    if (looted > 0) land.add(Row.note("Includes " + AdminMenu.trim(dev.neoplex.core.Config.LAND_LOOT_MULTIPLIER.get()) + "× the price for " + looted + (looted == 1 ? " chunk" : " chunks") + " with unopened chests."));
                     String body = "You pay " + Economies.fmt(q.total()) + " from your bank (" + Economies.fmt(bank) + " → " + Economies.fmt(bank - q.total()) + ")."
                             + " It turns into a Safe Zone that only you can build in. Giving it up later returns half.";
                     if (r.status == Status.PLUNDERER) body += " As a Drifter you also pay " + Economies.fmt(LandRules.plundererFee(server) * toBuy.size()) + " a day for it.";
@@ -101,7 +104,27 @@ final class LandMenu {
                         "They become Rogue Lands again, and anyone can claim them. " + (refund > 0 ? "You get " + Economies.fmt(refund) + " back, half of what you paid." : "You get nothing back for them."),
                         "Give It Up", "land sell menu")));
             }
-            if (toBuy.isEmpty() && toGive.isEmpty()) land.add(Row.note("Those chunks belong to someone else."));
+            List<long[]> toGov = new ArrayList<>();
+            for (long[] c : picked) {
+                var cl = claims.get(dim, (int) c[0], (int) c[1]);
+                if (cl != null && xaero.pac.common.server.player.config.PlayerConfig.SERVER_CLAIM_UUID.equals(cl.getPlayerId())) toGov.add(c);
+            }
+            boolean builds = false;
+            for (String k : dev.neoplex.core.building.Buildings.KINDS) builds |= dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k));
+            if (!toGov.isEmpty() && toGov.size() == picked.size() && builds) {
+                String n = toGov.size() + (toGov.size() == 1 ? " Government Chunk" : " Government Chunks");
+                land.add(Row.row("minecraft:bell", n, "", WHITE));
+                for (String k : dev.neoplex.core.building.Buildings.KINDS) {
+                    if (!dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k))) continue;
+                    String pretty = dev.neoplex.core.building.Buildings.pretty(k);
+                    land.add(Row.button("Make a " + pretty, Row.confirm("Make a " + pretty + "?", "These " + n.toLowerCase(java.util.Locale.ROOT) + " become a " + pretty + ". Storage placed inside links itself.", "Make It a " + pretty, "gov building new " + k)));
+                }
+                for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
+                    var bt = dev.neoplex.core.building.Buildings.get(server, id);
+                    if (bt.getString("dim").equals(dim.toString()) && dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(dev.neoplex.core.building.Buildings.kind(bt))))
+                        land.add(Row.button("Add to " + dev.neoplex.core.building.Buildings.name(bt), "gov building " + id + " extend"));
+                }
+            } else if (toBuy.isEmpty() && toGive.isEmpty()) land.add(Row.note("Those chunks belong to someone else."));
             land.add(Row.button("Clear", MenuPayload.PAGE + "c=" + cx + "," + cz));
         } else {
             Plots.PICKED.remove(me);
@@ -112,7 +135,7 @@ final class LandMenu {
                 String name = LandNames.name(server, here);
                 boolean mine = owner.equals(me);
                 land.add(Row.row("minecraft:filled_map", "Name", name, WHITE));
-                land.add(Row.row("minecraft:player_head", "Owner", mine ? "You" : LandNames.ownerName(server, owner), mine ? GREEN : WHITE));
+                land.add(Row.row("minecraft:player_head", "Owner", mine ? "You" : xaero.pac.common.server.player.config.PlayerConfig.SERVER_CLAIM_UUID.equals(owner) ? "The Government" : LandNames.ownerName(server, owner), mine ? GREEN : WHITE));
                 if (mine) land.add(Row.input("Rename", name, "land name {}"));
             } else {
                 land.add(Row.row("minecraft:filled_map", "Name", "Unclaimed · Rogue Lands", RED));

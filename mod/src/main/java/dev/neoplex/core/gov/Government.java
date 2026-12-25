@@ -179,7 +179,7 @@ public final class Government {
     public static boolean fire(MinecraftServer server, UUID id) {
         PPData d = PPData.get(server);
         boolean was = d.employees.remove(id) != null;
-        if (was) d.setDirty();
+        if (was) { d.setDirty(); dev.neoplex.core.building.Buildings.dropManager(server, id); }
         return was;
     }
 

@@ -111,16 +111,22 @@ public final class FoodTrades {
         return false;
     }
 
+    /** Gunpowder becomes a red candle holder and TNT a bubble blower; anything else in the present stays. */
     static MerchantOffer defused(MerchantOffer o) {
         ItemStack present = o.getResult().copy();
         List<ItemStack> inside = new ArrayList<>();
-        for (String id : new String[] {"supplementaries:candle_holder_red", "supplementaries:bubble_blower"}) {
-            ResourceLocation rl = ResourceLocation.parse(id);
-            if (BuiltInRegistries.ITEM.containsKey(rl)) inside.add(new ItemStack(BuiltInRegistries.ITEM.get(rl)));
+        for (ItemStack in : present.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItems()) {
+            if (in.is(Items.GUNPOWDER)) inside.add(item("supplementaries:candle_holder_red", Items.CANDLE));
+            else if (in.is(Items.TNT)) inside.add(item("supplementaries:bubble_blower", Items.CANDLE));
+            else inside.add(in.copy());
         }
-        if (inside.isEmpty()) inside.add(new ItemStack(Items.CANDLE));
         present.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(inside));
         return new MerchantOffer(o.getItemCostA(), o.getItemCostB(), present, o.getUses(), o.getMaxUses(), o.getXp(), o.getPriceMultiplier(), o.getDemand());
+    }
+
+    private static ItemStack item(String id, Item fallback) {
+        ResourceLocation rl = ResourceLocation.parse(id);
+        return new ItemStack(BuiltInRegistries.ITEM.containsKey(rl) ? BuiltInRegistries.ITEM.get(rl) : fallback);
     }
 
     private FoodTrades() {}

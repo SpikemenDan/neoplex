@@ -185,6 +185,7 @@ public final class GovCommands {
                         }))
                         .then(literal("manager").then(argument("player", StringArgumentType.word())
                                 .executes(c -> say(c, dev.neoplex.core.building.Buildings.setManager(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "player"))))))
+                        .then(literal("extend").executes(c -> say(c, dev.neoplex.core.building.Buildings.extend(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id")))))
                         .then(literal("remove").executes(c -> say(c, dev.neoplex.core.building.Buildings.remove(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"))))));
     }
 

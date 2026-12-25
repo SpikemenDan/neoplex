@@ -58,6 +58,15 @@ public final class Buildings {
 
     public static UUID manager(CompoundTag b) { return b.hasUUID("manager") ? b.getUUID("manager") : null; }
 
+    /** A fired employee stops managing every building. */
+    public static void dropManager(MinecraftServer server, UUID who) {
+        CompoundTag all = all(server);
+        for (String id : all.getAllKeys()) {
+            CompoundTag b = all.getCompound(id);
+            if (who.equals(manager(b))) { b.remove("manager"); log(server, id, "The manager was let go"); dirty(server); }
+        }
+    }
+
     public static Set<Long> chunks(CompoundTag b) {
         Set<Long> s = new HashSet<>();
         for (long l : b.getLongArray("chunks")) s.add(l);
@@ -88,7 +97,8 @@ public final class Buildings {
     public static boolean canRun(MinecraftServer server, UUID who, String id) {
         CompoundTag b = get(server, id);
         if (b == null) return false;
-        return Government.can(server, who, perm(kind(b))) || who.equals(manager(b));
+        // A manager only while they're still employed: firing someone ends their control too
+        return Government.can(server, who, perm(kind(b))) || (who.equals(manager(b)) && PPData.get(server).employees.containsKey(who));
     }
 
     public static void log(MinecraftServer server, String id, String line) {
@@ -128,22 +138,19 @@ public final class Buildings {
         var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
         var dim = level.dimension().location();
         ChunkPos start = p.chunkPosition();
-        if (!isGov(claims, dim, start.x, start.z)) return "Stand on government land first.";
-        if (at(server, level, p.blockPosition()) != null) return "This plot is already a building.";
-        // every connected government chunk that isn't already part of a building
-        Set<Long> taken = new HashSet<>();
-        CompoundTag all = all(server);
-        for (String id : all.getAllKeys()) if (all.getCompound(id).getString("dim").equals(dim.toString())) taken.addAll(chunks(all.getCompound(id)));
+        if (dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).isEmpty() && !isGov(claims, dim, start.x, start.z))
+            return "Stand on government land, or pick government chunks on the Land map first.";
+        // The chunks picked on the Land map, or else just the one you stand in
+        Set<Long> taken = taken(server, dim.toString());
         Set<Long> plot = new LinkedHashSet<>();
-        Deque<ChunkPos> todo = new ArrayDeque<>(List.of(start));
-        while (!todo.isEmpty() && plot.size() < MAX_CHUNKS) {
-            ChunkPos c = todo.poll();
-            if (plot.contains(c.toLong()) || taken.contains(c.toLong()) || !isGov(claims, dim, c.x, c.z)) continue;
-            plot.add(c.toLong());
-            todo.add(new ChunkPos(c.x + 1, c.z)); todo.add(new ChunkPos(c.x - 1, c.z));
-            todo.add(new ChunkPos(c.x, c.z + 1)); todo.add(new ChunkPos(c.x, c.z - 1));
-        }
+        List<long[]> picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of());
+        if (picked.isEmpty()) plot.add(start.toLong());
+        else for (long[] c : picked) plot.add(ChunkPos.asLong((int) c[0], (int) c[1]));
+        String why = checkPlot(claims, dim, plot, taken, null);
+        if (why != null) return why;
+        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
         String base = kind, id = base;
+        CompoundTag all = all(server);
         for (int n = 2; all.contains(id) || PPData.get(server).counters.containsKey(id); n++) id = base + n;
         CompoundTag b = new CompoundTag();
         b.putString("kind", kind);
@@ -159,6 +166,62 @@ public final class Buildings {
         dirty(server);
         log(server, id, p.getGameProfile().getName() + " made this plot a " + pretty(kind));
         return "This plot (" + plot.size() + (plot.size() == 1 ? " chunk" : " chunks") + ") is now a " + pretty(kind) + ". Storage you place inside links itself.";
+    }
+
+    /** Chunks already part of a building in this dimension. */
+    static Set<Long> taken(MinecraftServer server, String dim) {
+        Set<Long> taken = new HashSet<>();
+        CompoundTag all = all(server);
+        for (String id : all.getAllKeys()) if (all.getCompound(id).getString("dim").equals(dim)) taken.addAll(chunks(all.getCompound(id)));
+        return taken;
+    }
+
+    /** Null if these chunks can be a building (or join one): government land, free, joined together, and joined to {@code joinTo} if given. */
+    static String checkPlot(xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, net.minecraft.resources.ResourceLocation dim, Set<Long> plot, Set<Long> taken, Set<Long> joinTo) {
+        if (plot.size() > MAX_CHUNKS) return "A building can have up to " + MAX_CHUNKS + " chunks.";
+        for (long k : plot) {
+            if (!isGov(claims, dim, ChunkPos.getX(k), ChunkPos.getZ(k))) return "Every chunk has to be government land.";
+            if (taken.contains(k)) return "One of those chunks is already part of a building.";
+        }
+        Set<Long> all = new HashSet<>(plot);
+        if (joinTo != null) all.addAll(joinTo);
+        long first = joinTo != null && !joinTo.isEmpty() ? joinTo.iterator().next() : plot.iterator().next();
+        Set<Long> seen = new HashSet<>(List.of(first));
+        Deque<Long> q = new ArrayDeque<>(List.of(first));
+        while (!q.isEmpty()) {
+            long k = q.poll();
+            int x = ChunkPos.getX(k), z = ChunkPos.getZ(k);
+            for (long n : new long[] {ChunkPos.asLong(x + 1, z), ChunkPos.asLong(x - 1, z), ChunkPos.asLong(x, z + 1), ChunkPos.asLong(x, z - 1)})
+                if (all.contains(n) && seen.add(n)) q.add(n);
+        }
+        if (seen.size() < all.size()) return joinTo == null ? "The chunks have to be joined together." : "The chunks have to touch the building.";
+        return null;
+    }
+
+    /** Adds the chunks picked on the Land map to a building. */
+    public static String extend(ServerPlayer p, String id) {
+        MinecraftServer server = p.getServer();
+        CompoundTag b = get(server, id);
+        if (b == null) return "No such building.";
+        if (!Government.can(server, p.getUUID(), perm(kind(b)))) return "Changing a building's land needs the " + perm(kind(b)).id + " power.";
+        List<long[]> picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of());
+        if (picked.isEmpty()) return "Pick the chunks to add on the Land map first.";
+        if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString())) return "That building is in another dimension.";
+        Set<Long> plot = new LinkedHashSet<>();
+        for (long[] c : picked) plot.add(ChunkPos.asLong((int) c[0], (int) c[1]));
+        Set<Long> mine = new LinkedHashSet<>(chunks(b));
+        plot.removeAll(mine);
+        if (plot.isEmpty()) return "Those chunks are already part of " + name(b) + ".";
+        if (mine.size() + plot.size() > MAX_CHUNKS) return "A building can have up to " + MAX_CHUNKS + " chunks.";
+        var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
+        String why = checkPlot(claims, p.serverLevel().dimension().location(), plot, taken(server, b.getString("dim")), mine);
+        if (why != null) return why;
+        mine.addAll(plot);
+        b.putLongArray("chunks", new ArrayList<>(mine));
+        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
+        dirty(server);
+        log(server, id, p.getGameProfile().getName() + " added " + plot.size() + (plot.size() == 1 ? " chunk" : " chunks"));
+        return name(b) + " now has " + mine.size() + " chunks.";
     }
 
     static boolean isGov(xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, net.minecraft.resources.ResourceLocation dim, int x, int z) {
@@ -179,12 +242,31 @@ public final class Buildings {
         return "Renamed to " + name + ".";
     }
 
+    /** Real storage only: chests, barrels, shulker boxes and storage mods' chests, crates and vaults; never hoppers, pots or machines. */
+    public static boolean isStorage(ServerLevel level, BlockPos pos) {
+        if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) return false;
+        var be = level.getBlockEntity(pos);
+        if (be instanceof net.minecraft.world.level.block.entity.ChestBlockEntity || be instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity
+                || be instanceof net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity) return true;
+        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
+        return !path.contains("hopper") && (path.contains("chest") || path.contains("barrel") || path.contains("vault") || path.contains("crate"));
+    }
+
+    /** Whether storage placed here should link itself: always, except a bank whose vault is already chosen. */
+    public static boolean autoLinks(MinecraftServer server, String id) {
+        CompoundTag b = get(server, id);
+        if (b == null) return false;
+        if (!kind(b).equals("bank")) return true;
+        PPData.Counter c = PPData.get(server).counters.get(id);
+        return c == null || c.intake == null || c.intake.isEmpty();
+    }
+
     /** Links the storage block at pos (inside the plot) to the building, in the role the building still needs. */
     public static String link(MinecraftServer server, String who, UUID whoId, String id, ServerLevel level, BlockPos pos) {
         CompoundTag b = get(server, id);
         if (b == null) return "No such building.";
         if (!id.equals(at(server, level, pos))) return "That block isn't inside " + name(b) + "'s plot.";
-        if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) return "That block has no storage. Use a chest, barrel or vault.";
+        if (!isStorage(level, pos)) return "That block isn't storage. Use a chest, barrel or vault.";
         String key = Warehouse.key(level, pos);
         PPData d = PPData.get(server);
         String what;
@@ -200,6 +282,8 @@ public final class Buildings {
             case "bank" -> {
                 PPData.Counter c = d.counters.get(id);
                 if (key.equals(c.intake)) return "That's already the vault.";
+                // The vault holds the bank's coins: only an official with the bank power picks it, never a manager
+                if (!Government.can(server, whoId, perm("bank"))) return "Only an official with the bank power can choose the vault.";
                 c.intake = key; what = "Vault";
                 Warehouse.forceLoad(server, key, true);
             }
@@ -321,7 +405,19 @@ public final class Buildings {
     }
 
     /** What needs attention now. */
+    private static final Map<String, Object[]> ALERTS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Alerts, worked out at most every 10 seconds per building (they read every linked container). */
     public static List<String> alerts(MinecraftServer server, String id) {
+        Object[] hit = ALERTS.get(id);
+        long now = System.currentTimeMillis();
+        if (hit != null && now - (Long) hit[0] < 10_000) { @SuppressWarnings("unchecked") List<String> l = (List<String>) hit[1]; return l; }
+        List<String> fresh = alertsNow(server, id);
+        ALERTS.put(id, new Object[] {now, fresh});
+        return fresh;
+    }
+
+    static List<String> alertsNow(MinecraftServer server, String id) {
         CompoundTag b = get(server, id);
         List<String> out = new ArrayList<>();
         if (b == null) return out;
