@@ -3,7 +3,6 @@ package dev.neoplex.core.mixin.recruits;
 import com.talhanation.recruits.client.gui.CommandScreen;
 import com.talhanation.recruits.client.gui.group.RecruitsGroupButton;
 import dev.neoplex.core.client.recruits.CommandLayout;
-import dev.neoplex.core.client.recruits.RecruitsLook;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -38,8 +37,8 @@ public abstract class CommandScreenMixin extends Screen {
         CommandScreen self = (CommandScreen) (Object) this;
         g.pose().translate(-self.getGuiLeft(), -self.getGuiTop(), 0);
         if (groupButtons == null || groupButtons.isEmpty())
-            g.drawString(font, "Recruits must be nearby, listening and in a group to take orders.", width / 2 - 194, height / 2 - 74, RecruitsLook.DIM, true);
-        g.drawCenteredString(font, "Right Click: Select All Groups · Mouse Wheel: Switch Tabs", width / 2, height / 2 + 96, RecruitsLook.DIM);
+            g.drawString(font, "No Groups Nearby. Recruits Must Be Listening and in a Group.", width / 2 - 194, height / 2 - 66, 0xFF807A72, false);
+        g.drawCenteredString(font, "Right Click: Select All Groups · Mouse Wheel: Switch Tabs", width / 2, height / 2 + 105, 0xFFD8D3CB);
         g.pose().popPose();
         ci.cancel();
     }

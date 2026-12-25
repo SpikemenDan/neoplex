@@ -47,7 +47,7 @@ public final class CoinValues {
         var lines = e.getToolTip();
         lines.removeIf(l -> l.getContents() instanceof TranslatableContents t && t.getKey().startsWith("item.numismatics.coin.tooltip.value"));
         int count = e.getItemStack().getCount(), at = Math.min(1, lines.size());
-        if (count > 1) lines.add(at, Component.literal(money((long) each * count) + " for all " + count).withStyle(ChatFormatting.GRAY));
-        lines.add(at, Component.literal("Worth " + money(each) + (count > 1 ? " each" : "")).withStyle(s -> s.withColor(0xFF8559)));
+        if (count > 1) lines.add(at, Component.literal(money((long) each * count) + " for All " + count).withStyle(ChatFormatting.GRAY));
+        lines.add(at, Component.literal("Worth " + money(each) + (count > 1 ? " Each" : "")).withStyle(s -> s.withColor(0xFF8559)));
     }
 }

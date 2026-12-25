@@ -7,8 +7,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path("src/main/resources/resourcepacks/recruits_look/assets/recruits/textures/gui")
-PANEL, FIELD, HINT = "#121212", "#1f1f1f", "#5e5e5e"
-CORAL, WHITE = "#ff8559", "#ffffff"
+PAPER, FIELD, LINE, SLOT, HINT, SLOT_EDGE = "#f7f3ec", "#ffffff", "#e4ddd2", "#a89c8a", "#aaa399", "#8f8371"
+LIGHT, DARK, INK = "#ffb092", "#b9502c", "#1a1a1a"
+CORAL = "#ff8559"
 
 
 def rows(x, y, w, h, step, count):
@@ -57,21 +58,32 @@ ICONS = {
     "movement": [".^.", "###", "###", "###", "###"],
 }
 
-# The mod's cavalry icons are nearly black, so these replace them: a horse's head, alone and behind an arrow.
+# The cavalry icons: a horse's head, alone and behind an arrow.
 HORSE = ["......#.#....", ".....####....", "....######...", "...##o#####..", "..#########..", ".##########o.", "#######.####o",
          "####....####o", ".##....#####o", "......######o", ".....#######o", "....########o", "...##########", "..###########"]
 ARROW = ["....@@@", ".....@@", "....@.@", "...@...", "..@....", "@@.....", "@@....."]
 
 
 def panel(draw, box):
+    """Paper in a stitched coral frame."""
     x, y, w, h = box
-    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=PANEL, outline=CORAL, width=2)
-    draw.point([(x, y), (x + w - 1, y), (x, y + h - 1), (x + w - 1, y + h - 1)], fill=(0, 0, 0, 0))
+    draw.rectangle((x, y, x + w - 1, y + h - 1), fill=PAPER, outline=CORAL, width=3)
+    for i in range(x + 4, x + w - 6, 6):
+        draw.line((i, y + 1, i + 2, y + 1), fill=LIGHT)
+        draw.line((i, y + h - 2, i + 2, y + h - 2), fill=LIGHT)
+    for i in range(y + 4, y + h - 6, 6):
+        draw.line((x + 1, i, x + 1, i + 2), fill=LIGHT)
+        draw.line((x + w - 2, i, x + w - 2, i + 2), fill=LIGHT)
+    draw.line((x, y + h - 1, x + w - 1, y + h - 1), fill=DARK)
 
 
 def field(draw, box):
     x, y, w, h = box
-    draw.rectangle((x + 1, y + 1, x + w - 2, y + h - 2), fill=FIELD)
+    if (w, h) == (18, 18):
+        draw.rectangle((x, y, x + w - 1, y + h - 1), fill=SLOT_EDGE)
+        draw.rectangle((x + 1, y + 1, x + w - 2, y + h - 2), fill=SLOT)
+    else:
+        draw.rectangle((x, y, x + w - 1, y + h - 1), fill=FIELD, outline=LINE)
 
 
 def main():
@@ -97,23 +109,23 @@ def main():
                 if mark == ".":
                     continue
                 x, y = left + c * 3, top + r * 3
-                draw.rectangle((x, y, x + 1, y + 1), fill=CORAL if mark == "^" else WHITE)
+                draw.rectangle((x, y, x + 1, y + 1), fill=CORAL if mark == "^" else INK)
         save(image, "image/" + name)
 
     for name, arrow in (("horse", False), ("horse_arrow", True)):
         image = Image.new("RGBA", (21, 21))
-        shades = {"#": (171, 171, 171, 255), "o": (110, 110, 110, 255), "@": (255, 133, 89, 255)}
+        shades = {"#": (90, 86, 80, 255), "o": (60, 57, 53, 255), "@": (255, 133, 89, 255)}
         for grid, left, top in [(HORSE, 4, 3)] + [(ARROW, 0, 12)] * arrow:
             for r, line in enumerate(grid):
                 for c, mark in enumerate(line):
                     if mark in shades:
                         image.putpixel((left + c, top + r), shades[mark])
-        image.putpixel((9, 6), (40, 40, 44, 255))  # the eye
+        image.putpixel((9, 6), (247, 243, 236, 255))  # the eye
         save(image, "image/group/" + name)
 
     # "No formation": a single dash.
     image = Image.new("RGBA", (21, 21))
-    ImageDraw.Draw(image).rectangle((6, 10, 14, 11), fill=WHITE)
+    ImageDraw.Draw(image).rectangle((6, 10, 14, 11), fill=INK)
     save(image, "image/none")
 
 

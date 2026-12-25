@@ -21,14 +21,17 @@ import java.text.DecimalFormat;
  */
 public final class HireLayout {
     /** How far the panel reaches out to the left of the mod's own. */
-    public static final int LEFT = 134;
-    private static final int RIGHT = 176, HEIGHT = 223, PAD = 10, INNER = LEFT - PAD - 8;
-    private static final int TRADE = 154, HIRE = 194, GROUP = 93, STAT = 72;
+    public static final int LEFT = 146;
+    private static final int RIGHT = 184, HEIGHT = 225, PAD = 16, INNER = LEFT - PAD - 14;
+    private static final int TRADE = 160, HIRE = 194, GROUP = 88, STAT = 72, ICONS = 13 + 16 + 2 * 8;
 
     private HireLayout() {}
 
+    /** How far the panel reaches above the mod's own. */
+    private static int rise(RecruitHireScreen s) { return PanelStyle.roomy(s.height) ? 16 : 2; }
+
     public static Rect2i panel(RecruitHireScreen s) {
-        return new Rect2i(s.getGuiLeft() - LEFT, s.getGuiTop(), LEFT + RIGHT, HEIGHT);
+        return new Rect2i(s.getGuiLeft() - LEFT, s.getGuiTop() - rise(s), LEFT + RIGHT, HEIGHT + rise(s));
     }
 
     /** Runs after the mod has made its buttons and the screen has been moved to make room on the left. */
@@ -37,7 +40,7 @@ public final class HireLayout {
         hire.setX(s.getGuiLeft() - LEFT + PAD);
         hire.setY(s.getGuiTop() + HIRE);
         hire.setWidth(INNER);
-        group.setX(s.getGuiLeft() + 69);
+        group.setX(s.getGuiLeft() + 68);
         group.setY(s.getGuiTop() + GROUP);
         group.setWidth(100);
     }
@@ -46,34 +49,40 @@ public final class HireLayout {
         RecruitsLook.main = hire;
         Font font = Minecraft.getInstance().font;
         int x = s.getGuiLeft(), y = s.getGuiTop(), left = x - LEFT + PAD;
-        PanelStyle.panel(g, x - LEFT, y, LEFT + RIGHT, HEIGHT);
+        Rect2i panel = panel(s);
+        boolean big = PanelStyle.roomy(s.height);
+        PanelStyle.panel(g, panel.getX(), panel.getY(), panel.getWidth(), panel.getHeight());
+        PanelStyle.ribbon(g, font, recruit.getDisplayName().getString(), panel.getX() + panel.getWidth() / 2, panel.getY() - (big ? 9 : 5), 240, big);
+        PanelStyle.down(g, x - 4, y + 22, HEIGHT - 38);
 
-        PanelStyle.title(g, font, recruit.getDisplayName().getString(), left + 2, y + 6, INNER);
-        RecruitsLook.portrait(g, left + 1, y + 29, left + INNER - 1, y + TRADE - 9, 48, mouseX, mouseY, recruit);
-        RecruitPrices.trade(g, font, recruit.getCost(), true, RecruitPrices.icon(BuiltInRegistries.ENTITY_TYPE.getKey(recruit.getType())), false,
-                coinX(s, recruit), y + TRADE + 7);
+        RecruitsLook.portrait(g, left, y + 22, left + INNER, y + TRADE - 8, 50, mouseX, mouseY, recruit);
+        int coin = coinX(s, recruit), arrow = coin + RecruitPrices.width(font, recruit.getCost()) + 8;
+        RecruitPrices.price(g, font, recruit.getCost(), coin, y + TRADE, false);
+        PanelStyle.arrow(g, arrow, y + TRADE + 4, true);
+        g.renderFakeItem(RecruitPrices.icon(BuiltInRegistries.ENTITY_TYPE.getKey(recruit.getType())), arrow + 13 + 8, y + TRADE + 1);
 
         int one = x + 8, two = x + 96;
-        PanelStyle.stat(g, font, "Health", Mth.ceil(recruit.getHealth()) + "/" + Mth.ceil(recruit.getMaxHealth()), one, y + 20, STAT);
-        PanelStyle.stat(g, font, "Attack", Mth.ceil(recruit.getAttackDamage()) + "", one, y + 36, STAT);
+        PanelStyle.stat(g, font, "Health", Mth.ceil(recruit.getHealth()) + "/" + Mth.ceil(recruit.getMaxHealth()), one, y + 24, STAT);
+        PanelStyle.stat(g, font, "Attack", Mth.ceil(recruit.getAttackDamage()) + "", one, y + 38, STAT);
         PanelStyle.stat(g, font, "Armor", recruit.getArmorValue() + "", one, y + 52, STAT);
-        PanelStyle.stat(g, font, "Speed", new DecimalFormat("0.##").format(recruit.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) / 0.3), one, y + 68, STAT);
-        PanelStyle.stat(g, font, "Morale", Mth.ceil(recruit.getMorale()) + "%", two, y + 20, STAT);
-        PanelStyle.stat(g, font, "Level", recruit.getXpLevel() + "", two, y + 36, STAT);
+        PanelStyle.stat(g, font, "Speed", new DecimalFormat("0.##").format(recruit.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) / 0.3), one, y + 66, STAT);
+        PanelStyle.stat(g, font, "Morale", Mth.ceil(recruit.getMorale()) + "%", two, y + 24, STAT);
+        PanelStyle.stat(g, font, "Level", recruit.getXpLevel() + "", two, y + 38, STAT);
         PanelStyle.stat(g, font, "Kills", recruit.getKills() + "", two, y + 52, STAT);
-        PanelStyle.stat(g, font, "XP", recruit.getXp() + "", two, y + 68, STAT);
+        PanelStyle.stat(g, font, "XP", recruit.getXp() + "", two, y + 66, STAT);
 
-        g.drawString(font, "Group", x + 8, y + GROUP + 6, RecruitsLook.DIM, false);
-        g.drawString(font, "Your Inventory", x + 8, y + 128, RecruitsLook.DIM, false);
+        g.drawString(font, "Group", x + 8, y + GROUP + 6, PanelStyle.MUTED, false);
+        g.renderOutline(x + 67, y + GROUP - 1, 102, 22, PanelStyle.LINE);
+        PanelStyle.across(g, x + 8, y + 122, 160);
         for (Slot slot : s.getMenu().slots)
             PanelStyle.slot(g, x + slot.x, y + slot.y);
     }
 
     public static void tooltip(GuiGraphics g, RecruitHireScreen s, AbstractRecruitEntity recruit, int mouseX, int mouseY) {
-        RecruitPrices.tooltip(g, recruit.getCost(), coinX(s, recruit), s.getGuiTop() + TRADE + 7, mouseX, mouseY);
+        RecruitPrices.tooltip(g, recruit.getCost(), coinX(s, recruit), s.getGuiTop() + TRADE + 1, mouseX, mouseY);
     }
 
     private static int coinX(RecruitHireScreen s, AbstractRecruitEntity recruit) {
-        return s.getGuiLeft() - LEFT + PAD + (INNER - RecruitPrices.width(Minecraft.getInstance().font, recruit.getCost(), true)) / 2;
+        return s.getGuiLeft() - LEFT + PAD + (INNER - RecruitPrices.width(Minecraft.getInstance().font, recruit.getCost()) - ICONS) / 2;
     }
 }

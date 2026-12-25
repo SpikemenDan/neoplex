@@ -12,11 +12,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Recruits' prices, drawn like a villager's trade: the coins, their value in Plex, an arrow and what you get. */
+/** Recruits' prices, and what stands for each kind of recruit. */
 public final class RecruitPrices {
-    private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("container/villager/trade_arrow"),
-            NO_ARROW = ResourceLocation.withDefaultNamespace("container/villager/trade_arrow_out_of_stock");
-    private static final int ITEM = 16, GAP = 6, ARROW_WIDTH = 10, ARROW_HEIGHT = 9;
+    private static final int ITEM = 16;
 
     private RecruitPrices() {}
 
@@ -25,27 +23,19 @@ public final class RecruitPrices {
         return cost <= 0 || ClientManager.currency == null ? null : CoinValues.worth(ClientManager.currency.copyWithCount(cost));
     }
 
-    /** How wide trade() draws. */
-    static int width(Font font, int cost, boolean showWorth) {
-        String worth = showWorth ? worth(cost) : null;
-        return ITEM + (worth == null ? 0 : GAP + font.width(worth)) + GAP + ARROW_WIDTH + GAP + ITEM;
+    /** How wide the coin and its two lines of text are. */
+    static int width(Font font, int cost) {
+        String worth = worth(cost);
+        return ITEM + 5 + Math.max(font.width("" + cost), worth == null ? 0 : font.width(worth));
     }
 
-    /** The coins, their value, an arrow and an item that stands for the recruit (null leaves its place empty), 16 high. */
-    static void trade(GuiGraphics g, Font font, int cost, boolean showWorth, ItemStack icon, boolean soldOut, int x, int y) {
-        if (cost > 0 && ClientManager.currency != null) {
-            ItemStack price = ClientManager.currency.copyWithCount(cost);
-            g.renderFakeItem(price, x, y);
-            g.renderItemDecorations(font, price, x, y);
-        }
-        x += ITEM + GAP;
-        String worth = showWorth ? worth(cost) : null;
-        if (worth != null) {
-            g.drawString(font, worth, x, y + 4, soldOut ? RecruitsLook.DIM : 0xFFFFFFFF, false);
-            x += font.width(worth) + GAP;
-        }
-        g.blitSprite(soldOut ? NO_ARROW : ARROW, x, y + 4, ARROW_WIDTH, ARROW_HEIGHT);
-        if (icon != null) g.renderFakeItem(icon, x + ARROW_WIDTH + GAP, y);
+    /** The coin, how many of them, and under that what they're worth. 18 high. */
+    static void price(GuiGraphics g, Font font, int cost, int x, int y, boolean soldOut) {
+        if (cost <= 0 || ClientManager.currency == null) return;
+        g.renderFakeItem(ClientManager.currency.copyWithCount(1), x, y + 1);
+        String worth = worth(cost);
+        g.drawString(font, "" + cost, x + ITEM + 5, worth == null ? y + 5 : y, soldOut ? PanelStyle.HINT : PanelStyle.INK, false);
+        if (worth != null) g.drawString(font, worth, x + ITEM + 5, y + 10, soldOut ? PanelStyle.HINT : PanelStyle.MUTED, false);
     }
 
     /** What a kind of recruit fights or works with. */
@@ -65,6 +55,23 @@ public final class RecruitPrices {
             default -> Items.IRON_HELMET;
         };
         return new ItemStack(item);
+    }
+
+    /** One line on what a kind of recruit is good at, or null for a kind we don't know. */
+    static String about(ResourceLocation recruit) {
+        return switch (recruit.getPath()) {
+            case "recruit" -> "Sword and Shield, Steady in Any Fight";
+            case "recruit_shieldman" -> "Tough, and Quick to Block Again";
+            case "bowman" -> "Fast, Accurate Arrows From Afar";
+            case "crossbowman" -> "Powerful Bolts at Long Range";
+            case "horseman" -> "Charges and Scatters Enemies";
+            case "nomad" -> "Circles Enemies and Shoots on Horseback";
+            case "messenger" -> "Carries Messages, Treaties and Gifts";
+            case "scout" -> "Spots Enemies and Reports Their Strength";
+            case "captain" -> "Good With Sword and Shield";
+            case "patrol_leader" -> "Leads a Group on Patrol";
+            default -> null;
+        };
     }
 
     static boolean over(int x, int y, int mouseX, int mouseY) {
