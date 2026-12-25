@@ -70,7 +70,7 @@ public abstract class NobleTradeScreenMixin extends RecruitsScreenBase {
 
     @Inject(method = "renderBackground", at = @At("HEAD"), cancellable = true)
     private void neoplex$panel(GuiGraphics g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        NobleLayout.draw(g, villagerNoble, selection, villagerList == null ? 0 : villagerList.size(), hireButton, guiLeft, guiTop, xSize, height, mouseX, mouseY);
+        NobleLayout.draw(g, villagerNoble, selection, villagerList == null ? 0 : villagerList.size(), hireButton, guiLeft, guiTop, xSize, mouseX, mouseY);
         ci.cancel();
     }
 

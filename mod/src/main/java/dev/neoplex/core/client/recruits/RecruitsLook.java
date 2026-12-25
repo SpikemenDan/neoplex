@@ -135,6 +135,7 @@ public final class RecruitsLook {
 
     /** The opaque greys of lists and drop-downs become paper, and the noble's bright green bar becomes coral. */
     public static int fill(int color) {
+        if (on && color == 0x80000000) return 0; // behind a check box
         if (!on || (color >>> 24) != 0xFF) return color;
         if (color == 0xFF00FF00) return CORAL;
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
@@ -145,8 +146,7 @@ public final class RecruitsLook {
     }
 
     public static void tab(GuiGraphics g, Component name, int x, int y, int w, boolean open, boolean hovered) {
-        g.drawString(Minecraft.getInstance().font, name, x, y, open || hovered ? PanelStyle.INK : PanelStyle.MUTED, false);
-        if (open) g.fill(x, y + 11, x + w, y + 13, CORAL);
+        PanelStyle.tab(g, Minecraft.getInstance().font, name, x, y, w, open, hovered);
     }
 
     /** Draws a button background or a scroll bar. Returns false if the sprite is neither. */
@@ -161,6 +161,15 @@ public final class RecruitsLook {
             case "widget/button_disabled" -> { enabled = false; hovered = false; }
             case "widget/text_field", "widget/text_field_highlighted" -> {
                 PanelStyle.field(g, x, y, w, h, sprite.getPath().endsWith("ed"));
+                return true;
+            }
+            case "widget/checkbox", "widget/checkbox_highlighted", "widget/checkbox_selected", "widget/checkbox_selected_highlighted" -> {
+                boolean ticked = sprite.getPath().contains("selected");
+                PanelStyle.button(g, x, y, w, h, true, false, ticked);
+                if (ticked) for (int i = 0; i < 9; i++) { // a tick
+                    int up = i < 3 ? i : 6 - i, left = x + w / 2 - 4 + i, middle = y + h / 2 + up;
+                    g.fill(left, middle - 1, left + 1, middle + 2, PanelStyle.WHITE);
+                }
                 return true;
             }
             case "widget/scroller" -> {

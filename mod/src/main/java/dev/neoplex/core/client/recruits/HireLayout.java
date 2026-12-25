@@ -28,7 +28,7 @@ public final class HireLayout {
     private HireLayout() {}
 
     /** How far the panel reaches above the mod's own. */
-    private static int rise(RecruitHireScreen s) { return PanelStyle.roomy(s.height) ? 16 : 2; }
+    private static int rise(RecruitHireScreen s) { return PanelStyle.roomy(s.height) ? 16 : 4; }
 
     public static Rect2i panel(RecruitHireScreen s) {
         return new Rect2i(s.getGuiLeft() - LEFT, s.getGuiTop() - rise(s), LEFT + RIGHT, HEIGHT + rise(s));
@@ -50,11 +50,10 @@ public final class HireLayout {
         Font font = Minecraft.getInstance().font;
         int x = s.getGuiLeft(), y = s.getGuiTop(), left = x - LEFT + PAD;
         Rect2i panel = panel(s);
-        boolean big = PanelStyle.roomy(s.height);
         PanelStyle.panel(g, panel.getX(), panel.getY(), panel.getWidth(), panel.getHeight());
-        PanelStyle.ribbon(g, font, recruit.getDisplayName().getString(), panel.getX() + panel.getWidth() / 2, panel.getY() - (big ? 9 : 5), 240, big);
+        PanelStyle.title(g, font, recruit.getDisplayName().getString(), left, panel.getY() + 13, INNER + 14, 1);
 
-        RecruitsLook.portrait(g, left, y + 22, left + INNER, y + TRADE - 8, 50, mouseX, mouseY, recruit);
+        RecruitsLook.portrait(g, left, y + 30, left + INNER, y + TRADE - 8, 48, mouseX, mouseY, recruit);
         int coin = coinX(s, recruit), arrow = coin + RecruitPrices.width(font, recruit.getCost()) + 8;
         RecruitPrices.price(g, font, recruit.getCost(), coin, y + TRADE, false);
         PanelStyle.arrow(g, arrow, y + TRADE + 4, true);

@@ -1,8 +1,13 @@
 package dev.neoplex.core.client.recruits;
 
+import dev.neoplex.core.NeoplexCore;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.Locale;
 
 /**
  * Built like Minecraft's own menus, in our colours: a paper panel in a bevelled coral frame, raised buttons and sunken
@@ -10,9 +15,10 @@ import net.minecraft.client.gui.screens.Screen;
  */
 public final class PanelStyle {
     // White and ink are one step off grey, so the colour swap in RecruitsLook leaves what we draw alone.
-    static final int PAPER = 0xFFF7F3EC, WHITE = 0xFFFFFFFE, INK = 0xFF1A1A1B, MUTED = 0xFF807A72, HINT = 0xFFAAA399, LINE = 0xFFE4DDD2, SLOT = 0xFFA89C8A, SLOT_EDGE = 0xFF6F6455, HOVER = 0xFFFFE0D3;
+    static final int PAPER = 0xFFF7F3EC, WHITE = 0xFFFFFFFE, INK = 0xFF1A1A1B, MUTED = 0xFF807A72, HINT = 0xFFAAA399, LINE = 0xFFE4DDD2, SLOT = 0xFF968A78, SLOT_EDGE = 0xFF62584A, SLOT_LIGHT = 0xFFCDC3B4, HOVER = 0xFFFFE0D3;
     static final int LIGHT = 0xFFFFB092, DARK = 0xFFB9502C;
-    private static final int UNDER = 0xFFE0754E, FOLD = 0xFF81381E, ARROW = 0xFFBDB6AA;
+    private static final int ARROW = 0xFFBDB6AA;
+    private static final ResourceLocation TITLE = ResourceLocation.fromNamespaceAndPath(NeoplexCore.MOD_ID, "bungee");
 
     /** True only while one of the screens we lay out ourselves is being drawn. */
     static boolean on;
@@ -28,8 +34,8 @@ public final class PanelStyle {
         };
     }
 
-    /** Whether there's room above the panel for the big ribbon. */
-    static boolean roomy(int screenHeight) { return screenHeight >= 284; }
+    /** Whether there's room above the mod's own panel for a big title. */
+    static boolean roomy(int screenHeight) { return screenHeight >= 292; }
 
     static boolean inPanel(float x, float y) { return x >= left && y >= top && x < right && y < bottom; }
 
@@ -51,38 +57,39 @@ public final class PanelStyle {
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, face);
     }
 
-    /** The title on a ribbon with folded, notched ends, centred on x. It's 24 high if big, else 16. */
-    static void ribbon(GuiGraphics g, Font font, String text, int middle, int y, int room, boolean big) {
-        int size = big ? 2 : 1, h = big ? 24 : 16, end = big ? 14 : 9, fold = big ? 7 : 3, drop = big ? 6 : 3, notch = big ? 6 : 4;
-        text = font.plainSubstrByWidth(text, (room - 2 * end - 20) / size);
-        int w = font.width(text) * size + (big ? 38 : 22), x = middle - w / 2, tail = h + fold - drop;
-        for (int i = -1; i <= tail; i++) { // the outline of the ends
-            int cut = Math.round(notch * (1 - Math.abs(2F * Math.clamp(i, 0, tail - 1) + 1 - tail) / tail)), row = y + drop + i;
-            g.fill(x - end + cut - 1, row, x + fold + 1, row + 1, INK);
-            g.fill(x + w - fold - 1, row, x + w + end - cut + 1, row + 1, INK);
-        }
-        for (int i = 0; i < tail; i++) {
-            int cut = Math.round(notch * (1 - Math.abs(2F * i + 1 - tail) / tail)), row = y + drop + i;
-            g.fill(x - end + cut, row, x + fold, row + 1, DARK);
-            g.fill(x + w - fold, row, x + w + end - cut, row + 1, DARK);
-        }
-        for (int i = 0; i < fold; i++) {
-            g.fill(x + i, y + h + i, x + fold, y + h + i + 1, FOLD);
-            g.fill(x + w - fold, y + h + i, x + w - i, y + h + i + 1, FOLD);
-        }
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, INK);
-        g.fill(x, y, x + w, y + h, RecruitsLook.CORAL);
-        g.fill(x, y + h - size, x + w, y + h, UNDER);
+    /** A big title with a coral line under all of it. 19 high at full size; it shrinks if there's no room for it. */
+    static void title(GuiGraphics g, Font font, String text, int x, int y, int room, float size) {
+        Component title = Component.literal(text.toUpperCase(Locale.ROOT)).withStyle(s -> s.withFont(TITLE));
+        int w = Math.max(1, font.width(title));
+        float scale = Math.min(1.6F * size, room / (float) w);
         g.pose().pushPose();
-        g.pose().translate(middle - font.width(text) * size / 2F, y + (big ? 6 : 4), 0);
-        g.pose().scale(size, size, 1);
-        g.drawString(font, text, 1, 1, DARK, false);
-        g.drawString(font, text, 0, 0, WHITE, false);
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1);
+        g.drawString(font, title, 0, 0, INK, false);
         g.pose().popPose();
+        int line = y + Math.round(10.6F * scale);
+        g.fill(x, line, x + Math.round(w * scale), line + (scale < 1.2F ? 1 : 2), RecruitsLook.CORAL);
+    }
+
+    /** A folder tab standing on the panel's top edge, 16 high from y. The open one is taller and runs into the page. */
+    static void tab(GuiGraphics g, Font font, Component name, int x, int y, int w, boolean open, boolean hovered) {
+        int top = open ? y - 3 : y, bottom = y + (open ? 20 : 16);
+        g.fill(x + 1, top, x + w - 1, bottom, INK);
+        g.fill(x, top + 1, x + w, bottom, INK);
+        g.fill(x + 1, top + 1, x + w - 1, bottom, open ? PAPER : hovered ? HOVER : 0xFFE9E1D4);
+        if (open) g.fill(x + 1, top + 1, x + w - 1, top + 4, RecruitsLook.CORAL);
+        else g.fill(x + 1, bottom - 1, x + w - 1, bottom, 0xFFD6CCBC);
+        g.drawString(font, name, x + (w - font.width(name)) / 2, top + (open ? 7 : 5), open ? INK : MUTED, false);
     }
 
     /** Sunken, and dark enough for the white item counts. */
-    static void slot(GuiGraphics g, int x, int y) { bevel(g, x - 1, y - 1, 18, 18, SLOT, SLOT_EDGE, WHITE); }
+    static void slot(GuiGraphics g, int x, int y) { bevel(g, x - 1, y - 1, 18, 18, SLOT, SLOT_EDGE, SLOT_LIGHT); }
+
+    /** A slot on its own, outlined, with room for the count that hangs over an item's corner. */
+    static void framedSlot(GuiGraphics g, int x, int y) {
+        g.fill(x - 2, y - 2, x + 18, y + 18, INK);
+        g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF7D7263);
+    }
 
     static void field(GuiGraphics g, int x, int y, int w, int h, boolean focused) {
         g.fill(x, y, x + w, y + h, focused ? RecruitsLook.CORAL : INK);
