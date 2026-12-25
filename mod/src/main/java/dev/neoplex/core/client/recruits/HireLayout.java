@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Items;
 
 import java.text.DecimalFormat;
 
@@ -23,7 +24,7 @@ public final class HireLayout {
     /** How far the panel reaches out to the left of the mod's own. */
     public static final int LEFT = 134;
     private static final int RIGHT = 176, HEIGHT = 223, PAD = 10, INNER = LEFT - PAD - 8;
-    private static final int TRADE = 154, TRADE_HEIGHT = 30, HIRE = 194, GROUP = 88;
+    private static final int TRADE = 154, TRADE_HEIGHT = 30, HIRE = 194, GROUP = 93, STAT = 76;
 
     private HireLayout() {}
 
@@ -45,32 +46,33 @@ public final class HireLayout {
     public static void draw(GuiGraphics g, RecruitHireScreen s, AbstractRecruitEntity recruit, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
         int x = s.getGuiLeft(), y = s.getGuiTop(), left = x - LEFT + PAD;
-        RecruitsLook.box(g, x - LEFT, y, LEFT + RIGHT, HEIGHT, RecruitsLook.PANEL, RecruitsLook.EDGE);
-        g.fill(x, y + 8, x + 1, y + HEIGHT - 8, RecruitsLook.FIELD_EDGE);
+        OpenField.panel(g, x - LEFT, y, LEFT + RIGHT, HEIGHT);
+        g.fill(x, y + 28, x + 1, y + HEIGHT - 8, RecruitsLook.FIELD_EDGE);
 
-        g.drawString(font, font.plainSubstrByWidth(recruit.getDisplayName().getString(), INNER), left, y + 8, 0xFFFFFFFF, false);
-        RecruitsLook.box(g, left, y + 22, INNER, TRADE - 30, RecruitsLook.FIELD, RecruitsLook.FIELD_EDGE);
-        RecruitsLook.portrait(g, left + 1, y + 23, left + INNER - 1, y + TRADE - 9, 48, mouseX, mouseY, recruit);
-        RecruitsLook.box(g, left, y + TRADE, INNER, TRADE_HEIGHT, RecruitsLook.FIELD, RecruitsLook.FIELD_EDGE);
+        g.drawString(font, font.plainSubstrByWidth(recruit.getDisplayName().getString(), INNER), left, y + 7, 0xFFFFFFFF, false);
+        OpenField.field(g, left, y + 28, INNER, TRADE - 36);
+        RecruitsLook.portrait(g, left + 1, y + 29, left + INNER - 1, y + TRADE - 9, 48, mouseX, mouseY, recruit);
+        OpenField.field(g, left, y + TRADE, INNER, TRADE_HEIGHT);
         RecruitPrices.trade(g, font, recruit.getCost(), true, RecruitPrices.icon(BuiltInRegistries.ENTITY_TYPE.getKey(recruit.getType())), false,
                 coinX(s, recruit), y + TRADE + 7);
 
-        g.drawString(font, "Stats", x + 8, y + 8, RecruitsLook.CORAL, false);
-        int one = x + 8, two = x + 96;
-        stat(g, font, "Health", Mth.ceil(recruit.getHealth()) + "/" + Mth.ceil(recruit.getMaxHealth()), one, y + 24);
-        stat(g, font, "Morale", Mth.ceil(recruit.getMorale()) + "%", one, y + 38);
-        stat(g, font, "Level", recruit.getXpLevel() + "", one, y + 52);
-        stat(g, font, "Kills", recruit.getKills() + "", one, y + 66);
-        stat(g, font, "Attack", Mth.ceil(recruit.getAttackDamage()) + "", two, y + 24);
-        stat(g, font, "Armor", recruit.getArmorValue() + "", two, y + 38);
-        stat(g, font, "Speed", new DecimalFormat("0.##").format(recruit.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) / 0.3), two, y + 52);
-        stat(g, font, "XP", recruit.getXp() + "", two, y + 66);
+        g.drawString(font, "Stats", x + 8, y + 7, 0xFFFFFFFF, false);
+        int one = x + 8, two = x + 92;
+        OpenField.meter(g, font, Items.REDSTONE, "Health", Mth.ceil(recruit.getHealth()) + "/" + Mth.ceil(recruit.getMaxHealth()),
+                recruit.getHealth() / recruit.getMaxHealth(), 0xFFE0453A, one, y + 28, STAT);
+        OpenField.meter(g, font, Items.GOLDEN_APPLE, "Morale", Mth.ceil(recruit.getMorale()) + "%", recruit.getMorale() / 100, 0xFFE8B649, two, y + 28, STAT);
+        OpenField.stat(g, font, Items.IRON_SWORD, "Attack", Mth.ceil(recruit.getAttackDamage()) + "", one, y + 48, STAT);
+        OpenField.stat(g, font, Items.IRON_CHESTPLATE, "Armor", recruit.getArmorValue() + "", one, y + 61, STAT);
+        OpenField.stat(g, font, Items.LEATHER_BOOTS, "Speed", new DecimalFormat("0.##").format(recruit.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) / 0.3), one, y + 74, STAT);
+        OpenField.stat(g, font, Items.EXPERIENCE_BOTTLE, "Level", recruit.getXpLevel() + "", two, y + 48, STAT);
+        OpenField.stat(g, font, Items.SKELETON_SKULL, "Kills", recruit.getKills() + "", two, y + 61, STAT);
+        OpenField.stat(g, font, Items.LAPIS_LAZULI, "XP", recruit.getXp() + "", two, y + 74, STAT);
 
         g.drawString(font, "Group", x + 8, y + GROUP + 6, RecruitsLook.CORAL, false);
         g.renderOutline(x + 68, y + GROUP - 1, 102, 22, RecruitsLook.EDGE);
-        g.drawString(font, "Your Inventory", x + 8, y + 126, RecruitsLook.DIM, false);
+        g.drawString(font, "Your Inventory", x + 8, y + 128, RecruitsLook.DIM, false);
         for (Slot slot : s.getMenu().slots)
-            RecruitsLook.box(g, x + slot.x - 1, y + slot.y - 1, 18, 18, RecruitsLook.FIELD, RecruitsLook.FIELD_EDGE);
+            OpenField.field(g, x + slot.x - 1, y + slot.y - 1, 18, 18);
     }
 
     public static void tooltip(GuiGraphics g, RecruitHireScreen s, AbstractRecruitEntity recruit, int mouseX, int mouseY) {
@@ -79,10 +81,5 @@ public final class HireLayout {
 
     private static int coinX(RecruitHireScreen s, AbstractRecruitEntity recruit) {
         return s.getGuiLeft() - LEFT + PAD + (INNER - RecruitPrices.width(Minecraft.getInstance().font, recruit.getCost(), true)) / 2;
-    }
-
-    private static void stat(GuiGraphics g, Font font, String name, String value, int x, int y) {
-        g.drawString(font, name, x, y, RecruitsLook.DIM, false);
-        g.drawString(font, value, x + 72 - font.width(value), y, 0xFFFFFFFF, false);
     }
 }

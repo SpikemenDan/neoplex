@@ -92,6 +92,7 @@ public final class RecruitsLook {
         if (color == 0xFF00FF00) return CORAL;
         int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
         if (r != g || g != b) return color;
+        if (OpenField.on) return OpenField.shade(r);
         int v = r < 30 ? 0x0F : r < 90 ? 0x22 : r < 120 ? 0x3A : r < 145 ? 0x2A : r == 160 ? 0x0F : 0x70; // 160 is the message box
         return 0xFF000000 | v << 16 | v + 1 << 8 | v + 6;
     }
@@ -107,6 +108,10 @@ public final class RecruitsLook {
             case "widget/button_highlighted" -> { fill = choice || now ? 0x60FF8559 : 0x2EFFFFFF; line = choice || now ? CORAL : 0xDDFFFFFF; }
             case "widget/button_disabled" -> { fill = choice ? 0x66000000 : 0x40000000; line = choice ? 0x44FFFFFF : 0x22FFFFFF; }
             default -> { return false; }
+        }
+        if (OpenField.on) {
+            OpenField.button(g, x, y, w, h, !sprite.getPath().equals("widget/button_disabled"), sprite.getPath().equals("widget/button_highlighted"));
+            return true;
         }
         g.fill(x, y, x + w, y + h, fill);
         g.renderOutline(x, y, w, h, line);
@@ -126,11 +131,12 @@ public final class RecruitsLook {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void before(ScreenEvent.Render.Pre e) {
             on = isRecruits(e.getScreen());
+            OpenField.on = OpenField.uses(e.getScreen());
             picked.clear();
         }
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)
-        public static void after(ScreenEvent.Render.Post e) { on = false; }
+        public static void after(ScreenEvent.Render.Post e) { on = OpenField.on = false; }
     }
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
