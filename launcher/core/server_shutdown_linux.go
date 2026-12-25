@@ -30,14 +30,19 @@ func SetupCommand() string {
 	if !linuxAutoStart() {
 		return ""
 	}
-	out, err := exec.Command("systemctl", "show", fmt.Sprintf("user@%d.service", os.Getuid()), "-p", "TimeoutStopUSec", "--value").Output()
-	if err != nil {
-		return ""
-	}
-	if d, ok := parseSpan(string(out)); !ok || d >= enough {
+	if d, ok := shutdownLimit(os.Getuid()); !ok || d >= enough {
 		return ""
 	}
 	return setupCommand()
+}
+
+// shutdownLimit is how long an account's programs get when the PC shuts down.
+func shutdownLimit(uid int) (time.Duration, bool) {
+	out, err := exec.Command("systemctl", "show", fmt.Sprintf("user@%d.service", uid), "-p", "TimeoutStopUSec", "--value").Output()
+	if err != nil {
+		return 0, false
+	}
+	return parseSpan(string(out))
 }
 
 func setupCommand() string {
@@ -89,13 +94,17 @@ func SetUp() error {
 		return err
 	}
 	conf := fmt.Sprintf("# Written by Neoplex Server, so that the server can save when the PC shuts down.\n[Service]\nTimeoutStopSec=%d\n", int(shutdownWait.Seconds()))
-	if err := os.WriteFile(filepath.Join(dir, "neoplex-server.conf"), []byte(conf), 0o644); err != nil {
+	// The last name in the alphabet wins, and Ubuntu's is timeout.conf.
+	if err := os.WriteFile(filepath.Join(dir, "zz-neoplex-server.conf"), []byte(conf), 0o644); err != nil {
 		return err
 	}
 	for _, c := range [][]string{{"systemctl", "daemon-reload"}, {"loginctl", "enable-linger", u.Username}} {
 		if out, err := exec.Command(c[0], c[1:]...).CombinedOutput(); err != nil {
 			return &UserError{Msg: "Linux didn't accept the setting.", Err: errors.New(strings.TrimSpace(string(out)) + " (" + err.Error() + ")")}
 		}
+	}
+	if d, ok := shutdownLimit(uid); !ok || d < enough {
+		return &UserError{Msg: "The setting was saved, but this PC still doesn't wait long enough. Stop the server before you turn the PC off.", Err: fmt.Errorf("the limit is %v", d)}
 	}
 	return nil
 }
