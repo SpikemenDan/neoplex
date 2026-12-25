@@ -159,8 +159,9 @@ public final class NeoplexScreen extends Screen {
         edgeAction = null;
         showSort = false;
         boolean inputShown = false;
-        int w = Math.min(onLand() ? 640 : 440, width - 64), left = (width - w) / 2, top = height < 420 ? 70 : Math.max(70, height / 2 - 100);
-        int fullBottom = height - 26;
+        int w = Math.min(onLand() ? 640 : 440, width - 64), left = (width - w) / 2, top = height < 420 ? 60 : Math.max(60, height / 2 - 100);
+        int fullBottom = height - 20;
+        boolean tight = onLand() && fullBottom - 22 - (top + 18) < 250; // small windows: no title on the Land page, so Buy fits under the map
         int panelBottom = onLand() || lastContentH <= 0 ? fullBottom : Math.min(fullBottom, top + 18 + lastContentH + 26);
         int px = left - 14, py = top - 22, pw = w + 28, ph = panelBottom - py; // the page
         int fx = px - 12, fy = py - 12, fw = pw + 24, fh = ph + 24;           // the folder around it
@@ -188,9 +189,12 @@ public final class NeoplexScreen extends Screen {
         int n = Math.min(data.tabs().size(), lift.length);
         int[] tx0 = new int[n], tws = new int[n];
         int tx = fx + fw - 14;
+        int full = 0;
+        for (int i = 0; i < n; i++) full += font.width(data.tabs().get(i).title()) + 35;
+        tabsIconOnly = full > fw - 28; // small windows: the closed tabs show only their icons
         for (int i = n - 1; i >= 0; i--) {
             String t = data.tabs().get(i).title();
-            int tw = font.width(t) + 32;
+            int tw = tabsIconOnly && i != tab ? 26 : font.width(t) + 32;
             tx -= tw; tx0[i] = tx; tws[i] = tw; tx -= 3;
             lift[i] += ((i == tab ? 1f : 0f) - lift[i]) * dt;
         }
@@ -202,14 +206,15 @@ public final class NeoplexScreen extends Screen {
         // the page slides in a touch when the tab changes
         float st = Math.min(1f, (now - switchedAt) / 150f);
         int slide = 0; // no page animation (user: keep it plain)
-        int areaTop = top + 18, areaBottom = panelBottom - 22;
+        int areaTop = tight ? top - 12 : top + 18, areaBottom = panelBottom - 22;
         int y = areaTop - (int) scroll + slide;
         page(g, px, py, pw, ph, y);
-        title(g, left, top - 13 + slide, data.tabs().get(tab).title());
+        if (!tight) title(g, left, top - 13 + slide, data.tabs().get(tab).title());
 
         boolean showReply = reply != null && now - replyAt < 10000;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int contentStart = y;
+        int mapEnd = Integer.MIN_VALUE;
         List<MenuPayload.Row> rows = new ArrayList<>();
         for (MenuPayload.Row r0 : data.tabs().get(tab).rows())
             rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH ? r0 : r0.titled());
@@ -306,6 +311,7 @@ public final class NeoplexScreen extends Screen {
                     y += 24;
                 }
                 case MenuPayload.NOTE -> { // explanations: smaller and grey, one per page line
+                    if (tight && r.label().startsWith("Click the map")) continue; // the how-to note, where there's no room
                     for (FormattedCharSequence line : font.split(Component.literal(r.label()), Math.round(w / 0.75f))) {
                         smallText(g, line, left, y + 6, GREY);
                         y += LINE_H;
@@ -354,8 +360,10 @@ public final class NeoplexScreen extends Screen {
                     y += 24;
                 }
                 case MenuPayload.MAP -> {
+                    LandMap.above = y - contentStart;
                     int mh = LandMap.render(g, font, left, y + 2, w, mx, my, r.value(), r.label(), areaTop, areaBottom) + 2;
                     y += (mh + LINE_H - 1) / LINE_H * LINE_H;
+                    mapEnd = y;
                 }
                 case MenuPayload.SWATCH -> {
                     String[] names = r.label().split("\\|"), hex = r.value().split(",");
@@ -380,6 +388,7 @@ public final class NeoplexScreen extends Screen {
         g.disableScissor();
         if (!inputShown && input != null) { input.visible = false; if (input.isFocused()) input.setFocused(false); }
         int contentH = y - contentStart;
+        if (mapEnd != Integer.MIN_VALUE) LandMap.reserve = y - mapEnd; // what comes after the map (notes, Buy) must fit under it
         lastContentH = contentH;
         maxScroll = Math.max(0, contentH - (areaBottom - areaTop));
         if (scroll > maxScroll) scroll = maxScroll;
@@ -404,8 +413,11 @@ public final class NeoplexScreen extends Screen {
             int ry = panelBottom - 26;
             var lines = font.split(reply, w);
             int bottom = ry + (lines.size() > 1 ? 21 : 11);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 300); // above item icons
             note(g, left - 4, ry - 4, w + 8, bottom - ry + 6, CORAL);
             for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), left + 4, ry + i * 10, INK, false);
+            g.pose().popPose();
         }
         if (tip != null && asking == null) tooltip(g, tip, mx, my);
         g.pose().popPose();
@@ -415,7 +427,7 @@ public final class NeoplexScreen extends Screen {
     private String cornerInfo;
     static NeoplexScreen current;
     private MenuPayload.Row edgeAction;
-    private boolean showSort;
+    private boolean showSort, tabsIconOnly;
 
     /** Placed bounties, by name or by price; the rest of the page stays where it is. */
     private static void sortBounties(List<MenuPayload.Row> rows) {
@@ -454,8 +466,10 @@ public final class NeoplexScreen extends Screen {
         ItemStack ic = icon(tabIcon(data.tabs().get(i).title()));
         if (!ic.isEmpty()) g.renderItem(ic, x + 5, y0 + 3 + Math.round(r));
         String t = data.tabs().get(i).title();
-        if (r > 0.5f) g.drawString(font, t, x + 25, y0 + 9, CORAL_DARK, false);
-        g.drawString(font, t, x + 24, y0 + 8, lerp(TAB_TEXT, WHITE, r), false);
+        if (w > 26) {
+            if (r > 0.5f) g.drawString(font, t, x + 25, y0 + 9, CORAL_DARK, false);
+            g.drawString(font, t, x + 24, y0 + 8, lerp(TAB_TEXT, WHITE, r), false);
+        } else if (hover) tip = List.of(t);
         final int idx = i;
         hits.add(new Hit(x, y0, x + w, edge, () -> {
             if (tab != idx || !page.isEmpty()) {

@@ -134,7 +134,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = Math.max(80, Math.min(VIEW_H, areaBottom - areaTop - (compact(areaTop, areaBottom) ? 28 : 24 + 44) - 46)); clipTop = areaTop; clipBottom = areaBottom; // room for the Buy button below; sized from the area, not the scrolled position, so it never grows while scrolling
+        vx = left; vy = y; vw = w; vh = Math.max(compact(areaTop, areaBottom) ? 40 : 80, Math.min(VIEW_H, areaBottom - areaTop - above - 28 - reserve - 10)); clipTop = areaTop; clipBottom = areaBottom; // room for the Buy button below; sized from the area, not the scrolled position, so it never grows while scrolling
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
@@ -202,6 +202,14 @@ final class LandMap {
             g.pose().popPose();
         }
         g.disableScissor();
+        // the page is turned, so the straight clip can spill past the map's corners: paper over the edges
+        int pc = 0xFFF9F4EB;
+        int t0 = Math.max(vy - 5, clipTop), t1 = Math.min(vy + vh + 5, clipBottom);
+        if (t1 > t0) {
+            if (vy > clipTop) g.fill(vx - 5, t0, vx + vw + 5, Math.min(vy, t1), pc);
+            if (vy + vh < clipBottom) g.fill(vx - 5, Math.max(vy + vh, t0), vx + vw + 5, t1, pc);
+            g.fill(vx - 5, t0, vx, t1, pc); g.fill(vx + vw, t0, vx + vw + 5, t1, pc);
+        }
         NeoplexScreen.sunken(g, vx, vy, vw, vh);
         if (over) {
             Land l = LANDS.get(hoverLand);
@@ -211,7 +219,7 @@ final class LandMap {
             } else {
                 int[] b = brushAt(mx, my);
                 String at = (code(b[0], b[1]) == 'r' ? "Rogue Lands · " : "") + "Chunk " + b[0] + ", " + b[1];
-                g.drawString(font, at, vx + vw - font.width(at) - 4, vy + vh - 11, 0xCCFFFFFF, true);
+                g.drawString(font, at, vx + vw - font.width(at) - 5, vy + vh - 13, 0xCCFFFFFF, true);
             }
         }
 
@@ -278,6 +286,8 @@ final class LandMap {
     }
 
     private static boolean legendOpen;
+    /** Room the page needs above the map and below it, so the notes and Buy always fit. */
+    static int above, reserve = 46;
 
     private static int chip(GuiGraphics g, Font font, String label, int x, int y, boolean on, int mx, int my, Runnable run) {
         int w = font.width(label) + 14, h = 16;

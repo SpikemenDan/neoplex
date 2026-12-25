@@ -170,7 +170,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
 
   // Bank: a certified bank book on a lectern (no /bank command; ledger backend here, so no coin buttons)
   const V = require('vec3');
-  cmd('ppadmin debt Bob 100'); await sleep(500);
+  cmd('ppadmin config set autoRepayFromBank false'); cmd('ppadmin debt Bob 100'); await sleep(500); // the once-a-minute repayment would pay it before the lectern opens
   const bankBefore = +(((await run(B, '/pp', /Bank:/)) || '').match(/Bank: ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '');
   m = await run(B, '/bank', /Unknown|incorrect|Bank/i);
   check('/bank command is gone', m && /Unknown|incorrect/i.test(m), m);
@@ -184,6 +184,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   if (win) {
     const label = i => { const it = win.slots[i]; return it ? JSON.stringify(it.customName || it.nbt || it.components || it.name) : ''; };
     check('menu shows debt', /Debt: 100/.test(label(3)), label(3));
+    cmd('ppadmin config set autoRepayFromBank true');
     check('menu says cards spend only what is in the bank (no credit)', /spend what/.test(label(5)), label(5));
     check('menu shows the payment order', /Pay with: bank first/.test(label(19)), label(19));
     B.chatLog.length = 0;

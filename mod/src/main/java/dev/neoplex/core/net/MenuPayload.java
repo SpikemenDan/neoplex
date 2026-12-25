@@ -36,7 +36,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
             if (b.length() > 0) b.append(' ');
             if (word.isEmpty()) { b.append(word); continue; }
             char c = word.charAt(0);
-            boolean small = !first && SMALL.contains(word.toLowerCase(java.util.Locale.ROOT));
+            boolean small = !first && SMALL.contains(word.toLowerCase(java.util.Locale.ROOT))
+                    || !word.equals(word.toLowerCase(java.util.Locale.ROOT)) && Character.isLowerCase(c); // setting keys like protectionJoinDays stay as typed
             b.append(Character.isLowerCase(c) && !small ? Character.toUpperCase(c) + word.substring(1) : word);
             first = false;
         }
