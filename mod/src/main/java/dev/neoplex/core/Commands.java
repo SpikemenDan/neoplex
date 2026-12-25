@@ -105,6 +105,12 @@ public final class Commands {
                 .then(literal("name").then(argument("name", StringArgumentType.greedyString()).executes(c -> {
                     c.getSource().sendSystemMessage(dev.neoplex.core.land.LandNames.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name")));
                     return 1;
+                })))
+                .then(literal("color").then(argument("color", StringArgumentType.greedyString())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(dev.neoplex.core.land.MapColors.NAMES).map(n -> n.replace(' ', '_')), sb))
+                        .executes(c -> {
+                    c.getSource().sendSystemMessage(dev.neoplex.core.land.MapColors.set(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "color")));
+                    return 1;
                 }))));
 
         java.util.function.Predicate<net.minecraft.commands.CommandSourceStack> lawman = s -> s.hasPermission(2) || (s.getPlayer() != null

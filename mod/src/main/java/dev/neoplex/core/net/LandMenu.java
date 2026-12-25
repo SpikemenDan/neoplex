@@ -55,21 +55,38 @@ final class LandMenu {
         cx = Math.max(cp.x - REACH, Math.min(cp.x + REACH, cx));
         cz = Math.max(cp.z - REACH, Math.min(cp.z + REACH, cz));
 
-        // The map: one letter per chunk. m yours, g government, o someone else's, r unclaimed (Rogue Lands).
+        // The map: one character per chunk, one character per land (owner + its named sub-claim), 'r' unclaimed.
+        // After a newline, one line per land: char, kind (m yours, g government, o someone else's), colour, name, owner, chunks.
         var claims = Opac.api(server).getServerClaimsManager();
         var dim = level.dimension().location();
         int ox = cx - GRID / 2, oz = cz - GRID / 2;
         StringBuilder cells = new StringBuilder(GRID * (GRID + 1) + 32);
         cells.append(ox).append(',').append(oz).append(';');
+        Map<String, Character> landChar = new LinkedHashMap<>();
+        StringBuilder table = new StringBuilder();
         for (int z = 0; z < GRID; z++) {
             if (z > 0) cells.append('/');
             for (int x = 0; x < GRID; x++) {
                 var c = claims.get(dim, ox + x, oz + z);
                 UUID o = c == null ? null : c.getPlayerId();
-                cells.append(o == null ? 'r' : o.equals(me) ? 'm' : PlayerConfig.SERVER_CLAIM_UUID.equals(o) ? 'g' : 'o');
+                if (o == null) { cells.append('r'); continue; }
+                String key = o + "#" + c.getSubConfigIndex();
+                Character ch = landChar.get(key);
+                if (ch == null) {
+                    ch = (char) (0x100 + landChar.size());
+                    landChar.put(key, ch);
+                    boolean gov = PlayerConfig.SERVER_CLAIM_UUID.equals(o);
+                    char kind = o.equals(me) ? 'm' : gov ? 'g' : 'o';
+                    int rgb = gov ? dev.neoplex.core.land.MapColors.GOVERNMENT : dev.neoplex.core.land.MapColors.rgb(server, o);
+                    String who = o.equals(me) ? "You" : gov ? "The Government" : LandNames.owner(server, o);
+                    table.append('\n').append(ch).append('\t').append(kind).append('\t').append(Integer.toHexString(rgb)).append('\t')
+                            .append(clean(LandNames.name(server, c))).append('\t').append(clean(who)).append('\t').append(chunks(claims, o, dim, c.getSubConfigIndex()));
+                }
+                cells.append(ch);
             }
         }
-        land.add(Row.map(cells.toString(), "Your Land|Government|Someone Else's|Rogue Lands (Unclaimed)"));
+        cells.append(table);
+        land.add(Row.map(cells.toString(), Integer.toHexString(dev.neoplex.core.land.MapColors.rgb(server, me))));
         long bank = eco.bank(me);
 
         if (!picked.isEmpty()) {
@@ -144,26 +161,27 @@ final class LandMenu {
             }
         }
 
-        // Your land, grouped by name.
-        if (owned > 0 && claims.hasPlayerInfo(me)) {
-            land.add(Row.section("Your Land"));
-            Map<String, int[]> byName = new LinkedHashMap<>(); // name -> count, x, z of the first chunk
-            claims.getPlayerInfo(me).getStream().forEach(e -> e.getValue().getStream().forEach(list -> {
-                String n = LandNames.name(server, list.getClaimState());
-                list.getStream().forEach(pos -> {
-                    int[] v = byName.computeIfAbsent(n, k -> new int[] {0, pos.getMiddleBlockX(), pos.getMiddleBlockZ()});
-                    v[0]++;
-                });
-            }));
-            int shown = 0;
-            for (var e : byName.entrySet()) {
-                if (shown++ >= 20) break;
-                int[] v = e.getValue();
-                land.add(Row.row("minecraft:oak_sign", e.getKey(), v[0] + (v[0] == 1 ? " chunk" : " chunks") + " · " + v[1] + ", " + v[2], WHITE));
-            }
-        }
-        land.add(Row.note("Click the map to pick chunks, with the brush size you choose. Pick your own land to give it up. Scroll on the map to zoom and drag to look around."));
+        // Your colour on the map.
+        int mine = dev.neoplex.core.land.MapColors.index(server, me);
+        StringBuilder hex = new StringBuilder();
+        for (int v : dev.neoplex.core.land.MapColors.RGB) hex.append(hex.isEmpty() ? "" : ",").append(Integer.toHexString(v));
+        land.add(Row.section("Your Map Color"));
+        land.add(new Row(MenuPayload.SWATCH, "", String.join("|", dev.neoplex.core.land.MapColors.NAMES), hex.toString(), mine, "land color {}"));
+        land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around."));
         return land;
+    }
+
+    private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }
+
+    /** How many chunks one land (an owner's named sub-claim) has in this dimension. */
+    private static int chunks(xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, UUID owner, net.minecraft.resources.ResourceLocation dim, int sub) {
+        var info = claims.getPlayerInfo(owner);
+        if (info == null) return 0;
+        int[] n = {0};
+        info.getStream().filter(e -> e.getKey().equals(dim)).forEach(e -> e.getValue().getStream().forEach(list -> {
+            if (list.getClaimState().getSubConfigIndex() == sub) n[0] += (int) list.getStream().count();
+        }));
+        return n[0];
     }
 
     private LandMenu() {}

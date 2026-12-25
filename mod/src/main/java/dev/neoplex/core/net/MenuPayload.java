@@ -18,6 +18,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int HEADING = 0, ROW = 1, BUTTON = 2, NOTE = 3, SECTION = 4, ACTION = 5;
     /** MAP: a grid of nearby chunks (value = rows of cell codes joined by '/'); BACK: link to the page above; INPUT: a text box and a Save button (command has {} for the text); LINK: a row that opens a page or runs a command. */
     public static final int MAP = 6, BACK = 7, INPUT = 8, LINK = 9;
+    /** SWATCH: colour choices (label = names joined by '|', value = hex colours joined by ',', color = the picked one, command has {} for the name). */
+    public static final int SWATCH = 10;
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
     /** "confirm|Title|Body|Button label|command": ask first, run the command only after Confirm. */

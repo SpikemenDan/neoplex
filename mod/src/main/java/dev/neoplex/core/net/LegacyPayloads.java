@@ -84,7 +84,7 @@ public final class LegacyPayloads {
                     if (cmd.startsWith(MenuPayload.CONFIRM)) cmd = cmd.substring(cmd.lastIndexOf('|') + 1);
                     if (cmd.startsWith(MenuPayload.PAGE)) cmd = "";
                     int kind = r.kind();
-                    if (kind == MenuPayload.MAP || kind == MenuPayload.BACK || kind == MenuPayload.INPUT) continue;
+                    if (kind == MenuPayload.MAP || kind == MenuPayload.SWATCH || kind == MenuPayload.BACK || kind == MenuPayload.INPUT) continue;
                     if (kind == MenuPayload.LINK) kind = cmd.isEmpty() ? MenuPayload.ROW : MenuPayload.BUTTON;
                     if ((kind == MenuPayload.BUTTON || kind == MenuPayload.ACTION) && cmd.isEmpty()) continue;
                     rows.add(new MenuPayload.Row(kind, r.icon(), r.label(), r.value(), r.color(), cmd));

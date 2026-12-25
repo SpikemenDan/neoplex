@@ -131,6 +131,7 @@ public final class NeoplexScreen extends Screen {
         super.render(g, mx, my, delta);
         g.fill(0, 0, width, height, 0x60101014); // darker than the blur alone, so the text reads over bright sky
         hits.clear();
+        tip = null; tipColor = 0;
         boolean inputShown = false;
         int w = Math.min(440, width - 40), left = (width - w) / 2, top = height < 420 ? 48 : height / 2 - 100; // short windows use the full height
         // the page fits what's on it (the Land tab always takes the full height, its map sizes itself to the space)
@@ -169,7 +170,7 @@ public final class NeoplexScreen extends Screen {
         int contentStart = y;
         List<MenuPayload.Row> rows = new ArrayList<>();
         for (MenuPayload.Row r0 : data.tabs().get(tab).rows())
-            rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT ? r0 : r0.titled());
+            rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH ? r0 : r0.titled());
         for (MenuPayload.Row r : rows) {
             switch (r.kind()) {
                 case MenuPayload.HEADING -> {
@@ -225,14 +226,13 @@ public final class NeoplexScreen extends Screen {
                     y += 4;
                     y += 4;
                     g.drawString(font, r.label(), left, y, CORAL_TEXT, false);
-                    g.fill(left + font.width(r.label()) + 8, y + 4, left + w, y + 5, LINE);
                     y += 14;
                 }
                 case MenuPayload.ROW -> {
                     boolean hover = mx >= left && mx <= left + w && my >= y - 2 && my < y + 18 && my >= areaTop && my < areaBottom;
                     int lx = left;
                     ItemStack ic = icon(r.icon());
-                    if (!ic.isEmpty()) { ring(g, left - 2, y - 2, hover); g.renderItem(ic, left, y); lx += 26; }
+                    if (!ic.isEmpty()) { slot(g, left - 1, y - 1); g.renderItem(ic, left, y); lx += 24; }
                     g.drawString(font, r.label(), lx, y + 4, GREY, false);
                     String v = r.value();
                     int maxV = w - (lx - left) - font.width(r.label()) - 12;
@@ -259,7 +259,7 @@ public final class NeoplexScreen extends Screen {
                     if (hover) g.fill(left - 4, y - 2, left + w + 4, y + 18, 0xFFEFE9DF);
                     int lx = left;
                     ItemStack ic = icon(r.icon());
-                    if (!ic.isEmpty()) { ring(g, left - 2, y - 2, hover); g.renderItem(ic, left, y); lx += 26; }
+                    if (!ic.isEmpty()) { slot(g, left - 1, y - 1); g.renderItem(ic, left, y); lx += 24; }
                     g.drawString(font, r.label(), lx, y + 4, INK, false);
                     String v = r.value();
                     int maxV = w - (lx - left) - font.width(r.label()) - 26;
@@ -294,6 +294,26 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.MAP -> {
                     y += LandMap.render(g, font, left, y, w, mx, my, r.value(), r.label(), areaTop, areaBottom);
                 }
+                case MenuPayload.SWATCH -> {
+                    String[] names = r.label().split("\\|"), hex = r.value().split(",");
+                    int sx = left;
+                    for (int k = 0; k < hex.length && k < names.length; k++) {
+                        int col;
+                        try { col = 0xFF000000 | Integer.parseInt(hex[k], 16); } catch (NumberFormatException e) { continue; }
+                        boolean picked = k == r.color();
+                        boolean hover = mx >= sx && mx < sx + 16 && my >= y && my < y + 16 && my >= areaTop && my < areaBottom;
+                        if (picked) g.fill(sx - 2, y - 2, sx + 18, y + 18, CORAL);
+                        g.fill(sx, y, sx + 16, y + 16, INK);
+                        g.fill(sx + 1, y + 1, sx + 15, y + 15, col);
+                        g.fill(sx + 1, y + 1, sx + 15, y + 2, 0x40FFFFFF);
+                        g.fill(sx + 1, y + 13, sx + 15, y + 15, 0x40000000);
+                        if (hover) { g.renderOutline(sx, y, 16, 16, WHITE); tip = List.of(names[k], picked ? "Your Color" : "Click to Use"); }
+                        String cmd = r.command().replace("{}", names[k]);
+                        if (y + 16 > areaTop && y < areaBottom && !picked) hits.add(new Hit(sx, y, sx + 16, y + 16, () -> run(cmd)));
+                        sx += 22;
+                    }
+                    y += 26;
+                }
                 default -> {}
             }
         }
@@ -308,10 +328,12 @@ public final class NeoplexScreen extends Screen {
             int ry = panelBottom - 26;
             var lines = font.split(reply, w);
             int bottom = ry + (lines.size() > 1 ? 21 : 11);
+            g.fill(left - 5, ry - 4, left + w + 5, bottom + 1, INK);
             g.fill(left - 4, ry - 3, left + w + 4, bottom, WHITE);
             g.fill(left - 4, ry - 3, left - 2, bottom, CORAL);
             for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), left + 2, ry + i * 10, INK, false);
         }
+        if (tip != null && asking == null) tooltip(g, tip, mx, my);
         if (asking != null) drawConfirm(g, mx, my);
     }
 
@@ -387,28 +409,52 @@ public final class NeoplexScreen extends Screen {
         return 0xFF000000 | c;
     }
 
-    /** The page: warm paper inside a coral frame with a light stitch line and a soft shadow. */
+    static final int SLOT_DARK = 0xFF6F6455, SLOT_FACE = 0xFFA89C8A, HOVER_FACE = 0xFFFFE0D3;
+
+    /** The page, built like a Minecraft panel: ink outline with cut corners, a bevelled coral frame, plain paper. */
     static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x + 2, y + 4, x + w + 4, y + h + 6, 0x66000000);
-        g.fill(x - 4, y - 4, x + w + 4, y + h + 4, CORAL);
-        g.fill(x - 4, y + h + 2, x + w + 4, y + h + 4, CORAL_DARK);
-        for (int i = 0; i < w + 4; i += 6) { g.fill(x - 2 + i, y - 2, x + i + 1, y - 1, CORAL_LIGHT); g.fill(x - 2 + i, y + h + 1, x + i + 1, y + h + 2, CORAL_LIGHT); }
-        for (int i = 0; i < h + 4; i += 6) { g.fill(x - 2, y - 2 + i, x - 1, y + i + 1, CORAL_LIGHT); g.fill(x + w + 1, y - 2 + i, x + w + 2, y + i + 1, CORAL_LIGHT); }
+        g.fill(x - 4, y - 3, x + w + 4, y + h + 3, INK);
+        g.fill(x - 3, y - 4, x + w + 3, y + h + 4, INK);
+        g.fill(x - 3, y - 3, x + w + 3, y + h + 3, CORAL);
+        g.fill(x - 3, y - 3, x + w + 2, y - 2, CORAL_LIGHT);
+        g.fill(x - 3, y - 3, x - 2, y + h + 2, CORAL_LIGHT);
+        g.fill(x - 2, y + h + 2, x + w + 3, y + h + 3, CORAL_DARK);
+        g.fill(x + w + 2, y - 2, x + w + 3, y + h + 3, CORAL_DARK);
         g.fill(x, y, x + w, y + h, PAPER);
     }
 
-    /** One flat coral banner, centred on cx, with notched tails tucked behind it. */
+    /** A sunken square like a chest slot, for item icons. */
+    static void slot(GuiGraphics g, int x, int y) {
+        g.fill(x, y, x + 18, y + 18, SLOT_DARK);
+        g.fill(x + 1, y + 1, x + 18, y + 18, WHITE);
+        g.fill(x + 1, y + 1, x + 17, y + 17, SLOT_FACE);
+    }
+
+    /** A sunken frame around an area (the map), dark on the top and left, white on the bottom and right. */
+    static void sunken(GuiGraphics g, int x, int y, int w, int h) {
+        g.fill(x - 1, y - 1, x + w, y, SLOT_DARK);
+        g.fill(x - 1, y - 1, x, y + h, SLOT_DARK);
+        g.fill(x, y + h, x + w + 1, y + h + 1, WHITE);
+        g.fill(x + w, y, x + w + 1, y + h + 1, WHITE);
+    }
+
+    /** The coral ribbon, centred on cx, outlined in ink like a pixel sprite, with notched tails behind it. */
     void banner(GuiGraphics g, int cx, int y, String text) {
         int tw2 = font.width(text) * 2;
         int w = tw2 + 32, h = 26, x = cx - w / 2;
-        for (int i = 0; i < h; i++) { // tails, notched on the outside
+        for (int i = -1; i <= h; i++) { // tails, notched on the outside, ink first then coral
+            int d = Math.abs(i - h / 2), notch = d < h / 2 - 1 ? 6 - d * 6 / (h / 2) : 0;
+            g.fill(x - 13 + notch, y + 5 + i, x + 4, y + 6 + i, INK);
+            g.fill(x + w - 4, y + 5 + i, x + w + 13 - notch, y + 6 + i, INK);
+        }
+        for (int i = 0; i < h; i++) {
             int d = Math.abs(i - h / 2), notch = d < h / 2 - 1 ? 6 - d * 6 / (h / 2) : 0;
             g.fill(x - 12 + notch, y + 5 + i, x + 4, y + 6 + i, CORAL_DARK);
             g.fill(x + w - 4, y + 5 + i, x + w + 12 - notch, y + 6 + i, CORAL_DARK);
         }
+        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, INK);
         g.fill(x, y, x + w, y + h, CORAL);
         g.fill(x, y + h - 2, x + w, y + h, 0xFFE87449);
-        g.fill(x + 3, y + 2, x + w - 3, y + 3, CORAL_LIGHT);
         g.pose().pushPose();
         g.pose().translate(x + (w - tw2) / 2f, y + 6, 0);
         g.pose().scale(2f, 2f, 1f);
@@ -417,20 +463,44 @@ public final class NeoplexScreen extends Screen {
         g.pose().popPose();
     }
 
+    /** Coral button for the main action: ink outline, light top edge, dark bottom edge. */
     void mainButton(GuiGraphics g, int x, int y, int w, int h, boolean hover, String label) {
-        g.fill(x, y, x + w, y + h, hover ? 0xFFFF9A75 : CORAL);
-        g.fill(x, y + h - 2, x + w, y + h, CORAL_DARK);
+        g.fill(x, y, x + w, y + h, INK);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, hover ? 0xFFFF9A75 : CORAL);
         g.fill(x + 1, y + 1, x + w - 1, y + 2, CORAL_LIGHT);
+        g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, CORAL_DARK);
         g.drawString(font, label, x + (w - font.width(label)) / 2 + 1, y + 6, CORAL_DARK, false);
         g.drawString(font, label, x + (w - font.width(label)) / 2, y + 5, WHITE, false);
     }
 
+    /** White button: ink outline, bevelled face that turns light coral on hover. */
     void plainButton(GuiGraphics g, int x, int y, int w, int h, boolean hover, String label) {
-        g.fill(x, y, x + w, y + h, hover ? CORAL : LINE);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 2, WHITE);
-        g.fill(x, y + h - 2, x + w, y + h, hover ? CORAL : LINE);
+        g.fill(x, y, x + w, y + h, INK);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, hover ? HOVER_FACE : WHITE);
+        g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, hover ? CORAL_LIGHT : LINE);
         g.drawString(font, label, x + (w - font.width(label)) / 2, y + 5, INK, false);
     }
+
+    /** A small paper note by the mouse: first line in ink, the rest grey. */
+    void tooltip(GuiGraphics g, List<String> lines, int mx, int my) {
+        int tw = 0;
+        for (String l : lines) tw = Math.max(tw, font.width(l));
+        int th = lines.size() * 10 + 6, tx = mx + 12, ty = my - 4;
+        if (tx + tw + 10 > width) tx = mx - tw - 18;
+        if (ty + th + 4 > height) ty = height - th - 4;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        g.fill(tx - 1, ty, tx + tw + 9, ty + th, INK);
+        g.fill(tx, ty - 1, tx + tw + 8, ty + th + 1, INK);
+        g.fill(tx, ty, tx + tw + 8, ty + th, PAPER);
+        g.fill(tx, ty, tx + 2, ty + th, tipColor == 0 ? CORAL : tipColor);
+        for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), tx + 6, ty + 4 + i * 10, i == 0 ? INK : GREY, false);
+        g.pose().popPose();
+    }
+
+    /** What the mouse is over, shown after everything else is drawn. */
+    static List<String> tip;
+    static int tipColor;
 
     static void stitches(GuiGraphics g, int x, int y, int w, int h) {
         for (int i = 0; i < w; i += 4) { g.fill(x + i, y, x + i + 2, y + 1, 0x99FFFFFF); g.fill(x + i, y + h - 1, x + i + 2, y + h, 0x99FFFFFF); }

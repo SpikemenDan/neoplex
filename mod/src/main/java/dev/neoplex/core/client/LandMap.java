@@ -32,8 +32,26 @@ final class LandMap {
 
     private record Btn(int x0, int y0, int x1, int y1, Runnable run) {}
     private static final List<Btn> BUTTONS = new ArrayList<>();
+    private static char hoverLand;
+
+    /** One land on the map: kind (m yours, g government, o someone else's), colour, name, owner, chunks in this dimension. */
+    private record Land(char kind, int rgb, String name, String owner, int chunks) {}
+    private static final java.util.Map<Character, Land> LANDS = new java.util.HashMap<>();
+    private static String lastValue = "";
 
     static void setGrid(String value) {
+        if (value.equals(lastValue)) return;
+        lastValue = value;
+        String[] lines = value.split("\n");
+        LANDS.clear();
+        for (int i = 1; i < lines.length; i++) {
+            String[] f = lines[i].split("\t", -1);
+            if (f.length < 6 || f[0].isEmpty()) continue;
+            int rgb, n;
+            try { rgb = Integer.parseInt(f[2], 16); n = Integer.parseInt(f[5]); } catch (NumberFormatException e) { continue; }
+            LANDS.put(f[0].charAt(0), new Land(f[1].isEmpty() ? 'o' : f[1].charAt(0), rgb, f[3], f[4], n));
+        }
+        value = lines[0];
         int semi = value.indexOf(';');
         if (semi < 0) return;
         String[] o = value.substring(0, semi).split(",");
@@ -43,10 +61,19 @@ final class LandMap {
         gw = gh == 0 ? 0 : rows[0].length();
     }
 
-    private static char code(int cx, int cz) {
+    /** The land's own character, or 'r' (unclaimed) and '?' (not sent). */
+    private static char raw(int cx, int cz) {
         int x = cx - ox, z = cz - oz;
-        if (z < 0 || z >= gh || x < 0 || x >= gw) return '?';
+        if (z < 0 || z >= gh || x < 0 || x >= gw || x >= rows[z].length()) return '?';
         return rows[z].charAt(x);
+    }
+
+    /** What kind of land a chunk is: m yours, g government, o someone else's, r unclaimed, ? not sent. */
+    private static char code(int cx, int cz) {
+        char c = raw(cx, cz);
+        if (c == 'r' || c == '?') return c;
+        Land l = LANDS.get(c);
+        return l == null ? c : l.kind();
     }
 
     private static int cell() { return ZOOMS[zoom]; }
@@ -92,21 +119,26 @@ final class LandMap {
             g.blit(TerrainMap.ID, 0, 0, gw * cell, gh * cell, 0, 0, gw * 16, gh * 16, gw * 16, gh * 16);
             g.pose().popPose();
         }
+        boolean overMap = mx >= vx && mx < vx + vw && my >= Math.max(vy, areaTop) && my < Math.min(vy + vh, areaBottom) && !(pressed && dragged);
+        char hc = overMap ? raw((int) Math.floor(viewX + (mx - cxs) / cell), (int) Math.floor(viewZ + (my - cys) / cell)) : '?';
+        hoverLand = LANDS.containsKey(hc) ? hc : 0;
         int x0 = (int) Math.floor(viewX - vw / 2.0 / cell) - 1, x1 = (int) Math.ceil(viewX + vw / 2.0 / cell) + 1;
         int z0 = (int) Math.floor(viewZ - vh / 2.0 / cell) - 1, z1 = (int) Math.ceil(viewZ + vh / 2.0 / cell) + 1;
         for (int cz = z0; cz <= z1; cz++)
             for (int cx = x0; cx <= x1; cx++) {
-                char c = code(cx, cz);
+                char c = raw(cx, cz);
                 if (c == '?' || c == 'r') continue;
                 int sx = (int) Math.round(cxs + (cx - viewX) * cell), sy = (int) Math.round(cys + (cz - viewZ) * cell);
                 int ex = (int) Math.round(cxs + (cx + 1 - viewX) * cell), ey = (int) Math.round(cys + (cz + 1 - viewZ) * cell);
-                int tint = NeoplexScreen.claimColor(c);
-                g.fill(sx, sy, ex, ey, (tint & 0xFFFFFF) | 0x55000000);
+                Land l = LANDS.get(c);
+                int tint = l == null ? NeoplexScreen.claimColor(c) : l.rgb();
+                boolean lit = hoverLand == c; // the land under the mouse stands out
+                g.fill(sx, sy, ex, ey, (tint & 0xFFFFFF) | (lit ? 0x99000000 : 0x60000000));
                 int edge = tint | 0xFF000000;
-                if (code(cx, cz - 1) != c) g.fill(sx, sy, ex, sy + 1, edge);
-                if (code(cx, cz + 1) != c) g.fill(sx, ey - 1, ex, ey, edge);
-                if (code(cx - 1, cz) != c) g.fill(sx, sy, sx + 1, ey, edge);
-                if (code(cx + 1, cz) != c) g.fill(ex - 1, sy, ex, ey, edge);
+                if (raw(cx, cz - 1) != c) g.fill(sx, sy, ex, sy + 1, edge);
+                if (raw(cx, cz + 1) != c) g.fill(sx, ey - 1, ex, ey, edge);
+                if (raw(cx - 1, cz) != c) g.fill(sx, sy, sx + 1, ey, edge);
+                if (raw(cx + 1, cz) != c) g.fill(ex - 1, sy, ex, ey, edge);
             }
         if (cell >= 12) { // chunk lines, faint
             for (int cx = x0; cx <= x1; cx++) { int sx = (int) Math.round(cxs + (cx - viewX) * cell); g.fill(sx, vy, sx + 1, vy + vh, 0x14FFFFFF); }
@@ -144,11 +176,17 @@ final class LandMap {
             g.pose().popPose();
         }
         g.disableScissor();
-        g.renderOutline(vx - 1, vy - 1, vw + 2, vh + 2, NeoplexScreen.INK);
+        NeoplexScreen.sunken(g, vx, vy, vw, vh);
         if (over) {
-            int[] b = brushAt(mx, my);
-            String at = "Chunk " + b[0] + ", " + b[1];
-            g.drawString(font, at, vx + vw - font.width(at) - 4, vy + vh - 11, 0xCCFFFFFF, true);
+            Land l = LANDS.get(hoverLand);
+            if (l != null) { // whose land this is, by the mouse, instead of a long list
+                NeoplexScreen.tip = List.of(l.name(), l.owner().equals("You") ? "Yours" : l.owner(), l.chunks() + (l.chunks() == 1 ? " Chunk" : " Chunks"));
+                NeoplexScreen.tipColor = 0xFF000000 | l.rgb();
+            } else {
+                int[] b = brushAt(mx, my);
+                String at = (code(b[0], b[1]) == 'r' ? "Rogue Lands · " : "") + "Chunk " + b[0] + ", " + b[1];
+                g.drawString(font, at, vx + vw - font.width(at) - 4, vy + vh - 11, 0xCCFFFFFF, true);
+            }
         }
 
         // controls: brush sizes on the left, zoom and centre on the right
@@ -172,16 +210,17 @@ final class LandMap {
         }
 
         if (compact(areaTop, areaBottom)) return vh + 6 + 22; // short windows: no legend, so Buy stays in view
-        // legend
+        // legend: your colour, the government's, unclaimed; everyone else's shows when you hover it
         int ly = cy + 22, lx = vx;
-        String[] names = legend.split("\\|");
-        char[] codes = {'m', 'g', 'o', 'r'};
-        for (int k = 0; k < names.length && k < codes.length; k++) {
-            int col = NeoplexScreen.claimColor(codes[k]);
-            if (codes[k] == 'r') g.renderOutline(lx, ly, 8, 8, NeoplexScreen.GREY);
-            else { g.fill(lx, ly, lx + 8, ly + 8, (col & 0xFFFFFF) | 0x88000000); g.renderOutline(lx, ly, 8, 8, col | 0xFF000000); }
+        int myRgb;
+        try { myRgb = Integer.parseInt(legend, 16); } catch (NumberFormatException e) { myRgb = 0xFF8559; }
+        String[] names = {"Your Land", "Government", "Rogue Lands (Unclaimed)"};
+        int[] cols = {myRgb, 0x5FA8E8, -1};
+        for (int k = 0; k < names.length; k++) {
+            g.fill(lx, ly, lx + 8, ly + 8, NeoplexScreen.INK);
+            g.fill(lx + 1, ly + 1, lx + 7, ly + 7, cols[k] < 0 ? NeoplexScreen.PAPER : 0xFF000000 | cols[k]);
             g.drawString(font, names[k], lx + 12, ly, NeoplexScreen.GREY, false);
-            lx += 12 + font.width(names[k]) + 12;
+            lx += 12 + font.width(names[k]) + 14;
         }
         return vh + 6 + 22 + 16;
     }
@@ -189,8 +228,16 @@ final class LandMap {
     private static int chip(GuiGraphics g, Font font, String label, int x, int y, boolean on, int mx, int my, Runnable run) {
         int w = font.width(label) + 12, h = 16;
         boolean hover = mx >= x && mx < x + w && my >= y && my < y + h;
-        if (on) g.fill(x, y, x + w, y + h, NeoplexScreen.CORAL);
-        else { g.fill(x, y, x + w, y + h, hover ? NeoplexScreen.CORAL : NeoplexScreen.LINE); g.fill(x + 1, y + 1, x + w - 1, y + h - 1, NeoplexScreen.WHITE); }
+        g.fill(x, y, x + w, y + h, NeoplexScreen.INK);
+        if (on) {
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, NeoplexScreen.CORAL);
+            g.fill(x + 1, y + 1, x + w - 1, y + 2, NeoplexScreen.CORAL_LIGHT);
+            g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, NeoplexScreen.CORAL_DARK);
+            g.drawString(font, label, x + 7, y + 5, NeoplexScreen.CORAL_DARK, false);
+        } else {
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, hover ? NeoplexScreen.HOVER_FACE : NeoplexScreen.WHITE);
+            g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, hover ? NeoplexScreen.CORAL_LIGHT : NeoplexScreen.LINE);
+        }
         g.drawString(font, label, x + 6, y + 4, on ? NeoplexScreen.WHITE : NeoplexScreen.INK, false);
         if (y >= clipTop && y + h <= clipBottom) BUTTONS.add(new Btn(x, y, x + w, y + h, run));
         return x + w;
