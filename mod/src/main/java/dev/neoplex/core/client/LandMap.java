@@ -188,8 +188,9 @@ final class LandMap {
     private static int chip(GuiGraphics g, Font font, String label, int x, int y, boolean on, int mx, int my, Runnable run) {
         int w = font.width(label) + 12, h = 16;
         boolean hover = mx >= x && mx < x + w && my >= y && my < y + h;
-        g.fill(x, y, x + w, y + h, on ? 0xFFFF8559 : hover ? 0x40FFFFFF : 0x22FFFFFF);
-        g.drawString(font, label, x + 6, y + 4, on ? 0xFFFFFFFF : NeoplexScreen.WHITE, on);
+        g.fill(x, y, x + w, y + h, on ? 0xFFFF8559 : hover ? 0xFF2B2B2B : 0xFF1F1F1F);
+        if (hover && !on) g.fill(x, y + h - 1, x + w, y + h, 0xFFFF8559);
+        g.drawString(font, label, x + 6, y + 4, 0xFFFFFFFF, on);
         if (y >= clipTop && y + h <= clipBottom) BUTTONS.add(new Btn(x, y, x + w, y + h, run));
         return x + w;
     }

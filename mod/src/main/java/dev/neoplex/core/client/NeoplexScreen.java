@@ -52,7 +52,7 @@ public final class NeoplexScreen extends Screen {
     static void open() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         mc.setScreen(new NeoplexScreen());
-        request(lastTab, "");
+        request(lastTab, lastTab == 1 ? LandMap.page() : ""); // the Land tab keeps what was picked on its map
     }
 
     static void request(int tab, String page) {
@@ -130,35 +130,30 @@ public final class NeoplexScreen extends Screen {
         g.fill(0, 0, width, height, 0x60101014); // darker than the blur alone, so the text reads over bright sky
         hits.clear();
         boolean inputShown = false;
-        int w = Math.min(440, width - 40), left = (width - w) / 2, top = Math.max(16, height / 2 - 120);
+        int w = Math.min(440, width - 40), left = (width - w) / 2, top = Math.max(34, height / 2 - 110);
+        panel(g, left - 14, top - 22, w + 28, height - 10 - (top - 22));
 
         if (data == null || data.tabs().isEmpty()) {
             g.drawCenteredString(font, "Loading…", width / 2, height / 2, GREY);
             return;
         }
 
-        // Tabs, with a coral underline that slides to the one you pick.
+        // Tabs: the open one is a coral ribbon on the panel's top edge, like the quest book's titles; the others plain text.
         int tx = left;
-        int selX = left, selW = 0;
         for (int i = 0; i < data.tabs().size(); i++) {
             String t = data.tabs().get(i).title();
             int tw = font.width(t);
-            boolean hover = mx >= tx - 2 && mx <= tx + tw + 2 && my >= top - 2 && my <= top + 12;
-            g.drawString(font, t, tx, top, i == tab ? WHITE : hover ? 0xFFDDDDDD : DIM, true);
-            if (i == tab) { selX = tx; selW = tw; }
+            boolean hover = mx >= tx - 6 && mx <= tx + tw + 6 && my >= top - 12 && my <= top + 8;
+            if (i == tab) ribbon(g, tx - 7, top - 12, tw + 14, t);
+            else g.drawString(font, t, tx, top - 8, hover ? WHITE : DIM, false);
             final int idx = i;
-            hits.add(new Hit(tx - 2, top - 2, tx + tw + 2, top + 12, () -> { if (tab != idx || !page.isEmpty()) { tab = idx; scroll = 0; page = data.tabs().get(idx).title().equals("Land") ? LandMap.page() : ""; request(tab, page); } }));
-            tx += tw + 14;
+            hits.add(new Hit(tx - 6, top - 12, tx + tw + 6, top + 8, () -> { if (tab != idx || !page.isEmpty()) { tab = idx; scroll = 0; page = data.tabs().get(idx).title().equals("Land") ? LandMap.page() : ""; request(tab, page); } }));
+            tx += tw + 18;
         }
-        if (underlineX < 0) { underlineX = selX; underlineW = selW; }
-        underlineX += (selX - underlineX) * Math.min(1f, delta * 0.45f + 0.15f);
-        underlineW += (selW - underlineW) * Math.min(1f, delta * 0.45f + 0.15f);
-        g.fill(Math.round(underlineX), top + 11, Math.round(underlineX + underlineW), top + 13, CORAL);
-        g.fill(left, top + 14, left + w, top + 15, LINE);
 
         // Rows, scrolled inside the area below the tabs.
         boolean showReply = reply != null && net.minecraft.Util.getMillis() - replyAt < 10000;
-        int areaTop = top + 24, areaBottom = height - (showReply ? 52 : 28);
+        int areaTop = top + 16, areaBottom = height - (showReply ? 56 : 30);
         int y = areaTop - (int) scroll;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int contentStart = y;
@@ -201,22 +196,21 @@ public final class NeoplexScreen extends Screen {
                 }
                 case MenuPayload.SECTION -> {
                     y += 4;
-                    g.drawString(font, r.label(), left, y, CORAL, true);
-                    y += 13;
+                    y += 4;
+                    g.drawString(font, r.label(), left, y, CORAL, false);
+                    y += 14;
                 }
                 case MenuPayload.ROW -> {
                     boolean hover = mx >= left && mx <= left + w && my >= y - 2 && my < y + 18 && my >= areaTop && my < areaBottom;
-                    if (hover) g.fill(left - 4, y - 2, left + w + 4, y + 18, 0x14FFFFFF);
                     int lx = left;
                     ItemStack ic = icon(r.icon());
-                    if (!ic.isEmpty()) { g.renderItem(ic, left, y); lx += 22; }
-                    g.drawString(font, r.label(), lx, y + 4, GREY, true);
+                    if (!ic.isEmpty()) { ring(g, left - 2, y - 2, hover); g.renderItem(ic, left, y); lx += 26; }
+                    g.drawString(font, r.label(), lx, y + 4, LABEL, false);
                     String v = r.value();
                     int maxV = w - (lx - left) - font.width(r.label()) - 12;
                     if (font.width(v) > maxV && maxV > 20) v = font.plainSubstrByWidth(v, maxV - 6) + "…";
-                    g.drawString(font, v, left + w - font.width(v), y + 4, 0xFF000000 | r.color(), true);
-                    g.fill(left, y + 19, left + w, y + 20, LINE);
-                    y += 22;
+                    g.drawString(font, v, left + w - font.width(v), y + 4, value(r.color()), false);
+                    y += 24;
                 }
                 case MenuPayload.BUTTON -> {
                     y += 4;
@@ -227,38 +221,37 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.NOTE -> {
                     y += 2;
                     for (FormattedCharSequence line : font.split(Component.literal(r.label()), w)) {
-                        g.drawString(font, line, left, y, DIM, true);
+                        g.drawString(font, line, left, y, DIM, false);
                         y += 11;
                     }
                     y += 3;
                 }
                 case MenuPayload.LINK -> {
                     boolean hover = mx >= left && mx <= left + w && my >= y - 2 && my < y + 18 && my >= areaTop && my < areaBottom;
-                    if (hover) g.fill(left - 4, y - 2, left + w + 4, y + 18, 0x1AFF8559);
+                    if (hover) g.fill(left - 4, y - 2, left + w + 4, y + 18, 0xFF1A1A1A);
                     int lx = left;
                     ItemStack ic = icon(r.icon());
-                    if (!ic.isEmpty()) { g.renderItem(ic, left, y); lx += 22; }
-                    g.drawString(font, r.label(), lx, y + 4, hover ? WHITE : 0xFFE6E6E6, true);
+                    if (!ic.isEmpty()) { ring(g, left - 2, y - 2, hover); g.renderItem(ic, left, y); lx += 26; }
+                    g.drawString(font, r.label(), lx, y + 4, WHITE, false);
                     String v = r.value();
                     int maxV = w - (lx - left) - font.width(r.label()) - 26;
                     if (font.width(v) > maxV && maxV > 20) v = font.plainSubstrByWidth(v, maxV - 6) + "…";
-                    g.drawString(font, "›", left + w - font.width("›"), y + 4, hover ? CORAL : DIM, true);
-                    g.drawString(font, v, left + w - 10 - font.width(v), y + 4, 0xFF000000 | r.color(), true);
-                    g.fill(left, y + 19, left + w, y + 20, LINE);
+                    g.drawString(font, "›", left + w - font.width("›"), y + 4, hover ? CORAL : DIM, false);
+                    g.drawString(font, v, left + w - 10 - font.width(v), y + 4, value(r.color()), false);
                     if (y + 18 > areaTop && y < areaBottom) { String c = r.command(); hits.add(new Hit(left - 4, Math.max(y - 2, areaTop), left + w + 4, Math.min(y + 18, areaBottom), () -> run(c))); }
-                    y += 22;
+                    y += 24;
                 }
                 case MenuPayload.BACK -> {
                     String t = "‹ " + r.label();
                     boolean hover = mx >= left && mx <= left + font.width(t) && my >= y - 2 && my < y + 10;
-                    g.drawString(font, t, left, y, hover ? CORAL : DIM, true);
+                    g.drawString(font, t, left, y, hover ? CORAL : DIM, false);
                     String c = r.command();
                     hits.add(new Hit(left, y - 2, left + font.width(t), y + 10, () -> run(c)));
                     y += 16;
                 }
                 case MenuPayload.INPUT -> {
                     y += 2;
-                    g.drawString(font, r.label(), left, y + 4, GREY, true);
+                    g.drawString(font, r.label(), left, y + 4, LABEL, false);
                     String saveLabel = r.icon().isEmpty() ? "Save" : r.icon(); // an input row's icon field names its button
                     int bw = font.width(saveLabel) + 20;
                     int iw = Math.min(180, w - font.width(r.label()) - bw - 24);
@@ -284,15 +277,14 @@ public final class NeoplexScreen extends Screen {
 
         if (showReply) {
             int ry = height - 44;
-            g.fill(left - 4, ry - 4, left + w + 4, ry + 18, 0xAA000000);
+            g.fill(left - 4, ry - 4, left + w + 4, ry + 18, 0xFF1A1A1A);
             g.fill(left - 4, ry - 4, left - 2, ry + 18, CORAL);
             var lines = font.split(reply, w);
             for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), left + 2, ry + i * 10, WHITE, true);
         }
         if (asking != null) drawConfirm(g, mx, my);
         String hint = "Esc to Close · Press " + StatusDisplay.CYCLE.getTranslatedKeyMessage().getString() + " to Change the Corner Display";
-        if (tx + 10 + font.width(hint) <= left + w) g.drawString(font, hint, left + w - font.width(hint), top, DIM, true);
-        else g.drawString(font, hint, left + w - font.width(hint), height - 18, DIM, true);
+        g.drawString(font, hint, left + w - font.width(hint), height - 22, DIM, false);
     }
 
     static int claimColor(char c) {
@@ -308,28 +300,24 @@ public final class NeoplexScreen extends Screen {
         var body = new ArrayList<>(font.split(Component.literal(asking[1]), bw - 24));
         int maxLines = Math.max(1, (height - 20 - 34 - 44) / 11); // always fits on screen
         while (body.size() > maxLines) body.remove(body.size() - 1);
-        int bh = 34 + body.size() * 11 + 14 + 18 + 12;
+        int bh = 22 + body.size() * 11 + 14 + 18 + 12;
         int x = (width - bw) / 2, y = (height - bh) / 2;
-        g.fill(x, y, x + bw, y + bh, 0xF01A1A1E);
-        g.fill(x, y, x + bw, y + 2, CORAL);
-        g.renderOutline(x, y, bw, bh, 0x33FFFFFF);
-        g.pose().pushPose();
-        g.pose().translate(x + 12, y + 12, 0);
-        float ts = Math.min(1.4f, (bw - 24) / (float) Math.max(1, font.width(asking[0])));
-        g.pose().scale(ts, ts, 1f);
-        g.drawString(font, asking[0], 0, 0, WHITE, true);
-        g.pose().popPose();
-        int ty = y + 34;
-        for (var line : body) { g.drawString(font, line, x + 12, ty, GREY, true); ty += 11; }
+        panel(g, x, y, bw, bh);
+        int rw = Math.min(bw - 24, font.width(asking[0]) + 16);
+        ribbon(g, x + 12, y - 6, rw, font.plainSubstrByWidth(asking[0], rw - 8));
+        int ty = y + 22;
+        for (var line : body) { g.drawString(font, line, x + 12, ty, LABEL, false); ty += 11; }
         int by = y + bh - 30;
         int okW = font.width(asking[2]) + 20, noW = font.width("Cancel") + 20;
         int okX = x + bw - 12 - okW, noX = okX - 8 - noW;
         boolean okHover = mx >= okX && mx <= okX + okW && my >= by && my <= by + 18;
         boolean noHover = mx >= noX && mx <= noX + noW && my >= by && my <= by + 18;
         g.fill(okX, by, okX + okW, by + 18, okHover ? 0xFFFF9A75 : CORAL);
+        stitches(g, okX + 2, by + 2, okW - 4, 14);
         g.drawString(font, asking[2], okX + 10, by + 5, WHITE, true);
-        g.fill(noX, by, noX + noW, by + 18, noHover ? 0x55FFFFFF : 0x33FFFFFF);
-        g.drawString(font, "Cancel", noX + 10, by + 5, WHITE, true);
+        g.fill(noX, by, noX + noW, by + 18, noHover ? 0xFF2B2B2B : 0xFF1F1F1F);
+        if (noHover) g.fill(noX, by + 17, noX + noW, by + 18, CORAL);
+        g.drawString(font, "Cancel", noX + 10, by + 5, WHITE, false);
         g.pose().popPose();
         String cmd = asking[3];
         hits.add(new Hit(okX, by, okX + okW, by + 18, () -> { asking = null; send(cmd); }));
@@ -343,12 +331,75 @@ public final class NeoplexScreen extends Screen {
         run(inputCommand.replace("{}", text));
     }
 
+    private final Map<String, Long> hoverSince = new HashMap<>();
+
+    /** Flat buttons; on hover a coral line grows from the middle. Buy, Pay and the like are solid coral. */
     private void drawButton(GuiGraphics g, String label, String cmd, int x, int y, int bw, int bh, int mx, int my, int areaTop, int areaBottom) {
         boolean hover = mx >= x && mx <= x + bw && my >= y && my <= y + bh && my >= areaTop && my < areaBottom;
-        g.fill(x, y, x + bw, y + bh, hover ? 0x55FF8559 : 0x66000000);
-        g.renderOutline(x, y, bw, bh, hover ? CORAL : 0xCCFFFFFF);
-        g.drawString(font, label, x + 10, y + 5, WHITE, true);
-        if (y >= areaTop - 2 && y + bh <= areaBottom) hits.add(new Hit(x, y, x + bw, y + bh, () -> run(cmd)));
+        boolean main = isMain(label);
+        String key = label + "@" + x;
+        long now = net.minecraft.Util.getMillis();
+        if (hover) hoverSince.putIfAbsent(key, now); else hoverSince.remove(key);
+        if (main) {
+            g.fill(x, y, x + bw, y + bh, hover ? 0xFFFF9A75 : CORAL);
+            stitches(g, x + 2, y + 2, bw - 4, bh - 4);
+        } else {
+            g.fill(x, y, x + bw, y + bh, hover ? 0xFF2B2B2B : 0xFF1F1F1F);
+            if (hover) {
+                float t = Math.min(1f, (now - hoverSince.get(key)) / 160f);
+                int half = Math.round(bw / 2f * (1 - (1 - t) * (1 - t)));
+                g.fill(x + bw / 2 - half, y + bh - 1, x + bw / 2 + half, y + bh, CORAL);
+            }
+        }
+        g.drawString(font, label, x + (bw - font.width(label)) / 2, y + 5, WHITE, main);
+        if (y + bh > areaTop && y < areaBottom) hits.add(new Hit(x, Math.max(y, areaTop), x + bw, Math.min(y + bh, areaBottom), () -> run(cmd))); // also when partly scrolled out
+    }
+
+    static boolean isMain(String label) {
+        for (String p : new String[] {"Buy ", "Pay ", "Donate", "Make ", "Become a Settler", "Hire"}) if (label.startsWith(p)) return true;
+        return false;
+    }
+
+    static final int LABEL = 0xFFA0A0A0, PANEL = 0xF2121212, CORAL_DARK = 0xFFB9502C;
+
+    /** Values keep their meaning colour (green, red, coral), and anything plain is white. */
+    static int value(int rgb) {
+        int c = rgb & 0xFFFFFF;
+        return c == 0 || c == 0xB8B8B8 || c == 0xE0E0E0 || c == 0xFFFFFF ? WHITE : 0xFF000000 | c;
+    }
+
+    /** The panel: near-black, a 2 px coral frame with nicked corners, and a soft shadow. */
+    static void panel(GuiGraphics g, int x, int y, int w, int h) {
+        g.fill(x + 3, y + 3, x + w + 3, y + h + 3, 0x55000000);
+        g.fill(x + 1, y, x + w - 1, y + h, CORAL);
+        g.fill(x, y + 1, x + w, y + h - 1, CORAL);
+        g.fill(x + 2, y + 2, x + w - 2, y + h - 2, PANEL);
+    }
+
+    /** A coral ribbon with folded darker ends and white stitches, as on the quest book's chapter titles. */
+    void ribbon(GuiGraphics g, int x, int y, int w, String text) {
+        g.fill(x - 4, y + 3, x, y + 16, CORAL_DARK);
+        g.fill(x + w, y + 3, x + w + 4, y + 16, CORAL_DARK);
+        g.fill(x, y, x + w, y + 16, CORAL);
+        stitches(g, x + 2, y + 2, w - 4, 12);
+        g.drawString(font, text, x + (w - font.width(text)) / 2, y + 4, WHITE, true);
+    }
+
+    static void stitches(GuiGraphics g, int x, int y, int w, int h) {
+        for (int i = 0; i < w; i += 4) { g.fill(x + i, y, x + i + 2, y + 1, 0x99FFFFFF); g.fill(x + i, y + h - 1, x + i + 2, y + h, 0x99FFFFFF); }
+    }
+
+    /** A round ring behind an item icon, grey or coral, like the quest book's circles. */
+    static void ring(GuiGraphics g, int x, int y, boolean on) {
+        int col = on ? CORAL : 0xFF3A3A3A;
+        int[] span = {6, 4, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 4, 6}; // a 20 px circle, row by row
+        for (int i = 0; i < 20; i++) {
+            int si = i < 1 ? 0 : i > 18 ? 17 : i - 1;
+            int inset = i == 0 || i == 19 ? 7 : span[si];
+            g.fill(x + inset, y + i, x + 20 - inset, y + i + 1, col);
+        }
+        int[] inner = {5, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 5};
+        for (int i = 0; i < 16; i++) g.fill(x + 2 + inner[i], y + 2 + i, x + 18 - inner[i], y + 3 + i, 0xFF1A1A1A);
     }
 
     private int maxScroll;
