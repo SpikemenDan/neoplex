@@ -14,9 +14,9 @@ import (
 
 	"gioui.org/app"
 	"gioui.org/op"
-	"gioui.org/unit"
 
 	"neoplex.dev/launcher/core"
+	"neoplex.dev/launcher/look"
 )
 
 // version is set by the build (-ldflags "-X main.version=...").
@@ -85,10 +85,10 @@ func main() {
 	go core.CleanUpUpdate()
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
-	l.win.Option(app.Title("Neoplex Launcher"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(860), unit.Dp(480)))
+	fixed := look.NewFixed(l.win, "Neoplex Launcher")
 	go l.checkOnline()
 	go func() {
-		if err := l.run(); err != nil {
+		if err := l.run(fixed); err != nil {
 			c.Log("window: %v", err)
 			os.Exit(1)
 		}
@@ -97,17 +97,20 @@ func main() {
 	app.Main()
 }
 
-func (l *launcher) run() error {
+func (l *launcher) run(fixed *look.Fixed) error {
 	ui := newUI(l)
 	var ops op.Ops
 	for {
-		switch e := l.win.Event().(type) {
+		e := l.win.Event()
+		fixed.Watch(e)
+		switch e := e.(type) {
 		case app.DestroyEvent:
 			return e.Err
 		case app.FrameEvent:
-			gtx := app.NewContext(&ops, e)
+			gtx := fixed.Context(&ops, e)
 			ui.layout(gtx)
 			e.Frame(gtx.Ops)
+			fixed.Drawn(e)
 		}
 	}
 }

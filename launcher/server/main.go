@@ -13,9 +13,9 @@ import (
 
 	"gioui.org/app"
 	"gioui.org/op"
-	"gioui.org/unit"
 
 	"neoplex.dev/launcher/core"
+	"neoplex.dev/launcher/look"
 )
 
 // version is set by the build (-ldflags "-X main.version=...").
@@ -90,10 +90,10 @@ func main() {
 			c.Log("start with the PC: %v", err)
 		}
 	}
-	h.win.Option(app.Title("Neoplex Server"), app.Size(unit.Dp(900), unit.Dp(580)), app.MinSize(unit.Dp(860), unit.Dp(480)))
+	fixed := look.NewFixed(h.win, "Neoplex Server")
 	go h.opened()
 	go func() {
-		err := h.run()
+		err := h.run(fixed)
 		// The window can also go away without asking, so never leave the
 		// server without one.
 		if !c.Following() {
@@ -110,11 +110,13 @@ func main() {
 	app.Main()
 }
 
-func (h *host) run() error {
+func (h *host) run(fixed *look.Fixed) error {
 	ui := newUI(h)
 	var ops op.Ops
 	for {
-		switch e := h.win.Event().(type) {
+		e := h.win.Event()
+		fixed.Watch(e)
+		switch e := e.(type) {
 		case app.DestroyEvent:
 			return e.Err
 		case *app.ClosingEvent:
@@ -123,9 +125,10 @@ func (h *host) run() error {
 				h.update(func(m *model) { m.closing = !m.quit })
 			}
 		case app.FrameEvent:
-			gtx := app.NewContext(&ops, e)
+			gtx := fixed.Context(&ops, e)
 			ui.layout(gtx)
 			e.Frame(gtx.Ops)
+			fixed.Drawn(e)
 		}
 	}
 }
