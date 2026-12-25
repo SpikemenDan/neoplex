@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.neoplex.fixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SableHoldingChunkMapMixin",
+    "SableDependencyChainMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

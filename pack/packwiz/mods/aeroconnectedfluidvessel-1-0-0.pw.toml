@@ -1,0 +1,12 @@
+name = "aeroconnectedfluidvessel-1.0.0"
+filename = "aeroconnectedfluidvessel-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/59EBKVqI/versions/IAyRzWB7/aeroconnectedfluidvessel-1.0.0.jar"
+hash-format = "sha1"
+hash = "ce5be5d77836c966cc99d690b108409537ca1171"
+
+[update.modrinth]
+mod-id = "59EBKVqI"
+version = "IAyRzWB7"

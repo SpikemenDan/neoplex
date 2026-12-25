@@ -13,6 +13,10 @@ file = "config/coreprotectneo-common.toml"
 hash = "5a7ebaff8077bc13a1a452bc443dc3a8212662a83f44cee1bfb997b1a7e7025d"
 
 [[files]]
+file = "config/exposure-server.toml"
+hash = "34f10e2823dab3727a45fb9e3a82132df2b5626360202ae6c6f81e6488851017"
+
+[[files]]
 file = "config/farmersdelight-common.toml"
 hash = "289e31ae23559b505075f453c3d5529d8d3d8c658a2d05a8fca33358c1333d33"
 
@@ -385,6 +389,10 @@ file = "config/solclassic-server.toml"
 hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
 [[files]]
+file = "config/supplementaries-common.toml"
+hash = "27d6bc4d48778941cf5c622f6aae8a27c8221e461347c8f9e02599df1fcbb297"
+
+[[files]]
 file = "config/ubesdelight.json"
 hash = "1d684604123e09e86518166a05369b23ebe7a50238508ad4be6604c59386f2a6"
 
@@ -395,6 +403,11 @@ hash = "6674f824fdba3ca1a972e811cca0321d674ea3b2e0d03475e77e53d570221f0f"
 [[files]]
 file = "mods/aeroclaims-0-9-5.pw.toml"
 hash = "1191188993520a668562d4ccf07ac28463c147b8a6c8ae19ba3fd3c81d08f0b5"
+metafile = true
+
+[[files]]
+file = "mods/aeroconnectedfluidvessel-1-0-0.pw.toml"
+hash = "b0069dc14714fe0ee106d1e4a5d814e4646d50f5da5c69610cbf87c066dc0564"
 metafile = true
 
 [[files]]
@@ -498,6 +511,11 @@ hash = "c7282ccd6757ebae59c024f782d74b66412d81da51a40bc365e57485cc166aa7"
 metafile = true
 
 [[files]]
+file = "mods/create-marketplace-0-5-2.pw.toml"
+hash = "30fcdaa04bad2392a155b86cd740288c745eddc83c488074e1da337200e85511"
+metafile = true
+
+[[files]]
 file = "mods/create-radar-5-1-3-1-21-1.pw.toml"
 hash = "52133f0758ed175c012f30165e6a8c91efba39418ec0176a6e8287397a578ca7"
 metafile = true
@@ -565,6 +583,11 @@ metafile = true
 [[files]]
 file = "mods/etched-5-1-0.pw.toml"
 hash = "7399222e9d064a36136a934a7950fd11ab45eff3786a67e0420864ae7fb74ff6"
+metafile = true
+
+[[files]]
+file = "mods/exposure-neoforge-1-21-1-1-9-21.pw.toml"
+hash = "da3f3479342a0996719ff6eaf37c35d577e9ffde8911705e66832f9a4781cff6"
 metafile = true
 
 [[files]]
@@ -768,12 +791,16 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.21.0.jar"
-hash = "33ca7da9f6963c213f83cdc651fc6713083cd2a5c6cabd299f907bd14d452f01"
+file = "mods/neoplex-core-0.23.1.jar"
+hash = "0a0a20a1be3354d14e1ca146619d67054b63ffea6e9f11324af60b0d27895eb0"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
 hash = "416b06eeed4461afe64a5b325a09b6f6e9561a6a673f175ec2e3b79b0371656c"
+
+[[files]]
+file = "mods/neoplex-fixes-1.0.0.jar"
+hash = "4c4d3d85913a1e0ae5182a2b997e17e482e5c23ac7f489171d4d23fb0164cb79"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
@@ -901,6 +928,11 @@ hash = "dc173b881a6a7cd6e24f420e0534060f6dd5f7b5792d2828112cd30df4a557d4"
 metafile = true
 
 [[files]]
+file = "mods/supplementaries-1-21-1-4-1-8-neoforge.pw.toml"
+hash = "3ca64f8ac4ddd130593719dfcacb6a1e361deccd34804e339d339cfa65ce9eda"
+metafile = true
+
+[[files]]
 file = "mods/t-and-t-fabric-neoforge-1-13-11.pw.toml"
 hash = "a576456c19f610a3943ca7f796f5a7ceda73b5b387dc0edaf633b259a4a6f755"
 metafile = true
@@ -1024,3 +1056,15 @@ metafile = true
 file = "mods/zenadesidelight-1-21-1-0-2.pw.toml"
 hash = "00d1c4d33ba3f14e7c014752df67cee074f375907e8fbbe02e3501652c296d36"
 metafile = true
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/c/tags/item/hidden_from_recipe_viewers.json"
+hash = "c4b089a740577d33241a16e66e715eb8f3fa668293c8c137a5cc231c127eab0f"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/lootr/loot_table/reward/trophy.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"
+hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
