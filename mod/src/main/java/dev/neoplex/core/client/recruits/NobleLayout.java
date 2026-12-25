@@ -20,7 +20,7 @@ import java.util.List;
 /** The noble's screen: its offers as a list of trades on the left, the picked recruit on the right. */
 public final class NobleLayout {
     public static final int ROW = 30; // a row is 4 lower than this, the rest is the gap between rows
-    private static final int HEIGHT = 216, TOP = 44, BUTTONS = 178;
+    private static final int HEIGHT = 216, TOP = 44, BUTTONS = 178, LABEL = 38;
 
     /** The offer shown on the right. The mod forgets which row is picked every tick, so this marks it instead. */
     private static ResourceLocation picked;
@@ -35,16 +35,16 @@ public final class NobleLayout {
 
     private static int margin(int width) { return width < 380 ? 12 : 20; }
 
-    private static int list(int width) { return width < 380 ? 140 : width < 440 ? 182 : 190; }
+    private static int list(int width) { return width < 380 ? 140 : 190; }
 
     private static int detail(int width) { return margin(width) + list(width) + (width < 380 ? 12 : 24); }
 
     /** Runs after the mod has made its widgets. */
     public static void apply(int left, int top, int width, AbstractWidget offers, AbstractWidget hire, AbstractWidget group, AbstractWidget inventory) {
-        int x = left + detail(width), w = width - detail(width) - margin(width), half = (w - 10) / 2;
+        int x = left + detail(width), w = width - detail(width) - margin(width);
         place(offers, left + margin(width), top + TOP, list(width), HEIGHT - TOP - 12);
-        place(group, x + 1, top + BUTTONS + 1, half - 2, 18);
-        place(hire, x + w - half, top + BUTTONS, half, 20);
+        place(group, x + LABEL + 1, top + TOP + 1, w - LABEL - 2, 18); // near the top, so its list fits on small windows
+        place(hire, x, top + BUTTONS, w, 20);
         hire.setMessage(Component.literal("Hire"));
         if (inventory != null) place(inventory, x, top + BUTTONS - 26, w, 18);
     }
@@ -68,24 +68,24 @@ public final class NobleLayout {
         String level = "Level " + noble.getTraderLevel();
         g.drawString(font, level, left + m, top + 25, PanelStyle.MUTED, false);
         int bar = left + m + font.width(level) + 8;
-        g.fill(bar, top + 28, bar + 50, top + 30, PanelStyle.LINE);
-        g.fill(bar, top + 28, bar + Mth.clamp(noble.getTraderProgress(), 0, 100) / 2, top + 30, RecruitsLook.CORAL);
+        g.fill(bar - 1, top + 26, bar + 51, top + 31, PanelStyle.INK);
+        g.fill(bar, top + 27, bar + 50, top + 30, PanelStyle.LINE);
+        g.fill(bar, top + 27, bar + Mth.clamp(noble.getTraderProgress(), 0, 100) / 2, top + 30, RecruitsLook.CORAL);
         if (ClientManager.configValueNobleNeedsVillagers) {
             boolean enough = villagers > 2; // what the mod's hire button asks for
             String near = enough ? villagers + " Villagers Nearby" : "Needs 3 Villagers Nearby";
             g.drawString(font, near, left + width - m - font.width(near), top + 25, enough ? PanelStyle.MUTED : PanelStyle.DARK, false);
         }
-        PanelStyle.across(g, left + m, top + 40, width - 2 * m);
-        PanelStyle.down(g, x - (width < 380 ? 6 : 12), top + 50, HEIGHT - 66);
-        g.renderOutline(x, top + BUTTONS, (w - 10) / 2, 20, PanelStyle.LINE);
+        g.drawString(font, "Group", x, top + TOP + 6, PanelStyle.MUTED, false);
+        g.renderOutline(x + LABEL, top + TOP, w - LABEL, 20, PanelStyle.INK);
         if (trade == null) {
-            g.drawString(font, "No Offers", x, top + 54, PanelStyle.MUTED, false);
+            g.drawString(font, "No Offers", x, top + 80, PanelStyle.MUTED, false);
             return;
         }
 
-        int box = w < 150 ? 40 : 64, tx = x + box + 8, room = w - box - 8, ty = top + 70;
+        int box = w < 150 ? 40 : 64, tx = x + box + 8, room = w - box - 8, ty = top + 92;
         LivingEntity recruit = model(trade.resourceLocation);
-        if (recruit != null) RecruitsLook.portrait(g, x, top + 50, x + box, top + 150, w < 150 ? 30 : 40, mouseX, mouseY, recruit);
+        if (recruit != null) RecruitsLook.portrait(g, x, top + 70, x + box, top + 150, w < 150 ? 30 : 40, mouseX, mouseY, recruit);
         String name = trade.title.getString();
         boolean large = font.width(name) * 3 / 2 <= room;
         g.pose().pushPose();
@@ -104,12 +104,18 @@ public final class NobleLayout {
         boolean soldOut = trade.uses <= 0, on = trade.resourceLocation.equals(picked), tight = w < 160;
         if (on) g.fill(x, y, x + w, y + h, PanelStyle.WHITE);
         else if (hovered) g.fill(x, y, x + w, y + h, 0x90FFFFFF);
-        if (on) g.fill(x, y, x + 2, y + h, RecruitsLook.CORAL);
+        if (on) g.renderOutline(x, y, w, h, RecruitsLook.CORAL);
         int coin = x + (tight ? 5 : 8), middle = y + h / 2, arrow = coin + (tight ? 62 : 70), icon = arrow + (tight ? 0 : 20), name = icon + 22;
         RecruitPrices.price(g, font, trade.cost, coin, middle - 9, soldOut);
         if (!tight) PanelStyle.arrow(g, arrow, middle - 5, on);
         g.renderFakeItem(RecruitPrices.icon(trade.resourceLocation), icon, middle - 8);
-        g.drawString(font, font.plainSubstrByWidth(trade.title.getString(), x + w - name), name, middle - 9, soldOut ? PanelStyle.HINT : PanelStyle.INK, false);
+        String title = trade.title.getString();
+        float scale = Math.min(1, (x + w - 1 - name) / (float) font.width(title));
+        g.pose().pushPose();
+        g.pose().translate(name, middle - 9 + 4 * (1 - scale), 0);
+        g.pose().scale(scale, scale, 1);
+        g.drawString(font, title, 0, 0, soldOut ? PanelStyle.HINT : PanelStyle.INK, false);
+        g.pose().popPose();
         g.drawString(font, soldOut ? "Sold Out" : trade.uses + " Left", name, middle + 1, soldOut ? PanelStyle.HINT : PanelStyle.MUTED, false);
         // The list clips what it draws, so the coin's tooltip is left to the screen.
         if (hovered && RecruitPrices.over(coin, middle - 8, mouseX, mouseY)) RecruitPrices.tooltipLater(trade.cost);

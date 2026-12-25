@@ -1,23 +1,22 @@
 package dev.neoplex.core.client.recruits;
 
-import net.minecraft.Util;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
-/** Paper: a cream page in a stitched coral frame, with the title on a ribbon. Plain white buttons, coral for what counts. */
+/**
+ * Built like Minecraft's own menus, in our colours: a paper panel in a bevelled coral frame, raised buttons and sunken
+ * slots, all with a one pixel dark outline. Coral buttons are for what counts. The Neoplex menu uses the same values.
+ */
 public final class PanelStyle {
     // White and ink are one step off grey, so the colour swap in RecruitsLook leaves what we draw alone.
-    static final int PAPER = 0xFFF7F3EC, WHITE = 0xFFFFFFFE, INK = 0xFF1A1A1B, MUTED = 0xFF807A72, HINT = 0xFFAAA399, LINE = 0xFFE4DDD2, SLOT = 0xFFA89C8A, SLOT_EDGE = 0xFF8F8371;
+    static final int PAPER = 0xFFF7F3EC, WHITE = 0xFFFFFFFE, INK = 0xFF1A1A1B, MUTED = 0xFF807A72, HINT = 0xFFAAA399, LINE = 0xFFE4DDD2, SLOT = 0xFFA89C8A, SLOT_EDGE = 0xFF6F6455, HOVER = 0xFFFFE0D3;
     static final int LIGHT = 0xFFFFB092, DARK = 0xFFB9502C;
     private static final int UNDER = 0xFFE0754E, FOLD = 0xFF81381E, ARROW = 0xFFBDB6AA;
-    private static final int SLIDE = 160; // milliseconds a hovered button's line takes to grow
 
     /** True only while one of the screens we lay out ourselves is being drawn. */
     static boolean on;
     private static int left, top, right, bottom;
-    private static int hoverX, hoverY;
-    private static long hoverStart, hoverSeen;
 
     private PanelStyle() {}
 
@@ -39,19 +38,17 @@ public final class PanelStyle {
         top = y;
         right = x + w;
         bottom = y + h;
-        g.fill(x + 3, y + h, x + w + 3, y + h + 3, 0x50000000);
-        g.fill(x + w, y + 3, x + w + 3, y + h, 0x50000000);
-        g.fill(x, y, x + w, y + h, RecruitsLook.CORAL);
-        g.fill(x, y + h - 2, x + w, y + h, DARK);
-        for (int i = x + 4; i + 3 <= x + w - 3; i += 6) {
-            g.fill(i, y + 2, i + 3, y + 3, LIGHT);
-            g.fill(i, y + h - 3, i + 3, y + h - 2, LIGHT);
-        }
-        for (int i = y + 5; i + 3 <= y + h - 4; i += 6) {
-            g.fill(x + 2, i, x + 3, i + 3, LIGHT);
-            g.fill(x + w - 3, i, x + w - 2, i + 3, LIGHT);
-        }
-        g.fill(x + 5, y + 5, x + w - 5, y + h - 5, PAPER);
+        g.fill(x + 1, y, x + w - 1, y + h, INK);
+        g.fill(x, y + 1, x + w, y + h - 1, INK);
+        bevel(g, x + 1, y + 1, w - 2, h - 2, RecruitsLook.CORAL, LIGHT, DARK);
+        g.fill(x + 4, y + 4, x + w - 4, y + h - 4, PAPER);
+    }
+
+    /** A filled box with a lighter top and left edge and a darker bottom and right edge, or the other way round to sink it. */
+    private static void bevel(GuiGraphics g, int x, int y, int w, int h, int face, int topLeft, int bottomRight) {
+        g.fill(x, y, x + w, y + h, bottomRight);
+        g.fill(x, y, x + w - 1, y + h - 1, topLeft);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, face);
     }
 
     /** The title on a ribbon with folded, notched ends, centred on x. It's 24 high if big, else 16. */
@@ -59,6 +56,11 @@ public final class PanelStyle {
         int size = big ? 2 : 1, h = big ? 24 : 16, end = big ? 14 : 9, fold = big ? 7 : 3, drop = big ? 6 : 3, notch = big ? 6 : 4;
         text = font.plainSubstrByWidth(text, (room - 2 * end - 20) / size);
         int w = font.width(text) * size + (big ? 38 : 22), x = middle - w / 2, tail = h + fold - drop;
+        for (int i = -1; i <= tail; i++) { // the outline of the ends
+            int cut = Math.round(notch * (1 - Math.abs(2F * Math.clamp(i, 0, tail - 1) + 1 - tail) / tail)), row = y + drop + i;
+            g.fill(x - end + cut - 1, row, x + fold + 1, row + 1, INK);
+            g.fill(x + w - fold - 1, row, x + w + end - cut + 1, row + 1, INK);
+        }
         for (int i = 0; i < tail; i++) {
             int cut = Math.round(notch * (1 - Math.abs(2F * i + 1 - tail) / tail)), row = y + drop + i;
             g.fill(x - end + cut, row, x + fold, row + 1, DARK);
@@ -68,9 +70,9 @@ public final class PanelStyle {
             g.fill(x + i, y + h + i, x + fold, y + h + i + 1, FOLD);
             g.fill(x + w - fold, y + h + i, x + w - i, y + h + i + 1, FOLD);
         }
+        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, INK);
         g.fill(x, y, x + w, y + h, RecruitsLook.CORAL);
         g.fill(x, y + h - size, x + w, y + h, UNDER);
-        if (big) g.fill(x + 4, y + 3, x + w - 4, y + 4, LIGHT);
         g.pose().pushPose();
         g.pose().translate(middle - font.width(text) * size / 2F, y + (big ? 6 : 4), 0);
         g.pose().scale(size, size, 1);
@@ -79,15 +81,13 @@ public final class PanelStyle {
         g.pose().popPose();
     }
 
-    /** The edge joins the slots into one block, so an item count that hangs over its slot stays readable. */
-    static void slot(GuiGraphics g, int x, int y) {
-        g.fill(x - 1, y - 1, x + 17, y + 17, SLOT_EDGE);
-        g.fill(x, y, x + 16, y + 16, SLOT);
+    /** Sunken, and dark enough for the white item counts. */
+    static void slot(GuiGraphics g, int x, int y) { bevel(g, x - 1, y - 1, 18, 18, SLOT, SLOT_EDGE, WHITE); }
+
+    static void field(GuiGraphics g, int x, int y, int w, int h, boolean focused) {
+        g.fill(x, y, x + w, y + h, focused ? RecruitsLook.CORAL : INK);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, WHITE);
     }
-
-    static void across(GuiGraphics g, int x, int y, int w) { g.fill(x, y, x + w, y + 1, LINE); }
-
-    static void down(GuiGraphics g, int x, int y, int h) { g.fill(x, y, x + 1, y + h, LINE); }
 
     /** 13 wide, 10 high. */
     static void arrow(GuiGraphics g, int x, int y, boolean lit) {
@@ -96,41 +96,21 @@ public final class PanelStyle {
         for (int i = 0; i < 5; i++) g.fill(x + 8 + i, y + i, x + 9 + i, y + 10 - i, color);
     }
 
-    /** The one thing a screen is for, such as Hire. */
-    static void mainButton(GuiGraphics g, int x, int y, int w, int h, boolean enabled, boolean hovered) {
-        g.fill(x, y, x + w, y + h, !enabled ? LINE : hovered ? 0xFFFF9B77 : RecruitsLook.CORAL);
-        if (!enabled) return;
-        g.fill(x, y + 1, x + w, y + 2, LIGHT);
-        g.fill(x, y + h - 2, x + w, y + h, DARK);
-    }
-
-    /** Any other button: coral if it's picked or happening now. A line grows under it while the mouse is on it. */
-    static void button(GuiGraphics g, int x, int y, int w, int h, boolean enabled, boolean hovered, boolean picked) {
-        if (picked && h > 30) { // a group, whose tiny letters are hard to read on coral
-            g.fill(x, y, x + w, y + h, WHITE);
-            g.renderOutline(x, y, w, h, RecruitsLook.CORAL);
-            g.fill(x, y + h - 2, x + w, y + h, RecruitsLook.CORAL);
+    /** Coral for the one thing a screen is for, and for what's picked or happening now. */
+    static void button(GuiGraphics g, int x, int y, int w, int h, boolean enabled, boolean hovered, boolean lit) {
+        if (!enabled) {
+            g.fill(x, y, x + w, y + h, LINE);
             return;
         }
-        if (picked) {
-            g.fill(x, y, x + w, y + h, hovered ? 0xFFFF9B77 : RecruitsLook.CORAL);
-            g.fill(x, y + h - 1, x + w, y + h, DARK);
-            return;
-        }
-        if (!enabled) return;
-        g.fill(x, y, x + w, y + h, WHITE);
-        g.renderOutline(x, y, w, h, LINE);
-        g.fill(x, y + h - 2, x + w, y + h, LINE);
-        if (!hovered) return;
-        long now = Util.getMillis();
-        if (hoverX != x || hoverY != y || now - hoverSeen > 100) {
-            hoverX = x;
-            hoverY = y;
-            hoverStart = now;
-        }
-        hoverSeen = now;
-        int line = (int) (w * Math.min(SLIDE, now - hoverStart) / SLIDE / 2);
-        g.fill(x + w / 2 - line, y + h - 2, x + w / 2 + line, y + h, RecruitsLook.CORAL);
+        boolean group = lit && h > 30; // its tiny letters are hard to read on coral
+        g.fill(x, y, x + w, y + h, group ? RecruitsLook.CORAL : INK);
+        if (group) g.fill(x + 1, y + 1, x + w - 1, y + h - 1, RecruitsLook.CORAL);
+        int in = group ? 2 : 1;
+        int face = lit && !group ? hovered ? 0xFFFF9B77 : RecruitsLook.CORAL : hovered ? HOVER : WHITE;
+        g.fill(x + in, y + in, x + w - in, y + h - in, face);
+        if (group) return;
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, lit ? LIGHT : WHITE);
+        g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, lit ? DARK : hovered ? LIGHT : LINE);
     }
 
     static void stat(GuiGraphics g, Font font, String name, String value, int x, int y, int w) {
