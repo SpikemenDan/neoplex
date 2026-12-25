@@ -53,8 +53,8 @@ for f,c in {'config/vista-client.toml':'[general]\n\tiris_warn_screen_off = true
 # Files players need in step with the server: wine settings (tooltips) and the names jar. Replaced on every update.
 import subprocess
 shutil.copy('/home/user/neoplex/pack/server-config/vinery-common.toml',OUT+'/config/vinery-common.toml')
-subprocess.run(['python3','-I','/home/user/neoplex/pack/names/build.py',OUT+'/mods/neoplex-names-1.0.0.jar'],check=True)
-for f in ('config/vinery-common.toml','mods/neoplex-names-1.0.0.jar'):
+subprocess.run(['python3','-I','/home/user/neoplex/pack/names/build.py',OUT+'/mods/neoplex-names-1.1.0.jar'],check=True)
+for f in ('config/vinery-common.toml','mods/neoplex-names-1.1.0.jar'):
     it+=f'\n[[files]]\nfile = "{f}"\nhash = {q(hashlib.sha256(open(f"{OUT}/{f}","rb").read()).hexdigest())}\n'
 open(OUT+'/index.toml','w').write(it)
 ih=hashlib.sha256(it.encode()).hexdigest()

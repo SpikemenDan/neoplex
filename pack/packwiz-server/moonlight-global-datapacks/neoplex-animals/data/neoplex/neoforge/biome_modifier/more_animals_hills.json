@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#c:is_hill",
+  "spawners": [
+    {"type": "minecraft:sheep", "weight": 14, "minCount": 5, "maxCount": 8},
+    {"type": "minecraft:cow", "weight": 10, "minCount": 5, "maxCount": 8}
+  ]
+}

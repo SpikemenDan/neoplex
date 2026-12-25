@@ -6,7 +6,7 @@ license = "MIT"
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "Neoplex Fixes"
-description = '''Small crash fixes for other mods in the pack.'''
+description = '''Small crash fixes for other mods in the pack, plus a setting for how often animals appear in new land.'''
 authors = "Neoplex"
 
 [[dependencies.${mod_id}]]

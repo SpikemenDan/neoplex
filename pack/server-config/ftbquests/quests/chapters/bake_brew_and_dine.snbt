@@ -1,0 +1,1989 @@
+{
+	autofocus_id: "5313669292B9BD2D"
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "bake_brew_and_dine"
+	group: "5579894E33ACF6DC"
+	icon: {
+		count: 1
+		id: "bakery:strawberry_cake_slice"
+	}
+	id: "3750CEB57DBE1598"
+	images: [
+		{
+			height: 1.6917d
+			id: "18EAD08D6BDA3DDA"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_0.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 10.0722d
+			x: 4.8d
+			y: 0.7d
+		}
+		{
+			height: 0.875d
+			id: "53F3DAFF2DC13EFC"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 7.9333d
+			x: 4.8d
+			y: 0.62d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 12.95d
+			id: "3DCC72C3AA2B5FCC"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_1.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 15.1667d
+			x: 6.5d
+			y: 5.55d
+		}
+		{
+			height: 1.6917d
+			id: "72C17A05C3476F27"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_2.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 10.0722d
+			x: 4.8d
+			y: 14.0d
+		}
+		{
+			height: 0.875d
+			id: "1F97C22581A154E8"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 7.9333d
+			x: 4.8d
+			y: 13.92d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 10.5d
+			id: "131EF09C512834E5"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_3.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 15.1667d
+			x: 6.5d
+			y: 17.8d
+		}
+		{
+			height: 1.6917d
+			id: "3B350ACB57C999F7"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_4.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 10.5389d
+			x: 5.0d
+			y: 25.2d
+		}
+		{
+			height: 0.875d
+			id: "3A6262CC2878D29A"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 8.4d
+			x: 5.0d
+			y: 25.12d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 17.85d
+			id: "787EC079A5B97B66"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_5.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 15.1667d
+			x: 6.5d
+			y: 32.15d
+		}
+		{
+			height: 1.6917d
+			id: "3EC16E5CFE07FA88"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_6.png"
+			order: 3
+			position_locked: true
+			rotation: 0.0d
+			width: 11.9389d
+			x: 5.6d
+			y: 42.7d
+		}
+		{
+			height: 0.875d
+			id: "7EDDE7140EBD737E"
+			image: "color:#00FFFFFF"
+			order: 4
+			position_locked: true
+			rotation: 0.0d
+			width: 9.8d
+			x: 5.6d
+			y: 42.62d
+			text_h_align: "left"
+			text_inset: 0
+			text_on_image: true
+			text_shadow: true
+			text_v_align: "center"
+		}
+		{
+			height: 12.95d
+			id: "727ED7E31BED008A"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_7.png"
+			order: 2
+			position_locked: true
+			rotation: 0.0d
+			width: 15.1667d
+			x: 6.5d
+			y: 47.55d
+		}
+		{
+			height: 78.2833d
+			id: "5BD6D32312360988"
+			image: "neoplexnames:textures/quests/bake_brew_and_dine_8.png"
+			order: 0
+			position_locked: true
+			rotation: 0.0d
+			width: 39.6667d
+			x: 6.5d
+			y: 26.55d
+		}
+		{
+			height: 4.9d
+			id: "5307AE21ABA01F21"
+			image: "item:bakery:strawberry_cake_slice"
+			order: 1
+			position_locked: true
+			rotation: -6.051405318477006d
+			width: 4.9d
+			x: 16.2d
+			y: 28.1d
+		}
+		{
+			height: 4.9d
+			id: "1B3E0C3B76C5BFC2"
+			image: "item:bakery:croissant"
+			order: 1
+			position_locked: true
+			rotation: -13.827121650372355d
+			width: 4.9d
+			x: -3.4d
+			y: 26.0d
+		}
+		{
+			height: 4.9d
+			id: "7BDB18D3C2724121"
+			image: "item:vinery:chenet_wine"
+			order: 1
+			position_locked: true
+			rotation: -12.454288217705061d
+			width: 4.9d
+			x: 16.2d
+			y: 21.1d
+		}
+		{
+			height: 4.9d
+			id: "5B68797A74BDF170"
+			image: "item:minecraft:cookie"
+			order: 1
+			position_locked: true
+			rotation: 11.845165388742036d
+			width: 4.9d
+			x: -3.4d
+			y: 32.3d
+		}
+		{
+			height: 4.9d
+			id: "5FA09522221ED3AB"
+			image: "item:minecraft:cake"
+			order: 1
+			position_locked: true
+			rotation: -8.542195251331567d
+			width: 4.9d
+			x: -3.4d
+			y: 19.7d
+		}
+		{
+			height: 0.1167d
+			id: "5313669292B9BD2D"
+			image: "color:#00FFFFFF"
+			order: 5
+			position_locked: true
+			rotation: 0.0d
+			width: 0.1167d
+			x: 6.5d
+			y: 3.5d
+		}
+	]
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			icon_scale: 1.2d
+			id: "5677CFF62E0FF6BA"
+			x: 2.0d
+			y: 6.675000000000001d
+			dependencies: [
+				"14E911A380E4792A"
+			]
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "798004B0F0E07B64"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "371A58463C818AD2"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "351A87BD888D9E07"
+					count: 8
+					item: {
+						count: 1
+						id: "farm_and_charm:flour"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "36BC9714AC8A13E1"
+					count: 4L
+					item: {
+						count: 1
+						id: "farm_and_charm:yeast"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5A06A8424C75FA6A"
+			x: 4.25d
+			y: 4.05d
+			dependencies: [
+				"5677CFF62E0FF6BA"
+				"7F15C532CABEF3BB"
+			]
+			size: 1.5d
+			rewards: [
+				{
+					id: "7A78D7438C060F59"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "195977769EB6DD9E"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5990766149C7F6D1"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "10A70C0275BA000F"
+					item: {
+						count: 1
+						id: "bakery:crusty_bread"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "30546CB4518B4DD7"
+			x: 6.5d
+			y: 3.0d
+			dependencies: [
+				"5A06A8424C75FA6A"
+			]
+			rewards: [
+				{
+					id: "366CC9AAAC78BB73"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "367DA2FF3583E284"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "1AAC5DA3A18524E9"
+					count: 4
+					item: {
+						count: 1
+						id: "farm_and_charm:butter"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3E3FC83A23DB50A0"
+					item: {
+						count: 1
+						id: "bakery:croissant"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5D65A89D0E5CB2D8"
+			x: 4.25d
+			y: 7.2d
+			dependencies: [
+				"5677CFF62E0FF6BA"
+			]
+			rewards: [
+				{
+					id: "33B944DEE2C632C5"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "32EAC054E22C9262"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7EBD11E11B8CE907"
+					count: 4
+					item: {
+						count: 1
+						id: "bakery:jar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3B893B4EDE90F613"
+					item: {
+						count: 1
+						id: "bakery:strawberry_jam"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "1283C692025C5C08"
+			x: 4.25d
+			y: 9.3d
+			dependencies: [
+				"5677CFF62E0FF6BA"
+			]
+			rewards: [
+				{
+					id: "752E29C505AE8B2A"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "341961CF342826E0"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5505A83F24C3CEA3"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "736CDF64D875C76E"
+					count: 4L
+					item: {
+						count: 1
+						id: "bakery:chocolate_truffle"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "7CF86BA07C640CC5"
+			x: 6.5d
+			y: 7.2d
+			dependencies: [
+				"5D65A89D0E5CB2D8"
+			]
+			rewards: [
+				{
+					id: "5222CEF25FEEF37F"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7EB693DEDC97F2AE"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7633CE13B1594B50"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1A34D105681F2C36"
+					item: {
+						count: 1
+						id: "bakery:baker_station"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "14460BDC93834A3D"
+			x: 8.75d
+			y: 7.2d
+			dependencies: [
+				"7CF86BA07C640CC5"
+			]
+			rewards: [
+				{
+					id: "7BE74494495343A6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7878E5BE167ACDFF"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "1EC87108C75180B9"
+					count: 8
+					item: {
+						count: 1
+						id: "farm_and_charm:strawberry"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "379978227FA6368E"
+					item: {
+						count: 1
+						id: "bakery:strawberry_cake"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "78E440C8B37A8555"
+			x: 11.0d
+			y: 7.2d
+			dependencies: [
+				"14460BDC93834A3D"
+				"1283C692025C5C08"
+			]
+			rewards: [
+				{
+					id: "5E1771968C56C421"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3FE7BD5BF42F0FA6"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "79A46B7AD71AF90B"
+					item: {
+						count: 1
+						id: "bakery:cake_stand"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "38DF5E91DA0FB934"
+					item: {
+						count: 1
+						id: "bakery:chocolate_gateau"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "328132E49D54D6ED"
+			x: 6.5d
+			y: 5.1d
+			dependencies: [
+				"5A06A8424C75FA6A"
+				"31D0C9424E447710"
+			]
+			rewards: [
+				{
+					id: "1C1B79CB3A8ECF53"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "139EED80F64BAB61"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "59B2124EDBA623EF"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5500788D1F29439F"
+					count: 4L
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "1045722E7259F547"
+			x: 2.0d
+			y: 18.4d
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "570B09D660B17789"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5FACE2ACD27F81A1"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "56826D35E89621EA"
+					item: {
+						count: 1
+						id: "meadow:wooden_bucket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "56761885F4F7DA88"
+					count: 4L
+					item: {
+						count: 1
+						id: "meadow:alpine_salt"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5DDA4670CCFF3BDB"
+			x: 4.25d
+			y: 18.4d
+			dependencies: [
+				"1045722E7259F547"
+				"14E911A380E4792A"
+				"563A8345A916B15A"
+			]
+			rewards: [
+				{
+					id: "7E150756C3782E25"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "523017E6E59E023F"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "56A9BE8B01676D83"
+					count: 4
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A81C8F581832E1F"
+					item: {
+						count: 1
+						id: "meadow:rennet"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "3A1B015E5BC63AEF"
+			x: 6.5d
+			y: 18.4d
+			dependencies: [
+				"5DDA4670CCFF3BDB"
+			]
+			rewards: [
+				{
+					id: "3B0490BAAFE80AD4"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1D1B81F1E5A969DF"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5D1B78635EBD5CED"
+					item: {
+						count: 1
+						id: "meadow:wooden_milk_bucket"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "71E288EB0B1706A2"
+					item: {
+						count: 1
+						id: "meadow:cheese_form"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5CFCA236A4A34F96"
+			x: 8.75d
+			y: 18.4d
+			dependencies: [
+				"3A1B015E5BC63AEF"
+			]
+			size: 1.5d
+			rewards: [
+				{
+					id: "36E7B21795EF55A2"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3EBC80A6BC076EAE"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5EFA0B0F5F2CA95D"
+					count: 2
+					item: {
+						count: 1
+						id: "meadow:rennet"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1261C05AF6BB0A0A"
+					item: {
+						count: 1
+						id: "meadow:cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "59B01328EBF09D2B"
+			x: 11.0d
+			y: 16.3d
+			dependencies: [
+				"5CFCA236A4A34F96"
+			]
+			rewards: [
+				{
+					id: "3F7412EC3AE5DC72"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "3207AC2200FD6BBE"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "1E43327447A6F284"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "56F777A242C42D69"
+					item: {
+						count: 1
+						id: "meadow:fondue_pot"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "3D5568E029CD2268"
+			x: 11.0d
+			y: 18.4d
+			dependencies: [
+				"5CFCA236A4A34F96"
+			]
+			rewards: [
+				{
+					id: "11BD93A5AFF7BE0F"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "123CCE0AC0DB60C4"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "36CD13E3FF105309"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "73CCA3D9979D2D1A"
+					item: {
+						count: 1
+						id: "meadow:amethyst_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "7C2692968BF2221E"
+			x: 11.0d
+			y: 20.5d
+			dependencies: [
+				"5CFCA236A4A34F96"
+			]
+			rewards: [
+				{
+					id: "31F47F2B7D094F71"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "728A2348F4C8762D"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3B9C86303E0242C0"
+					count: 4
+					item: {
+						count: 1
+						id: "minecraft:warped_fungus"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3A26DF3F42A0E4B7"
+					item: {
+						count: 1
+						id: "meadow:warped_cheese_wheel"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "7CDD2C89CFD2AA12"
+			x: 2.0d
+			y: 28.55d
+			dependencies: [
+				"1D685821591D060F"
+			]
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "3A3E49714ECEBFA7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "571F96AD69704B19"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3ED7FEA6BF1030D6"
+					count: 4
+					item: {
+						count: 1
+						id: "vinery:red_grape_seeds"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "130CA896469067B9"
+					count: 4L
+					item: {
+						count: 1
+						id: "vinery:red_grape"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5B2182C8E3E601E3"
+			x: 4.25d
+			y: 28.55d
+			dependencies: [
+				"7CDD2C89CFD2AA12"
+			]
+			rewards: [
+				{
+					id: "131E72C08780A810"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "33A353FBA096B237"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "10C326304C3C6166"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3CA064A7E614ED36"
+					item: {
+						count: 1
+						id: "vinery:apple_press"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "3C0662C489A383D0"
+			x: 6.5d
+			y: 28.55d
+			dependencies: [
+				"5B2182C8E3E601E3"
+			]
+			rewards: [
+				{
+					id: "7B8F6133AF1CBAF7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1B145D9FBE931435"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "38F73554ACD4249A"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "38EB71BE406D6AFA"
+					item: {
+						count: 1
+						id: "vinery:fermentation_barrel"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "501139A2F863CA3E"
+			x: 8.75d
+			y: 28.55d
+			dependencies: [
+				"3C0662C489A383D0"
+			]
+			size: 1.5d
+			rewards: [
+				{
+					id: "35CD3A0F512F29C3"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "77CA7BEE068BFEA2"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "32E2F5336AC99F89"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "384F93723FBAC968"
+					item: {
+						count: 1
+						id: "vinery:red_wine"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5548D7B3FB31E085"
+			x: 11.0d
+			y: 27.5d
+			dependencies: [
+				"501139A2F863CA3E"
+			]
+			rewards: [
+				{
+					id: "38F760C02AAC8DE4"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "77CB6910D5F0B403"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "5C02E6622C4982DB"
+					count: 16
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "329BDFC1075D55CA"
+					count: 2L
+					item: {
+						count: 1
+						id: "vinery:oak_wine_rack_big"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "564EFEC45924410A"
+			x: 11.0d
+			y: 29.6d
+			dependencies: [
+				"501139A2F863CA3E"
+			]
+			rewards: [
+				{
+					id: "5FCFCAEEDDAB8DCF"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5638305EDDAC4E6D"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "551EDFF87552AD9B"
+					item: {
+						count: 1
+						id: "vinery:straw_hat"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1651EBFFB5CF19A8"
+					item: {
+						count: 1
+						id: "vinery:jellie_wine"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "5A5BE2A4D6676FA4"
+			x: 2.0d
+			y: 31.7d
+			dependencies: [
+				"1D685821591D060F"
+			]
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "11A362B2B9B077F6"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "346857ED0C757D87"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "58BEBBE8D3AFCF9E"
+					count: 8
+					item: {
+						count: 1
+						id: "farm_and_charm:rope"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "79755B5870F9948E"
+					count: 4L
+					item: {
+						count: 1
+						id: "brewery:hops"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "139FD8BCAC8499F8"
+			x: 4.25d
+			y: 31.7d
+			dependencies: [
+				"5A5BE2A4D6676FA4"
+			]
+			rewards: [
+				{
+					id: "1376B28E565A5672"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "5E4910B4B9910345"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3B49800B16E2E2FC"
+					count: 4
+					item: {
+						count: 1
+						id: "brewery:beer_mug"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5B85586C1D954614"
+					item: {
+						count: 1
+						id: "brewery:wooden_brewingstation"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "10D679D57C8F5101"
+			x: 6.5d
+			y: 31.7d
+			dependencies: [
+				"139FD8BCAC8499F8"
+			]
+			rewards: [
+				{
+					id: "59928924275156E2"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "523011DFF0E41908"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7B6B7E8DC4AE71D8"
+					count: 2
+					item: {
+						count: 1
+						id: "brewery:pretzel"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1B17AD91DA302445"
+					item: {
+						count: 1
+						id: "brewery:beer_wheat"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "15F449C82BD05B78"
+			x: 8.75d
+			y: 31.7d
+			dependencies: [
+				"10D679D57C8F5101"
+			]
+			rewards: [
+				{
+					id: "36C0099D14B0FDD7"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "72DB827E16EFE243"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3E750A980E5AB0A9"
+					count: 2
+					item: {
+						count: 1
+						id: "minecraft:barrel"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5681E32F4744B9ED"
+					item: {
+						count: 1
+						id: "brewery:whiskey_maggoallan"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "7D9A72F8C264138E"
+			x: 2.0d
+			y: 35.9d
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "1370E763CB8C6032"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "13A1DCE4614B2381"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7758EDE92D8971BF"
+					count: 8
+					item: {
+						count: 1
+						id: "herbalbrews:green_tea_leaf"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3DF27B541FFC2F15"
+					item: {
+						count: 1
+						id: "herbalbrews:tea_kettle"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "10DB89EA26332957"
+			x: 4.25d
+			y: 33.8d
+			dependencies: [
+				"7D9A72F8C264138E"
+			]
+			rewards: [
+				{
+					id: "7F90EF4447FDBCDE"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "175061F7A0741051"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "714A9BBB9D449D09"
+					count: 4
+					item: {
+						count: 1
+						id: "herbalbrews:rooibos_leaf"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "590F0505F3A9E43C"
+					item: {
+						count: 1
+						id: "herbalbrews:green_tea"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "3B412FD8817DC1D0"
+			x: 4.25d
+			y: 35.9d
+			dependencies: [
+				"7D9A72F8C264138E"
+			]
+			rewards: [
+				{
+					id: "10F34C7ACB1845B8"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1B83E48CBFB9EAE9"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "18FB1E9FB651ADEE"
+					count: 8
+					item: {
+						count: 1
+						id: "herbalbrews:coffee_beans"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "14EF23DA84903A81"
+					item: {
+						count: 1
+						id: "herbalbrews:coffee"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "789BFEC4E2F711AF"
+			x: 4.25d
+			y: 38.0d
+			dependencies: [
+				"7D9A72F8C264138E"
+				"31D0C9424E447710"
+			]
+			rewards: [
+				{
+					id: "7E06209D0B20130C"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "781539E66AB29350"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "56A205221E914610"
+					count: 4L
+					item: {
+						count: 1
+						id: "create:builders_tea"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "77D0443DBE35247F"
+			x: 2.0d
+			y: 48.675d
+			shape: "hexagon"
+			size: 1.8d
+			rewards: [
+				{
+					id: "3FF9F42AE4F7E3D8"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "35981EAE978B39F2"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "14BE88F2A4DFFB89"
+					count: 4
+					item: {
+						count: 1
+						id: "candlelight:napkin"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "522B80403951AC11"
+					count: 2L
+					item: {
+						count: 1
+						id: "candlelight:plate"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "12DBFEDB352CEDAC"
+			x: 4.25d
+			y: 46.05d
+			dependencies: [
+				"77D0443DBE35247F"
+				"37A81E3BC4E59E73"
+			]
+			rewards: [
+				{
+					id: "34517F4085112219"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "591C6804281BB1D9"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "18AD0DA387AE4BDD"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:candle"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5960B1EE37482F8B"
+					item: {
+						count: 1
+						id: "candlelight:mozzarella"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "7312FEA9B1B250D6"
+			x: 6.5d
+			y: 46.05d
+			dependencies: [
+				"12DBFEDB352CEDAC"
+				"7EF3FDCD12140A37"
+			]
+			size: 1.5d
+			rewards: [
+				{
+					id: "34C8337F9436FEA6"
+					type: "xp"
+					xp: 25
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "1DF6E74B4F04807F"
+					tags: [
+						"neoplex_plex_2"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "50590BB2A372B0B2"
+					count: 8
+					item: {
+						count: 1
+						id: "farmersdelight:raw_pasta"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1BE8EA728694FE45"
+					item: {
+						count: 1
+						id: "candlelight:lasagne"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "1775380230494EB7"
+			x: 8.75d
+			y: 45.0d
+			dependencies: [
+				"7312FEA9B1B250D6"
+			]
+			rewards: [
+				{
+					id: "726B43C958B29C64"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "7F4132C73153E683"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "73EF04F028E701F0"
+					count: 4
+					item: {
+						count: 1
+						id: "candlelight:rose"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7D35D12BEFD9E3FB"
+					item: {
+						count: 1
+						id: "candlelight:beef_wellington"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "7872706A25B8F955"
+			x: 4.25d
+			y: 49.2d
+			dependencies: [
+				"77D0443DBE35247F"
+			]
+			rewards: [
+				{
+					id: "55BA16F4160AD5D7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "55952E9003E39BD0"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "3301AFA6722013DA"
+					item: {
+						count: 1
+						id: "candlelight:jewelry_box"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1075496A57F06150"
+					item: {
+						count: 1
+						id: "candlelight:dress"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "52A6447BD42CA1E7"
+			x: 4.25d
+			y: 51.3d
+			dependencies: [
+				"77D0443DBE35247F"
+			]
+			rewards: [
+				{
+					id: "1D83C683B6802F08"
+					type: "xp"
+					xp: 10
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "30B40690520D1BA8"
+					tags: [
+						"neoplex_plex_1"
+					]
+					team_reward: true
+					type: "custom"
+				}
+				{
+					id: "7AAE30EF22764F29"
+					count: 8
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1644BF63F656C36B"
+					item: {
+						count: 1
+						id: "candlelight:note_paper_writeable"
+					}
+					type: "item"
+				}
+			]
+		}
+		{
+			icon_scale: 1.2d
+			id: "1C3382488D033E35"
+			x: 8.75d
+			y: 47.1d
+			dependencies: [
+				"7312FEA9B1B250D6"
+				"1B800F996D413D75"
+				"55B7DE2F00BF996E"
+			]
+			rewards: [
+				{
+					id: "7BEC83FE34706A7A"
+					type: "xp"
+					xp: 60
+				}
+				{
+					icon: {
+						count: 1
+						id: "numismatics:cog"
+					}
+					id: "31F3FFCC901BBFFF"
+					tags: [
+						"neoplex_plex_5"
+					]
+					team_reward: true
+					type: "custom"
+				}
+			]
+			tasks: [
+				{
+					id: "7243325851E80F63"
+					item: {
+						count: 1
+						id: "numismatics:vendor"
+					}
+					type: "item"
+				}
+			]
+		}
+	]
+}

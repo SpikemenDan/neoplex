@@ -1,0 +1,6 @@
+{
+  "type": "neoplexfixes:creature_spawn_chance",
+  "biomes": "#minecraft:is_overworld",
+  "multiplier": 1.75,
+  "max": 0.35
+}
