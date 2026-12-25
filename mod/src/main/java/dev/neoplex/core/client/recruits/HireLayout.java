@@ -51,7 +51,8 @@ public final class HireLayout {
         int x = s.getGuiLeft(), y = s.getGuiTop(), left = x - LEFT + PAD;
         Rect2i panel = panel(s);
         PanelStyle.panel(g, panel.getX(), panel.getY(), panel.getWidth(), panel.getHeight());
-        PanelStyle.title(g, font, recruit.getDisplayName().getString(), left, panel.getY() + 13, INNER + 14, 1);
+        boolean roomy = PanelStyle.roomy(s.height); // small windows: a shorter header, so it clears the first stats row
+        PanelStyle.title(g, font, recruit.getDisplayName().getString(), left, panel.getY() + (roomy ? 13 : 6), INNER + 14, roomy ? 1 : 0.75F);
 
         RecruitsLook.portrait(g, left, y + 30, left + INNER, y + TRADE - 8, 48, mouseX, mouseY, recruit);
         int coin = coinX(s, recruit), arrow = coin + RecruitPrices.width(font, recruit.getCost()) + 8;
