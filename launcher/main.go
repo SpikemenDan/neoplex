@@ -85,7 +85,7 @@ func main() {
 	go core.CleanUpUpdate()
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
-	fixed := look.NewFixed(l.win, "Neoplex Launcher")
+	fixed := look.NewFixed(l.win, "Neoplex Launcher", look.PlayerIcon)
 	go l.checkOnline()
 	go func() {
 		if err := l.run(fixed); err != nil {
@@ -108,7 +108,7 @@ func (l *launcher) run(fixed *look.Fixed) error {
 			return e.Err
 		case app.FrameEvent:
 			gtx := fixed.Context(&ops, e)
-			ui.layout(gtx)
+			fixed.Layout(gtx, ui.Look, ui.layout)
 			e.Frame(gtx.Ops)
 			fixed.Drawn(e)
 		}

@@ -28,6 +28,78 @@ jobs:
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
       - run: ./build-windows.sh && ./build-windows.sh server
+      - name: Minimize, drag and close both windows by their title bars
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -Namespace Win -Name Bar -MemberDefinition @'
+            [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+            [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr w);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr w, int[] r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr w);
+            [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr w);
+            [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr w);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr w, int how);
+            [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr w, int i);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, int x, int y, uint d, IntPtr e);
+          '@
+          [Win.Bar]::SetProcessDPIAware() | Out-Null
+          function Rect { $r = New-Object int[] 4; [Win.Bar]::GetWindowRect($h, $r) | Out-Null; $r }
+          # Moves the mouse the way a real one does. SetCursorPos doesn't send the same messages.
+          function Inject($x, $y) {
+            $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            [Win.Bar]::mouse_event(0x8001, [Math]::Ceiling($x * 65536 / $s.Width), [Math]::Ceiling($y * 65536 / $s.Height), 0, 0)
+          }
+          function Point($x, $y) { foreach ($n in 4..0) { Inject ($x - $n) $y; Start-Sleep -Milliseconds 60 }; Start-Sleep -Milliseconds 200 }
+          function Click { [Win.Bar]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Bar]::mouse_event(4, 0, 0, 0, 0); Start-Sleep -Milliseconds 100 }
+          # Waits up to 3 seconds for a color, and returns the last one seen.
+          function Pixel($x, $y, $want) {
+            $i = New-Object System.Drawing.Bitmap 1, 1
+            foreach ($n in 1..15) {
+              [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($x, $y, 0, 0, $i.Size)
+              $c = '{0:X6}' -f ($i.GetPixel(0, 0).ToArgb() -band 0xFFFFFF)
+              if ($c -eq $want) { break }
+              Start-Sleep -Milliseconds 200
+            }
+            $c
+          }
+          $bad = @()
+          function Check($what, $ok) { "$(if ($ok) { 'ok  ' } else { 'BAD ' }) $app $what"; if (-not $ok) { $script:bad += "$app $what" } }
+          foreach ($app in "Neoplex-Launcher", "Neoplex-Server") {
+            $p = Start-Process dist/$app.exe -PassThru
+            Start-Sleep 10
+            $p.Refresh(); $h = $p.MainWindowHandle
+            $k = [Win.Bar]::GetDpiForWindow($h) / 96
+            [Win.Bar]::SetForegroundWindow($h) | Out-Null
+            $a = Rect; "$app is at $a, scale $k"
+            Check "has the right size" ((($a[2] - $a[0]) -eq 900 * $k) -and (($a[3] - $a[1]) -eq 612 * $k))
+            Check "has no maximize button" (-not ([Win.Bar]::GetWindowLong($h, -16) -band 0x10000))
+            Check "can be minimized from the taskbar" ([bool]([Win.Bar]::GetWindowLong($h, -16) -band 0x20000))
+            $x = $a[2] - 20 * $k; $y = $a[1] + 15 * $k
+            # A spot on the close button beside its sign.
+            Point $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "C42B1C"
+            Check "close button turns red ($on)" ($on -eq "C42B1C")
+            Point ($a[0] + 200 * $k) $y; $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "FFFFFF"
+            Check "close button turns back over the bar ($off)" ($off -eq "FFFFFF")
+            Point $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "C42B1C"; Check "close button turns red again ($on)" ($on -eq "C42B1C")
+            Point ([Math]::Max(0, $a[0] - 30)) ($a[3] + 10); $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "FFFFFF"
+            Check "close button turns back outside ($off)" ($off -eq "FFFFFF")
+            Point ($a[2] - 70 * $k) $y; Click; Start-Sleep 1
+            Check "minimizes" ([Win.Bar]::IsIconic($h))
+            [Win.Bar]::ShowWindow($h, 9) | Out-Null; Start-Sleep 1
+            $b = Rect; Check "comes back the same ($b)" ("$a" -eq "$b")
+            Point ($a[0] + 300 * $k) $y; Click; Click; Start-Sleep 1
+            Check "ignores a double click" ((-not [Win.Bar]::IsZoomed($h)) -and ("$(Rect)" -eq "$a"))
+            Point ($a[0] + 300 * $k) $y
+            [Win.Bar]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
+            foreach ($i in 1..5) { Inject ($a[0] + 300 * $k - 4 * $i) ($y + 4 * $i); Start-Sleep -Milliseconds 100 }
+            [Win.Bar]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1
+            $c = Rect; Check "can be dragged ($c)" (($c[0] -lt $a[0]) -and ($c[1] -gt $a[1]))
+            Point ($c[2] - 20 * $k) ($c[1] + 15 * $k); Click
+            Check "closes" ($p.WaitForExit(8000))
+            if (-not $p.HasExited) { Stop-Process $p }
+          }
+          if ($bad) { throw "Not right: $($bad -join ', ')" }
       - name: Open the app, click Play and take pictures
         shell: pwsh
         run: |
