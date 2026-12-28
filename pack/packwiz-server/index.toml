@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/ambush-common.toml"
+hash = "6f76e353a7a706b7a243cda42335c4645f0a32f8f8732fb025194d20aa1d717b"
+
+[[files]]
 file = "config/bakery-common.toml"
 hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
 
@@ -223,6 +227,11 @@ hash = "a98b2d06487f872e57b6ea46691b5386b39c4d8fd18752e4019f9063cdd488e6"
 metafile = true
 
 [[files]]
+file = "mods/ambush-1-2-0.pw.toml"
+hash = "5a84aef9d8990bc1d60ce9a1f5f199a87509a189f4b52772f039f18807144512"
+metafile = true
+
+[[files]]
 file = "mods/appleskin-neoforge-mc1-21-3-0-9.pw.toml"
 hash = "dacbc17346463c02da20c4807343aa5f40d3962937bfb64b58c35d8769ceacef"
 metafile = true
@@ -408,8 +417,8 @@ hash = "7845eb8b671f6d40dd9b9c0051b8f03e485112d3b7b96736f0e85f3c83e17133"
 metafile = true
 
 [[files]]
-file = "mods/ftb-quests-neoforge-2101-1-28.pw.toml"
-hash = "57e8d3726cd9284d35d8b5dd50b0e640321ec22ecb6e1d679d25c7c47c94b579"
+file = "mods/ftb-quests-neoforge-2101-1-37.pw.toml"
+hash = "22ee7023d566af07a6e17590af23d822ff32993c1b3dbf7531d25bdf8bdbc29d"
 metafile = true
 
 [[files]]
@@ -583,8 +592,8 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.24.0.jar"
-hash = "29e17efb5e5ae590b6de234d53d14883810b3c73de12b974a307cd620d670454"
+file = "mods/neoplex-core-0.25.0.jar"
+hash = "55fc90785486a1a131938e523b2fc11fdd78527338403c35c53cba97e2235e0d"
 
 [[files]]
 file = "mods/neoplex-farming-1.1.1.jar"
