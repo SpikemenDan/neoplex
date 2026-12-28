@@ -46,7 +46,7 @@ jobs:
           '@
           [Win.Bar]::SetProcessDPIAware() | Out-Null
           function Rect { $r = New-Object int[] 4; [Win.Bar]::GetWindowRect($h, $r) | Out-Null; $r }
-          function Move($x, $y) { [Win.Bar]::SetCursorPos($x, $y) | Out-Null; [Win.Bar]::mouse_event(1, 1, 0, 0, 0); Start-Sleep -Milliseconds 400 }
+          function Point($x, $y) { [Win.Bar]::SetCursorPos($x, $y) | Out-Null; [Win.Bar]::mouse_event(1, 1, 0, 0, 0); Start-Sleep -Milliseconds 400 }
           function Click { [Win.Bar]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Bar]::mouse_event(4, 0, 0, 0, 0); Start-Sleep -Milliseconds 100 }
           function Pixel($x, $y) {
             $i = New-Object System.Drawing.Bitmap 1, 1
@@ -67,24 +67,24 @@ jobs:
             Check "can be minimized from the taskbar" ([bool]([Win.Bar]::GetWindowLong($h, -16) -band 0x20000))
             $x = $a[2] - 20 * $k; $y = $a[1] + 15 * $k
             # A spot on the close button beside its sign.
-            Move $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
+            Point $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
             Check "close button turns red ($on)" ($on -eq "C42B1C")
-            Move ($a[0] + 200 * $k) $y; $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
+            Point ($a[0] + 200 * $k) $y; $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
             Check "close button turns back over the bar ($off)" ($off -eq "FFFFFF")
-            Move $x $y; Move ([Math]::Max(0, $a[0] - 30)) ($a[3] + 10); $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
+            Point $x $y; Point ([Math]::Max(0, $a[0] - 30)) ($a[3] + 10); $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
             Check "close button turns back outside ($off)" ($off -eq "FFFFFF")
-            Move ($a[2] - 70 * $k) $y; Click; Start-Sleep 1
+            Point ($a[2] - 70 * $k) $y; Click; Start-Sleep 1
             Check "minimizes" ([Win.Bar]::IsIconic($h))
             [Win.Bar]::ShowWindow($h, 9) | Out-Null; Start-Sleep 1
             $b = Rect; Check "comes back the same ($b)" ("$a" -eq "$b")
-            Move ($a[0] + 300 * $k) $y; Click; Click; Start-Sleep 1
+            Point ($a[0] + 300 * $k) $y; Click; Click; Start-Sleep 1
             Check "ignores a double click" ((-not [Win.Bar]::IsZoomed($h)) -and ("$(Rect)" -eq "$a"))
-            Move ($a[0] + 300 * $k) $y
+            Point ($a[0] + 300 * $k) $y
             [Win.Bar]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
             foreach ($i in 1..5) { [Win.Bar]::SetCursorPos($a[0] + 300 * $k - 4 * $i, $y + 4 * $i) | Out-Null; [Win.Bar]::mouse_event(1, 0, 1, 0, 0); Start-Sleep -Milliseconds 100 }
             [Win.Bar]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1
             $c = Rect; Check "can be dragged ($c)" (($c[0] -lt $a[0]) -and ($c[1] -gt $a[1]))
-            Move ($c[2] - 20 * $k) ($c[1] + 15 * $k); Click
+            Point ($c[2] - 20 * $k) ($c[1] + 15 * $k); Click
             Check "closes" ($p.WaitForExit(8000))
             if (-not $p.HasExited) { Stop-Process $p }
           }
