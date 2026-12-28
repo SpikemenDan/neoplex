@@ -606,6 +606,11 @@ hash = "b6e2851226a62eecf0f669387fb7b76ea049b9fc8e9c9eac2044d7f3370366f4"
 metafile = true
 
 [[files]]
+file = "mods/new-visual-keybing-0-9-4.pw.toml"
+hash = "ffafb5eebe564867d820a772996a4c61db5e9dde5052a6ebcfa5c4d8abf3f403"
+metafile = true
+
+[[files]]
 file = "mods/nochatreports-neoforge-1-21-1-v2-9-1.pw.toml"
 hash = "951bc9211f485828262bdbd6bde54dd601ff37e780e9cf787cbf67315d64f2c1"
 metafile = true
@@ -921,5 +926,5 @@ hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
 
 [[files]]
 file = "options.txt"
-hash = "dbd92a925700628aa7b68bba6fe23bcda2e9f5ad1bd7d35f0eac5f45bbe1607c"
+hash = "a571a4ab967334b13f9b9e03e198cda5fc025535c70c27bc0bd72af64a00fcad"
 preserve = true

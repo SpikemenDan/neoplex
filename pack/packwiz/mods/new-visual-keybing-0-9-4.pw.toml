@@ -1,0 +1,12 @@
+name = "New Visual Keybing"
+filename = "New Visual Keybing-neoforge-1.21.1-0.9.4.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/jUO7wMKn/versions/JxOiB9WV/New%20Visual%20Keybing-neoforge-1.21.1-0.9.4.jar"
+hash-format = "sha1"
+hash = "cdb2887cd2c8d970fb03de76842e43b13b5071ce"
+
+[update.modrinth]
+mod-id = "jUO7wMKn"
+version = "JxOiB9WV"
