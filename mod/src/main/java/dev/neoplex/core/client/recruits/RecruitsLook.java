@@ -93,6 +93,9 @@ public final class RecruitsLook {
 
     /** Buttons drawn in coral this frame, as x, y, right, bottom. Their text stays white. */
     private static final List<int[]> coral = new ArrayList<>();
+    /** A coral area we drew ourselves (a sheet's header), so the mod's text on it stays white. */
+    static void coralArea(int x0, int y0, int x1, int y1) { coral.add(new int[]{x0, y0, x1, y1}); }
+
     /** True while an item's count is drawn, which stays white too. */
     public static boolean count;
     /** True while a drop-down list draws itself. Its open part can hang over the edge of the panel. */

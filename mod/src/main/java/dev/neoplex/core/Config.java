@@ -107,6 +107,9 @@ public final class Config {
     public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
     public static final ModConfigSpec.BooleanValue QUEST_MONEY;
     public static final ModConfigSpec.LongValue QUEST_MAX_REWARD;
+    public static final ModConfigSpec.BooleanValue SHIP_BOUNTY_PLEX;
+    public static final ModConfigSpec.IntValue SHIP_BOUNTY_NOTICE_PRICE, SHIP_BOUNTIES_PER_DAY;
+    public static final ModConfigSpec.DoubleValue SHIP_BOUNTY_PER_POINT;
 
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
@@ -441,6 +444,13 @@ public final class Config {
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
+        b.pop();
+
+        b.push("shipBounties");
+        SHIP_BOUNTY_PLEX = b.comment("AMBUSH's ship bounties cost coins and pay new Mainland money instead of emeralds").define("shipBountyPlex", true);
+        SHIP_BOUNTY_NOTICE_PRICE = b.comment("What a cartographer charges for a ship bounty notice. Trades a villager already offers keep their old price.").defineInRange("shipBountyNoticePrice", 16, 1, 100000);
+        SHIP_BOUNTY_PER_POINT = b.comment("Reward for each point of AMBUSH's difficulty rating (14 for the easiest ship, 64 for the hardest)").defineInRange("shipBountyPlexPerPoint", 4.0, 0.0, 1000.0);
+        SHIP_BOUNTIES_PER_DAY = b.comment("Ship bounties each player can start a day (0: no limit)").defineInRange("shipBountiesPerDay", 3, 0, 1000);
         b.pop();
         b.push("trading");
         TRADE_MAX_DISTANCE = b.comment("Players must be within this many blocks, in the same dimension, to trade. 0 = anywhere.")
