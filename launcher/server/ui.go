@@ -16,7 +16,6 @@ import (
 	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
-	"gioui.org/text"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
@@ -215,7 +214,6 @@ type screen struct {
 	label       string
 	quiet       bool // the main button is gray
 	bar         bool // show progress
-	beside      bool // body goes next to title
 	second      *widget.Clickable
 	copy        string // a command for the host to run
 	secondLabel string
@@ -288,7 +286,6 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	case v.note != "":
 		s.title = v.note
 	case v.latest != "" && v.latest != v.installed:
-		s.title, s.body, s.beside = "Version "+v.latest+" is out", "You have "+v.installed+".", true
 		s.click, s.label = &u.renew, "Update"
 	}
 	if v.on() || v.phase == working {
@@ -301,7 +298,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 	gtx.Constraints.Min = image.Point{}
 	var kids []layout.FlexChild
-	kids = append(kids, u.Headline(s.tone, s.title, s.body, s.beside)...)
+	kids = append(kids, u.Headline(s.tone, s.title, s.body)...)
 	switch {
 	case s.bar:
 		kids = append(kids, look.Gap(14), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
@@ -418,17 +415,7 @@ func (u *ui) footer(gtx layout.Context, v view, s screen) layout.Dimensions {
 		add(&u.update, "New app "+v.newer, look.CoralText)
 	}
 	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-		show := v.installed
-		if show == "" {
-			show = v.latest
-		}
-		if show == "" {
-			return layout.Dimensions{Size: gtx.Constraints.Min}
-		}
-		l := material.Label(u.Theme, 10, "Version "+show)
-		l.Color, l.Alignment = look.Muted, text.End
-		gtx.Constraints.Min.X = gtx.Constraints.Max.X
-		return l.Layout(gtx)
+		return u.Version(gtx, v.installed, v.latest)
 	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }

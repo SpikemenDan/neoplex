@@ -9,9 +9,7 @@ import (
 
 	"gioui.org/layout"
 	"gioui.org/op"
-	"gioui.org/text"
 	"gioui.org/widget"
-	"gioui.org/widget/material"
 
 	"neoplex.dev/launcher/core"
 	"neoplex.dev/launcher/look"
@@ -192,8 +190,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		case v.installed == "":
 			s.label, s.click = "Install", &u.renew
 		case v.latest != "" && v.latest != v.installed:
-			s.title, s.label = "Version "+v.latest+" is out", "Update"
-			s.body = "You have " + v.installed + "."
+			s.label = "Update"
 			s.click = &u.renew
 		}
 		if v.note != "" {
@@ -255,7 +252,7 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 		}
 		return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 	}
-	kids = append(kids, u.Headline(s.tone, s.title, s.body, false)...)
+	kids = append(kids, u.Headline(s.tone, s.title, s.body)...)
 	switch {
 	case v.phase == working:
 		kids = append(kids, look.Gap(14), layout.Rigid(func(gtx layout.Context) layout.Dimensions { return u.Bar(gtx, v.progress.Done, v.progress.Total) }))
@@ -319,17 +316,7 @@ func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 		add(&u.update, "New launcher "+v.newer, look.CoralText)
 	}
 	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-		show := v.installed
-		if show == "" {
-			show = v.latest
-		}
-		if show == "" {
-			return layout.Dimensions{Size: gtx.Constraints.Min}
-		}
-		l := material.Label(u.Theme, 10, "Version "+show)
-		l.Color, l.Alignment = look.Muted, text.End
-		gtx.Constraints.Min.X = gtx.Constraints.Max.X
-		return l.Layout(gtx)
+		return u.Version(gtx, v.installed, v.latest)
 	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }
