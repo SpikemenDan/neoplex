@@ -67,6 +67,7 @@ func (f *Fixed) Layout(gtx layout.Context, l *Look, content func(layout.Context)
 		lit := f.bar.small.Hovered() || f.bar.shut.Hovered()
 		f.bar.out = lit && f.screen.mouseAway()
 		f.bar.layout(top, l)
+		trace("frame lit=%v out=%v away=%v do=%v", lit, f.bar.out, f.bar.away, f.bar.do)
 		if lit && !f.bar.out { // look again soon
 			gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(200 * time.Millisecond)})
 		}

@@ -1,8 +1,11 @@
 package look
 
 import (
+	"fmt"
+	"os"
 	"sync/atomic"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"gioui.org/app"
@@ -79,6 +82,9 @@ func (s *screen) message(hwnd, msg, wParam, lParam uintptr) uintptr {
 		ncPointerUpdate, pointerUpdate, pointerLeave = 0x241, 0x245, 0x24A
 		client, caption                              = 1, 2
 	)
+	if msg != ncHitTest {
+		trace("msg %#x w=%#x", msg, wParam)
+	}
 	switch msg {
 	case ncHitTest:
 		p := struct{ x, y int32 }{int32(int16(lParam)), int32(int16(lParam >> 16))}
@@ -138,5 +144,13 @@ func (s *screen) bringIn() {
 	y := max(work.top, min(window.top, work.bottom-(window.bottom-window.top)))
 	if ok && (x != window.left || y != window.top) {
 		setWindowPos.Call(s.hwnd, 0, uintptr(x), uintptr(y), 0, 0, noSize|noZOrder|noActivate)
+	}
+}
+
+var traceFile, _ = os.OpenFile(os.Getenv("NEOPLEX_TRACE"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+
+func trace(f string, a ...any) {
+	if traceFile != nil {
+		fmt.Fprintf(traceFile, time.Now().Format("05.000 ")+f+"\n", a...)
 	}
 }

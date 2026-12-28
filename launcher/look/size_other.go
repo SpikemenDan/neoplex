@@ -20,3 +20,5 @@ func (screen) room() (int, int, bool) { return 0, 0, false }
 func (screen) bringIn()               {}
 func (screen) caption(int, int)       {}
 func (screen) mouseAway() bool        { return false }
+
+func trace(string, ...any) {}
