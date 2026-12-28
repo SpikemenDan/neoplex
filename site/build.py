@@ -111,6 +111,6 @@ for name, (meta, body) in pages.items():
         page = page.replace("<head>", '<head>\n<base href="/neoplex/">')
     assert "{{" not in page, f"unfilled placeholder in {name}"
     (dist / f"{name}.html").write_text(page)
-for f in ("style.css", "site.js", "icon.svg"): shutil.copy(HERE / f, dist / f)
+for f in ("style.css", "site.js", "icon.svg", "touch-icon.png"): shutil.copy(HERE / f, dist / f)
 for d in ("fonts", "img"): shutil.copytree(HERE / d, dist / d)
 print(f"Built {len(pages)} pages for pack {pack['version']} with {count} mods")

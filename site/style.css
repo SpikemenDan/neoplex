@@ -22,7 +22,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:7px}li::marker{color:var(-
 /* Tabs are Bungee words with a coral line under the current one. The bar lies on the page's picture, and turns white once you scroll. */
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:68px;padding:0 max(4vw,16px,(100vw - 1240px)/2);background:#fff;box-shadow:0 1px 0 var(--line);transition:background .2s,color .2s}
 .over{position:fixed;left:0;right:0}.over:not(.solid){background:linear-gradient(#0f2233b3,#0f223300);box-shadow:none;color:#fff;text-shadow:0 1px 10px #0f2233}
-.home{justify-content:center}.home .logo{display:none}.home:not(.solid){background:none}
+.home{justify-content:center}.home .logo{position:absolute;left:max(4vw,16px,(100vw - 1240px)/2)}.home .logo span{display:none}.home:not(.solid){background:none}
 .logo{display:flex;align-items:center;gap:11px;font-size:23px;color:inherit;text-decoration:none;min-height:44px}
 header nav,.sub{display:flex;gap:clamp(24px,3.2vw,44px)}
 header nav a,.sub a,.switch button{position:relative;display:grid;place-items:center;min-height:44px;border:0;padding:0;background:none;color:inherit;font:400 18px/1 Bungee,"Exo 2",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
@@ -123,7 +123,7 @@ footer{background:var(--hot);padding:36px max(4vw,16px,(100vw - 1240px)/2)}foote
 @media(max-width:1000px){.mods ul{columns:2}}
 @media(max-width:640px){
   body{font-size:13px}h2{font-size:25px}
-  header{min-height:56px;gap:10px;padding:0 14px}.logo span{display:none}.logo img{width:26px;height:26px}
+  header{min-height:56px;gap:10px;padding:0 14px}.logo span{display:none}.logo img{width:30px;height:30px}.home .logo{position:static}
   header nav{flex:1;justify-content:space-between;gap:8px}header nav a{font-size:clamp(11px,3.4vw,14px)}
   .hero{height:calc(100svh - 24px);min-height:480px;max-height:780px}.hero div{padding-top:80px}.hero h1{font-size:min(15.6vw,104px)}.hero p{margin-top:12px}
   .banner img{height:250px}
