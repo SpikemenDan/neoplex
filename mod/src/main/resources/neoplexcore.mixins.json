@@ -10,7 +10,11 @@
     "AeroCannonMixin",
     "OpacBreakMixin",
     "CreateHarvestTaxMixin",
-    "CheeseSliceMixin"
+    "CheeseSliceMixin",
+    "CannonShotMixin",
+    "CannonBlastMixin",
+    "AmbushCampMixin",
+    "AmbushBountyMixin"
   ],
   "injectors": {
     "defaultRequire": 1
