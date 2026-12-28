@@ -22,6 +22,8 @@ var keyFixes = []keyFix{
 	{name: "key_iris.keybind.reload", from: "key.keyboard.r", to: "key.keyboard.unknown"},
 	// The world map uses M too.
 	{name: "key_key.createmarketplace.open_market", from: "key.keyboard.m", to: "key.keyboard.semicolon", mod: "marketplace"},
+	// New Visual Keybing uses K too, and this one turns the shaders on and off.
+	{name: "key_iris.keybind.toggleShaders", from: "key.keyboard.k", to: "key.keyboard.grave.accent"},
 }
 
 // keyFix changes one shortcut. mod is part of the file name of a mod it has

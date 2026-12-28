@@ -1,6 +1,7 @@
 package look
 
 import (
+	"sync/atomic"
 	"syscall"
 	"unsafe"
 
@@ -9,6 +10,9 @@ import (
 )
 
 const smallest = 1
+
+// titleHeight is that of a normal title bar.
+const titleHeight = 32
 
 // room is 1 because the screen is only known once the window is open.
 func room() float32 { return 1 }
@@ -20,17 +24,70 @@ var (
 	getWindowRect     = user32.NewProc("GetWindowRect")
 	getClientRect     = user32.NewProc("GetClientRect")
 	setWindowPos      = user32.NewProc("SetWindowPos")
+	screenToClient    = user32.NewProc("ScreenToClient")
+	setWindowLongPtr  = user32.NewProc("SetWindowLongPtrW")
+	callWindowProc    = user32.NewProc("CallWindowProcW")
 )
 
 type rect struct{ left, top, right, bottom int32 }
 
 // screen is the one that the window is on.
-type screen struct{ hwnd uintptr }
+type screen struct {
+	hwnd uintptr
+	next uintptr // the window's own message handler
+	// In pixels: the height of the title bar, and the width of its buttons.
+	// Windows asks for them on its own thread.
+	height, buttons atomic.Int32
+	hovering        bool // the mouse is over something that we draw
+}
 
 func (s *screen) watch(e event.Event) {
-	if v, ok := e.(app.Win32ViewEvent); ok {
-		s.hwnd = v.HWND
+	v, ok := e.(app.Win32ViewEvent)
+	if !ok || v.HWND == s.hwnd {
+		return
 	}
+	if s.hwnd = v.HWND; s.hwnd != 0 {
+		const handler = ^uintptr(3) // GWLP_WNDPROC, -4
+		callback := syscall.NewCallback(s.message)
+		s.next, _, _ = setWindowLongPtr.Call(s.hwnd, handler, callback)
+	}
+}
+
+// caption sets where the window can be dragged: a strip of this height, up to
+// the buttons on its right.
+func (s *screen) caption(height, buttons int) {
+	s.height.Store(int32(height))
+	s.buttons.Store(int32(buttons))
+}
+
+// message sees the window's messages before Gio does. Gio would show resize
+// arrows along the edges, and never notices that the mouse has left.
+func (s *screen) message(hwnd, msg, wParam, lParam uintptr) uintptr {
+	const (
+		ncHitTest, ncMouseMove, cancelMode           = 0x84, 0xA0, 0x1F
+		ncPointerUpdate, pointerUpdate, pointerLeave = 0x241, 0x245, 0x24A
+		client, caption                              = 1, 2
+	)
+	switch msg {
+	case ncHitTest:
+		p := struct{ x, y int32 }{int32(int16(lParam)), int32(int16(lParam >> 16))}
+		var in rect
+		a, _, _ := screenToClient.Call(hwnd, uintptr(unsafe.Pointer(&p)))
+		b, _, _ := getClientRect.Call(hwnd, uintptr(unsafe.Pointer(&in)))
+		if a != 0 && b != 0 && p.y < s.height.Load() && p.x < in.right-s.buttons.Load() {
+			return caption
+		}
+		return client
+	case pointerUpdate:
+		s.hovering = true
+	case ncMouseMove, ncPointerUpdate, pointerLeave:
+		if s.hovering {
+			s.hovering = false
+			callWindowProc.Call(s.next, hwnd, cancelMode, 0, 0)
+		}
+	}
+	r, _, _ := callWindowProc.Call(s.next, hwnd, msg, wParam, lParam)
+	return r
 }
 
 // work is the screen without the taskbar, and the window with its frame.

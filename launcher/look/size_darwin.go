@@ -13,6 +13,9 @@ import "gioui.org/io/event"
 
 const smallest = 1
 
+// titleHeight is 0 because the Mac draws the title bar.
+const titleHeight = 0
+
 // room leaves space for the menu bar, the title bar and the Dock.
 func room() float32 {
 	return fit(int(C.screenWidth()), int(C.screenHeight())-130, 1)
@@ -24,3 +27,4 @@ type screen struct{}
 func (screen) watch(event.Event)      {}
 func (screen) room() (int, int, bool) { return 0, 0, false }
 func (screen) bringIn()               {}
+func (screen) caption(int, int)       {}

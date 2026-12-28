@@ -1,32 +1,35 @@
 package look
 
 import (
+	"image"
 	"math"
 
 	"gioui.org/app"
 	"gioui.org/io/event"
 	"gioui.org/layout"
 	"gioui.org/op"
+	"gioui.org/op/clip"
 	"gioui.org/unit"
 )
 
 // The window's size. It can't be changed, because everything is placed for it.
-const width, height = 900, 580
+const width, height = 900, 580 + titleHeight
 
 // Fixed keeps a window at that size, or smaller with everything in it smaller
 // too if the screen has no room for it.
 type Fixed struct {
 	win    *app.Window
+	bar    titleBar
 	screen screen
 	perDp  float32 // of the last frame
 	sized  float32 // perDp when the size was last set
 }
 
 // NewFixed sets up a window that hasn't opened yet.
-func NewFixed(win *app.Window, title string) *Fixed {
-	win.Option(app.Title(title))
+func NewFixed(win *app.Window, title string, icon []byte) *Fixed {
+	win.Option(app.Title(title), app.Decorated(titleHeight == 0))
 	win.Option(sized(room())...)
-	return &Fixed{win: win}
+	return &Fixed{win: win, bar: newTitleBar(title, icon)}
 }
 
 // sized makes the window k times its normal size.
@@ -38,6 +41,9 @@ func sized(k float32) []app.Option {
 // Watch has to see every event of the window.
 func (f *Fixed) Watch(e event.Event) {
 	f.screen.watch(e)
+	if c, ok := e.(app.ConfigEvent); ok {
+		f.bar.away = !c.Config.Focused
+	}
 	f.settle()
 }
 
@@ -50,8 +56,27 @@ func (f *Fixed) Context(ops *op.Ops, e app.FrameEvent) layout.Context {
 	return gtx
 }
 
+// Layout draws content, below the title bar if the app draws that too.
+func (f *Fixed) Layout(gtx layout.Context, l *Look, content func(layout.Context) layout.Dimensions) {
+	h := gtx.Dp(titleHeight)
+	if h > 0 {
+		f.screen.caption(h, 2*gtx.Dp(titleButton))
+		top := gtx
+		top.Constraints = layout.Exact(image.Pt(gtx.Constraints.Max.X, h))
+		f.bar.layout(top, l)
+	}
+	defer op.Offset(image.Pt(0, h)).Push(gtx.Ops).Pop()
+	gtx.Constraints = layout.Exact(gtx.Constraints.Max.Sub(image.Pt(0, h)))
+	defer clip.Rect{Max: gtx.Constraints.Max}.Push(gtx.Ops).Pop() // its background fills all it can
+	content(gtx)
+}
+
 // Drawn has to follow every frame.
 func (f *Fixed) Drawn(e app.FrameEvent) {
+	if do := f.bar.do; do != 0 {
+		f.bar.do = 0
+		f.win.Perform(do)
+	}
 	f.perDp = e.Metric.PxPerDp
 	f.settle()
 }

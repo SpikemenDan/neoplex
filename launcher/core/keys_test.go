@@ -79,6 +79,7 @@ func TestLaterKeyFixes(t *testing.T) {
 	a.Settings.GameDir, a.Settings.KeysFixed = t.TempDir(), true
 	p := filepath.Join(a.GameDir(), "options.txt")
 	const zoom, iris, market = "version:3955\nkey_key.wi_zoom.zoom:key.keyboard.v\n", "key_iris.keybind.reload:key.keyboard.", "key_key.createmarketplace.open_market:key.keyboard."
+	const shaders, moved = "key_iris.keybind.toggleShaders:key.keyboard.k\n", "key_iris.keybind.toggleShaders:key.keyboard.grave.accent\n"
 	try := func(in, want string, done int) {
 		t.Helper()
 		os.WriteFile(p, []byte(in), 0o644)
@@ -93,8 +94,12 @@ func TestLaterKeyFixes(t *testing.T) {
 
 	os.MkdirAll(filepath.Join(a.GameDir(), "mods"), 0o755)
 	os.WriteFile(filepath.Join(a.GameDir(), "mods", "create_marketplace-0.5.2.jar"), nil, 0o644)
-	try(zoom+iris+"r\n", zoom+iris+"r\n"+market+"semicolon\n", 4)
-	try(zoom+market+"m\n", zoom+market+"semicolon\n", 4)
-	try(zoom+market+"p\n", zoom+market+"p\n", 5)
-	try(zoom+market+"m\n", zoom+market+"m\n", 5)
+	try(zoom+iris+"r\n"+shaders, zoom+iris+"r\n"+moved+market+"semicolon\n", 4)
+	try(zoom+market+"m\n"+shaders, zoom+market+"semicolon\n"+moved, 4)
+	try(zoom+market+"p\n"+moved, zoom+market+"p\n"+moved, 6)
+	try(zoom+market+"m\n"+shaders, zoom+market+"m\n"+shaders, 6)
+
+	a.Settings.KeysDone = 5 // everyone who had launcher 1.3.4 or 1.3.5
+	try(zoom+market+"m\n"+shaders, zoom+market+"m\n"+moved, 5)
+	try(zoom+market+"m\nkey_iris.keybind.toggleShaders:key.keyboard.o\n", zoom+market+"m\nkey_iris.keybind.toggleShaders:key.keyboard.o\n", 6)
 }

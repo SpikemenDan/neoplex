@@ -92,7 +92,7 @@ func main() {
 			c.Log("start with the PC: %v", err)
 		}
 	}
-	fixed := look.NewFixed(h.win, "Neoplex Server")
+	fixed := look.NewFixed(h.win, "Neoplex Server", look.HostIcon)
 	go h.opened()
 	go h.watchSetup()
 	go func() {
@@ -129,7 +129,7 @@ func (h *host) run(fixed *look.Fixed) error {
 			}
 		case app.FrameEvent:
 			gtx := fixed.Context(&ops, e)
-			ui.layout(gtx)
+			fixed.Layout(gtx, ui.Look, ui.layout)
 			e.Frame(gtx.Ops)
 			fixed.Drawn(e)
 		}
