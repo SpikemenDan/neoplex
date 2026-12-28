@@ -3,6 +3,7 @@ package look
 import (
 	"image"
 	"math"
+	"time"
 
 	"gioui.org/app"
 	"gioui.org/io/event"
@@ -63,7 +64,12 @@ func (f *Fixed) Layout(gtx layout.Context, l *Look, content func(layout.Context)
 		f.screen.caption(h, 2*gtx.Dp(titleButton))
 		top := gtx
 		top.Constraints = layout.Exact(image.Pt(gtx.Constraints.Max.X, h))
+		lit := f.bar.small.Hovered() || f.bar.shut.Hovered()
+		f.bar.out = lit && f.screen.mouseAway()
 		f.bar.layout(top, l)
+		if lit && !f.bar.out { // look again soon
+			gtx.Execute(op.InvalidateCmd{At: gtx.Now.Add(200 * time.Millisecond)})
+		}
 	}
 	defer op.Offset(image.Pt(0, h)).Push(gtx.Ops).Pop()
 	gtx.Constraints = layout.Exact(gtx.Constraints.Max.Sub(image.Pt(0, h)))

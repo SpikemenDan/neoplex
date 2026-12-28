@@ -48,10 +48,16 @@ jobs:
           function Rect { $r = New-Object int[] 4; [Win.Bar]::GetWindowRect($h, $r) | Out-Null; $r }
           function Point($x, $y) { [Win.Bar]::SetCursorPos($x, $y) | Out-Null; [Win.Bar]::mouse_event(1, 1, 0, 0, 0); Start-Sleep -Milliseconds 400 }
           function Click { [Win.Bar]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 100; [Win.Bar]::mouse_event(4, 0, 0, 0, 0); Start-Sleep -Milliseconds 100 }
-          function Pixel($x, $y) {
+          # Waits up to 3 seconds for a color, and returns the last one seen.
+          function Pixel($x, $y, $want) {
             $i = New-Object System.Drawing.Bitmap 1, 1
-            [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($x, $y, 0, 0, $i.Size)
-            '{0:X6}' -f ($i.GetPixel(0, 0).ToArgb() -band 0xFFFFFF)
+            foreach ($n in 1..15) {
+              [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($x, $y, 0, 0, $i.Size)
+              $c = '{0:X6}' -f ($i.GetPixel(0, 0).ToArgb() -band 0xFFFFFF)
+              if ($c -eq $want) { break }
+              Start-Sleep -Milliseconds 200
+            }
+            $c
           }
           $bad = @()
           function Check($what, $ok) { "$(if ($ok) { 'ok  ' } else { 'BAD ' }) $app $what"; if (-not $ok) { $script:bad += "$app $what" } }
@@ -67,11 +73,12 @@ jobs:
             Check "can be minimized from the taskbar" ([bool]([Win.Bar]::GetWindowLong($h, -16) -band 0x20000))
             $x = $a[2] - 20 * $k; $y = $a[1] + 15 * $k
             # A spot on the close button beside its sign.
-            Point $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
+            Point $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "C42B1C"
             Check "close button turns red ($on)" ($on -eq "C42B1C")
-            Point ($a[0] + 200 * $k) $y; $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
+            Point ($a[0] + 200 * $k) $y; $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "FFFFFF"
             Check "close button turns back over the bar ($off)" ($off -eq "FFFFFF")
-            Point $x $y; Point ([Math]::Max(0, $a[0] - 30)) ($a[3] + 10); $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k)
+            Point $x $y; $on = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "C42B1C"; Check "close button turns red again ($on)" ($on -eq "C42B1C")
+            Point ([Math]::Max(0, $a[0] - 30)) ($a[3] + 10); $off = Pixel ($a[2] - 6 * $k) ($a[1] + 6 * $k) "FFFFFF"
             Check "close button turns back outside ($off)" ($off -eq "FFFFFF")
             Point ($a[2] - 70 * $k) $y; Click; Start-Sleep 1
             Check "minimizes" ([Win.Bar]::IsIconic($h))

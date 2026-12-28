@@ -35,6 +35,7 @@ type titleBar struct {
 	title       string
 	icon        paint.ImageOp
 	away        bool // another window is in front
+	out         bool // the mouse has left the window
 	small, shut gesture.Click
 	do          system.Action // what was clicked in this frame
 }
@@ -106,7 +107,7 @@ func (t *titleBar) button(gtx layout.Context, c *gesture.Click, label string, x 
 	if t.away {
 		sign = Muted
 	}
-	if c.Hovered() {
+	if c.Hovered() && !t.out {
 		paint.Fill(gtx.Ops, bg)
 		sign = over
 	}

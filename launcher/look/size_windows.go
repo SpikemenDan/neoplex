@@ -24,6 +24,7 @@ var (
 	getWindowRect     = user32.NewProc("GetWindowRect")
 	getClientRect     = user32.NewProc("GetClientRect")
 	setWindowPos      = user32.NewProc("SetWindowPos")
+	getCursorPos      = user32.NewProc("GetCursorPos")
 	screenToClient    = user32.NewProc("ScreenToClient")
 	setWindowLongPtr  = user32.NewProc("SetWindowLongPtrW")
 	callWindowProc    = user32.NewProc("CallWindowProcW")
@@ -60,8 +61,18 @@ func (s *screen) caption(height, buttons int) {
 	s.buttons.Store(int32(buttons))
 }
 
+// mouseAway is whether the mouse is outside the window. Windows doesn't always
+// say so when it leaves.
+func (s *screen) mouseAway() bool {
+	var p struct{ x, y int32 }
+	var w rect
+	a, _, _ := getCursorPos.Call(uintptr(unsafe.Pointer(&p)))
+	b, _, _ := getWindowRect.Call(s.hwnd, uintptr(unsafe.Pointer(&w)))
+	return a != 0 && b != 0 && (p.x < w.left || p.x >= w.right || p.y < w.top || p.y >= w.bottom)
+}
+
 // message sees the window's messages before Gio does. Gio would show resize
-// arrows along the edges, and never notices that the mouse has left.
+// arrows along the edges, and keep buttons lit when the mouse has left.
 func (s *screen) message(hwnd, msg, wParam, lParam uintptr) uintptr {
 	const (
 		ncHitTest, ncMouseMove, cancelMode           = 0x84, 0xA0, 0x1F
