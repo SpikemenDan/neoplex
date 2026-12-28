@@ -1,0 +1,116 @@
+#Server-authoritative hard limits applied during reload, command execution, and scheduling.
+[safety]
+	# Default: 256
+	# Range: 1 ~ 4096
+	maxEntitiesPerEncounter = 256
+	# Default: 512
+	# Range: 1 ~ 16384
+	maxProjectilesPerEncounter = 512
+	# Default: 512
+	# Range: 1 ~ 16384
+	maxScheduledActionsPerEncounter = 512
+	# Default: 2048
+	# Range: 1 ~ 65536
+	maxScheduledActionsPerOwner = 2048
+	# Default: 8192
+	# Range: 1 ~ 262144
+	maxScheduledActionsGlobal = 8192
+	# Default: 4
+	# Range: 0 ~ 8
+	maxNestedFleetDepth = 4
+	# Default: 24
+	# Range: 1 ~ 128
+	maxPlacementAttemptsPerEntity = 24
+	#Soft cap for active AMBUSH ship records owned by one player before the natural scheduler pauses new opportunities.
+	# Default: 64
+	# Range: 1 ~ 128
+	maxNaturalActiveShipsPerPlayer = 2
+	#Soft global cap for active AMBUSH ship records before the natural scheduler pauses new opportunities.
+	# Default: 64
+	# Range: 1 ~ 192
+	maxNaturalActiveShipsGlobal = 8
+
+#Invasion-only ceilings. Increase late-wave quality instead of adding more hulls.
+[invasion]
+	# Default: 50
+	# Range: 1 ~ 96
+	invasionMaxSimultaneousShips = 8
+	# Default: 200
+	# Range: 1 ~ 4096
+	invasionMaxLiveEntities = 200
+	# Default: 384
+	# Range: 1 ~ 16384
+	invasionMaxScheduledActions = 384
+	# Default: 1
+	# Range: 1 ~ 8
+	invasionMaxConcurrentSessions = 1
+	# Default: 8
+	# Range: 1 ~ 64
+	invasionMaxDefinitionsPerWave = 8
+
+[compatibility]
+	#Allow TaCZ Armed Pillagers to equip newly spawned ship crew.
+	#Uses the add-on's spawn chance and gun list. Off keeps the encounter's weapon.
+	armedPillagerCrew = true
+
+[reputation]
+	#Allow reputation to drift toward each faction's configured target while a player is online.
+	#Turning this off pauses decay timers. Players can still gain or lose reputation through their actions.
+	decayEnabled = true
+
+#Server-side overrides for AMBUSH-managed vessels from every datapack namespace.
+[shipDatapackOverrides]
+	#On applies these settings to ships
+	#from all AMBUSH datapacks.
+	#Off uses each pack's own rules.
+	enabled = false
+	#-1 = use the datapack rule
+	#0 = disable hull-loss despawning
+	#1 to 100 = despawn at this percent of
+	#hull destroyed.
+	# Default: -1
+	# Range: -1 ~ 100
+	destroyedHullPercent = -1
+	#Datapack = use the pack's rule.
+	#Never = keep ships during normal
+	#play.
+	#Always = apply the lifetime limit.
+	#Allowed Values: DATAPACK, NEVER, ALWAYS
+	despawnMode = "DATAPACK"
+	#Used only with the Always rule.
+	#Starts when the ship is operational.
+	#20 ticks = 1 second
+	#72,000 ticks = 1 hour (default)
+	# Default: 72000
+	# Range: 1 ~ 1728000
+	alwaysDespawnAfterTicks = 72000
+	#Allow capture after crew defeat, even
+	#without a pack capture rule.
+	#The hull damage limit still applies.
+	allShipsCapturable = false
+	#Allow capture at any hull damage
+	#after crew defeat.
+	#Also allows capture if the pack has
+	#no capture rule.
+	captureRegardlessOfDamage = false
+	#Try to spawn behind the player, even
+	#in plain sight.
+	#Fleets keep their spacing. The site
+	#must still suit the ship.
+	spawnBehindPlayer = false
+	#Distance behind the player in blocks.
+	#Used with Spawn behind player on.
+	# Default: 350
+	# Range: 80 ~ 1024
+	spawnDistanceBlocks = 350
+	#Maximum horizontal spawn distance
+	#from the player. 1 chunk = 16 blocks.
+	#0 = use the datapack distance.
+	#Closer sites are still allowed.
+	# Default: 0
+	# Range: 0 ~ 1024
+	maxSpawnDistanceChunks = 0
+	#Keep broken pieces while the ship is
+	#active. Ending the encounter still
+	#removes its owned pieces.
+	disableFragmentCleanup = false
