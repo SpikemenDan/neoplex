@@ -480,6 +480,11 @@ hash = "2c922cdc5fafa6bbb685392dab2f3930cd82e170dc028aa0e997b0f218bd277e"
 metafile = true
 
 [[files]]
+file = "mods/keymap-0-11-1.pw.toml"
+hash = "5400bdce38f15c7d573a893ee5b073e3b93a7f8e530403abb34ac1f160e42138"
+metafile = true
+
+[[files]]
 file = "mods/kotlinforforge-5-13-0-all.pw.toml"
 hash = "8181fa2bf0680b161f4639a1c49aa7bffeeecce9fcc86e0eb95afc3230538baf"
 metafile = true
