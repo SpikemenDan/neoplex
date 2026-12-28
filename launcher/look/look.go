@@ -524,19 +524,10 @@ func Short(s string) string {
 	return s
 }
 
-// Headline is what's going on, in one or two sentences. With beside, the
-// smaller one goes next to the other.
-func (l *Look) Headline(tone color.NRGBA, title, body string, beside bool) []layout.FlexChild {
+// Headline is what's going on, in one or two sentences.
+func (l *Look) Headline(tone color.NRGBA, title, body string) []layout.FlexChild {
 	var kids []layout.FlexChild
-	switch {
-	case beside:
-		return append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-			return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
-				layout.Rigid(l.Text(15, tone, title)),
-				layout.Rigid(layout.Spacer{Width: 10}.Layout),
-				layout.Rigid(l.Text(12, Muted, body)))
-		}))
-	case title != "":
+	if title != "" {
 		kids = append(kids, layout.Rigid(l.Text(15, tone, title)))
 	}
 	if body != "" {
