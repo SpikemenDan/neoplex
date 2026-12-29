@@ -1768,9 +1768,9 @@
 	"quest.3EE0EF8C5ACB6A75.quest_subtitle": "Each hook changes how you fish."
 	"quest.3EE0EF8C5ACB6A75.title": "Better Hooks"
 	"quest.3EEC3301715EF227.quest_desc": [
-		"Cooking Pot: Carrot, any mushroom, Raw Pasta, any leafy green, any vegetable, Melon Slice"
+		"Cooking Pot: Carrot, any mushroom, Raw Pasta, any leafy green, any vegetable"
 	]
-	"quest.3EEC3301715EF227.quest_subtitle": "Cooking Pot: Carrot, any mushroom, +4 more"
+	"quest.3EEC3301715EF227.quest_subtitle": "Cooking Pot: Carrot, any mushroom, +3 more"
 	"quest.3EF81D924239639D.quest_subtitle": "A cogwheel you turn by hand."
 	"quest.3EFD609B3D1C669C.quest_subtitle": "Delays a short pulse for as long as you set."
 	"quest.3F071F0F69A8A436.quest_subtitle": "Cast a line and wait for a bite."
@@ -2458,9 +2458,9 @@
 	"quest.5A38D52C95959770.quest_subtitle": "Tills soil and clears snow as it moves."
 	"quest.5A3B8D949E53E33B.quest_subtitle": "Craft: Brick, Veridium"
 	"quest.5A4B88580118F5D6.quest_desc": [
-		"Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Melon Slice, Pumpkin"
+		"Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Pumpkin"
 	]
-	"quest.5A4B88580118F5D6.quest_subtitle": "Cooking Pot: any raw meat, Milk, +5 more"
+	"quest.5A4B88580118F5D6.quest_subtitle": "Cooking Pot: any raw meat, Milk, +4 more"
 	"quest.5A4E4BDA0AF9BB4A.quest_subtitle": "Mix plant oil and ethanol in a basin."
 	"quest.5A4ED1B1F144074B.quest_desc": [
 		"Small enough for any ship."
@@ -3145,9 +3145,9 @@
 	"quest.758E06CD183C3583.quest_subtitle": "Dye wool, or shear a dyed sheep."
 	"quest.7597E94A5E5E41E8.quest_subtitle": "Fills a contraption's tanks when it stops."
 	"quest.759B1AB63843FF29.quest_desc": [
-		"Cooking Pot: Raw Chicken, Carrot, any leafy green, any vegetable, Melon Slice"
+		"Cooking Pot: Raw Chicken, Carrot, any leafy green, any vegetable"
 	]
-	"quest.759B1AB63843FF29.quest_subtitle": "Cooking Pot: Raw Chicken, Carrot, +3 more"
+	"quest.759B1AB63843FF29.quest_subtitle": "Cooking Pot: Raw Chicken, Carrot, +2 more"
 	"quest.75A3BAE4AD643EE8.quest_subtitle": "Turns a plate to an exact angle."
 	"quest.75A41E1579B40597.quest_subtitle": "Craft: Rice, Sugar, Chorus Fruit"
 	"quest.75AA21CDB3E2ACF0.quest_subtitle": "Stove: Sweet Dough, Sugar, Egg"
@@ -3402,9 +3402,9 @@
 	"quest.7949D27AE5AABF05.quest_subtitle": "Cooking Pot: Bread, Onion"
 	"quest.795BD2FC7AA8F558.quest_subtitle": "Sorts boxes by the address on them."
 	"quest.795C815223C6D8ED.quest_desc": [
-		"Cooking Pot: Tomato, Onion, Beetroot, any vegetable, Melon Slice"
+		"Cooking Pot: Tomato, Onion, Beetroot, any vegetable"
 	]
-	"quest.795C815223C6D8ED.quest_subtitle": "Cooking Pot: Tomato, Onion, Beetroot, +2 more"
+	"quest.795C815223C6D8ED.quest_subtitle": "Cooking Pot: Tomato, Onion, Beetroot, +1 more"
 	"quest.79690B783E3D20EC.quest_subtitle": "Turns the radar dish on top of it."
 	"quest.796D938DEF62AAC7.quest_subtitle": "Craft: Brick, Scorchia"
 	"quest.7976DB8A633E20D2.quest_subtitle": "Cooking Pot: Water Bucket, Strawberry"
@@ -3767,10 +3767,7 @@
 	]
 	"quest.7F15C532CABEF3BB.quest_subtitle": "Bakes bread, pies and roasts."
 	"quest.7F15C532CABEF3BB.title": "Baking Oven"
-	"quest.7F173B565AD55F8C.quest_desc": [
-		"Craft: Raw Ghast, any vegetable, Melon Slice, Carrot, Bowl"
-	]
-	"quest.7F173B565AD55F8C.quest_subtitle": "Craft: Raw Ghast, any vegetable, +3 more"
+	"quest.7F173B565AD55F8C.quest_subtitle": "Craft: Raw Ghast, any vegetable, Carrot, Bowl"
 	"quest.7F18D3E5DA974D0D.quest_desc": [
 		"Every player gets their own loot from chests in structures."
 	]
