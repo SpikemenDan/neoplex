@@ -5,13 +5,19 @@ import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.QuestObject;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.task.ItemTask;
+import dev.ftb.mods.ftbquests.quest.task.KillTask;
+import dev.ftb.mods.ftbquests.quest.task.StatTask;
+import dev.ftb.mods.ftbquests.quest.task.Task;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.CompoundTag;
 
 /** Picks which quests the finder lists. Reads the player's own copy of the book, so it needs nothing from the server. */
 final class QuestFinder {
@@ -100,8 +106,9 @@ final class QuestFinder {
         List<Entry> going = new ArrayList<>();
         List<Entry> sets = new ArrayList<>();
         Map<String, List<Entry>> steps = new LinkedHashMap<>();
+        Map<String, Long> nextGoals = nextGoals();
         for (Entry e : entries) {
-            if (team.isCompleted(e.quest)) {
+            if (team.isCompleted(e.quest) || isLater(e.quest, nextGoals)) {
                 continue;
             }
             if (team.areDependenciesComplete(e.quest)) {
@@ -131,6 +138,44 @@ final class QuestFinder {
         add(rows, "Ready to Start", fresh, 16);
         add(rows, "Sets You're Collecting", sets, 4);
         return rows;
+    }
+
+    /** Walk 1,000, walk 5,000 and so on count the same thing. This finds the smallest unfinished goal of each. */
+    private Map<String, Long> nextGoals() {
+        Map<String, Long> goals = new HashMap<>();
+        for (Entry e : entries) {
+            String counted = counted(e.quest);
+            if (counted != null && !team.isCompleted(e.quest)) {
+                goals.merge(counted, goal(e.quest), Math::min);
+            }
+        }
+        return goals;
+    }
+
+    /** Bigger goals wait for the smaller one, and statistics, which fill by themselves, wait until they're a quarter done. */
+    private boolean isLater(Quest quest, Map<String, Long> nextGoals) {
+        String counted = counted(quest);
+        return counted != null && (goal(quest) > nextGoals.get(counted)
+                || counted.startsWith("stat") && team.getRelativeProgress(quest) < 25);
+    }
+
+    private static long goal(Quest quest) {
+        return quest.getTasksAsList().getFirst().getMaxProgress();
+    }
+
+    /** What a quest with a single statistic or kill goal counts, or null for any other quest. */
+    private static String counted(Quest quest) {
+        if (quest.getTasks().size() != 1) {
+            return null;
+        }
+        Task task = quest.getTasksAsList().getFirst();
+        if (!(task instanceof StatTask || task instanceof KillTask)) {
+            return null;
+        }
+        CompoundTag data = new CompoundTag();
+        task.writeData(data, Minecraft.getInstance().level.registryAccess());
+        return task instanceof StatTask ? "stat " + data.getString("stat")
+                : "kill " + data.getString("entity") + data.getString("entityTypeTag");
     }
 
     private void add(List<Row> rows, String heading, List<Entry> from, int most) {
