@@ -5,9 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 
-import java.util.Collections;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * The land name under Xaero's minimap: one small centered line (green for player land, government blue for
@@ -15,9 +13,9 @@ import java.util.WeakHashMap;
  */
 public final class MapClaimLabel {
     static final int GREEN = 0xFF7ED69B, BLUE = 0xFF8CC8FF;
-    static final float SIZE = 0.75f, SMALLEST = 0.5f;
-    /** Lines we made, with the map width they must fit. */
-    private static final Map<Component, Integer> OURS = Collections.synchronizedMap(new WeakHashMap<>());
+    static final float SIZE = 0.75f, SMALLEST = 0.6f;
+    /** Lines we made, with the map width they must fit. By identity: Xaero keeps the same line object while it caches it. */
+    private static final Map<Component, Integer> OURS = new com.google.common.collect.MapMaker().weakKeys().makeMap();
 
     private MapClaimLabel() {}
 
@@ -26,7 +24,10 @@ public final class MapClaimLabel {
         String s = xaeroLine.getString();
         if (s.length() > 2 && (s.charAt(0) == '\u25A1' || s.charAt(0) == '\u2693') && s.charAt(1) == ' ') s = s.substring(2);
         s = s.trim();
-        boolean gov = s.startsWith("Government Land");
+        boolean gov = s.contains("Government Land");
+        // A named piece of land reads "Name - Owner's Claim": show only its own name
+        int named = s.lastIndexOf(" - ");
+        if (named > 0) s = s.substring(0, named).trim();
         MutableComponent line = Component.literal(s).withStyle(st -> st.withColor((gov ? BLUE : GREEN) & 0xFFFFFF));
         OURS.put(line, width);
         return line;
