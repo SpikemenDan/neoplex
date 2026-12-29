@@ -31,4 +31,4 @@ Gunsmithing Aeronautics compat) can be in the pack: we only link to them, we don
 2. Bump `version` in `packwiz/pack.toml`.
 3. Merge to `main`. Players get it the next time they press Play.
 
-Server-only mods, such as LuckPerms, are not in the player pack. They are in `packwiz-server/` and the server zip.
+Server-only mods, such as CoreProtectNeo, are not in the player pack. They are in `packwiz-server/` and the server zip.

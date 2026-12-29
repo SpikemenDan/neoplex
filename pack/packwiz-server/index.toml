@@ -565,11 +565,6 @@ hash = "480bb7db869208337c50f9c0b1ca7d2cd9b5655333cf8dbfa50581607ab74700"
 metafile = true
 
 [[files]]
-file = "mods/luckperms-neoforge-5-4-140.pw.toml"
-hash = "630f2eae75a5a2fb748f68535baa380f6cae954b233ccdbcfaf29b28a69dd1e3"
-metafile = true
-
-[[files]]
 file = "mods/mezz-config-1-21-1-neoforge-0-7-6-standalone.pw.toml"
 hash = "ddf214fc8b5504dd61c5b523bed54f3e78b1becf26224ec48d6b08e168e2397b"
 metafile = true
