@@ -178,10 +178,16 @@ public final class SafeShimmer {
             int y = near + (step % 2 == 1 ? (step + 1) / 2 : -step / 2);
             if (y > near + 8) continue;
             var st = mc.level.getBlockState(pos.set(x, y - 1, z));
-            if (!st.blocksMotion() || st.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) continue;
+            if (!st.blocksMotion() || skip(st.getBlock())) continue;
             if (!mc.level.getBlockState(pos.set(x, y, z)).blocksMotion()) return y;
         }
         return near;
+    }
+
+    /** Not ground for the line: leaves, and posts that stand on an edge (fences, walls, gates), so it stays on the floor. */
+    static boolean skip(net.minecraft.world.level.block.Block b) {
+        return b instanceof net.minecraft.world.level.block.LeavesBlock || b instanceof net.minecraft.world.level.block.FenceBlock
+                || b instanceof net.minecraft.world.level.block.WallBlock || b instanceof net.minecraft.world.level.block.FenceGateBlock;
     }
 
     private SafeShimmer() {}
