@@ -185,6 +185,10 @@ file = "config/sereneseasons/seasons.toml"
 hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
 
 [[files]]
+file = "config/simplebackups-server.toml"
+hash = "bef4d3a00c4592215316b65fea55b65ffba26cbf64672358016cf9841ffbd49e"
+
+[[files]]
 file = "config/solclassic-server.toml"
 hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
@@ -610,8 +614,8 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.26.3.jar"
-hash = "23cf3a9eddf587e62c6dd09b0f9b1ed662e52d8ff474ea78518a032431604884"
+file = "mods/neoplex-core-0.26.4.jar"
+hash = "3f5f945a21fbfff482a97601c8c461ba3a09b8b32a60d9a2980b8a859f421868"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
