@@ -24,6 +24,8 @@ var keyFixes = []keyFix{
 	{name: "key_key.createmarketplace.open_market", from: "key.keyboard.m", to: "key.keyboard.semicolon", mod: "marketplace"},
 	// New Visual Keybing uses K too, and this one turns the shaders on and off.
 	{name: "key_iris.keybind.toggleShaders", from: "key.keyboard.k", to: "key.keyboard.grave.accent"},
+	// Recruits' claim map opens over the world map on M, hiding the land claims.
+	{name: "key_key.recruits.map_screen_key", from: "key.keyboard.m", to: "key.keyboard.unknown", mod: "recruits"},
 }
 
 // keyFix changes one shortcut. mod is part of the file name of a mod it has
