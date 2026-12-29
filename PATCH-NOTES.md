@@ -2,6 +2,18 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.48 (December 29, 2026)
+
+- **Purse:** coins you pick up go into your purse. Open it from the pouch next to the recipe book, or with /purse.
+- **Cash payments:** markets, shops, recruits and /trade pay in cash, and market sales pay into your purse. Bank cards are off.
+- **Settler death cost:** 35% of the cash you carry plus 10% of your items.
+- **Prices tab:** see what things sell for in the Neoplex menu.
+- **More market items:** Create alloys and stones, gun and cannon metals, platinum, neptunium and hoglin hide.
+- **Top right display:** a new look.
+- **Land edges:** the borders also show underground. On the land map, left-click picks a chunk and right-click unpicks it.
+- **Salepoints are off:** they can't be crafted anymore, and their quest is gone.
+- **Andesite depositor:** it only takes a coin held in your hand, so take coins out with /purse out first.
+
 ## 0.1.47 (December 29, 2026)
 
 - **Quest book:** it opens centered and fitted to your window, wide pages fit beside the page list, and the page backgrounds are repainted.

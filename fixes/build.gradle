@@ -37,7 +37,7 @@ repositories {
     }
 }
 
-configurations { sable }
+configurations { sable; createMod }
 
 dependencies {
     // Compile against the exact version the pack runs. Not bundled.
@@ -46,6 +46,11 @@ dependencies {
     // Sable's own classes need Sable Companion, which ships inside its jar.
     compileOnly files(provider {
         zipTree(configurations.sable.singleFile).matching { include 'META-INF/jarjar/sable-companion-*.jar' }.files
+    })
+    // Ponder (LangBuilder) ships inside Create's jar.
+    createMod 'maven.modrinth:create:UjX6dr61'   // 6.0.10+mc1.21.1
+    compileOnly files(provider {
+        zipTree(configurations.createMod.singleFile).matching { include 'META-INF/jarjar/ponder-neoforge-*.jar' }.files
     })
     compileOnly '9298.629:ftb-quests-neoforge:2101.1.37'
     compileOnly '9008.89:ftb-library-neoforge:2101.1.37'
