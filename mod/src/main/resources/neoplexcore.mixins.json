@@ -14,7 +14,8 @@
     "CannonShotMixin",
     "CannonBlastMixin",
     "AmbushCampMixin",
-    "AmbushBountyMixin"
+    "AmbushBountyMixin",
+    "ProtectionMessageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

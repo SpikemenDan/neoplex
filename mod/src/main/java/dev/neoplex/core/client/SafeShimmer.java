@@ -27,11 +27,14 @@ import org.joml.Matrix4f;
 public final class SafeShimmer {
     static final double RANGE = 16.0;
     static final float MAX_ALPHA = 0.4f, HEIGHT = 0.9f;
-    static final int R = 0x8C, G = 0xFF, B = 0xB0;
+    /** Green around players' Safe Zones, blue around government land. */
+    static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xF0, 0x70}};
+    /** The Outskirts line is much lighter: you can still be attacked there. */
+    static final float[] STRENGTH = {0, 1, 1, 0.5f};
     private static Boolean opac;
 
     /** Claimed chunks are Safe Zones; Open Parties and Claims sends every claim to the game. */
-    interface Claims { boolean claimed(Minecraft mc, int cx, int cz); }
+    interface Claims { int kind(Minecraft mc, int cx, int cz); }
     private static Claims claims;
 
     @SubscribeEvent
@@ -42,7 +45,7 @@ public final class SafeShimmer {
         if (ClientStatus.current == null) return;
         if (opac == null) {
             opac = ModList.get().isLoaded("openpartiesandclaims");
-            if (opac) claims = OpacClaims::claimed;
+            if (opac) claims = OpacClaims::kind;
         }
         if (!opac) return;
         Vec3 cam = e.getCamera().getPosition();
@@ -50,26 +53,34 @@ public final class SafeShimmer {
         int pcx = mc.player.chunkPosition().x, pcz = mc.player.chunkPosition().z;
         float time = (mc.level.getGameTime() % 2400 + e.getPartialTick().getGameTimeDeltaPartialTick(false)) / 20f;
 
-        // Which chunks around you are claimed: 5 x 5 plus a ring, so edges can be found
-        boolean[][] c = new boolean[7][7];
+        // What each chunk around you is: claims out to 5 chunks, so the Outskirts of land 2 chunks away are known
+        int[][] own = new int[11][11];
         boolean any = false;
-        for (int dx = -3; dx <= 3; dx++)
-            for (int dz = -3; dz <= 3; dz++)
-                any |= c[dx + 3][dz + 3] = claims.claimed(mc, pcx + dx, pcz + dz);
+        for (int dx = -5; dx <= 5; dx++)
+            for (int dz = -5; dz <= 5; dz++)
+                any |= (own[dx + 5][dz + 5] = claims.kind(mc, pcx + dx, pcz + dz)) != 0;
         if (!any) return;
+        int[][] c = new int[7][7]; // 0 open land, 1 Safe Zone, 2 government land, 3 Outskirts
+        for (int dx = -3; dx <= 3; dx++)
+            for (int dz = -3; dz <= 3; dz++) {
+                int k = own[dx + 5][dz + 5];
+                if (k == 0 && outskirts(own, dx + 5, dz + 5)) k = 3;
+                c[dx + 3][dz + 3] = k;
+            }
 
         Matrix4f m = new Matrix4f(); // vertices are relative to the camera; the view goes on the shader's stack
         BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         boolean drew = false;
         for (int dx = -2; dx <= 2; dx++)
             for (int dz = -2; dz <= 2; dz++) {
-                if (!c[dx + 3][dz + 3]) continue;
+                int k = c[dx + 3][dz + 3];
+                if (k == 0) continue;
                 int x0 = (pcx + dx) << 4, z0 = (pcz + dz) << 4;
-                // An edge is where the claim meets land that isn't claimed
-                if (!c[dx + 3][dz + 2]) drew |= edge(bb, m, mc, cam, me, time, x0, z0, 1, 0);        // north
-                if (!c[dx + 3][dz + 4]) drew |= edge(bb, m, mc, cam, me, time, x0, z0 + 16, 1, 0);   // south
-                if (!c[dx + 2][dz + 3]) drew |= edge(bb, m, mc, cam, me, time, x0, z0, 0, 1);        // west
-                if (!c[dx + 4][dz + 3]) drew |= edge(bb, m, mc, cam, me, time, x0 + 16, z0, 0, 1);   // east
+                // Safe Zones and government land glow where they meet anything else; the Outskirts only on their outer edge
+                if (line(k, c[dx + 3][dz + 2])) drew |= edge(bb, m, k, mc, cam, me, time, x0, z0, 1, 0);        // north
+                if (line(k, c[dx + 3][dz + 4])) drew |= edge(bb, m, k, mc, cam, me, time, x0, z0 + 16, 1, 0);   // south
+                if (line(k, c[dx + 2][dz + 3])) drew |= edge(bb, m, k, mc, cam, me, time, x0, z0, 0, 1);        // west
+                if (line(k, c[dx + 4][dz + 3])) drew |= edge(bb, m, k, mc, cam, me, time, x0 + 16, z0, 0, 1);   // east
             }
         MeshData mesh = bb.build();
         if (!drew || mesh == null) { if (mesh != null) mesh.close(); return; }
@@ -97,9 +108,25 @@ public final class SafeShimmer {
         RenderSystem.setProjectionMatrix(oldProj, oldSort);
     }
 
+    static boolean line(int k, int other) { return k == 3 ? other == 0 : other != k; }
+
+    /** Open land within 1 chunk of a player's Safe Zone or 2 of government land. */
+    static boolean outskirts(int[][] own, int x, int z) {
+        for (int dx = -2; dx <= 2; dx++)
+            for (int dz = -2; dz <= 2; dz++) {
+                int nx = x + dx, nz = z + dz;
+                if (nx < 0 || nz < 0 || nx >= own.length || nz >= own.length) continue;
+                int k = own[nx][nz];
+                boolean near = Math.abs(dx) <= 1 && Math.abs(dz) <= 1;
+                if (k == 2 || (k == 1 && near)) return true;
+            }
+        return false;
+    }
+
     /** One chunk edge, 16 blocks long, each block a short glowing curtain that follows the ground. */
-    private static boolean edge(BufferBuilder bb, Matrix4f m, Minecraft mc, Vec3 cam, Vec3 me, float time, int x, int z, int sx, int sz) {
+    private static boolean edge(BufferBuilder bb, Matrix4f m, int kind, Minecraft mc, Vec3 cam, Vec3 me, float time, int x, int z, int sx, int sz) {
         boolean drew = false;
+        int[] rgb = COLORS[kind];
         for (int i = 0; i < 16; i++) {
             int bx = x + sx * i, bz = z + sz * i;
             double mx = bx + sx * 0.5, mz = bz + sz * 0.5;
@@ -107,7 +134,7 @@ public final class SafeShimmer {
             if (d > RANGE) continue;
             float near = (float) (1 - d / RANGE);
             float shimmer = 0.75f + 0.25f * (float) Math.sin(time * 1.6 + (bx + bz) * 0.45);
-            float a = MAX_ALPHA * (float) Math.pow(near, 1.5) * shimmer;
+            float a = MAX_ALPHA * STRENGTH[kind] * (float) Math.pow(near, 1.5) * shimmer;
             if (a < 0.01f) continue;
             // Ground height on both sides of the edge, so the glow sits on the surface
             int py = (int) Math.floor(me.y);
@@ -116,10 +143,10 @@ public final class SafeShimmer {
             float x2 = x1 + sx, z2 = z1 + sz;
             float y0 = (float) (y + 0.02 - cam.y), y1 = y0 + HEIGHT;
             int ab = Math.round(a * 255);
-            bb.addVertex(m, x1, y0, z1).setColor(R, G, B, ab);
-            bb.addVertex(m, x2, y0, z2).setColor(R, G, B, ab);
-            bb.addVertex(m, x2, y1, z2).setColor(R, G, B, 0);
-            bb.addVertex(m, x1, y1, z1).setColor(R, G, B, 0);
+            bb.addVertex(m, x1, y0, z1).setColor(rgb[0], rgb[1], rgb[2], ab);
+            bb.addVertex(m, x2, y0, z2).setColor(rgb[0], rgb[1], rgb[2], ab);
+            bb.addVertex(m, x2, y1, z2).setColor(rgb[0], rgb[1], rgb[2], 0);
+            bb.addVertex(m, x1, y1, z1).setColor(rgb[0], rgb[1], rgb[2], 0);
             drew = true;
         }
         return drew;
