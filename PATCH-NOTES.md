@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.47 (December 29, 2026)
+
+- **Quest book:** it opens centered and fitted to your window, wide pages fit beside the page list, and the page backgrounds are repainted.
+
 ## 0.1.46 (December 29, 2026)
 
 - **Discord chat:** the server's chat can be linked to our Discord, so you can talk between the game and Discord. Nothing to update on your side.

@@ -616,12 +616,12 @@ file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.3.2.jar"
-hash = "125ea8dd122b5b795b115fc82315deda313368b2723bc232c13a932afa8478e5"
+file = "mods/neoplex-fixes-1.3.3.jar"
+hash = "5999767108c20b41b6cca21aef1d7988d49250ac196ecffffaf622eabece0652"
 
 [[files]]
-file = "mods/neoplex-names-1.2.1.jar"
-hash = "7720cdbfe16deffced6235d24db2789da27b440b998b17f9c9855aa9b8395421"
+file = "mods/neoplex-names-1.2.2.jar"
+hash = "a6a01f7e668fd3bb3e5ec59e830de90fdaa0107424016bf385b869e1e2de25c2"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"

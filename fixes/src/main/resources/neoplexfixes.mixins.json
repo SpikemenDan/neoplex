@@ -12,8 +12,10 @@
   "client": [
     "client.OtherButtonsPanelTopMixin",
     "client.QuestButtonMixin",
+    "client.QuestPanelAccess",
     "client.QuestPanelMixin",
     "client.QuestScreenMixin",
+    "client.QuestScreenStartMixin",
     "client.RewardButtonMixin",
     "client.TaskButtonMixin"
   ],
