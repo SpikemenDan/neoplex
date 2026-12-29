@@ -15,7 +15,8 @@
     "CannonBlastMixin",
     "AmbushCampMixin",
     "AmbushBountyMixin",
-    "ProtectionMessageMixin"
+    "ProtectionMessageMixin",
+    "RightClickHarvestTaxMixin"
   ],
   "injectors": {
     "defaultRequire": 1

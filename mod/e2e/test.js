@@ -45,6 +45,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('mod loaded with ledger', log.some(l => /Economy backend: ledger/.test(l)));
   check('claim listener registered', log.some(l => /Registered claim action listener: neoplexcore:land/.test(l)));
 
+  cmd('ppadmin config set defaultStatus PLUNDERER'); await sleep(2500); // these checks were written for Drifter starts
   let A, B;
   try { A = await mkBot('Alice'); B = await mkBot('Bob'); check('vanilla clients can join', true); }
   catch (e) { check('vanilla clients can join', false, e.message); return finish(); }
@@ -869,6 +870,33 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     const c1 = circ();
     check('money still adds up after a government land purchase', c1 !== '?' && c1 === circBefore, `${circBefore} -> ${c1}`);
     cmd('setblock 1401 -61 1401 minecraft:chest'); cmd('ppadmin counter intake farm 1401 -61 1401'); await sleep(600);
+  // Fights only follow the two who fought, and end with a death
+    { // on the government land bought above
+      const aliceId = A.player.uuid, bobId = B.player.uuid;
+      cmd('tp Alice 1500 -60 1500'); cmd('tp Bob 1520 -60 1500'); await sleep(16000); // the earlier fight is over
+      cmd(`execute at Bob run summon minecraft:wolf ~2 ~ ~ {Owner:[I;${intArr(aliceId)}],Tags:["alicewolf"],NoAI:1b}`);
+      cmd(`execute at Bob run summon minecraft:wolf ~-2 ~ ~ {Owner:[I;${intArr(bobId)}],Tags:["bobwolf"],NoAI:1b}`);
+      await sleep(800);
+      cmd('damage @e[tag=alicewolf,limit=1] 2 minecraft:mob_attack by @e[tag=bobwolf,limit=1]'); await sleep(600);
+      cmd('tp Alice 1400 -60 1401'); cmd('tp Bob 1401 -60 1401'); await sleep(4000);
+      hp = A.health;
+      for (let i = 0; i < 3; i++) { B.attack(A.entity); await sleep(500); }
+      check("a hit on someone's pet doesn't open its owner to attack on other land", A.health >= hp, `health ${hp} -> ${A.health}`);
+      cmd('kill @e[tag=alicewolf]'); cmd('kill @e[tag=bobwolf]'); cmd('effect give Alice minecraft:instant_health 1 5');
+      cmd('tp Alice 1500 -60 1500'); cmd('tp Bob 1501 -60 1500'); await sleep(7000);
+      hp = A.health; B.attack(A.entity); await sleep(800);
+      check('a fight starts in the Rogue Lands', A.health < hp, `health ${hp} -> ${A.health}`);
+      cmd('tp Alice 1400 -60 1401'); cmd('tp Bob 1401 -60 1401'); await sleep(4000);
+      hp = A.health; B.attack(A.entity); await sleep(800);
+      check('the fight follows them onto government land', A.health < hp, `health ${hp} -> ${A.health}`);
+      cmd('kill Alice'); await sleep(1200); A.respawn(); await sleep(3000);
+      cmd('tp Alice 1400 -60 1401'); cmd('tp Bob 1401 -60 1401'); await sleep(4000);
+      hp = A.health;
+      for (let i = 0; i < 3; i++) { B.attack(A.entity); await sleep(500); }
+      check('a death ends the fight: no attack right after respawning', A.health >= hp, `health ${hp} -> ${A.health}`);
+      cmd('effect give Alice minecraft:instant_health 1 5');
+    }
+
     let s0 = log.length; cmd('execute as Bob run gov land sell'); await sleep(1200);
     check('land holding government storage cannot be given up', log.slice(s0).some(l => /Remove it before giving the land up/.test(l)), log.slice(s0).join(' | '));
     cmd('ppadmin counter intake farm 312 -61 301'); await sleep(600);
