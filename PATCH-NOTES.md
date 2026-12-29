@@ -8,6 +8,9 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Dynamic lights:** held torches and other lights now light up the area around you, also on Create machines and airships.
 - **Quest book:** a search box (spyglass) finds quests by name, item or page, and a What's Next list (compass) shows what you're working on and what you can start.
 - **Cooking stations:** the extra pots and cutting boards from the Let's Do mods turn into Farmer's Delight's cooking pot and cutting board when you place or use them, because those are the ones all recipes use. Anything inside pops out.
+- **Start as a Settler:** everyone starts as a Settler, with the first 3 days of insurance free.
+- **Quieter land rules:** when something is blocked on someone else's land, you get one short line above your hotbar instead of chat messages.
+- **Land edges glow:** a faint glow shows the edges of Safe Zones and government land.
 - The server shows the Neoplex logo in your multiplayer list.
 
 ## 0.1.43 (December 29, 2026)
