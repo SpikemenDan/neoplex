@@ -95,14 +95,14 @@ func TestServerUpdateKeepsWhatIsTheirs(t *testing.T) {
 
 func TestServerPackMayNotTouch(t *testing.T) {
 	for _, p := range []string{"world/level.dat", "server.properties", "eula.txt", "ops.json", "config/neoplexcore-server.toml",
-		"config/NeoplexCore-server.toml", "config/../server.properties", "mods/../world/level.dat", "run.bat",
+		"config/NeoplexCore-server.toml", "config/../server.properties", "Server-Icon.png", "icons/server-icon.png", "mods/../world/level.dat", "run.bat",
 		"moonlight-global-datapacks/hosts-own/pack.mcmeta", "moonlight-global-datapacks/neoplex-overrides/../../server.properties"} {
 		if checkServerPack(&Pack{Files: []PackFile{{Path: p}}}) == nil {
 			t.Errorf("%s was allowed", p)
 		}
 	}
 	if err := checkServerPack(&Pack{Files: []PackFile{{Path: "mods/a.jar"}, {Path: "config/ftbquests/quests/data.snbt"},
-		{Path: "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"}}}); err != nil {
+		{Path: "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"}, {Path: "server-icon.png"}}}); err != nil {
 		t.Error(err)
 	}
 }

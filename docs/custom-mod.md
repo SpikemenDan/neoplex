@@ -118,3 +118,4 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 * **Create machines** harvesting crops on claimed land, and machines emptying an ATM drawer, with real Create blocks.
 * **Recruits costs** change live, but Recruits may keep an old value until it next reads its config. Coins paid to Recruits leave the money supply without showing in the conservation check.
 * **Curios slots** (the backpack back slot) are kept on a Settler death through Curios' drop rules.
+* **Carry On:** a chest or barrel someone is carrying is put down where they die, the moment they die, for Settlers and Drifters alike. It is not part of the death cost.
