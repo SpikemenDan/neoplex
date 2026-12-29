@@ -292,10 +292,7 @@
 	"quest.134CB5FD042D9B9F.quest_subtitle": "Dropped by endermen."
 	"quest.13538A7D81ADF7C5.quest_subtitle": "Craft: any planks, any wooden slab"
 	"quest.13631224C01A1427.quest_subtitle": "Sets a shell off with a redstone signal."
-	"quest.136E8FDEE85D1E51.quest_desc": [
-		"Cooking Pot: Boiled Egg, Minced Beef, Hoglin Sausage, Bread"
-	]
-	"quest.136E8FDEE85D1E51.quest_subtitle": "Cooking Pot: Boiled Egg, Minced Beef, +2 more"
+	"quest.136E8FDEE85D1E51.quest_subtitle": "Cooking Pot: Boiled Egg, Minced Beef, Bread"
 	"quest.137C469E6E39ABE2.quest_subtitle": "Craft: Ginger, Wheat"
 	"quest.138468DC711FAC25.quest_subtitle": "Look in flower forests and meadows."
 	"quest.1392EAF2ABFA0907.quest_subtitle": "Fish on a mushroom island."
@@ -615,7 +612,7 @@
 	]
 	"quest.18BF411781660945.quest_subtitle": "Pour metal into a mould, then drill it."
 	"quest.18BF411781660945.title": "Cast a Cannon"
-	"quest.18C59F620937350D.quest_subtitle": "Cooking Pot: Arthropod, Silverfish Eggs"
+	"quest.18C59F620937350D.quest_subtitle": "Cooking Pot: Arthropod"
 	"quest.18CF6F9A21EEA5EB.quest_desc": [
 		"A small cog next to a large one doubles the speed."
 	]
@@ -849,15 +846,12 @@
 	"quest.1D0BA659B6794CE4.title": "Sushi"
 	"quest.1D1740AED04B8849.quest_subtitle": "Shows how fast a shaft is turning."
 	"quest.1D31FD04EE266F24.quest_subtitle": "Craft: Bowl, Cooked Arthropod, Weird Caviar"
-	"quest.1D3425804E1D774E.quest_desc": [
-		"Cooking Pot: Bat Wing, any raw meat, any raw fish, any vegetable, any mushroom"
-	]
-	"quest.1D3425804E1D774E.quest_subtitle": "Cooking Pot: Bat Wing, any raw meat, +3 more"
+	"quest.1D3425804E1D774E.quest_subtitle": "Cooking Pot: Bat Wing, any raw meat"
 	"quest.1D3C03500A6B519B.quest_subtitle": "Dropped by bears, lions and tigers."
 	"quest.1D431E01AB3FC885.quest_desc": [
 		"Take it out at the bank or trade for it."
 	]
-	"quest.1D431E01AB3FC885.quest_subtitle": "A coin worth 64 spurs."
+	"quest.1D431E01AB3FC885.quest_subtitle": "A coin worth 64 Plex."
 	"quest.1D4528377768474E.quest_subtitle": "Craft: Granite, Iron Ingot, Cauldron"
 	"quest.1D4717564FF6C488.quest_subtitle": "A hinge that turns freely or with a shaft."
 	"quest.1D4BBF26B18A50F1.quest_subtitle": "Turns to the exact angle a signal asks for."
@@ -965,7 +959,7 @@
 	"quest.1EDBFFCD4C301F03.quest_desc": [
 		"Take it out at the bank or trade for it."
 	]
-	"quest.1EDBFFCD4C301F03.quest_subtitle": "A coin worth 8 spurs."
+	"quest.1EDBFFCD4C301F03.quest_subtitle": "A coin worth 8 Plex."
 	"quest.1EEB8B67C21FC465.quest_subtitle": "Craft: Deepslate, Iron Ingot"
 	"quest.1F09C25013338D72.quest_desc": [
 		"It picks up the signal."
@@ -1150,7 +1144,10 @@
 	"quest.3263DCF4EA4D7705.quest_subtitle": "Craft: Mud Bricks, Iron Ingot"
 	"quest.326A567989F1A498.quest_subtitle": "Sneak in the full suit to look like a box."
 	"quest.326B90682FDDB5EB.quest_subtitle": "Craft: red and blue dye"
-	"quest.3273DDCE98D96CC2.quest_subtitle": "Cooking Pot: Shulker Meat, +8 more"
+	"quest.3273DDCE98D96CC2.quest_desc": [
+		"Cooking Pot: Shulker Meat, Dried Endermite Meat, Chorus Sauce, Warped Fungus, Dough"
+	]
+	"quest.3273DDCE98D96CC2.quest_subtitle": "Cooking Pot: Shulker Meat, +4 more"
 	"quest.32742E08DF4CB001.quest_subtitle": "Sets a shell off after the time you set."
 	"quest.32748F13A6FFFE53.quest_subtitle": "A machine hand that uses items for you."
 	"quest.32748F13A6FFFE53.title": "Deployer"
@@ -1166,9 +1163,9 @@
 	"quest.3289A6588E7C9687.quest_subtitle": "Look in the alpine meadows."
 	"quest.328B2C162C5E32F0.quest_subtitle": "Craft: End Stone Bricks, Iron Ingot, Cauldron"
 	"quest.328E91C4A086BA59.quest_desc": [
-		"Cooking Pot: Raw Strider, Warped Fungus, Crimson Fungus, Red Mushroom, Brown Mushroom, Warped Roots, Crimson Roots, Straw"
+		"Cooking Pot: Raw Strider, Warped Fungus, Warped Roots"
 	]
-	"quest.328E91C4A086BA59.quest_subtitle": "Cooking Pot: Raw Strider, +7 more"
+	"quest.328E91C4A086BA59.quest_subtitle": "Cooking Pot: Raw Strider, +2 more"
 	"quest.329079CFCA5A0D3F.quest_subtitle": "Use andesite alloy on a stripped log."
 	"quest.3292B699B6F88AE5.quest_subtitle": "Aim and fire big cannons from here."
 	"quest.3292B699B6F88AE5.title": "Cannon Mount"
@@ -1189,10 +1186,7 @@
 	]
 	"quest.32C0D81A49B531EA.quest_subtitle": "Upgrade it with metal for more slots."
 	"quest.32C0D81A49B531EA.title": "Bigger Backpack"
-	"quest.32C7CFC38E29FC42.quest_desc": [
-		"Cooking Pot: Milk, Chorus Fruit, Chorus Fruit Grain"
-	]
-	"quest.32C7CFC38E29FC42.quest_subtitle": "Cooking Pot: Milk, Chorus Fruit, +1 more"
+	"quest.32C7CFC38E29FC42.quest_subtitle": "Cooking Pot: Milk, Chorus Fruit"
 	"quest.32D986DAED7AB1C7.quest_subtitle": "Craft: a cornflower or lapis lazuli"
 	"quest.32D987212FFAB7D7.quest_subtitle": "Grows in Spring, Summer"
 	"quest.32DF2E1DF2B1E6B7.quest_desc": [
@@ -1239,7 +1233,7 @@
 	"quest.33FABEE755B0CD7F.quest_desc": [
 		"Save up for this one."
 	]
-	"quest.33FABEE755B0CD7F.quest_subtitle": "The biggest coin, worth 4,096 spurs."
+	"quest.33FABEE755B0CD7F.quest_subtitle": "The biggest coin, worth 4,096 Plex."
 	"quest.33FFDA0D3824D0B7.quest_subtitle": "Ferments lots of plants into ethanol."
 	"quest.340C10A7726FB403.quest_subtitle": "Carries packages and players along chains."
 	"quest.3410F9A0D0F8A8D6.quest_subtitle": "Cast a line and wait for a bite."
@@ -1337,10 +1331,7 @@
 		"It sees 256 blocks ahead."
 	]
 	"quest.359B3D94140C6AF3.quest_subtitle": "A small radar for the nose of an airship."
-	"quest.35A079B90DC5B31F.quest_desc": [
-		"Cooking Pot: Cabbage, any raw meat, any raw fish, any vegetable, any mushroom"
-	]
-	"quest.35A079B90DC5B31F.quest_subtitle": "Cooking Pot: Cabbage, any raw meat, +3 more"
+	"quest.35A079B90DC5B31F.quest_subtitle": "Cooking Pot: Cabbage, any raw meat"
 	"quest.35A488606EFB5305.quest_subtitle": "Gives the hammer an extra kick."
 	"quest.35A7E394B719327F.quest_desc": [
 		"Made of an eye of ender, a ghast tear and glass."
@@ -1440,9 +1431,9 @@
 	"quest.37F9D4B0B8A01735.title": "Signals and Displays"
 	"quest.380C88A61FD4DE55.quest_subtitle": "Cheese Form: Sheep Milk, Rennet"
 	"quest.380D0B2A960F17B6.quest_desc": [
-		"Cooking Pot: Hoglin Loin, Hoglin Sausage, Roasted Sausage, Cooked Loin, Potato, Carrot, Bullet Pepper, Pepper Powder"
+		"Cooking Pot: Hoglin Loin, Potato, Carrot, Bullet Pepper"
 	]
-	"quest.380D0B2A960F17B6.quest_subtitle": "Cooking Pot: Hoglin Loin, +7 more"
+	"quest.380D0B2A960F17B6.quest_subtitle": "Cooking Pot: Hoglin Loin, Potato, +2 more"
 	"quest.382496211DF71508.quest_subtitle": "Stove: Onion, Raw Pasta"
 	"quest.382ABDD35E945631.quest_subtitle": "Craft: any log, Gunpowder, any wooden button"
 	"quest.382C623C98E44938.quest_subtitle": "Look in vaults in trial chambers."
@@ -1531,9 +1522,9 @@
 	"quest.39BB9875D8AC797D.quest_subtitle": "Craft: Iron Sheet, Block of Iron"
 	"quest.39CAEB7019B9A0BE.quest_subtitle": "Moves a whole row of blocks without glue."
 	"quest.39DD45B8B5F936C9.quest_desc": [
-		"Cooking Pot: Onion, Tomato, Chorus Fruit, Chorus Fruit Grain, Shulker Meat"
+		"Cooking Pot: Onion, Tomato, Chorus Fruit, Shulker Meat"
 	]
-	"quest.39DD45B8B5F936C9.quest_subtitle": "Cooking Pot: Onion, Tomato, +3 more"
+	"quest.39DD45B8B5F936C9.quest_subtitle": "Cooking Pot: Onion, Tomato, +2 more"
 	"quest.39E937295A11B1F6.quest_subtitle": "A lucky catch among the junk. Fish anywhere."
 	"quest.39EFE087376684C0.quest_subtitle": "Stove: Sweet Dough, Wheat Dough, Yeast"
 	"quest.3A0EE2C908016F47.quest_subtitle": "Craft: Bread, Beef Patty"
@@ -1818,7 +1809,7 @@
 	"quest.3F5E10F754F8897B.quest_desc": [
 		"Take it out at the bank or trade for it."
 	]
-	"quest.3F5E10F754F8897B.quest_subtitle": "A coin worth 512 spurs."
+	"quest.3F5E10F754F8897B.quest_subtitle": "A coin worth 512 Plex."
 	"quest.3F7E14E9020A267C.quest_subtitle": "Look in woodland mansions and big raids."
 	"quest.3F7E14E9020A267C.title": "Evoker x3"
 	"quest.3F7EB0123CBC8E3A.quest_subtitle": "Hangs from the ceiling in lush caves."
@@ -2002,9 +1993,9 @@
 	"quest.52AB680700B3FB12.quest_subtitle": "Fish in rivers and lakes."
 	"quest.52B273F4C0FAEF68.quest_subtitle": "Craft: Iron Ingot, Stick"
 	"quest.52D07917F9D01AC2.quest_desc": [
-		"Cooking Pot: Brown Mushroom, Red Mushroom, Rice, Carrot, Potato"
+		"Cooking Pot: Brown Mushroom, Red Mushroom, Rice, Carrot"
 	]
-	"quest.52D07917F9D01AC2.quest_subtitle": "Cooking Pot: Brown Mushroom, +4 more"
+	"quest.52D07917F9D01AC2.quest_subtitle": "Cooking Pot: Brown Mushroom, +3 more"
 	"quest.52DB3AF338F59D30.quest_subtitle": "An item vault that stands upright."
 	"quest.52F516AD3080A861.quest_subtitle": "Look in forests."
 	"quest.52FAE07BF19545DB.quest_desc": [
@@ -2447,9 +2438,9 @@
 	"quest.59FC90D8EF366FEF.quest_subtitle": "Catches small animals like butterflies."
 	"quest.59FC90D8EF366FEF.title": "Capture Net"
 	"quest.59FDF80CCFD418E0.quest_desc": [
-		"Cooking Pot: any raw meat, any raw fish, any vegetable, any mushroom, any leafy green, Lemongrass, Lumpia Wrapper"
+		"Cooking Pot: any raw meat, any leafy green, Lemongrass, Lumpia Wrapper"
 	]
-	"quest.59FDF80CCFD418E0.quest_subtitle": "Cooking Pot: any raw meat, +6 more"
+	"quest.59FDF80CCFD418E0.quest_subtitle": "Cooking Pot: any raw meat, +3 more"
 	"quest.5A06A8424C75FA6A.quest_desc": [
 		"First finish Baking Oven (Farm to Table)."
 	]
@@ -2467,9 +2458,9 @@
 	"quest.5A38D52C95959770.quest_subtitle": "Tills soil and clears snow as it moves."
 	"quest.5A3B8D949E53E33B.quest_subtitle": "Craft: Brick, Veridium"
 	"quest.5A4B88580118F5D6.quest_desc": [
-		"Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Melon Slice, Pumpkin, Pumpkin Slice"
+		"Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Melon Slice, Pumpkin"
 	]
-	"quest.5A4B88580118F5D6.quest_subtitle": "Cooking Pot: any raw meat, Milk, +6 more"
+	"quest.5A4B88580118F5D6.quest_subtitle": "Cooking Pot: any raw meat, Milk, +5 more"
 	"quest.5A4E4BDA0AF9BB4A.quest_subtitle": "Mix plant oil and ethanol in a basin."
 	"quest.5A4ED1B1F144074B.quest_desc": [
 		"Small enough for any ship."
@@ -2485,10 +2476,7 @@
 	"quest.5A6E7A24D2AF1BE4.quest_subtitle": "Clicks, places and hits like a player would."
 	"quest.5A6FF9B32FADEFE5.quest_subtitle": "Look in plains, meadows and flower forests."
 	"quest.5A7B259F1060CFCF.quest_subtitle": "Grows in Spring, Summer"
-	"quest.5A87F9295F8190AE.quest_desc": [
-		"Cooking Pot: Bone, Glow Berries, any mushroom, Hanging Roots, Glow Lichen"
-	]
-	"quest.5A87F9295F8190AE.quest_subtitle": "Cooking Pot: Bone, Glow Berries, +3 more"
+	"quest.5A87F9295F8190AE.quest_subtitle": "Cooking Pot: Bone, Glow Berries"
 	"quest.5A8ADEAD724D00BE.quest_subtitle": "Grows in Autumn, Winter, Spring"
 	"quest.5A8BCD2BB57F4CCC.quest_desc": [
 		"Talk to one and pay in coins to hire it."
@@ -2512,9 +2500,9 @@
 	]
 	"quest.5AE00766D0B0ADBA.quest_subtitle": "Craft: Industrial Iron Sheet, +1 more"
 	"quest.5AE7F1E93533A54C.quest_desc": [
-		"Cooking Pot: Strider Slice, Crimson Fungus, Warped Fungus, Red Mushroom, Brown Mushroom"
+		"Cooking Pot: Strider Slice, Crimson Fungus, Warped Fungus"
 	]
-	"quest.5AE7F1E93533A54C.quest_subtitle": "Cooking Pot: Strider Slice, +4 more"
+	"quest.5AE7F1E93533A54C.quest_subtitle": "Cooking Pot: Strider Slice, +2 more"
 	"quest.5AED0D536C7C5B35.quest_desc": [
 		"Craft: Bread, Vegan Patty, Cabbage, Tomato, Onion"
 	]
@@ -2606,7 +2594,7 @@
 	"quest.5C4DE4056A52784E.quest_desc": [
 		"Take it out at the bank or trade for it."
 	]
-	"quest.5C4DE4056A52784E.quest_subtitle": "The smallest coin."
+	"quest.5C4DE4056A52784E.quest_subtitle": "A coin worth 1 Plex."
 	"quest.5C4FD63F3253D9CA.quest_subtitle": "Craft: Iron Sheet, Andesite Alloy"
 	"quest.5C53C7D8545CAE36.quest_desc": [
 		"Heat sugar, milk and cocoa in a mixer, then press it."
@@ -2650,9 +2638,9 @@
 	"quest.5CC858F822976D77.quest_subtitle": "Fly boxes of goods to the port."
 	"quest.5CC858F822976D77.title": "Cargo Flight"
 	"quest.5CD312B9D76CC530.quest_desc": [
-		"Cooking Pot: Boiled Egg, any hot spice, Hoglin Sausage, Raw Bacon"
+		"Cooking Pot: Boiled Egg, any hot spice, Hoglin Sausage"
 	]
-	"quest.5CD312B9D76CC530.quest_subtitle": "Cooking Pot: Boiled Egg, +3 more"
+	"quest.5CD312B9D76CC530.quest_subtitle": "Cooking Pot: Boiled Egg, +2 more"
 	"quest.5CD55130BCD7A8FB.quest_desc": [
 		"Candlelight furniture in every wood. The trophy is yours when the set is done."
 	]
@@ -2702,7 +2690,7 @@
 	"quest.5D76B69A2E60C3C7.quest_desc": [
 		"Take it out at the bank or trade for it."
 	]
-	"quest.5D76B69A2E60C3C7.quest_subtitle": "A coin worth 16 spurs."
+	"quest.5D76B69A2E60C3C7.quest_subtitle": "A coin worth 16 Plex."
 	"quest.5DA68D5F84256A87.quest_subtitle": "Furnace: Lime Terracotta"
 	"quest.5DB4851A99FFBA53.quest_subtitle": "Brush suspicious sand in warm ocean ruins."
 	"quest.5DCEB1DD2284A734.quest_subtitle": "Brush suspicious sand in warm ocean ruins."
@@ -2794,10 +2782,7 @@
 	]
 	"quest.5F4026264D4BF7BB.quest_subtitle": "Cook bat wings in a Cooking Pot."
 	"quest.5F5498912ED448CD.quest_subtitle": "Brush suspicious gravel in trail ruins."
-	"quest.5F62EDFFDB27FA71.quest_desc": [
-		"Cooking Pot: Sugar, Chorus Fruit, Chorus Fruit Grain"
-	]
-	"quest.5F62EDFFDB27FA71.quest_subtitle": "Cooking Pot: Sugar, Chorus Fruit, +1 more"
+	"quest.5F62EDFFDB27FA71.quest_subtitle": "Cooking Pot: Sugar, Chorus Fruit"
 	"quest.5F642EAFB8B1D799.quest_subtitle": "Craft: Quartz Bricks, Iron Ingot"
 	"quest.5F6C8C287D540D25.quest_subtitle": "A blade for the front of your gun."
 	"quest.5F72824312E32F14.quest_subtitle": "Chests, fishing or ravagers"
@@ -3074,9 +3059,9 @@
 	"quest.743115FEF72D1ED4.quest_subtitle": "Take a seat behind them and drive."
 	"quest.743115FEF72D1ED4.title": "Train Controls"
 	"quest.744323DF876527A5.quest_desc": [
-		"Cooking Pot: Milk, Chorus Fruit, Chorus Fruit Grain, Ender Pearl Grain"
+		"Cooking Pot: Milk, Chorus Fruit, Ender Pearl Grain"
 	]
-	"quest.744323DF876527A5.quest_subtitle": "Cooking Pot: Milk, Chorus Fruit, +2 more"
+	"quest.744323DF876527A5.quest_subtitle": "Cooking Pot: Milk, Chorus Fruit, +1 more"
 	"quest.745A140B7B1612DA.quest_desc": [
 		"Craft: Bread, Cooked Loin, Twisting Vines, Crimson Fungus, Warped Fungus"
 	]
@@ -3454,9 +3439,9 @@
 	"quest.79DCFB9E9075211A.title": "Simple Sandwiches"
 	"quest.79DD82AA6EAB993C.quest_subtitle": "Moves items along inside a turning screw."
 	"quest.79E569D811E0508C.quest_desc": [
-		"Cooking Pot: any hot spice, Minced Strider, Minced Beef, Nether Wart"
+		"Cooking Pot: any hot spice, Minced Strider, Nether Wart"
 	]
-	"quest.79E569D811E0508C.quest_subtitle": "Cooking Pot: any hot spice, +3 more"
+	"quest.79E569D811E0508C.quest_subtitle": "Cooking Pot: any hot spice, +2 more"
 	"quest.79F162E3CBDC506D.quest_subtitle": "Turns by exact steps that you program."
 	"quest.7A06F393BAF3CEC6.quest_desc": [
 		"Great for big builds."

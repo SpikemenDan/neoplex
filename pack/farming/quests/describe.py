@@ -190,6 +190,8 @@ def ingredients(mods, r):
             elif isinstance(v.get("tag"), str):
                 if name := mods.tag_name(v["tag"].lstrip("#")):
                     found.append(name)
+            elif "children" in v:  # any one of these
+                look(v["children"][0])
             elif "fluid" in v or "fluid_tag" in v:
                 fluid = str(v.get("fluid") or v.get("fluid_tag")).split(":")[-1].split("/")[-1]
                 found.append(fluid.replace("_", " ").title())

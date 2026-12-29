@@ -287,12 +287,12 @@ sonar_bearing: Turns your sonar. Build it like a radar.
 sonar_sensor: The part that listens underwater.
 """,
     "numismatics": """
-spur: The smallest coin. Take it out at the bank or trade for it.
-bevel: A coin worth 8 spurs. Take it out at the bank or trade for it.
-sprocket: A coin worth 16 spurs. Take it out at the bank or trade for it.
-cog: A coin worth 64 spurs. Take it out at the bank or trade for it.
-crown: A coin worth 512 spurs. Take it out at the bank or trade for it.
-sun: The biggest coin, worth 4,096 spurs. Save up for this one.
+spur: A coin worth 1 Plex. Take it out at the bank or trade for it.
+bevel: A coin worth 8 Plex. Take it out at the bank or trade for it.
+sprocket: A coin worth 16 Plex. Take it out at the bank or trade for it.
+cog: A coin worth 64 Plex. Take it out at the bank or trade for it.
+crown: A coin worth 512 Plex. Take it out at the bank or trade for it.
+sun: The biggest coin, worth 4,096 Plex. Save up for this one.
 banking_guide: Use it on a Blaze Burner for a banker.
 andesite_depositor: Pay one kind of coin for a redstone pulse.
 brass_depositor: Pay any price for a redstone pulse. Good for doors and rides.
@@ -763,7 +763,6 @@ steamed_dragon_egg: Place it, then serve with a bowl.
 dragon_meat_stew: Place it, then serve with a bowl.
 grilled_shulker: Place it, then serve with a bowl.
 dragon_tooth: Dropped by the Ender Dragon.
-ender_noodle: Cooking Pot: Shulker Meat, +8 more
 """,
     "oceansdelight": """
 bowl_of_guardian_soup: Place it, then serve with a bowl.

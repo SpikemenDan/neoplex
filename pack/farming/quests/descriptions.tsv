@@ -160,7 +160,7 @@ Every Cheese	meadow:cheese_sandwich	Craft: Bread, any cheese
 Every Cheese	meadow:cheese_roll	Craft: Bread, any cheese
 Every Cheese	meadow:sausage_with_cheese	Cooking Pot: Raw Buffalo Meat, +2 more	Cooking Pot: Raw Buffalo Meat, Alpine Salt, any cheese
 Every Farmer's Delight Meal	farmersdelight:baked_cod_stew	Cooking Pot: Raw Cod, Potato, Egg, Tomato
-Every Farmer's Delight Meal	farmersdelight:bone_broth	Cooking Pot: Bone, Glow Berries, +3 more	Cooking Pot: Bone, Glow Berries, any mushroom, Hanging Roots, Glow Lichen
+Every Farmer's Delight Meal	farmersdelight:bone_broth	Cooking Pot: Bone, Glow Berries
 Every Farmer's Delight Meal	farmersdelight:beef_stew	Cooking Pot: Raw Beef, Carrot, Potato
 Every Farmer's Delight Meal	farmersdelight:chicken_soup	Cooking Pot: Raw Chicken, Carrot, +3 more	Cooking Pot: Raw Chicken, Carrot, any leafy green, any vegetable, Melon Slice
 Every Farmer's Delight Meal	farmersdelight:vegetable_soup	Cooking Pot: Carrot, Potato, +2 more	Cooking Pot: Carrot, Potato, Beetroot, any leafy green
@@ -171,7 +171,7 @@ Every Farmer's Delight Meal	farmersdelight:noodle_soup	Cooking Pot: Raw Pasta, E
 Every Farmer's Delight Meal	farmersdelight:onion_soup	Cooking Pot: Bread, Onion
 Every Farmer's Delight Meal	farmersdelight:pasta_with_meatballs	Cooking Pot: Minced Beef, Raw Pasta, +1 more	Cooking Pot: Minced Beef, Raw Pasta, Tomato Sauce
 Every Farmer's Delight Meal	farmersdelight:pasta_with_mutton_chop	Cooking Pot: Raw Mutton, Raw Pasta, +1 more	Cooking Pot: Raw Mutton, Raw Pasta, Tomato Sauce
-Every Farmer's Delight Meal	farmersdelight:mushroom_rice	Cooking Pot: Brown Mushroom, +4 more	Cooking Pot: Brown Mushroom, Red Mushroom, Rice, Carrot, Potato
+Every Farmer's Delight Meal	farmersdelight:mushroom_rice	Cooking Pot: Brown Mushroom, +3 more	Cooking Pot: Brown Mushroom, Red Mushroom, Rice, Carrot
 Every Farmer's Delight Meal	farmersdelight:roasted_mutton_chops	Craft: Cooked Mutton Chops, Beetroot, +3 more	Craft: Cooked Mutton Chops, Beetroot, Bowl, Cooked Rice, Tomato
 Every Farmer's Delight Meal	farmersdelight:vegetable_noodles	Cooking Pot: Carrot, any mushroom, +4 more	Cooking Pot: Carrot, any mushroom, Raw Pasta, any leafy green, any vegetable, Melon Slice
 Every Farmer's Delight Meal	farmersdelight:steak_and_potatoes	Craft: Baked Potato, Steak, Bowl, +2 more	Craft: Baked Potato, Steak, Bowl, Onion, Cooked Rice
@@ -190,7 +190,7 @@ Every Farmer's Delight Meal	farmersdelight:bacon_sandwich	Craft: Bread Slice, Co
 Every Farmer's Delight Meal	farmersdelight:mutton_wrap	Craft: Bread, Cooked Mutton, +2 more	Craft: Bread, Cooked Mutton, any leafy green, Onion
 Every Farmer's Delight Meal	farmersdelight:dumplings	Cooking Pot: Mashed Potatoes, Cabbage
 Every Farmer's Delight Meal	farmersdelight:stuffed_potato	Craft: Baked Potato, Cooked Beef, Milk
-Every Farmer's Delight Meal	farmersdelight:cabbage_rolls	Cooking Pot: Cabbage, any raw meat, +3 more	Cooking Pot: Cabbage, any raw meat, any raw fish, any vegetable, any mushroom
+Every Farmer's Delight Meal	farmersdelight:cabbage_rolls	Cooking Pot: Cabbage, any raw meat
 Every Farmer's Delight Meal	farmersdelight:salmon_roll	Craft: Raw Salmon Slice, Cooked Rice
 Every Farmer's Delight Meal	farmersdelight:cod_roll	Craft: Raw Cod Slice, Cooked Rice
 Every Farmer's Delight Meal	farmersdelight:kelp_roll	Craft: Dried Kelp, Cooked Rice, any vegetable
@@ -238,7 +238,7 @@ Every Ube's Delight Dish	ubesdelight:milk_tea_ube	Cooking Pot: Ube, any sweetene
 Every Ube's Delight Dish	ubesdelight:halo_halo	Cooking Pot: Ube, Leche Flan Slice, +4 more	Cooking Pot: Ube, Leche Flan Slice, Condensed Milk Bottle, Sweet Berries, Glow Berries, Melon Slice
 Every Ube's Delight Dish	ubesdelight:sinangag	Cooking Pot: Rice, Garlic
 Every Ube's Delight Dish	ubesdelight:kinilaw	Craft: any raw fish, Onion, Garlic, +3 more	Craft: any raw fish, Onion, Garlic, Ginger, Lemongrass, Bowl
-Every Ube's Delight Dish	ubesdelight:lumpia	Cooking Pot: any raw meat, +6 more	Cooking Pot: any raw meat, any raw fish, any vegetable, any mushroom, any leafy green, Lemongrass, Lumpia Wrapper
+Every Ube's Delight Dish	ubesdelight:lumpia	Cooking Pot: any raw meat, +3 more	Cooking Pot: any raw meat, any leafy green, Lemongrass, Lumpia Wrapper
 Every Ube's Delight Dish	ubesdelight:tocino	Cooking Pot: Raw Pork, any sweetener, +2 more	Cooking Pot: Raw Pork, any sweetener, Ginger, Beetroot
 Every Ube's Delight Dish	ubesdelight:chicken_inasal	Cooking Pot: Raw Chicken, Lemongrass, +1 more	Cooking Pot: Raw Chicken, Lemongrass, any sweetener
 Every Ube's Delight Dish	ubesdelight:chicken_inasal_rice	Cooking Pot: Chicken Inasal, Sinangag
@@ -281,7 +281,7 @@ Every Miner's Delight Meal	minersdelight:vegan_wrap	Craft: Bread, Onion, Baked C
 Every Miner's Delight Meal	minersdelight:vegan_steak_and_potatoes	Craft: Baked Potato, +4 more	Craft: Baked Potato, Baked Cave Carrot, Onion, Cooked Rice, Bowl
 Every Miner's Delight Meal	minersdelight:plate_of_fake_meatloaf	Place it, then serve with a bowl.
 Every Miner's Delight Meal	minersdelight:smoked_bat_wing	Smoker or furnace: Bat Wing
-Every Miner's Delight Meal	minersdelight:bat_rolls	Cooking Pot: Bat Wing, any raw meat, +3 more	Cooking Pot: Bat Wing, any raw meat, any raw fish, any vegetable, any mushroom
+Every Miner's Delight Meal	minersdelight:bat_rolls	Cooking Pot: Bat Wing, any raw meat
 Every Miner's Delight Meal	minersdelight:cave_hamburger	Craft: Bread, Crunchy Bar, +2 more	Craft: Bread, Crunchy Bar, Smoked Bat Wing, Baked Tentacles
 Every Miner's Delight Meal	minersdelight:bat_soup	Cook bat wings in a Cooking Pot. Better than it sounds.
 Every Miner's Delight Meal	minersdelight:improvised_barbecue_stick	Craft: Baked Cave Carrot, +3 more	Craft: Baked Cave Carrot, Brown Mushroom, Smoked Bat Wing, Stick
@@ -292,7 +292,7 @@ Every Miner's Delight Meal	minersdelight:weird_caviar	Craft: Bowl, Silverfish Eg
 Every Miner's Delight Meal	minersdelight:cooked_arthropod	Furnace: Arthropod
 Every Miner's Delight Meal	minersdelight:insect_sandwich	Craft: Bread, any cooked insect meat
 Every Miner's Delight Meal	minersdelight:insect_wrap	Craft: Bread, Onion, Arthropod
-Every Miner's Delight Meal	minersdelight:insect_stew	Cooking Pot: Arthropod, Silverfish Eggs
+Every Miner's Delight Meal	minersdelight:insect_stew	Cooking Pot: Arthropod
 Every Miner's Delight Meal	minersdelight:seasoned_arthropods	Craft: Bowl, Cooked Arthropod, Weird Caviar
 Every Miner's Delight Meal	minersdelight:crunchy_bar	Craft: Cooked Arthropod, Silverfish Eggs
 Every Miner's Delight Meal	minersdelight:nutritional_bar	Craft: Crunchy Bar, Wheat, Honey Bottle
@@ -305,12 +305,12 @@ Every Miner's Delight Meal	minersdelight:takoyaki	Cooking Pot: Tentacles, Dough,
 Every Miner's Delight Meal	minersdelight:tentacles_on_a_stick	Craft: Stick, Baked Tentacles
 Every Miner's Delight Meal	minersdelight:bowl_of_stuffed_squid	Place it, then serve with a bowl.
 Every Nether's Delight Meal	mynethersdelight:boiled_egg	Cooking Pot: Strider Egg
-Every Nether's Delight Meal	mynethersdelight:deviled_egg	Cooking Pot: Boiled Egg, +3 more	Cooking Pot: Boiled Egg, any hot spice, Hoglin Sausage, Raw Bacon
-Every Nether's Delight Meal	mynethersdelight:scotch_eggs	Cooking Pot: Boiled Egg, Minced Beef, +2 more	Cooking Pot: Boiled Egg, Minced Beef, Hoglin Sausage, Bread
+Every Nether's Delight Meal	mynethersdelight:deviled_egg	Cooking Pot: Boiled Egg, +2 more	Cooking Pot: Boiled Egg, any hot spice, Hoglin Sausage
+Every Nether's Delight Meal	mynethersdelight:scotch_eggs	Cooking Pot: Boiled Egg, Minced Beef, Bread
 Every Nether's Delight Meal	mynethersdelight:egg_soup	Cooking Pot: Boiled Egg, Cooked Egg, Onion
 Every Nether's Delight Meal	mynethersdelight:bleeding_tartar	Craft: Minced Strider, Egg, Bowl
-Every Nether's Delight Meal	mynethersdelight:strider_with_grilled_fungus	Cooking Pot: Strider Slice, +4 more	Cooking Pot: Strider Slice, Crimson Fungus, Warped Fungus, Red Mushroom, Brown Mushroom
-Every Nether's Delight Meal	mynethersdelight:strider_stew	Cooking Pot: Raw Strider, +7 more	Cooking Pot: Raw Strider, Warped Fungus, Crimson Fungus, Red Mushroom, Brown Mushroom, Warped Roots, Crimson Roots, Straw
+Every Nether's Delight Meal	mynethersdelight:strider_with_grilled_fungus	Cooking Pot: Strider Slice, +2 more	Cooking Pot: Strider Slice, Crimson Fungus, Warped Fungus
+Every Nether's Delight Meal	mynethersdelight:strider_stew	Cooking Pot: Raw Strider, +2 more	Cooking Pot: Raw Strider, Warped Fungus, Warped Roots
 Every Nether's Delight Meal	mynethersdelight:crimson_stroganoff	Cooking Pot: Minced Strider, +3 more	Cooking Pot: Minced Strider, Crimson Fungus, Milk, Raw Pasta
 Every Nether's Delight Meal	mynethersdelight:plate_of_striderloaf	Place it, then serve with a bowl.
 Every Nether's Delight Meal	mynethersdelight:roasted_sausage	Smoker or furnace: Hoglin Sausage
@@ -336,10 +336,10 @@ Every Nether's Delight Meal	mynethersdelight:tear_popsicle	Craft: Ice, Ghast Tea
 Every Nether's Delight Meal	mynethersdelight:plate_of_ghasta_with_cream	Place it, then serve with a bowl.
 Every Nether's Delight Meal	mynethersdelight:stuffed_pepper	Craft: Bullet Pepper, Cooked Pork, Milk
 Every Nether's Delight Meal	mynethersdelight:spicy_skewer	Craft: Bullet Pepper, Raw Strider, Blaze Rod
-Every Nether's Delight Meal	mynethersdelight:chilidog	Cooking Pot: any hot spice, +3 more	Cooking Pot: any hot spice, Minced Strider, Minced Beef, Nether Wart
-Every Nether's Delight Meal	mynethersdelight:spicy_hoglin_stew	Cooking Pot: Hoglin Loin, +7 more	Cooking Pot: Hoglin Loin, Hoglin Sausage, Roasted Sausage, Cooked Loin, Potato, Carrot, Bullet Pepper, Pepper Powder
+Every Nether's Delight Meal	mynethersdelight:chilidog	Cooking Pot: any hot spice, +2 more	Cooking Pot: any hot spice, Minced Strider, Nether Wart
+Every Nether's Delight Meal	mynethersdelight:spicy_hoglin_stew	Cooking Pot: Hoglin Loin, Potato, +2 more	Cooking Pot: Hoglin Loin, Potato, Carrot, Bullet Pepper
 Every Nether's Delight Meal	mynethersdelight:hot_wings	Craft: Hot Wings Bucket, Bowl
-Every Nether's Delight Meal	mynethersdelight:spicy_curry	Cooking Pot: any raw meat, Milk, +6 more	Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Melon Slice, Pumpkin, Pumpkin Slice
+Every Nether's Delight Meal	mynethersdelight:spicy_curry	Cooking Pot: any raw meat, Milk, +5 more	Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Melon Slice, Pumpkin
 Every Nether's Delight Meal	mynethersdelight:rock_soup	Craft: Magma Cream, Strider Egg, Bowl
 Every Nether's Delight Meal	mynethersdelight:burnt_roll	Craft: Magma Cream, any raw meat
 Every Nether's Delight Meal	mynethersdelight:magma_cake_slice	Cutting Board: Magma Cake
@@ -357,18 +357,18 @@ Every End's Delight Meal	ends_delight:stuffed_rice_cake	Craft: Rice, Sugar, Chor
 Every End's Delight Meal	ends_delight:chorus_flower_pie	Craft: Dough, Dried Chorus Flower, +2 more	Craft: Dough, Dried Chorus Flower, Poppy, Sugar
 Every End's Delight Meal	ends_delight:chorus_cookie	Craft: Wheat, Chorus Fruit Grain
 Every End's Delight Meal	ends_delight:chorus_fruit_popsicle	Craft: Chorus Fruit Grain, Ice, Stick
-Every End's Delight Meal	ends_delight:chorus_fruit_wine	Cooking Pot: Sugar, Chorus Fruit, +1 more	Cooking Pot: Sugar, Chorus Fruit, Chorus Fruit Grain
-Every End's Delight Meal	ends_delight:chorus_fruit_milk_tea	Cooking Pot: Milk, Chorus Fruit, +1 more	Cooking Pot: Milk, Chorus Fruit, Chorus Fruit Grain
-Every End's Delight Meal	ends_delight:bubble_tea	Cooking Pot: Milk, Chorus Fruit, +2 more	Cooking Pot: Milk, Chorus Fruit, Chorus Fruit Grain, Ender Pearl Grain
+Every End's Delight Meal	ends_delight:chorus_fruit_wine	Cooking Pot: Sugar, Chorus Fruit
+Every End's Delight Meal	ends_delight:chorus_fruit_milk_tea	Cooking Pot: Milk, Chorus Fruit
+Every End's Delight Meal	ends_delight:bubble_tea	Cooking Pot: Milk, Chorus Fruit, +1 more	Cooking Pot: Milk, Chorus Fruit, Ender Pearl Grain
 Every End's Delight Meal	ends_delight:dragon_breath_soda	Craft: Dragon's Breath, Sugar
 Every End's Delight Meal	ends_delight:chorus_flower_tea	Cooking Pot: Ghast Tear, Dried Chorus Flower
 Every End's Delight Meal	ends_delight:chorus_fruit_pie	Craft: Wheat, Sugar, Pie Crust, +3 more	Craft: Wheat, Sugar, Pie Crust, Poppy, Chorus Fruit, Dried Chorus Flower
 Every End's Delight Meal	ends_delight:ender_congee	Cooking Pot: Rice, +2 more	Cooking Pot: Rice, Dried Endermite Meat, Ender Pearl Grain
 Every End's Delight Meal	ends_delight:dragon_breath_and_chorus_soup	Cooking Pot: Suspicious Stew, +3 more	Cooking Pot: Suspicious Stew, Dragon's Breath, Dried Chorus Flower, Chorus Fruit
 Every End's Delight Meal	ends_delight:shulker_soup	Cooking Pot: Shulker Meat, +2 more	Cooking Pot: Shulker Meat, Dried Chorus Flower, Chorus Succulent
-Every End's Delight Meal	ends_delight:ender_noodle	Cooking Pot: Shulker Meat, +8 more
+Every End's Delight Meal	ends_delight:ender_noodle	Cooking Pot: Shulker Meat, +4 more	Cooking Pot: Shulker Meat, Dried Endermite Meat, Chorus Sauce, Warped Fungus, Dough
 Every End's Delight Meal	ends_delight:enderman_gristle_stew	Cooking Pot: Enderman Gristle, +2 more	Cooking Pot: Enderman Gristle, Dried Chorus Flower, Chorus Succulent
-Every End's Delight Meal	ends_delight:stir_fried_shulker_meat	Cooking Pot: Onion, Tomato, +3 more	Cooking Pot: Onion, Tomato, Chorus Fruit, Chorus Fruit Grain, Shulker Meat
+Every End's Delight Meal	ends_delight:stir_fried_shulker_meat	Cooking Pot: Onion, Tomato, +2 more	Cooking Pot: Onion, Tomato, Chorus Fruit, Shulker Meat
 Every End's Delight Meal	ends_delight:roasted_dragon_steak	Craft: Chorus Sauce, +6 more	Craft: Chorus Sauce, Roasted Dragon Meat, Tomato, Warped Fungus, Crimson Fungus, Chorus Fruit, Bowl
 Every End's Delight Meal	ends_delight:end_mixed_salad	Craft: Chorus Fruit, +4 more	Craft: Chorus Fruit, Chorus Succulent, Cabbage, Tomato, Bowl
 Every End's Delight Meal	ends_delight:assorted_salad	Craft: Chorus Fruit, +6 more	Craft: Chorus Fruit, Chorus Succulent, Crimson Fungus, Warped Fungus, Cabbage, Tomato, Shulker Shell
@@ -946,12 +946,12 @@ Every Backpack and Upgrade	sophisticatedbackpacks:pump_upgrade	Pumps fluid in an
 Every Backpack and Upgrade	sophisticatedbackpacks:xp_pump_upgrade	Stores your experience in its tank.
 Every Backpack and Upgrade	sophisticatedbackpacks:anvil_upgrade	An anvil inside your backpack.
 Every Backpack and Upgrade	sophisticatedbackpacks:smithing_upgrade	A smithing table inside your backpack.
-Every Coin and Shop Block	numismatics:spur	The smallest coin. Take it out at the bank or trade for it.
-Every Coin and Shop Block	numismatics:bevel	A coin worth 8 spurs. Take it out at the bank or trade for it.
-Every Coin and Shop Block	numismatics:sprocket	A coin worth 16 spurs. Take it out at the bank or trade for it.
-Every Coin and Shop Block	numismatics:cog	A coin worth 64 spurs. Take it out at the bank or trade for it.
-Every Coin and Shop Block	numismatics:crown	A coin worth 512 spurs. Take it out at the bank or trade for it.
-Every Coin and Shop Block	numismatics:sun	The biggest coin, worth 4,096 spurs. Save up for this one.
+Every Coin and Shop Block	numismatics:spur	A coin worth 1 Plex. Take it out at the bank or trade for it.
+Every Coin and Shop Block	numismatics:bevel	A coin worth 8 Plex. Take it out at the bank or trade for it.
+Every Coin and Shop Block	numismatics:sprocket	A coin worth 16 Plex. Take it out at the bank or trade for it.
+Every Coin and Shop Block	numismatics:cog	A coin worth 64 Plex. Take it out at the bank or trade for it.
+Every Coin and Shop Block	numismatics:crown	A coin worth 512 Plex. Take it out at the bank or trade for it.
+Every Coin and Shop Block	numismatics:sun	The biggest coin, worth 4,096 Plex. Save up for this one.
 Every Coin and Shop Block	numismatics:banking_guide	Use it on a Blaze Burner for a banker.
 Every Coin and Shop Block	numismatics:andesite_depositor	Pay one kind of coin for a redstone pulse.
 Every Coin and Shop Block	numismatics:brass_depositor	Pay any price for a redstone pulse. Good for doors and rides.
