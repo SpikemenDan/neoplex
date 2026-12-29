@@ -300,13 +300,14 @@ public final class StatusDisplay {
         if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc);
         // each row lines up with the screen edge on its side
         int x = left ? ox : sw - ox - w1;
+        // time first, then the season's icon and "Summer, Day 9"
+        if (!clock.isEmpty()) { g.drawString(font, clock, x, y + 1, INK, true); x += font.width(clock) + 6; }
         if (overworld) {
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();
             g.blit(hud("rosette_" + key), x, y - 1, 11, 11, 0, 0, 64, 64, 64, 64);
             x += 14;
         }
         g.drawString(font, line1, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
-        if (!clock.isEmpty()) g.drawString(font, clock, x + font.width(line1) + 6, y + 1, INK, true);
         if (s == null) return;
         x = left ? ox : sw - ox - w2;
         dot(g, x + 1, y + 13, s.safe(), 0f);

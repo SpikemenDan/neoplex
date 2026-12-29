@@ -28,7 +28,9 @@
     "NumismaticsSalepointMenuMixin"
   ],
   "client": [
-    "RecruitsNobleScreenMixin"
+    "RecruitsNobleScreenMixin",
+    "XaeroClaimLineMixin",
+    "XaeroInfoLineMixin"
   ],
   "injectors": {
     "defaultRequire": 1
