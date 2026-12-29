@@ -9,6 +9,7 @@ import random
 from PIL import Image, ImageDraw
 
 SHEET = 24  # pixels for each unit on sheets and ribbons
+AWARD = 1.65  # an award's picture is this much wider than its round part, to fit the tails
 SCENE = 10  # pixels for each unit on backgrounds, coarser so they stay in the back
 # Slot colors by difficulty: (ring, inside)
 SLOTS = {1: ("#7DB046", "#DDEBC0"), 2: ("#3C9CC4", "#C6E6EF"), 3: ("#8A62C8", "#DFD0F3"),
@@ -52,11 +53,11 @@ def rosette(d, cx, cy, r, frame):
         x, y = cx + math.cos(a) * r * .86, cy + math.sin(a) * r * .86
         d.ellipse([x - r * .25, y - r * .25, x + r * .25, y + r * .25], fill=normal, outline=dark)
     d.ellipse([cx - r * .9, cy - r * .9, cx + r * .9, cy + r * .9], fill=normal)
-    d.ellipse([cx - r * .74, cy - r * .74, cx + r * .74, cy + r * .74], fill=rgb("#FFF8EA"), outline=light, width=2)
+    d.ellipse([cx - r * .74, cy - r * .74, cx + r * .74, cy + r * .74], fill=rgb("#FFF8EA"), outline=light, width=max(2, round(r * .06)))
 
 
-def sheet(w, h, frame, slots, trophy):
-    """A paper sheet pinned to the page. slots: (x, y, difficulty), trophy: (x, y)."""
+def sheet(w, h, frame, trophy):
+    """A paper sheet pinned to the page. trophy: where its award goes, in units from the left."""
     W, H = round(w * SHEET), round(h * SHEET)
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
@@ -76,20 +77,12 @@ def sheet(w, h, frame, slots, trophy):
     c = 15  # turned corner
     d.polygon([(b, H - b - c), (b + c, H - b), (b, H - b)], fill=normal)
     d.polygon([(b, H - b - c), (b + c, H - b - c), (b + c, H - b)], fill=rgb("#E9D6B8"), outline=rgb("#C9B08A"))
-    for x, y, level in slots:
-        ring, inside = SLOTS[level]
-        x, y, r = x * SHEET, y * SHEET, SHEET * .6
-        d.ellipse([x - r + 1, y - r + 2, x + r + 1, y + r + 2], fill=rgb("#D9C6A5"))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(ring), outline=mix(ring, "#000000", .35))
-        r -= 3
-        d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(inside))
-    ribbon(d, 14, round(.35 * SHEET), round((trophy[0] - 1.3) * SHEET) - 14, round(1.15 * SHEET), frame)
-    rosette(d, trophy[0] * SHEET, trophy[1] * SHEET, SHEET * .98, "gold")
+    ribbon(d, 14, round(.35 * SHEET), round((trophy - 1.3) * SHEET) - 14, round(1.15 * SHEET), frame)
     return im
 
 
-def board(w, h, frame, slots):
-    """A blueprint for a chapter's steps. slots: (x, y, difficulty, radius)."""
+def board(w, h, frame):
+    """A blueprint for a chapter's steps."""
     W, H = round(w * SHEET), round(h * SHEET)
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
@@ -102,11 +95,50 @@ def board(w, h, frame, slots):
     for i, y in enumerate(range(27, H - 12, 12)):
         d.line([13, y, W - 15, y], fill=grid if i % 4 else strong)
     d.rounded_rectangle([11, 19, W - 13, H - 11], 9, outline=rgb(FRAMES[frame][0]))
-    for x, y, level, r in slots:  # colored badge under each step
-        x, y, r = x * SHEET, y * SHEET, r * SHEET
-        d.ellipse([x - r + 1, y - r + 2, x + r + 1, y + r + 2], fill=mix(dark, "#0E1424", .7))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(SLOTS[level][0]), outline=mix(SLOTS[level][0], "#FFFFFF", .5))
     return im
+
+
+def shapes():
+    """The buttons behind the icons, as FTB Quests shapes: {name: (picture, clickable area)}.
+
+    The game draws a shape and its icon around the same middle, so icons stay centered at every zoom.
+    A slot or award painted on a sheet would be up to two pixels off.
+    """
+    side, big = 128, 512
+    c = big / 2
+
+    def draw(paint):
+        im = Image.new("RGBA", (big, big))
+        paint(ImageDraw.Draw(im))
+        return im.resize((side, side), Image.LANCZOS)
+
+    def outline(kind, r):
+        if kind == "hexagon":
+            return [(c + r * math.sin(i * math.tau / 6), c - r * math.cos(i * math.tau / 6)) for i in range(6)]
+        points = []  # a cogwheel with eight teeth, or a circle
+        for i in range(360):
+            tooth = kind == "gear" and (i + 11.25) % 45 < 22.5
+            q = r if kind != "gear" or tooth else r * .87
+            points.append((c + q * math.sin(math.radians(i)), c - q * math.cos(math.radians(i))))
+        return points
+
+    made = {}
+    for level, (ring, inside) in SLOTS.items():
+        def slot(d, ring=ring, inside=inside):
+            d.polygon(outline("circle", 254), fill=mix(ring, "#000000", .35))
+            d.polygon(outline("circle", 240), fill=rgb(ring))
+            d.polygon(outline("circle", 206), fill=rgb(inside))
+        made[f"slot_{level}"] = slot
+        for kind in ("circle", "hexagon", "gear"):
+            def step(d, kind=kind, ring=ring):
+                d.polygon(outline(kind, 254), fill=mix(ring, "#000000", .45))
+                d.polygon(outline(kind, 240), fill=rgb(ring))
+                d.polygon(outline(kind, 200 if kind != "gear" else 214), fill=mix(ring, "#FFFFFF", .5))
+                d.polygon(outline("circle" if kind == "gear" else kind, 188 if kind != "gear" else 176), fill=rgb("#33363F"))
+            made[f"{kind}_{level}"] = step
+    made["award"] = lambda d: rosette(d, c, c, big / 2 / AWARD, "gold")
+    solid = {name: draw(lambda d, n=name: d.polygon(outline(n.split("_")[0], 254 if n != "award" else 254 / AWARD), fill="white")) for name in made}
+    return {name: (draw(paint), solid[name]) for name, paint in made.items()}
 
 
 def title(w, frame):

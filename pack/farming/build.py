@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 OFF = [{"type": "neoforge:false"}]
 FD = "farmersdelight:"
 FC = "farm_and_charm:"
@@ -28,7 +28,7 @@ MERGE = {
     FD + "raw_pasta": [FC + "raw_pasta"],
     FD + "chicken_cuts": [FC + "chicken_parts"],
     FD + "cooked_chicken_cuts": [FC + "cooked_chicken_parts"],
-    FD + "wheat_dough": ["create:dough", FC + "dough", "bakery:dough"],
+    FD + "wheat_dough": ["create:dough", FC + "dough"],
     FC + "butter": ["zenadesidelight:butter"],
     "ubesdelight:garlic": ["zenadesidelight:garlic"],
     "ubesdelight:ginger": ["zenadesidelight:ginger"],
@@ -128,7 +128,57 @@ SEASONS = {
     "zenadesidelight:star_anise_crop": [AUTUMN, WINTER],
     "zenadesidelight:cashew_sapling": [SUMMER],
     "zenadesidelight:cinnamon_sapling": [SPRING, SUMMER],
+    "ubesdelight:lemongrass_crop": [SPRING, SUMMER],
+    "meadow:alpine_birch_sapling": [SPRING, AUTUMN],
+    "meadow:pine_sapling": [SPRING, AUTUMN, WINTER],
+    "meadow:yellow_pine_sapling": [SPRING, AUTUMN, WINTER],
 }
+
+# Seeds and harvests that show their seasons when hovered. Serene Seasons only knows the names of the
+# blocks above, so without this list most seeds and all harvests would show nothing.
+ITEM_SEASONS = {item: when for items, when in [
+    ("minecraft:wheat minecraft:wheat_seeds", [SUMMER, AUTUMN]),
+    ("minecraft:potato", [SPRING]),
+    ("minecraft:carrot", [SPRING, AUTUMN]),
+    ("minecraft:beetroot minecraft:beetroot_seeds minecraft:pumpkin minecraft:pumpkin_seeds", [AUTUMN]),
+    ("minecraft:melon minecraft:melon_slice minecraft:melon_seeds minecraft:cocoa_beans minecraft:sugar_cane "
+     "minecraft:cactus minecraft:torchflower minecraft:torchflower_seeds minecraft:pitcher_plant minecraft:pitcher_pod", [SUMMER]),
+    ("minecraft:sweet_berries", [WINTER, SPRING]),
+    ("minecraft:bamboo", [SPRING, SUMMER]),
+    (FD + "cabbage " + FD + "cabbage_seeds", [AUTUMN, WINTER]),
+    (FD + "onion " + FC + "onion", [SPRING, AUTUMN]),
+    (FD + "rice " + FD + "rice_panicle", [SUMMER, AUTUMN]),
+    (f"{FD}tomato {FD}tomato_seeds {FC}tomato {FC}tomato_seeds", [SUMMER]),
+    (f"{FC}strawberry {FC}strawberry_seeds", [SPRING, SUMMER]),
+    (f"{FC}lettuce {FC}lettuce_seeds", [SPRING, AUTUMN]),
+    (f"{FC}corn {FC}kernels", [SUMMER, AUTUMN]),
+    (f"{FC}barley {FC}barley_seeds", [AUTUMN, WINTER, SPRING]),
+    (f"{FC}oat {FC}oat_seeds", [SPRING, AUTUMN]),
+    ("supplementaries:flax supplementaries:flax_seeds", [SPRING]),
+    ("brewery:hops", [SUMMER, AUTUMN]),
+    ("ubesdelight:ube ubesdelight:lemongrass ubesdelight:lemongrass_seeds", [SPRING, SUMMER]),
+    ("ubesdelight:garlic ubesdelight:ginger zenadesidelight:garlic zenadesidelight:ginger", [SUMMER, AUTUMN]),
+    ("vinery:red_grape vinery:red_grape_seeds vinery:white_grape vinery:white_grape_seeds", [SUMMER, AUTUMN]),
+    ("vinery:savanna_grapes_red vinery:savanna_grape_seeds_red vinery:savanna_grapes_white vinery:savanna_grape_seeds_white", [SUMMER, AUTUMN]),
+    ("vinery:taiga_grapes_red vinery:taiga_grape_seeds_red vinery:taiga_grapes_white vinery:taiga_grape_seeds_white", [AUTUMN, WINTER]),
+    ("vinery:jungle_grapes_red vinery:jungle_grape_seeds_red vinery:jungle_grapes_white vinery:jungle_grape_seeds_white", [SPRING, SUMMER]),
+    ("vinery:cherry vinery:dark_cherry_sapling", [SPRING, SUMMER]),
+    ("vinery:apple_tree_sapling meadow:alpine_birch_sapling", [SPRING, AUTUMN]),
+    ("meadow:pine_sapling meadow:yellow_pine_sapling", [AUTUMN, WINTER, SPRING]),
+    ("herbalbrews:coffee_beans herbalbrews:hibiscus", [SUMMER]),
+    ("herbalbrews:lavender herbalbrews:lavender_blossom herbalbrews:green_tea_leaf herbalbrews:tea_blossom", [SPRING, SUMMER]),
+    ("herbalbrews:rooibos_leaf", [SUMMER, AUTUMN]),
+    ("herbalbrews:yerba_mate_leaf", [AUTUMN, WINTER]),
+    ("zenadesidelight:bay_leaves zenadesidelight:tejpat_seeds zenadesidelight:cinnamon zenadesidelight:cinnamon_sapling", [SPRING, SUMMER]),
+    ("zenadesidelight:red_chili zenadesidelight:green_chili zenadesidelight:chili_pepper_seeds zenadesidelight:cloves", [SUMMER, AUTUMN]),
+    ("zenadesidelight:coriander zenadesidelight:coriander_seeds zenadesidelight:fennel", [SPRING, AUTUMN]),
+    ("zenadesidelight:cumin", [WINTER, SPRING]),
+    ("zenadesidelight:peppercorn zenadesidelight:raw_cashew zenadesidelight:cashew_sapling", [SUMMER]),
+    ("zenadesidelight:star_anise", [AUTUMN, WINTER]),
+] for item in items.split()}
+# These grow in caves, in the Nether or on any oak, so no season slows them down.
+YEAR_ROUND = ["minecraft:apple", "minecraft:nether_wart", "minecraft:glow_berries", "minersdelight:cave_carrot",
+              "mynethersdelight:bullet_pepper", "mynethersdelight:powder_cannon", "mynethersdelight:ghasmati"]
 
 files = {}
 
@@ -326,6 +376,8 @@ def main(mod_folder, output):
     for season in (SPRING, SUMMER, AUTUMN, WINTER):
         blocks = [b for b, when in SEASONS.items() if season in when]
         put(f"sereneseasons/tags/block/{season}_crops.json", tag(blocks))
+        put(f"sereneseasons/tags/item/{season}_crops.json", tag([i for i, when in ITEM_SEASONS.items() if season in when]))
+    put("sereneseasons/tags/item/year_round_crops.json", tag(YEAR_ROUND))
 
     deps = ["farmersdelight", "farm_and_charm", "candlelight", "bakery", "brewery", "vinery",
             "herbalbrews", "meadow", "sereneseasons", "ubesdelight", "zenadesidelight", "moredelight", "minersdelight",

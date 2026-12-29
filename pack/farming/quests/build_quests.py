@@ -14,7 +14,7 @@ from pathlib import Path
 
 import art
 from food_collections import COLLECTIONS
-from milestones import ICONS, MILESTONES
+from milestones import GOALS, ICONS, MILESTONES
 from more_collections import MORE_COLLECTIONS
 from pages import BULK, DECOR, GROUPS, ICONS as QUEST_ICONS, ONE_TREE, PATH_PAGES, SET_PAGES
 from paths import PATHS
@@ -29,7 +29,9 @@ ART = "neoplexnames:textures/quests/"  # the players' jar, see pack/names
 COLORS = {"farm": ["green", "coral", "blue", "gold"], "table": ["coral", "teal", "gold", "blue"], "sea": ["teal", "coral", "gold", "purple"],
           "workshop": ["gold", "blue", "coral", "teal", "purple", "green"], "sky": ["blue", "coral", "gold", "green"],
           "nether": ["red", "gold", "purple"], "night": ["purple", "gold", "pink", "teal"]}
-LEVELS = {1: "Easy", 2: "Medium", 3: "Hard", 4: "Very hard", 5: "Legendary"}
+ABOUT = {(title, item): text for title, item, text in  # what each collection item does or how to get it, from describe.py
+         (line.split("\t") for line in Path(__file__).with_name("descriptions.tsv").read_text(encoding="utf-8").splitlines())}
+SHORT = 110  # characters: a longer text shows its first sentence under the title and the rest when the quest is open
 XP = {1: 10, 2: 25, 3: 60, 4: 150, 5: 400}
 PLEX = {1: 1, 2: 2, 3: 5, 4: 12, 5: 40}
 SINGLE = {"aquaculture:minnow", "create:chocolate_bucket", "create:honey_bucket", "ubesdelight:ube_cake"}  # don't stack, so one is enough
@@ -285,13 +287,16 @@ def check_paths():
 def describe(lang, qid, title, subtitle, text):
     if title:
         lang[f"quest.{qid}.title"] = title
+    if len(subtitle) > SHORT:
+        subtitle, _, rest = subtitle.partition(". ")
+        subtitle, text = subtitle + ".", " ".join(filter(None, (rest, text)))
     lang[f"quest.{qid}.quest_subtitle"] = subtitle
     if text:
         lang[f"quest.{qid}.quest_desc"] = [text]
 
 
 def item_set(title, icon, text, mod, items, trophy):
-    """Text, trophy and goals of a collection. Goal: (key, task, difficulty, Plex, title and text)."""
+    """Text, trophy and goals of a collection. Goal: (key, task, difficulty, Plex, title and texts)."""
     names = [i if ":" in i else f"{mod}:{i}" for i in items.split()]
     level = {i: DIFFICULTY[title, i] for i in names}
     bulk, goals = BULK.get(title, {}), []
@@ -299,7 +304,7 @@ def item_set(title, icon, text, mod, items, trophy):
         n = level[item]
         count, plex = (1, PLEX[n]) if item in SINGLE else bulk.get(n, (1, PLEX[n]))
         key = f"{title}/{short}"
-        goals.append((key, task(key, item, count), n, plex, {}))
+        goals.append((key, task(key, item, count), n, plex, {"about": ABOUT[title, item]}))
     if any(goal[1].get("count", 1) > 1 for goal in goals):
         text += " Bring the amount shown. You keep the items."
     return text + " The trophy is yours when the set is done.", trophy, goals
@@ -322,7 +327,7 @@ def milestone_set(title, icon, text, kind, entries, trophy):
     made = []
     for name, what, count, level in goals:
         key = f"{title}/{what}/{count}"
-        extra = {"title": name}
+        extra = {"title": name, "about": GOALS[what.split(":")[1]]}
         if kind == "stat":
             extra["icon"] = "minecraft:" + ICONS[what.split(":")[1]]
         if what.endswith("_one_cm"):
@@ -337,6 +342,11 @@ def main(out, art_out):
     art_out.mkdir(parents=True, exist_ok=True)
     for old in art_out.glob("*.png"):
         old.unlink()
+    shapes = art_out / "shapes"
+    for name, (picture, solid) in art.shapes().items():
+        (shapes / name).mkdir(parents=True, exist_ok=True)
+        picture.save(shapes / name / "outline.png")  # the layer the game colors by progress
+        solid.save(shapes / name / "shape.png")  # where it can be clicked
     (out / "chapters").mkdir(parents=True, exist_ok=True)
     (out / "lang").mkdir(exist_ok=True)
     lang = {"file.0000000000000001.title": "Neoplex Quests"}
@@ -378,34 +388,33 @@ def main(out, art_out):
             length = len(name) * 0.4 + 1.0
             book.add(book.draw(art.title(length, color)), *at(0.9 + length / 2, 0.7), length + 20 / art.SHEET, 1.2 + 6 / art.SHEET, 3)
             book.label(name, at, 1.4, 0.62, length)
-            slots = []
             for title, (name, what, count, level, _, text, *reward) in ((t, q) for t in box for q in chapters[t]):
                 key = f"{title}/{name}"
                 spot = 2.0 + spots[key][0] * 2.25, 3.0 + spots[key][1] * 2.1
-                q = {"icon_scale": 1.2, "id": uid(key), "x": spot[0], "y": top + spot[1]}
+                q = {"id": uid(key), "x": spot[0], "y": top + spot[1]}
                 if name in QUEST_ICONS:
                     q["icon"] = stack(QUEST_ICONS[name])
                 if needs[key]:
                     q["dependencies"] = [uid(n) for n in needs[key]]
                 leads = sum(key in n for n in needs.values())
                 if not any(n.startswith(title + "/") for n in needs[key]):  # a chapter's first quests
-                    q |= {"shape": "hexagon", "size": 1.8}
+                    shape, size, icon_size = "hexagon", 2.45, 0.86
                 elif level >= 4:
-                    q |= {"shape": "gear", "size": 1.45}
-                elif leads > 1:
-                    q["size"] = 1.5
-                slots.append((*spot, level, q.get("size", 1) * (0.53 if "shape" in q else 0.45) + 0.09))
+                    shape, size, icon_size = "gear", 2.0, 0.87
+                else:
+                    shape, size, icon_size = "circle", 1.8 if leads > 1 else 1.3, 0.96
+                q |= {"icon_scale": icon_size, "shape": f"neoplex_{shape}_{level}", "size": size}
                 q["rewards"] = [xp_reward(key, XP[level]), money_reward(key, PLEX[level], lang)]
                 if reward:
                     q["rewards"].append(item_reward(key, *reward))
                 q["tasks"] = [task(key, what, count)]
-                describe(lang, q["id"], name, LEVELS[level], text)
+                describe(lang, q["id"], name, text, "")
                 away = [n for n in needs[key] if n not in column]
                 if away:  # lines can't cross pages, so say it
                     first = " and ".join(f"{n.split('/')[1]} ({page_of[n.split('/')[0]]})" for n in away)
-                    lang[f"quest.{q['id']}.quest_desc"] += ["", f"First finish {first}."]
+                    lang.setdefault(f"quest.{q['id']}.quest_desc", []).append(f"First finish {first}.")
                 made.append(q)
-            book.add(book.draw(art.board(w, h, color, slots)), *at(w / 2, h / 2), w, h, 2)
+            book.add(book.draw(art.board(w, h, color)), *at(w / 2, h / 2), w, h, 2)
             top += h + 2.2
         book.finish(scenery, DECOR[page].split())
         write(group, page, icon, made, book)
@@ -427,23 +436,23 @@ def main(out, art_out):
             at, color = book.box(left, top, width, h, angle), COLORS[scenery][number % len(COLORS[scenery])]
             cells = [(1.0 + (n % COLUMNS + 0.5) * CELL, 2.8 + (n // COLUMNS + 0.5) * CELL) for n in range(len(goals))]
             medal = width - 1.6, 1.15
-            drawing = art.sheet(width, h, color, [(*cell, goal[2]) for cell, goal in zip(cells, goals)], medal)
+            drawing = art.sheet(width, h, color, medal[0])
             book.add(book.draw(drawing), *at(width / 2, h / 2), width, h, 2, angle)
             book.label(name, at, 1.1, 0.9, width - 4.6, angle)
             for n, (key, goal, level, plex, extra) in enumerate(goals):
                 x, y = at(*cells[n])
                 qid = uid(key)
-                describe(lang, qid, extra.get("title"), LEVELS[level], extra.get("text"))
-                made.append({"icon_scale": 1.3, "id": qid, "rewards": [xp_reward(key, XP[level]), money_reward(key, plex, lang)], "tasks": [goal],
+                describe(lang, qid, extra.get("title"), extra["about"], extra.get("text"))
+                made.append({"icon_scale": 0.95, "id": qid, "rewards": [xp_reward(key, XP[level]), money_reward(key, plex, lang)], "tasks": [goal],
                              **({"icon": stack(extra["icon"])} if "icon" in extra else {}),
-                             "shape": "none", "x": round(x, 4), "y": round(y, 4)})
+                             "shape": f"neoplex_slot_{level}", "size": 1.42, "x": round(x, 4), "y": round(y, 4)})
             key = f"{title}/trophy"
             x, y = (round(c, 4) for c in at(*medal))
             bonus = min(200, max(10, round(sum(g[3] for g in goals) / 25) * 5))  # a fifth of the set; Neoplex Core pays 200 at most
             made.append({"dependencies": [uid(g[0]) for g in goals], "hide_dependency_lines": True, "icon": stack(trophy),
                          "id": uid(key), "rewards": [xp_reward(key, 500), item_reward(key, trophy, 1), money_reward(key, bonus, lang)],
-                         "shape": "none", "size": 1.4, "tasks": [task(key, "check", 1)], "x": x, "y": y})
-            describe(lang, uid(key), name, "Finish the whole set", text)
+                         "shape": "neoplex_award", "size": 3.77, "icon_scale": 0.38, "tasks": [task(key, "check", 1)], "x": x, "y": y})
+            describe(lang, uid(key), name, "The prize for finishing the whole set.", text)
             tops[column] += h + GAP
         book.finish(scenery, DECOR[page].split())
         write(group, page, icon, made, book)
