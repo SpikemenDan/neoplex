@@ -25,8 +25,8 @@ import org.joml.Matrix4f;
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
-    static final double RANGE = 14.0, FULL = 5.0; // full strength within FULL blocks, gone at RANGE
-    static final float MAX_ALPHA = 0.4f, HEIGHT = 1.2f;
+    static final double RANGE = 16.0, FULL = 6.0; // full strength within FULL blocks, gone at RANGE
+    static final float FADE = 0.5f, LINE = 0.85f, HEIGHT = 1.3f, LINE_H = 0.08f; // soft fade, crisp ground line
     /** Green around players' Safe Zones, blue around government land. */
     static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xE0, 0x30}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
@@ -44,7 +44,7 @@ public final class SafeShimmer {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        if (ClientStatus.current == null || !ClientConfig.BORDERS.get()) return;
+        if (ClientStatus.current == null || !ClientConfig.BORDERS.get() || mc.options.hideGui) return; // off by choice, or hidden with F1
         if (opac == null) {
             opac = ModList.get().isLoaded("openpartiesandclaims");
             if (opac) claims = OpacClaims::kind;
@@ -129,34 +129,46 @@ public final class SafeShimmer {
         return false;
     }
 
-    /** One chunk edge, 16 blocks long, each block a short glowing curtain that follows the ground. */
+    /**
+     * One chunk edge, 16 blocks long: a thin bright line on the ground with a soft fade above it. Strength is worked out
+     * at each block corner, so neighbouring blocks join smoothly instead of stepping block by block.
+     */
     private static boolean edge(BufferBuilder bb, Matrix4f m, int kind, Minecraft mc, Vec3 cam, Vec3 me, float time, int x, int z, int sx, int sz) {
         boolean drew = false;
         int[] rgb = COLORS[kind];
+        int py = (int) Math.floor(me.y);
         for (int i = 0; i < 16; i++) {
             int bx = x + sx * i, bz = z + sz * i;
-            double mx = bx + sx * 0.5, mz = bz + sz * 0.5;
-            double d = Math.sqrt((mx - me.x) * (mx - me.x) + (mz - me.z) * (mz - me.z));
-            if (d > RANGE) continue;
-            float near = (float) Math.min(1, (RANGE - d) / (RANGE - FULL));
-            float shimmer = 0.88f + 0.12f * (float) Math.sin(time * 1.6 + (bx + bz) * 0.45);
-            float a = MAX_ALPHA * STRENGTH[kind] * near * near * shimmer;
-            if (a < 0.01f) continue;
-            // Ground height on both sides of the edge, so the glow sits on the surface
-            int py = (int) Math.floor(me.y);
+            float a1 = strength(kind, me, time, bx, bz), a2 = strength(kind, me, time, bx + sx, bz + sz);
+            if (a1 < 0.01f && a2 < 0.01f) continue;
             int y = Math.max(ground(mc, bx, bz, py), ground(mc, bx - sz, bz - sx, py)); // both sides of the edge
             float x1 = (float) (bx - cam.x), z1 = (float) (bz - cam.z);
             float x2 = x1 + sx, z2 = z1 + sz;
-            float y0 = (float) (y + 0.01 - cam.y), y1 = y0 + HEIGHT;
-            int ab = Math.round(a * 255);
-            int at = 0; // fades to nothing at the top
-            bb.addVertex(m, x1, y0, z1).setUv(0, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
-            bb.addVertex(m, x2, y0, z2).setUv(1, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
-            bb.addVertex(m, x2, y1, z2).setUv(1, 0).setColor(rgb[0], rgb[1], rgb[2], at);
-            bb.addVertex(m, x1, y1, z1).setUv(0, 0).setColor(rgb[0], rgb[1], rgb[2], at);
+            float y0 = (float) (y + 0.01 - cam.y), yl = y0 + LINE_H, y1 = y0 + HEIGHT;
+            // the soft fade (texture rows 0..62: clear at the top, strongest at the bottom)
+            quad(bb, m, rgb, x1, z1, x2, z2, yl, y1, Math.round(a1 * FADE * 255), Math.round(a2 * FADE * 255), 0.97f, 0f);
+            // the line on the ground (the texture's solid bottom row)
+            quad(bb, m, rgb, x1, z1, x2, z2, y0, yl, Math.round(a1 * LINE * 255), Math.round(a2 * LINE * 255), 1f, 0.985f);
             drew = true;
         }
         return drew;
+    }
+
+    /** How strong the border is at one block corner: full up close, gone at RANGE, with a slow wave along the edge. */
+    private static float strength(int kind, Vec3 me, float time, int cx, int cz) {
+        double d = Math.sqrt((cx - me.x) * (cx - me.x) + (cz - me.z) * (cz - me.z));
+        if (d >= RANGE) return 0;
+        float near = (float) Math.min(1, (RANGE - d) / (RANGE - FULL));
+        float wave = 0.85f + 0.15f * (float) Math.sin(time * 1.1 + (cx + cz) * 0.2);
+        return STRENGTH[kind] * near * near * wave;
+    }
+
+    private static void quad(BufferBuilder bb, Matrix4f m, int[] rgb, float x1, float z1, float x2, float z2, float yb, float yt, int ab1, int ab2, float vb, float vt) {
+        int at1 = vt == 0f ? 0 : ab1, at2 = vt == 0f ? 0 : ab2; // the fade ends clear at its top
+        bb.addVertex(m, x1, yb, z1).setUv(0, vb).setColor(rgb[0], rgb[1], rgb[2], ab1);
+        bb.addVertex(m, x2, yb, z2).setUv(1, vb).setColor(rgb[0], rgb[1], rgb[2], ab2);
+        bb.addVertex(m, x2, yt, z2).setUv(1, vt).setColor(rgb[0], rgb[1], rgb[2], at2);
+        bb.addVertex(m, x1, yt, z1).setUv(0, vt).setColor(rgb[0], rgb[1], rgb[2], at1);
     }
 
     /** The floor nearest your own height, so the glow sits on the ground above and in caves or tunnels. */
