@@ -30,7 +30,7 @@ hash = "51ccbd278fb5afb1d551263309b3f777ffa8aa71b492a3836771bc334c72d9c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/backpacks_and_shops.snbt"
-hash = "910af2504f531d84d332ae10ccc442a1f064fb4980a4d4f8a8bf3c12d1f389f5"
+hash = "3ea6e5bd7f3db6d9043978d84cd2779d9b2ef05c21877683072e0321fdbc7e1f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bake_brew_and_dine.snbt"
@@ -130,7 +130,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "a09490fd3b3cb6c1324ce61b5b2cd0a91e6594daa9914c4b7bee1fc7f157f727"
+hash = "8546a8f9f8c285747d09e735d63d42ccf8f6743ff8bcf587e56508f40d023c26"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -608,20 +608,20 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.26.1.jar"
-hash = "34afa4d29fda4877db3f10f161596b42da01a8263be738d3fa92e3d42d722e87"
+file = "mods/neoplex-core-0.26.2.jar"
+hash = "8afeb185b7cb2ec78a165c24fd5edfce1397646207cb9f796bd85b6719d36ad4"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.3.2.jar"
-hash = "125ea8dd122b5b795b115fc82315deda313368b2723bc232c13a932afa8478e5"
+file = "mods/neoplex-fixes-1.3.4.jar"
+hash = "e0c60c598332bdc3642e2e3c364da70682cea3b7ca3aca648c884e2638fec891"
 
 [[files]]
-file = "mods/neoplex-names-1.2.1.jar"
-hash = "7720cdbfe16deffced6235d24db2789da27b440b998b17f9c9855aa9b8395421"
+file = "mods/neoplex-names-1.2.2.jar"
+hash = "a6a01f7e668fd3bb3e5ec59e830de90fdaa0107424016bf385b869e1e2de25c2"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
@@ -947,11 +947,19 @@ hash = "0a842bf6a494b876a0fb4b715eb6d5ead3e5dd5a8096af821a6ee47ece6a6cc4"
 
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/data/c/tags/item/hidden_from_recipe_viewers.json"
-hash = "c4b089a740577d33241a16e66e715eb8f3fa668293c8c137a5cc231c127eab0f"
+hash = "b487bcc999697637731cc851c0c0c84f067ecafc71ff1601d46870c2db3f0926"
 
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/data/lootr/loot_table/reward/trophy.json"
 hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/numismatics/advancement/recipes/misc/crafting/salepoint.json"
+hash = "8977c75936b5219ae83fc02a5ea1bc1a63be45c3023feafa2ef902c2218c9d87"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/numismatics/recipe/crafting/salepoint.json"
+hash = "8977c75936b5219ae83fc02a5ea1bc1a63be45c3023feafa2ef902c2218c9d87"
 
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"

@@ -297,7 +297,6 @@ banking_guide: Use it on a Blaze Burner for a banker.
 andesite_depositor: Pay one kind of coin for a redstone pulse.
 brass_depositor: Pay any price for a redstone pulse. Good for doors and rides.
 vendor: Your own shop in one block. Set an item and a price.
-salepoint: Sells straight from machines and tanks.
 white_card: Pays from the bank instead of with coins.
 white_id_card: Shows doors and shops who you are.
 white_authorized_card: Lets others pay from an account.

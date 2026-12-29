@@ -61,7 +61,6 @@ PATHS = [
         ("Pay to Enter", "numismatics:andesite_depositor", 1, 2, "Getting Started/Visit the Bank; Create: First Machines/Press", "Pay one kind of coin for a redstone pulse."),
         ("Any Price", "numismatics:brass_depositor", 1, 2, "Pay to Enter; Trains/Sturdy Sheets", "Pay any price for a redstone pulse. Good for doors and rides."),
         ("Your Own Shop", "numismatics:vendor", 1, 2, "Pay to Enter; Create: Brass and Beyond/Electron Tube", "Your own shop in one block. Set an item and a price."),
-        ("Factory Outlet", "numismatics:salepoint", 1, 3, "Your Own Shop; Create: Brass and Beyond/Precision Mechanism", "Sells straight from machines and tanks."),
         ("Blaze Banker", "numismatics:banking_guide", 1, 2, "Pay to Enter; Trains/Sturdy Sheets; Create: Brass and Beyond/Catch a Blaze", "Use it on a Blaze Burner for a banker."),
         ("Bank Card", "numismatics:white_card", 1, 3, "Blaze Banker; Create: Brass and Beyond/Precision Mechanism", "Pays from the bank instead of with coins."),
         ("Shared Card", "numismatics:white_authorized_card", 1, 3, "Bank Card", "Lets others pay from an account."),
