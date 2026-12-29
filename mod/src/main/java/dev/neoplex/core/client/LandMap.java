@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * The map on the Land tab: the land you've seen with everyone's claims over it. Scroll to zoom, drag to look around,
- * click to pick chunks with a brush of 1×1 to 4×4. The server sends the claims for the area around the view's centre.
+ * left-click to pick chunks with a brush of 1×1 to 4×4, right-click to take them off. The server sends the claims for the area around the view's centre.
  */
 final class LandMap {
     static final int[] ZOOMS = {4, 6, 8, 12, 16, 24, 32};
@@ -325,8 +325,18 @@ final class LandMap {
         return mx >= vx && mx < vx + vw && my >= Math.max(vy, clipTop) && my < Math.min(vy + vh, clipBottom);
     }
 
+    private static int pressButton;
+
+    /** Left click picks chunks (drag to move the map), right click takes them off the pick. */
     static boolean mousePressed(double mx, double my, int button) {
+        if (button == 1) {
+            if (picker != 0 || !inView(mx, my)) return false;
+            pressed = true; dragged = false; pressButton = 1;
+            pressX = lastX = mx; pressY = lastY = my;
+            return true;
+        }
         if (button != 0) return false;
+        pressButton = 0;
         for (Btn b : BUTTONS) if (mx >= b.x0() && mx < b.x1() && my >= b.y0() && my < b.y1()) { b.run().run(); return true; }
         if (picker != 0) { picker = 0; return true; }
         if (!inView(mx, my)) return false;
@@ -350,7 +360,7 @@ final class LandMap {
     static boolean mouseReleased(double mx, double my) {
         if (!pressed) return false;
         pressed = false;
-        if (!dragged && inView(mx, my)) toggle(brushAt(mx, my));
+        if (!dragged && inView(mx, my)) toggle(brushAt(mx, my), pressButton == 0);
         return true;
     }
 
@@ -363,9 +373,9 @@ final class LandMap {
     /** Short windows (Minecraft's default 854x480) drop the heading and legend and shrink the map. */
     static boolean compact(int areaTop, int areaBottom) { return areaBottom - areaTop < 250; }
 
-    private static void toggle(int[] at) {
+    private static void toggle(int[] at, boolean add) {
         long clicked = ChunkPos.asLong(at[0] + (brush - 1) / 2, at[1] + (brush - 1) / 2);
-        boolean remove = PICKED.contains(clicked);
+        boolean remove = !add;
         boolean govBrush = code(ChunkPos.getX(clicked), ChunkPos.getZ(clicked)) == 'g'; // the clicked chunk decides the kind
         for (int dz = 0; dz < brush; dz++)
             for (int dx = 0; dx < brush; dx++) {

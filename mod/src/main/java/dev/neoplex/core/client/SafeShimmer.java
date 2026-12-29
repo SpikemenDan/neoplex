@@ -26,9 +26,9 @@ import org.joml.Matrix4f;
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
     static final double RANGE = 16.0;
-    static final float MAX_ALPHA = 0.7f, HEIGHT = 0.9f;
+    static final float MAX_ALPHA = 0.7f, HEIGHT = 1.8f;
     /** Green around players' Safe Zones, blue around government land. */
-    static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xF0, 0x70}};
+    static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xE0, 0x30}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
     static final float[] STRENGTH = {0, 1, 1, 0.5f};
     private static Boolean opac;
@@ -164,7 +164,8 @@ public final class SafeShimmer {
         var pos = new net.minecraft.core.BlockPos.MutableBlockPos();
         for (int y = near + 8; y > near - 16; y--) {
             var st = mc.level.getBlockState(pos.set(x, y - 1, z));
-            if (st.blocksMotion() && !(st.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock)) return y;
+            if (!st.blocksMotion() || st.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) continue;
+            if (!mc.level.getBlockState(pos.set(x, y, z)).blocksMotion()) return y; // open space above: a floor, in a cave or tunnel too
         }
         return near;
     }

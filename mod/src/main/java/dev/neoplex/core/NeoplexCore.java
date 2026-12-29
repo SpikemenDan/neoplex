@@ -104,6 +104,18 @@ public final class NeoplexCore {
             if (Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.get() == 256L) Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.set(64L);
             if (Config.PLUNDERER_LAND_FEE_PER_CHUNK.get() == 32L) Config.PLUNDERER_LAND_FEE_PER_CHUNK.set(8L);
         }
+        // Government land shows as "Government Land" in the border glow's blue, under the minimap and on the map
+        if (!d.extra.getBoolean("govLandLook")) {
+            try {
+                var cfg = dev.neoplex.core.opac.Opac.api(server).getPlayerConfigs().getServerClaimConfig();
+                cfg.tryToSet(xaero.pac.common.server.player.config.api.PlayerConfigOptions.CLAIMS_NAME, "Government Land");
+                cfg.tryToSet(xaero.pac.common.server.player.config.api.PlayerConfigOptions.CLAIMS_COLOR, 0x8CC8FF);
+                d.extra.putBoolean("govLandLook", true);
+                changed = true;
+            } catch (Throwable t) {
+                LOGGER.warn("Couldn't name government land: {}", t.toString());
+            }
+        }
         // New players start as Settlers now: move servers still on the old Drifter default
         if (!d.extra.getBoolean("settlerStart")) {
             d.extra.putBoolean("settlerStart", true);

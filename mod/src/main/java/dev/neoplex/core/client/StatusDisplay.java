@@ -176,6 +176,7 @@ public final class StatusDisplay {
     static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
+        vignette(g, ClientStatus.current, net.minecraft.Util.getMillis());
         ClientConfig.Mode mode = ClientConfig.MODE.get();
         if (mode == ClientConfig.Mode.HIDDEN) return;
         Font font = mc.font;
@@ -279,33 +280,67 @@ public final class StatusDisplay {
         }
     }
 
-    /** One quiet strip: season, time, then a zone dot and the bank. */
+    /** Three quiet rows, right-aligned: season and day with the time, a zone dot with the zone, then the bank. */
     static void renderCompact(GuiGraphics g, Minecraft mc, Font font, StatusPayload s, String bank, String clock, boolean overworld, int[] sc, String key) {
-        int w = 6;
-        if (overworld) w += 18 + font.width(clock) + 6;
-        if (s != null) w += (overworld ? 9 : 0) + 12 + font.width(bank) + 6 + font.width(" (00)");
-        if (w <= 6) return;
-        int h = 20;
+        String line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
+        int gl = s == null ? 0 : graceLeft(s, net.minecraft.Util.getMillis());
+        String zone = s == null ? "" : (s.safe() ? "Safe Zone" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
+        int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock));
+        int w2 = s == null ? 0 : 9 + font.width(zone);
+        String money = s == null ? "" : bank + (s.debt().isEmpty() ? "" : "  owes " + s.debt());
+        int w3 = s == null ? 0 : 9 + font.width(money);
+        int w = Math.max(w1, Math.max(w2, w3));
+        if (w <= 0) return;
+        int rows = s == null ? 1 : 3, h = rows * 11;
         int sw = g.guiWidth(), shh = g.guiHeight();
         int ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
         ClientConfig.Corner c = ClientConfig.CORNER.get();
-        int x = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT) ? ox : sw - w - ox;
+        boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT;
         int y = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT) ? oy : shh - h - oy;
         if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc);
-        card(g, x, y, w, h, sc);
-        int tx = x + 4;
+        // each row lines up with the screen edge on its side
+        int x = left ? ox : sw - ox - w1;
         if (overworld) {
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-            g.blit(hud("rosette_" + key), tx, y + 2, 16, 16, 0, 0, 64, 64, 64, 64);
-            g.drawString(font, clock, tx + 18, y + 6, INK, true);
-            tx += 18 + font.width(clock) + 6;
+            g.blit(hud("rosette_" + key), x, y - 1, 11, 11, 0, 0, 64, 64, 64, 64);
+            x += 14;
         }
-        if (s != null) {
-            if (overworld) { g.fill(tx, y + 5, tx + 1, y + h - 5, 0x80FFFFFF); tx += 7; }
-            dot(g, tx + 2, y + 8, s.safe(), 0f);
-            g.drawString(font, bank, tx + 10, y + 6, INK, true);
-            int gl = graceLeft(s, net.minecraft.Util.getMillis());
-            if (gl > 0) g.drawString(font, "(" + gl + ")", tx + 14 + font.width(bank), y + 6, ROGUE_INK, true);
+        g.drawString(font, line1, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
+        if (!clock.isEmpty()) g.drawString(font, clock, x + font.width(line1) + 6, y + 1, INK, true);
+        if (s == null) return;
+        x = left ? ox : sw - ox - w2;
+        dot(g, x + 1, y + 13, s.safe(), 0f);
+        g.drawString(font, zone, x + 9, y + 12, s.safe() ? SAFE_INK : ROGUE_INK, true);
+        x = left ? ox : sw - ox - w3;
+        coinMark(g, x + 1, y + 24);
+        g.drawString(font, bank, x + 9, y + 23, INK, true);
+        if (!s.debt().isEmpty()) g.drawString(font, "owes " + s.debt(), x + 9 + font.width(bank + "  "), y + 23, ROGUE_INK, true);
+    }
+
+    /** "Spring, Day 6": the season and the day within it, from Serene Seasons if it's there. */
+    static String seasonDay(ClientLevel level) {
+        String sub = season(level);
+        if (sub.endsWith(" · ")) sub = sub.substring(0, sub.length() - 3);
+        if (sub.isEmpty()) return "Day " + (level.getDayTime() / 24000L + 1);
+        String name = sub.contains(" ") ? sub.substring(sub.lastIndexOf(' ') + 1) : sub;
+        int day = seasonDayNumber(level);
+        return day > 0 ? name + ", Day " + day : name;
+    }
+
+    private static Method cycleTicks, seasonDuration, dayDuration;
+
+    static int seasonDayNumber(ClientLevel level) {
+        try {
+            if (getState == null) return 0;
+            Object st = getState.invoke(null, level);
+            if (cycleTicks == null) {
+                Class<?> i = Class.forName("sereneseasons.api.season.ISeasonState");
+                cycleTicks = i.getMethod("getSeasonCycleTicks"); seasonDuration = i.getMethod("getSeasonDuration"); dayDuration = i.getMethod("getDayDuration");
+            }
+            long t = ((Number) cycleTicks.invoke(st)).longValue(), sd = ((Number) seasonDuration.invoke(st)).longValue(), dd = ((Number) dayDuration.invoke(st)).longValue();
+            return sd <= 0 || dd <= 0 ? 0 : (int) ((t % sd) / dd) + 1;
+        } catch (Throwable t) {
+            return 0;
         }
     }
 
@@ -333,6 +368,35 @@ public final class StatusDisplay {
         g.pose().scale(0.75f, 0.75f, 1f);
         g.drawString(font, text, 0, 0, color, true);
         g.pose().popPose();
+    }
+
+    private static Boolean vSafe = null;
+    private static boolean vGrace = false;
+    private static long vAt = -100_000L;
+    private static boolean vGreen = true;
+
+    /** A very light flash around the screen edge: green on walking into a Safe Zone, red when the grace period runs out. */
+    static void vignette(GuiGraphics g, StatusPayload s, long now) {
+        if (s == null) { vSafe = null; vGrace = false; return; }
+        boolean inGrace = !s.safe() && Boolean.FALSE.equals(vSafe) && graceLeft(s, now) > 0;
+        if (Boolean.FALSE.equals(vSafe) && s.safe()) { vAt = now; vGreen = true; }
+        if (vGrace && !inGrace && !s.safe()) { vAt = now; vGreen = false; }
+        vSafe = s.safe();
+        vGrace = inGrace;
+        long t = now - vAt;
+        if (t < 0 || t > 1400) return;
+        float a = t < 200 ? t / 200f : 1f - (t - 200) / 1200f;
+        int peak = Math.round(a * 0x38);
+        int rgb = vGreen ? 0x3FAE62 : 0xD9453D;
+        int on = (peak << 24) | rgb, off = rgb;
+        int w = g.guiWidth(), h = g.guiHeight(), d = Math.max(24, Math.min(w, h) / 6);
+        g.fillGradient(0, 0, w, d, on, off);
+        g.fillGradient(0, h - d, w, h, off, on);
+        for (int i = 0; i < d; i++) { // sides: a column at a time, fading inward
+            int c = (Math.round(peak * (1f - i / (float) d)) << 24) | rgb;
+            g.fill(i, d, i + 1, h - d, c);
+            g.fill(w - 1 - i, d, w - i, h - d, c);
+        }
     }
 
     static int graceLeft(StatusPayload s, long now) { return s.safe() ? 0 : (int) Math.ceil((roguedAt + s.grace() * 1000L - now) / 1000.0); }
