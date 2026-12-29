@@ -8,4 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface QuestPanelAccess {
     @Accessor("centerQuestY")
     double neoplex$centerY();
+
+    @Accessor("questMinY")
+    double neoplex$minY();
 }

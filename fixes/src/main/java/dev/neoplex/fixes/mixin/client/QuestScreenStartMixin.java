@@ -33,7 +33,7 @@ public abstract class QuestScreenStartMixin {
     @Unique
     private static final double EDGE = 2;
     @Unique
-    private static final int MIN_ZOOM = 7;
+    private static final int MIN_ZOOM = 4;
     @Unique
     private static final int MAX_ZOOM = 20;
 
@@ -61,6 +61,9 @@ public abstract class QuestScreenStartMixin {
     /** Where the middle of the window is on the page, or NaN for the top of the page. */
     @Unique
     private double neoplex$y = Double.NaN;
+    /** Where the page was put, to notice when the player moves it. */
+    @Unique
+    private double neoplex$start;
 
     @Shadow
     public abstract int getChapterPanelRight();
@@ -76,6 +79,14 @@ public abstract class QuestScreenStartMixin {
     private void neoplex$startPage(Chapter chapter, CallbackInfo ci) {
         DoubleDoublePair last = chapter == null ? null : lastScrollPos.get(chapter.id);
         neoplex$fit(last == null ? Double.NaN : last.secondDouble());
+    }
+
+    /** A page left at its top starts there again, whatever the window or the page list looks like by then. */
+    @Inject(method = "storeScrollPos", at = @At("RETURN"))
+    private void neoplex$forgetTop(CallbackInfo ci) {
+        if (selectedChapter != null && Double.isNaN(neoplex$y)) {
+            lastScrollPos.remove(selectedChapter.id);
+        }
     }
 
     @Inject(method = "restorePersistedScreenData", at = @At("RETURN"))
@@ -103,8 +114,8 @@ public abstract class QuestScreenStartMixin {
             neoplex$height = screen.height;
             neoplex$covered = neoplex$covered();
             neoplex$fit(neoplex$y);
-        } else if (!Double.isNaN(neoplex$y) || neoplex$moved()) {
-            neoplex$y = ((QuestPanelAccess) questPanel).neoplex$centerY();
+        } else if (selectedChapter != null && (!Double.isNaN(neoplex$y) || Math.abs(neoplex$middle() - neoplex$start) > 0.3)) {
+            neoplex$y = neoplex$middle();
         }
     }
 
@@ -117,10 +128,11 @@ public abstract class QuestScreenStartMixin {
         }
     }
 
+    /** The place in the middle of the window. The book's own value is only right after the next frame is drawn. */
     @Unique
-    private boolean neoplex$moved() {
-        return selectedChapter != null && selectedChapter.getAutofocus().isPresent()
-                && Math.abs(((QuestPanelAccess) questPanel).neoplex$centerY() - neoplex$top()) > 0.3;
+    private double neoplex$middle() {
+        return (questPanel.getScrollY() + questPanel.height / 2.0) / (getQuestButtonSize() + getQuestButtonSpacing())
+                + ((QuestPanelAccess) questPanel).neoplex$minY();
     }
 
     @Unique
@@ -141,6 +153,7 @@ public abstract class QuestScreenStartMixin {
 
         double top = neoplex$top();
         questPanel.scrollTo(middle - neoplex$covered() / 2.0 / (getQuestButtonSize() + getQuestButtonSpacing()), Double.isNaN(y) ? top : Mth.clamp(y, top, Math.max(top, neoplex$bottom() - neoplex$view() / 2)));
+        neoplex$start = neoplex$middle();
         return true;
     }
 
