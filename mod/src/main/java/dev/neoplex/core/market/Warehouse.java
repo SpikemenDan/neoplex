@@ -533,8 +533,7 @@ public final class Warehouse {
                             + " (expected " + d.expectedStock.getOrDefault(id, 0L) + ", counted " + stock(id) + ").";
                     log(server, msg);
                     NeoplexCore.LOGGER.warn(msg);
-                    for (ServerPlayer p : server.getPlayerList().getPlayers())
-                        if (p.hasPermissions(2)) p.sendSystemMessage(dev.neoplex.core.Theme.msg(msg).withStyle(ChatFormatting.RED));
+                    // admins read it in the server log (no chat)
                 }
             } else {
                 d.auditStrikes.remove(id);

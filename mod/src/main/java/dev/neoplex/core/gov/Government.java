@@ -214,13 +214,15 @@ public final class Government {
                 if (official != null) { // elected officials are paid automatically by the treasury
                     long wage = roleWage(server, official);
                     long paid = wage > 0 ? Treasury.payOut(server, Treasury.WAGES, id, wage) : 0;
-                    if (wage > 0) p.sendSystemMessage(dev.neoplex.core.Theme.msg(paid > 0 ? official.pretty + " pay: " + Economies.fmt(paid) + " for an hour in office."
-                            : "The treasury couldn't pay you this hour."));
+                    if (wage > 0) {
+                        if (paid > 0) dev.neoplex.core.Notify.bar(p, official.pretty + " pay: +" + Economies.fmt(paid));
+                        else p.sendSystemMessage(dev.neoplex.core.Theme.msg("The treasury couldn't pay you this hour."));
+                    }
                 } else { // employees are paid by whoever hired them, with /gov payroll
                     r.owedHours++;
                     Role boss = Role.parse(d.employees.get(id));
-                    p.sendSystemMessage(dev.neoplex.core.Theme.msg("You worked an hour for the government (" + r.owedHours + " unpaid). "
-                            + (boss != null ? "The " + boss.pretty : "Your boss") + " pays you with /gov payroll."));
+                    dev.neoplex.core.Notify.bar(p, "An hour of government work (" + r.owedHours + " unpaid, "
+                            + (boss != null ? "the " + boss.pretty : "your boss") + " pays with /gov payroll)");
                 }
             }
         }
@@ -246,7 +248,7 @@ public final class Government {
         String who = payer == null ? "Admin" : payer.getGameProfile().getName();
         Warehouse.log(server, "[gov] " + who + " paid " + r.lastName + " " + paid + " for " + hours + " hour(s)");
         ServerPlayer e = server.getPlayerList().getPlayer(id);
-        if (e != null) e.sendSystemMessage(dev.neoplex.core.Theme.msg(who + " paid you " + Economies.fmt(paid) + " for your government work."));
+        dev.neoplex.core.Notify.bar(e, who + " paid you " + Economies.fmt(paid) + " for government work");
         return "Paid " + r.lastName + " " + Economies.fmt(paid) + " for " + hours + " hour(s)" + (paid < amount ? " (the treasury couldn't cover all of it)." : ".");
     }
 

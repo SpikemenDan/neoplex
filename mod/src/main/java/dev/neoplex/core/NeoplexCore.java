@@ -139,6 +139,12 @@ public final class NeoplexCore {
                 LOGGER.warn("Couldn't name government land: {}", t.toString());
             }
         }
+        // Fewer chat lines: the quest book already celebrates progress, so "has made the advancement" is off (once; the host can turn it back on)
+        if (Gate.on && !d.extra.getBoolean("quietAdvancements")) {
+            server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_ANNOUNCE_ADVANCEMENTS).set(false, server);
+            d.extra.putBoolean("quietAdvancements", true);
+            changed = true;
+        }
         // New players start as Settlers now: move servers still on the old Drifter default
         if (!d.extra.getBoolean("settlerStart")) {
             d.extra.putBoolean("settlerStart", true);

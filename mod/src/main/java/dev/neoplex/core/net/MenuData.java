@@ -69,6 +69,15 @@ public final class MenuData {
         if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
         st.addAll(2, top);
         st.addAll(after);
+        if (!r.notices.isEmpty()) {
+            st.add(Row.section("Notices"));
+            for (int i = r.notices.size() - 1; i >= 0; i--) {
+                String n = r.notices.get(i);
+                int bar = n.indexOf('|');
+                long at = bar > 0 ? Long.parseLong(n.substring(0, bar)) : 0;
+                st.add(Row.note(n.substring(bar + 1) + (at > 0 ? " (" + ago(at) + ")" : "")));
+            }
+        }
         tabs.add(new Tab("Status", st));
 
         // Land
@@ -102,6 +111,14 @@ public final class MenuData {
         if (p.hasPermissions(2)) tabs.add(new Tab("Admin", all || open == 5 ? safe(() -> AdminMenu.rows(p, adminPage)) : List.of()));
 
         return new MenuPayload(Math.max(0, Math.min(open, tabs.size() - 1)), page, tabs);
+    }
+
+    static String ago(long at) {
+        long m = Math.max(0, (System.currentTimeMillis() - at) / 60000);
+        if (m < 1) return "just now";
+        if (m < 60) return m + " min ago";
+        if (m < 48 * 60) return (m / 60) + " h ago";
+        return (m / 1440) + " days ago";
     }
 
     static String roleIcon(Role role) {

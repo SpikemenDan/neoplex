@@ -497,7 +497,7 @@ public final class Buildings {
         if (manager(b) != null) to.add(manager(b));
         for (UUID u : to) {
             ServerPlayer sp = server.getPlayerList().getPlayer(u);
-            if (sp != null) sp.sendSystemMessage(Theme.msg(name(b) + ": " + alert + "."));
+            dev.neoplex.core.Notify.notice(server, u, name(b) + ": " + alert + ".");
         }
         log(server, id, "Alert: " + alert);
     }

@@ -84,7 +84,7 @@ public final class ShipBounties {
     public static boolean mayStart(ServerPlayer p) {
         int max = Config.SHIP_BOUNTIES_PER_DAY.get();
         if (!active() || max <= 0 || today(p) < max) return true;
-        p.sendSystemMessage(Theme.msg("The Mainland pays for " + max + " ship bounties a day per player. Keep the notice and use it tomorrow."));
+        dev.neoplex.core.Notify.bar(p, "The Mainland pays " + max + " ship bounties a day. Keep the notice for tomorrow.");
         return false;
     }
 
@@ -116,7 +116,7 @@ public final class ShipBounties {
         if (!active()) return false;
         long amount = reward(emeralds.getCount());
         Treasury.create(p.server, Treasury.SHIP_BOUNTY, p.getUUID(), amount);
-        p.sendSystemMessage(Theme.msg("Ship bounty collected: +" + Economies.fmt(amount) + " from the Mainland, paid into your bank."));
+        dev.neoplex.core.Notify.bar(p, "Ship bounty: +" + Economies.fmt(amount) + ", paid into your bank");
         return true;
     }
 

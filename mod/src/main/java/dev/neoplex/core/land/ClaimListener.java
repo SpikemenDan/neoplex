@@ -94,7 +94,8 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             if (player != null) {
                 String msg = "Bought chunk " + cx + ", " + cz + " for " + Economies.fmt(price) + ".";
                 if (c.toDebt() > 0) msg += " " + Economies.fmt(c.toDebt()) + " was added to your debt.";
-                player.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
+                if (c.toDebt() > 0) player.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
+                else dev.neoplex.core.Notify.bar(player, msg);
             }
         } else if (action == ClaimingAction.UNCLAIM || action == ClaimingAction.UNCLAIM_UNANCHORED) {
             Long paid = data.landPaid.remove(key);
@@ -104,7 +105,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             data.setDirty();
             ServerPlayer player = server.getPlayerList().getPlayer(playerId);
             if (player != null && refund > 0) {
-                player.sendSystemMessage(dev.neoplex.core.Theme.msg("Chunk returned to the government. Refund: " + Economies.fmt(refund) + "."));
+                dev.neoplex.core.Notify.bar(player, "Chunk returned. Refund: " + Economies.fmt(refund));
             }
         }
     }

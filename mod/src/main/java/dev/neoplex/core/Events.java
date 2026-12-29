@@ -334,7 +334,7 @@ public final class Events {
         if (!(e.getEntity() instanceof ServerPlayer p) || !AtmService.isAtm(e.getPlacedBlock())) return;
         if (Config.TERMINALS_GOVERNMENT_ONLY.get() && !p.hasPermissions(2)) {
             e.setCanceled(true);
-            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Only the government can build bank terminals."));
+            dev.neoplex.core.Notify.bar(p, "Only the government can build bank terminals.");
             return;
         }
         AtmService.onPlaced(p, p.serverLevel(), e.getPos());

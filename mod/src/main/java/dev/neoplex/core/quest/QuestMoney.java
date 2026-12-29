@@ -87,7 +87,7 @@ public final class QuestMoney {
         String who = player.getUUID().toString(), key = Long.toHexString(rewardId);
         CompoundTag mine = all.getCompound(who);
         if (mine.contains(key)) {
-            player.sendSystemMessage(Theme.msg("You were already paid for this quest, so the Mainland sends nothing this time."));
+            dev.neoplex.core.Notify.bar(player, "Already paid for this quest.");
             return false;
         }
         mine.putLong(key, amount);
@@ -95,7 +95,7 @@ public final class QuestMoney {
         d.extra.put("questPaid", all);
         Treasury.create(server, Treasury.QUESTS, player.getUUID(), amount);
         d.setDirty();
-        player.sendSystemMessage(Theme.msg("+" + Economies.fmt(amount) + " from the Mainland, paid into your bank."));
+        dev.neoplex.core.Notify.bar(player, "+" + Economies.fmt(amount) + " for the quest, paid into your bank");
         return true;
     }
 }
