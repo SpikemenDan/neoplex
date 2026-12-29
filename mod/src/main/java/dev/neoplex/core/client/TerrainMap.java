@@ -35,6 +35,7 @@ final class TerrainMap {
     private static DynamicTexture texture;
     private static int texW, texH, texOx = Integer.MIN_VALUE, texOz;
     private static long builtAt;
+    private static int version, builtVersion = -1; // bumps whenever a chunk is remembered, so the picture is only rebuilt when something changed
 
     /** Called every client tick: every second, remembers up to 48 loaded chunks it hasn't seen, plus the ones around you. */
     static void tick() {
@@ -56,7 +57,8 @@ final class TerrainMap {
                     if (ring > 1 && SEEN.containsKey(k)) continue; // close chunks refresh, far ones are done once
                     byte[] scanned = scan(level, x, z);
                     if (scanned == null) continue; // nothing in it yet
-                    SEEN.put(k, scanned);
+                    byte[] old = SEEN.put(k, scanned);
+                    if (old == null || !java.util.Arrays.equals(old, scanned)) version++;
                     changed = true;
                     budget--;
                 }
@@ -116,7 +118,7 @@ final class TerrainMap {
         ensureLoaded(mc);
         long now = net.minecraft.Util.getMillis();
         int pw = w * 16, ph = h * 16;
-        if (texture != null && pw == texW && ph == texH && ox == texOx && oz == texOz && now - builtAt < 2000) return true;
+        if (texture != null && pw == texW && ph == texH && ox == texOx && oz == texOz && (version == builtVersion || now - builtAt < 1000)) return true;
         if (texture == null || pw != texW || ph != texH) {
             if (texture != null) texture.close();
             texture = new DynamicTexture(pw, ph, false);
@@ -137,6 +139,7 @@ final class TerrainMap {
         texture.upload();
         texOx = ox; texOz = oz;
         builtAt = now;
+        builtVersion = version;
         return true;
     }
 
@@ -161,6 +164,7 @@ final class TerrainMap {
         if (k.equals(loadedFor)) return;
         save();
         SEEN.clear();
+        version++;
         loadedFor = k;
         Path f = file(k);
         if (!Files.exists(f)) return;

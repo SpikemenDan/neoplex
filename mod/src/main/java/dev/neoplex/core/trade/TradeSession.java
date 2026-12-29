@@ -69,9 +69,9 @@ public final class TradeSession {
 
     void addMoney(int side, long delta) {
         long want = Math.max(0, money[side] + delta);
-        long bank = Economies.get().bank(players[side].getUUID());
+        long bank = dev.neoplex.core.economy.Purse.enabled() ? Economies.get().carried(players[side]) : Economies.get().bank(players[side].getUUID()); // trades are paid in cash
         if (want > bank) {
-            players[side].displayClientMessage(Component.literal("You only have " + Economies.fmt(bank) + " in the bank."), true);
+            players[side].displayClientMessage(Component.literal("You only have " + Economies.fmt(bank) + (dev.neoplex.core.economy.Purse.enabled() ? " in cash." : " in the bank.")), true);
             want = bank;
         }
         if (want != money[side]) {
@@ -90,7 +90,7 @@ public final class TradeSession {
     private void complete() {
         var eco = Economies.get();
         for (int i = 0; i < 2; i++) {
-            if (eco.bank(players[i].getUUID()) < money[i]) {
+            if ((dev.neoplex.core.economy.Purse.enabled() ? eco.carried(players[i]) : eco.bank(players[i].getUUID())) < money[i]) {
                 accepted[0] = accepted[1] = false;
                 for (ServerPlayer p : players) p.sendSystemMessage(dev.neoplex.core.Theme.msg(players[i].getGameProfile().getName() + " no longer has the money they offered."));
                 refreshAll();
@@ -99,8 +99,10 @@ public final class TradeSession {
         }
         done = true;
         for (int i = 0; i < 2; i++) {
-            long taken = eco.withdrawBank(players[i].getUUID(), money[i]);
-            eco.depositBank(players[1 - i].getUUID(), taken);
+            if (!dev.neoplex.core.economy.Purse.enabled()) { eco.depositBank(players[1 - i].getUUID(), eco.withdrawBank(players[i].getUUID(), money[i])); continue; }
+            long taken = eco.takeCarried(players[i], money[i]);
+            dev.neoplex.core.economy.Purse.addValue(players[1 - i], taken);
+            dev.neoplex.core.economy.Purse.sync(players[1 - i]);
         }
         boolean gift = isGift();
         String tag = gift ? "[gift]" : "[trade]";

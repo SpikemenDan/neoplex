@@ -42,6 +42,27 @@ import static net.minecraft.commands.Commands.literal;
  */
 public final class Commands {
 
+    /** The purse as one chat card, for players without Neoplex Core: every coin with a Take Out button. */
+    static void showPurse(ServerPlayer p) {
+        var coins = dev.neoplex.core.economy.Economies.coins();
+        long[] n = dev.neoplex.core.economy.Purse.counts(p);
+        net.minecraft.network.chat.MutableComponent line = Component.literal("Purse: ").withStyle(net.minecraft.ChatFormatting.GRAY)
+                .append(Component.literal(dev.neoplex.core.economy.Economies.fmt(dev.neoplex.core.economy.Purse.value(p))).withStyle(net.minecraft.ChatFormatting.WHITE));
+        int i = 0;
+        for (String id : coins.keySet()) {
+            long k = n[i++];
+            String name = id.substring(id.indexOf(':') + 1);
+            String nice = Character.toUpperCase(name.charAt(0)) + name.substring(1);
+            line.append(Component.literal("\n  " + nice + " x" + k).withStyle(k > 0 ? net.minecraft.ChatFormatting.WHITE : net.minecraft.ChatFormatting.DARK_GRAY));
+            if (k > 0) line.append(Component.literal("  [Take Out]").withStyle(st -> st.withColor(0xFF8559)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/purse out " + name))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.literal("Move up to a stack into your inventory, for a chest, a shop or handing it over")))));
+        }
+        line.append(Component.literal("\n  [Put Loose Coins In]").withStyle(st -> st.withColor(0xFF8559)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/purse in"))));
+        p.sendSystemMessage(line);
+    }
+
     @SubscribeEvent
     public static void register(RegisterCommandsEvent e) {
         CommandDispatcher<CommandSourceStack> d = new CommandDispatcher<>();
@@ -64,6 +85,23 @@ public final class Commands {
                         .then(argument("amount", LongArgumentType.longArg(1)).executes(Commands::payDebt)))));
 
 
+        d.register(literal("purse")
+                .executes(c -> { showPurse(c.getSource().getPlayerOrException()); return 1; })
+                .then(literal("in").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    dev.neoplex.core.economy.Purse.sweep(p);
+                    p.displayClientMessage(Component.literal("Your loose coins are in your purse."), true);
+                    return 1;
+                }))
+                .then(literal("out").then(argument("coin", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    String coin = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "coin");
+                    String id = coin.contains(":") ? coin : "numismatics:" + coin;
+                    if (!dev.neoplex.core.economy.Economies.coins().containsKey(id)) { c.getSource().sendFailure(Component.literal("That isn't a coin.")); return 0; }
+                    int n = dev.neoplex.core.economy.Purse.takeOut(p, id, 64);
+                    p.displayClientMessage(Component.literal(n > 0 ? "Took " + n + " out of your purse." : "You don't have any of those, or your inventory is full."), true);
+                    return n;
+                }))));
         d.register(literal("trade")
                 .then(literal("accept").then(argument("player", EntityArgument.player()).executes(c -> {
                     c.getSource().sendSystemMessage(dev.neoplex.core.trade.TradeManager.accept(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")));

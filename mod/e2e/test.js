@@ -145,7 +145,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   B.chatLog.length = 0;
   cmd('kill Bob');
   m = await said(B, /Recovery fee/);
-  check('death costs 10% of what you carry', m && /Recovery fee: \d+ Plex \(10% of what you carried\)/.test(m), m);
+  check('death costs 35% of cash and 10% of items', m && /Recovery fee: \d+ Plex \(35% of your cash and 10% of your items\)/.test(m), m);
   await sleep(1000); B.respawn(); await sleep(2500);
   const dia = B.inventory.items().filter(i => i.name === 'diamond').reduce((s, i) => s + i.count, 0);
   check('Protected keeps items on death', dia === 5, `diamonds=${dia}`);

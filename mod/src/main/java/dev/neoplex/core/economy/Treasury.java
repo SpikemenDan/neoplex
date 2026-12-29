@@ -86,7 +86,16 @@ public final class Treasury {
      * treasury). Returns how much the player was credited in total (debt settled + bank), which is less than asked
      * if the treasury ran short.
      */
+    /** Same as payOut, but the player gets coins in their purse instead of bank money (market sales). */
+    public static long payOutCash(MinecraftServer server, String category, net.minecraft.server.level.ServerPlayer player, long amount) {
+        return payOut(server, category, player.getUUID(), amount, Purse.enabled() ? player : null);
+    }
+
     public static long payOut(MinecraftServer server, String category, UUID player, long amount) {
+        return payOut(server, category, player, amount, null);
+    }
+
+    private static long payOut(MinecraftServer server, String category, UUID player, long amount, net.minecraft.server.level.ServerPlayer cash) {
         if (amount <= 0) return 0;
         PPData d = PPData.get(server);
         long paid = Math.min(amount, Math.max(0, d.treasury));
@@ -101,7 +110,8 @@ public final class Treasury {
             vanishRepaid(server, r, toDebt);
         }
         d.treasury -= rest;
-        if (rest > 0) Economies.get().depositBank(player, rest);
+        if (rest > 0 && cash != null) { Purse.addValue(cash, rest); Purse.sync(cash); }
+        else if (rest > 0) Economies.get().depositBank(player, rest);
         flow(server, category, paid);
         d.setDirty();
         return paid;

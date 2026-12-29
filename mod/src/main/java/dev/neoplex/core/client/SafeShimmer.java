@@ -21,14 +21,14 @@ import org.joml.Matrix4f;
 
 /**
  * A faint glow along the edge of nearby claimed land, green for a player's Safe Zone and blue for government land when you walk near it: a low glow on the ground that
- * fades in within about 16 blocks and out as you walk away. No text, no sound. Only where the Neoplex rules are on.
+ * fades in within about 20 blocks and out as you walk away. No text, no sound. Only where the Neoplex rules are on.
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
-    static final double RANGE = 16.0;
-    static final float MAX_ALPHA = 0.7f, HEIGHT = 0.9f;
+    static final double RANGE = 20.0, FULL = 8.0; // full strength within FULL blocks, gone at RANGE
+    static final float MAX_ALPHA = 0.7f, HEIGHT = 2.2f;
     /** Green around players' Safe Zones, blue around government land. */
-    static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xF0, 0x70}};
+    static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xE0, 0x30}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
     static final float[] STRENGTH = {0, 1, 1, 0.5f};
     private static Boolean opac;
@@ -138,9 +138,9 @@ public final class SafeShimmer {
             double mx = bx + sx * 0.5, mz = bz + sz * 0.5;
             double d = Math.sqrt((mx - me.x) * (mx - me.x) + (mz - me.z) * (mz - me.z));
             if (d > RANGE) continue;
-            float near = (float) (1 - d / RANGE);
+            float near = (float) Math.min(1, (RANGE - d) / (RANGE - FULL));
             float shimmer = 0.75f + 0.25f * (float) Math.sin(time * 1.6 + (bx + bz) * 0.45);
-            float a = MAX_ALPHA * STRENGTH[kind] * (float) Math.pow(near, 1.5) * shimmer;
+            float a = MAX_ALPHA * STRENGTH[kind] * near * near * shimmer;
             if (a < 0.01f) continue;
             // Ground height on both sides of the edge, so the glow sits on the surface
             int py = (int) Math.floor(me.y);
@@ -149,7 +149,7 @@ public final class SafeShimmer {
             float x2 = x1 + sx, z2 = z1 + sz;
             float y0 = (float) (y + 0.01 - cam.y), y1 = y0 + HEIGHT;
             int ab = Math.round(a * 255);
-            int at = Math.round(a * 0.35f * 255); // the pattern carries most of the glow; the top still fades out
+            int at = Math.round(a * 0.5f * 255); // the pattern carries most of the glow; the top still fades out
             bb.addVertex(m, x1, y0, z1).setUv(0, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
             bb.addVertex(m, x2, y0, z2).setUv(1, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
             bb.addVertex(m, x2, y1, z2).setUv(1, 0).setColor(rgb[0], rgb[1], rgb[2], at);
@@ -159,12 +159,15 @@ public final class SafeShimmer {
         return drew;
     }
 
-    /** The top of the ground near your height: the first solid block going down that isn't leaves. */
+    /** The floor nearest your own height, so the glow sits on the ground above and in caves or tunnels. */
     static int ground(Minecraft mc, int x, int z, int near) {
         var pos = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int y = near + 8; y > near - 16; y--) {
+        for (int step = 0; step <= 24; step++) { // near, near+1, near-1, near+2, ...
+            int y = near + (step % 2 == 1 ? (step + 1) / 2 : -step / 2);
+            if (y > near + 8) continue;
             var st = mc.level.getBlockState(pos.set(x, y - 1, z));
-            if (st.blocksMotion() && !(st.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock)) return y;
+            if (!st.blocksMotion() || st.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) continue;
+            if (!mc.level.getBlockState(pos.set(x, y, z)).blocksMotion()) return y;
         }
         return near;
     }

@@ -16,7 +16,8 @@ final class AdminMenu {
     /** setting, friendly name, unit, icon, what it does */
     static final String[][] COMMON = {
             {"deathCountsContainers", "Count What's Inside Bags", "", "minecraft:shulker_box", "Whether the death cost also counts what's inside backpacks, shulker boxes, sacks and bundles. Off, they count only as the empty item."},
-            {"deathCarriedPercent", "Death Cost", "% of what you carry", "minecraft:bone", "What a Settler pays when they die, as a share of everything they carry. The bank pays first, and the rest becomes debt."},
+            {"deathCashPercent", "Death Cost: Cash", "% of their cash", "numismatics:cog", "What a Settler pays when they die, as a share of the coins they carry: the purse, loose coins and coins in bags. The bank pays first, and the rest becomes debt."},
+            {"deathCarriedPercent", "Death Cost: Items", "% of their items", "minecraft:bone", "What a Settler pays when they die, as a share of the items they carry. The bank pays first, and the rest becomes debt."},
             {"protectionDailyFee", "Insurance per Day", " Plex", "minecraft:totem_of_undying", "What insurance costs a Settler for each day they play."},
             {"protectionJoinDays", "Insurance Join Fee", " days of fees", "minecraft:totem_of_undying", "Becoming a Settler costs this many days of insurance up front."},
             {"basePrice", "Land Base Price", " Plex", "minecraft:grass_block", "What a player's first chunk costs."},

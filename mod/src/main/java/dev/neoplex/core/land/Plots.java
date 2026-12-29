@@ -118,7 +118,15 @@ public final class Plots {
             boolean close = false;
             for (long sd : seeds)
                 if (Math.max(Math.abs(ChunkPos.getX(k) - ChunkPos.getX(sd)), Math.abs(ChunkPos.getZ(k) - ChunkPos.getZ(sd))) <= reach) { close = true; break; }
-            if (!close) return new Quote(List.of(), 0, "The chunks have to be within " + reach + " chunks of where you're standing or land you own.");
+            if (!close) { // the price without looking at far chunks (unopened loot would only add to it)
+                int owned = owned(server, me);
+                long total = 0;
+                for (long w : want) total += LandMath.price(Config.LAND_BASE_PRICE.get(), Config.LAND_PERCENT_PER_OWNED.get(), owned++, false,
+                        Config.LAND_LOOT_MULTIPLIER.get(),
+                        (LandRules.needsWarrant(dim) ? Config.WARRANT_PRICE_PER_CHUNK.get() : 0) + (LandRules.needsLandWarrant(server, me) ? Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.get() : 0),
+                        Config.LAND_COMPOUND.get());
+                return new Quote(List.of(), total, "The chunks have to be within " + reach + " chunks of where you're standing or land you own.");
+            }
         }
         if (Config.PLOTS_NEARBY_ONLY.get()) {
             // Connected to where you stand or to land you own, through the picked plots themselves.
@@ -129,7 +137,12 @@ public final class Plots {
                 long k = q.poll();
                 for (long n : neighbours(k)) if (want.contains(n) && reached.add(n)) q.add(n);
             }
-            if (reached.size() < want.size()) return new Quote(List.of(), 0, "The chunks have to touch the one you're standing in or land you own.");
+            if (reached.size() < want.size()) { // still show what they would cost, so the price is never hidden
+                int owned = owned(server, me);
+                long total = 0;
+                for (long k : want) total += price(server, me, level, ChunkPos.getX(k), ChunkPos.getZ(k), owned++);
+                return new Quote(List.of(), total, "The chunks have to touch the one you're standing in or land you own.");
+            }
         }
         for (long k : want) {
             String why = blocked(server, me, level, ChunkPos.getX(k), ChunkPos.getZ(k));

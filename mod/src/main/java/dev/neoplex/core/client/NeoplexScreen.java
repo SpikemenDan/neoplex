@@ -217,7 +217,7 @@ public final class NeoplexScreen extends Screen {
         int mapEnd = Integer.MIN_VALUE;
         List<MenuPayload.Row> rows = new ArrayList<>();
         for (MenuPayload.Row r0 : data.tabs().get(tab).rows())
-            rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH ? r0 : r0.titled());
+            rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
         boolean bounties = data.tabs().get(tab).title().equals("Bounties");
         if (bounties) sortBounties(rows);
         for (MenuPayload.Row r : rows) {
@@ -297,7 +297,14 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.ROW -> {
                     int lx = left;
                     ItemStack ic = icon(r.icon());
+                    boolean faded = r.color() == 0xB8B8B9 && !ic.isEmpty(); // an item sold elsewhere: greyed out, says where on hover
                     if (!ic.isEmpty()) { g.renderItem(ic, left, y - 2); lx += 22; }
+                    if (faded) {
+                        g.pose().pushPose(); g.pose().translate(0, 0, 200);
+                        g.fill(left - 1, y - 3, left + 17, y + 15, 0xB0FBF6EE);
+                        g.pose().popPose();
+                        if (mx >= left && mx <= left + w && my >= y - 2 && my < y + 14 && my >= areaTop && my < areaBottom) tip = List.of(r.label(), r.value());
+                    }
                     g.drawString(font, r.label(), lx, y + 4, GREY, false);
                     String v = r.value();
                     int maxV = w - (lx - left) - font.width(r.label()) - 12;
@@ -381,6 +388,51 @@ public final class NeoplexScreen extends Screen {
                         sx += 22;
                     }
                     y += 24;
+                }
+                case MenuPayload.BAR -> { // stock against a normal amount: coral when short, green around normal
+                    long have = 0, normal = 1;
+                    try { String[] f = r.value().split("/"); have = Long.parseLong(f[0]); normal = Math.max(1, Long.parseLong(f[1])); } catch (Exception ignored) {}
+                    int bw = w, bx = left, by = y + 2;
+                    rounded(g, bx, by, bw, 8, TAN);
+                    rounded(g, bx + 1, by + 1, bw - 2, 6, CREAM);
+                    float f = Math.min(1f, have / (2f * normal)); // the middle of the bar is "normal"
+                    int fill = Math.round((bw - 2) * f);
+                    int col = f < 0.25f ? CORAL : f < 0.75f ? 0xFF7ED69B : 0xFF5BAE76;
+                    if (fill > 0) g.fill(bx + 1, by + 1, bx + 1 + fill, by + 7, col);
+                    g.fill(bx + bw / 2, by - 2, bx + bw / 2 + 1, by + 10, DIM);
+                    smallText(g, Component.literal("Normal").getVisualOrderText(), bx + bw / 2 - 12, by + 11, DIM);
+                    y += 24;
+                }
+                case MenuPayload.CHART -> { // the last week, a thin coral line over pencil grid lines
+                    String[] f = r.value().split(",", -1);
+                    double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;
+                    double[] v = new double[f.length];
+                    for (int k = 0; k < f.length; k++) {
+                        try { v[k] = f[k].isEmpty() ? Double.NaN : Double.parseDouble(f[k]); } catch (NumberFormatException e) { v[k] = Double.NaN; }
+                        if (!Double.isNaN(v[k])) { lo = Math.min(lo, v[k]); hi = Math.max(hi, v[k]); }
+                    }
+                    y += 8; // clear of the heading above
+                    int ch = 64, cx0 = left + 28, cw = w - 28;
+                    for (int k = 0; k <= 2; k++) g.fill(cx0, y + k * ch / 2, cx0 + cw, y + k * ch / 2 + 1, LINE);
+                    if (lo <= hi) {
+                        if (hi - lo < 1e-6) { hi += 0.5; lo = Math.max(0, lo - 0.5); }
+                        String hiS = unit(hi), loS = unit(lo);
+                        smallText(g, Component.literal(hiS).getVisualOrderText(), left, y - 2, DIM);
+                        smallText(g, Component.literal(loS).getVisualOrderText(), left, y + ch - 6, DIM);
+                        int lx0 = -1, ly0 = -1;
+                        for (int k = 0; k < v.length; k++) {
+                            if (Double.isNaN(v[k])) { lx0 = -1; continue; }
+                            int x = cx0 + (v.length == 1 ? 0 : k * (cw - 1) / (v.length - 1));
+                            int yy = y + ch - 1 - (int) Math.round((v[k] - lo) / (hi - lo) * (ch - 2));
+                            if (lx0 >= 0) line(g, lx0, ly0, x, yy, CORAL);
+                            lx0 = x; ly0 = yy;
+                        }
+                        if (lx0 >= 0) rounded(g, lx0 - 2, ly0 - 2, 4, 4, CORAL_DEEP);
+                    }
+                    smallText(g, Component.literal("7 Days Ago").getVisualOrderText(), cx0, y + ch + 3, DIM);
+                    String nowL = "Now";
+                    smallText(g, Component.literal(nowL).getVisualOrderText(), cx0 + cw - Math.round(font.width(nowL) * 0.75f), y + ch + 3, DIM);
+                    y += ch + 16;
                 }
                 default -> {}
             }
@@ -626,6 +678,17 @@ public final class NeoplexScreen extends Screen {
     }
 
     /** A rectangle with its corner pixels cut, so it reads rounded at Minecraft's scale. */
+    static String unit(double v) { return v < 1 ? String.format(java.util.Locale.ROOT, "%.2f", v) : v >= 10 ? String.format(java.util.Locale.ROOT, "%,.0f", v) : String.format(java.util.Locale.ROOT, "%.1f", v); }
+
+    /** A 1-pixel line drawn as small steps (the GUI has no line primitive). */
+    static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {
+        int n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (int i = 0; i <= n; i++) {
+            int x = x0 + (n == 0 ? 0 : (x1 - x0) * i / n), y = y0 + (n == 0 ? 0 : (y1 - y0) * i / n);
+            g.fill(x, y, x + 1, y + 2, color);
+        }
+    }
+
     static void rounded(GuiGraphics g, int x, int y, int w, int h, int color) {
         g.fill(x + 2, y, x + w - 2, y + h, color);
         g.fill(x, y + 2, x + w, y + h - 2, color);
@@ -698,6 +761,10 @@ public final class NeoplexScreen extends Screen {
     private void drawButton(GuiGraphics g, String label, String cmd, int x, int y, int bw, int bh, int mx, int my, int areaTop, int areaBottom) {
         boolean hover = mx >= x && mx <= x + bw && my >= y && my <= y + bh && my >= areaTop && my < areaBottom;
         boolean main = isMain(label);
+        if (label.startsWith("\u2022 ")) { // the picked one of a pair of page buttons
+            label = label.substring(2); main = true;
+            bw = font.width(label) + 20;
+        }
         String key = label + "@" + x;
         long now = net.minecraft.Util.getMillis();
         if (hover) hoverSince.putIfAbsent(key, now); else hoverSince.remove(key);
@@ -716,6 +783,7 @@ public final class NeoplexScreen extends Screen {
     /** Values keep their meaning colour, darkened to read on paper, and anything plain is ink. */
     static int value(int rgb) {
         int c = rgb & 0xFFFFFF;
+        if (c == 0xB8B8B9) return DIM; // sold elsewhere
         if (c == 0 || c == 0xB8B8B8 || c == 0xE0E0E0 || c == 0xFFFFFF) return INK;
         int r = c >> 16 & 255, gr = c >> 8 & 255, b = c & 255;
         if (gr > r + 20 && gr > b) return 0xFF2E8B4E;              // green

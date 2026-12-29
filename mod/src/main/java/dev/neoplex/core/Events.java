@@ -137,6 +137,7 @@ public final class Events {
                 ? k.getUUID() : CombatTracker.recentAttacker(player.getUUID());
         dev.neoplex.core.trade.TradeManager.cancelFor(player.getUUID(), player.getGameProfile().getName() + " died"); // items back first
         DeathService.onDeath(player, killer);
+        dropPurse(player); // a Drifter's purse falls with everything else (a Settler's death cost already took its share)
         BountyService.onDeath(server, player, killer);
         dev.neoplex.core.rules.PlacedBounties.onDeath(server, player, killer);
         AtmService.onDeath(server, player, killer);
@@ -193,11 +194,42 @@ public final class Events {
         d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
         d.setDirty();
         if (p.isAlive()) DeathService.restore(p); // in case a respawn was missed (crash between death and respawn)
+        dev.neoplex.core.economy.Purse.sweep(p);
+        dev.neoplex.core.economy.Purse.sync(p);
+    }
+
+    // ---- Purse ----
+
+    /** Coins someone picks up go straight into their purse. */
+    @SubscribeEvent
+    public static void onPickup(net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Pre e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || p.isSpectator()) return;
+        var item = e.getItemEntity();
+        var st = item.getItem();
+        if (!dev.neoplex.core.economy.Purse.isCoin(st) || item.hasPickUpDelay()) return;
+        if (item.getTarget() != null && !item.getTarget().equals(p.getUUID())) return;
+        int n = st.getCount();
+        dev.neoplex.core.economy.Purse.add(p, st);
+        p.take(item, n);
+        item.discard();
+        e.setCanPickup(net.neoforged.neoforge.common.util.TriState.FALSE);
+        dev.neoplex.core.economy.Purse.sync(p);
+    }
+
+    /** A Drifter's purse drops where they died, so others can loot it. */
+    static void dropPurse(ServerPlayer p) {
+        if (PPData.get(p.getServer()).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED) return; // a Settler keeps what the death cost left
+        for (var st : dev.neoplex.core.economy.Purse.empty(p))
+            if (!p.getInventory().add(st)) p.drop(st, true, false);
+        dev.neoplex.core.economy.Purse.sync(p);
     }
 
     @SubscribeEvent
     public static void onContainerClose(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close e) {
-        if (e.getEntity() instanceof ServerPlayer p) { AtmService.robberyClosed(p); AtmService.noteDrawersIn(p, e.getContainer()); }
+        if (e.getEntity() instanceof ServerPlayer p) {
+            AtmService.robberyClosed(p);
+            AtmService.noteDrawersIn(p, e.getContainer());
+        }
     }
 
     @SubscribeEvent
