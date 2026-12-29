@@ -137,7 +137,8 @@ func checkServerPack(p *Pack) error {
 			return fmt.Errorf("odd path in the pack: %s", f.Path)
 		case strings.HasPrefix(low, "mods/"):
 		case strings.HasPrefix(low, "config/") && !strings.HasPrefix(low, "config/neoplexcore"),
-			strings.HasPrefix(low, "moonlight-global-datapacks/neoplex-"): // our datapacks for every world
+			strings.HasPrefix(low, "moonlight-global-datapacks/neoplex-"), // our datapacks for every world
+			f.Path == "server-icon.png":                                   // the logo in the multiplayer list
 			f.Config = true
 		default:
 			return fmt.Errorf("the pack wants to change %s, which updates may not touch", f.Path)
