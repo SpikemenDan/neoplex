@@ -177,6 +177,10 @@ file = "config/recruits-server.toml"
 hash = "279247287342b247e3e275b00222fc386ac27528fae1880340c34632ebeb2693"
 
 [[files]]
+file = "config/rightclickharvest.json5"
+hash = "39ec6341d83a57d6353cc1b55337f6e48388845cd9a08e6e21f218497a5090cd"
+
+[[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
 
@@ -481,6 +485,11 @@ hash = "1ced97465cf3f5765616eabbf09f129e94da9949f94f673f500d76525d4ebd82"
 metafile = true
 
 [[files]]
+file = "mods/jamlib-neoforge-1-3-6-1-21-1.pw.toml"
+hash = "9579250987500674ad6fcf5c454152caf5d3b286537e2655f8835bab3e165424"
+metafile = true
+
+[[files]]
 file = "mods/jei-1-21-1-neoforge-19-76-1-484.pw.toml"
 hash = "018b17fa5bc2013e20d80dacbd34bf45ba1ab14d65cfdcbe4b6d19804103cc35"
 metafile = true
@@ -675,6 +684,11 @@ metafile = true
 [[files]]
 file = "mods/recruits-1-21-1-1-15-2.pw.toml"
 hash = "b08d1f4170bf249f63d5285c50ce18ad18ffcd0defaeee567f0e913868cde7d5"
+metafile = true
+
+[[files]]
+file = "mods/rightclickharvest-neoforge-4-7-2-1-21-1.pw.toml"
+hash = "bf8e79ead3e5dc147212f4c4cebf179033d9291a3a7c369d18711aaae35c98c3"
 metafile = true
 
 [[files]]

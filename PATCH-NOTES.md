@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.45 (coming soon)
+
+- **Hoe harvest:** right-click a grown crop with a hoe to harvest it, and it replants itself. One plant at a time, and only with a hoe.
+
 ## 0.1.44 (December 29, 2026)
 
 - **Carry chests:** sneak and right-click a chest, trapped chest or barrel with empty hands to pick it up with everything inside. Only those three blocks, never mobs, animals or players, and never on someone else's land. If you die while carrying one, it's put down where you fell. It doesn't count toward a Settler's death cost.
