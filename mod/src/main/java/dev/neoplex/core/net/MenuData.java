@@ -72,11 +72,13 @@ public final class MenuData {
         if (!r.notices.isEmpty()) {
             st.add(Row.section("Notices"));
             for (int i = r.notices.size() - 1; i >= 0; i--) {
-                String n = r.notices.get(i);
-                int bar = n.indexOf('|');
-                long at = bar > 0 ? Long.parseLong(n.substring(0, bar)) : 0;
-                st.add(Row.note(n.substring(bar + 1) + (at > 0 ? " (" + ago(at) + ")" : "")));
+                String[] n = dev.neoplex.core.Notify.split(r.notices.get(i));
+                long at = dev.neoplex.core.Notify.parseLong(n[0]);
+                int count = dev.neoplex.core.Notify.parse(n[2]);
+                st.add(Row.note((count > 1 ? count + " times, latest: " : "") + n[3] + (at > 0 ? " (" + ago(at) + ")" : "")));
             }
+            r.noticesSeen = System.currentTimeMillis();
+            dev.neoplex.core.data.PPData.get(p.getServer()).setDirty();
         }
         tabs.add(new Tab("Status", st));
 

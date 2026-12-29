@@ -184,7 +184,10 @@ public final class Events {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) joined(p);
+        if (e.getEntity() instanceof ServerPlayer p) {
+            joined(p);
+            if (Gate.on) Notify.onJoin(p);
+        }
     }
 
     /** What happens when a player joins, also run for everyone online when the rules are turned on mid-game. */

@@ -59,7 +59,7 @@ public final class Shipping {
         int days = Config.PORT_RETIRE_DAYS.get();
         ports.getCompound(name).putLong("retireAt", System.currentTimeMillis() + days * 86_400_000L);
         PPData.get(server).setDirty();
-        dev.neoplex.core.Notify.noticeAll(server, "Trade port " + name + " closes in " + days + " days. Use the new port.");
+        dev.neoplex.core.Notify.noticeAll(server, "port:" + name, "Trade port " + name + " closes in " + days + " days. Use the new port.");
         return "Trade port " + name + " keeps working for " + days + " more days.";
     }
 
@@ -297,9 +297,10 @@ public final class Shipping {
                     + "; receipt " + receiptId(receipt) + " (commission " + commission + ")");
             UUID owner = dock.getUUID("owner");
             ServerPlayer p = server.getPlayerList().getPlayer(owner);
-            dev.neoplex.core.Notify.notice(server, owner, "Your dock at " + port + " shipped " + String.join(", ", lines) + " to "
+            dev.neoplex.core.Notify.notice(server, owner, "dock:" + port + ":" + dock.getString("name"), "Your dock at " + port + " shipped " + String.join(", ", lines) + " to "
                     + Config.MAINLAND_NAME.get() + ". A shipping receipt worth " + Economies.fmt(value) + " is in the dock. Cash it at the government bank: "
-                    + "whoever hands it in gets the commission (" + pct(rate) + ", " + Economies.fmt(commission) + ").");
+                    + "whoever hands it in gets the commission (" + pct(rate) + ", " + Economies.fmt(commission) + ").",
+                    "Dock shipped goods: " + Economies.fmt(value) + " receipt");
         }
     }
 

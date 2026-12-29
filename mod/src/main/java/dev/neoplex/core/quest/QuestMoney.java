@@ -87,7 +87,7 @@ public final class QuestMoney {
         String who = player.getUUID().toString(), key = Long.toHexString(rewardId);
         CompoundTag mine = all.getCompound(who);
         if (mine.contains(key)) {
-            dev.neoplex.core.Notify.bar(player, "Already paid for this quest.");
+            player.sendSystemMessage(Theme.msg("Already paid for this quest."));
             return false;
         }
         mine.putLong(key, amount);
