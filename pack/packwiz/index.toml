@@ -13,6 +13,10 @@ file = "config/candlelight-common.toml"
 hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
 
 [[files]]
+file = "config/carryon-common.toml"
+hash = "e0602ced3c3c05be4f3b3f92bb9b2a70629a84e2dfa668fca53de348a5b72619"
+
+[[files]]
 file = "config/farmersdelight-common.toml"
 hash = "1eecc5b541b94652f11619de138f2f958a71034e3466a7d7096f1b739060dce6"
 
@@ -245,6 +249,11 @@ hash = "8156adf377feda6b150424b848b0f420c36d3c15faac50a5d9b40e2c3cda8f65"
 metafile = true
 
 [[files]]
+file = "mods/carryon-neoforge-1-21-1-2-2-8.pw.toml"
+hash = "5cbd3266e0ce8ee9d07fe704fc36080a6270184db960ee4bd93a35d54bcd336a"
+metafile = true
+
+[[files]]
 file = "mods/cgs-aeronautics-compat-1-1-0.pw.toml"
 hash = "10dadf201c8cb2e0f1496905bab1b88205acc2fdc5de71dd2623e1cc34d26edf"
 metafile = true
@@ -277,6 +286,11 @@ metafile = true
 [[files]]
 file = "mods/create-dupe-fix-1-21-1-1-2.pw.toml"
 hash = "e93b10912e9ffa0af413e29b6f0d1841c24cceed63fd5f0b687aba76ebd1d83b"
+metafile = true
+
+[[files]]
+file = "mods/create-dyn-light-2-3-1-sodium-sable.pw.toml"
+hash = "4af7bbc5d2d8067ef57260c4bb593013de4d57d75ed3f61f1817380311ce69d1"
 metafile = true
 
 [[files]]
@@ -701,8 +715,18 @@ hash = "74d5cd24958f82a7a4bc640b11016b33bdd563421c38e7a4abf21dae806fd4fd"
 metafile = true
 
 [[files]]
+file = "mods/sodium-dynamic-lights-2-0-2-1-21-1-neoforge.pw.toml"
+hash = "f20a6bed8d273663cdcef5530cc1e4ddb605484b4bb5233e6277904e1b2908bd"
+metafile = true
+
+[[files]]
 file = "mods/sodium-neoforge-0-8-15-mc1-21-1.pw.toml"
 hash = "43f986d747dad310ce3f57b85e43d9c623d4509403cbed834c1981f837be5c92"
+metafile = true
+
+[[files]]
+file = "mods/sodium-options-api-2-2-1-1-21-1-neoforge.pw.toml"
+hash = "369ec6e53f0ef42f5c6be169933a84af674ec635112d2725d52e8337288d61ab"
 metafile = true
 
 [[files]]
@@ -758,6 +782,11 @@ metafile = true
 [[files]]
 file = "mods/terralith-1-21-1-v2-6-2-neoforge.pw.toml"
 hash = "19bacd77025f1c2ef5244f8d0289015bae7b739ed257d770f3d79df9c0c443aa"
+metafile = true
+
+[[files]]
+file = "mods/txnilib-2-1-0-1-21-1-neoforge.pw.toml"
+hash = "bd95707e89d30b85f11546809d9764ffea459c2eacb014da37354aa3d4f6f391"
 metafile = true
 
 [[files]]

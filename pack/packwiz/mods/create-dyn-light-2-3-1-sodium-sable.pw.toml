@@ -1,0 +1,12 @@
+name = "create-dyn-light-2.3.1-sodium-sable"
+filename = "create-dyn-light-2.3.1-sodium-sable.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/eIsyUZG3/versions/sKw2ERw2/create-dyn-light-2.3.1-sodium-sable.jar"
+hash-format = "sha1"
+hash = "d8db69c0b72b750feaa2c4ed41de906bdebd1e5f"
+
+[update.modrinth]
+mod-id = "eIsyUZG3"
+version = "sKw2ERw2"
