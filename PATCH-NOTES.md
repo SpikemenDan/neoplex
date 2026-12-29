@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.44.1 (December 29, 2026)
+
+- **Joining fixed:** players could be sent back with "Invalid player data" when joining the server. That's fixed. Nothing changes in your game, so there's nothing to update.
+
 ## 0.1.44 (December 29, 2026)
 
 - **Carry chests:** sneak and right-click a chest, trapped chest or barrel with empty hands to pick it up with everything inside. Only those three blocks, never mobs, animals or players, and never on someone else's land. If you die while carrying one, it's put down where you fell. It doesn't count toward a Settler's death cost.
