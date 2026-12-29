@@ -230,7 +230,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 	switch {
 	case v.closing && v.on():
 		s.title, s.body = "The server is still on", "Stopping it saves the world and sends everyone off."
-		s.click, s.label = &u.stopClose, "Stop and close"
+		s.click, s.label = &u.stopClose, "Stop"
 		s.second, s.secondLabel = &u.stay, "Keep it running"
 	case v.server.Phase == core.Starting:
 		s.title, s.body, s.bar = "Starting the server", "The first start takes a few minutes, because it makes the world.", true
@@ -254,7 +254,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		s.title, s.body, s.bar = "Stopping the server", "It's saving the world. Leave the PC on until it's done.", true
 		s.click, s.label, s.quiet = &u.force, "Wait", true
 		if time.Since(v.server.Since) > forceAfter {
-			s.body, s.label = "It isn't answering. Forcing it loses what wasn't saved yet.", "Force stop"
+			s.body, s.label = "It isn't answering. Forcing it loses what wasn't saved yet.", "Force"
 		}
 	case v.phase == working:
 		s.title, s.bar = v.progress.Step, true
@@ -264,7 +264,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		if v.err.Err != nil {
 			s.tone, s.body = look.Red, look.Short(v.err.Err.Error())
 		}
-		s.label = "Try again"
+		s.label = "Retry"
 		if v.installed == "" {
 			s.click = &u.install
 		}
@@ -274,14 +274,14 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		}
 	case v.installed == "":
 		s.title, s.body = "Where should the server go?", "Everything it needs is downloaded, about 500 MB."
-		s.click, s.label = &u.install, "Install server"
+		s.click, s.label = &u.install, "Install"
 	case !v.accepted:
 		s.title, s.body = "One last thing: Minecraft's EULA", "Mojang's rules for running a server. You have to accept them to start."
-		s.click, s.label = &u.accept, "Accept and start"
+		s.click, s.label = &u.accept, "Accept"
 		s.second, s.secondLabel = &u.eula, "Read the EULA"
 	case v.server.Crashed:
 		s.title, s.body, s.tone = "The server stopped by itself", "The last lines of the console usually say why.", look.Red
-		s.label = "Start again"
+		s.label = "Start"
 		console()
 	case v.note != "":
 		s.title = v.note
