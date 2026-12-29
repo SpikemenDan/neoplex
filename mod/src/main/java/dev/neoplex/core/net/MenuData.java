@@ -69,8 +69,12 @@ public final class MenuData {
         if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
         st.addAll(2, top);
         st.addAll(after);
-        if (!r.notices.isEmpty()) {
+        if (open == 0 && page.equals("notices")) {
+            // the Notices page: the full list, newest first, behind one button on the Status page
+            st = new ArrayList<>();
+            st.add(Row.back("Status", ""));
             st.add(Row.section("Notices"));
+            if (r.notices.isEmpty()) st.add(Row.note("Nothing here yet."));
             for (int i = r.notices.size() - 1; i >= 0; i--) {
                 String[] n = dev.neoplex.core.Notify.split(r.notices.get(i));
                 long at = dev.neoplex.core.Notify.parseLong(n[0]);
@@ -78,7 +82,12 @@ public final class MenuData {
                 st.add(Row.note((count > 1 ? count + " times, latest: " : "") + n[3] + (at > 0 ? " (" + ago(at) + ")" : "")));
             }
             r.noticesSeen = System.currentTimeMillis();
-            dev.neoplex.core.data.PPData.get(p.getServer()).setDirty();
+            d.setDirty();
+        } else if (!r.notices.isEmpty()) {
+            int unread = 0;
+            for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
+            st.add(Row.link("minecraft:paper", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
+                    dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
         }
         tabs.add(new Tab("Status", st));
 
