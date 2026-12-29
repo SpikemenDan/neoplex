@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writes descriptions.tsv: the line under every collection item that says what it does or how to get it.
+A recipe that is too long for the line is also written out in full, for when the quest is open.
 
     python3 -B describe.py <folder with the server's mod jars> <Minecraft's "extra" server jar> <NeoForge's universal jar>
 
@@ -21,60 +22,60 @@ from more_collections import MORE_COLLECTIONS
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from build import FC, FD, ITEM_SEASONS, MERGED, REMOVED, YEAR_ROUND  # noqa: E402
 
-LONGEST = 120  # characters
-# How a recipe reads, best kind first. {} is the list of ingredients.
+LONGEST = 45  # characters, so a line fits in a small box
+# Where a recipe is made, best kind first. A line reads "Cooking Pot: Tomato, Milk, +2 more".
 RECIPES = {
-    "minecraft:crafting_shaped": "Craft it from {}.",
-    "minecraft:crafting_shapeless": "Craft it from {}.",
-    "crafting_shaped": "Craft it from {}.",
-    "sophisticatedbackpacks:basic_backpack": "Craft it from {}.",
-    "sophisticatedbackpacks:backpack_upgrade": "Craft it from {}.",
-    "sophisticatedcore:upgrade_next_tier": "Craft it from {}.",
-    "sophisticatedbackpacks:sleeping_upgrade": "Craft it from {}.",
-    "xercapaint:crafting_tagless_shaped": "Craft it from {}.",
-    "brewery:patterned_carpet": "Craft it from {}.",
-    "farmersdelight:cooking": "Cook it in a Cooking Pot with {}.",
-    "farm_and_charm:stove": "Bake it on a kitchen stove with {}.",
-    "farm_and_charm:roaster": "Roast it in a Roaster with {}.",
-    "farm_and_charm:crafting_bowl": "Mix it in a Crafting Bowl with {}.",
-    "farm_and_charm:mincer": "Put {} in a Mincer.",
-    "farm_and_charm:drying": "Dry {} in a Silo.",
-    "vinery:wine_fermentation": "Ferment it in a Fermentation Barrel with {}.",
-    "vinery:apple_fermenting": "Ferment {} in an Apple Press.",
-    "brewery:brewing": "Brew it at a Brewing Station with {}.",
-    "herbalbrews:kettle_brewing": "Brew it in a Tea Kettle with {}.",
-    "meadow:cheese": "Make it in a Cheese Form with {}.",
-    "meadow:felting": "Felt {}.",
-    "ubesdelight:baking_mat": "Make it on a Baking Mat with {}.",
-    "zenadesidelight:tandoor_cooking": "Bake it in a Tandoor with {}.",
-    "bakery:blank_cake_interaction": "Put {} on a Blank Cake.",
-    "minecraft:smithing_transform": "Upgrade it at a Smithing Table with {}.",
-    "sophisticatedbackpacks:smithing_backpack_upgrade": "Upgrade it at a Smithing Table with {}.",
-    "minecraft:smoking": "Cook {} in a smoker or furnace.",
-    "minecraft:campfire_cooking": "Cook {} over a campfire.",
-    "minecraft:smelting": "Smelt {} in a furnace.",
-    "minecraft:blasting": "Smelt {} in a blast furnace.",
-    "farmersdelight:cutting": "Cut {} on a Cutting Board.",
-    "create:mechanical_crafting": "Build it in Mechanical Crafters from {}.",
-    "create:sequenced_assembly": "Assemble it step by step, starting with {}.",
-    "create:mixing": "Mix {} in a Mechanical Mixer.",
-    "create:compacting": "Pack {} under a Mechanical Press.",
-    "create:pressing": "Press {} in a Mechanical Press.",
-    "create:item_application": "Use {} together by hand or with a Deployer.",
-    "create:deploying": "Join {} with a Deployer.",
-    "create:filling": "Fill {} at a Spout.",
-    "create:sandpaper_polishing": "Polish {} with Sand Paper.",
-    "create:milling": "Grind {} in a Millstone.",
-    "create:crushing": "Crush {} in Crushing Wheels.",
-    "create:splashing": "Wash {} with a fan blowing through water.",
-    "create:haunting": "Haunt {} with a fan blowing through soul fire.",
-    "create:cutting": "Cut {} with a Mechanical Saw.",
-    "createdieselgenerators:compression_molding": "Press {} into a mold.",
-    "createdieselgenerators:hammering": "Hammer {}.",
-    "createdieselgenerators:wire_cutting": "Cut {} with Wire Cutters.",
-    "aeroworks:transform_module": "Craft it from {}.",
-    "minecraft:stonecutting": "Cut {} at a Stonecutter.",
-    "meadow:woodcutting": "Cut {} at a Woodcutter.",
+    "minecraft:crafting_shaped": "Craft",
+    "minecraft:crafting_shapeless": "Craft",
+    "crafting_shaped": "Craft",
+    "sophisticatedbackpacks:basic_backpack": "Craft",
+    "sophisticatedbackpacks:backpack_upgrade": "Craft",
+    "sophisticatedcore:upgrade_next_tier": "Craft",
+    "sophisticatedbackpacks:sleeping_upgrade": "Craft",
+    "xercapaint:crafting_tagless_shaped": "Craft",
+    "brewery:patterned_carpet": "Craft",
+    "farmersdelight:cooking": "Cooking Pot",
+    "farm_and_charm:stove": "Stove",
+    "farm_and_charm:roaster": "Roaster",
+    "farm_and_charm:crafting_bowl": "Crafting Bowl",
+    "farm_and_charm:mincer": "Mincer",
+    "farm_and_charm:drying": "Silo",
+    "vinery:wine_fermentation": "Barrel",
+    "vinery:apple_fermenting": "Apple Press",
+    "brewery:brewing": "Brewing Station",
+    "herbalbrews:kettle_brewing": "Tea Kettle",
+    "meadow:cheese": "Cheese Form",
+    "meadow:felting": "Felting",
+    "ubesdelight:baking_mat": "Baking Mat",
+    "zenadesidelight:tandoor_cooking": "Tandoor",
+    "bakery:blank_cake_interaction": "Blank Cake",
+    "minecraft:smithing_transform": "Smithing",
+    "sophisticatedbackpacks:smithing_backpack_upgrade": "Smithing",
+    "minecraft:smoking": "Smoker or furnace",
+    "minecraft:campfire_cooking": "Campfire",
+    "minecraft:smelting": "Furnace",
+    "minecraft:blasting": "Blast Furnace",
+    "farmersdelight:cutting": "Cutting Board",
+    "create:mechanical_crafting": "Mechanical Crafters",
+    "create:sequenced_assembly": "Assembly line",
+    "create:mixing": "Mechanical Mixer",
+    "create:compacting": "Press and basin",
+    "create:pressing": "Mechanical Press",
+    "create:item_application": "Deployer",
+    "create:deploying": "Deployer",
+    "create:filling": "Spout",
+    "create:sandpaper_polishing": "Sand Paper",
+    "create:milling": "Millstone",
+    "create:crushing": "Crushing Wheels",
+    "create:splashing": "Fan and water",
+    "create:haunting": "Fan and soul fire",
+    "create:cutting": "Mechanical Saw",
+    "createdieselgenerators:compression_molding": "Mold",
+    "createdieselgenerators:hammering": "Hammer",
+    "createdieselgenerators:wire_cutting": "Wire Cutters",
+    "aeroworks:transform_module": "Craft",
+    "minecraft:stonecutting": "Stonecutter",
+    "meadow:woodcutting": "Woodcutter",
 }
 KINDS = list(RECIPES)
 # Tags whose own name would read badly
@@ -137,7 +138,8 @@ class Mods:
     def name(self, item):
         item = MERGED.get(item, item)
         key = item.replace(":", ".").replace("/", ".")
-        return self.names.get("item." + key) or self.names.get("block." + key) or item.split(":")[1].replace("_", " ").title()
+        found = self.names.get("item." + key) or self.names.get("block." + key) or item.split(":")[1].replace("_", " ").title()
+        return found.removeprefix("Wooden Bucket of ")
 
     def tag_name(self, tag):
         found = [i for i in self.members(tag) if i.split(":")[0] in self.ids and self.known(i)]
@@ -213,17 +215,21 @@ def ingredients(mods, r):
     return list(dict.fromkeys(found))
 
 
-def join(words):
-    if len(words) > 4:
-        words = words[:3] + [f"{len(words) - 3} more things"]
-    return " and ".join(filter(None, [", ".join(words[:-1]), words[-1]]))
+def label(where, words):
+    """"Cooking Pot: Tomato, Milk, +2 more", with as many words as fit."""
+    for shown in range(len(words), 0, -1):
+        rest = [f"+{len(words) - shown} more"] if shown < len(words) else []
+        text = f"{where}: {', '.join(words[:shown] + rest)}"
+        if len(text) <= LONGEST:
+            break
+    return text
 
 
 def seasons_text(item):
     if item in YEAR_ROUND:
-        return "Grows all year round."
+        return "Grows all year."
     when = [s.title() for s in ITEM_SEASONS[item]]
-    return f"Grows in {join(when)}."
+    return label("Grows in", when).replace(":", "")
 
 
 def own_text(mods, item):
@@ -250,8 +256,9 @@ def recipe_text(mods, made, item):
     for r in made.get(item, ()):
         names = ingredients(mods, r)
         if names and mods.name(item) not in names:
-            text = RECIPES[r["type"]].format(join(names))
-            options.append((undoes(made, r, item), KINDS.index(r["type"]), len(text) > LONGEST, len(names), text))
+            text = label(RECIPES[r["type"]], names)
+            whole = f"{RECIPES[r['type']]}: {', '.join(names)}"
+            options.append((undoes(made, r, item), KINDS.index(r["type"]), len(text) > LONGEST, len(names), text if text == whole else f"{text}\t{whole}"))
     return min(options)[-1] if options else None
 
 
@@ -261,11 +268,11 @@ def loot_text(mods, drops, item):
         return path.replace("_", " ").title()
 
     places = drops.get(item, [])
-    for start, text in (("entities/", "Dropped by {}."), ("chests/", "Look in chests: {}."), ("archaeology/", "Brush suspicious blocks: {}."),
-                        ("gameplay/", "Get it from {}.")):
+    for start, text in (("entities/", "Dropped by"), ("chests/", "Chests"), ("archaeology/", "Brush for it"),
+                        ("gameplay/", "From")):
         found = [tidy(p) for p in places if p.startswith(start)]
         if found := list(dict.fromkeys(found)):
-            return text.format(join(found[:3]))
+            return label(text, found)
 
 
 def main(folder, server, neoforge):

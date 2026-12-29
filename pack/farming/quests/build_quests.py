@@ -17,7 +17,7 @@ from food_collections import COLLECTIONS
 from milestones import GOALS, ICONS, MILESTONES
 from more_collections import MORE_COLLECTIONS
 from pages import BULK, DECOR, GROUPS, ICONS as QUEST_ICONS, ONE_TREE, PATH_PAGES, SET_PAGES
-from paths import PATHS
+from paths import BRIEF, PATHS
 
 COLUMNS = 6  # items in a row
 CELL = 1.6  # space for one item in a set
@@ -29,9 +29,9 @@ ART = "neoplexnames:textures/quests/"  # the players' jar, see pack/names
 COLORS = {"farm": ["green", "coral", "blue", "gold"], "table": ["coral", "teal", "gold", "blue"], "sea": ["teal", "coral", "gold", "purple"],
           "workshop": ["gold", "blue", "coral", "teal", "purple", "green"], "sky": ["blue", "coral", "gold", "green"],
           "nether": ["red", "gold", "purple"], "night": ["purple", "gold", "pink", "teal"]}
-ABOUT = {(title, item): text for title, item, text in  # what each collection item does or how to get it, from describe.py
+ABOUT = {(title, item): (line, *whole) for title, item, line, *whole in  # what each collection item does or how to get it, from describe.py
          (line.split("\t") for line in Path(__file__).with_name("descriptions.tsv").read_text(encoding="utf-8").splitlines())}
-SHORT = 110  # characters: a longer text shows its first sentence under the title and the rest when the quest is open
+SHORT = 45  # characters: a longer text shows its first sentence under the title and the rest when the quest is open
 XP = {1: 10, 2: 25, 3: 60, 4: 150, 5: 400}
 PLEX = {1: 1, 2: 2, 3: 5, 4: 12, 5: 40}
 SINGLE = {"aquaculture:minnow", "create:chocolate_bucket", "create:honey_bucket", "ubesdelight:ube_cake"}  # don't stack, so one is enough
@@ -288,8 +288,8 @@ def describe(lang, qid, title, subtitle, text):
     if title:
         lang[f"quest.{qid}.title"] = title
     if len(subtitle) > SHORT:
-        subtitle, _, rest = subtitle.partition(". ")
-        subtitle, text = subtitle + ".", " ".join(filter(None, (rest, text)))
+        first, more, rest = subtitle.partition(". ")
+        subtitle, text = first + more.strip(), " ".join(filter(None, (rest, text)))
     lang[f"quest.{qid}.quest_subtitle"] = subtitle
     if text:
         lang[f"quest.{qid}.quest_desc"] = [text]
@@ -304,7 +304,7 @@ def item_set(title, icon, text, mod, items, trophy):
         n = level[item]
         count, plex = (1, PLEX[n]) if item in SINGLE else bulk.get(n, (1, PLEX[n]))
         key = f"{title}/{short}"
-        goals.append((key, task(key, item, count), n, plex, {"about": ABOUT[title, item]}))
+        goals.append((key, task(key, item, count), n, plex, dict(zip(("about", "text"), ABOUT[title, item]))))
     if any(goal[1].get("count", 1) > 1 for goal in goals):
         text += " Bring the amount shown. You keep the items."
     return text + " The trophy is yours when the set is done.", trophy, goals
@@ -408,7 +408,7 @@ def main(out, art_out):
                 if reward:
                     q["rewards"].append(item_reward(key, *reward))
                 q["tasks"] = [task(key, what, count)]
-                describe(lang, q["id"], name, text, "")
+                describe(lang, q["id"], name, BRIEF.get(key, text), text if key in BRIEF else "")
                 away = [n for n in needs[key] if n not in column]
                 if away:  # lines can't cross pages, so say it
                     first = " and ".join(f"{n.split('/')[1]} ({page_of[n.split('/')[0]]})" for n in away)
