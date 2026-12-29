@@ -146,6 +146,7 @@ public final class Plots {
         }
         for (long k : want) {
             String why = blocked(server, me, level, ChunkPos.getX(k), ChunkPos.getZ(k));
+            if (why == null) why = Outskirts.mayBuy(p, level, ChunkPos.getX(k), ChunkPos.getZ(k));
             if (why != null) return new Quote(List.of(), 0, why);
         }
         int owned = owned(server, me);

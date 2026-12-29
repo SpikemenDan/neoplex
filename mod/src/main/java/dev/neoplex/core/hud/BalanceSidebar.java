@@ -45,6 +45,7 @@ public final class BalanceSidebar {
                 var st = display(p, PPData.get(server).player(p.getUUID()));
                 String k = "display:" + st;
                 if (!k.equals(LAST.get(p.getUUID()))) { LAST.put(p.getUUID(), k); dev.neoplex.core.net.Network.send(p, st); }
+                dev.neoplex.core.net.OutskirtsPayload.update(p);
                 continue;
             }
             if (!on) {
@@ -82,8 +83,19 @@ public final class BalanceSidebar {
         var claim = dev.neoplex.core.opac.Opac.api(p.getServer()).getServerClaimsManager().get(p.serverLevel().dimension().location(), p.blockPosition());
         String place = claim == null ? "Rogue Lands" : dev.neoplex.core.land.LandNames.name(p.getServer(), claim);
         String owner = claim == null ? "" : dev.neoplex.core.land.LandNames.owner(p.getServer(), claim.getPlayerId());
+        if (claim == null) {
+            var near = dev.neoplex.core.land.Outskirts.owners(p.serverLevel(), p.blockPosition());
+            if (!near.isEmpty()) { place = "Outskirts"; owner = ownerWords(p.getServer(), near); }
+        }
         return new dev.neoplex.core.net.StatusPayload(safe, place, owner, Economies.fmt(Economies.get().bank(p.getUUID())),
                 r.debt > 0 ? Economies.fmt(r.debt) : "", dev.neoplex.core.Config.GRACE_SECONDS.get());
+    }
+
+    /** "Alex" or "the government" (and both where they overlap), for "only Alex can build". */
+    static String ownerWords(MinecraftServer server, java.util.Set<UUID> os) {
+        java.util.List<String> n = new java.util.ArrayList<>();
+        for (UUID o : os) n.add(dev.neoplex.core.land.Outskirts.GOVERNMENT.equals(o) ? "the government" : dev.neoplex.core.land.LandNames.owner(server, o));
+        return String.join(" and ", n);
     }
 
     private static void line(ServerPlayer p, String owner, int order, Component text) {

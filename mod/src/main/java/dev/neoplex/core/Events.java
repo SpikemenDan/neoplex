@@ -251,6 +251,8 @@ public final class Events {
         dev.neoplex.core.land.LandNames.forget(p.getUUID());
         dev.neoplex.core.gov.Law.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
+        dev.neoplex.core.land.OutskirtsEvents.forget(p.getUUID());
+        dev.neoplex.core.net.OutskirtsPayload.forget(p.getUUID());
     }
 
     // ---- Ticks ----

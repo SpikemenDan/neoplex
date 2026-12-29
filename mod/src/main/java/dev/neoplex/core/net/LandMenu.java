@@ -35,6 +35,7 @@ final class LandMenu {
         var eco = Economies.get();
         UUID me = p.getUUID();
         List<Row> land = new ArrayList<>();
+        if (page.equals("outskirts")) return outskirts(p);
         int owned = Opac.ownedChunks(server, me);
         land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
 
@@ -153,8 +154,41 @@ final class LandMenu {
         }
 
         land.add(Row.button("Show Borders", MenuPayload.CLIENT_BORDERS)); // label and switch handled on the player's own game
+        if (owned > 0 || dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null)
+            land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
         land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and use the menu button in the map's corner to change your color."));
         return land;
+    }
+
+    /** The Outskirts page: what they are, and who may buy land in yours (and the government's, for its officials). */
+    static List<Row> outskirts(ServerPlayer p) {
+        var server = p.getServer();
+        List<Row> rows = new ArrayList<>();
+        rows.add(Row.back("Land", ""));
+        rows.add(Row.section("Outskirts"));
+        rows.add(Row.note("The open land 1 chunk around a Settler's land, and 2 around government land. Only the owner and their party can build or buy there. Nothing there can be blown up or burnt, but PvP is on and chests aren't locked."));
+        boolean mine = p.getUUID() != null && dev.neoplex.core.data.PPData.get(server).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED;
+        if (mine) {
+            rows.add(Row.section("Who Can Buy in Yours"));
+            list(rows, server, dev.neoplex.core.land.Outskirts.allowedList(server, p.getUUID()), "land outskirts deny ");
+            rows.add(Row.input("Player Name", "", "Let Them Buy", "land outskirts allow {}"));
+        } else rows.add(Row.note("Drifter land has no Outskirts."));
+        if (dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null) {
+            rows.add(Row.section("Who Can Buy Near Government Land"));
+            list(rows, server, dev.neoplex.core.land.Outskirts.allowedList(server, dev.neoplex.core.land.Outskirts.GOVERNMENT), "land outskirts government deny ");
+            rows.add(Row.input("Player Name", "", "Let Them Buy", "land outskirts government allow {}"));
+        }
+        return rows;
+    }
+
+    private static void list(List<Row> rows, net.minecraft.server.MinecraftServer server, List<UUID> ids, String deny) {
+        if (ids.isEmpty()) { rows.add(Row.note("Nobody yet.")); return; }
+        for (UUID id : ids) {
+            boolean gov = dev.neoplex.core.land.Outskirts.GOVERNMENT.equals(id);
+            String name = gov ? "The Government" : dev.neoplex.core.land.LandNames.ownerName(server, id);
+            rows.add(Row.row(gov ? "minecraft:bell" : "minecraft:player_head", name, "", WHITE));
+            rows.add(Row.button("Remove " + name, deny + (gov ? "government" : name)));
+        }
     }
 
     private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }

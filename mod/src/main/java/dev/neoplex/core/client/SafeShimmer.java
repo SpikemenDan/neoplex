@@ -63,10 +63,11 @@ public final class SafeShimmer {
                 any |= (own[dx + 5][dz + 5] = claims.kind(mc, pcx + dx, pcz + dz)) != 0;
         if (!any) return;
         int[][] c = new int[7][7]; // 0 open land, 1 Safe Zone, 2 government land, 3 Outskirts
+        java.util.Set<Long> out = outskirtsNow(mc);
         for (int dx = -3; dx <= 3; dx++)
             for (int dz = -3; dz <= 3; dz++) {
                 int k = own[dx + 5][dz + 5];
-                if (k == 0 && OUTSKIRTS && outskirts(own, dx + 5, dz + 5)) k = 3;
+                if (k == 0 && out.contains(net.minecraft.world.level.ChunkPos.asLong(pcx + dx, pcz + dz))) k = 3;
                 c[dx + 3][dz + 3] = k;
             }
 
@@ -111,23 +112,14 @@ public final class SafeShimmer {
         RenderSystem.setProjectionMatrix(oldProj, oldSort);
     }
 
-    /** The Outskirts line waits for the Outskirts rules themselves. */
-    static final boolean OUTSKIRTS = false;
+    /** The Outskirts chunks the server sent for this world; empty from a server without the Outskirts. */
+    static java.util.Set<Long> outskirtsNow(Minecraft mc) {
+        var l = dev.neoplex.core.net.ClientStatus.outskirts;
+        if (l == null || l.isEmpty() || l.get(0) != (long) mc.level.dimension().location().hashCode()) return java.util.Set.of();
+        return new java.util.HashSet<>(l.subList(1, l.size()));
+    }
 
     static boolean line(int k, int other) { return k == 3 ? other == 0 : other != k; }
-
-    /** Open land within 1 chunk of a player's Safe Zone or 2 of government land. */
-    static boolean outskirts(int[][] own, int x, int z) {
-        for (int dx = -2; dx <= 2; dx++)
-            for (int dz = -2; dz <= 2; dz++) {
-                int nx = x + dx, nz = z + dz;
-                if (nx < 0 || nz < 0 || nx >= own.length || nz >= own.length) continue;
-                int k = own[nx][nz];
-                boolean near = Math.abs(dx) <= 1 && Math.abs(dz) <= 1;
-                if (k == 2 || (k == 1 && near)) return true;
-            }
-        return false;
-    }
 
     /**
      * One chunk edge, 16 blocks long: a thin bright line on the ground with a soft fade above it. Strength is worked out

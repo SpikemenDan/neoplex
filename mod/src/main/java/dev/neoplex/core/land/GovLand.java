@@ -57,6 +57,9 @@ public final class GovLand {
         int cx = official.chunkPosition().x, cz = official.chunkPosition().z;
         if (Opac.owner(level, official.blockPosition()) != null) return Component.literal("This chunk is already claimed.");
         if (LandRules.isDecoy(level, cx, cz) || LandRules.nearForbiddenStructure(level, cx, cz)) return Component.literal(Config.REFUSAL_MESSAGE.get());
+        var near = Outskirts.owners(level, cx, cz);
+        if (!near.isEmpty() && !near.contains(Outskirts.GOVERNMENT) && near.stream().noneMatch(o -> Outskirts.allowed(server, o, official.getUUID()) || Outskirts.allowed(server, o, Outskirts.GOVERNMENT)))
+            return Component.literal("That's in the Outskirts of " + Outskirts.names(server, near) + ". Ask them to let the government buy there.");
         long price = price(server, level, cx, cz);
         PPData d = PPData.get(server);
         if (Treasury.balance(server) < price)
