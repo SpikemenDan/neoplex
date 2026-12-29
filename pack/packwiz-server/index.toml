@@ -600,8 +600,8 @@ file = "mods/neoplex-farming-1.1.1.jar"
 hash = "416b06eeed4461afe64a5b325a09b6f6e9561a6a673f175ec2e3b79b0371656c"
 
 [[files]]
-file = "mods/neoplex-fixes-1.1.0.jar"
-hash = "e154acc67cecb217cfb2d45affbbad088bfc43d137bc6f13138089317aa9f4d9"
+file = "mods/neoplex-fixes-1.1.1.jar"
+hash = "5a97dbf7768aa036bf632d8a753b7b0ee669534fe7fe9e84e87d6e10b6200e37"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
