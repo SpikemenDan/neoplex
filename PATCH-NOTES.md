@@ -2,6 +2,11 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.46 (coming soon)
+
+- **Discord chat:** the server's chat can be linked to our Discord, so you can talk between the game and Discord. Nothing to update on your side.
+- **Server restarts:** the server now closes properly when it's stopped after players have been on, so restarts are quicker.
+
 ## 0.1.45 (coming soon)
 
 - **Hoe harvest:** right-click a grown crop with a hoe to harvest it, and it replants itself. One plant at a time, and only with a hoe. Crops picked this way pay the same farm tax as breaking them.

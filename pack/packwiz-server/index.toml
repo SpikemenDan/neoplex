@@ -375,6 +375,11 @@ hash = "75b8fc4228ef999f5c58a8f083fdf7c855360f25917434f837431cf60da4da5e"
 metafile = true
 
 [[files]]
+file = "mods/dcintegration-neoforge-3-0-7-1-21.pw.toml"
+hash = "28191afb671d54a57121e721028a0af0c5c859bdac5de438cfb184ee9fd2ec6c"
+metafile = true
+
+[[files]]
 file = "mods/delightlib-26-05-18-1-21-neoforge.pw.toml"
 hash = "7bbd59bd0578e66198a4cec5e339f3251f04328693fdd47953945ec82871e66d"
 metafile = true
@@ -613,8 +618,8 @@ file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.3.1.jar"
-hash = "bc61f04bf6c1de14cfd1c3e87a3ff57f4746dadf644481bf4fd4f455e2a3111a"
+file = "mods/neoplex-fixes-1.3.2.jar"
+hash = "125ea8dd122b5b795b115fc82315deda313368b2723bc232c13a932afa8478e5"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
