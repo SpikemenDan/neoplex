@@ -87,6 +87,22 @@ public final class NeoplexCore {
             var list = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
             if (list.remove("minecraft:emerald")) Config.RAW_GOODS.set(list);
         }
+        // Materials from the pack's other mods join the government market (alloys are priced from what goes into them)
+        if (!d.extra.getBoolean("modGoods")) {
+            d.extra.putBoolean("modGoods", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            for (String id : new String[] {"create:andesite_alloy", "create:brass_ingot", "create:rose_quartz", "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:niter", "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide"})
+                if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"create:ochrum=0.15", "create:crimsite=0.15", "create:asurine=0.15", "create:veridium=0.15", "cgs:lead_ingot=3", "cgs:sulfur=1", "createbigcannons:bronze_ingot=3", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         // The pack's strongholds come from YUNG's Better Strongholds
         if (!d.extra.getBoolean("betterStrongholds")) {
             d.extra.putBoolean("betterStrongholds", true);
