@@ -69,6 +69,26 @@ public final class MenuData {
         if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
         st.addAll(2, top);
         st.addAll(after);
+        if (open == 0 && page.equals("notices")) {
+            // the Notices page: the full list, newest first, behind one button on the Status page
+            st = new ArrayList<>();
+            st.add(Row.back("Status", ""));
+            st.add(Row.section("Notices"));
+            if (r.notices.isEmpty()) st.add(Row.note("Nothing here yet."));
+            for (int i = r.notices.size() - 1; i >= 0; i--) {
+                String[] n = dev.neoplex.core.Notify.split(r.notices.get(i));
+                long at = dev.neoplex.core.Notify.parseLong(n[0]);
+                int count = dev.neoplex.core.Notify.parse(n[2]);
+                st.add(Row.note((count > 1 ? count + " times, latest: " : "") + n[3] + (at > 0 ? " (" + ago(at) + ")" : "")));
+            }
+            r.noticesSeen = System.currentTimeMillis();
+            d.setDirty();
+        } else if (!r.notices.isEmpty()) {
+            int unread = 0;
+            for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
+            st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
+                    dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
+        }
         tabs.add(new Tab("Status", st));
 
         // Land
@@ -102,6 +122,14 @@ public final class MenuData {
         if (p.hasPermissions(2)) tabs.add(new Tab("Admin", all || open == 5 ? safe(() -> AdminMenu.rows(p, adminPage)) : List.of()));
 
         return new MenuPayload(Math.max(0, Math.min(open, tabs.size() - 1)), page, tabs);
+    }
+
+    static String ago(long at) {
+        long m = Math.max(0, (System.currentTimeMillis() - at) / 60000);
+        if (m < 1) return "just now";
+        if (m < 60) return m + " min ago";
+        if (m < 48 * 60) return (m / 60) + " h ago";
+        return (m / 1440) + " days ago";
     }
 
     static String roleIcon(Role role) {

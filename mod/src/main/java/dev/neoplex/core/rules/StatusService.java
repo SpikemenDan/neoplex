@@ -70,7 +70,7 @@ public final class StatusService {
                 r.pendingStatus = null;
                 data.setDirty();
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("Debt paid. You stay insured."));
+                dev.neoplex.core.Notify.bar(p, "Debt paid. You stay insured.");
                 continue;
             }
             if (r.pendingStatus == null || now < r.switchAtMillis) continue;

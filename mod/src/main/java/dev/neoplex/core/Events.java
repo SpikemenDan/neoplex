@@ -184,7 +184,10 @@ public final class Events {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) joined(p);
+        if (e.getEntity() instanceof ServerPlayer p) {
+            joined(p);
+            if (Gate.on) Notify.onJoin(p);
+        }
     }
 
     /** What happens when a player joins, also run for everyone online when the rules are turned on mid-game. */
@@ -334,7 +337,7 @@ public final class Events {
         if (!(e.getEntity() instanceof ServerPlayer p) || !AtmService.isAtm(e.getPlacedBlock())) return;
         if (Config.TERMINALS_GOVERNMENT_ONLY.get() && !p.hasPermissions(2)) {
             e.setCanceled(true);
-            p.sendSystemMessage(dev.neoplex.core.Theme.msg("Only the government can build bank terminals."));
+            dev.neoplex.core.Notify.bar(p, "Only the government can build bank terminals.");
             return;
         }
         AtmService.onPlaced(p, p.serverLevel(), e.getPos());

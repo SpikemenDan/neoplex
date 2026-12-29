@@ -66,7 +66,7 @@ public final class BankService {
                 long paid = repayFromBank(server, e.getKey(), Math.min(r.debt, Math.max(0, Economies.get().bank(e.getKey()) - keep)));
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
                 if (paid > 0 && p != null) {
-                    p.sendSystemMessage(dev.neoplex.core.Theme.msg(Economies.fmt(paid) + " from your bank paid off debt. Debt left: " + Economies.fmt(r.debt) + "."));
+                    dev.neoplex.core.Notify.bar(p, Economies.fmt(paid) + " paid off debt. Debt left: " + Economies.fmt(r.debt));
                 }
             }
         }

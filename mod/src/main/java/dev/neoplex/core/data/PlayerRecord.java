@@ -11,6 +11,8 @@ public final class PlayerRecord {
     public long switchAtMillis;       // wall-clock time the queued switch takes effect
     public long pendingFeePaid;       // joining fee paid for the queued switch, refunded if it is cancelled
     public final java.util.Map<String, Long> purse = new java.util.LinkedHashMap<>(); // coin id -> count, carried without a slot
+    public long noticesSeen; // when the player last opened the Status tab
+    public final java.util.List<String> notices = new java.util.ArrayList<>(); // "millis|text", newest last, for the menu's Notices
     public boolean cashFirst;         // pay with carried coins before the bank (player preference, set at a bank)
     public boolean debtRevocation;    // the queued switch to Plunderer is because of death debt (cancelled once it's paid)
     public long debt;                 // spurs owed to the government
@@ -47,6 +49,12 @@ public final class PlayerRecord {
 
     public CompoundTag save() {
         CompoundTag t = new CompoundTag();
+        if (!notices.isEmpty()) {
+            net.minecraft.nbt.ListTag nl = new net.minecraft.nbt.ListTag();
+            for (String n : notices) nl.add(net.minecraft.nbt.StringTag.valueOf(n));
+            t.put("notices", nl);
+        }
+        if (noticesSeen > 0) t.putLong("noticesSeen", noticesSeen);
         t.putString("status", status.name());
         if (pendingStatus != null) {
             t.putString("pending", pendingStatus.name());
@@ -86,6 +94,9 @@ public final class PlayerRecord {
 
     public static PlayerRecord load(CompoundTag t) {
         PlayerRecord r = new PlayerRecord(Status.parse(t.getString("status"), Status.PLUNDERER));
+        net.minecraft.nbt.ListTag nl = t.getList("notices", net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < nl.size(); i++) r.notices.add(nl.getString(i));
+        r.noticesSeen = t.getLong("noticesSeen");
         if (t.contains("pending")) {
             r.pendingStatus = Status.parse(t.getString("pending"), null);
             r.switchAtMillis = t.getLong("switchAt");

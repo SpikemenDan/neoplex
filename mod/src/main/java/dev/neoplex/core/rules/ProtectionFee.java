@@ -85,8 +85,8 @@ public final class ProtectionFee {
             }
             if (p != null) {
                 long left = Economies.get().bank(e.getKey());
-                p.sendSystemMessage(Theme.msg("Insurance: " + Economies.fmt(fee) + " for today, paid from your bank."
-                        + (left < fee ? " Your bank can't cover tomorrow's insurance yet: deposit coins at a bank, or you become a Drifter." : "")));
+                if (left < fee) p.sendSystemMessage(Theme.msg("Insurance: " + Economies.fmt(fee) + " for today, paid from your bank. Your bank can't cover tomorrow's insurance yet: deposit coins at a bank, or you become a Drifter."));
+                else dev.neoplex.core.Notify.bar(p, "Insurance paid: " + Economies.fmt(fee) + " for today");
             }
         }
     }
