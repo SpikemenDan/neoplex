@@ -54,6 +54,7 @@ public final class Events {
         if (e.getNewDamage() <= 0) return;
         UUID[] sides = CombatTracker.sides(e.getSource(), e.getEntity());
         if (sides == null) return;
+        ZoneService.hitLanded(sides[0], sides[1]); // recruits and pets keep their owners' fight going too
         var players = e.getEntity().getServer().getPlayerList();
         ServerPlayer victim = players.getPlayer(sides[0]), attacker = players.getPlayer(sides[1]);
         if (victim == null || attacker == null) return; // the combat tag is for two online players
