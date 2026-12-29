@@ -65,7 +65,7 @@ public final class LandNames {
         IPlayerConfigAPI cfg = config(server, claim);
         String n = cfg == null ? null : cfg.getEffective(PlayerConfigOptions.CLAIMS_NAME);
         if (n != null && !n.isBlank()) return n;
-        if (isServerClaim(server, claim.getPlayerId())) return "Government land";
+        if (isServerClaim(server, claim.getPlayerId())) return "Government Land";
         return ownerName(server, claim.getPlayerId()) + "'s land";
     }
 
