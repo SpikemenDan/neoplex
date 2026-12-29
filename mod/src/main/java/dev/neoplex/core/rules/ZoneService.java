@@ -33,23 +33,47 @@ public final class ZoneService {
 
     /** A fight between two sides lasts this long after its last hit. */
     static final long FIGHT_MS = 15_000L;
-    /** Fights in progress, by the pair of sides, to the time of their last hit. */
-    private static final Map<String, Long> FIGHTS = new HashMap<>();
+    /** A fight between two sides: when it was last hit, and which players, recruits and pets took part. */
+    private static final class Fight {
+        long last;
+        final java.util.Set<UUID> fighters = new java.util.HashSet<>();
+    }
+    /** Fights in progress, by the pair of sides. */
+    private static final Map<String, Fight> FIGHTS = new HashMap<>();
 
     private static String pair(UUID a, UUID b) {
         return a.compareTo(b) < 0 ? a + "|" + b : b + "|" + a;
     }
 
-    /** Are these two sides in a fight that started outside the Safe Zones and had a hit in the last 15 seconds? */
+    /** Are these two sides in a fight with a hit in the last 15 seconds? */
     public static boolean fighting(UUID a, UUID b) {
-        Long last = FIGHTS.get(pair(a, b));
-        return last != null && System.currentTimeMillis() - last <= FIGHT_MS;
+        Fight f = FIGHTS.get(pair(a, b));
+        return f != null && System.currentTimeMillis() - f.last <= FIGHT_MS;
     }
 
-    /** A hit landed between two sides: their fight goes on for another 15 seconds. */
-    public static void hitLanded(UUID a, UUID b) {
-        FIGHTS.put(pair(a, b), System.currentTimeMillis());
-        if (FIGHTS.size() > 512) FIGHTS.values().removeIf(t -> System.currentTimeMillis() - t > FIGHT_MS);
+    /** Did both of these entities themselves take part in that fight? Bystanders, pets included, never do. */
+    static boolean bothFought(UUID a, UUID b, net.minecraft.world.entity.Entity victim, net.minecraft.world.entity.Entity attacker) {
+        Fight f = FIGHTS.get(pair(a, b));
+        return f != null && victim != null && attacker != null
+                && f.fighters.contains(victim.getUUID()) && f.fighters.contains(attacker.getUUID());
+    }
+
+    /** A hit landed between two sides: their fight goes on for another 15 seconds, and both entities are in it. */
+    public static void hitLanded(UUID a, UUID b, net.minecraft.world.entity.Entity victim, net.minecraft.world.entity.Entity attacker) {
+        long now = System.currentTimeMillis();
+        Fight f = FIGHTS.get(pair(a, b));
+        if (f == null || now - f.last > FIGHT_MS) { f = new Fight(); FIGHTS.put(pair(a, b), f); } // a new fight starts fresh
+        f.last = now;
+        if (victim != null) f.fighters.add(victim.getUUID());
+        if (attacker != null) f.fighters.add(attacker.getUUID());
+        if (FIGHTS.size() > 512) FIGHTS.values().removeIf(x -> now - x.last > FIGHT_MS);
+    }
+
+    /** Someone died: a dead player's fights end, and a dead recruit or pet leaves its fights. */
+    public static void died(net.minecraft.world.entity.Entity e) {
+        UUID id = e.getUUID();
+        if (e instanceof ServerPlayer) { String s = id.toString(); FIGHTS.keySet().removeIf(k -> k.contains(s)); }
+        else FIGHTS.values().forEach(f -> f.fighters.remove(id));
     }
 
     /** Is this entity standing on its owner's own land, or their party's? */
@@ -73,6 +97,7 @@ public final class ZoneService {
         boolean safe = inSafeZone(victim) || inSafeZone(attacker) || (victim instanceof ServerPlayer p && inGrace(p));
         if (!safe) return false;
         if (victimOwner == null || !fighting(victimOwner, attackerOwner)) return true; // no fight going: protected
+        if (!bothFought(victimOwner, attackerOwner, victim, attacker)) return true; // bystanders and pets left out stay protected
         return onOwnLand(victim, victimOwner) || onOwnLand(attacker, attackerOwner); // home land always protects
     }
 

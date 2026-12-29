@@ -54,7 +54,7 @@ public final class Events {
         if (e.getNewDamage() <= 0) return;
         UUID[] sides = CombatTracker.sides(e.getSource(), e.getEntity());
         if (sides == null) return;
-        ZoneService.hitLanded(sides[0], sides[1]); // recruits and pets keep their owners' fight going too
+        ZoneService.hitLanded(sides[0], sides[1], e.getEntity(), e.getSource().getEntity()); // recruits and pets keep their owners' fight going too
         var players = e.getEntity().getServer().getPlayerList();
         ServerPlayer victim = players.getPlayer(sides[0]), attacker = players.getPlayer(sides[1]);
         if (victim == null || attacker == null) return; // the combat tag is for two online players
@@ -130,6 +130,7 @@ public final class Events {
     /** HIGHEST so the Protected inventory is set aside before Ragdoll Corpse (HIGH) captures it. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDeath(LivingDeathEvent e) {
+        if (!e.getEntity().level().isClientSide()) ZoneService.died(e.getEntity()); // fights end with a death
         if (!(e.getEntity() instanceof ServerPlayer player)) return;
         var server = player.getServer();
         UUID killer = e.getSource().getEntity() instanceof ServerPlayer k && k != player

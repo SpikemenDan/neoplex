@@ -119,6 +119,39 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(A, '/pp status protected', /fight|Protect/);
   check('no status switch mid-fight', m && /during a fight/.test(m), m);
 
+  // Fights only follow the two who fought, and end with a death
+  {
+    const aliceId = A.player.uuid;
+    cmd('op Bob'); cmd('tp Bob 300 -60 300'); await sleep(1500);
+    m = await run(B, '/gov land buy', /Bought|afford|can't|already|treasury/, 6000);
+    cmd('deop Bob'); await sleep(300);
+    check('government land for the fight checks', m && /Bought/.test(m), m);
+    cmd('tp Alice 400 -60 400'); cmd('tp Bob 420 -60 400'); await sleep(16000); // the earlier fight is over
+    cmd(`execute at Bob run summon minecraft:wolf ~2 ~ ~ {Owner:[I;${intArr(aliceId)}],Tags:["alicewolf"],NoAI:1b}`);
+    cmd(`execute at Bob run summon minecraft:wolf ~-2 ~ ~ {Owner:[I;${intArr(bobId)}],Tags:["bobwolf"],NoAI:1b}`);
+    await sleep(800);
+    cmd('damage @e[tag=alicewolf,limit=1] 2 minecraft:mob_attack by @e[tag=bobwolf,limit=1]'); await sleep(600);
+    cmd('tp Alice 300 -60 301'); cmd('tp Bob 301 -60 301'); await sleep(1500);
+    hp = A.health;
+    for (let i = 0; i < 3; i++) { B.attack(A.entity); await sleep(500); }
+    check("a hit on someone's pet doesn't open its owner to attack on other land", A.health >= hp, `health ${hp} -> ${A.health}`);
+    cmd('kill @e[tag=alicewolf]'); cmd('kill @e[tag=bobwolf]'); cmd('effect give Alice minecraft:instant_health 1 5');
+    cmd('tp Alice 400 -60 400'); cmd('tp Bob 401 -60 400'); await sleep(7000);
+    hp = A.health; B.attack(A.entity); await sleep(800);
+    check('a fight starts in the Rogue Lands', A.health < hp, `health ${hp} -> ${A.health}`);
+    cmd('tp Alice 300 -60 301'); cmd('tp Bob 301 -60 301'); await sleep(1500);
+    hp = A.health; B.attack(A.entity); await sleep(800);
+    check('the fight follows them onto government land', A.health < hp, `health ${hp} -> ${A.health}`);
+    cmd('kill Alice'); await sleep(1200); A.respawn(); await sleep(2000);
+    cmd('tp Alice 300 -60 301'); cmd('tp Bob 301 -60 301'); await sleep(1500);
+    hp = A.health;
+    for (let i = 0; i < 3; i++) { B.attack(A.entity); await sleep(500); }
+    check('a death ends the fight: no attack right after respawning', A.health >= hp, `health ${hp} -> ${A.health}`);
+    cmd('effect give Alice minecraft:instant_health 1 5');
+    cmd('tp Alice 200 -60 200'); cmd('tp Bob 201 -60 200'); await sleep(7000);
+    B.attack(A.entity); await sleep(800); // back in a fight for the combat log check
+  }
+
   // Combat log
   B.chatLog.length = 0;
   A.quit(); await sleep(1500);
