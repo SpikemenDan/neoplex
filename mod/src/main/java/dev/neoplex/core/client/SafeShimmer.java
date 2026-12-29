@@ -25,8 +25,8 @@ import org.joml.Matrix4f;
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
-    static final double RANGE = 20.0, FULL = 8.0; // full strength within FULL blocks, gone at RANGE
-    static final float MAX_ALPHA = 0.7f, HEIGHT = 2.2f;
+    static final double RANGE = 14.0, FULL = 5.0; // full strength within FULL blocks, gone at RANGE
+    static final float MAX_ALPHA = 0.4f, HEIGHT = 1.2f;
     /** Green around players' Safe Zones, blue around government land. */
     static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xE0, 0x30}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
@@ -139,7 +139,7 @@ public final class SafeShimmer {
             double d = Math.sqrt((mx - me.x) * (mx - me.x) + (mz - me.z) * (mz - me.z));
             if (d > RANGE) continue;
             float near = (float) Math.min(1, (RANGE - d) / (RANGE - FULL));
-            float shimmer = 0.75f + 0.25f * (float) Math.sin(time * 1.6 + (bx + bz) * 0.45);
+            float shimmer = 0.88f + 0.12f * (float) Math.sin(time * 1.6 + (bx + bz) * 0.45);
             float a = MAX_ALPHA * STRENGTH[kind] * near * near * shimmer;
             if (a < 0.01f) continue;
             // Ground height on both sides of the edge, so the glow sits on the surface
@@ -149,7 +149,7 @@ public final class SafeShimmer {
             float x2 = x1 + sx, z2 = z1 + sz;
             float y0 = (float) (y + 0.01 - cam.y), y1 = y0 + HEIGHT;
             int ab = Math.round(a * 255);
-            int at = Math.round(a * 0.5f * 255); // the pattern carries most of the glow; the top still fades out
+            int at = 0; // fades to nothing at the top
             bb.addVertex(m, x1, y0, z1).setUv(0, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
             bb.addVertex(m, x2, y0, z2).setUv(1, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
             bb.addVertex(m, x2, y1, z2).setUv(1, 0).setColor(rgb[0], rgb[1], rgb[2], at);
