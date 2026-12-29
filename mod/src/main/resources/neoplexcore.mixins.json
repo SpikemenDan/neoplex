@@ -22,7 +22,8 @@
     "RecruitsHireMixin",
     "NumismaticsCardsOffMixin",
     "NumismaticsVendorCardMixin",
-    "NumismaticsDepositorCardMixin"
+    "NumismaticsDepositorCardMixin",
+    "NumismaticsDeductableMixin"
   ],
   "client": [
     "RecruitsNobleScreenMixin"

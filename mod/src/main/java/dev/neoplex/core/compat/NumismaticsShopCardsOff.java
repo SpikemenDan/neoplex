@@ -11,5 +11,10 @@ public final class NumismaticsShopCardsOff {
         return NumismaticsTags.AllItemTags.CARDS.matches(s) || NumismaticsTags.AllItemTags.AUTHORIZED_CARDS.matches(s);
     }
 
+    /** Set while a payment that may still use a card runs (none today). */
+    public static final ThreadLocal<Boolean> EXEMPT = ThreadLocal.withInitial(() -> false);
+
+    public static boolean exempt() { return EXEMPT.get(); }
+
     private NumismaticsShopCardsOff() {}
 }
