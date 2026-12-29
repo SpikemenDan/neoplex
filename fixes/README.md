@@ -10,6 +10,7 @@ Build: `mod/gradlew -p fixes build`. The jar lands in `fixes/build/libs/`.
 | FTB Quests 2101.1.37 | A collection's prize drew an arrow from every item when hovered. Quests with `hide_dependency_lines` now stay without lines. |
 | FTB Quests 2101.1.37 | A finished quest showed a checkmark on each reward. Claimed rewards fade instead, so only the task has one. |
 | FTB Quests 2101.1.37 | Right-clicking a quest, task or reward opens the item's recipe in JEI. In editing mode, right-click still opens the editor's menu. |
+| Let's Do mods | Their cooking pots and Farm & Charm's cutting board have no recipes in this pack. Placing or right-clicking one turns it into Farmer's Delight's, and anything inside pops out. They're hidden from the creative menu. |
 
 Remove a fix once the mod it's for has its own.
 
