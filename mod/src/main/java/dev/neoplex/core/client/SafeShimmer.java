@@ -26,7 +26,7 @@ import org.joml.Matrix4f;
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
     static final double RANGE = 16.0, FULL = 6.0; // full strength within FULL blocks, gone at RANGE
-    static final float FADE = 0.5f, LINE = 0.85f, HEIGHT = 1.3f, LINE_H = 0.08f; // soft fade, crisp ground line
+    static final float FADE = 0.75f, LINE = 1.0f, HEIGHT = 1.6f, LINE_H = 0.08f; // soft fade, crisp ground line
     /** Green around players' Safe Zones, blue around government land. */
     static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xE0, 0x30}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
