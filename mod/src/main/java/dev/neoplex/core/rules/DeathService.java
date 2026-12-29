@@ -32,7 +32,8 @@ public final class DeathService {
         ServerPlayer rogue = killer == null ? null : server.getPlayerList().getPlayer(killer);
         boolean rogueKill = rogue != null && rogue != player
                 && data.player(killer).status == Status.PLUNDERER && !dev.neoplex.core.opac.Opac.sameParty(server, killer, player.getUUID());
-        long penalty = Math.round(carriedValue(player) * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
+        long[] parts = carriedParts(player);
+        long penalty = Math.round(parts[0] * Config.DEATH_CASH_PERCENT.get() / 100.0 + parts[1] * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
         // Leave the next protection fee in the bank (the rest becomes debt), so a death never makes someone a Rogue.
         Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.DEATH, ProtectionFee.reserve());
         r.diedSinceFee = true;
@@ -51,9 +52,10 @@ public final class DeathService {
             r.keptLevel = player.experienceLevel;
             r.keptProgress = player.experienceProgress;
         }
-        String pct = new java.text.DecimalFormat("0.##").format(Config.DEATH_CARRIED_PERCENT.get());
+        var df = new java.text.DecimalFormat("0.##");
+        String pct = df.format(Config.DEATH_CASH_PERCENT.get()) + "% of your cash and " + df.format(Config.DEATH_CARRIED_PERCENT.get()) + "% of your items";
         String msg = (rogueKill ? "A Drifter killed you and grabbed part of the fee. " : "") + "Your insurance kicked in: the government recovered your items and shipped them back to you. Recovery fee: "
-                + Economies.fmt(penalty) + " (" + pct + "% of what you carried).";
+                + Economies.fmt(penalty) + " (" + pct + ").";
         if (c.toDebt() > 0) msg += " You couldn't cover " + Economies.fmt(c.toDebt()) + ", so it was added to your debt.";
         if (c.toDebt() > 0 && Config.DEBT_REVOKES_PROTECTION.get() && r.debt > Config.DEBT_REVOKE_THRESHOLD.get()) {
             int hours = Config.DEBT_GRACE_HOURS.get();
@@ -76,13 +78,26 @@ public final class DeathService {
 
     /** Value of what a player carries: coins at face value plus every other item at its base value. */
     static long carriedValue(ServerPlayer p) {
-        double v = Economies.get().carried(p);
+        long[] v = carriedParts(p);
+        return v[0] + v[1];
+    }
+
+    /** {cash, items}: cash is the purse, loose coins and coins inside containers; items are everything else at base value. */
+    static long[] carriedParts(ServerPlayer p) {
+        double[] cash = {Economies.get().carried(p)};
+        double v = 0;
         var inv = p.getInventory();
         var coins = Economies.coins();
         int[] budget = {CONTENTS_BUDGET};
-        for (int i = 0; i < inv.getContainerSize(); i++) v += stackValue(inv.getItem(i), coins, 0, budget, true);
-        for (var st : dev.neoplex.core.CuriosCompat.worn(p)) v += stackValue(st, coins, 0, budget, false);
-        return Math.round(v);
+        for (int i = 0; i < inv.getContainerSize(); i++) v += stackValue(inv.getItem(i), coins, 0, budget, true, cash);
+        for (var st : dev.neoplex.core.CuriosCompat.worn(p)) v += stackValue(st, coins, 0, budget, false, cash);
+        return new long[] {Math.round(cash[0]), Math.round(v)};
+    }
+
+    static double stackValue(net.minecraft.world.item.ItemStack st, java.util.Map<String, Integer> coins, int depth, int[] budget, boolean topLevel) {
+        double[] cash = {0};
+        double v = stackValue(st, coins, depth, budget, topLevel, cash);
+        return v + cash[0];
     }
 
     /** How deep containers inside containers are counted, and how many stacks at most, so a huge pile can't stall a death. */
@@ -93,22 +108,22 @@ public final class DeathService {
      * anything with an item handler (backpacks). Coins at the top level are already in carried(); coins inside a
      * container are added at their face value.
      */
-    static double stackValue(net.minecraft.world.item.ItemStack st, java.util.Map<String, Integer> coins, int depth, int[] budget, boolean topLevel) {
+    static double stackValue(net.minecraft.world.item.ItemStack st, java.util.Map<String, Integer> coins, int depth, int[] budget, boolean topLevel, double[] cash) {
         if (st.isEmpty() || budget[0]-- <= 0) return 0;
         String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
         Integer coin = coins.get(id);
-        if (coin != null) return topLevel ? 0 : (double) coin * st.getCount();
+        if (coin != null) { if (!topLevel) cash[0] += (double) coin * st.getCount(); return 0; }
         double v = dev.neoplex.core.market.BaseValues.of(id) * st.getCount();
         if (depth >= CONTENTS_DEPTH || !dev.neoplex.core.Config.DEATH_COUNTS_CONTAINERS.get()) return v;
         var handler = st.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM);
         if (handler != null) {
-            for (int i = 0; i < handler.getSlots(); i++) v += stackValue(handler.getStackInSlot(i), coins, depth + 1, budget, false);
+            for (int i = 0; i < handler.getSlots(); i++) v += stackValue(handler.getStackInSlot(i), coins, depth + 1, budget, false, cash);
             return v;
         }
         var box = st.get(net.minecraft.core.component.DataComponents.CONTAINER);
-        if (box != null) for (var in : box.nonEmptyItems()) v += stackValue(in, coins, depth + 1, budget, false);
+        if (box != null) for (var in : box.nonEmptyItems()) v += stackValue(in, coins, depth + 1, budget, false, cash);
         var bundle = st.get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS);
-        if (bundle != null) for (var in : bundle.items()) v += stackValue(in, coins, depth + 1, budget, false);
+        if (bundle != null) for (var in : bundle.items()) v += stackValue(in, coins, depth + 1, budget, false, cash);
         return v;
     }
 

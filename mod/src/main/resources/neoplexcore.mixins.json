@@ -16,7 +16,19 @@
     "AmbushCampMixin",
     "AmbushBountyMixin",
     "ProtectionMessageMixin",
-    "RightClickHarvestTaxMixin"
+    "RightClickHarvestTaxMixin",
+    "NumismaticsVendorMixin",
+    "RecruitsPaymentMixin",
+    "RecruitsHireMixin",
+    "NumismaticsCardsOffMixin",
+    "NumismaticsVendorCardMixin",
+    "NumismaticsDepositorCardMixin",
+    "NumismaticsDeductableMixin",
+    "NumismaticsSalepointCardMixin",
+    "NumismaticsSalepointMenuMixin"
+  ],
+  "client": [
+    "RecruitsNobleScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

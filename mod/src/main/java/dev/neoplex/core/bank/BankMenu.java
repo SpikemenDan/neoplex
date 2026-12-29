@@ -168,7 +168,7 @@ public final class BankMenu extends ChestMenu {
             if (coins == 0) { say("Not enough money in the bank for that coin."); }
             else {
                 ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), coins);
-                if (!player.getInventory().add(stack)) player.drop(stack, false);
+                dev.neoplex.core.economy.Purse.give(player, stack); // withdrawn coins go into the purse
                 say("Withdrew " + coins + " x " + stack.getHoverName().getString() + ".");
             }
         } else {

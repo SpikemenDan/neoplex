@@ -94,27 +94,8 @@ public final class MenuData {
         tabs.add(new Tab("Bounties", b));
 
         // Prices
-        List<Row> pr = new ArrayList<>();
-        pr.add(Row.heading("Prices", "", WHITE));
-        var held = p.getMainHandItem();
-        if (held.isEmpty()) pr.add(Row.note("Hold an item and open the menu to see what the government pays for it."));
-        else {
-            String id = dev.neoplex.core.market.PriceBook.id(held);
-            Warehouse.refresh(server);
-            pr.add(Row.row(id, held.getHoverName().getString(), "", WHITE));
-            if (Warehouse.importGood(id)) pr.add(Row.row(COIN, "Farmer's market sells it for", Economies.fmt(Warehouse.importPrice(id, 1)), WHITE));
-            else if (!Warehouse.traded(id)) pr.add(Row.note("The government doesn't trade this, so players set its price."));
-            else {
-                boolean food = held.has(DataComponents.FOOD);
-                pr.add(Row.row(COIN, "The government pays", Economies.fmt(Warehouse.sellQuote(id, 1)) + " each", GREEN));
-                if (Warehouse.stock(id) > 0) pr.add(Row.row(COIN, "It sells for", Economies.fmt(Warehouse.buyQuote(id, 1, food)) + " each", WHITE));
-                else pr.add(Row.row(COIN, "It sells for", "None in stock", GREY));
-                pr.add(Row.row("minecraft:chest", "In stock", Warehouse.stock(id) + " of a normal " + Math.round(Warehouse.target(id)), WHITE));
-                if (!Warehouse.bought(id)) pr.add(Row.note("The government isn't buying it right now."));
-            }
-        }
-        pr.add(Row.button("Open the price board", "economy"));
-        tabs.add(new Tab("Prices", pr));
+        final String pricesPage = open == 3 ? page : "";
+        tabs.add(new Tab("Prices", all || open == 3 ? safe(() -> PricesMenu.rows(p, pricesPage)) : List.of()));
 
         // Government
         tabs.add(new Tab("Government", all || open == 4 ? safe(() -> GovMenu.rows(p, govPage)) : List.of()));

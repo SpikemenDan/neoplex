@@ -356,7 +356,7 @@ public final class Warehouse {
         if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
         long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it
-        long credited = Treasury.payOut(server, Treasury.GOV_PURCHASE, player.getUUID(), pay);
+        long credited = Treasury.payOutCash(server, Treasury.GOV_PURCHASE, player, pay); // paid in coins, into the purse
         afterTrade(server, id, k, full);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " sold " + k + " " + name + " for " + Economies.fmt(pay));
@@ -398,10 +398,10 @@ public final class Warehouse {
         MinecraftServer server = player.getServer();
         if (!"farm".equals(counter.kind) || !importGood(id)) return Component.literal("That isn't sold here.");
         net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
-        long worth = Economies.get().netWorth(player);
+        long worth = dev.neoplex.core.economy.Purse.cash(player); // markets are paid in cash
         long cost = importPrice(id, n);
         while (n > 0 && cost > worth) { n--; cost = importPrice(id, n); }
-        if (n <= 0) return Component.literal("You can't afford that.");
+        if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS);
         ItemStack got = new ItemStack(item, n);
         String name = got.getHoverName().getString();
@@ -420,9 +420,9 @@ public final class Warehouse {
         n = Math.min(n, sample.getCount());
         boolean food = sample.has(DataComponents.FOOD);
         long cost = buyQuote(id, n, food);
-        long worth = Economies.get().netWorth(player);
+        long worth = dev.neoplex.core.economy.Purse.cash(player); // markets are paid in cash
         while (n > 0 && cost > worth) { n--; cost = buyQuote(id, n, food); }
-        if (n <= 0) return Component.literal("You can't afford that.");
+        if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
 
         int taken = 0;
         List<ItemStack> got = new ArrayList<>();

@@ -81,7 +81,7 @@ public final class NumismaticsEconomy implements Economy {
 
     @Override
     public long carried(ServerPlayer player) {
-        long total = 0;
+        long total = Purse.value(player);
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
@@ -94,8 +94,10 @@ public final class NumismaticsEconomy implements Economy {
     public long takeCarried(ServerPlayer player, long amount) {
         if (amount <= 0) return 0;
         Inventory inv = player.getInventory();
-        long owed = amount;
-        long taken = 0;
+        long taken = Purse.take(player, amount); // the purse pays first
+        long owed = amount - taken;
+        if (taken > 0) Purse.sync(player);
+        if (owed <= 0) return taken;
         // Pass 1: biggest coins that fit without overpaying.
         for (Map.Entry<String, Integer> coin : COINS.entrySet()) {
             Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(coin.getKey()));
@@ -109,7 +111,7 @@ public final class NumismaticsEconomy implements Economy {
                 taken += (long) n * value;
             }
         }
-        // Pass 2: still owing but only bigger coins left: take the smallest coin that covers it, change to bank.
+        // Pass 2: still owing but only bigger coins left: take the smallest coin that covers it, change to the purse.
         if (owed > 0) {
             String[] ascending = COINS.keySet().toArray(new String[0]);
             for (int c = ascending.length - 1; c >= 0 && owed > 0; c--) {
@@ -122,7 +124,7 @@ public final class NumismaticsEconomy implements Economy {
                     long change = value - Math.min(value, owed);
                     taken += value - change;
                     owed -= value - change;
-                    depositBank(player.getUUID(), change);
+                    Purse.addValue(player, change); // change goes in the purse
                 }
             }
         }

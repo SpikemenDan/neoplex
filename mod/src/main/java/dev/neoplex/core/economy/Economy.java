@@ -19,12 +19,12 @@ public interface Economy {
 
     void depositBank(UUID player, long amount);
 
-    /** Value of coins in the player's inventory (0 for backends without physical coins). */
+    /** Value of coins the player carries: the purse plus coins in the inventory. */
     long carried(ServerPlayer player);
 
     /**
      * Removes coins worth up to {@code amount} from the inventory and returns the value taken.
-     * If a coin is worth more than what is still owed, the change goes to the bank.
+     * If a coin is worth more than what is still owed, the change goes to the purse.
      */
     long takeCarried(ServerPlayer player, long amount);
 

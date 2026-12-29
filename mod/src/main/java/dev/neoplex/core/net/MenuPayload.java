@@ -20,6 +20,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int MAP = 6, BACK = 7, INPUT = 8, LINK = 9;
     /** SWATCH: colour choices (label = names joined by '|', value = hex colours joined by ',', color = the picked one, command has {} for the name). */
     public static final int SWATCH = 10;
+    /** BAR: a stock bar (value = "now/normal"); CHART: a small line chart (value = numbers joined by ',', empty for gaps). Older games skip both. */
+    public static final int BAR = 11, CHART = 12;
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
     /** "confirm|Title|Body|Button label|command": ask first, run the command only after Confirm. */
@@ -59,6 +61,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
         public static Row input(String label, String current, String command) { return new Row(INPUT, "", label, current, 0, command); }
         /** The same, with its button named (older games show "Save"). */
         public static Row input(String label, String current, String button, String command) { return new Row(INPUT, button, label, current, 0, command); }
+        public static Row bar(long now, long normal) { return new Row(BAR, "", "", now + "/" + normal, 0, ""); }
+        public static Row chart(String values) { return new Row(CHART, "", "", values, 0, ""); }
         public static Row link(String icon, String label, String value, int color, String command) { return new Row(LINK, icon, label, value, color, command); }
         public static String confirm(String title, String body, String button, String command) {
             return CONFIRM + String.join("|", title.replace("|", "/"), body.replace("|", "/"), button.replace("|", "/"), command);

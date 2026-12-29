@@ -115,9 +115,9 @@ final class LandMenu {
                     String body = "You pay " + Economies.fmt(q.total()) + " from your bank (" + Economies.fmt(bank) + " → " + Economies.fmt(bank - q.total()) + ")."
                             + " It turns into a Safe Zone that only you can build in. Giving it up later returns half.";
                     if (r.status == Status.PLUNDERER) body += " As a Drifter you also pay " + Economies.fmt(LandRules.plundererFee(server) * toBuy.size()) + " a day for it.";
-                    if (bank < q.total()) land.add(Row.note("Your bank has " + Economies.fmt(bank) + ", so you can't afford this yet."));
+                    if (bank < q.total()) land.add(Row.note(n + (toBuy.size() == 1 ? " Costs " : " Cost ") + Economies.fmt(q.total()) + ". Your bank has " + Economies.fmt(bank) + ", so you can't afford this yet."));
                     else land.add(Row.button("Buy " + n + " · " + Economies.fmt(q.total()), Row.confirm("Buy " + n + "?", body, "Buy for " + Economies.fmt(q.total()), "land buy menu")));
-                } else land.add(Row.note(q.error()));
+                } else land.add(Row.note(q.total() > 0 ? n + " Would Cost " + Economies.fmt(q.total()) + ". " + q.error() : q.error()));
             }
             if (!toGive.isEmpty()) {
                 long refund = Plots.refundFor(server, dim.toString(), toGive);

@@ -140,7 +140,7 @@ public final class Config {
     public static final ModConfigSpec.IntValue PROTECTION_JOIN_DAYS;
     public static final ModConfigSpec.BooleanValue PROTECTION_CHARGE_LOGIN_DAYS_ONLY;
     public static final ModConfigSpec.LongValue PROTECTION_RESERVE_DAYS;
-    public static final ModConfigSpec.DoubleValue DEATH_CARRIED_PERCENT;
+    public static final ModConfigSpec.DoubleValue DEATH_CARRIED_PERCENT, DEATH_CASH_PERCENT;
     public static final ModConfigSpec.BooleanValue DEATH_COUNTS_CONTAINERS;
     public static final ModConfigSpec.BooleanValue FINES_REVOKE_PROTECTION;
     public static final ModConfigSpec.IntValue FINES_GRACE_HOURS;
@@ -356,7 +356,8 @@ public final class Config {
                         "minecraft:beef", "minecraft:porkchop", "minecraft:chicken", "minecraft:mutton", "minecraft:rabbit",
                         "minecraft:cod", "minecraft:salmon", "farmersdelight:tomato", "farmersdelight:onion", "farmersdelight:cabbage",
                         "farmersdelight:rice_panicle", "ubesdelight:garlic", "ubesdelight:ginger", "ubesdelight:lemongrass", "ubesdelight:ube",
-                        "numismatics:bank_terminal"), () -> "", o -> o instanceof String);
+                        "numismatics:bank_terminal",
+                        "create:andesite_alloy", "create:brass_ingot", "create:rose_quartz", "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:niter", "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide"), () -> "", o -> o instanceof String);
         ITEM_TARGETS = b.comment("Per-item targets, as item_id=price/supply. The target price is what the item costs at normal stock; the target",
                         "supply is how much stock is normal (bigger = the price moves more slowly). 'auto' keeps the worked-out value.",
                         "The economist changes these by vote (targetPrice and targetSupply).")
@@ -370,7 +371,7 @@ public final class Config {
         BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
                         "Every other item's base value is worked out from its recipes. Base values set each item's target stock and price scale.")
                 .defineListAllowEmpty("baseValues", List.of(
-                        "*:*_log=0.5", "*:*_stem=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
+                        "*:*_log=0.5", "*:*_stem=0.5", "create:andesite_alloy=0.37", "create:brass_ingot=1.9", "create:rose_quartz=9", "createbigcannons:cast_iron_ingot=4.4", "createbigcannons:steel_ingot=4.1", "createbigcannons:nethersteel_ingot=34", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
                         "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
                         "minecraft:sand=0.1", "minecraft:red_sand=0.1", "minecraft:gravel=0.1", "minecraft:clay_ball=0.25", "minecraft:flint=0.2",
                         "minecraft:netherrack=0.05", "minecraft:end_stone=0.2", "minecraft:blackstone=0.1", "minecraft:basalt=0.1",
@@ -472,7 +473,8 @@ public final class Config {
         b.pop();
 
         b.push("death_cost");
-        DEATH_CARRIED_PERCENT = b.comment("Every Settler death costs this percent of what the player carries (items at base value, coins at face value), bank first. A Drifter killer who isn't a teammate gets rogueKillKillerShare of it; the rest goes to the treasury.").defineInRange("deathCarriedPercent", 10.0, 0.0, 100.0);
+        DEATH_CARRIED_PERCENT = b.comment("Every Settler death costs this percent of the items the player carries (at base value), plus deathCashPercent of their cash, bank first. A Drifter killer who isn't a teammate gets rogueKillKillerShare of it; the rest goes to the treasury.").defineInRange("deathCarriedPercent", 10.0, 0.0, 100.0);
+        DEATH_CASH_PERCENT = b.comment("Every Settler death also costs this percent of the cash they carry: the purse, loose coins and coins inside containers (deathCarriedPercent then covers items only).").defineInRange("deathCashPercent", 35.0, 0.0, 100.0);
         DEATH_COUNTS_CONTAINERS = b.comment("Whether the death cost also counts what's inside backpacks, shulker boxes, sacks and bundles (off: they count as the empty item)").define("deathCountsContainers", true);
         b.pop();
 

@@ -24,7 +24,13 @@ public final class Payments {
         return Treasury.LAND.equals(category) || Treasury.PROTECTION.equals(category) || Treasury.BOUNTY_HELD.equals(category);
     }
 
+    /** Buying at the markets is paid in cash: the purse, then coins in the inventory. */
+    public static boolean cashOnly(String category) {
+        return Purse.enabled() && (Treasury.GOV_SALE.equals(category) || Treasury.IMPORTS.equals(category));
+    }
+
     public static boolean canAfford(MinecraftServer server, ServerPlayer player, long amount, String category) {
+        if (cashOnly(category)) return Economies.get().carried(player) >= amount;
         return bankOnly(category) ? Economies.get().bank(player.getUUID()) >= amount : canAfford(server, player, amount);
     }
 
@@ -39,6 +45,11 @@ public final class Payments {
     /** Same, but never takes the last keepInBank from the bank: what can't be covered otherwise becomes debt. */
     public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category, long keepInBank) {
         Economy eco = Economies.get();
+        if (cashOnly(category) && onlineOrNull != null) { // never touches the bank and never makes debt
+            long cash = eco.takeCarried(onlineOrNull, amount);
+            Treasury.receive(server, category, cash);
+            return new Charge(0, cash, 0);
+        }
         if (bankOnly(category)) onlineOrNull = null; // never takes carried coins
         boolean cashFirst = onlineOrNull != null && PPData.get(server).player(id).cashFirst;
         long usableBank = Math.max(0, eco.bank(id) - Math.max(0, keepInBank));

@@ -38,6 +38,13 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
+        // With the rules turned off, a purse can't be used: its coins go back into the inventory (or at the player's feet)
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (Gate.on || !(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
+            var r = dev.neoplex.core.data.PPData.get(p.getServer()).players.get(p.getUUID());
+            if (r == null || r.purse.isEmpty()) return;
+            for (var st : dev.neoplex.core.economy.Purse.empty(p)) if (!p.getInventory().add(st)) p.drop(st, false);
+        });
     }
 
     private static boolean claimListenerAdded;
@@ -87,6 +94,22 @@ public final class NeoplexCore {
             var list = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
             if (list.remove("minecraft:emerald")) Config.RAW_GOODS.set(list);
         }
+        // Materials from the pack's other mods join the government market (alloys are priced from what goes into them)
+        if (!d.extra.getBoolean("modGoods")) {
+            d.extra.putBoolean("modGoods", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            for (String id : new String[] {"create:andesite_alloy", "create:brass_ingot", "create:rose_quartz", "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:niter", "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide"})
+                if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"create:andesite_alloy=0.37", "create:brass_ingot=1.9", "create:rose_quartz=9", "createbigcannons:cast_iron_ingot=4.4", "createbigcannons:steel_ingot=4.1", "createbigcannons:nethersteel_ingot=34", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         // The pack's strongholds come from YUNG's Better Strongholds
         if (!d.extra.getBoolean("betterStrongholds")) {
             d.extra.putBoolean("betterStrongholds", true);
@@ -103,6 +126,18 @@ public final class NeoplexCore {
             if (Config.WARRANT_PRICE_PER_CHUNK.get() == 1024L) Config.WARRANT_PRICE_PER_CHUNK.set(256L);
             if (Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.get() == 256L) Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.set(64L);
             if (Config.PLUNDERER_LAND_FEE_PER_CHUNK.get() == 32L) Config.PLUNDERER_LAND_FEE_PER_CHUNK.set(8L);
+        }
+        // Government land is drawn in the border glow's blue; its title comes from our language file ("Government Land"), so the claim itself has no name
+        if (!d.extra.getBoolean("govLandLook2")) {
+            try {
+                var cfg = dev.neoplex.core.opac.Opac.api(server).getPlayerConfigs().getServerClaimConfig();
+                cfg.tryToSet(xaero.pac.common.server.player.config.api.PlayerConfigOptions.CLAIMS_NAME, "");
+                cfg.tryToSet(xaero.pac.common.server.player.config.api.PlayerConfigOptions.CLAIMS_COLOR, 0x8CC8FF);
+                d.extra.putBoolean("govLandLook2", true);
+                changed = true;
+            } catch (Throwable t) {
+                LOGGER.warn("Couldn't name government land: {}", t.toString());
+            }
         }
         // New players start as Settlers now: move servers still on the old Drifter default
         if (!d.extra.getBoolean("settlerStart")) {

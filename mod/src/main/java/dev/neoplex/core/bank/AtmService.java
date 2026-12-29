@@ -153,6 +153,12 @@ public final class AtmService {
 
     /** Deposits every coin the player carries into the drawer. */
     public static String deposit(ServerPlayer p, Context c) {
+        String msg = depositCoins(p, c); // the inventory's coins, then the purse's, straight into the drawer
+        dev.neoplex.core.economy.Purse.sync(p);
+        return msg;
+    }
+
+    private static String depositCoins(ServerPlayer p, Context c) {
         MinecraftServer server = p.getServer();
         IItemHandler h = drawer(server, c.drawer());
         if (h == null) return "This ATM has no cash drawer under it.";
@@ -166,7 +172,14 @@ public final class AtmService {
             ItemStack left = ItemHandlerHelper.insertItemStacked(h, s.copy(), true);
             planned += (long) v * (s.getCount() - left.getCount());
         }
-        if (c.government()) planned = coinValue(p);
+        java.util.Map<String, Long> purse = dev.neoplex.core.economy.Purse.enabled()
+                ? PPData.get(server).player(p.getUUID()).purse : java.util.Map.of();
+        for (var e : purse.entrySet()) {
+            Integer v = coins.get(e.getKey());
+            if (v == null || e.getValue() <= 0) continue;
+            planned += (long) v * intoDrawer(h, e.getKey(), e.getValue(), true);
+        }
+        if (c.government()) planned = coinValue(p) + dev.neoplex.core.economy.Purse.value(p);
         if (planned == 0) return Economies.get().carried(p) > 0 || hasCoins(p) ? "The cash drawer is full." : "You have no coins to deposit.";
         long fee = feeOn(c, planned);
         long tax = c.government() ? 0 : Math.round(fee * c.taxShare());
@@ -182,6 +195,15 @@ public final class AtmService {
             s.shrink(put);
             moved += (long) v * put;
         }
+        for (var e : purse.entrySet()) {
+            Integer v = coins.get(e.getKey());
+            if (v == null || e.getValue() <= 0) continue;
+            long put = intoDrawer(h, e.getKey(), e.getValue(), false);
+            if (c.government()) put = e.getValue(); // the mint takes coins even when the vault is full
+            e.setValue(e.getValue() - put);
+            moved += (long) v * put;
+        }
+        PPData.get(server).setDirty();
         fee = feeOn(c, moved);
         tax = c.government() ? 0 : Math.round(fee * c.taxShare());
         ownerPays(server, c, p.getUUID(), moved - fee);
@@ -189,6 +211,20 @@ public final class AtmService {
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " deposited " + moved + " at " + c.drawer() + " fee " + fee);
         noteDrawer(server, c.drawer());
         return "Deposited " + Economies.fmt(moved) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")." : ".");
+    }
+
+    /** How many of a coin fit in the drawer (simulate) or went in, in stacks. */
+    private static long intoDrawer(IItemHandler h, String id, long count, boolean simulate) {
+        net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
+        long put = 0;
+        while (count - put > 0) {
+            int n = (int) Math.min(count - put, item.getDefaultMaxStackSize());
+            ItemStack left = ItemHandlerHelper.insertItemStacked(h, new ItemStack(item, n), simulate);
+            int in = n - left.getCount();
+            put += in;
+            if (in < n || simulate && in == n && put >= count) break;
+        }
+        return put;
     }
 
     private static long coinValue(ServerPlayer p) {
@@ -236,7 +272,7 @@ public final class AtmService {
         playerPays(server, c, p.getUUID(), amount, fee);
         ItemStack stack = new ItemStack(item, got);
         String coinName = stack.getHoverName().getString();
-        if (!p.getInventory().add(stack)) p.drop(stack, false);
+        dev.neoplex.core.economy.Purse.give(p, stack); // withdrawn coins go into the purse
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " withdrew " + amount + " at " + c.drawer() + " fee " + fee);
         noteDrawer(server, c.drawer());
         return "Withdrew " + got + " x " + coinName + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")" : "")
