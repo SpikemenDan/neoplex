@@ -38,7 +38,7 @@ hash = "51ccbd278fb5afb1d551263309b3f777ffa8aa71b492a3836771bc334c72d9c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/backpacks_and_shops.snbt"
-hash = "910af2504f531d84d332ae10ccc442a1f064fb4980a4d4f8a8bf3c12d1f389f5"
+hash = "3ea6e5bd7f3db6d9043978d84cd2779d9b2ef05c21877683072e0321fdbc7e1f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bake_brew_and_dine.snbt"
@@ -138,7 +138,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "a09490fd3b3cb6c1324ce61b5b2cd0a91e6594daa9914c4b7bee1fc7f157f727"
+hash = "8546a8f9f8c285747d09e735d63d42ccf8f6743ff8bcf587e56508f40d023c26"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
