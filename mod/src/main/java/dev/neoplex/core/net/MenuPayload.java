@@ -24,6 +24,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int BAR = 11, CHART = 12;
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
+    /** A command the player's own game handles: switches the border glow on or off (client setting, no packet). */
+    public static final String CLIENT_BORDERS = "pp borders"; // older games just send it, and the server explains
     /** "confirm|Title|Body|Button label|command": ask first, run the command only after Confirm. */
     public static final String CONFIRM = "confirm|";
 
