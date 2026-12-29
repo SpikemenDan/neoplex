@@ -7,6 +7,12 @@
     "SableHoldingChunkMapMixin",
     "SableDependencyChainMixin"
   ],
+  "client": [
+    "client.QuestButtonMixin",
+    "client.QuestPanelMixin",
+    "client.RewardButtonMixin",
+    "client.TaskButtonMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

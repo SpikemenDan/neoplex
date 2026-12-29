@@ -115,7 +115,7 @@
 			y: 3.5d
 		}
 	]
-	order_index: 3
+	order_index: 5
 	quest_links: []
 	quests: [
 		{
@@ -564,7 +564,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "13DC578F1C66C7BD"

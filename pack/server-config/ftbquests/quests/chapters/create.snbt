@@ -115,7 +115,7 @@
 			y: 3.5d
 		}
 	]
-	order_index: 4
+	order_index: 6
 	quest_links: []
 	quests: [
 		{
@@ -1658,7 +1658,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "115B58C015B6205D"
@@ -1707,7 +1707,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "1D50936EFC3DBF55"
@@ -1756,7 +1756,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "1806BED27F726231"
@@ -1806,7 +1806,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "3CD7F5A2AFA7D47B"
@@ -1855,7 +1855,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "19A2E0EF65C21CCC"
@@ -2248,7 +2248,7 @@
 			]
 			icon_scale: 0.87d
 			shape: "neoplex_gear_4"
-			size: 2.0d
+			size: 1.75d
 			rewards: [
 				{
 					id: "3FB4F976A6344BDD"

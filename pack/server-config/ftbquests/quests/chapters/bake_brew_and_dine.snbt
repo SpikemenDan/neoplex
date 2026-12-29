@@ -240,7 +240,7 @@
 			y: 3.5d
 		}
 	]
-	order_index: 2
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
@@ -250,6 +250,7 @@
 			dependencies: [
 				"14E911A380E4792A"
 			]
+			hide_dependency_lines: true
 			icon_scale: 0.86d
 			shape: "neoplex_hexagon_1"
 			size: 2.45d
@@ -1037,9 +1038,10 @@
 			dependencies: [
 				"1D685821591D060F"
 			]
+			hide_dependency_lines: true
 			icon_scale: 0.86d
 			shape: "neoplex_hexagon_1"
-			size: 2.45d
+			size: 1.75d
 			rewards: [
 				{
 					id: "3A3E49714ECEBFA7"
@@ -1332,9 +1334,10 @@
 			dependencies: [
 				"1D685821591D060F"
 			]
+			hide_dependency_lines: true
 			icon_scale: 0.86d
 			shape: "neoplex_hexagon_1"
-			size: 2.45d
+			size: 1.75d
 			rewards: [
 				{
 					id: "11A362B2B9B077F6"
@@ -1528,7 +1531,7 @@
 			y: 35.9d
 			icon_scale: 0.86d
 			shape: "neoplex_hexagon_1"
-			size: 2.45d
+			size: 1.75d
 			rewards: [
 				{
 					id: "1370E763CB8C6032"

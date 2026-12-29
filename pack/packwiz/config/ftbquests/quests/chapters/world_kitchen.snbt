@@ -185,10 +185,11 @@
 			y: 3.5d
 		}
 	]
-	order_index: 14
+	order_index: 18
 	quest_links: []
 	quests: [
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "75F2E3262627526B"
 			rewards: [
@@ -227,6 +228,7 @@
 			y: 3.7126d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5991C3379ED40B91"
 			rewards: [
@@ -265,6 +267,7 @@
 			y: 3.6679d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "59FDF80CCFD418E0"
 			rewards: [
@@ -303,6 +306,7 @@
 			y: 3.6233d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5192A7A396C400E7"
 			rewards: [
@@ -341,6 +345,7 @@
 			y: 3.5786d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5FF94A2D0AC54AFB"
 			rewards: [
@@ -379,6 +384,7 @@
 			y: 3.5339d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3CBC51AEB0F80D34"
 			rewards: [
@@ -417,6 +423,7 @@
 			y: 3.4892d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "19B9E7B8D624EB09"
 			rewards: [
@@ -455,6 +462,7 @@
 			y: 5.312d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3DC4A5FB35BEF474"
 			rewards: [
@@ -493,6 +501,7 @@
 			y: 5.2673d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "76E89B370C64A546"
 			rewards: [
@@ -531,6 +540,7 @@
 			y: 5.2226d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5B968380F0C7557E"
 			rewards: [
@@ -569,6 +579,7 @@
 			y: 5.178d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1EA09AA281A4A768"
 			rewards: [
@@ -607,6 +618,7 @@
 			y: 5.1333d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "12B36439A0DAF352"
 			rewards: [
@@ -645,6 +657,7 @@
 			y: 5.0886d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "165308DF3E1DD93E"
 			rewards: [
@@ -683,6 +696,7 @@
 			y: 6.9114d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "137C469E6E39ABE2"
 			rewards: [
@@ -721,6 +735,7 @@
 			y: 6.8667d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "36082CFC407424BF"
 			rewards: [
@@ -758,6 +773,7 @@
 			y: 6.822d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "75FC8C8B4157B497"
 			rewards: [
@@ -796,6 +812,7 @@
 			y: 6.7774d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7A9F90FC72D9E739"
 			rewards: [
@@ -834,6 +851,7 @@
 			y: 6.7327d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "54AFC1E871260358"
 			rewards: [
@@ -872,6 +890,7 @@
 			y: 6.688d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "792AAAB76D104F8A"
 			rewards: [
@@ -910,6 +929,7 @@
 			y: 8.5108d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "377C27F7BDD2FB52"
 			rewards: [
@@ -948,6 +968,7 @@
 			y: 8.4661d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "54A9C369A31A4192"
 			rewards: [
@@ -986,6 +1007,7 @@
 			y: 8.4214d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5B36074EA0A5F695"
 			rewards: [
@@ -1024,6 +1046,7 @@
 			y: 8.3767d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "33A8CF77038ABD82"
 			rewards: [
@@ -1062,6 +1085,7 @@
 			y: 8.3321d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "38C687EAE7C984A8"
 			rewards: [
@@ -1100,6 +1124,7 @@
 			y: 8.2874d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "54CAF4D38E48ADAB"
 			rewards: [
@@ -1138,6 +1163,7 @@
 			y: 10.1101d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "31E516335838D6BF"
 			rewards: [
@@ -1176,6 +1202,7 @@
 			y: 10.0655d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "35E997D5F94A3A6A"
 			rewards: [
@@ -1214,6 +1241,7 @@
 			y: 10.0208d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1EA0BEA35C65A0AA"
 			rewards: [
@@ -1328,6 +1356,7 @@
 			y: 1.0346d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7333E7CF1FDCD7DE"
 			rewards: [
@@ -1366,6 +1395,7 @@
 			y: 3.4759d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "59E4F8E826027A62"
 			rewards: [
@@ -1404,6 +1434,7 @@
 			y: 3.5262d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "184F739455BAEBDE"
 			rewards: [
@@ -1442,6 +1473,7 @@
 			y: 3.5765d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "51CC5DF519A58B28"
 			rewards: [
@@ -1480,6 +1512,7 @@
 			y: 3.6267d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5AED0D536C7C5B35"
 			rewards: [
@@ -1518,6 +1551,7 @@
 			y: 3.677d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "346181A3BE104C86"
 			rewards: [
@@ -1556,6 +1590,7 @@
 			y: 3.7272d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "32F2C7BE605F6F19"
 			rewards: [
@@ -1594,6 +1629,7 @@
 			y: 5.0751d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5483FCB33B71E75C"
 			rewards: [
@@ -1632,6 +1668,7 @@
 			y: 5.1254d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1784F0D711BB0BB9"
 			rewards: [
@@ -1670,6 +1707,7 @@
 			y: 5.1757d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1D3425804E1D774E"
 			rewards: [
@@ -1708,6 +1746,7 @@
 			y: 5.2259d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1EBF6D455230215E"
 			rewards: [
@@ -1746,6 +1785,7 @@
 			y: 5.2762d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5F4026264D4BF7BB"
 			rewards: [
@@ -1784,6 +1824,7 @@
 			y: 5.3264d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "36C8ABAB2CCA8162"
 			rewards: [
@@ -1822,6 +1863,7 @@
 			y: 6.6744d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1253C0D7B6B40B9A"
 			rewards: [
@@ -1860,6 +1902,7 @@
 			y: 6.7246d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1CD6DCC877A22741"
 			rewards: [
@@ -1898,6 +1941,7 @@
 			y: 6.7749d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3DABB7835E40DFC0"
 			rewards: [
@@ -1936,6 +1980,7 @@
 			y: 6.8251d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "76A58CCAF916B438"
 			rewards: [
@@ -1974,6 +2019,7 @@
 			y: 6.8754d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "78201F62FB7C7039"
 			rewards: [
@@ -2012,6 +2058,7 @@
 			y: 6.9256d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1771F0F735FDBE79"
 			rewards: [
@@ -2050,6 +2097,7 @@
 			y: 8.2736d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1E5C47C99E0AFD44"
 			rewards: [
@@ -2088,6 +2136,7 @@
 			y: 8.3238d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "18C59F620937350D"
 			rewards: [
@@ -2126,6 +2175,7 @@
 			y: 8.3741d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1D31FD04EE266F24"
 			rewards: [
@@ -2164,6 +2214,7 @@
 			y: 8.4243d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "501F6415B9C16002"
 			rewards: [
@@ -2202,6 +2253,7 @@
 			y: 8.4746d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "36E5299B16F0E021"
 			rewards: [
@@ -2240,6 +2292,7 @@
 			y: 8.5249d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "17D70C32DF956927"
 			rewards: [
@@ -2278,6 +2331,7 @@
 			y: 9.8728d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3E5216265A523D92"
 			rewards: [
@@ -2316,6 +2370,7 @@
 			y: 9.923d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7F6829561617079B"
 			rewards: [
@@ -2354,6 +2409,7 @@
 			y: 9.9733d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "131EA9AFC36CE8CB"
 			rewards: [
@@ -2392,6 +2448,7 @@
 			y: 10.0235d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1842576DFDE37428"
 			rewards: [
@@ -2430,6 +2487,7 @@
 			y: 10.0738d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "133B90549C8F42A7"
 			rewards: [
@@ -2468,6 +2526,7 @@
 			y: 10.1241d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7EE19FE71DB25EF0"
 			rewards: [
@@ -2506,6 +2565,7 @@
 			y: 11.472d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "34FE32713B7EA932"
 			rewards: [
@@ -2624,6 +2684,7 @@
 			y: 1.2847d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5972F45D49E75491"
 			rewards: [
@@ -2662,6 +2723,7 @@
 			y: 17.9093d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "53D6B6EFF148004E"
 			rewards: [
@@ -2700,6 +2762,7 @@
 			y: 17.9456d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5F109A58E3CF18FB"
 			rewards: [
@@ -2738,6 +2801,7 @@
 			y: 17.9819d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "756C80C449CD96D7"
 			rewards: [
@@ -2776,6 +2840,7 @@
 			y: 18.0181d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "321208EC25044529"
 			rewards: [
@@ -2814,6 +2879,7 @@
 			y: 18.0544d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3931318B0D62F962"
 			rewards: [
@@ -2852,6 +2918,7 @@
 			y: 18.0907d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7D1AE96B5D47BB96"
 			rewards: [
@@ -2890,6 +2957,7 @@
 			y: 19.5088d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7E6BA073F205FB5E"
 			rewards: [
@@ -2928,6 +2996,7 @@
 			y: 19.5451d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7BC4A8EE23A8479C"
 			rewards: [
@@ -2966,6 +3035,7 @@
 			y: 19.5814d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3DF79B8E540E01F1"
 			rewards: [
@@ -3062,6 +3132,7 @@
 			y: 15.6459d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1890D36BE31DEE1B"
 			rewards: [
@@ -3100,6 +3171,7 @@
 			y: 19.7326d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1F63A386D9FE68EC"
 			rewards: [
@@ -3138,6 +3210,7 @@
 			y: 19.6796d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "1FF458C053032F8A"
 			rewards: [
@@ -3176,6 +3249,7 @@
 			y: 19.6265d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "54D25BA5F3D77B91"
 			rewards: [
@@ -3214,6 +3288,7 @@
 			y: 19.5735d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "51FB37394DEC8491"
 			rewards: [
@@ -3252,6 +3327,7 @@
 			y: 19.5204d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "5D49D058B2199F5D"
 			rewards: [
@@ -3290,6 +3366,7 @@
 			y: 19.4674d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "338431F20DFC8B4F"
 			rewards: [
@@ -3328,6 +3405,7 @@
 			y: 21.3317d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "76EA9FE707CC158D"
 			rewards: [
@@ -3366,6 +3444,7 @@
 			y: 21.2787d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "327BB210FCA3B218"
 			rewards: [
@@ -3404,6 +3483,7 @@
 			y: 21.2256d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "3943EE56926725C3"
 			rewards: [
@@ -3442,6 +3522,7 @@
 			y: 21.1726d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "7C4B0D5D43BDE724"
 			rewards: [
@@ -3480,6 +3561,7 @@
 			y: 21.1195d
 		}
 		{
+			hide_dependent_lines: true
 			icon_scale: 0.95d
 			id: "503C77E0551990DB"
 			rewards: [
