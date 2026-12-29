@@ -37,6 +37,7 @@ dependencies {
     compileOnly 'maven.modrinth:create:UjX6dr61'                    // 6.0.10, only so Numismatics' coin class resolves
     compileOnly 'maven.modrinth:villager-recruits:IYZdzeH9'         // 1.15.2, for the client restyle of its screens (optional)
     compileOnly 'maven.modrinth:jei:Eynzc0hl'                       // 19.76.1.484, only to keep its item list off those screens (optional)
+    compileOnly 'maven.modrinth:xaeros-minimap:irjR7dHk'             // neoforge-1.21.1-26.6.0, for the one-line land name under its map (optional)
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
