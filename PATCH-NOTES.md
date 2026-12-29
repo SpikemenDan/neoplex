@@ -2,6 +2,11 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.49 (December 29, 2026)
+
+- **Land name:** under the minimap, one small centered line shows the land you're on, by its name or as "X's Claim". It's green for players' land and blue for government land.
+- **Top right display:** the time comes first, then the season and day.
+
 ## 0.1.48 (December 29, 2026)
 
 - **Purse:** coins you pick up go into your purse. Open it from the pouch next to the recipe book, or with /purse.
