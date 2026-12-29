@@ -593,8 +593,8 @@ file = "mods/neoplex-fixes-1.2.0.jar"
 hash = "7a711001e00210943b7924a3923d7c29fc097d679f8ba387783a261d540cddaf"
 
 [[files]]
-file = "mods/neoplex-names-1.2.0.jar"
-hash = "fd1859c0d539ced5db352940ef1f1248dcb38d0c8468eb2fc6ad24f5ae06f1da"
+file = "mods/neoplex-names-1.2.1.jar"
+hash = "7720cdbfe16deffced6235d24db2789da27b440b998b17f9c9855aa9b8395421"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"

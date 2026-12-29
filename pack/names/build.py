@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 NAMES = {
     "vinery": {
         "tooltip.vinery.age": "Vintage %s",
