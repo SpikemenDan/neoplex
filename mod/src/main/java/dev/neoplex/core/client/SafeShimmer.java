@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 /**
- * A very faint green shimmer along the edge of a Safe Zone when you walk near it: a low glow on the ground that
+ * A faint glow along the edge of nearby claimed land, green for a player's Safe Zone and blue for government land when you walk near it: a low glow on the ground that
  * fades in within about 16 blocks and out as you walk away. No text, no sound. Only where the Neoplex rules are on.
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
@@ -66,7 +66,7 @@ public final class SafeShimmer {
         for (int dx = -3; dx <= 3; dx++)
             for (int dz = -3; dz <= 3; dz++) {
                 int k = own[dx + 5][dz + 5];
-                if (k == 0 && outskirts(own, dx + 5, dz + 5)) k = 3;
+                if (k == 0 && OUTSKIRTS && outskirts(own, dx + 5, dz + 5)) k = 3;
                 c[dx + 3][dz + 3] = k;
             }
 
@@ -110,6 +110,9 @@ public final class SafeShimmer {
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(oldProj, oldSort);
     }
+
+    /** The Outskirts line waits for the Outskirts rules themselves. */
+    static final boolean OUTSKIRTS = false;
 
     static boolean line(int k, int other) { return k == 3 ? other == 0 : other != k; }
 
