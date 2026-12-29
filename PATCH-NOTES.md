@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.44.2 (coming soon)
+
+- **Discord chat:** the server's chat can be linked to our Discord, so you can talk between the game and Discord. Nothing to update on your side.
+
 ## 0.1.44.1 (December 29, 2026)
 
 - **Joining fixed:** players could be sent back with "Invalid player data" when joining the server. That's fixed. Nothing changes in your game, so there's nothing to update.

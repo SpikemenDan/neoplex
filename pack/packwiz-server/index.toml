@@ -371,6 +371,11 @@ hash = "75b8fc4228ef999f5c58a8f083fdf7c855360f25917434f837431cf60da4da5e"
 metafile = true
 
 [[files]]
+file = "mods/dcintegration-neoforge-3-0-7-1-21.pw.toml"
+hash = "28191afb671d54a57121e721028a0af0c5c859bdac5de438cfb184ee9fd2ec6c"
+metafile = true
+
+[[files]]
 file = "mods/delightlib-26-05-18-1-21-neoforge.pw.toml"
 hash = "7bbd59bd0578e66198a4cec5e339f3251f04328693fdd47953945ec82871e66d"
 metafile = true
