@@ -168,7 +168,6 @@
 	quest_links: []
 	quests: [
 		{
-			icon_scale: 1.2d
 			id: "3D24CA268B83DAF0"
 			x: 2.0d
 			y: 7.2d
@@ -176,8 +175,9 @@
 				count: 1
 				id: "ftbquests:book"
 			}
-			shape: "hexagon"
-			size: 1.8d
+			icon_scale: 0.86d
+			shape: "neoplex_hexagon_1"
+			size: 2.45d
 			rewards: [
 				{
 					id: "16CE0062D50FE651"
@@ -205,7 +205,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "1ECF19707DD27E97"
 			x: 4.25d
 			y: 4.05d
@@ -216,7 +215,9 @@
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
-			size: 1.5d
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.8d
 			rewards: [
 				{
 					id: "51B9EF442E8BF451"
@@ -244,7 +245,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "36840558D3872914"
 			x: 6.5d
 			y: 3.0d
@@ -255,6 +255,9 @@
 			dependencies: [
 				"1ECF19707DD27E97"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "5AED658F2D2E763A"
@@ -282,7 +285,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "5EA529A0672C5097"
 			x: 4.25d
 			y: 7.2d
@@ -293,6 +295,9 @@
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "1D8CA40D4A75AFF2"
@@ -320,7 +325,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "1B800F996D413D75"
 			x: 6.5d
 			y: 7.2d
@@ -331,6 +335,9 @@
 			dependencies: [
 				"5EA529A0672C5097"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "388A43F92B384EC8"
@@ -358,7 +365,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "30E6A9BCE5E12D4C"
 			x: 6.5d
 			y: 5.1d
@@ -369,6 +375,9 @@
 			dependencies: [
 				"1ECF19707DD27E97"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "796D8348FC385E29"
@@ -396,13 +405,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "52A81A535D1BE337"
 			x: 4.25d
 			y: 10.350000000000001d
 			dependencies: [
 				"3D24CA268B83DAF0"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "5554FD765AB8AA2D"
@@ -443,14 +454,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "55A13FFBC25736CD"
 			x: 6.5d
 			y: 10.350000000000001d
 			dependencies: [
 				"52A81A535D1BE337"
 			]
-			size: 1.5d
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.8d
 			rewards: [
 				{
 					id: "7E3DC06C93F2492A"
@@ -491,13 +503,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "32C0D81A49B531EA"
 			x: 8.75d
 			y: 9.3d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_2"
+			size: 1.3d
 			rewards: [
 				{
 					id: "17BC24E0DB12E247"
@@ -538,13 +552,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "50510E702B8F0B7A"
 			x: 8.75d
 			y: 11.4d
 			dependencies: [
 				"55A13FFBC25736CD"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_2"
+			size: 1.3d
 			rewards: [
 				{
 					id: "529C65030EECC18A"
@@ -584,7 +600,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "12454DBC227B9D7C"
 			x: 8.75d
 			y: 7.2d
@@ -596,6 +611,9 @@
 				"1B800F996D413D75"
 				"72EE174AB1179074"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_2"
+			size: 1.3d
 			rewards: [
 				{
 					id: "337BFA14F94F6199"
@@ -623,7 +641,6 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "750A0582B36B96D1"
 			x: 2.0d
 			y: 19.450000000000003d
@@ -631,8 +648,9 @@
 				count: 1
 				id: "minecraft:rabbit_stew"
 			}
-			shape: "hexagon"
-			size: 1.8d
+			icon_scale: 0.86d
+			shape: "neoplex_hexagon_1"
+			size: 2.45d
 			rewards: [
 				{
 					id: "7266B63C0583DD2C"
@@ -660,13 +678,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "5985B361F35F652C"
 			x: 4.25d
 			y: 18.400000000000002d
 			dependencies: [
 				"750A0582B36B96D1"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "528DBA18F1A96F47"
@@ -707,13 +727,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "78AF58F86912E55A"
 			x: 4.25d
 			y: 20.5d
 			dependencies: [
 				"750A0582B36B96D1"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_1"
+			size: 1.3d
 			rewards: [
 				{
 					id: "56ACE5ADC15AC9CF"
@@ -754,13 +776,15 @@
 			]
 		}
 		{
-			icon_scale: 1.2d
 			id: "175C9486578D16FF"
 			x: 6.5d
 			y: 20.5d
 			dependencies: [
 				"78AF58F86912E55A"
 			]
+			icon_scale: 0.96d
+			shape: "neoplex_circle_2"
+			size: 1.3d
 			rewards: [
 				{
 					id: "12E39264253CDC03"

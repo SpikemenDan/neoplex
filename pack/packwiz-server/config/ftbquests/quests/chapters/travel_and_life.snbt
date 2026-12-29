@@ -162,7 +162,7 @@
 	quest_links: []
 	quests: [
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "71685AF0CA1B3E3B"
 			rewards: [
 				{
@@ -195,12 +195,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 1.7345d
 			y: 3.7126d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7F69959DEF3E3884"
 			rewards: [
 				{
@@ -233,12 +234,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 3.3339d
 			y: 3.6679d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "373694A7203D53CE"
 			rewards: [
 				{
@@ -271,12 +273,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 4.9333d
 			y: 3.6233d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3711DE32EF7B3134"
 			rewards: [
 				{
@@ -309,12 +312,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.5327d
 			y: 3.5786d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1CC15E8E5CFAE7BA"
 			rewards: [
 				{
@@ -347,12 +351,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 8.1321d
 			y: 3.5339d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "320C5A765F2BD309"
 			rewards: [
 				{
@@ -385,12 +390,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 9.7314d
 			y: 3.4892d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "712ADA480EF037CA"
 			rewards: [
 				{
@@ -423,12 +429,13 @@
 				count: 1
 				id: "minecraft:leather_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_5"
+			size: 1.42d
 			x: 1.7792d
 			y: 5.312d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5A1EC1ED99DE7E86"
 			rewards: [
 				{
@@ -461,12 +468,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 3.3786d
 			y: 5.2673d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "781FC13884D13BB9"
 			rewards: [
 				{
@@ -499,12 +507,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 4.978d
 			y: 5.2226d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B3518C13AAAD0AD"
 			rewards: [
 				{
@@ -537,12 +546,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 6.5774d
 			y: 5.178d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3FD4E8AD29FCF1D4"
 			rewards: [
 				{
@@ -575,12 +585,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 8.1767d
 			y: 5.1333d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "384DAE4E56009AFE"
 			rewards: [
 				{
@@ -613,12 +624,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 9.7761d
 			y: 5.0886d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7E9548300635F354"
 			rewards: [
 				{
@@ -651,12 +663,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 1.8239d
 			y: 6.9114d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "13EB0A445321DED7"
 			rewards: [
 				{
@@ -689,12 +702,13 @@
 				count: 1
 				id: "minecraft:golden_boots"
 			}
-			shape: "none"
+			shape: "neoplex_slot_5"
+			size: 1.42d
 			x: 3.4233d
 			y: 6.8667d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "78CF67111E754074"
 			rewards: [
 				{
@@ -727,12 +741,13 @@
 				count: 1
 				id: "minecraft:water_bucket"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 5.0226d
 			y: 6.822d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "58DD2549505FDCB1"
 			rewards: [
 				{
@@ -765,12 +780,13 @@
 				count: 1
 				id: "minecraft:water_bucket"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.622d
 			y: 6.7774d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "747BE8A7E9370AD6"
 			rewards: [
 				{
@@ -803,12 +819,13 @@
 				count: 1
 				id: "minecraft:water_bucket"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 8.2214d
 			y: 6.7327d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5C831969559CDC99"
 			rewards: [
 				{
@@ -841,12 +858,13 @@
 				count: 1
 				id: "minecraft:turtle_helmet"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 9.8208d
 			y: 6.688d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "76EFF61F19C5F78C"
 			rewards: [
 				{
@@ -879,12 +897,13 @@
 				count: 1
 				id: "minecraft:turtle_helmet"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 1.8686d
 			y: 8.5108d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5492790EDE9379A2"
 			rewards: [
 				{
@@ -917,12 +936,13 @@
 				count: 1
 				id: "minecraft:turtle_helmet"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 3.4679d
 			y: 8.4661d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3F1BFF628A6DAA88"
 			rewards: [
 				{
@@ -955,12 +975,13 @@
 				count: 1
 				id: "minecraft:ladder"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 5.0673d
 			y: 8.4214d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3FA6E5997C835871"
 			rewards: [
 				{
@@ -993,12 +1014,13 @@
 				count: 1
 				id: "minecraft:ladder"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.6667d
 			y: 8.3767d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7BDBCE2803B55332"
 			rewards: [
 				{
@@ -1031,12 +1053,13 @@
 				count: 1
 				id: "minecraft:ladder"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 8.2661d
 			y: 8.3321d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5EAA777599606103"
 			rewards: [
 				{
@@ -1069,12 +1092,13 @@
 				count: 1
 				id: "minecraft:leather_leggings"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 9.8655d
 			y: 8.2874d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B7E6EFFE0EA9B87"
 			rewards: [
 				{
@@ -1107,12 +1131,13 @@
 				count: 1
 				id: "minecraft:leather_leggings"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 1.9132d
 			y: 10.1101d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "13FFCD2852DCDB1F"
 			rewards: [
 				{
@@ -1145,12 +1170,13 @@
 				count: 1
 				id: "minecraft:leather_leggings"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 3.5126d
 			y: 10.0655d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3B1821A8069FA564"
 			rewards: [
 				{
@@ -1183,12 +1209,13 @@
 				count: 1
 				id: "minecraft:rabbit_foot"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 5.112d
 			y: 10.0208d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "573549E31E21C5DA"
 			rewards: [
 				{
@@ -1221,12 +1248,13 @@
 				count: 1
 				id: "minecraft:rabbit_foot"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.7114d
 			y: 9.9761d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5ED50272093BC5B1"
 			rewards: [
 				{
@@ -1259,7 +1287,8 @@
 				count: 1
 				id: "minecraft:rabbit_foot"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 8.3108d
 			y: 9.9314d
 		}
@@ -1328,8 +1357,9 @@
 					type: "custom"
 				}
 			]
-			shape: "none"
-			size: 1.4d
+			shape: "neoplex_award"
+			size: 3.77d
+			icon_scale: 0.38d
 			tasks: [
 				{
 					id: "566FA409F1E56EC3"
@@ -1340,7 +1370,7 @@
 			y: 1.0346d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3079302C5D4EB30A"
 			rewards: [
 				{
@@ -1373,12 +1403,13 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 15.8522d
 			y: 3.4751d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "17C7B4EDC72890F8"
 			rewards: [
 				{
@@ -1411,12 +1442,13 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 17.4514d
 			y: 3.5254d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7B298AF763FBEE00"
 			rewards: [
 				{
@@ -1449,12 +1481,13 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 19.0507d
 			y: 3.5757d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1F182CD6AC0937E2"
 			rewards: [
 				{
@@ -1487,12 +1520,13 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.6499d
 			y: 3.6259d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3E2F501B71CA03EB"
 			rewards: [
 				{
@@ -1525,12 +1559,13 @@
 				count: 1
 				id: "minecraft:oak_boat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 22.2491d
 			y: 3.6762d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "151A9E0959AFC541"
 			rewards: [
 				{
@@ -1563,12 +1598,13 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 23.8483d
 			y: 3.7264d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7A6104AB0FFCFE89"
 			rewards: [
 				{
@@ -1601,12 +1637,13 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 15.802d
 			y: 5.0744d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "74DC21078C99A57D"
 			rewards: [
 				{
@@ -1639,12 +1676,13 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.4012d
 			y: 5.1246d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "30851D38AFF9A8B2"
 			rewards: [
 				{
@@ -1677,12 +1715,13 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 19.0004d
 			y: 5.1749d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7F440DC295AF88D7"
 			rewards: [
 				{
@@ -1715,12 +1754,13 @@
 				count: 1
 				id: "minecraft:saddle"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 20.5996d
 			y: 5.2251d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "16DCA40574B6A6FF"
 			rewards: [
 				{
@@ -1753,12 +1793,13 @@
 				count: 1
 				id: "minecraft:minecart"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 22.1988d
 			y: 5.2754d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "780273EAE90FF216"
 			rewards: [
 				{
@@ -1791,12 +1832,13 @@
 				count: 1
 				id: "minecraft:minecart"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.798d
 			y: 5.3256d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B2EA946ED11559E"
 			rewards: [
 				{
@@ -1829,12 +1871,13 @@
 				count: 1
 				id: "minecraft:minecart"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 15.7517d
 			y: 6.6736d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3230EDD4B1E74392"
 			rewards: [
 				{
@@ -1867,12 +1910,13 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 17.3509d
 			y: 6.7238d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5BCD2D47511EAACA"
 			rewards: [
 				{
@@ -1905,12 +1949,13 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 18.9501d
 			y: 6.7741d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "351EA0ECD06903D1"
 			rewards: [
 				{
@@ -1943,12 +1988,13 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.5493d
 			y: 6.8243d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1E81479B9DA0BEF1"
 			rewards: [
 				{
@@ -1981,12 +2027,13 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.1486d
 			y: 6.8746d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7BF6CFC5A86B59F0"
 			rewards: [
 				{
@@ -2019,12 +2066,13 @@
 				count: 1
 				id: "minecraft:elytra"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 23.7478d
 			y: 6.9249d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "54B07AD061E500E5"
 			rewards: [
 				{
@@ -2057,12 +2105,13 @@
 				count: 1
 				id: "minecraft:warped_fungus_on_a_stick"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 15.7015d
 			y: 8.2728d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7E7B257184AF2860"
 			rewards: [
 				{
@@ -2095,12 +2144,13 @@
 				count: 1
 				id: "minecraft:warped_fungus_on_a_stick"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.3007d
 			y: 8.323d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3B46519562AA3D62"
 			rewards: [
 				{
@@ -2133,12 +2183,13 @@
 				count: 1
 				id: "minecraft:warped_fungus_on_a_stick"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 18.8999d
 			y: 8.3733d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "34CEB6AC02556F18"
 			rewards: [
 				{
@@ -2171,12 +2222,13 @@
 				count: 1
 				id: "minecraft:carrot_on_a_stick"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 20.4991d
 			y: 8.4235d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1291BE68AC9BE404"
 			rewards: [
 				{
@@ -2209,7 +2261,8 @@
 				count: 1
 				id: "minecraft:carrot_on_a_stick"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.0983d
 			y: 8.4738d
 		}
@@ -2272,8 +2325,9 @@
 					type: "custom"
 				}
 			]
-			shape: "none"
-			size: 1.4d
+			shape: "neoplex_award"
+			size: 3.77d
+			icon_scale: 0.38d
 			tasks: [
 				{
 					id: "76DC961CA630A290"
@@ -2284,7 +2338,7 @@
 			y: 1.2839d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3355016BB1F14D0E"
 			rewards: [
 				{
@@ -2317,12 +2371,13 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 15.8736d
 			y: 16.3101d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3410F9A0D0F8A8D6"
 			rewards: [
 				{
@@ -2355,12 +2410,13 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 17.4732d
 			y: 16.3464d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "59EB2E1509219107"
 			rewards: [
 				{
@@ -2393,12 +2449,13 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 19.0728d
 			y: 16.3827d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3F071F0F69A8A436"
 			rewards: [
 				{
@@ -2431,12 +2488,13 @@
 				count: 1
 				id: "minecraft:fishing_rod"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 20.6724d
 			y: 16.419d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1E326C7B4F704EC4"
 			rewards: [
 				{
@@ -2469,12 +2527,13 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 22.272d
 			y: 16.4553d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "53BFE86A9B783ED3"
 			rewards: [
 				{
@@ -2507,12 +2566,13 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 23.8716d
 			y: 16.4916d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B0AFDC17CDA913B"
 			rewards: [
 				{
@@ -2545,12 +2605,13 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.8373d
 			y: 17.9097d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "36AC33B34B2B1F3F"
 			rewards: [
 				{
@@ -2583,12 +2644,13 @@
 				count: 1
 				id: "minecraft:wheat"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 17.4369d
 			y: 17.946d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1791F54A20AD6FE4"
 			rewards: [
 				{
@@ -2621,12 +2683,13 @@
 				count: 1
 				id: "minecraft:emerald"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 19.0365d
 			y: 17.9823d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "17744606909473C4"
 			rewards: [
 				{
@@ -2659,12 +2722,13 @@
 				count: 1
 				id: "minecraft:emerald"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.6361d
 			y: 18.0186d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3CE490C23FAA6AF7"
 			rewards: [
 				{
@@ -2697,12 +2761,13 @@
 				count: 1
 				id: "minecraft:emerald"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 22.2357d
 			y: 18.0549d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3A315D2D4EAE1538"
 			rewards: [
 				{
@@ -2735,12 +2800,13 @@
 				count: 1
 				id: "minecraft:red_bed"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 23.8353d
 			y: 18.0912d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3E151CB402C0F510"
 			rewards: [
 				{
@@ -2773,12 +2839,13 @@
 				count: 1
 				id: "minecraft:red_bed"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.801d
 			y: 19.5093d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1F0A8B2F9D281188"
 			rewards: [
 				{
@@ -2811,12 +2878,13 @@
 				count: 1
 				id: "minecraft:red_bed"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 17.4006d
 			y: 19.5456d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7B0F81B471789037"
 			rewards: [
 				{
@@ -2849,12 +2917,13 @@
 				count: 1
 				id: "minecraft:enchanting_table"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 19.0002d
 			y: 19.5819d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7B6282227BDFA54D"
 			rewards: [
 				{
@@ -2887,12 +2956,13 @@
 				count: 1
 				id: "minecraft:enchanting_table"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.5998d
 			y: 19.6181d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5655E1993481F4E3"
 			rewards: [
 				{
@@ -2925,12 +2995,13 @@
 				count: 1
 				id: "minecraft:enchanting_table"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 22.1994d
 			y: 19.6544d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "58384232E16B8E74"
 			rewards: [
 				{
@@ -2963,12 +3034,13 @@
 				count: 1
 				id: "minecraft:chest"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 23.799d
 			y: 19.6907d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5B1606E18B5BFC73"
 			rewards: [
 				{
@@ -3001,12 +3073,13 @@
 				count: 1
 				id: "minecraft:chest"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.7647d
 			y: 21.1088d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5362942D3F5F9B51"
 			rewards: [
 				{
@@ -3039,12 +3112,13 @@
 				count: 1
 				id: "minecraft:chest"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 17.3643d
 			y: 21.1451d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "34C838C01BD9530B"
 			rewards: [
 				{
@@ -3077,12 +3151,13 @@
 				count: 1
 				id: "minecraft:target"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 18.9639d
 			y: 21.1814d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5D1AFA4244E76638"
 			rewards: [
 				{
@@ -3115,12 +3190,13 @@
 				count: 1
 				id: "minecraft:target"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.5635d
 			y: 21.2177d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "55FBDF2536685B4B"
 			rewards: [
 				{
@@ -3153,12 +3229,13 @@
 				count: 1
 				id: "minecraft:target"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 22.1631d
 			y: 21.254d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "726FD06AE9AF323F"
 			rewards: [
 				{
@@ -3191,12 +3268,13 @@
 				count: 1
 				id: "minecraft:bell"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 23.7627d
 			y: 21.2903d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7F2635E56C18B009"
 			rewards: [
 				{
@@ -3229,12 +3307,13 @@
 				count: 1
 				id: "minecraft:bell"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.7284d
 			y: 22.7084d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "739FC4078F15884B"
 			rewards: [
 				{
@@ -3267,12 +3346,13 @@
 				count: 1
 				id: "minecraft:crossbow"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 17.328d
 			y: 22.7447d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "755E74AA8C91E15E"
 			rewards: [
 				{
@@ -3305,12 +3385,13 @@
 				count: 1
 				id: "minecraft:crossbow"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 18.9276d
 			y: 22.781d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "573B9DB74D59868F"
 			rewards: [
 				{
@@ -3343,12 +3424,13 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 20.5272d
 			y: 22.8173d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7F7E5DABD4C390D2"
 			rewards: [
 				{
@@ -3381,12 +3463,13 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 22.1268d
 			y: 22.8536d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5C35D9A5ECE81BE4"
 			rewards: [
 				{
@@ -3419,12 +3502,13 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.7264d
 			y: 22.8899d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B26200688C84CB9"
 			rewards: [
 				{
@@ -3457,7 +3541,8 @@
 				count: 1
 				id: "minecraft:iron_sword"
 			}
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 15.6921d
 			y: 24.308d
 		}
@@ -3528,8 +3613,9 @@
 					type: "custom"
 				}
 			]
-			shape: "none"
-			size: 1.4d
+			shape: "neoplex_award"
+			size: 3.77d
+			icon_scale: 0.38d
 			tasks: [
 				{
 					id: "1F52DE2297315A7B"

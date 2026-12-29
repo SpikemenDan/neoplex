@@ -162,7 +162,7 @@
 	quest_links: []
 	quests: [
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5C3E6D7673001038"
 			rewards: [
 				{
@@ -193,12 +193,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 1.6452d
 			y: 3.7139d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "382ABDD35E945631"
 			rewards: [
 				{
@@ -229,12 +230,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 3.2446d
 			y: 3.6692d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "39309DFFD2BB78FF"
 			rewards: [
 				{
@@ -265,12 +267,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 4.844d
 			y: 3.6245d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5ED36FF12BF037A7"
 			rewards: [
 				{
@@ -301,12 +304,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 6.4433d
 			y: 3.5798d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7FA4304007114739"
 			rewards: [
 				{
@@ -337,12 +341,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 8.0427d
 			y: 3.5352d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5106BE0456718DDF"
 			rewards: [
 				{
@@ -373,12 +378,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 9.6421d
 			y: 3.4905d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1F20A5CF651B4D66"
 			rewards: [
 				{
@@ -409,12 +415,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 1.6899d
 			y: 5.3132d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "13631224C01A1427"
 			rewards: [
 				{
@@ -445,12 +452,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 3.2892d
 			y: 5.2686d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "786D1545F144CFDC"
 			rewards: [
 				{
@@ -481,12 +489,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 4.8886d
 			y: 5.2239d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1197C0D1ADB85901"
 			rewards: [
 				{
@@ -517,12 +526,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 6.488d
 			y: 5.1792d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1CA4E180EC71369B"
 			rewards: [
 				{
@@ -553,12 +563,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 8.0874d
 			y: 5.1345d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "537A84D1D876CDD7"
 			rewards: [
 				{
@@ -589,12 +600,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 9.6868d
 			y: 5.0899d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3FC9759A46795EC5"
 			rewards: [
 				{
@@ -625,12 +637,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 1.7345d
 			y: 6.9126d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "75B564B93811D1E4"
 			rewards: [
 				{
@@ -661,12 +674,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 3.3339d
 			y: 6.8679d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "545C479E7DABAF87"
 			rewards: [
 				{
@@ -697,12 +711,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 4.9333d
 			y: 6.8233d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "50FB1817617F92F9"
 			rewards: [
 				{
@@ -733,12 +748,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 6.5327d
 			y: 6.7786d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1EAC466146B1CB6F"
 			rewards: [
 				{
@@ -769,12 +785,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 8.1321d
 			y: 6.7339d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5771A953C77B0DA1"
 			rewards: [
 				{
@@ -805,12 +822,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 9.7314d
 			y: 6.6892d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5B28E399D186E7AD"
 			rewards: [
 				{
@@ -841,12 +859,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 1.7792d
 			y: 8.512d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "198643FD15728122"
 			rewards: [
 				{
@@ -877,12 +896,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 3.3786d
 			y: 8.4673d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3792AD67F649DB02"
 			rewards: [
 				{
@@ -913,12 +933,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 4.978d
 			y: 8.4226d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7586D8E70A4E5493"
 			rewards: [
 				{
@@ -949,12 +970,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 6.5774d
 			y: 8.378d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3F0FBC00AE25AF8A"
 			rewards: [
 				{
@@ -985,12 +1007,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 8.1767d
 			y: 8.3333d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "39518FED12FC985C"
 			rewards: [
 				{
@@ -1021,12 +1044,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 9.7761d
 			y: 8.2886d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1194AEAF564E3C3E"
 			rewards: [
 				{
@@ -1057,12 +1081,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 1.8239d
 			y: 10.1114d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "32742E08DF4CB001"
 			rewards: [
 				{
@@ -1093,12 +1118,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 3.4233d
 			y: 10.0667d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3A622EE04908C658"
 			rewards: [
 				{
@@ -1129,12 +1155,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 5.0226d
 			y: 10.022d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "54F2DEA791C52383"
 			rewards: [
 				{
@@ -1165,12 +1192,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.622d
 			y: 9.9774d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "348AA3F37AEA8369"
 			rewards: [
 				{
@@ -1201,12 +1229,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 8.2214d
 			y: 9.9327d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5E6F192A2CC4236B"
 			rewards: [
 				{
@@ -1237,12 +1266,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 9.8208d
 			y: 9.888d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3CECFBE09ECDFA29"
 			rewards: [
 				{
@@ -1273,12 +1303,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 1.8686d
 			y: 11.7108d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7FA0A03BA30C8ED4"
 			rewards: [
 				{
@@ -1309,12 +1340,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 3.4679d
 			y: 11.6661d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3526C07AA52E9E12"
 			rewards: [
 				{
@@ -1345,12 +1377,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 5.0673d
 			y: 11.6214d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "34A2DBDFE95A915A"
 			rewards: [
 				{
@@ -1381,12 +1414,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.6667d
 			y: 11.5767d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3A6D8F5506176F2F"
 			rewards: [
 				{
@@ -1417,12 +1451,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 8.2661d
 			y: 11.5321d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7CD5A8242285B666"
 			rewards: [
 				{
@@ -1453,12 +1488,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 9.8655d
 			y: 11.4874d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5616B2B6A4C1E4A7"
 			rewards: [
 				{
@@ -1489,12 +1525,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 1.9132d
 			y: 13.3101d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1C207737068E1CEE"
 			rewards: [
 				{
@@ -1525,12 +1562,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 3.5126d
 			y: 13.2655d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7DF5EE8EC33A265B"
 			rewards: [
 				{
@@ -1561,12 +1599,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 5.112d
 			y: 13.2208d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "140AC06BC06EB1A9"
 			rewards: [
 				{
@@ -1597,12 +1636,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.7114d
 			y: 13.1761d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7377E17EE63182A1"
 			rewards: [
 				{
@@ -1633,12 +1673,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 8.3108d
 			y: 13.1314d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1685A69E70A55540"
 			rewards: [
 				{
@@ -1669,12 +1710,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 9.9101d
 			y: 13.0868d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5531B1CC7CFD257E"
 			rewards: [
 				{
@@ -1705,12 +1747,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 1.9579d
 			y: 14.9095d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "17659E7D5F8DCB2C"
 			rewards: [
 				{
@@ -1741,12 +1784,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 3.5573d
 			y: 14.8648d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "369AAB97F27BB176"
 			rewards: [
 				{
@@ -1777,12 +1821,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 5.1567d
 			y: 14.8202d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "524D6EE7CBEDB48A"
 			rewards: [
 				{
@@ -1813,12 +1858,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 6.756d
 			y: 14.7755d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "57083E440443D9B0"
 			rewards: [
 				{
@@ -1849,12 +1895,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 8.3554d
 			y: 14.7308d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "31E4A1DC69F906F5"
 			rewards: [
 				{
@@ -1885,12 +1932,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 9.9548d
 			y: 14.6861d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3E0324E61FE78D7F"
 			rewards: [
 				{
@@ -1921,7 +1969,8 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 2.0026d
 			y: 16.5089d
 		}
@@ -2010,8 +2059,9 @@
 					type: "custom"
 				}
 			]
-			shape: "none"
-			size: 1.4d
+			shape: "neoplex_award"
+			size: 3.77d
+			icon_scale: 0.38d
 			tasks: [
 				{
 					id: "78746FE7AEB5956A"
@@ -2022,7 +2072,7 @@
 			y: 1.0359d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5B5380F3F870A868"
 			rewards: [
 				{
@@ -2053,12 +2103,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 15.9527d
 			y: 3.4767d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "55184BCF7E18AEBE"
 			rewards: [
 				{
@@ -2089,12 +2140,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 17.552d
 			y: 3.527d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "59914433ACA31B70"
 			rewards: [
 				{
@@ -2125,12 +2177,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 19.1512d
 			y: 3.5772d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1DB48ECDD629D515"
 			rewards: [
 				{
@@ -2161,12 +2214,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 20.7504d
 			y: 3.6275d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "582FD0596132E407"
 			rewards: [
 				{
@@ -2197,12 +2251,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 22.3496d
 			y: 3.6778d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "782A68F41E132876"
 			rewards: [
 				{
@@ -2233,12 +2288,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 23.9488d
 			y: 3.728d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "551BFF11EF1288C0"
 			rewards: [
 				{
@@ -2269,12 +2325,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 15.9025d
 			y: 5.0759d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7BC1421398957D1D"
 			rewards: [
 				{
@@ -2305,12 +2362,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 17.5017d
 			y: 5.1262d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B17EA804542E318"
 			rewards: [
 				{
@@ -2341,12 +2399,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 19.1009d
 			y: 5.1765d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "161009CB7E9393FA"
 			rewards: [
 				{
@@ -2377,12 +2436,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 20.7001d
 			y: 5.2267d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "102F2DA19DF68922"
 			rewards: [
 				{
@@ -2413,12 +2473,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 22.2993d
 			y: 5.277d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5F6C8C287D540D25"
 			rewards: [
 				{
@@ -2449,12 +2510,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 23.8985d
 			y: 5.3272d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "578BFF06C99EAD1D"
 			rewards: [
 				{
@@ -2485,12 +2547,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 15.8522d
 			y: 6.6751d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "55C1503AF053FF72"
 			rewards: [
 				{
@@ -2521,12 +2584,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 17.4514d
 			y: 6.7254d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B9532ECEC419A86"
 			rewards: [
 				{
@@ -2557,12 +2621,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 19.0507d
 			y: 6.7757d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "78AE84664301D209"
 			rewards: [
 				{
@@ -2593,12 +2658,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 20.6499d
 			y: 6.8259d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3A14C7DC5E21D0A6"
 			rewards: [
 				{
@@ -2629,12 +2695,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 22.2491d
 			y: 6.8762d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "33126A83105A48B7"
 			rewards: [
 				{
@@ -2665,12 +2732,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 23.8483d
 			y: 6.9264d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "530891C74B5161EA"
 			rewards: [
 				{
@@ -2701,12 +2769,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 15.802d
 			y: 8.2744d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1C71059BD55CF72F"
 			rewards: [
 				{
@@ -2737,12 +2806,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 17.4012d
 			y: 8.3246d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "35A488606EFB5305"
 			rewards: [
 				{
@@ -2773,12 +2843,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 19.0004d
 			y: 8.3749d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3A2508FA311427EE"
 			rewards: [
 				{
@@ -2809,12 +2880,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 20.5996d
 			y: 8.4251d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7CF1FA33457118FA"
 			rewards: [
 				{
@@ -2845,12 +2917,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 22.1988d
 			y: 8.4754d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5C4C50535F130FD7"
 			rewards: [
 				{
@@ -2881,12 +2954,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 23.798d
 			y: 8.5256d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "70AAFD4E5A65834C"
 			rewards: [
 				{
@@ -2917,12 +2991,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 15.7517d
 			y: 9.8736d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1DB2077179517022"
 			rewards: [
 				{
@@ -2953,12 +3028,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 17.3509d
 			y: 9.9238d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "536B8E35DC3C56BD"
 			rewards: [
 				{
@@ -2989,12 +3065,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 18.9501d
 			y: 9.9741d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1280856C5C153245"
 			rewards: [
 				{
@@ -3025,12 +3102,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.5493d
 			y: 10.0243d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1649ADEAA6E568CA"
 			rewards: [
 				{
@@ -3061,12 +3139,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.1486d
 			y: 10.0746d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "19B232527D99B8AF"
 			rewards: [
 				{
@@ -3097,12 +3176,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.7478d
 			y: 10.1249d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5F0EC36DD3FAA2E3"
 			rewards: [
 				{
@@ -3133,12 +3213,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.7015d
 			y: 11.4728d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "76066A0874270724"
 			rewards: [
 				{
@@ -3169,12 +3250,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.3007d
 			y: 11.523d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B36ED9033C46DBF"
 			rewards: [
 				{
@@ -3205,12 +3287,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 18.8999d
 			y: 11.5733d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "73C32B6C373F4064"
 			rewards: [
 				{
@@ -3241,12 +3324,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.4991d
 			y: 11.6235d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "18F45DD7991C4667"
 			rewards: [
 				{
@@ -3277,12 +3361,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.0983d
 			y: 11.6738d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "56EB7C7A2374266D"
 			rewards: [
 				{
@@ -3313,12 +3398,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.6975d
 			y: 11.7241d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "34AD313628C1291B"
 			rewards: [
 				{
@@ -3349,12 +3435,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.6512d
 			y: 13.072d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "101F2CA48EB8932E"
 			rewards: [
 				{
@@ -3385,12 +3472,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.2504d
 			y: 13.1222d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "770E44C3700B4416"
 			rewards: [
 				{
@@ -3421,12 +3509,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 18.8496d
 			y: 13.1725d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5C2C541E5C984CF8"
 			rewards: [
 				{
@@ -3457,12 +3546,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.4488d
 			y: 13.2228d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "30C182CB040C7B3F"
 			rewards: [
 				{
@@ -3493,12 +3583,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.048d
 			y: 13.273d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "33D3BE846DD93C17"
 			rewards: [
 				{
@@ -3529,12 +3620,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.6473d
 			y: 13.3233d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "14A6A5132596232B"
 			rewards: [
 				{
@@ -3565,7 +3657,8 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.6009d
 			y: 14.6712d
 		}
@@ -3648,8 +3741,9 @@
 					type: "custom"
 				}
 			]
-			shape: "none"
-			size: 1.4d
+			shape: "neoplex_award"
+			size: 3.77d
+			icon_scale: 0.38d
 			tasks: [
 				{
 					id: "76C9A18C5A63A7F4"
@@ -3660,7 +3754,7 @@
 			y: 1.2855d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "11362667B3FD932E"
 			rewards: [
 				{
@@ -3691,12 +3785,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_1"
+			size: 1.42d
 			x: 15.8373d
 			y: 22.7097d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3B9DD2578544319D"
 			rewards: [
 				{
@@ -3727,12 +3822,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 17.4369d
 			y: 22.746d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1F09C25013338D72"
 			rewards: [
 				{
@@ -3763,12 +3859,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 19.0365d
 			y: 22.7823d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "59E59CA343E84D37"
 			rewards: [
 				{
@@ -3799,12 +3896,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 20.6361d
 			y: 22.8186d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3BF2FD4A7AC153DE"
 			rewards: [
 				{
@@ -3835,12 +3933,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 22.2357d
 			y: 22.8549d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "17EB5576A602D195"
 			rewards: [
 				{
@@ -3871,12 +3970,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 23.8353d
 			y: 22.8912d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3177C63EBE03E0C2"
 			rewards: [
 				{
@@ -3907,12 +4007,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_2"
+			size: 1.42d
 			x: 15.801d
 			y: 24.3093d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7D5CD2CAAE68E6BF"
 			rewards: [
 				{
@@ -3943,12 +4044,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.4006d
 			y: 24.3456d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "79690B783E3D20EC"
 			rewards: [
 				{
@@ -3979,12 +4081,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 19.0002d
 			y: 24.3819d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1B1AB7A246D4A407"
 			rewards: [
 				{
@@ -4015,12 +4118,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.5998d
 			y: 24.4181d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7A16704C8190E4FD"
 			rewards: [
 				{
@@ -4051,12 +4155,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.1994d
 			y: 24.4544d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "30BFAE79E1B9713A"
 			rewards: [
 				{
@@ -4087,12 +4192,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.799d
 			y: 24.4907d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "7D8C7FF1FF2E94F6"
 			rewards: [
 				{
@@ -4123,12 +4229,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.7647d
 			y: 25.9088d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3E9B226F6FF52FE2"
 			rewards: [
 				{
@@ -4159,12 +4266,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.3643d
 			y: 25.9451d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "523662BAE93DC241"
 			rewards: [
 				{
@@ -4195,12 +4303,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 18.9639d
 			y: 25.9814d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "3740CC10B2FEFA2F"
 			rewards: [
 				{
@@ -4231,12 +4340,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 20.5635d
 			y: 26.0177d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "359B3D94140C6AF3"
 			rewards: [
 				{
@@ -4267,12 +4377,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 22.1631d
 			y: 26.054d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "545BB172E6E9F349"
 			rewards: [
 				{
@@ -4303,12 +4414,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 23.7627d
 			y: 26.0903d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "16AB66C1A1881B07"
 			rewards: [
 				{
@@ -4339,12 +4451,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 15.7284d
 			y: 27.5084d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "1E542E2786C079A9"
 			rewards: [
 				{
@@ -4375,12 +4488,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 17.328d
 			y: 27.5447d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5EE41DF438F35874"
 			rewards: [
 				{
@@ -4411,12 +4525,13 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_3"
+			size: 1.42d
 			x: 18.9276d
 			y: 27.581d
 		}
 		{
-			icon_scale: 1.3d
+			icon_scale: 0.95d
 			id: "5D2A31FBF0A4B053"
 			rewards: [
 				{
@@ -4447,7 +4562,8 @@
 					type: "item"
 				}
 			]
-			shape: "none"
+			shape: "neoplex_slot_4"
+			size: 1.42d
 			x: 20.5272d
 			y: 27.6173d
 		}
@@ -4509,8 +4625,9 @@
 					type: "custom"
 				}
 			]
-			shape: "none"
-			size: 1.4d
+			shape: "neoplex_award"
+			size: 3.77d
+			icon_scale: 0.38d
 			tasks: [
 				{
 					id: "58F3188B5A093EE4"
