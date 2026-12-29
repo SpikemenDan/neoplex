@@ -44,7 +44,7 @@ public final class SafeShimmer {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        if (ClientStatus.current == null) return;
+        if (ClientStatus.current == null || !ClientConfig.BORDERS.get()) return;
         if (opac == null) {
             opac = ModList.get().isLoaded("openpartiesandclaims");
             if (opac) claims = OpacClaims::kind;

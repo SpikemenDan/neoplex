@@ -313,8 +313,9 @@ public final class NeoplexScreen extends Screen {
                     y += 24;
                 }
                 case MenuPayload.BUTTON -> {
-                    int bw = font.width(r.label()) + 20, bh = 18;
-                    drawButton(g, r.label(), r.command(), left, y + 3, bw, bh, mx, my, areaTop, areaBottom);
+                    String label = r.command().equals(MenuPayload.CLIENT_BORDERS) ? (ClientConfig.BORDERS.get() ? "Show Borders: On" : "Show Borders: Off") : r.label();
+                    int bw = font.width(label) + 20, bh = 18;
+                    drawButton(g, label, r.command(), left, y + 3, bw, bh, mx, my, areaTop, areaBottom);
                     y += 24;
                 }
                 case MenuPayload.NOTE -> { // explanations: smaller and grey, one per page line
@@ -887,6 +888,11 @@ public final class NeoplexScreen extends Screen {
 
     private void run(String command) {
         if (command.equals("\u0000input")) { submitInput(); return; }
+        if (command.equals(MenuPayload.CLIENT_BORDERS)) {
+            ClientConfig.BORDERS.set(!ClientConfig.BORDERS.get());
+            ClientConfig.SPEC.save();
+            return;
+        }
         if (command.startsWith(MenuPayload.PAGE)) {
             page = command.substring(MenuPayload.PAGE.length());
             if (onLand()) LandMap.adoptPage(page); else scroll = 0;

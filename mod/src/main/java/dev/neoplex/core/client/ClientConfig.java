@@ -11,6 +11,7 @@ public final class ClientConfig {
     public static final ModConfigSpec.EnumValue<Corner> CORNER;
     public static final ModConfigSpec.EnumValue<Mode> MODE;
     public static final ModConfigSpec.IntValue OFFSET_X, OFFSET_Y;
+    public static final ModConfigSpec.BooleanValue BORDERS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -20,6 +21,9 @@ public final class ClientConfig {
         MODE = b.comment("COMPACT (one line), FULL (season, time, place and bank) or HIDDEN. The period key cycles these in game.").defineEnum("displayMode", Mode.COMPACT);
         OFFSET_X = b.comment("Extra distance from the side, in GUI pixels (move it clear of other mods' displays)").defineInRange("offsetX", 4, 0, 400);
         OFFSET_Y = b.comment("Extra distance from the top or bottom, in GUI pixels").defineInRange("offsetY", 4, 0, 400);
+        b.pop();
+        b.comment("Land borders").push("borders");
+        BORDERS = b.comment("Show the glow along the edges of claimed land (only on your screen; the land rules don't change)").define("showBorders", true);
         b.pop();
         SPEC = b.build();
     }

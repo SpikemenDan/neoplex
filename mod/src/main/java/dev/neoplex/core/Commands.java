@@ -75,6 +75,8 @@ public final class Commands {
 
         d.register(literal("pp")
                 .executes(Commands::info)
+                // the Land page's border switch; games with Core 0.26.5+ handle it themselves, older ones land here
+                .then(literal("borders").executes(c -> say(c, "Update Neoplex Core to switch the border glow on or off.")))
                 .then(literal("status")
                         .then(literal("protected").executes(c -> requestStatus(c, Status.PROTECTED)))
                         .then(literal("rogue").executes(c -> requestStatus(c, Status.PLUNDERER)))
