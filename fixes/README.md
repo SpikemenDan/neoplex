@@ -10,6 +10,7 @@ Build: `mod/gradlew -p fixes build`. The jar lands in `fixes/build/libs/`.
 | FTB Quests 2101.1.37 | A collection's prize drew an arrow from every item when hovered. Quests with `hide_dependency_lines` now stay without lines. |
 | FTB Quests 2101.1.37 | A finished quest showed a checkmark on each reward. Claimed rewards fade instead, so only the task has one. |
 | FTB Quests 2101.1.37 | Right-clicking a quest, task or reward opens the item's recipe in JEI. In editing mode, right-click still opens the editor's menu. |
+| FTB Quests 2101.1.37 | Two buttons on the right of the book open a finder: a search box, and a What's Next list while the box is empty. The book's search key opens it too, except in editing mode. |
 
 Remove a fix once the mod it's for has its own.
 

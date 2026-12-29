@@ -9,8 +9,10 @@
     "SableSerializerMixin"
   ],
   "client": [
+    "client.OtherButtonsPanelTopMixin",
     "client.QuestButtonMixin",
     "client.QuestPanelMixin",
+    "client.QuestScreenMixin",
     "client.RewardButtonMixin",
     "client.TaskButtonMixin"
   ],
