@@ -1,0 +1,24 @@
+# Neoplex Patch Notes
+
+The newest update is at the top. The launcher installs each one by itself the next time you open it.
+
+## 0.1.44 (December 29, 2026)
+
+- **Carry chests:** sneak and right-click a chest, trapped chest or barrel with empty hands to pick it up with everything inside. Only those three blocks, never mobs, animals or players, and never on someone else's land. If you die while carrying one, it's put down where you fell. It doesn't count toward a Settler's death cost.
+- **Dynamic lights:** held torches and other lights now light up the area around you, also on Create machines and airships.
+- **Quest book:** a search box (spyglass) finds quests by name, item or page, and a What's Next list (compass) shows what you're working on and what you can start.
+- **Cooking stations:** the extra pots and cutting boards from the Let's Do mods turn into Farmer's Delight's cooking pot and cutting board when you place or use them, because those are the ones all recipes use. Anything inside pops out.
+- The server shows the Neoplex logo in your multiplayer list.
+
+## 0.1.43 (December 29, 2026)
+
+- **Smaller oceans:** about half the world is now sea instead of two thirds. The seas are long and connected, with deep water kept for monuments and ships. This applies to the new world.
+
+## 0.1.42 (December 29, 2026)
+
+- **New quest book:** cleaner pages, centered icons, short descriptions, connected quest paths for Create and other big mods, and right-click on an item to see its recipe.
+- **Crops follow the seasons:** each seed and crop shows the seasons it grows in.
+- **Push to talk on X** for voice chat.
+- **Fewer clashing keys:** 12 default keys nobody needs are cleared, including voice chat's mute on M. M opens the map with land claims.
+- **Calmer corner display** in the top right.
+- A fix for a rare crash when saving the world with airships around.

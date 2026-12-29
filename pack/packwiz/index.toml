@@ -599,16 +599,16 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.25.1.jar"
-hash = "51c47fe6257f948744ca33db53895b617a56288225fce994bfedc944e144f4c1"
+file = "mods/neoplex-core-0.25.2.jar"
+hash = "3268ec37acc81616a2a757d606a9998847d1187b81798bfc7474e2739fe60add"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.2.0.jar"
-hash = "7a711001e00210943b7924a3923d7c29fc097d679f8ba387783a261d540cddaf"
+file = "mods/neoplex-fixes-1.3.0.jar"
+hash = "b28a794fe7441ca5e65f81d073762b266917328acdc0a43381ded3f535070107"
 
 [[files]]
 file = "mods/neoplex-names-1.2.1.jar"
@@ -715,18 +715,13 @@ hash = "74d5cd24958f82a7a4bc640b11016b33bdd563421c38e7a4abf21dae806fd4fd"
 metafile = true
 
 [[files]]
-file = "mods/sodium-dynamic-lights-2-0-2-1-21-1-neoforge.pw.toml"
-hash = "f20a6bed8d273663cdcef5530cc1e4ddb605484b4bb5233e6277904e1b2908bd"
-metafile = true
-
-[[files]]
 file = "mods/sodium-neoforge-0-8-15-mc1-21-1.pw.toml"
 hash = "43f986d747dad310ce3f57b85e43d9c623d4509403cbed834c1981f837be5c92"
 metafile = true
 
 [[files]]
-file = "mods/sodium-options-api-2-2-1-1-21-1-neoforge.pw.toml"
-hash = "369ec6e53f0ef42f5c6be169933a84af674ec635112d2725d52e8337288d61ab"
+file = "mods/sodiumdynamiclights-neoforge-1-0-10-1-21-1.pw.toml"
+hash = "4fc57f3f0fc374f469aa0522a37a3e908a7fa548244855315c5b360ca947bb46"
 metafile = true
 
 [[files]]
@@ -782,11 +777,6 @@ metafile = true
 [[files]]
 file = "mods/terralith-1-21-1-v2-6-2-neoforge.pw.toml"
 hash = "19bacd77025f1c2ef5244f8d0289015bae7b739ed257d770f3d79df9c0c443aa"
-metafile = true
-
-[[files]]
-file = "mods/txnilib-2-1-0-1-21-1-neoforge.pw.toml"
-hash = "bd95707e89d30b85f11546809d9764ffea459c2eacb014da37354aa3d4f6f391"
 metafile = true
 
 [[files]]

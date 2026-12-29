@@ -601,16 +601,16 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.25.1.jar"
-hash = "51c47fe6257f948744ca33db53895b617a56288225fce994bfedc944e144f4c1"
+file = "mods/neoplex-core-0.25.2.jar"
+hash = "3268ec37acc81616a2a757d606a9998847d1187b81798bfc7474e2739fe60add"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.2.0.jar"
-hash = "7a711001e00210943b7924a3923d7c29fc097d679f8ba387783a261d540cddaf"
+file = "mods/neoplex-fixes-1.3.0.jar"
+hash = "b28a794fe7441ca5e65f81d073762b266917328acdc0a43381ded3f535070107"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
@@ -910,3 +910,7 @@ hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"
 hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
+
+[[files]]
+file = "server-icon.png"
+hash = "3ca15895251a34b098263f711dfe7423ae9ba94353693c4549cb7328c550bd74"
