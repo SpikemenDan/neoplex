@@ -173,6 +173,10 @@ file = "config/supplementaries-common.toml"
 hash = "27d6bc4d48778941cf5c622f6aae8a27c8221e461347c8f9e02599df1fcbb297"
 
 [[files]]
+file = "config/tectonic.json"
+hash = "d2006b63942a7bbbc1b51cbb47a278bbe152ab09eb4e0b7343203c39a62f4c09"
+
+[[files]]
 file = "config/ubesdelight.json"
 hash = "704f492b2034f3cd28f72b18febbc5e1ea9f829b453fa41fc1cb0faa9e871143"
 
