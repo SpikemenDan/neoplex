@@ -28,6 +28,7 @@ public final class Network {
             var ids = new java.util.ArrayList<>(dev.neoplex.core.economy.Economies.coins().keySet());
             if (payload.count() > 0 && payload.coin() >= 0 && payload.coin() < ids.size())
                 dev.neoplex.core.economy.Purse.takeOut(p, ids.get(payload.coin()), Math.min(payload.count(), 64));
+            else if (payload.coin() == -2) dev.neoplex.core.economy.Purse.sweep(p); // put loose coins in
             else dev.neoplex.core.economy.Purse.sync(p);
         });
     }

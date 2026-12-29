@@ -23,7 +23,8 @@ import java.util.List;
 
 /**
  * A small pouch next to the recipe book in the inventory. Clicking it shows a little card with the purse's total and
- * every coin from biggest to smallest. Shift-clicking a coin drops a stack of it, for handing money to someone.
+ * every coin from biggest to smallest. Clicking the card puts the inventory's loose coins in; shift-clicking a coin takes a
+ * stack of it out, for a chest, a shop or handing money to someone.
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class PurseButton {
@@ -85,7 +86,7 @@ public final class PurseButton {
             if (in(mx, my, x, y, CELL - 2, 13)) {
                 String name = new ItemStack(item).getHoverName().getString();
                 tip = n + " " + name + (n == 1 ? "" : "s") + ", worth " + String.format("%,d Plex", n * NumismaticsEconomy.COINS.get(ids.get(i)))
-                        + (n > 0 ? ". Shift-click to drop a stack." : ".");
+                        + ". Click to put your loose coins in" + (n > 0 ? ", shift-click to take a stack out." : ".");
             }
         }
         g.pose().popPose();
@@ -107,7 +108,7 @@ public final class PurseButton {
         int[] c = card(s);
         if (!in(mx, my, c[0] - 4, c[1] - 4, c[2] + 8, c[3] + 8)) return;
         e.setCanceled(true); // clicks on the card never reach the slots underneath
-        if (!Screen.hasShiftDown()) return;
+        if (!Screen.hasShiftDown()) { PacketDistributor.sendToServer(new PursePayload.Take(-2, 0)); return; }
         int i = (int) ((mx - c[0] - 4) / CELL);
         if (my >= c[1] + 15 && i >= 0 && i < NumismaticsEconomy.COINS.size()) PacketDistributor.sendToServer(new PursePayload.Take(i, 64));
     }

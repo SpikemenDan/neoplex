@@ -26,7 +26,7 @@ public record PursePayload(List<Long> counts) implements CustomPacketPayload {
         PacketDistributor.sendToPlayer(p, new PursePayload(l));
     }
 
-    /** The client asks to take coins out: coin index (highest first) and how many (0 = just send the purse). */
+    /** The client asks to take coins out: coin index (highest first) and how many; coin -2 puts the inventory's coins in, count 0 just sends the purse. */
     public record Take(int coin, int count) implements CustomPacketPayload {
         public static final Type<Take> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "purse_take"));
         public static final StreamCodec<ByteBuf, Take> CODEC = StreamCodec.composite(

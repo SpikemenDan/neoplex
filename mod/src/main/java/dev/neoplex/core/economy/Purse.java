@@ -86,6 +86,12 @@ public final class Purse {
         return taken;
     }
 
+    /** Gives a player coins: into the purse, or the inventory where there is no purse. */
+    public static void give(ServerPlayer p, ItemStack st) {
+        if (enabled() && isCoin(st)) { add(p, st); sync(p); return; }
+        if (!p.getInventory().add(st)) p.drop(st, false);
+    }
+
     /** Moves every coin in the inventory into the purse. */
     public static void sweep(ServerPlayer p) {
         Inventory inv = p.getInventory();
@@ -97,14 +103,17 @@ public final class Purse {
         if (moved) { inv.setChanged(); Purse.sync(p); }
     }
 
-    /** Drops up to one stack of a coin in front of the player, for handing it over. Returns how many dropped. */
+    /** Moves up to one stack of a coin into the inventory, for a chest or handing it over. Returns how many moved. */
     public static int takeOut(ServerPlayer p, String coinId, int n) {
         PlayerRecord r = rec(p);
         long have = r.purse.getOrDefault(coinId, 0L);
         Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(coinId));
         n = (int) Math.min(Math.min(n, have), item.getDefaultMaxStackSize());
         if (n <= 0) return 0;
-        p.drop(new ItemStack(item, n), false, true); // thrown in front, like pressing Q; whoever picks it up gets it
+        ItemStack st = new ItemStack(item, n);
+        p.getInventory().add(st); // into the inventory, for a chest, a shop or handing over
+        n -= st.getCount(); // whatever didn't fit stays in the purse
+        if (n <= 0) return 0;
         r.purse.put(coinId, have - n);
         PPData.get(p.getServer()).setDirty();
         sync(p);

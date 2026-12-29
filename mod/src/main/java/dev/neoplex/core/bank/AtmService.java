@@ -153,6 +153,12 @@ public final class AtmService {
 
     /** Deposits every coin the player carries into the drawer. */
     public static String deposit(ServerPlayer p, Context c) {
+        // The purse deposits too: its coins go into the inventory for this one call, and whatever the drawer didn't take goes back
+        dev.neoplex.core.economy.Purse.spill(p);
+        try { return depositCoins(p, c); } finally { dev.neoplex.core.economy.Purse.sweep(p); }
+    }
+
+    private static String depositCoins(ServerPlayer p, Context c) {
         MinecraftServer server = p.getServer();
         IItemHandler h = drawer(server, c.drawer());
         if (h == null) return "This ATM has no cash drawer under it.";
@@ -236,7 +242,7 @@ public final class AtmService {
         playerPays(server, c, p.getUUID(), amount, fee);
         ItemStack stack = new ItemStack(item, got);
         String coinName = stack.getHoverName().getString();
-        if (!p.getInventory().add(stack)) p.drop(stack, false);
+        dev.neoplex.core.economy.Purse.give(p, stack); // withdrawn coins go into the purse
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " withdrew " + amount + " at " + c.drawer() + " fee " + fee);
         noteDrawer(server, c.drawer());
         return "Withdrew " + got + " x " + coinName + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")" : "")

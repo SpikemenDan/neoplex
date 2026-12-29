@@ -216,18 +216,6 @@ public final class Events {
         dev.neoplex.core.economy.Purse.sync(p);
     }
 
-    /** Shops, bank terminals, villagers and recruits read coins from the inventory, so the purse opens up for them. */
-    @SubscribeEvent
-    public static void onContainerOpen(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open e) {
-        if (e.getEntity() instanceof ServerPlayer p && paysWithCoins(e.getContainer())) dev.neoplex.core.economy.Purse.spill(p);
-    }
-
-    static boolean paysWithCoins(net.minecraft.world.inventory.AbstractContainerMenu m) {
-        String n = m.getClass().getName();
-        return m instanceof net.minecraft.world.inventory.MerchantMenu || n.startsWith("dev.ithundxr.createnumismatics.")
-                || n.startsWith("com.talhanation.recruits.");
-    }
-
     /** A Drifter's purse drops where they died, so others can loot it. */
     static void dropPurse(ServerPlayer p) {
         if (PPData.get(p.getServer()).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED) return; // a Settler keeps what the death cost left
@@ -241,7 +229,6 @@ public final class Events {
         if (e.getEntity() instanceof ServerPlayer p) {
             AtmService.robberyClosed(p);
             AtmService.noteDrawersIn(p, e.getContainer());
-            dev.neoplex.core.economy.Purse.sweep(p); // coins from a chest, a shop or the bank go back in the purse
         }
     }
 
