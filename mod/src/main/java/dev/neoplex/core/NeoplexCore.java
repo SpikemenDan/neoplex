@@ -29,6 +29,7 @@ public final class NeoplexCore {
         modBus.addListener(dev.neoplex.core.net.Network::register);
         NeoForge.EVENT_BUS.register(Commands.class);
         CuriosCompat.register();
+        CarryOnCompat.register();
         dev.neoplex.core.quest.QuestMoney.init();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FoodTrades::onVillagerTrades);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.ambush.ShipBounties::onVillagerTrades);
