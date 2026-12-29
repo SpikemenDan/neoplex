@@ -1502,47 +1502,6 @@
 			]
 		}
 		{
-			id: "1F4EA5797618342B"
-			x: 6.5d
-			y: 37.300000000000004d
-			dependencies: [
-				"1F7ED42A5EA26E69"
-				"541BB3513F773400"
-			]
-			icon_scale: 0.96d
-			shape: "neoplex_circle_3"
-			size: 1.3d
-			rewards: [
-				{
-					id: "59015F00462F5619"
-					type: "xp"
-					xp: 60
-				}
-				{
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
-					id: "5C2AEE9ED26ED456"
-					tags: [
-						"neoplex_plex_5"
-					]
-					team_reward: true
-					type: "custom"
-				}
-			]
-			tasks: [
-				{
-					id: "7A11F227658107E0"
-					item: {
-						count: 1
-						id: "numismatics:salepoint"
-					}
-					type: "item"
-				}
-			]
-		}
-		{
 			id: "178B4ADB1F7855D5"
 			x: 4.25d
 			y: 40.45d

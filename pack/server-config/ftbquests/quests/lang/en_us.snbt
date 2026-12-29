@@ -1006,11 +1006,6 @@
 	]
 	"quest.1F4DE024675C53A7.quest_subtitle": "Makes electric power for your ion thrusters."
 	"quest.1F4DE024675C53A7.title": "Coral Generator"
-	"quest.1F4EA5797618342B.quest_desc": [
-		"First finish Precision Mechanism (Create)."
-	]
-	"quest.1F4EA5797618342B.quest_subtitle": "Sells straight from machines and tanks."
-	"quest.1F4EA5797618342B.title": "Factory Outlet"
 	"quest.1F50CC4382D238C7.quest_subtitle": "Cut Blank Cake: apple jam"
 	"quest.1F590B0092149DB6.quest_subtitle": "Pushes things into a cannon."
 	"quest.1F590B0092149DB6.title": "Ram Head"
@@ -4938,7 +4933,6 @@
 	"reward.5C107DB73C19F8B9.title": "6 Plex"
 	"reward.5C1D12C710669461.title": "1 Plex"
 	"reward.5C218E13DE997D90.title": "2 Plex"
-	"reward.5C2AEE9ED26ED456.title": "5 Plex"
 	"reward.5C3FC5496A67E5D5.title": "6 Plex"
 	"reward.5C671B160734E009.title": "5 Plex"
 	"reward.5C69501BAED580BF.title": "2 Plex"
