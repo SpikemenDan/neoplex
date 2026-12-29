@@ -18,7 +18,7 @@ public final class Economies {
         current = (hasNumismatics && !want.equals("ledger")) ? new NumismaticsEconomy() : new LedgerEconomy(server);
         NeoplexCore.LOGGER.info("Economy backend: {}", current.name());
         if (hasNumismatics) { // load the card hook now, so a broken hook shows at start and not at the first payment
-            try { Class.forName("dev.ithundxr.createnumismatics.content.backend.IDeductable"); }
+            try { Class.forName("dev.ithundxr.createnumismatics.content.backend.IDeductable"); Class.forName("dev.ithundxr.createnumismatics.registry.packets.SalepointPurchasePacket"); }
             catch (Throwable t) { NeoplexCore.LOGGER.error("Bank card hook failed to load", t); }
         }
     }
