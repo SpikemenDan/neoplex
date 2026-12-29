@@ -6,7 +6,7 @@ license = "MIT"
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "Neoplex Fixes"
-description = '''Small crash fixes for other mods in the pack, plus a setting for how often animals appear in new land.'''
+description = '''Small fixes for other mods in the pack, plus a setting for how often animals appear in new land.'''
 authors = "Neoplex"
 
 [[dependencies.${mod_id}]]
@@ -15,6 +15,20 @@ type = "optional"
 versionRange = "[2.0.7,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "ftbquests"
+type = "optional"
+versionRange = "[2101.1.37,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "jei"
+type = "optional"
+versionRange = "[19,)"
+ordering = "AFTER"
+side = "CLIENT"
 
 [[mixins]]
 config = "neoplexfixes.mixins.json"

@@ -1,0 +1,1029 @@
+Every Farm & Charm Dish	farm_and_charm:strawberry_tea	Cooking Pot: Water Bucket, Strawberry
+Every Farm & Charm Dish	farm_and_charm:nettle_tea	Cooking Pot: Water Bucket, Wild Nettle
+Every Farm & Charm Dish	farm_and_charm:ribwort_tea	Cooking Pot: Water Bucket, Wild Ribwort
+Every Farm & Charm Dish	farm_and_charm:oat_pancake	Roaster: Oat, Wheat Dough, Butter, Strawberry
+Every Farm & Charm Dish	farm_and_charm:roasted_corn	Stove: Corn, Butter
+Every Farm & Charm Dish	farm_and_charm:potato_with_roast_meat	Stove: Potato, Raw Beef, Honey Bottle
+Every Farm & Charm Dish	farm_and_charm:baked_lamb_ham	Stove: Cabbage, Lamb Ham
+Every Farm & Charm Dish	farm_and_charm:farmers_breakfast	Craft: Bread, Bacon with Eggs, Roasted Corn
+Every Farm & Charm Dish	farm_and_charm:stuffed_chicken	Stove: Onion, Raw Chicken, Carrot
+Every Farm & Charm Dish	farm_and_charm:stuffed_rabbit	Stove: Onion, Raw Rabbit, Carrot
+Every Farm & Charm Dish	farm_and_charm:grandmothers_strawberry_cake	Stove: Wheat Dough, Strawberry, Sugar
+Every Farm & Charm Dish	farm_and_charm:farmers_bread	Stove: Wheat Dough, Water Bucket
+Every Farm & Charm Dish	farm_and_charm:farmer_salad	Crafting Bowl: Tomato, Onion, +2 more	Crafting Bowl: Tomato, Onion, Cabbage, Strawberry
+Every Farm & Charm Dish	farm_and_charm:goulash	Cooking Pot: Onion, Steak, +3 more	Cooking Pot: Onion, Steak, Simple Tomato Soup, Carrot, Potato
+Every Farm & Charm Dish	farm_and_charm:simple_tomato_soup	Cooking Pot: Tomato, Sugar
+Every Farm & Charm Dish	farm_and_charm:barley_soup	Cooking Pot: Barley, Water Bucket, Egg
+Every Farm & Charm Dish	farm_and_charm:potato_soup	Cooking Pot: Potato, Onion
+Every Farm & Charm Dish	farm_and_charm:pasta_with_onion_sauce	Stove: Onion, Raw Pasta
+Every Farm & Charm Dish	farm_and_charm:corn_grits	Cooking Pot: Corn, Flour
+Every Farm & Charm Dish	farm_and_charm:oatmeal_with_strawberries	Crafting Bowl: Milk, Oat, Strawberry
+Every Farm & Charm Dish	farm_and_charm:sausage_with_oat_patty	Roaster: Oat, Butter, Potato, Carrot, +1 more	Roaster: Oat, Butter, Potato, Carrot, Minced Beef
+Every Farm & Charm Dish	farm_and_charm:lamb_with_corn	Roaster: Carrot, Corn, Lamb Ham, Butter
+Every Farm & Charm Dish	farm_and_charm:beef_patty_with_vegetables	Roaster: Raw Beef, Carrot, Butter, +3 more	Roaster: Raw Beef, Carrot, Butter, Potato, Beetroot, Cabbage
+Every Farm & Charm Dish	farm_and_charm:barley_patties_with_potatoes	Roaster: Barley, Potato, Butter, Egg, Cabbage
+Every Farm & Charm Dish	farm_and_charm:bacon_with_eggs	Roaster: Raw Bacon, Egg, Butter
+Every Farm & Charm Dish	farm_and_charm:chicken_wrapped_in_bacon	Roaster: Raw Bacon, Raw Chicken Cuts, +2 more	Roaster: Raw Bacon, Raw Chicken Cuts, Raw Pasta, Butter
+Every Farm & Charm Dish	farm_and_charm:cooked_salmon	Roaster: Corn, Cabbage, Raw Salmon, Butter
+Every Farm & Charm Dish	farm_and_charm:cooked_cod	Roaster: Carrot, Cabbage, Raw Cod, Butter
+Every Farm & Charm Dish	farm_and_charm:roasted_chicken	Stove: Raw Pasta, Raw Chicken Cuts, Carrot
+Every Candlelight Dish	candlelight:tomato_soup	Cooking Pot: Tomato, any red wine
+Every Candlelight Dish	candlelight:mushroom_soup	Cooking Pot: any mushroom, +3 more	Cooking Pot: any mushroom, any red wine, Butter, Milk
+Every Candlelight Dish	candlelight:pasta_with_mozzarella	Cooking Pot: Raw Pasta, Egg, +2 more	Cooking Pot: Raw Pasta, Egg, any red wine, Mozzarella
+Every Candlelight Dish	candlelight:bolognese	Roaster: Tomato Soup, Minced Beef, +4 more	Roaster: Tomato Soup, Minced Beef, Raw Bacon, Onion, Carrot, any red wine
+Every Candlelight Dish	candlelight:beef_with_mushroom_in_wine_and_potatoes	Roaster: Baked Potato, Fillet Steak, +3 more	Roaster: Baked Potato, Fillet Steak, any mushroom, any white wine, Milk
+Every Candlelight Dish	candlelight:pasta_with_bolognese	Roaster: Bolognese, Raw Pasta, any cheese
+Every Candlelight Dish	candlelight:roastbeef_with_glazed_carrots	Stove: Raw Beef, Carrot, any red wine
+Every Candlelight Dish	candlelight:roasted_lamb_with_lettuce	Roaster: Cabbage, Lamb Ham, any red wine
+Every Candlelight Dish	candlelight:fillet_steak	Roaster: Raw Beef, Butter, any wine
+Every Candlelight Dish	candlelight:tropical_fish_supreme	Stove: Tropical Fish, Cabbage, any white wine
+Every Candlelight Dish	candlelight:chicken_alfredo	Stove: Raw Pasta, Raw Chicken Cuts, any wine
+Every Candlelight Dish	candlelight:salmon_on_white_wine	Cooking Pot: Raw Salmon, +2 more	Cooking Pot: Raw Salmon, any white wine, Butter
+Every Candlelight Dish	candlelight:chicken_with_vegetables	Stove: Harvest Plate, +2 more	Stove: Harvest Plate, Raw Chicken Cuts, any white wine
+Every Candlelight Dish	candlelight:pork_ribs	Stove: Raw Porkchop, Honey Bottle, +1 more	Stove: Raw Porkchop, Honey Bottle, any red wine
+Every Candlelight Dish	candlelight:lasagne	Stove: Bolognese, Raw Pasta, any cheese
+Every Candlelight Dish	candlelight:beef_wellington	Stove: Lamb Ham, Wheat Dough, Mushroom Soup
+Every Candlelight Dish	candlelight:mozzarella	Crafting Bowl: Milk, a Water Bottle
+Every Candlelight Dish	candlelight:potroast	Cooking Pot: Raw Beef, Potato, Carrot, Onion
+Every Candlelight Dish	candlelight:beetroot_salad	Crafting Bowl: Beetroot, Bowl, any cheese
+Every Candlelight Dish	candlelight:chicken_teriyaki	Cooking Pot: Harvest Plate, +2 more	Cooking Pot: Harvest Plate, Raw Chicken Cuts, Cabbage
+Every Candlelight Dish	candlelight:salad	Crafting Bowl: Cabbage, Tomato, Bowl, +1 more	Crafting Bowl: Cabbage, Tomato, Bowl, any cheese
+Every Candlelight Dish	candlelight:beef_tartare	Craft: Minced Beef, Onion, Bowl
+Every Candlelight Dish	candlelight:pasta_with_lettuce	Roaster: Cabbage, Raw Pasta, any cheese
+Every Candlelight Dish	candlelight:omelet	Roaster: Egg, Butter, Flour, Sugar, +1 more	Roaster: Egg, Butter, Flour, Sugar, Strawberry
+Every Candlelight Dish	candlelight:harvest_plate	Craft: Carrot, Potato, Tomato, Bowl
+Every Candlelight Dish	candlelight:chocolate_mousse	Cooking Pot: Cocoa Beans, Milk, Butter
+Every Candlelight Dish	candlelight:fresh_garden_salad	Crafting Bowl: Cabbage, Tomato, Bowl, Carrot
+Every Candlelight Dish	candlelight:tomato_mozzarella_salad	Craft: any cheese, Tomato, Bowl
+Every Bakery Treat	bakery:crusty_bread	Stove: Wheat Dough, Yeast, a Water Bottle
+Every Bakery Treat	bakery:bread	Stove: Wheat Dough, Sugar, a Water Bottle
+Every Bakery Treat	bakery:braided_bread	Stove: Wheat Dough, Sweet Dough, Sugar
+Every Bakery Treat	bakery:bun	Stove: Wheat Dough, Yeast, Egg
+Every Bakery Treat	bakery:baguette	Stove: Sweet Dough, Wheat Dough, Yeast
+Every Bakery Treat	bakery:toast	Stove: Sugar, Wheat Dough, Milk
+Every Bakery Treat	bakery:croissant	Stove: Sweet Dough, Yeast, Sugar
+Every Bakery Treat	bakery:waffle	Stove: Sweet Dough, Sugar, Egg
+Every Bakery Treat	bakery:misslilitu_biscuit	Stove: Red Dye, White Dye, Sweet Dough
+Every Bakery Treat	bakery:jam_roll	Make it at a Baker Station.
+Every Bakery Treat	bakery:cornet	Fill Cornet Shells at a Baker Station.
+Every Bakery Treat	bakery:sandwich	Craft: Bread, Steak, Cabbage, Butter
+Every Bakery Treat	bakery:vegetable_sandwich	Craft: Bread, Cabbage, Tomato
+Every Bakery Treat	bakery:grilled_salmon_sandwich	Craft: Bread, Cooked Salmon, Cabbage
+Every Bakery Treat	bakery:grilled_bacon_sandwich	Stove: Bread, Raw Bacon
+Every Bakery Treat	bakery:bread_with_jam	Craft: Bread, any jam
+Every Bakery Treat	bakery:glowberry_tart	Stove: Glow Berries, Sweet Dough, Sugar
+Every Bakery Treat	bakery:chocolate_tart	Stove: any chocolate, Sweet Dough, Yeast
+Every Bakery Treat	bakery:linzer_tart	Stove: Strawberry, Sweet Dough, Sugar
+Every Bakery Treat	bakery:bundt_cake	Stove: Egg, Sugar, Yeast
+Every Bakery Treat	bakery:pudding	Cooking Pot: Egg, any jam, Milk
+Every Bakery Treat	bakery:strawberry_cake	Blank Cake: strawberry jam
+Every Bakery Treat	bakery:sweetberry_cake	Blank Cake: sweetberry jam
+Every Bakery Treat	bakery:chocolate_cake	Blank Cake: chocolate
+Every Bakery Treat	bakery:chocolate_gateau	Blank Cake: chocolate
+Every Bakery Treat	bakery:strawberry_cupcake	Cut Blank Cake: strawberry jam
+Every Bakery Treat	bakery:sweetberry_cupcake	Cut Blank Cake: sweetberry jam
+Every Bakery Treat	bakery:apple_cupcake	Cut Blank Cake: apple jam
+Every Bakery Treat	bakery:strawberry_glazed_cookie	Cut Blank Cake: strawberry jam
+Every Bakery Treat	bakery:sweetberry_glazed_cookie	Cut Blank Cake: sweetberry jam
+Every Bakery Treat	bakery:chocolate_glazed_cookie	Cut Blank Cake: chocolate
+Every Bakery Treat	bakery:chocolate_truffle	Cooking Pot: Sugar, Cocoa Beans, Milk
+Every Bakery Treat	bakery:strawberry_jam	Cooking Pot: Strawberry, Sugar
+Every Bakery Treat	bakery:sweetberry_jam	Cooking Pot: Sweet Berries, Sugar
+Every Bakery Treat	bakery:apple_jam	Cooking Pot: Apple, Sugar
+Every Bakery Treat	bakery:glowberry_jam	Cooking Pot: Glow Berries, Sugar
+Every Bakery Treat	bakery:chocolate_jam	Cooking Pot: Milk, any chocolate, Sugar
+Every Beer, Whiskey and Pub Meal	brewery:sausage	Cooking Pot: Minced Beef, Cabbage
+Every Beer, Whiskey and Pub Meal	brewery:pretzel	Stove: Wheat Dough, Yeast, Butter
+Every Beer, Whiskey and Pub Meal	brewery:pork_knuckle	Stove: any beer, Raw Porkchop
+Every Beer, Whiskey and Pub Meal	brewery:fried_chicken	Roaster: Raw Chicken Cuts, +4 more	Roaster: Raw Chicken Cuts, Raw Chicken, Tomato, Flour, Butter
+Every Beer, Whiskey and Pub Meal	brewery:half_chicken	Mincer: Cooked Chicken
+Every Beer, Whiskey and Pub Meal	brewery:mashed_potatoes	Cooking Pot: Milk, Diced Potatoes
+Every Beer, Whiskey and Pub Meal	brewery:potato_salad	Cooking Pot: Egg, Diced Potatoes, Onion
+Every Beer, Whiskey and Pub Meal	brewery:beer_wheat	Brewing Station: Hops, Dried Wheat, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:beer_hops	Brewing Station: Hops, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:beer_barley	Brewing Station: Hops, Dried Barley, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:beer_oat	Brewing Station: Hops, Dried Oat, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:beer_nettle	Brewing Station: Hops, Wild Nettle, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:beer_haley	Brewing Station: Hops, +2 more	Brewing Station: Hops, Popped Chorus Fruit, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_maggoallan	Brewing Station: Dried Wheat, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_carrasconlabel	Brewing Station: Dried Wheat, +2 more	Brewing Station: Dried Wheat, Dried Corn, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_lilitusinglemalt	Brewing Station: Dried Wheat, +2 more	Brewing Station: Dried Wheat, Dried Barley, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_jojannik	Brewing Station: Dried Barley, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_cristelwalker	Brewing Station: Dried Corn, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_ak	Brewing Station: Dried Oat, Dried Corn, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_highland_hearth	Brewing Station: Dried Wheat, +2 more	Brewing Station: Dried Wheat, Dried Oat, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_jamesons_malt	Brewing Station: Dried Barley, +2 more	Brewing Station: Dried Barley, Dried Oat, Yeast
+Every Beer, Whiskey and Pub Meal	brewery:whiskey_smokey_reverie	Brewing Station: Dried Oat, Yeast
+Every Wine	vinery:apple_cider	Barrel: Apple Juice, Sugar
+Every Wine	vinery:apple_wine	Barrel: Apple Juice
+Every Wine	vinery:mead	Barrel: Apple Juice, Honey Bottle, Sugar
+Every Wine	vinery:glowing_wine	Barrel: White Grape Juice, Glow Berries
+Every Wine	vinery:solaris_wine	Barrel: White Grape Juice, +2 more	Barrel: White Grape Juice, Honey Bottle, Sweet Berries
+Every Wine	vinery:kelp_cider	Barrel: Savanna White Grape Juice, Kelp
+Every Wine	vinery:eiswein	Barrel: Taiga White Grape Juice, Snowball
+Every Wine	vinery:aegis_wine	Barrel: Taiga White Grape Juice, +3 more	Barrel: Taiga White Grape Juice, Sugar, Kelp, Iron Ingot
+Every Wine	vinery:villagers_fright	Barrel: Jungle White Grape Juice, Arrow
+Every Wine	vinery:clark_wine	Barrel: Jungle White Grape Juice, Sugar
+Every Wine	vinery:jellie_wine	Barrel: White Grape Juice, +3 more	Barrel: White Grape Juice, Apple Wine, Chenet Wine, Bolvar Wine
+Every Wine	vinery:noir_wine	Barrel: Red Grape Juice, Sweet Berries
+Every Wine	vinery:red_wine	Barrel: Red Grape Juice, Sugar
+Every Wine	vinery:strad_wine	Barrel: Red Grape Juice, Cocoa Beans, Sugar
+Every Wine	vinery:cherry_wine	Barrel: Red Grape Juice, Cherry
+Every Wine	vinery:cristel_wine	Barrel: Red Grape Juice, Sugar, +2 more	Barrel: Red Grape Juice, Sugar, Feather, Blaze Rod
+Every Wine	vinery:lilitu_wine	Barrel: Savanna Red Grape Juice, +2 more	Barrel: Savanna Red Grape Juice, Honey Bottle, Cherry
+Every Wine	vinery:jo_special_mixture	Barrel: Savanna Red Grape Juice, +1 more	Barrel: Savanna Red Grape Juice, Fermented Spider Eye
+Every Wine	vinery:bolvar_wine	Barrel: Taiga Red Grape Juice, +2 more	Barrel: Taiga Red Grape Juice, Honey Bottle, Cherry
+Every Wine	vinery:magnetic_wine	Barrel: Jungle Red Grape Juice, Iron Ingot
+Every Wine	vinery:stal_wine	Barrel: Jungle Red Grape Juice, +2 more	Barrel: Jungle Red Grape Juice, Cocoa Beans, Sugar
+Every Wine	vinery:chenet_wine	Barrel: Jungle Red Grape Juice, +2 more	Barrel: Jungle Red Grape Juice, Spider Eye, Honey Bottle
+Every Wine	vinery:bottle_mojang_noir	Barrel: Red Grape Juice, +3 more	Barrel: Red Grape Juice, Honey Bottle, Cherry, Red Wine
+Every Wine	vinery:chorus_wine	Barrel: Taiga Red Grape Juice, Chorus Fruit
+Every Wine	vinery:creepers_crush	Barrel: Savanna White Grape Juice, Gunpowder
+Every Wine	vinery:mellohi_wine	Barrel: White Grape Juice, Sugar, +1 more	Barrel: White Grape Juice, Sugar, Glowstone Dust
+Every Tea and Coffee	herbalbrews:green_tea	Tea Kettle: Dried Green Tea, Glass Bottle
+Every Tea and Coffee	herbalbrews:black_tea	Tea Kettle: Dried Black Tea, Sugar, +1 more	Tea Kettle: Dried Black Tea, Sugar, Glass Bottle
+Every Tea and Coffee	herbalbrews:lavender_tea	Tea Kettle: Lavender Blossom, Sugar, +1 more	Tea Kettle: Lavender Blossom, Sugar, Glass Bottle
+Every Tea and Coffee	herbalbrews:yerba_mate_tea	Tea Kettle: Yerba Mate Leaf, Sugar, +1 more	Tea Kettle: Yerba Mate Leaf, Sugar, Glass Bottle
+Every Tea and Coffee	herbalbrews:oolong_tea	Tea Kettle: Dried Oolong Tea, Glass Bottle
+Every Tea and Coffee	herbalbrews:rooibos_tea	Tea Kettle: Rooibos Leaf, Glass Bottle
+Every Tea and Coffee	herbalbrews:hibiscus_tea	Tea Kettle: Hibiscus, Sugar, Glass Bottle
+Every Tea and Coffee	herbalbrews:milk_coffee	Tea Kettle: Coffee, Milk Bucket
+Every Tea and Coffee	herbalbrews:coffee	Tea Kettle: Coffee Beans, Glass Bottle
+Every Cheese	meadow:cheese_wheel	Cheese Form: Milk, Rennet
+Every Cheese	meadow:sheep_cheese_wheel	Cheese Form: Sheep Milk, Rennet
+Every Cheese	meadow:grain_cheese_wheel	Cheese Form: Grain Milk, Rennet
+Every Cheese	meadow:amethyst_cheese_wheel	Cheese Form: Amethyst Milk, Rennet
+Every Cheese	meadow:buffalo_cheese_wheel	Cheese Form: Buffalo Milk, Rennet
+Every Cheese	meadow:goat_cheese_wheel	Cheese Form: Goat Milk, Rennet
+Every Cheese	meadow:warped_cheese_wheel	Cheese Form: Warped Milk, Rennet
+Every Cheese	meadow:cheese_sandwich	Craft: Bread, any cheese
+Every Cheese	meadow:cheese_roll	Craft: Bread, any cheese
+Every Cheese	meadow:sausage_with_cheese	Cooking Pot: Raw Buffalo Meat, +2 more	Cooking Pot: Raw Buffalo Meat, Alpine Salt, any cheese
+Every Farmer's Delight Meal	farmersdelight:baked_cod_stew	Cooking Pot: Raw Cod, Potato, Egg, Tomato
+Every Farmer's Delight Meal	farmersdelight:bone_broth	Cooking Pot: Bone, Glow Berries
+Every Farmer's Delight Meal	farmersdelight:beef_stew	Cooking Pot: Raw Beef, Carrot, Potato
+Every Farmer's Delight Meal	farmersdelight:chicken_soup	Cooking Pot: Raw Chicken, Carrot, +2 more	Cooking Pot: Raw Chicken, Carrot, any leafy green, any vegetable
+Every Farmer's Delight Meal	farmersdelight:vegetable_soup	Cooking Pot: Carrot, Potato, +2 more	Cooking Pot: Carrot, Potato, Beetroot, any leafy green
+Every Farmer's Delight Meal	farmersdelight:fish_stew	Cooking Pot: any raw fish, +2 more	Cooking Pot: any raw fish, Tomato Sauce, Onion
+Every Farmer's Delight Meal	farmersdelight:fried_rice	Cooking Pot: Rice, Egg, Carrot, Onion
+Every Farmer's Delight Meal	farmersdelight:pumpkin_soup	Cooking Pot: Pumpkin Slice, +3 more	Cooking Pot: Pumpkin Slice, any leafy green, Raw Pork, Milk
+Every Farmer's Delight Meal	farmersdelight:noodle_soup	Cooking Pot: Raw Pasta, Egg, +2 more	Cooking Pot: Raw Pasta, Egg, Dried Kelp, Raw Pork
+Every Farmer's Delight Meal	farmersdelight:onion_soup	Cooking Pot: Bread, Onion
+Every Farmer's Delight Meal	farmersdelight:pasta_with_meatballs	Cooking Pot: Minced Beef, Raw Pasta, +1 more	Cooking Pot: Minced Beef, Raw Pasta, Tomato Sauce
+Every Farmer's Delight Meal	farmersdelight:pasta_with_mutton_chop	Cooking Pot: Raw Mutton, Raw Pasta, +1 more	Cooking Pot: Raw Mutton, Raw Pasta, Tomato Sauce
+Every Farmer's Delight Meal	farmersdelight:mushroom_rice	Cooking Pot: Brown Mushroom, +3 more	Cooking Pot: Brown Mushroom, Red Mushroom, Rice, Carrot
+Every Farmer's Delight Meal	farmersdelight:roasted_mutton_chops	Craft: Cooked Mutton Chops, Beetroot, +3 more	Craft: Cooked Mutton Chops, Beetroot, Bowl, Cooked Rice, Tomato
+Every Farmer's Delight Meal	farmersdelight:vegetable_noodles	Cooking Pot: Carrot, any mushroom, +3 more	Cooking Pot: Carrot, any mushroom, Raw Pasta, any leafy green, any vegetable
+Every Farmer's Delight Meal	farmersdelight:steak_and_potatoes	Craft: Baked Potato, Steak, Bowl, +2 more	Craft: Baked Potato, Steak, Bowl, Onion, Cooked Rice
+Every Farmer's Delight Meal	farmersdelight:ratatouille	Cooking Pot: Tomato, Onion, Beetroot, +1 more	Cooking Pot: Tomato, Onion, Beetroot, any vegetable
+Every Farmer's Delight Meal	farmersdelight:squid_ink_pasta	Cooking Pot: any raw fish, Raw Pasta, +2 more	Cooking Pot: any raw fish, Raw Pasta, Tomato, Ink Sac
+Every Farmer's Delight Meal	farmersdelight:grilled_salmon	Craft: Cooked Salmon, Sweet Berries, +3 more	Craft: Cooked Salmon, Sweet Berries, Bowl, Cabbage, Onion
+Every Farmer's Delight Meal	farmersdelight:bacon_and_eggs	Craft: Cooked Bacon, Bowl, Cooked Egg
+Every Farmer's Delight Meal	farmersdelight:mixed_salad	Craft: any leafy green, Tomato, +2 more	Craft: any leafy green, Tomato, Beetroot, Bowl
+Every Farmer's Delight Meal	farmersdelight:nether_salad	Craft: Crimson Fungus, Warped Fungus, Bowl
+Every Farmer's Delight Meal	farmersdelight:fruit_salad	Craft: Apple, Melon Slice, any berry, +2 more	Craft: Apple, Melon Slice, any berry, Pumpkin Slice, Bowl
+Every Farmer's Delight Meal	farmersdelight:barbecue_stick	Craft: Tomato, Onion, Cooked Meat, Stick
+Every Farmer's Delight Meal	farmersdelight:egg_sandwich	Craft: Bread, Cooked Egg
+Every Farmer's Delight Meal	farmersdelight:chicken_sandwich	Craft: Bread, Cooked Chicken, +2 more	Craft: Bread, Cooked Chicken, any leafy green, Carrot
+Every Farmer's Delight Meal	farmersdelight:hamburger	Craft: Bread, Beef Patty, +3 more	Craft: Bread, Beef Patty, any leafy green, Tomato, Onion
+Every Farmer's Delight Meal	farmersdelight:bacon_sandwich	Craft: Bread Slice, Cooked Bacon, +2 more	Craft: Bread Slice, Cooked Bacon, any leafy green, Tomato
+Every Farmer's Delight Meal	farmersdelight:mutton_wrap	Craft: Bread, Cooked Mutton, +2 more	Craft: Bread, Cooked Mutton, any leafy green, Onion
+Every Farmer's Delight Meal	farmersdelight:dumplings	Cooking Pot: Mashed Potatoes, Cabbage
+Every Farmer's Delight Meal	farmersdelight:stuffed_potato	Craft: Baked Potato, Cooked Beef, Milk
+Every Farmer's Delight Meal	farmersdelight:cabbage_rolls	Cooking Pot: Cabbage, any raw meat
+Every Farmer's Delight Meal	farmersdelight:salmon_roll	Craft: Raw Salmon Slice, Cooked Rice
+Every Farmer's Delight Meal	farmersdelight:cod_roll	Craft: Raw Cod Slice, Cooked Rice
+Every Farmer's Delight Meal	farmersdelight:kelp_roll	Craft: Dried Kelp, Cooked Rice, any vegetable
+Every Farmer's Delight Meal	farmersdelight:roast_chicken	Place it, then serve with a bowl.
+Every Farmer's Delight Meal	farmersdelight:stuffed_pumpkin	Place it, then serve with a bowl.
+Every Farmer's Delight Meal	farmersdelight:honey_glazed_ham	Place it, then serve with a bowl.
+Every Farmer's Delight Meal	farmersdelight:shepherds_pie	Place it, then serve with a bowl.
+Every Farmer's Delight Meal	farmersdelight:apple_pie	Craft: Wheat, Apple, Sugar, Pie Crust
+Every Farmer's Delight Meal	farmersdelight:sweet_berry_cheesecake	Craft: Sweet Berries, Milk, Pie Crust
+Every Farmer's Delight Meal	farmersdelight:chocolate_pie	Craft: Cocoa Beans, Milk, Sugar, Pie Crust
+Every Farmer's Delight Meal	farmersdelight:hot_cocoa	Cooking Pot: Milk, Sugar, Cocoa Beans
+Every Farmer's Delight Meal	farmersdelight:apple_cider	Cooking Pot: Apple, Sugar
+Every Farmer's Delight Meal	farmersdelight:melon_juice	Craft: Melon Slice, Sugar, Glass Bottle
+Every Fish	aquaculture:atlantic_cod	Fish in cold oceans.
+Every Fish	aquaculture:blackfish	Fish in cold oceans.
+Every Fish	aquaculture:pacific_halibut	Fish in cold oceans.
+Every Fish	aquaculture:atlantic_halibut	Fish in any ocean that isn't warm.
+Every Fish	aquaculture:atlantic_herring	Fish in any ocean that isn't warm.
+Every Fish	aquaculture:pink_salmon	Fish in cold oceans and frozen rivers.
+Every Fish	aquaculture:pollock	Fish in cold oceans.
+Every Fish	aquaculture:rainbow_trout	Fish in cold oceans and in rivers.
+Every Fish	aquaculture:bayad	Fish in dry places like deserts and savannas.
+Every Fish	aquaculture:boulti	Fish in dry places like deserts and savannas.
+Every Fish	aquaculture:capitaine	Fish in dry places like deserts and savannas.
+Every Fish	aquaculture:synodontis	Fish in dry places like deserts and savannas.
+Every Fish	aquaculture:smallmouth_bass	Fish in rivers and lakes.
+Every Fish	aquaculture:bluegill	Fish in rivers and lakes.
+Every Fish	aquaculture:brown_trout	Fish in rivers and lakes.
+Every Fish	aquaculture:carp	Fish in rivers and lakes.
+Every Fish	aquaculture:catfish	Fish in rivers and lakes.
+Every Fish	aquaculture:gar	Fish in rivers and lakes.
+Every Fish	aquaculture:minnow	Fish in rivers and lakes.
+Every Fish	aquaculture:muskellunge	Fish in rivers and lakes.
+Every Fish	aquaculture:perch	Fish in rivers and lakes.
+Every Fish	aquaculture:arapaima	Fish in the jungle.
+Every Fish	aquaculture:piranha	Fish in the jungle.
+Every Fish	aquaculture:tambaqui	Fish in the jungle.
+Every Fish	aquaculture:brown_shrooma	Fish on a mushroom island.
+Every Fish	aquaculture:red_shrooma	Fish on a mushroom island.
+Every Fish	aquaculture:jellyfish	Fish in any ocean.
+Every Fish	aquaculture:red_grouper	Fish in any ocean.
+Every Fish	aquaculture:tuna	Fish in any ocean.
+Every Fish	aquaculture:goldfish	A lucky catch among the junk. Fish anywhere.
+Every Ube's Delight Dish	ubesdelight:milk_tea_ube	Cooking Pot: Ube, any sweetener, +1 more	Cooking Pot: Ube, any sweetener, Condensed Milk Bottle
+Every Ube's Delight Dish	ubesdelight:halo_halo	Cooking Pot: Ube, Leche Flan Slice, +4 more	Cooking Pot: Ube, Leche Flan Slice, Condensed Milk Bottle, Sweet Berries, Glow Berries, Melon Slice
+Every Ube's Delight Dish	ubesdelight:sinangag	Cooking Pot: Rice, Garlic
+Every Ube's Delight Dish	ubesdelight:kinilaw	Craft: any raw fish, Onion, Garlic, +3 more	Craft: any raw fish, Onion, Garlic, Ginger, Lemongrass, Bowl
+Every Ube's Delight Dish	ubesdelight:lumpia	Cooking Pot: any raw meat, +3 more	Cooking Pot: any raw meat, any leafy green, Lemongrass, Lumpia Wrapper
+Every Ube's Delight Dish	ubesdelight:tocino	Cooking Pot: Raw Pork, any sweetener, +2 more	Cooking Pot: Raw Pork, any sweetener, Ginger, Beetroot
+Every Ube's Delight Dish	ubesdelight:chicken_inasal	Cooking Pot: Raw Chicken, Lemongrass, +1 more	Cooking Pot: Raw Chicken, Lemongrass, any sweetener
+Every Ube's Delight Dish	ubesdelight:chicken_inasal_rice	Cooking Pot: Chicken Inasal, Sinangag
+Every Ube's Delight Dish	ubesdelight:tosilog	Cooking Pot: Tocino, Sinangag, Cooked Egg
+Every Ube's Delight Dish	ubesdelight:bangsilog	Cooking Pot: any raw fish, Sinangag, +1 more	Cooking Pot: any raw fish, Sinangag, Cooked Egg
+Every Ube's Delight Dish	ubesdelight:sisig	Cooking Pot: Raw Pork, Raw Chicken, +3 more	Cooking Pot: Raw Pork, Raw Chicken, Onion, Garlic, Fish Sauce Bottle
+Every Ube's Delight Dish	ubesdelight:bulalo	Cooking Pot: Raw Beef, Bone, Onion, +3 more	Cooking Pot: Raw Beef, Bone, Onion, Cabbage, Fish Sauce Bottle, Lemongrass
+Every Ube's Delight Dish	ubesdelight:arroz_caldo	Cooking Pot: Raw Chicken, Grain, +4 more	Cooking Pot: Raw Chicken, Grain, Garlic, Ginger, Lemongrass, Fish Sauce Bottle
+Every Ube's Delight Dish	ubesdelight:mechado	Cooking Pot: Raw Beef, Onion, Garlic, +3 more	Cooking Pot: Raw Beef, Onion, Garlic, Tomato, any vegetable, Fish Sauce Bottle
+Every Ube's Delight Dish	ubesdelight:cookie_ube	Craft: Ube, Wheat
+Every Ube's Delight Dish	ubesdelight:cookie_ginger	Craft: Ginger, Wheat
+Every Ube's Delight Dish	ubesdelight:leche_flan	Cooking Pot: Egg, any sweetener, +1 more	Cooking Pot: Egg, any sweetener, Condensed Milk Bottle
+Every Ube's Delight Dish	ubesdelight:ube_cake	Craft: Milk, any sweetener, Wheat, Egg, Ube
+Every Ube's Delight Dish	ubesdelight:polvorone	Baking Mat: Raw Polvorone
+Every Ube's Delight Dish	ubesdelight:polvorone_pinipig	Baking Mat: Raw Pinipig Polvorone
+Every Ube's Delight Dish	ubesdelight:polvorone_ube	Baking Mat: Raw Ube Polvorone
+Every Ube's Delight Dish	ubesdelight:polvorone_cc	Baking Mat: Raw Cookies and Cream Polvorone
+Every Ube's Delight Dish	ubesdelight:pandesal	Smoker or furnace: Raw Pandesal
+Every Ube's Delight Dish	ubesdelight:pandesal_ube	Smoker or furnace: Raw Ube Pandesal
+Every Ube's Delight Dish	ubesdelight:ensaymada	Smoker or furnace: Raw Ensaymada
+Every Ube's Delight Dish	ubesdelight:ensaymada_ube	Smoker or furnace: Raw Ube Ensaymada
+Every Ube's Delight Dish	ubesdelight:hopia_munggo	Smoker or furnace: Raw Hopia Munggo
+Every Ube's Delight Dish	ubesdelight:hopia_ube	Smoker or furnace: Raw Hopia Ube
+Every Desi Delight Dish	zenadesidelight:naan	Tandoor: Wheat Dough, Butter, Garlic
+Every Desi Delight Dish	zenadesidelight:aloo_paratha	Cooking Pot: Wheat Dough, Potato, +2 more	Cooking Pot: Wheat Dough, Potato, Garam Masala, any chili pepper
+Every Desi Delight Dish	zenadesidelight:tandoori_chicken	Tandoor: Raw Chicken Cuts, +2 more	Tandoor: Raw Chicken Cuts, Tandoori Masala, Dahi
+Every Desi Delight Dish	zenadesidelight:butter_chicken	Place it, then serve with a bowl.
+Every Desi Delight Dish	zenadesidelight:biryani	Place it, then serve with a bowl.
+Every Desi Delight Dish	zenadesidelight:dahi	Cooking Pot: Milk Bottle, Red Chili Pepper
+Every Desi Delight Dish	zenadesidelight:mishti_doi	Cooking Pot: Milk Bottle, +2 more	Cooking Pot: Milk Bottle, Red Chili Pepper, Sugar
+Every Desi Delight Dish	zenadesidelight:cashew_butter	Craft: Roasted Cashew
+Every Desi Delight Dish	zenadesidelight:garam_masala	Craft: Dried Fennel, Dried Cloves, +5 more	Craft: Dried Fennel, Dried Cloves, Dried Cumin, Dried Star Anise, Bay Leaves, Peppercorn, Cinnamon
+Every Desi Delight Dish	zenadesidelight:tandoori_masala	Craft: Onion, Garlic, Ginger, +2 more	Craft: Onion, Garlic, Ginger, Red Chili Pepper, Garam Masala
+Every Miner's Delight Meal	minersdelight:baked_cave_carrot	Smoker or furnace: Cave Carrot
+Every Miner's Delight Meal	minersdelight:copper_carrot	Craft: Copper Ingot, Cave Carrot
+Every Miner's Delight Meal	minersdelight:pasta_with_veggieballs	Cooking Pot: Baked Cave Carrot, +2 more	Cooking Pot: Baked Cave Carrot, Raw Pasta, Tomato Sauce
+Every Miner's Delight Meal	minersdelight:cave_soup	Cooking Pot: Cave Carrot, +2 more	Cooking Pot: Cave Carrot, Red Mushroom, Brown Mushroom
+Every Miner's Delight Meal	minersdelight:vegan_hamburger	Craft: Bread, Vegan Patty, Cabbage, +2 more	Craft: Bread, Vegan Patty, Cabbage, Tomato, Onion
+Every Miner's Delight Meal	minersdelight:vegan_wrap	Craft: Bread, Onion, Baked Cave Carrot
+Every Miner's Delight Meal	minersdelight:vegan_steak_and_potatoes	Craft: Baked Potato, +4 more	Craft: Baked Potato, Baked Cave Carrot, Onion, Cooked Rice, Bowl
+Every Miner's Delight Meal	minersdelight:plate_of_fake_meatloaf	Place it, then serve with a bowl.
+Every Miner's Delight Meal	minersdelight:smoked_bat_wing	Smoker or furnace: Bat Wing
+Every Miner's Delight Meal	minersdelight:bat_rolls	Cooking Pot: Bat Wing, any raw meat
+Every Miner's Delight Meal	minersdelight:cave_hamburger	Craft: Bread, Crunchy Bar, +2 more	Craft: Bread, Crunchy Bar, Smoked Bat Wing, Baked Tentacles
+Every Miner's Delight Meal	minersdelight:bat_soup	Cook bat wings in a Cooking Pot. Better than it sounds.
+Every Miner's Delight Meal	minersdelight:improvised_barbecue_stick	Craft: Baked Cave Carrot, +3 more	Craft: Baked Cave Carrot, Brown Mushroom, Smoked Bat Wing, Stick
+Every Miner's Delight Meal	minersdelight:bat_cookie	Craft: Smoked Bat Wing, Wheat
+Every Miner's Delight Meal	minersdelight:baked_spider_leg	Smoker or furnace: Spider Leg
+Every Miner's Delight Meal	minersdelight:plate_of_glazed_arachnid_limbs	Place it, then serve with a bowl.
+Every Miner's Delight Meal	minersdelight:weird_caviar	Craft: Bowl, Silverfish Eggs
+Every Miner's Delight Meal	minersdelight:cooked_arthropod	Furnace: Arthropod
+Every Miner's Delight Meal	minersdelight:insect_sandwich	Craft: Bread, any cooked insect meat
+Every Miner's Delight Meal	minersdelight:insect_wrap	Craft: Bread, Onion, Arthropod
+Every Miner's Delight Meal	minersdelight:insect_stew	Cooking Pot: Arthropod
+Every Miner's Delight Meal	minersdelight:seasoned_arthropods	Craft: Bowl, Cooked Arthropod, Weird Caviar
+Every Miner's Delight Meal	minersdelight:crunchy_bar	Craft: Cooked Arthropod, Silverfish Eggs
+Every Miner's Delight Meal	minersdelight:nutritional_bar	Craft: Crunchy Bar, Wheat, Honey Bottle
+Every Miner's Delight Meal	minersdelight:golden_nutritional_bar	Craft: Gold Nugget, Nutritional Bar
+Every Miner's Delight Meal	minersdelight:glow_ink_pasta	Cooking Pot: any raw fish, Raw Pasta, +2 more	Cooking Pot: any raw fish, Raw Pasta, Glow Berries, Glow Ink Sac
+Every Miner's Delight Meal	minersdelight:baked_squid	Cook squid in a smoker or furnace.
+Every Miner's Delight Meal	minersdelight:baked_tentacles	Smoker or furnace: Tentacles
+Every Miner's Delight Meal	minersdelight:squid_sandwich	Craft: Baked Squid, Bread
+Every Miner's Delight Meal	minersdelight:takoyaki	Cooking Pot: Tentacles, Dough, Onion
+Every Miner's Delight Meal	minersdelight:tentacles_on_a_stick	Craft: Stick, Baked Tentacles
+Every Miner's Delight Meal	minersdelight:bowl_of_stuffed_squid	Place it, then serve with a bowl.
+Every Nether's Delight Meal	mynethersdelight:boiled_egg	Cooking Pot: Strider Egg
+Every Nether's Delight Meal	mynethersdelight:deviled_egg	Cooking Pot: Boiled Egg, +2 more	Cooking Pot: Boiled Egg, any hot spice, Hoglin Sausage
+Every Nether's Delight Meal	mynethersdelight:scotch_eggs	Cooking Pot: Boiled Egg, Minced Beef, Bread
+Every Nether's Delight Meal	mynethersdelight:egg_soup	Cooking Pot: Boiled Egg, Cooked Egg, Onion
+Every Nether's Delight Meal	mynethersdelight:bleeding_tartar	Craft: Minced Strider, Egg, Bowl
+Every Nether's Delight Meal	mynethersdelight:strider_with_grilled_fungus	Cooking Pot: Strider Slice, +2 more	Cooking Pot: Strider Slice, Crimson Fungus, Warped Fungus
+Every Nether's Delight Meal	mynethersdelight:strider_stew	Cooking Pot: Raw Strider, +2 more	Cooking Pot: Raw Strider, Warped Fungus, Warped Roots
+Every Nether's Delight Meal	mynethersdelight:crimson_stroganoff	Cooking Pot: Minced Strider, +3 more	Cooking Pot: Minced Strider, Crimson Fungus, Milk, Raw Pasta
+Every Nether's Delight Meal	mynethersdelight:plate_of_striderloaf	Place it, then serve with a bowl.
+Every Nether's Delight Meal	mynethersdelight:roasted_sausage	Smoker or furnace: Hoglin Sausage
+Every Nether's Delight Meal	mynethersdelight:hotdog	Craft: Roasted Sausage, Bread
+Every Nether's Delight Meal	mynethersdelight:hotdog_with_mixed_salad	Craft: Mixed Salad, Hotdog
+Every Nether's Delight Meal	mynethersdelight:hotdog_with_nether_salad	Craft: Nether Salad, Hotdog
+Every Nether's Delight Meal	mynethersdelight:sausage_and_potatoes	Cooking Pot: Potato, Hoglin Sausage
+Every Nether's Delight Meal	mynethersdelight:breakfast_sampler	Craft: Roasted Sausage, Honey Bottle, +3 more	Craft: Roasted Sausage, Honey Bottle, Cooked Egg, Bread, Bowl
+Every Nether's Delight Meal	mynethersdelight:cooked_loin	Smoker or furnace: Hoglin Loin
+Every Nether's Delight Meal	mynethersdelight:nether_burger	Craft: Bread, Cooked Loin, +3 more	Craft: Bread, Cooked Loin, Twisting Vines, Crimson Fungus, Warped Fungus
+Every Nether's Delight Meal	mynethersdelight:blue_tenderloin_steak	Craft: Cooked Loin, Warped Fungus, Bowl
+Every Nether's Delight Meal	mynethersdelight:red_loin_on_a_stick	Craft: Cooked Loin, Crimson Fungus, Stick
+Every Nether's Delight Meal	mynethersdelight:fried_hoglin_chop	Cooking Pot: Hoglin Loin, Wheat, +3 more	Cooking Pot: Hoglin Loin, Wheat, Milk, Egg, Bullet Pepper
+Every Nether's Delight Meal	mynethersdelight:giant_takoyaki	Cooking Pot: Ghasta, Dough, Onion
+Every Nether's Delight Meal	mynethersdelight:fries_ghasta	Cooking Pot: Ghasta
+Every Nether's Delight Meal	mynethersdelight:spicy_noodle_soup	Cooking Pot: Ghasta, Cooked Egg, +2 more	Cooking Pot: Ghasta, Cooked Egg, any hot spice, Raw Hoglin
+Every Nether's Delight Meal	mynethersdelight:spicy_cotton	Craft: Ghasta, any hot spice, Blaze Rod
+Every Nether's Delight Meal	mynethersdelight:ghasmati	Cut Ghasta on a Cutting Board. It grows all year round.
+Every Nether's Delight Meal	mynethersdelight:ghast_salad	Craft: Raw Ghast, any vegetable, Carrot, Bowl
+Every Nether's Delight Meal	mynethersdelight:dried_ghast_with_milk	Craft: Ghasmati, Milk, Bowl
+Every Nether's Delight Meal	mynethersdelight:sizzling_pudding	Craft: Ghasmati, Milk, Egg, +2 more	Craft: Ghasmati, Milk, Egg, Blaze Powder, Bowl
+Every Nether's Delight Meal	mynethersdelight:tear_popsicle	Craft: Ice, Ghast Tear, Stick
+Every Nether's Delight Meal	mynethersdelight:plate_of_ghasta_with_cream	Place it, then serve with a bowl.
+Every Nether's Delight Meal	mynethersdelight:stuffed_pepper	Craft: Bullet Pepper, Cooked Pork, Milk
+Every Nether's Delight Meal	mynethersdelight:spicy_skewer	Craft: Bullet Pepper, Raw Strider, Blaze Rod
+Every Nether's Delight Meal	mynethersdelight:chilidog	Cooking Pot: any hot spice, +2 more	Cooking Pot: any hot spice, Minced Strider, Nether Wart
+Every Nether's Delight Meal	mynethersdelight:spicy_hoglin_stew	Cooking Pot: Hoglin Loin, Potato, +2 more	Cooking Pot: Hoglin Loin, Potato, Carrot, Bullet Pepper
+Every Nether's Delight Meal	mynethersdelight:hot_wings	Craft: Hot Wings Bucket, Bowl
+Every Nether's Delight Meal	mynethersdelight:spicy_curry	Cooking Pot: any raw meat, Milk, +4 more	Cooking Pot: any raw meat, Milk, any hot spice, Rice, any vegetable, Pumpkin
+Every Nether's Delight Meal	mynethersdelight:rock_soup	Craft: Magma Cream, Strider Egg, Bowl
+Every Nether's Delight Meal	mynethersdelight:burnt_roll	Craft: Magma Cream, any raw meat
+Every Nether's Delight Meal	mynethersdelight:magma_cake_slice	Cutting Board: Magma Cake
+Every Nether's Delight Meal	mynethersdelight:hot_cream_cone	Craft: Hot Cream, Powder Cannon
+Every Nether's Delight Meal	mynethersdelight:plate_of_stuffed_hoglin	Place it, then serve with a bowl.
+Every End's Delight Meal	ends_delight:fried_dragon_egg	Smoker or furnace: Liquid Dragon Egg
+Every End's Delight Meal	ends_delight:roasted_shulker_meat	Smoker or furnace: Shulker Meat
+Every End's Delight Meal	ends_delight:smoked_dragon_leg	Smoker or furnace: Dragon Leg
+Every End's Delight Meal	ends_delight:roasted_dragon_meat	Smoker or furnace: Raw Dragon Meat
+Every End's Delight Meal	ends_delight:dried_endermite_meat	Smoker or furnace: Raw Endermite Meat
+Every End's Delight Meal	ends_delight:shulker_omelette	Smoker or furnace: Shulker Omelette Mixture
+Every End's Delight Meal	ends_delight:ender_sausage	Smoker or furnace: Raw Ender Sausage
+Every End's Delight Meal	ends_delight:ender_bamboo_rice	Cooking Pot: Bamboo, Rice, +4 more	Cooking Pot: Bamboo, Rice, Raw Dragon Meat, Chorus Succulent, Carrot, Onion
+Every End's Delight Meal	ends_delight:stuffed_rice_cake	Craft: Rice, Sugar, Chorus Fruit
+Every End's Delight Meal	ends_delight:chorus_flower_pie	Craft: Dough, Dried Chorus Flower, +2 more	Craft: Dough, Dried Chorus Flower, Poppy, Sugar
+Every End's Delight Meal	ends_delight:chorus_cookie	Craft: Wheat, Chorus Fruit Grain
+Every End's Delight Meal	ends_delight:chorus_fruit_popsicle	Craft: Chorus Fruit Grain, Ice, Stick
+Every End's Delight Meal	ends_delight:chorus_fruit_wine	Cooking Pot: Sugar, Chorus Fruit
+Every End's Delight Meal	ends_delight:chorus_fruit_milk_tea	Cooking Pot: Milk, Chorus Fruit
+Every End's Delight Meal	ends_delight:bubble_tea	Cooking Pot: Milk, Chorus Fruit, +1 more	Cooking Pot: Milk, Chorus Fruit, Ender Pearl Grain
+Every End's Delight Meal	ends_delight:dragon_breath_soda	Craft: Dragon's Breath, Sugar
+Every End's Delight Meal	ends_delight:chorus_flower_tea	Cooking Pot: Ghast Tear, Dried Chorus Flower
+Every End's Delight Meal	ends_delight:chorus_fruit_pie	Craft: Wheat, Sugar, Pie Crust, +3 more	Craft: Wheat, Sugar, Pie Crust, Poppy, Chorus Fruit, Dried Chorus Flower
+Every End's Delight Meal	ends_delight:ender_congee	Cooking Pot: Rice, +2 more	Cooking Pot: Rice, Dried Endermite Meat, Ender Pearl Grain
+Every End's Delight Meal	ends_delight:dragon_breath_and_chorus_soup	Cooking Pot: Suspicious Stew, +3 more	Cooking Pot: Suspicious Stew, Dragon's Breath, Dried Chorus Flower, Chorus Fruit
+Every End's Delight Meal	ends_delight:shulker_soup	Cooking Pot: Shulker Meat, +2 more	Cooking Pot: Shulker Meat, Dried Chorus Flower, Chorus Succulent
+Every End's Delight Meal	ends_delight:ender_noodle	Cooking Pot: Shulker Meat, +4 more	Cooking Pot: Shulker Meat, Dried Endermite Meat, Chorus Sauce, Warped Fungus, Dough
+Every End's Delight Meal	ends_delight:enderman_gristle_stew	Cooking Pot: Enderman Gristle, +2 more	Cooking Pot: Enderman Gristle, Dried Chorus Flower, Chorus Succulent
+Every End's Delight Meal	ends_delight:stir_fried_shulker_meat	Cooking Pot: Onion, Tomato, +2 more	Cooking Pot: Onion, Tomato, Chorus Fruit, Shulker Meat
+Every End's Delight Meal	ends_delight:roasted_dragon_steak	Craft: Chorus Sauce, +6 more	Craft: Chorus Sauce, Roasted Dragon Meat, Tomato, Warped Fungus, Crimson Fungus, Chorus Fruit, Bowl
+Every End's Delight Meal	ends_delight:end_mixed_salad	Craft: Chorus Fruit, +4 more	Craft: Chorus Fruit, Chorus Succulent, Cabbage, Tomato, Bowl
+Every End's Delight Meal	ends_delight:assorted_salad	Craft: Chorus Fruit, +6 more	Craft: Chorus Fruit, Chorus Succulent, Crimson Fungus, Warped Fungus, Cabbage, Tomato, Shulker Shell
+Every End's Delight Meal	ends_delight:end_barbecue_stick	Craft: Roasted Shulker Meat, +4 more	Craft: Roasted Shulker Meat, Roasted Dragon Meat, Chorus Fruit, Dried Endermite Meat, Stick
+Every End's Delight Meal	ends_delight:dragon_leg_with_sauce	Place it, then serve with a bowl.
+Every End's Delight Meal	ends_delight:steamed_dragon_egg	Place it, then serve with a bowl.
+Every End's Delight Meal	ends_delight:dragon_meat_stew	Place it, then serve with a bowl.
+Every End's Delight Meal	ends_delight:grilled_shulker	Place it, then serve with a bowl.
+Every Ocean's Delight Meal	oceansdelight:baked_tentacle_on_a_stick	Smoker or furnace: Tentacle on a Stick
+Every Ocean's Delight Meal	oceansdelight:cooked_stuffed_squid	Smoker or furnace: Stuffed Squid
+Every Ocean's Delight Meal	oceansdelight:bowl_of_guardian_soup	Place it, then serve with a bowl.
+Every Ocean's Delight Meal	oceansdelight:cooked_guardian_tail	Smoker or furnace: Guardian Tail
+Every Ocean's Delight Meal	oceansdelight:cooked_elder_guardian_slice	Smoker or furnace: Slice of Elder Guardian
+Every Ocean's Delight Meal	oceansdelight:elder_guardian_roll	Craft: Slice of Elder Guardian, Cooked Rice
+Every Ocean's Delight Meal	oceansdelight:cabbage_wrapped_elder_guardian	Craft: Cabbage, Onion, Tomato, +1 more	Craft: Cabbage, Onion, Tomato, Cooked Slice of Elder Guardian
+Every Ocean's Delight Meal	oceansdelight:fugu_roll	Craft: Fugu Slice, Cooked Rice
+Every Ocean's Delight Meal	oceansdelight:braised_sea_pickle	Cooking Pot: Sea Pickle, Brown Mushroom
+Every Ocean's Delight Meal	oceansdelight:cooked_stuffed_cod	Smoker or furnace: Stuffed Cod
+Every Ocean's Delight Meal	oceansdelight:honey_fried_kelp	Cooking Pot: Honey Bottle, Dried Kelp
+Every Ocean's Delight Meal	oceansdelight:seagrass_salad	Craft: Seagrass, Bowl
+Every More Delight Meal	moredelight:chocolate_popsicle	Craft: Cocoa Beans, Ice, Stick
+Every More Delight Meal	moredelight:omelette	Cook a cooked egg once more.
+Every More Delight Meal	moredelight:cooked_rice_with_chicken_cuts	Cooking Pot: Milk, Rice, Raw Chicken
+Every More Delight Meal	moredelight:cooked_rice_with_beef	Cooking Pot: Milk, Rice, Raw Beef
+Every More Delight Meal	moredelight:cooked_rice_with_porkchop	Cooking Pot: Milk, Rice, Raw Porkchop
+Every More Delight Meal	moredelight:creamy_pasta_with_ham	Cooking Pot: Milk, Raw Pasta, Ham, Onion
+Every More Delight Meal	moredelight:creamy_pasta_with_chicken_cuts	Cooking Pot: Milk, Raw Pasta, +2 more	Cooking Pot: Milk, Raw Pasta, Raw Chicken, Onion
+Every More Delight Meal	moredelight:diced_potatoes_with_chicken_cuts	Cooking Pot: Raw Chicken, +2 more	Cooking Pot: Raw Chicken, Diced Potatoes, Onion
+Every More Delight Meal	moredelight:diced_potatoes_with_beef	Cooking Pot: Raw Beef, Diced Potatoes, Onion
+Every More Delight Meal	moredelight:diced_potatoes_with_porkchop	Cooking Pot: Raw Porkchop, +2 more	Cooking Pot: Raw Porkchop, Diced Potatoes, Onion
+Every More Delight Meal	moredelight:diced_potatoes_with_egg_and_tomato	Cooking Pot: Diced Potatoes, +3 more	Cooking Pot: Diced Potatoes, Cooked Egg, Tomato, Onion
+Every More Delight Meal	moredelight:chicken_salad	Craft: Bowl, Cabbage, Tomato, +2 more	Craft: Bowl, Cabbage, Tomato, Cooked Chicken, Onion
+Every More Delight Meal	moredelight:carrot_soup	Cooking Pot: Milk, Carrot
+Every More Delight Meal	moredelight:simple_hamburger	Craft: Bread, Beef Patty
+Every More Delight Meal	moredelight:hamburger_with_egg	Craft: Bread, Beef Patty, Cooked Egg
+Every More Delight Meal	moredelight:loaded_hamburger	Craft: Bread, Beef Patty, +5 more	Craft: Bread, Beef Patty, any leafy green, Tomato, Cooked Bacon, Cooked Egg, Onion
+Every More Delight Meal	moredelight:chicken_sandwich_with_egg_and_tomato	Craft: Bread, Cooked Chicken, +2 more	Craft: Bread, Cooked Chicken, Cooked Egg, Tomato
+Every More Delight Meal	moredelight:steak_sandwich	Craft: Bread, Cooked Beef, any leafy green
+Every More Delight Meal	moredelight:porkchop_sandwich	Craft: Bread, Cooked Porkchop, +1 more	Craft: Bread, Cooked Porkchop, any leafy green
+Every More Delight Meal	moredelight:egg_with_bacon_sandwich	Craft: Bread Slice, Cooked Egg, Cooked Bacon
+Every More Delight Meal	moredelight:tomato_sandwich	Craft: Bread Slice, Tomato
+Every More Delight Meal	moredelight:toast_with_egg	Craft: Cooked Egg, Toast
+Every More Delight Meal	moredelight:toast_with_honey	Craft: Honey Bottle, Toast
+Every More Delight Meal	moredelight:toast_with_sweet_berries	Craft: Sweet Berries, Toast
+Every More Delight Meal	moredelight:toast_with_glow_berries	Craft: Glow Berries, Toast
+Every More Delight Meal	moredelight:toast_with_chocolate	Craft: Cocoa Beans, Toast
+Create Deco: Every Metal Piece	createdeco:andesite_catwalk	Craft: Andesite Alloy Sheet, Andesite Bars
+Create Deco: Every Metal Piece	createdeco:brass_catwalk	Craft: Brass Sheet, Brass Bars
+Create Deco: Every Metal Piece	createdeco:iron_catwalk	Craft: Iron Sheet, Iron Bars
+Create Deco: Every Metal Piece	createdeco:copper_catwalk	Craft: Copper Sheet, Copper Bars
+Create Deco: Every Metal Piece	createdeco:industrial_iron_catwalk	Craft: Industrial Iron Sheet, +1 more	Craft: Industrial Iron Sheet, Industrial Iron Bars
+Create Deco: Every Metal Piece	createdeco:zinc_catwalk	Craft: Zinc Sheet, Zinc Bars
+Create Deco: Every Metal Piece	createdeco:andesite_catwalk_railing	Craft: Andesite Bars, Andesite Alloy Sheet
+Create Deco: Every Metal Piece	createdeco:brass_catwalk_railing	Craft: Brass Bars, Brass Sheet
+Create Deco: Every Metal Piece	createdeco:iron_catwalk_railing	Craft: Iron Bars, Iron Sheet
+Create Deco: Every Metal Piece	createdeco:copper_catwalk_railing	Craft: Copper Bars, Copper Sheet
+Create Deco: Every Metal Piece	createdeco:industrial_iron_catwalk_railing	Craft: Industrial Iron Bars, +1 more	Craft: Industrial Iron Bars, Industrial Iron Sheet
+Create Deco: Every Metal Piece	createdeco:zinc_catwalk_railing	Craft: Zinc Bars, Zinc Sheet
+Create Deco: Every Metal Piece	createdeco:andesite_hull	Craft: Andesite Alloy Sheet, +1 more	Craft: Andesite Alloy Sheet, Block of Andesite Alloy
+Create Deco: Every Metal Piece	createdeco:brass_hull	Craft: Brass Sheet, Block of Brass
+Create Deco: Every Metal Piece	createdeco:iron_hull	Craft: Iron Sheet, Block of Iron
+Create Deco: Every Metal Piece	createdeco:copper_hull	Craft: Copper Sheet, Block of Copper
+Create Deco: Every Metal Piece	createdeco:industrial_iron_hull	Craft: Industrial Iron Sheet, +1 more	Craft: Industrial Iron Sheet, Block of Industrial Iron
+Create Deco: Every Metal Piece	createdeco:zinc_hull	Craft: Zinc Sheet, Block of Zinc
+Create Deco: Every Metal Piece	createdeco:andesite_support	Craft: Andesite Alloy
+Create Deco: Every Metal Piece	createdeco:brass_support	Craft: Brass Ingot
+Create Deco: Every Metal Piece	createdeco:iron_support	Craft: Iron Ingot
+Create Deco: Every Metal Piece	createdeco:copper_support	Craft: Copper Ingot
+Create Deco: Every Metal Piece	createdeco:industrial_iron_support	Craft: Industrial Iron Ingot
+Create Deco: Every Metal Piece	createdeco:zinc_support	Craft: Zinc Ingot
+Create Deco: Every Metal Piece	createdeco:andesite_sheet_metal	Craft: Andesite Alloy Sheet
+Create Deco: Every Metal Piece	createdeco:brass_sheet_metal	Craft: Brass Sheet
+Create Deco: Every Metal Piece	createdeco:iron_sheet_metal	Craft: Iron Sheet
+Create Deco: Every Metal Piece	createdeco:copper_sheet_metal	Craft: Copper Sheet
+Create Deco: Every Metal Piece	createdeco:industrial_iron_sheet_metal	Craft: Industrial Iron Sheet
+Create Deco: Every Metal Piece	createdeco:zinc_sheet_metal	Craft: Zinc Sheet
+Create Deco: Every Brick	createdeco:pearl_bricks	Craft: Brick, Limestone
+Create Deco: Every Brick	createdeco:dean_bricks	Craft: Brick, Ochrum
+Create Deco: Every Brick	createdeco:dusk_bricks	Craft: Brick, Scorchia
+Create Deco: Every Brick	createdeco:umber_bricks	Craft: Brick, Scoria
+Create Deco: Every Brick	createdeco:scarlet_bricks	Craft: Brick, Crimsite
+Create Deco: Every Brick	createdeco:verdant_bricks	Craft: Brick, Veridium
+Create Deco: Every Brick	createdeco:short_pearl_bricks	Stonecutter: pearl bricks
+Create Deco: Every Brick	createdeco:short_dean_bricks	Stonecutter: dean bricks
+Create Deco: Every Brick	createdeco:short_dusk_bricks	Stonecutter: dusk bricks
+Create Deco: Every Brick	createdeco:short_umber_bricks	Stonecutter: umber bricks
+Create Deco: Every Brick	createdeco:short_scarlet_bricks	Stonecutter: scarlet bricks
+Create Deco: Every Brick	createdeco:short_verdant_bricks	Stonecutter: verdant bricks
+Create Deco: Every Brick	createdeco:tiled_pearl_bricks	Stonecutter: pearl bricks
+Create Deco: Every Brick	createdeco:tiled_dean_bricks	Stonecutter: dean bricks
+Create Deco: Every Brick	createdeco:tiled_dusk_bricks	Stonecutter: dusk bricks
+Create Deco: Every Brick	createdeco:tiled_umber_bricks	Stonecutter: umber bricks
+Create Deco: Every Brick	createdeco:tiled_scarlet_bricks	Stonecutter: scarlet bricks
+Create Deco: Every Brick	createdeco:tiled_verdant_bricks	Stonecutter: verdant bricks
+Create Deco: Every Brick	createdeco:long_pearl_bricks	Stonecutter: pearl bricks
+Create Deco: Every Brick	createdeco:long_dean_bricks	Stonecutter: dean bricks
+Create Deco: Every Brick	createdeco:long_dusk_bricks	Stonecutter: dusk bricks
+Create Deco: Every Brick	createdeco:long_umber_bricks	Stonecutter: umber bricks
+Create Deco: Every Brick	createdeco:long_scarlet_bricks	Stonecutter: scarlet bricks
+Create Deco: Every Brick	createdeco:long_verdant_bricks	Stonecutter: verdant bricks
+Create Deco: Every Brick	createdeco:short_red_bricks	Stonecutter: red bricks
+Create Deco: Every Brick	createdeco:short_blue_bricks	Stonecutter: blue bricks
+Create Deco: Every Brick	createdeco:tiled_red_bricks	Stonecutter: red bricks
+Create Deco: Every Brick	createdeco:tiled_blue_bricks	Stonecutter: blue bricks
+Create Deco: Every Brick	createdeco:long_red_bricks	Stonecutter: red bricks
+Create Deco: Every Brick	createdeco:long_blue_bricks	Stonecutter: blue bricks
+Every Kitchen	candlelight:cobblestone_stove	Craft: Cobblestone, Iron Ingot, Campfire
+Every Kitchen	candlelight:sandstone_stove	Craft: Sandstone, Iron Ingot, Campfire
+Every Kitchen	candlelight:stone_bricks_stove	Craft: Stone Bricks, Iron Ingot, Campfire
+Every Kitchen	candlelight:deepslate_stove	Craft: Deepslate, Iron Ingot, Campfire
+Every Kitchen	candlelight:granite_stove	Craft: Granite, Iron Ingot, Campfire
+Every Kitchen	candlelight:mud_stove	Craft: Mud Bricks, Iron Ingot, Campfire
+Every Kitchen	candlelight:quartz_stove	Craft: Quartz Bricks, Iron Ingot, Campfire
+Every Kitchen	candlelight:red_nether_bricks_stove	Craft: Red Nether Bricks, Iron Ingot, +1 more	Craft: Red Nether Bricks, Iron Ingot, Campfire
+Every Kitchen	candlelight:basalt_stove	Craft: Basalt, Iron Ingot, Campfire
+Every Kitchen	candlelight:cobblestone_kitchen_sink	Craft: Cobblestone, Iron Ingot, Cauldron
+Every Kitchen	candlelight:sandstone_kitchen_sink	Craft: Sandstone, Iron Ingot, Cauldron
+Every Kitchen	candlelight:stone_bricks_kitchen_sink	Craft: Stone Bricks, Iron Ingot, Cauldron
+Every Kitchen	candlelight:deepslate_kitchen_sink	Craft: Deepslate, Iron Ingot, Cauldron
+Every Kitchen	candlelight:granite_kitchen_sink	Craft: Granite, Iron Ingot, Cauldron
+Every Kitchen	candlelight:mud_kitchen_sink	Craft: Mud Bricks, Iron Ingot, Cauldron
+Every Kitchen	candlelight:quartz_kitchen_sink	Craft: Quartz Bricks, Iron Ingot, Cauldron
+Every Kitchen	candlelight:red_nether_bricks_kitchen_sink	Craft: Red Nether Bricks, Iron Ingot, +1 more	Craft: Red Nether Bricks, Iron Ingot, Cauldron
+Every Kitchen	candlelight:basalt_kitchen_sink	Craft: Basalt, Iron Ingot, Cauldron
+Every Kitchen	candlelight:cobblestone_counter	Craft: Cobblestone, Iron Ingot
+Every Kitchen	candlelight:sandstone_counter	Craft: Sandstone, Iron Ingot
+Every Kitchen	candlelight:stone_bricks_counter	Craft: Stone Bricks, Iron Ingot
+Every Kitchen	candlelight:deepslate_counter	Craft: Deepslate, Iron Ingot
+Every Kitchen	candlelight:granite_counter	Craft: Granite, Iron Ingot
+Every Kitchen	candlelight:mud_counter	Craft: Mud Bricks, Iron Ingot
+Every Kitchen	candlelight:quartz_counter	Craft: Quartz Bricks, Iron Ingot
+Every Kitchen	candlelight:red_nether_bricks_counter	Craft: Red Nether Bricks, Iron Ingot
+Every Kitchen	candlelight:basalt_counter	Craft: Basalt, Iron Ingot
+Every Kitchen	candlelight:end_kitchen_sink	Craft: End Stone Bricks, Iron Ingot, Cauldron
+Every Kitchen	candlelight:end_counter	Craft: End Stone Bricks, Iron Ingot
+Every Table and Chair	candlelight:oak_table	Craft: Oak Planks
+Every Table and Chair	candlelight:spruce_table	Craft: Spruce Planks
+Every Table and Chair	candlelight:birch_table	Craft: Birch Planks
+Every Table and Chair	candlelight:jungle_table	Craft: Jungle Planks
+Every Table and Chair	candlelight:acacia_table	Craft: Acacia Planks
+Every Table and Chair	candlelight:dark_oak_table	Craft: Dark Oak Planks
+Every Table and Chair	candlelight:mangrove_table	Craft: Mangrove Planks
+Every Table and Chair	candlelight:cherry_table	Craft: Cherry Planks
+Every Table and Chair	candlelight:bamboo_table	Craft: Bamboo Planks
+Every Table and Chair	candlelight:crimson_table	Craft: Crimson Planks
+Every Table and Chair	candlelight:warped_table	Craft: Warped Planks
+Every Table and Chair	candlelight:oak_chair	Craft: Oak Planks
+Every Table and Chair	candlelight:spruce_chair	Craft: Spruce Planks
+Every Table and Chair	candlelight:birch_chair	Craft: Birch Planks
+Every Table and Chair	candlelight:jungle_chair	Craft: Jungle Planks
+Every Table and Chair	candlelight:acacia_chair	Craft: Acacia Planks
+Every Table and Chair	candlelight:dark_oak_chair	Craft: Dark Oak Planks
+Every Table and Chair	candlelight:mangrove_chair	Craft: Mangrove Planks
+Every Table and Chair	candlelight:cherry_chair	Craft: Cherry Planks
+Every Table and Chair	candlelight:bamboo_chair	Craft: Bamboo Planks
+Every Table and Chair	candlelight:crimson_chair	Craft: Crimson Planks
+Every Table and Chair	candlelight:warped_chair	Craft: Warped Planks
+Every Table and Chair	candlelight:oak_shelf	Craft: Iron Nugget, Oak Slab
+Every Table and Chair	candlelight:spruce_shelf	Craft: Iron Nugget, Spruce Slab
+Every Table and Chair	candlelight:birch_shelf	Craft: Iron Nugget, Birch Slab
+Every Table and Chair	candlelight:jungle_shelf	Craft: Iron Nugget, Jungle Slab
+Every Table and Chair	candlelight:acacia_shelf	Craft: Iron Nugget, Acacia Slab
+Every Table and Chair	candlelight:dark_oak_shelf	Craft: Iron Nugget, Dark Oak Slab
+Every Table and Chair	candlelight:mangrove_shelf	Craft: Iron Nugget, Mangrove Slab
+Every Table and Chair	candlelight:cherry_shelf	Craft: Iron Nugget, Cherry Slab
+Every Table and Chair	candlelight:bamboo_shelf	Craft: Iron Nugget, Bamboo Slab
+Every Table and Chair	candlelight:crimson_shelf	Craft: Iron Nugget, Crimson Slab
+Every Table and Chair	candlelight:warped_shelf	Craft: Iron Nugget, Warped Slab
+Every Table and Chair	candlelight:oak_big_table	Craft: Iron Ingot, Oak Planks
+Every Table and Chair	candlelight:spruce_big_table	Craft: Iron Ingot, Spruce Planks
+Every Table and Chair	candlelight:birch_big_table	Craft: Iron Ingot, Birch Planks
+Every Table and Chair	candlelight:jungle_big_table	Craft: Iron Ingot, Jungle Planks
+Every Table and Chair	candlelight:acacia_big_table	Craft: Iron Ingot, Acacia Planks
+Every Table and Chair	candlelight:dark_oak_big_table	Craft: Iron Ingot, Dark Oak Planks
+Every Table and Chair	candlelight:mangrove_big_table	Craft: Iron Ingot, Mangrove Planks
+Every Table and Chair	candlelight:cherry_big_table	Craft: Iron Ingot, Cherry Planks
+Every Table and Chair	candlelight:bamboo_big_table	Craft: Iron Ingot, Bamboo Planks
+Every Table and Chair	candlelight:crimson_big_table	Craft: Iron Ingot, Crimson Planks
+Every Table and Chair	candlelight:warped_big_table	Craft: Iron Ingot, Warped Planks
+Every Cozy Meadow Thing	meadow:pine_cabinet	Craft: Pine Planks, Pine Slab
+Every Cozy Meadow Thing	meadow:pine_wall_cabinet	Craft: Pine Cabinet
+Every Cozy Meadow Thing	meadow:pine_cheese_rack	Craft: Pine Planks, Pine Slab
+Every Cozy Meadow Thing	meadow:pine_chair	Craft: Stick, Pine Slab
+Every Cozy Meadow Thing	meadow:pine_table	Craft: Stick, Pine Slab
+Every Cozy Meadow Thing	meadow:pine_bench	Craft: Pine Slab, Stick
+Every Cozy Meadow Thing	meadow:pine_sofa_rustic	Craft: Rustic Wool, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_sofa_linen	Craft: Linen, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_sofa_jacquard	Craft: Jacquard Wool, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_sofa_plaid	Craft: Plaid Wool, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_sofa_chambray	Craft: Chambray Wool, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_sofa_tweed	Craft: Tweed Wool, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_sofa_warped	Craft: Warped Wool, Pine Planks
+Every Cozy Meadow Thing	meadow:pine_dresser	Craft: Pine Table, Pine Cabinet
+Every Cozy Meadow Thing	meadow:pine_wardrobe	Craft: Pine Cabinet
+Every Cozy Meadow Thing	meadow:pine_shutter	Craft: Pine Slab
+Every Cozy Meadow Thing	meadow:stone_table	Craft: Limestone Slab, Polished Limestone
+Every Cozy Meadow Thing	meadow:stone_bench	Craft: Polished Limestone
+Every Cozy Meadow Thing	meadow:stove_tiles	Craft: Limestone Bricks, Iron Ingot
+Every Cozy Meadow Thing	meadow:rustic_bed	Craft: Rustic Wool, any planks
+Every Cozy Meadow Thing	meadow:linen_bed	Craft: Linen, any planks
+Every Cozy Meadow Thing	meadow:jacquard_bed	Craft: Jacquard Wool, any planks
+Every Cozy Meadow Thing	meadow:plaid_bed	Craft: Plaid Wool, any planks
+Every Cozy Meadow Thing	meadow:chambray_bed	Craft: Chambray Wool, any planks
+Every Cozy Meadow Thing	meadow:tweed_bed	Craft: Tweed Wool, any planks
+Every Cozy Meadow Thing	meadow:warped_bed	Craft: Warped Wool, any planks
+Every Cozy Meadow Thing	meadow:straw_bed	Craft: Wheat, any planks
+Every Cozy Meadow Thing	meadow:wheelbarrow	Craft: Stick, Wooden Cauldron, +1 more	Craft: Stick, Wooden Cauldron, Polished Limestone
+Every Cozy Meadow Thing	meadow:milk_can	Craft: Iron Ingot
+Every Cozy Meadow Thing	meadow:watering_can	Craft: any planks, Water
+Every Cozy Meadow Thing	meadow:oil_lantern	Craft: Iron Ingot, Iron Nugget, Torch
+Every Cozy Meadow Thing	meadow:camera	Craft: Stick, Redstone Lamp
+Every Cozy Meadow Thing	meadow:doormat	Craft: Wheat
+Every Cozy Meadow Thing	meadow:wooden_flower_pot_big	Craft: any planks
+Every Cozy Meadow Thing	meadow:wooden_flower_pot_small	Craft: any planks, Dirt
+Every Cozy Meadow Thing	meadow:wooden_flower_box	Craft: any planks, Dirt
+Every Bakery, Bar and Cellar Piece	bakery:kitchen_sink	Craft: Bricks, Iron Ingot
+Every Bakery, Bar and Cellar Piece	bakery:baker_station	Craft: Bricks, any wooden slab, Flour
+Every Bakery, Bar and Cellar Piece	bakery:brick_counter	Craft: Bricks, any wooden slab
+Every Bakery, Bar and Cellar Piece	bakery:iron_bench	Craft: Iron Nugget, Iron Ingot
+Every Bakery, Bar and Cellar Piece	bakery:iron_chair	Craft: Iron Nugget, Iron Ingot
+Every Bakery, Bar and Cellar Piece	bakery:iron_table	Craft: Iron Nugget, Iron Ingot
+Every Bakery, Bar and Cellar Piece	bakery:cake_stand	Craft: Glass Pane, Brick, White Dye
+Every Bakery, Bar and Cellar Piece	bakery:cake_display	Craft: Glass Pane, any wooden slab, +1 more	Craft: Glass Pane, any wooden slab, any planks
+Every Bakery, Bar and Cellar Piece	bakery:cupcake_display	Craft: Iron Nugget, any wooden slab
+Every Bakery, Bar and Cellar Piece	bakery:breadbox	Craft: Stick, any wooden slab
+Every Bakery, Bar and Cellar Piece	bakery:tray	Craft: any wooden slab, any planks
+Every Bakery, Bar and Cellar Piece	bakery:bread_crate	Craft: Tray, Bread, Baguette, Bun, +1 more	Craft: Tray, Bread, Baguette, Bun, Braided Bread
+Every Bakery, Bar and Cellar Piece	bakery:wall_display	Craft: Stick, any wooden slab
+Every Bakery, Bar and Cellar Piece	brewery:bench	Craft: any planks
+Every Bakery, Bar and Cellar Piece	brewery:table	Craft: any planks
+Every Bakery, Bar and Cellar Piece	brewery:bar_counter	Craft: any planks, any wooden slab
+Every Bakery, Bar and Cellar Piece	brewery:sideboard	Craft: any planks, Chest
+Every Bakery, Bar and Cellar Piece	brewery:wooden_brewingstation	Craft: any planks, Cauldron, Furnace, +1 more	Craft: any planks, Cauldron, Furnace, Iron Ingot
+Every Bakery, Bar and Cellar Piece	brewery:copper_brewingstation	Smithing: Wooden Brewing Station, +1 more	Smithing: Wooden Brewing Station, Copper Ingot
+Every Bakery, Bar and Cellar Piece	brewery:netherite_brewingstation	Smithing: Copper Brewing Station, +1 more	Smithing: Copper Brewing Station, Netherite Ingot
+Every Bakery, Bar and Cellar Piece	brewery:beer_mug	Craft: any planks
+Every Bakery, Bar and Cellar Piece	vinery:fermentation_barrel	Craft: Stick, Barrel
+Every Bakery, Bar and Cellar Piece	vinery:apple_press	Craft: Stick, Iron Trapdoor, Barrel
+Every Bakery, Bar and Cellar Piece	vinery:dark_cherry_chair	Craft: Dark Cherry Slab, Stick, +1 more	Craft: Dark Cherry Slab, Stick, Dark Cherry Planks
+Every Bakery, Bar and Cellar Piece	vinery:dark_cherry_table	Craft: Dark Cherry Slab, +2 more	Craft: Dark Cherry Slab, Dark Cherry Planks, Stick
+Every Bakery, Bar and Cellar Piece	vinery:dark_cherry_wine_rack_big	Craft: Dark Cherry Planks, +2 more	Craft: Dark Cherry Planks, Dark Cherry Slab, Dark Cherry Trapdoor
+Every Bakery, Bar and Cellar Piece	vinery:dark_cherry_barrel	Craft: Dark Cherry Planks, Dark Cherry Slab
+Every Bakery, Bar and Cellar Piece	vinery:storage_pot	Craft: Spruce Slab
+Every Bakery, Bar and Cellar Piece	vinery:wine_box	Craft: any wooden slab, Glass Pane
+Every Bakery, Bar and Cellar Piece	herbalbrews:tea_kettle	Craft: Iron Ingot, Stick
+Every Bakery, Bar and Cellar Piece	herbalbrews:copper_tea_kettle	Craft: Copper Ingot, Stick
+Every Bakery, Bar and Cellar Piece	herbalbrews:cauldron	Craft: Iron Ingot, Stick
+Every Bakery, Bar and Cellar Piece	herbalbrews:jug	Craft: Glass Pane
+Every Outfit	candlelight:cooking_hat	Craft: White Wool
+Every Outfit	candlelight:chefs_jacket	Craft: White Wool, Black Wool
+Every Outfit	candlelight:chefs_pants	Craft: Leather, Black Wool, +2 more	Craft: Leather, Black Wool, Light Gray Wool, Gold Ingot
+Every Outfit	candlelight:chefs_boots	Craft: Black Wool, Rabbit Hide
+Every Outfit	candlelight:flower_crown	Craft: Rose, String
+Every Outfit	candlelight:dress	Craft: any wool, String
+Every Outfit	candlelight:shirt	Craft: any wool, String
+Every Outfit	candlelight:formal_shirt	Craft: Shirt, Necktie
+Every Outfit	candlelight:trousers_and_vest	Craft: any wool, String
+Every Outfit	candlelight:necktie	Craft: String, any wool
+Every Outfit	candlelight:gold_ring	Craft: Gold Ingot, Diamond
+Every Outfit	brewery:brewfest_hat	Craft: Patterned Wool
+Every Outfit	brewery:brewfest_hat_red	Craft: Patterned Wool, Red Wool
+Every Outfit	brewery:brewfest_regalia	Craft: Patterned Wool
+Every Outfit	brewery:brewfest_trousers	Craft: Patterned Wool
+Every Outfit	brewery:brewfest_boots	Craft: Patterned Wool
+Every Outfit	brewery:brewfest_dress	Craft: Red Wool, Black Wool
+Every Outfit	brewery:brewfest_blouse	Craft: White Wool, Patterned Wool
+Every Outfit	brewery:brewfest_shoes	Craft: Black Wool
+Every Outfit	vinery:straw_hat	Craft: Wheat, Red Wool
+Every Outfit	vinery:winemaker_apron	Craft: Red Wool
+Every Outfit	vinery:winemaker_leggings	Craft: Leather, White Wool, +2 more	Craft: Leather, White Wool, Blue Wool, Gold Ingot
+Every Outfit	vinery:winemaker_boots	Craft: Brown Wool, Rabbit Hide
+Every Outfit	meadow:fur_helmet	Craft: Leather, Rabbit Hide, Feather
+Every Outfit	meadow:fur_chestplate	Craft: Leather, Rabbit Hide, Feather
+Every Outfit	meadow:fur_leggings	Craft: Leather, Rabbit Hide
+Every Outfit	meadow:fur_boots	Craft: Leather, Rabbit Hide
+Every Outfit	herbalbrews:witch_hat	Craft: any wool, Gold Ingot
+Every Outfit	herbalbrews:top_hat	Craft: any wool
+Every Art and Film Tool	xercapaint:item_palette	Holds your paints. Add dyes to it to fill it.
+Every Art and Film Tool	xercapaint:item_easel	Put a canvas on it and paint.
+Every Art and Film Tool	xercapaint:item_canvas	Paint a picture on it, pixel by pixel.
+Every Art and Film Tool	xercapaint:item_canvas_large	Craft: 1x2 Canvas
+Every Art and Film Tool	xercapaint:item_canvas_long	Craft: Canvas
+Every Art and Film Tool	xercapaint:item_canvas_tall	Craft: Canvas
+Every Art and Film Tool	xercapaint:item_canvas_3x3	Craft: Canvas
+Every Art and Film Tool	xercapaint:item_canvas_4x4	Craft: 2x2 Canvas
+Every Art and Film Tool	xercapaint:item_canvas_glass	Paint on glass and let the light through.
+Every Art and Film Tool	xercapaint:item_canvas_glass_large	Craft: 1x2 Glass Canvas
+Every Art and Film Tool	immersive_paintings:painting	Hang any picture you like, even your own.
+Every Art and Film Tool	immersive_paintings:glow_painting	A painting that shines in the dark.
+Every Art and Film Tool	immersive_paintings:graffiti	Spray a picture on any wall.
+Every Art and Film Tool	immersive_paintings:glow_graffiti	Graffiti that shines in the dark.
+Every Art and Film Tool	etched:music_label	Name your song at an Etching Table.
+Every Art and Film Tool	etched:blank_music_disc	Melt down an old music disc in a furnace.
+Every Art and Film Tool	etched:jukebox_minecart	A jukebox on rails.
+Every Art and Film Tool	etched:boombox	Carry your music with you.
+Every Art and Film Tool	etched:album_cover	Holds several discs and plays them in turn.
+Every Art and Film Tool	etched:etching_table	Makes your own music discs.
+Every Art and Film Tool	etched:album_jukebox	Plays whole albums, or a chest full of discs.
+Every Art and Film Tool	etched:radio	Plays online radio stations.
+Every Art and Film Tool	vista:television	Plays cassettes and viewfinder pictures.
+Every Art and Film Tool	vista:viewfinder	A camera. Link it to a television.
+Every Art and Film Tool	vista:projector	Throws a picture on the wall.
+Every Art and Film Tool	vista:mirror	Shows a real reflection.
+Every Art and Film Tool	vista:hollow_cassette	Links a television to a viewfinder.
+Every Art and Film Tool	vista:picture_tape	Plays your own pictures on a television.
+Every Color	minecraft:white_dye	Craft: bone meal or lily of the valley
+Every Color	minecraft:light_gray_dye	Azure bluet, oxeye daisy or white tulip
+Every Color	minecraft:gray_dye	Craft: black and white dye
+Every Color	minecraft:black_dye	Craft: an ink sac or a wither rose
+Every Color	minecraft:brown_dye	Craft: cocoa beans
+Every Color	minecraft:red_dye	Poppy, red tulip, rose bush or beetroot
+Every Color	minecraft:orange_dye	Orange tulip, or red and yellow dye
+Every Color	minecraft:yellow_dye	Craft: a dandelion or sunflower
+Every Color	minecraft:lime_dye	Green and white dye, or a smelted sea pickle
+Every Color	minecraft:green_dye	Smelt a cactus in a furnace.
+Every Color	minecraft:cyan_dye	Pitcher plant, or blue and green dye
+Every Color	minecraft:light_blue_dye	Blue orchid, or blue and white dye
+Every Color	minecraft:blue_dye	Craft: a cornflower or lapis lazuli
+Every Color	minecraft:purple_dye	Craft: red and blue dye
+Every Color	minecraft:magenta_dye	Craft: an allium or lilac
+Every Color	minecraft:pink_dye	Craft: peony, pink tulip or pink petals
+Every Color	minecraft:white_wool	Shear a white sheep, or craft it from string.
+Every Color	minecraft:light_gray_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:gray_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:black_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:brown_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:red_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:orange_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:yellow_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:lime_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:green_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:cyan_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:light_blue_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:blue_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:purple_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:magenta_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:pink_wool	Dye wool, or shear a dyed sheep.
+Every Color	minecraft:white_concrete	Let the powder touch water.
+Every Color	minecraft:light_gray_concrete	Let the powder touch water.
+Every Color	minecraft:gray_concrete	Let the powder touch water.
+Every Color	minecraft:black_concrete	Let the powder touch water.
+Every Color	minecraft:brown_concrete	Let the powder touch water.
+Every Color	minecraft:red_concrete	Let the powder touch water.
+Every Color	minecraft:orange_concrete	Let the powder touch water.
+Every Color	minecraft:yellow_concrete	Let the powder touch water.
+Every Color	minecraft:lime_concrete	Let the powder touch water.
+Every Color	minecraft:green_concrete	Let the powder touch water.
+Every Color	minecraft:cyan_concrete	Let the powder touch water.
+Every Color	minecraft:light_blue_concrete	Let the powder touch water.
+Every Color	minecraft:blue_concrete	Let the powder touch water.
+Every Color	minecraft:purple_concrete	Let the powder touch water.
+Every Color	minecraft:magenta_concrete	Let the powder touch water.
+Every Color	minecraft:pink_concrete	Let the powder touch water.
+Every Color	minecraft:white_glazed_terracotta	Furnace: White Terracotta
+Every Color	minecraft:light_gray_glazed_terracotta	Furnace: Light Gray Terracotta
+Every Color	minecraft:gray_glazed_terracotta	Furnace: Gray Terracotta
+Every Color	minecraft:black_glazed_terracotta	Furnace: Black Terracotta
+Every Color	minecraft:brown_glazed_terracotta	Furnace: Brown Terracotta
+Every Color	minecraft:red_glazed_terracotta	Furnace: Red Terracotta
+Every Color	minecraft:orange_glazed_terracotta	Furnace: Orange Terracotta
+Every Color	minecraft:yellow_glazed_terracotta	Furnace: Yellow Terracotta
+Every Color	minecraft:lime_glazed_terracotta	Furnace: Lime Terracotta
+Every Color	minecraft:green_glazed_terracotta	Furnace: Green Terracotta
+Every Color	minecraft:cyan_glazed_terracotta	Furnace: Cyan Terracotta
+Every Color	minecraft:light_blue_glazed_terracotta	Furnace: Light Blue Terracotta
+Every Color	minecraft:blue_glazed_terracotta	Furnace: Blue Terracotta
+Every Color	minecraft:purple_glazed_terracotta	Furnace: Purple Terracotta
+Every Color	minecraft:magenta_glazed_terracotta	Furnace: Magenta Terracotta
+Every Color	minecraft:pink_glazed_terracotta	Furnace: Pink Terracotta
+Every Crop	minecraft:wheat	Grows in Summer, Autumn
+Every Crop	minecraft:carrot	Grows in Spring, Autumn
+Every Crop	minecraft:potato	Grows in Spring
+Every Crop	minecraft:beetroot	Grows in Autumn
+Every Crop	minecraft:melon_slice	Grows in Summer
+Every Crop	minecraft:pumpkin	Grows in Autumn
+Every Crop	minecraft:sugar_cane	Plant it next to water. Grows in Summer.
+Every Crop	minecraft:cocoa_beans	Plant them on jungle logs. Grows in Summer.
+Every Crop	minecraft:sweet_berries	Grows in Winter, Spring
+Every Crop	minecraft:glow_berries	Hang them from a ceiling. Grows all year round.
+Every Crop	minecraft:nether_wart	Plant it on soul sand. Grows all year round.
+Every Crop	minecraft:apple	Falls from oak trees at any time of year.
+Every Crop	farmersdelight:cabbage	Grows in Autumn, Winter
+Every Crop	farmersdelight:tomato	Grows in Summer
+Every Crop	farmersdelight:onion	Grows in Spring, Autumn
+Every Crop	farmersdelight:rice	Grows in Summer, Autumn
+Every Crop	farm_and_charm:corn	Grows in Summer, Autumn
+Every Crop	farm_and_charm:barley	Grows in Autumn, Winter, Spring
+Every Crop	farm_and_charm:oat	Grows in Spring, Autumn
+Every Crop	farm_and_charm:strawberry	Grows in Spring, Summer
+Every Crop	farm_and_charm:lettuce	Grows in Spring, Autumn
+Every Crop	ubesdelight:ube	Grows in Spring, Summer
+Every Crop	ubesdelight:garlic	Grows in Summer, Autumn
+Every Crop	ubesdelight:ginger	Grows in Summer, Autumn
+Every Crop	ubesdelight:lemongrass	Grows in Spring, Summer
+Every Crop	zenadesidelight:fennel	Grows in Spring, Autumn
+Every Crop	zenadesidelight:cloves	Grows in Summer, Autumn
+Every Crop	zenadesidelight:cumin	Grows in Winter, Spring
+Every Crop	zenadesidelight:star_anise	Grows in Autumn, Winter
+Every Crop	zenadesidelight:peppercorn	Grows in Summer
+Every Crop	zenadesidelight:coriander	Grows in Spring, Autumn
+Every Crop	zenadesidelight:red_chili	Grows in Summer, Autumn
+Every Crop	zenadesidelight:green_chili	Grows in Summer, Autumn
+Every Crop	zenadesidelight:cinnamon	Grows in Spring, Summer
+Every Crop	zenadesidelight:raw_cashew	Grows in Summer
+Every Crop	minersdelight:cave_carrot	Grows all year.
+Every Crop	mynethersdelight:bullet_pepper	Grows all year.
+Every Crop	brewery:hops	Grows in Summer, Autumn
+Every Crop	vinery:red_grape	Grows in Summer, Autumn
+Every Crop	vinery:white_grape	Grows in Summer, Autumn
+Every Crop	vinery:savanna_grapes_red	Grows in Summer, Autumn
+Every Crop	vinery:savanna_grapes_white	Grows in Summer, Autumn
+Every Crop	vinery:taiga_grapes_red	Grows in Autumn, Winter
+Every Crop	vinery:taiga_grapes_white	Grows in Autumn, Winter
+Every Crop	vinery:jungle_grapes_red	Grows in Spring, Summer
+Every Crop	vinery:jungle_grapes_white	Grows in Spring, Summer
+Every Crop	vinery:cherry	Grows in Spring, Summer
+Every Crop	herbalbrews:green_tea_leaf	Grows in Spring, Summer
+Every Crop	herbalbrews:yerba_mate_leaf	Grows in Autumn, Winter
+Every Crop	herbalbrews:rooibos_leaf	Grows in Summer, Autumn
+Every Crop	herbalbrews:coffee_beans	Grows in Summer
+Every Flower and Sapling	minecraft:dandelion	Found in most grassy places.
+Every Flower and Sapling	minecraft:poppy	Found in most grassy places. Iron golems drop them too.
+Every Flower and Sapling	minecraft:blue_orchid	Look in swamps.
+Every Flower and Sapling	minecraft:allium	Look in flower forests and meadows.
+Every Flower and Sapling	minecraft:azure_bluet	Look in plains, meadows and flower forests.
+Every Flower and Sapling	minecraft:red_tulip	Look in plains and flower forests.
+Every Flower and Sapling	minecraft:orange_tulip	Look in plains and flower forests.
+Every Flower and Sapling	minecraft:white_tulip	Look in plains and flower forests.
+Every Flower and Sapling	minecraft:pink_tulip	Look in plains and flower forests.
+Every Flower and Sapling	minecraft:oxeye_daisy	Look in plains, meadows and flower forests.
+Every Flower and Sapling	minecraft:cornflower	Look in plains, meadows and flower forests.
+Every Flower and Sapling	minecraft:lily_of_the_valley	Look in forests and flower forests.
+Every Flower and Sapling	minecraft:torchflower	Grow it from seeds that a sniffer digs up. Grows in Summer.
+Every Flower and Sapling	minecraft:wither_rose	Grows where the Wither kills a mob.
+Every Flower and Sapling	minecraft:pink_petals	Cover the ground in cherry groves.
+Every Flower and Sapling	minecraft:spore_blossom	Hangs from the ceiling in lush caves.
+Every Flower and Sapling	minecraft:sunflower	Look in sunflower plains. It faces the sunrise.
+Every Flower and Sapling	minecraft:lilac	Look in forests.
+Every Flower and Sapling	minecraft:rose_bush	Look in forests.
+Every Flower and Sapling	minecraft:peony	Look in forests.
+Every Flower and Sapling	minecraft:pitcher_plant	Grow it from pods that a sniffer digs up. Grows in Summer.
+Every Flower and Sapling	minecraft:oak_sapling	Break oak leaves. Grows all year round.
+Every Flower and Sapling	minecraft:spruce_sapling	Break spruce leaves. Grows in Autumn, Winter and Spring.
+Every Flower and Sapling	minecraft:birch_sapling	Break birch leaves. Grows in Spring and Autumn.
+Every Flower and Sapling	minecraft:jungle_sapling	Break jungle leaves. Grows in Summer.
+Every Flower and Sapling	minecraft:acacia_sapling	Break acacia leaves. Grows in Summer.
+Every Flower and Sapling	minecraft:cherry_sapling	Break cherry leaves. Grows in Spring.
+Every Flower and Sapling	minecraft:dark_oak_sapling	Break dark oak leaves. Plant four in a square, in Autumn.
+Every Flower and Sapling	minecraft:mangrove_propagule	Hangs under mangrove leaves. Grows in Summer.
+Every Flower and Sapling	minecraft:azalea	Above lush caves, or bone meal on moss
+Every Flower and Sapling	minecraft:flowering_azalea	Above lush caves, or bone meal on moss
+Every Flower and Sapling	meadow:alpine_poppy	Look in the alpine meadows.
+Every Flower and Sapling	meadow:delphinium	Look in the alpine meadows.
+Every Flower and Sapling	meadow:saxifrage	Look in the alpine meadows.
+Every Flower and Sapling	meadow:enzian	Look in the alpine meadows.
+Every Flower and Sapling	meadow:fire_lily	Look in the alpine meadows.
+Every Flower and Sapling	meadow:eriophorum	Look in the alpine meadows.
+Every Flower and Sapling	meadow:pine_sapling	Grows in Autumn, Winter, Spring
+Every Flower and Sapling	meadow:yellow_pine_sapling	Grows in Autumn, Winter, Spring
+Every Flower and Sapling	meadow:alpine_birch_sapling	Grows in Spring, Autumn
+Every Flower and Sapling	vinery:dark_cherry_sapling	Grows in Spring, Summer
+Every Flower and Sapling	vinery:apple_tree_sapling	Grows in Spring, Autumn
+Every Flower and Sapling	herbalbrews:hibiscus	Grows in Summer
+Every Flower and Sapling	herbalbrews:lavender	Grows in Spring, Summer
+Every Flower and Sapling	zenadesidelight:cinnamon_sapling	Grows in Spring, Summer
+Every Little Creature	naturalist:butterfly	Catch one with a Capture Net.
+Every Little Creature	naturalist:caterpillar	Catch one with a Capture Net.
+Every Little Creature	naturalist:ant	Catch one with a Capture Net.
+Every Little Creature	naturalist:snail	Catch one with a Capture Net.
+Every Little Creature	naturalist:crab	Catch one with a Capture Net.
+Every Little Creature	naturalist:rat	Catch one with a Capture Net.
+Every Little Creature	naturalist:hedgehog	Catch one with a Capture Net.
+Every Little Creature	naturalist:scorpion	Catch one with a Capture Net.
+Every Little Creature	naturalist:red_starfish	Look for starfish on the sea floor.
+Every Little Creature	naturalist:orange_starfish	Look for starfish on the sea floor.
+Every Little Creature	naturalist:blue_starfish	Look for starfish on the sea floor.
+Every Little Creature	naturalist:purple_starfish	Look for starfish on the sea floor.
+Every Little Creature	naturalist:starfish_bucket	Use a water bucket on a starfish.
+Every Little Creature	naturalist:catfish_bucket	Use a water bucket on a catfish.
+Every Little Creature	naturalist:bass_bucket	Use a water bucket on a bass.
+Every Little Creature	naturalist:anglerfish_bucket	Use a water bucket on an anglerfish.
+Every Little Creature	naturalist:jellyfish_bucket	Use a water bucket on a jellyfish.
+Every Little Creature	naturalist:ray_bucket	Use a water bucket on a ray.
+Every Little Creature	naturalist:blobfish_bucket	Use a water bucket on a blobfish.
+Every Little Creature	naturalist:piranha_bucket	Use a water bucket on a piranha. It bites.
+Every Little Creature	naturalist:giant_isopod_bucket	Use a water bucket on a giant isopod.
+Every Little Creature	naturalist:duck_bucket	Use a water bucket on a duckling.
+Every Little Creature	minecraft:cod_bucket	Use a water bucket on a cod.
+Every Little Creature	minecraft:salmon_bucket	Use a water bucket on a salmon.
+Every Little Creature	minecraft:pufferfish_bucket	Use a water bucket on a pufferfish. It stings.
+Every Little Creature	minecraft:tropical_fish_bucket	Bucket a tropical fish in warm seas.
+Every Little Creature	minecraft:tadpole_bucket	Breed frogs, then scoop up a tadpole.
+Every Little Creature	minecraft:axolotl_bucket	Bucket an axolotl in a lush cave.
+Every Rod Part and Fish Mount	handson_fishing:rod	Fit a reel, a line and a float on it.
+Every Rod Part and Fish Mount	handson_fishing:angler_journal	Keeps track of every fish you have caught.
+Every Rod Part and Fish Mount	handson_fishing:wooden_reel	Craft: any planks, Stick, String
+Every Rod Part and Fish Mount	handson_fishing:copper_reel	Craft: Copper Ingot, Stick, Iron Nugget
+Every Rod Part and Fish Mount	handson_fishing:iron_reel	Craft: Iron Ingot, Stick, Iron Nugget
+Every Rod Part and Fish Mount	handson_fishing:golden_reel	Craft: Gold Ingot, Stick, Iron Nugget
+Every Rod Part and Fish Mount	handson_fishing:prismarine_reel	Craft: Prismarine Crystals, +2 more	Craft: Prismarine Crystals, Prismarine Shard, Stick
+Every Rod Part and Fish Mount	handson_fishing:neptunium_reel	Craft: Neptunium Ingot, Stick, Iron Nugget
+Every Rod Part and Fish Mount	handson_fishing:silk_line	Craft: Cobweb, Stick
+Every Rod Part and Fish Mount	handson_fishing:braided_line	Craft: String, Honeycomb, Stick
+Every Rod Part and Fish Mount	handson_fishing:glow_line	Add a glow ink sac to one of the other lines.
+Every Rod Part and Fish Mount	handson_fishing:quill_float	A light float made from a feather.
+Every Rod Part and Fish Mount	handson_fishing:cork_float	Craft: any log, String
+Every Rod Part and Fish Mount	handson_fishing:glow_float	Craft: any other float, Glow Ink Sac
+Every Rod Part and Fish Mount	handson_fishing:duck_float	A rubber duck that bobs at each bite.
+Every Rod Part and Fish Mount	handson_fishing:toadstool_float	Craft: Red Mushroom, String
+Every Rod Part and Fish Mount	handson_fishing:puffer_float	Craft: Pufferfish, String
+Every Rod Part and Fish Mount	handson_fishing:bone_hook	Craft: Bone, Flint
+Every Rod Part and Fish Mount	handson_fishing:iron_spoon	Craft: Iron Ingot, Iron Nugget
+Every Rod Part and Fish Mount	handson_fishing:copper_spoon	Craft: Copper Ingot, Iron Nugget
+Every Rod Part and Fish Mount	handson_fishing:golden_spoon	Craft: Gold Ingot, Iron Nugget
+Every Rod Part and Fish Mount	aquaculture:iron_hook	Craft: Iron Nugget
+Every Rod Part and Fish Mount	aquaculture:gold_hook	Craft: Gold Nugget, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:diamond_hook	Craft: Diamond, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:light_hook	Craft: Feather, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:heavy_hook	Craft: Iron Nugget, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:double_hook	Craft: Iron Hook
+Every Rod Part and Fish Mount	aquaculture:redstone_hook	Craft: Redstone Dust, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:note_hook	Craft: Iron Hook, Note Block
+Every Rod Part and Fish Mount	aquaculture:nether_star_hook	Craft: Diamond Hook, Nether Star
+Every Rod Part and Fish Mount	aquaculture:oak_fish_mount	Craft: Oak Button, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:spruce_fish_mount	Craft: Spruce Button, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:birch_fish_mount	Craft: Birch Button, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:jungle_fish_mount	Craft: Jungle Button, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:acacia_fish_mount	Craft: Acacia Button, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:dark_oak_fish_mount	Craft: Dark Oak Button, Iron Hook
+Every Rod Part and Fish Mount	aquaculture:tackle_box	Craft: iron, a chest and green dye. It holds all your hooks
+Every Mob Drop	minecraft:rotten_flesh	Dropped by zombies.
+Every Mob Drop	minecraft:bone	Dropped by skeletons.
+Every Mob Drop	minecraft:string	Dropped by spiders.
+Every Mob Drop	minecraft:spider_eye	Dropped by spiders and witches.
+Every Mob Drop	minecraft:gunpowder	Dropped by creepers.
+Every Mob Drop	minecraft:ender_pearl	Dropped by endermen.
+Every Mob Drop	minecraft:slime_ball	Dropped by slimes in swamps and deep caves.
+Every Mob Drop	minecraft:blaze_rod	Dropped by blazes in Nether fortresses.
+Every Mob Drop	minecraft:magma_cream	Dropped by magma cubes.
+Every Mob Drop	minecraft:ghast_tear	Dropped by ghasts in the Nether.
+Every Mob Drop	minecraft:phantom_membrane	Dropped by phantoms when you don't sleep.
+Every Mob Drop	minecraft:prismarine_shard	Dropped by guardians at ocean monuments.
+Every Mob Drop	minecraft:prismarine_crystals	Dropped by guardians at ocean monuments.
+Every Mob Drop	minecraft:shulker_shell	Dropped by shulkers in End cities.
+Every Mob Drop	minecraft:breeze_rod	Dropped by the breeze in trial chambers.
+Every Mob Drop	minecraft:rabbit_foot	Sometimes dropped by rabbits.
+Every Mob Drop	minecraft:rabbit_hide	Dropped by rabbits.
+Every Mob Drop	minecraft:leather	Dropped by cows.
+Every Mob Drop	minecraft:feather	Dropped by chickens.
+Every Mob Drop	minecraft:ink_sac	Dropped by squid.
+Every Mob Drop	minecraft:glow_ink_sac	Dropped by glow squid in dark water.
+Every Mob Drop	minecraft:turtle_scute	A baby turtle drops one when it grows up.
+Every Mob Drop	minecraft:armadillo_scute	Use a brush on an armadillo.
+Every Mob Drop	minecraft:honeycomb	Use shears on a full bee nest. Put a campfire under it first.
+Every Mob Drop	minecraft:nether_star	Dropped by the Wither.
+Every Mob Drop	naturalist:fur	Dropped by bears, lions and tigers.
+Every Mob Drop	naturalist:tooth	Dropped by alligators, sharks and big cats.
+Every Mob Drop	naturalist:hide	Dropped by boars, elephants and rhinos.
+Every Mob Drop	naturalist:antler	Dropped by deer.
+Every Mob Drop	mynethersdelight:hoglin_hide	Dropped by hoglins.
+Every Mob Drop	ends_delight:dragon_tooth	Dropped by the Ender Dragon.
+Every Music Disc	minecraft:music_disc_13	Dungeon, mansion and ancient city chests
+Every Music Disc	minecraft:music_disc_cat	Dungeon, mansion and ancient city chests
+Every Music Disc	minecraft:music_disc_blocks	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_chirp	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_creator	Look in ominous vaults in trial chambers.
+Every Music Disc	minecraft:music_disc_creator_music_box	Look in pots in trial chambers.
+Every Music Disc	minecraft:music_disc_far	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_mall	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_mellohi	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_stal	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_strad	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_ward	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_11	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_wait	Dropped by creepers that skeletons shoot.
+Every Music Disc	minecraft:music_disc_otherside	Strongholds, dungeons, ancient cities
+Every Music Disc	minecraft:music_disc_relic	Brush suspicious gravel in trail ruins.
+Every Music Disc	minecraft:music_disc_5	Craft: 9 disc fragments (ancient cities)
+Every Music Disc	minecraft:music_disc_pigstep	Look in bastion chests.
+Every Music Disc	minecraft:music_disc_precipice	Look in vaults in trial chambers.
+Every Pottery Sherd	minecraft:angler_pottery_sherd	Brush suspicious sand in warm ocean ruins.
+Every Pottery Sherd	minecraft:archer_pottery_sherd	Brush suspicious sand in a desert pyramid.
+Every Pottery Sherd	minecraft:arms_up_pottery_sherd	Brush suspicious sand in a desert well.
+Every Pottery Sherd	minecraft:blade_pottery_sherd	Brush suspicious gravel in cold ocean ruins.
+Every Pottery Sherd	minecraft:brewer_pottery_sherd	Brush suspicious sand in a desert well.
+Every Pottery Sherd	minecraft:burn_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:danger_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:explorer_pottery_sherd	Brush suspicious gravel in cold ocean ruins.
+Every Pottery Sherd	minecraft:flow_pottery_sherd	Look in vaults and pots in trial chambers.
+Every Pottery Sherd	minecraft:friend_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:guster_pottery_sherd	Look in vaults and pots in trial chambers.
+Every Pottery Sherd	minecraft:heart_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:heartbreak_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:howl_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:miner_pottery_sherd	Brush suspicious sand in a desert pyramid.
+Every Pottery Sherd	minecraft:mourner_pottery_sherd	Brush suspicious gravel in cold ocean ruins.
+Every Pottery Sherd	minecraft:plenty_pottery_sherd	Brush suspicious gravel in cold ocean ruins.
+Every Pottery Sherd	minecraft:prize_pottery_sherd	Brush suspicious sand in a desert pyramid.
+Every Pottery Sherd	minecraft:scrape_pottery_sherd	Look in vaults and pots in trial chambers.
+Every Pottery Sherd	minecraft:sheaf_pottery_sherd	Brush suspicious gravel in trail ruins.
+Every Pottery Sherd	minecraft:shelter_pottery_sherd	Brush suspicious sand in warm ocean ruins.
+Every Pottery Sherd	minecraft:skull_pottery_sherd	Brush suspicious sand in a desert pyramid.
+Every Pottery Sherd	minecraft:snort_pottery_sherd	Brush suspicious sand in warm ocean ruins.
+Every Pottery Sherd	yungscavebiomes:clock_pottery_sherd	Feed a sand snapper, then brush its gift. It eats prickly peaches and lives in the lost caves.
+Every Pottery Sherd	yungscavebiomes:hourglass_pottery_sherd	Feed a sand snapper, then brush its gift. It eats prickly peaches and lives in the lost caves.
+Every Armor Trim	minecraft:sentry_armor_trim_smithing_template	Look in pillager outpost chests.
+Every Armor Trim	minecraft:dune_armor_trim_smithing_template	Look in desert pyramid chests.
+Every Armor Trim	minecraft:coast_armor_trim_smithing_template	Look in shipwreck chests.
+Every Armor Trim	minecraft:wild_armor_trim_smithing_template	Look in jungle temple chests.
+Every Armor Trim	minecraft:ward_armor_trim_smithing_template	Look in ancient city chests.
+Every Armor Trim	minecraft:eye_armor_trim_smithing_template	Look in stronghold chests.
+Every Armor Trim	minecraft:vex_armor_trim_smithing_template	Look in woodland mansion chests.
+Every Armor Trim	minecraft:tide_armor_trim_smithing_template	Sometimes dropped by an elder guardian.
+Every Armor Trim	minecraft:snout_armor_trim_smithing_template	Look in bastion chests.
+Every Armor Trim	minecraft:rib_armor_trim_smithing_template	Look in Nether fortress chests.
+Every Armor Trim	minecraft:spire_armor_trim_smithing_template	Look in End city chests.
+Every Armor Trim	minecraft:wayfinder_armor_trim_smithing_template	Brush suspicious gravel in trail ruins.
+Every Armor Trim	minecraft:shaper_armor_trim_smithing_template	Brush suspicious gravel in trail ruins.
+Every Armor Trim	minecraft:silence_armor_trim_smithing_template	Look in ancient city chests. It's very rare.
+Every Armor Trim	minecraft:raiser_armor_trim_smithing_template	Brush suspicious gravel in trail ruins.
+Every Armor Trim	minecraft:host_armor_trim_smithing_template	Brush suspicious gravel in trail ruins.
+Every Armor Trim	minecraft:flow_armor_trim_smithing_template	Look in ominous vaults in trial chambers.
+Every Armor Trim	minecraft:bolt_armor_trim_smithing_template	Look in vaults in trial chambers.
+Every Armor Trim	minecraft:netherite_upgrade_smithing_template	Look in bastion chests.
+Every Armor Trim	yungscavebiomes:ancient_armor_trim_smithing_template	Feed a sand snapper, then brush its gift. It eats prickly peaches and lives in the lost caves.
+Every Great Treasure	minecraft:totem_of_undying	Dropped by evokers in mansions and raids. It saves your life once.
+Every Great Treasure	minecraft:elytra	Hangs in the ship of an End city.
+Every Great Treasure	minecraft:trident	Dropped by drowned that carry one.
+Every Great Treasure	minecraft:heart_of_the_sea	Follow a treasure map and dig up the chest.
+Every Great Treasure	minecraft:nautilus_shell	Fish for it, or kill a drowned holding one.
+Every Great Treasure	minecraft:conduit	Breathe and see underwater near it. Made of nautilus shells and a heart of the sea.
+Every Great Treasure	minecraft:beacon	Gives everyone nearby a power. Made of a nether star, glass and obsidian.
+Every Great Treasure	minecraft:enchanted_golden_apple	Mineshaft, bastion and mansion chests
+Every Great Treasure	minecraft:heavy_core	Look in ominous vaults in trial chambers. It's rare.
+Every Great Treasure	minecraft:mace	Hits harder the further you fall. Made of a heavy core and a breeze rod.
+Every Great Treasure	minecraft:echo_shard	Look in ancient city chests.
+Every Great Treasure	minecraft:recovery_compass	Points to where you last died. Made of echo shards and a compass.
+Every Great Treasure	minecraft:sniffer_egg	Brush suspicious sand in warm ocean ruins.
+Every Great Treasure	minecraft:dragon_breath	Bottle the dragon's purple breath.
+Every Great Treasure	minecraft:end_crystal	Four of them bring the dragon back. Made of an eye of ender, a ghast tear and glass.
+Every Great Treasure	minecraft:goat_horn	Let a goat charge into a tree or a rock.
+Every Great Treasure	minecraft:saddle	Chests, fishing or ravagers
+Every Great Treasure	minecraft:name_tag	Chests, fishing or crafting
+Every Great Treasure	minecraft:wither_skeleton_skull	Rarely dropped by wither skeletons.
+Every Great Treasure	minecraft:dragon_head	Sits on the front of the ship in an End city.
+Every Great Treasure	minecraft:ochre_froglight	Feed a tiny magma cube to a temperate frog.
+Every Great Treasure	minecraft:verdant_froglight	Feed a tiny magma cube to a cold frog.
+Every Great Treasure	minecraft:pearlescent_froglight	Feed a tiny magma cube to a warm frog.
+Every Great Treasure	minecraft:iron_horse_armor	Village, fortress and jungle temple chests
+Every Great Treasure	minecraft:golden_horse_armor	Village, fortress and jungle temple chests
+Every Great Treasure	minecraft:diamond_horse_armor	Village, fortress and jungle temple chests
+Every Great Treasure	minecraft:globe_banner_pattern	Buy it from a master cartographer.
+Every Great Treasure	minecraft:piglin_banner_pattern	Look in bastion chests.
+Every Great Treasure	minecraft:flow_banner_pattern	Look in ominous vaults in trial chambers.
+Every Great Treasure	minecraft:guster_banner_pattern	Look in vaults in trial chambers.
+Every Great Treasure	minecraft:ancient_debris	Mine it deep in the Nether with diamond.
+Every Great Treasure	minecraft:ominous_bottle	Dropped by pillager captains.
+Every Great Treasure	aquaculture:neptunium_ingot	Craft: the nuggets you fish up

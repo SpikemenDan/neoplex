@@ -9,6 +9,7 @@ import random
 from PIL import Image, ImageDraw
 
 SHEET = 24  # pixels for each unit on sheets and ribbons
+AWARD = 1.65  # an award's picture is this much wider than its round part, to fit the tails
 SCENE = 10  # pixels for each unit on backgrounds, coarser so they stay in the back
 # Slot colors by difficulty: (ring, inside)
 SLOTS = {1: ("#7DB046", "#DDEBC0"), 2: ("#3C9CC4", "#C6E6EF"), 3: ("#8A62C8", "#DFD0F3"),
@@ -52,11 +53,11 @@ def rosette(d, cx, cy, r, frame):
         x, y = cx + math.cos(a) * r * .86, cy + math.sin(a) * r * .86
         d.ellipse([x - r * .25, y - r * .25, x + r * .25, y + r * .25], fill=normal, outline=dark)
     d.ellipse([cx - r * .9, cy - r * .9, cx + r * .9, cy + r * .9], fill=normal)
-    d.ellipse([cx - r * .74, cy - r * .74, cx + r * .74, cy + r * .74], fill=rgb("#FFF8EA"), outline=light, width=2)
+    d.ellipse([cx - r * .74, cy - r * .74, cx + r * .74, cy + r * .74], fill=rgb("#FFF8EA"), outline=light, width=max(2, round(r * .06)))
 
 
-def sheet(w, h, frame, slots, trophy):
-    """A paper sheet pinned to the page. slots: (x, y, difficulty), trophy: (x, y)."""
+def sheet(w, h, frame, trophy):
+    """A paper sheet pinned to the page. trophy: where its award goes, in units from the left."""
     W, H = round(w * SHEET), round(h * SHEET)
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
@@ -76,20 +77,12 @@ def sheet(w, h, frame, slots, trophy):
     c = 15  # turned corner
     d.polygon([(b, H - b - c), (b + c, H - b), (b, H - b)], fill=normal)
     d.polygon([(b, H - b - c), (b + c, H - b - c), (b + c, H - b)], fill=rgb("#E9D6B8"), outline=rgb("#C9B08A"))
-    for x, y, level in slots:
-        ring, inside = SLOTS[level]
-        x, y, r = x * SHEET, y * SHEET, SHEET * .6
-        d.ellipse([x - r + 1, y - r + 2, x + r + 1, y + r + 2], fill=rgb("#D9C6A5"))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(ring), outline=mix(ring, "#000000", .35))
-        r -= 3
-        d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(inside))
-    ribbon(d, 14, round(.35 * SHEET), round((trophy[0] - 1.3) * SHEET) - 14, round(1.15 * SHEET), frame)
-    rosette(d, trophy[0] * SHEET, trophy[1] * SHEET, SHEET * .98, "gold")
+    ribbon(d, 14, round(.35 * SHEET), round((trophy - 1.3) * SHEET) - 14, round(1.15 * SHEET), frame)
     return im
 
 
-def board(w, h, frame, slots):
-    """A blueprint for a chapter's steps. slots: (x, y, difficulty, radius)."""
+def board(w, h, frame):
+    """A blueprint for a chapter's steps."""
     W, H = round(w * SHEET), round(h * SHEET)
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
@@ -102,11 +95,50 @@ def board(w, h, frame, slots):
     for i, y in enumerate(range(27, H - 12, 12)):
         d.line([13, y, W - 15, y], fill=grid if i % 4 else strong)
     d.rounded_rectangle([11, 19, W - 13, H - 11], 9, outline=rgb(FRAMES[frame][0]))
-    for x, y, level, r in slots:  # colored badge under each step
-        x, y, r = x * SHEET, y * SHEET, r * SHEET
-        d.ellipse([x - r + 1, y - r + 2, x + r + 1, y + r + 2], fill=mix(dark, "#0E1424", .7))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(SLOTS[level][0]), outline=mix(SLOTS[level][0], "#FFFFFF", .5))
     return im
+
+
+def shapes():
+    """The buttons behind the icons, as FTB Quests shapes: {name: (picture, clickable area)}.
+
+    The game draws a shape and its icon around the same middle, so icons stay centered at every zoom.
+    A slot or award painted on a sheet would be up to two pixels off.
+    """
+    side, big = 128, 512
+    c = big / 2
+
+    def draw(paint):
+        im = Image.new("RGBA", (big, big))
+        paint(ImageDraw.Draw(im))
+        return im.resize((side, side), Image.LANCZOS)
+
+    def outline(kind, r):
+        if kind == "hexagon":
+            return [(c + r * math.sin(i * math.tau / 6), c - r * math.cos(i * math.tau / 6)) for i in range(6)]
+        points = []  # a cogwheel with eight teeth, or a circle
+        for i in range(360):
+            tooth = kind == "gear" and (i + 11.25) % 45 < 22.5
+            q = r if kind != "gear" or tooth else r * .87
+            points.append((c + q * math.sin(math.radians(i)), c - q * math.cos(math.radians(i))))
+        return points
+
+    made = {}
+    for level, (ring, inside) in SLOTS.items():
+        def slot(d, ring=ring, inside=inside):
+            d.polygon(outline("circle", 254), fill=mix(ring, "#000000", .35))
+            d.polygon(outline("circle", 240), fill=rgb(ring))
+            d.polygon(outline("circle", 206), fill=rgb(inside))
+        made[f"slot_{level}"] = slot
+        for kind in ("circle", "hexagon", "gear"):
+            def step(d, kind=kind, ring=ring):
+                d.polygon(outline(kind, 254), fill=mix(ring, "#000000", .45))
+                d.polygon(outline(kind, 240), fill=rgb(ring))
+                d.polygon(outline(kind, 200 if kind != "gear" else 214), fill=mix(ring, "#FFFFFF", .5))
+                d.polygon(outline("circle" if kind == "gear" else kind, 188 if kind != "gear" else 176), fill=rgb("#33363F"))
+            made[f"{kind}_{level}"] = step
+    made["award"] = lambda d: rosette(d, c, c, big / 2 / AWARD, "gold")
+    solid = {name: draw(lambda d, n=name: d.polygon(outline(n.split("_")[0], 254 if n != "award" else 254 / AWARD), fill="white")) for name in made}
+    return {name: (draw(paint), solid[name]) for name, paint in made.items()}
 
 
 def title(w, frame):
@@ -131,11 +163,55 @@ def bands(im, colors):
     return d
 
 
-def cloud(d, x, y, s, color, shade):
-    for dx, dy, r in ((-2, .3, 1), (-.9, -.4, 1.3), (.6, -.7, 1.6), (2, .1, 1.1)):
-        d.ellipse([x + (dx - r) * s, y + (dy - r) * s, x + (dx + r) * s, y + (dy + r) * s], fill=color)
-    d.rectangle([x - 3 * s, y + .5 * s, x + 3 * s, y + 1.3 * s], fill=color)
-    d.rectangle([x - 2.6 * s, y + 1.0 * s, x + 2.6 * s, y + 1.3 * s], fill=shade)
+def cloud(d, x, y, s, colors):
+    """A puffy cloud: a shaded body, a lit middle and a bright top, all from the same round puffs on a soft base."""
+    rng = random.Random(round(x * 31 + y * 17))
+    s *= 1.15
+    n = rng.randrange(4, 7)
+    puffs = []
+    for i in range(n):
+        t = i / (n - 1) * 2 - 1  # -1 on the left to 1 on the right
+        r = s * (1.15 - .6 * abs(t) ** 1.5) * rng.uniform(.85, 1.2)
+        puffs.append((x + t * s * n * .38, y - r * .6 * (1 - abs(t)) - r * .1 + s * .15 * abs(t), r))
+    base = y + s * .3
+    shade, body, light, rim = colors
+
+    def blob(color, dx, dy, k):
+        for px, py, r in puffs:
+            r *= k
+            left, right = px + dx - r, px + dx + r
+            for row in range(int(py + dy - r), int(py + dy + r) + 1):
+                # The lower half is squashed, which gives the flat but rounded bottom.
+                v = (row - py - dy) / r
+                if row > base + dy * .5:
+                    v = min(1, v + (row - base - dy * .5) / (s * .5))
+                half = r * math.sqrt(max(0, 1 - v * v))
+                if half >= 1:
+                    d.line([px + dx - half, row, px + dx + half, row], fill=color)
+
+    blob(shade, 0, s * .1, 1.0)
+    blob(body, 0, 0, 1.0)
+    blob(light, -s * .06, -s * .2, .9)
+    blob(rim, -s * .1, -s * .42, .76)
+
+
+def sun(im, x, y, r, core, glow):
+    """A sun with a soft glow in rings and slim rays, long and short by turns."""
+    for k, alpha in ((3.6, 14), (3.0, 16), (2.45, 20), (1.95, 28), (1.5, 44)):
+        ring = Image.new("RGBA", im.size)
+        ImageDraw.Draw(ring).ellipse([x - r * k, y - r * k, x + r * k, y + r * k], fill=rgb(core, alpha))
+        im.alpha_composite(ring)
+    d = ImageDraw.Draw(im)
+    for i in range(16):
+        a = i * math.tau / 16 + .1
+        c, t = math.cos(a), math.sin(a)
+        near, far, half = r * 1.22, r * (1.75 if i % 2 else 2.15), r * .1
+        d.polygon([(x + c * near - t * half, y + t * near + c * half), (x + c * far, y + t * far),
+                   (x + c * near + t * half, y + t * near - c * half)], fill=mix(glow, core, .45))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(glow))
+    d.ellipse([x - r * .88, y - r * .88, x + r * .88, y + r * .88], fill=mix(glow, core, .55))
+    d.ellipse([x - r * .82, y - r * .86, x + r * .62, y + r * .58], fill=rgb(core))
+    d.ellipse([x - r * .55, y - r * .6, x + r * .05, y], fill=mix(core, "#FFFFFF", .7))
 
 
 def hill(d, im, base, height, color, rng):
@@ -169,10 +245,16 @@ def scene(kind, w, h, seed):
     some = lambda n: range(max(3, round(W * H / 90000 * n)))
     if kind == "farm":
         d = bands(im, ["#2E6E9E", "#5FA6C4", "#A9D3C8", "#F6DFA4"])
-        d.ellipse([W * .72, H * .08, W * .72 + 60, H * .08 + 60], fill=rgb("#FFE9A0"))
-        d.ellipse([W * .72 + 7, H * .08 + 7, W * .72 + 53, H * .08 + 53], fill=rgb("#FFF6D0"))
-        for _ in some(6):
-            cloud(d, rng.randrange(W), rng.randrange(int(H * .45)), rng.uniform(5, 11), rgb("#EAF6F2"), rgb("#BFDDE0"))
+        sun(im, W * .5, 52, 13, "#FFF3B8", "#FFC65C")
+        d = ImageDraw.Draw(im)
+        spread = max(1, W * H // 60000)
+        for i in range(spread):  # big ones in front, small ones far off
+            for size in (rng.uniform(8, 11), rng.uniform(15, 21)):
+                x, y = (i + rng.random()) * W / spread, rng.uniform(.03, .42) * H
+                if abs(x - W * .5) < 26 + size * 2.4 and y < 82:
+                    y = 82 + size  # not in front of the sun
+                cloud(d, x, y, size,
+                      [rgb(c) for c in ("#8FBFD6", "#C9E4EA", "#EDF8F6", "#FFFFFF")])
         for i, c in enumerate(("#5E9A74", "#4C8A55", "#3E7A42", "#336A35")):
             tops = hill(d, im, H * (.5 + .13 * i), H * .05, rgb(c), rng)
             for _ in some(26):  # bushes, flowers and crops
@@ -243,9 +325,17 @@ def scene(kind, w, h, seed):
             d.point([(x, y), (x + 1, y)], fill=rgb("#FFC765"))
     elif kind == "sky":
         d = bands(im, ["#2B4C8C", "#4A7DBE", "#8BB8DE", "#F3C9A5", "#F7A98A"])
-        for _ in some(16):
-            y = rng.randrange(H)
-            cloud(d, rng.randrange(W), y, rng.uniform(5, 16), mix("#DCEBF7", "#FFE3D0", y / H), mix("#A9C6E2", "#EDB7A2", y / H))
+        sun(im, W * .5, 52, 14, "#FFF6D2", "#FFD27A")
+        d = ImageDraw.Draw(im)
+        spots = [(W * .5, 52, 12)]  # the sun
+        for _ in some(60):  # spread out, so that the sky stays open between them
+            x, y, size = rng.randrange(W), rng.randrange(H), rng.choice((9, 12, 17, 24)) * rng.uniform(.9, 1.15)
+            if all(abs(x - a) > (size + b) * 2.4 or abs(y - c) > (size + b) * 1.15 for a, c, b in spots):
+                spots.append((x, y, size))
+        for x, y, size in spots[1:]:
+            t = y / H
+            cloud(d, x, y, size, [mix(a, b, t) for a, b in (
+                ("#6E95C9", "#D98F8C"), ("#B5CFEA", "#F6BFA8"), ("#DCEAF8", "#FFDCC4"), ("#FFFFFF", "#FFF4E2"))])
     elif kind == "nether":
         d = bands(im, ["#2A0E14", "#4B1418", "#6E1D1A", "#A33A1C", "#E0742A"])
         for i, c in enumerate(("#4A1519", "#350F15", "#230A10")):

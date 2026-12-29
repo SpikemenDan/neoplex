@@ -8,7 +8,7 @@ hover_text_color: #FFE08A
 quest_completed_color: #FF8FE36A
 quest_started_color: #FFFFD75E
 quest_not_started_color: #FFFFFFFF
-quest_locked_color: #FFC4CBDD
+quest_locked_color: #FFE3E6EE
 dependency_line_completed_color: #8FE36A
 dependency_line_uncompleted_color: #FFFFE9A8
 dependency_line_unavailable_color: #B4E8ECF8

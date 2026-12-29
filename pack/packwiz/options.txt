@@ -5,3 +5,17 @@ key_key.ftbquests.gui_editor.select_none:key.keyboard.unknown
 key_key.createmarketplace.open_market:key.keyboard.semicolon
 key_iris.keybind.reload:key.keyboard.unknown
 key_iris.keybind.toggleShaders:key.keyboard.grave.accent
+key_key.recruits.map_screen_key:key.keyboard.unknown
+key_key.saveToolbarActivator:key.keyboard.unknown
+key_key.loadToolbarActivator:key.keyboard.unknown
+key_key.mute_microphone:key.keyboard.unknown
+key_key.voice_chat_group:key.keyboard.unknown
+key_key.disable_voice_chat:key.keyboard.unknown
+key_key.hide_icons:key.keyboard.unknown
+key_key.curios.open.desc:key.keyboard.unknown
+key_gui.xaero_new_waypoint:key.keyboard.unknown
+key_key.recruits.team_screen_key:key.keyboard.unknown
+key_key.oneenoughitem.open_editor:key.keyboard.unknown
+key_placebo.toggleWings:key.keyboard.unknown
+key_placebo.toggleTrails:key.keyboard.unknown
+key_key.push_to_talk:key.keyboard.x

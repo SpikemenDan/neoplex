@@ -6,12 +6,13 @@
 Wine "years" are called Vintages. quests/ holds the quest book's pictures, drawn by ../farming/quests/build_quests.py,
 and ftb_quests_theme.txt its colors and arrows.
 """
+import base64
 import json
 import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.1.1"
+VERSION = "1.2.1"
 NAMES = {
     "vinery": {
         "tooltip.vinery.age": "Vintage %s",
@@ -20,6 +21,8 @@ NAMES = {
         "advancement.vinery.vintage_perfection.desc": "Obtain a bottle of Miss Lilitus Wine at Vintage 15.",
     },
 }
+# A clear 1x1 picture
+EMPTY = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABh6FO1AAAAABJRU5ErkJggg==")
 LANGUAGES = ["en_us", "en_gb", "en_ca", "en_au", "en_nz"]
 TOML = f'''modLoader = "lowcodefml"
 loaderVersion = "[1,)"
@@ -53,6 +56,12 @@ def main(output):
         add("assets/ftbquests/ftb_quests_theme.txt", (here / "ftb_quests_theme.txt").read_text())
         for picture in sorted((here / "quests").glob("*.png")):
             add(f"assets/neoplexnames/textures/quests/{picture.name}", picture.read_bytes())
+        for shape in sorted((here / "quests" / "shapes").iterdir()):
+            folder = f"assets/ftbquests/textures/shapes/neoplex_{shape.name}"
+            for layer in ("outline", "shape"):
+                add(f"{folder}/{layer}.png", (shape / f"{layer}.png").read_bytes())
+                add(f"{folder}/{layer}.png.mcmeta", '{"texture": {"blur": true}}')
+            add(f"{folder}/background.png", EMPTY)  # the game wants this layer too
 
 
 if __name__ == "__main__":
