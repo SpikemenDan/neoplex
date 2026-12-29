@@ -26,7 +26,7 @@ import org.joml.Matrix4f;
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
     static final double RANGE = 16.0;
-    static final float MAX_ALPHA = 0.55f, HEIGHT = 0.9f;
+    static final float MAX_ALPHA = 0.7f, HEIGHT = 0.9f;
     /** Green around players' Safe Zones, blue around government land. */
     static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xF0, 0x70}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
