@@ -77,6 +77,7 @@ public final class StatusService {
             // Never flip mid-fight; it lands as soon as the fight ends.
             if (CombatTracker.isTagged(e.getKey())) continue;
             r.status = r.pendingStatus;
+            if (r.status != Status.PROTECTED) r.freeDays = 0; // free insurance days end when someone stops being a Settler
             if (r.status == Status.PROTECTED) ProtectionFee.onBecameProtected(r);
             r.pendingStatus = null;
             r.pendingFeePaid = 0;
@@ -94,6 +95,7 @@ public final class StatusService {
         PlayerRecord r = data.player(id);
         if (s == Status.PROTECTED && r.status != Status.PROTECTED) ProtectionFee.onBecameProtected(r);
         r.status = s;
+        if (s != Status.PROTECTED) r.freeDays = 0; // free insurance days end when someone stops being a Settler
         r.pendingStatus = null;
         r.pendingFeePaid = 0;
         r.debtRevocation = false;

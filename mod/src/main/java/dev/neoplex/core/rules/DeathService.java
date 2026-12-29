@@ -59,6 +59,7 @@ public final class DeathService {
             int hours = Config.DEBT_GRACE_HOURS.get();
             if (hours == 0) {
                 r.status = Status.PLUNDERER;
+                r.freeDays = 0; // free insurance days end when someone stops being a Settler
                 r.pendingStatus = null;
                 r.debtRevocation = false;
                 msg += " You can't afford insurance, so you are now a Drifter.";
