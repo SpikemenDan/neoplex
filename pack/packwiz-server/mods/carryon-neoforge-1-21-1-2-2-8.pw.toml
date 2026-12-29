@@ -1,0 +1,8 @@
+name = "carryon-neoforge-1.21.1-2.2.8"
+filename = "carryon-neoforge-1.21.1-2.2.8.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/joEfVgkn/versions/2Zp8DMwR/carryon-neoforge-1.21.1-2.2.8.jar"
+hash-format = "sha1"
+hash = "8c82ba56cc0341633ecebde9480c69cc48d98ddf"

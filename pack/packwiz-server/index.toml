@@ -13,6 +13,10 @@ file = "config/candlelight-common.toml"
 hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
 
 [[files]]
+file = "config/carryon-common.toml"
+hash = "e0602ced3c3c05be4f3b3f92bb9b2a70629a84e2dfa668fca53de348a5b72619"
+
+[[files]]
 file = "config/coreprotectneo-common.toml"
 hash = "5a7ebaff8077bc13a1a452bc443dc3a8212662a83f44cee1bfb997b1a7e7025d"
 
@@ -254,6 +258,11 @@ metafile = true
 [[files]]
 file = "mods/c2me-neoforge-mc1-21-1-0-4-0-alpha-0-124.pw.toml"
 hash = "3a8bbf1e3a423933f77f200aa8e3b05e26e1e1f90fe24f07926bee45813190f9"
+metafile = true
+
+[[files]]
+file = "mods/carryon-neoforge-1-21-1-2-2-8.pw.toml"
+hash = "fab419fc81d125ca0864aa708610d65c3df548c5c07ee3c73ba7526c70129338"
 metafile = true
 
 [[files]]
