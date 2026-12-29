@@ -10,6 +10,7 @@ public final class PlayerRecord {
     public Status pendingStatus;      // null when no switch is queued
     public long switchAtMillis;       // wall-clock time the queued switch takes effect
     public long pendingFeePaid;       // joining fee paid for the queued switch, refunded if it is cancelled
+    public final java.util.Map<String, Long> purse = new java.util.LinkedHashMap<>(); // coin id -> count, carried without a slot
     public boolean cashFirst;         // pay with carried coins before the bank (player preference, set at a bank)
     public boolean debtRevocation;    // the queued switch to Plunderer is because of death debt (cancelled once it's paid)
     public long debt;                 // spurs owed to the government
@@ -53,6 +54,11 @@ public final class PlayerRecord {
             t.putBoolean("debtRevocation", debtRevocation);
             if (pendingFeePaid > 0) t.putLong("pendingFee", pendingFeePaid);
         }
+        if (!purse.isEmpty()) {
+            CompoundTag pu = new CompoundTag();
+            purse.forEach((k, v) -> { if (v > 0) pu.putLong(k, v); });
+            t.put("purse", pu);
+        }
         t.putBoolean("cashFirst", cashFirst);
         t.putInt("owedHours", owedHours);
         t.putBoolean("diedSinceFee", diedSinceFee);
@@ -86,6 +92,8 @@ public final class PlayerRecord {
             r.debtRevocation = t.getBoolean("debtRevocation");
             r.pendingFeePaid = t.getLong("pendingFee");
         }
+        CompoundTag pu = t.getCompound("purse");
+        for (String k : pu.getAllKeys()) if (pu.getLong(k) > 0) r.purse.put(k, pu.getLong(k));
         r.cashFirst = t.getBoolean("cashFirst");
         r.owedHours = t.getInt("owedHours");
         r.diedSinceFee = t.getBoolean("diedSinceFee");

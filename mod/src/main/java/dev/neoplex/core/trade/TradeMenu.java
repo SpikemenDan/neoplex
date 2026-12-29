@@ -88,7 +88,7 @@ public final class TradeMenu extends AbstractContainerMenu {
                     stepNames[i] + " to your money offer", ChatFormatting.YELLOW, "Right-click to take it back off", "Paid from your bank"));
         }
         display.setItem(MY_MONEY, named(new ItemStack(Items.GOLD_INGOT), "Your money: " + Economies.fmt(session.money[side]), ChatFormatting.GOLD,
-                "Bank: " + Economies.fmt(Economies.get().bank(player.getUUID()))));
+                (dev.neoplex.core.economy.Purse.enabled() ? "Cash: " + Economies.fmt(Economies.get().carried(player)) : "Bank: " + Economies.fmt(Economies.get().bank(player.getUUID())))));
         display.setItem(THEIR_MONEY, named(new ItemStack(Items.GOLD_INGOT), "Their money: " + Economies.fmt(session.money[other]), ChatFormatting.GOLD));
         display.setItem(MY_VALUE, valueIcon("Your offer", side));
         display.setItem(THEIR_VALUE, valueIcon("Their offer", other));

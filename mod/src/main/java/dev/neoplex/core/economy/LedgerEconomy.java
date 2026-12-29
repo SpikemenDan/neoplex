@@ -45,7 +45,7 @@ public final class LedgerEconomy implements Economy {
         return sum;
     }
 
-    @Override public long carried(ServerPlayer player) { return 0; }
+    @Override public long carried(ServerPlayer player) { return Purse.value(player); }
 
-    @Override public long takeCarried(ServerPlayer player, long amount) { return 0; }
+    @Override public long takeCarried(ServerPlayer player, long amount) { long t = Purse.take(player, amount); if (t > 0) Purse.sync(player); return t; }
 }

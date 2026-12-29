@@ -47,6 +47,8 @@ final class PricesMenu {
 
     /** Which market deals in an item: "gov", "farm", or null when neither does. */
     static String market(String id) {
+        var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        if (item.getDefaultMaxStackSize() <= 1) return null; // the counters only take things that stack
         if (Warehouse.importGood(id) || Warehouse.farmGood(id)) return FARM;
         if (Warehouse.rawGood(id)) return GOV;
         return null;
