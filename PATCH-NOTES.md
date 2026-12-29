@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.51 (December 29, 2026)
+
+- **Land borders:** a thin, clean line on the ground with a soft glow above it. F1 hides them, and you can switch them off with Show Borders on the Land page of the Neoplex menu (J). That only changes your own screen.
+
 ## 0.1.50 (December 29, 2026)
 
 - **Quieter chat:** small confirmations like land bought or quest money show as one line above your hotbar. Dock receipts, building alerts and port closings wait under Notices on the Status page, and when you log in you see how many are new. Robberies, bounties, warrants and debt still show in chat.
