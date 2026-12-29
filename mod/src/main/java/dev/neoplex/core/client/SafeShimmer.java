@@ -179,7 +179,8 @@ public final class SafeShimmer {
             if (y > near + 8) continue;
             var st = mc.level.getBlockState(pos.set(x, y - 1, z));
             if (!st.blocksMotion() || skip(st.getBlock())) continue;
-            if (!mc.level.getBlockState(pos.set(x, y, z)).blocksMotion()) return y;
+            var up = mc.level.getBlockState(pos.set(x, y, z));
+            if (!up.blocksMotion() || skip(up.getBlock())) return y; // a fence on the floor counts as open space
         }
         return near;
     }
