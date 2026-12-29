@@ -2,6 +2,11 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.50 (December 29, 2026)
+
+- **Quieter chat:** small confirmations like land bought or quest money show as one line above your hotbar. Dock receipts, building alerts and port closings wait under Notices on the Status page, and when you log in you see how many are new. Robberies, bounties, warrants and debt still show in chat.
+- Advancement messages are off, and backup messages only go to the host.
+
 ## 0.1.49 (December 29, 2026)
 
 - **Land name:** under the minimap, one small centered line shows the land you're on, by its name or as "X's Claim". It's green for players' land and blue for government land.
