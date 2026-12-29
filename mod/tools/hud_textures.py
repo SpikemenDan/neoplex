@@ -183,7 +183,4 @@ def disc(name, body, rim, glow):
 
 for n in SEASONS:
     rosette(n)
-sky()
-disc("sun", "#ffd34d", "#d98d12", "#fff2a0")
-disc("moon", "#eef2ff", "#9aa6c8", "#c8d4ff")
 print("written to", OUT)

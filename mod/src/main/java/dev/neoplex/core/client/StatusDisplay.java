@@ -224,7 +224,7 @@ public final class StatusDisplay {
         }
         int noteH = Math.round(note * 9);
         int h = 24;                                   // season line
-        if (overworld) h += 26;                       // the time and the sky
+        if (overworld) h += 18;                       // the time
         if (s != null) h += 6 + 14 + noteH + 14;      // a little space, place, note, bank
         h += 6;
 
@@ -251,8 +251,7 @@ public final class StatusDisplay {
             g.pose().scale(1.5f, 1.5f, 1f);
             g.drawString(font, clock, 0, 0, INK, true);
             g.pose().popPose();
-            drawSky(g, x + 8, ty + 17, w - 16, mc.level.getDayTime() % 24000L);
-            ty += 26;
+            ty += 18;
         }
         if (s != null) {
             ty += 6;
@@ -343,16 +342,6 @@ public final class StatusDisplay {
         StringBuilder b = new StringBuilder();
         for (String part : p.split(" ")) if (!part.isEmpty()) b.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1)).append(' ');
         return b.toString().trim();
-    }
-
-    /** The day as a small painted sky in a framed slot, with the sun or moon riding along it. */
-    static void drawSky(GuiGraphics g, int x, int y, int bw, long ticks) {
-        float dayPos = ((ticks + 6000) % 24000) / 24000f; // 0 ticks = 6 AM; the sky runs midnight to midnight
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        g.blit(hud("sky"), x, y, bw, 5, 0, 0, 256, 16, 256, 16);
-        int mx = x + Math.round(dayPos * (bw - 1));
-        boolean sun = dayPos > 0.25f && dayPos < 0.77f;
-        g.blit(hud(sun ? "sun" : "moon"), mx - 4, y - 2, 8, 8, 0, 0, 16, 16, 16, 16);
     }
 
     /** Sky colour across a day, midnight to midnight. */
