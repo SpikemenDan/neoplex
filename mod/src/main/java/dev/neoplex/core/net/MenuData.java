@@ -86,7 +86,7 @@ public final class MenuData {
         } else if (!r.notices.isEmpty()) {
             int unread = 0;
             for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
-            st.add(Row.link("minecraft:paper", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
+            st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
                     dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
         }
         tabs.add(new Tab("Status", st));
