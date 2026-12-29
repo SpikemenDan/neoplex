@@ -26,6 +26,21 @@ var keyFixes = []keyFix{
 	{name: "key_iris.keybind.toggleShaders", from: "key.keyboard.k", to: "key.keyboard.grave.accent"},
 	// Recruits' claim map opens over the world map on M, hiding the land claims.
 	{name: "key_key.recruits.map_screen_key", from: "key.keyboard.m", to: "key.keyboard.unknown", mod: "recruits"},
+	// Keys that clash with ones players use often, or that do nothing on a
+	// survival server. The voice chat menu (V) still has mute, groups and
+	// turning voice chat off; Curios has a button in the inventory.
+	{name: "key_key.saveToolbarActivator", from: "key.keyboard.c", to: "key.keyboard.unknown"},
+	{name: "key_key.loadToolbarActivator", from: "key.keyboard.x", to: "key.keyboard.unknown"},
+	{name: "key_key.mute_microphone", from: "key.keyboard.m", to: "key.keyboard.unknown", mod: "voicechat"},
+	{name: "key_key.voice_chat_group", from: "key.keyboard.g", to: "key.keyboard.unknown", mod: "voicechat"},
+	{name: "key_key.disable_voice_chat", from: "key.keyboard.n", to: "key.keyboard.unknown", mod: "voicechat"},
+	{name: "key_key.hide_icons", from: "key.keyboard.h", to: "key.keyboard.unknown", mod: "voicechat"},
+	{name: "key_key.curios.open.desc", from: "key.keyboard.g", to: "key.keyboard.unknown", mod: "curios"},
+	{name: "key_gui.xaero_new_waypoint", from: "key.keyboard.b", to: "key.keyboard.unknown", mod: "xaerominimap"},
+	{name: "key_key.recruits.team_screen_key", from: "key.keyboard.u", to: "key.keyboard.unknown", mod: "recruits"},
+	{name: "key_key.oneenoughitem.open_editor", from: "key.keyboard.r", to: "key.keyboard.unknown", mod: "oneenoughitem"},
+	{name: "key_placebo.toggleWings", from: "key.keyboard.keypad.8", to: "key.keyboard.unknown", mod: "placebo"},
+	{name: "key_placebo.toggleTrails", from: "key.keyboard.keypad.9", to: "key.keyboard.unknown", mod: "placebo"},
 }
 
 // keyFix changes one shortcut. mod is part of the file name of a mod it has
