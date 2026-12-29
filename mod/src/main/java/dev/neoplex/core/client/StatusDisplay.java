@@ -148,8 +148,8 @@ public final class StatusDisplay {
     }
 
     // Paper and ink, like the quest book and the Neoplex menu
-    static final int CREAM = 0xFFFCF8F1, CREAM_LOW = 0xFFF4ECDF, BEHIND = 0xFFE8DCCB, EDGE = 0xFF5B4632, INK = 0xFF3A2E25,
-            SOFT_INK = 0xFF8A7B6A, SAFE_INK = 0xFF2E7D46, ROGUE_INK = 0xFFB8322A, SLOT = 0xFFB49A7A;
+    static final int CREAM = 0xFFFCF8F1, CREAM_LOW = 0xFFF4ECDF, BEHIND = 0xFFE8DCCB, EDGE = 0xFF5B4632, INK = 0xFFFFFFFF,
+            SOFT_INK = 0xFFD0D0D0, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, SLOT = 0xFFB49A7A;
 
     /** Season colours: main, dark, light. The frame, ribbon and rosette all take them, so the season reads at a glance. */
     static int[] seasonColors(String key) {
@@ -198,11 +198,11 @@ public final class StatusDisplay {
         }
         boolean compact = mode == ClientConfig.Mode.COMPACT;
         long sincePlace = now - placeAt;
-        float note = s == null || compact ? 0f : sincePlace < 250 ? sincePlace / 250f : sincePlace < NOTE_MS - 400 ? 1f : sincePlace < NOTE_MS ? (NOTE_MS - sincePlace) / 400f : 0f;
+        float note = s == null || compact || (!s.safe() && graceLeft(s, now) > 0) ? 0f : sincePlace < 250 ? sincePlace / 250f : sincePlace < NOTE_MS - 400 ? 1f : sincePlace < NOTE_MS ? (NOTE_MS - sincePlace) / 400f : 0f;
         int graceLeft = s == null || s.safe() ? 0 : (int) Math.ceil((roguedAt + s.grace() * 1000L - now) / 1000.0);
         String noteText = s == null ? "" : s.safe()
                 ? "Safe Zone" + (s.owner().isEmpty() ? "" : " · " + s.owner())
-                : graceLeft > 0 ? "Grace " + graceLeft + "s" : "Anything goes";
+                : graceLeft > 0 ? "" : "Anything goes";
         String key = overworld ? seasonKey(season) : "none";
         int[] sc = seasonColors(key);
         String bank = s == null ? "" : bankText(s.bank(), now);
@@ -218,7 +218,7 @@ public final class StatusDisplay {
         w = Math.max(w, 30 + font.width(titleC) + (day.isEmpty() ? 0 : dayW + 8) + 8);
         if (overworld) w = Math.max(w, 10 + Math.round(font.width(clock) * 1.5f) + 10);
         if (s != null) {
-            w = Math.max(w, 22 + font.width(s.place()) + 8);
+            w = Math.max(w, 22 + font.width(s.place() + " (00)") + 8);
             w = Math.max(w, 22 + font.width(bank) + (s.debt().isEmpty() ? 0 : 6 + font.width("owes " + s.debt())) + 8);
             if (note > 0) w = Math.max(w, 22 + Math.round(font.width(noteText) * 0.75f) + 8);
         }
@@ -241,7 +241,7 @@ public final class StatusDisplay {
         // Season: a small rosette and the name in the season's own colour; the day as a quiet extra
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         g.blit(hud("rosette_" + key), x + 4, y + 3, 18, 18, 0, 0, 64, 64, 64, 64);
-        g.drawString(font, titleC, x + 25, y + 8, 0xFF000000 | (sc[1] & 0xFFFFFF), false);
+        g.drawString(font, titleC, x + 25, y + 8, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
         if (!day.isEmpty()) small(g, font, day, x + w - 7 - dayW, y + 9, SOFT_INK);
 
         int ty = y + 24;
@@ -249,7 +249,7 @@ public final class StatusDisplay {
             g.pose().pushPose();
             g.pose().translate(x + 8, ty, 0);
             g.pose().scale(1.5f, 1.5f, 1f);
-            g.drawString(font, clock, 0, 0, INK, false);
+            g.drawString(font, clock, 0, 0, INK, true);
             g.pose().popPose();
             drawSky(g, x + 8, ty + 17, w - 16, mc.level.getDayTime() % 24000L);
             ty += 26;
@@ -260,7 +260,7 @@ public final class StatusDisplay {
             g.pose().pushPose();
             if (slide > 0) g.pose().translate(slide * 24, 0, 0);
             dot(g, x + 10, ty + 2, s.safe(), pulse(now - placeAt));
-            g.drawString(font, s.place(), x + 22, ty, alpha(s.safe() ? SAFE_INK : ROGUE_INK, 1f - slide), false);
+            g.drawString(font, s.place() + (graceLeft > 0 ? " (" + graceLeft + ")" : ""), x + 22, ty, alpha(s.safe() ? SAFE_INK : ROGUE_INK, 1f - slide), true);
             g.pose().popPose();
             ty += 14;
             if (noteH > 0) {
@@ -270,16 +270,12 @@ public final class StatusDisplay {
                 ty += noteH;
             }
             coinMark(g, x + 10, ty + 1);
-            g.drawString(font, bank, x + 22, ty, INK, false);
-            if (!s.debt().isEmpty()) g.drawString(font, "owes " + s.debt(), x + 28 + font.width(bank), ty, ROGUE_INK, false);
+            g.drawString(font, bank, x + 22, ty, INK, true);
+            if (!s.debt().isEmpty()) g.drawString(font, "owes " + s.debt(), x + 28 + font.width(bank), ty, ROGUE_INK, true);
             if (bankDelta != 0 && now - bankChangedAt < 2500) {
                 float t = (now - bankChangedAt) / 2500f;
                 String d = (bankDelta > 0 ? "+" : "−") + String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta));
-                g.drawString(font, d, x + w - 8 - font.width(d), ty - Math.round(t * 6), alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - t * t), false);
-            }
-            if (graceLeft > 0) { // a thin red line that drains while you can't be hurt yet
-                float leftT = Math.max(0f, (roguedAt + s.grace() * 1000L - now) / (s.grace() * 1000f));
-                g.fill(x + 3, y + h - 3, x + 3 + Math.round((w - 6) * leftT), y + h - 2, ROGUE_INK);
+                g.drawString(font, d, x + w - 8 - font.width(d), ty - Math.round(t * 6), alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - t * t), true);
             }
         }
     }
@@ -288,7 +284,7 @@ public final class StatusDisplay {
     static void renderCompact(GuiGraphics g, Minecraft mc, Font font, StatusPayload s, String bank, String clock, boolean overworld, int[] sc, String key) {
         int w = 6;
         if (overworld) w += 18 + font.width(clock) + 6;
-        if (s != null) w += (overworld ? 9 : 0) + 12 + font.width(bank) + 6;
+        if (s != null) w += (overworld ? 9 : 0) + 12 + font.width(bank) + 6 + font.width(" (00)");
         if (w <= 6) return;
         int h = 20;
         int sw = g.guiWidth(), shh = g.guiHeight();
@@ -302,24 +298,19 @@ public final class StatusDisplay {
         if (overworld) {
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();
             g.blit(hud("rosette_" + key), tx, y + 2, 16, 16, 0, 0, 64, 64, 64, 64);
-            g.drawString(font, clock, tx + 18, y + 6, INK, false);
+            g.drawString(font, clock, tx + 18, y + 6, INK, true);
             tx += 18 + font.width(clock) + 6;
         }
         if (s != null) {
-            if (overworld) { g.fill(tx, y + 5, tx + 1, y + h - 5, 0xFFE2D6C4); tx += 7; }
+            if (overworld) { g.fill(tx, y + 5, tx + 1, y + h - 5, 0x80FFFFFF); tx += 7; }
             dot(g, tx + 2, y + 8, s.safe(), 0f);
-            g.drawString(font, bank, tx + 10, y + 6, INK, false);
+            g.drawString(font, bank, tx + 10, y + 6, INK, true);
+            int gl = graceLeft(s, net.minecraft.Util.getMillis());
+            if (gl > 0) g.drawString(font, "(" + gl + ")", tx + 14 + font.width(bank), y + 6, ROGUE_INK, true);
         }
     }
 
-    /** The card: cream paper with a thin edge in the season's colour and a soft shadow. */
-    static void card(GuiGraphics g, int x, int y, int w, int h, int[] sc) {
-        for (int k = 1; k <= 3; k++) g.fill(x + 1 + k, y + 1 + k, x + w - 1 + k, y + h - 1 + k, (0x12 - k * 4) << 24);
-        int edge = 0xFF000000 | (sc[0] & 0xFFFFFF);
-        g.fill(x + 1, y, x + w - 1, y + h, edge);
-        g.fill(x, y + 1, x + w, y + h - 1, edge);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, CREAM);
-    }
+        static void card(GuiGraphics g, int x, int y, int w, int h, int[] sc) {} // no box: text straight on the screen, like Sunlit Valley
 
     /** A small round dot: green in a Safe Zone, red in the Rogue Lands. */
     static void dot(GuiGraphics g, int x, int y, boolean safe, float pulse) {
@@ -341,9 +332,11 @@ public final class StatusDisplay {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(0.75f, 0.75f, 1f);
-        g.drawString(font, text, 0, 0, color, false);
+        g.drawString(font, text, 0, 0, color, true);
         g.pose().popPose();
     }
+
+    static int graceLeft(StatusPayload s, long now) { return s.safe() ? 0 : (int) Math.ceil((roguedAt + s.grace() * 1000L - now) / 1000.0); }
 
     static String dimensionName(ClientLevel level) {
         String p = level.dimension().location().getPath().replace('_', ' ');
