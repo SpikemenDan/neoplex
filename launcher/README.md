@@ -69,8 +69,8 @@ curl -L https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-
 After the first time, a desktop also has it in the app menu. The terminal version asks the same things as the steps below; `./neoplex-server --terminal` picks it on a desktop.
 
 1. Open Neoplex-Server.exe on Windows, or unzip Neoplex-Server-Mac.zip and move the app to Applications. The security warnings are the same as above.
-2. Press **Install server**. It goes into a `Neoplex Server` folder in your user folder; the pencil picks another place.
-3. Read Minecraft's EULA and press **Accept and start**.
+2. Press **Install**. It goes into a `Neoplex Server` folder in your user folder; the pencil picks another place.
+3. Read Minecraft's EULA and press **Accept**.
 4. Add the players, including yourself, because the whitelist is on. When the server is on, open **Console** and type `auth whitelist add ONLINE <name>` for someone who owns Minecraft, or `auth whitelist add OFFLINE <name>` for someone who doesn't.
 
 **Stop** saves the world first. **Console** shows what the server says and takes commands. **Start with the PC** opens the app and starts the server when you sign in to Windows or a Mac. Closing the window while the server is on asks first, and the PC doesn't go to sleep while it's on.
