@@ -5,7 +5,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 ## 0.1.45 (coming soon)
 
 - **Hoe harvest:** right-click a grown crop with a hoe to harvest it, and it replants itself. One plant at a time, and only with a hoe. Crops picked this way pay the same farm tax as breaking them.
-- **Fights:** a fight that starts outside carries on for 15 seconds onto someone else's land (never your own), and pets or bystanders aren't dragged in. A death ends the fight.
+- **Fights:** a fight that starts outside carries on onto someone else's land (never your own) until 15 seconds pass without a hit, and pets or bystanders aren't dragged in. A death ends the fight.
 
 ## 0.1.44.1 (December 29, 2026)
 
