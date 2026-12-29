@@ -104,6 +104,12 @@ public final class NeoplexCore {
             if (Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.get() == 256L) Config.PLUNDERER_WARRANT_PRICE_PER_CHUNK.set(64L);
             if (Config.PLUNDERER_LAND_FEE_PER_CHUNK.get() == 32L) Config.PLUNDERER_LAND_FEE_PER_CHUNK.set(8L);
         }
+        // New players start as Settlers now: move servers still on the old Drifter default
+        if (!d.extra.getBoolean("settlerStart")) {
+            d.extra.putBoolean("settlerStart", true);
+            changed = true;
+            if ("PLUNDERER".equals(Config.DEFAULT_STATUS.get())) Config.DEFAULT_STATUS.set("PROTECTED");
+        }
         if (changed) {
             d.setDirty();
             Config.SPEC.save();
