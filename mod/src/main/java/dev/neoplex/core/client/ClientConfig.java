@@ -16,7 +16,8 @@ public final class ClientConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Neoplex status display").push("display");
         CORNER = b.comment("Corner of the screen it sits in").defineEnum("corner", Corner.TOP_RIGHT);
-        MODE = b.comment("FULL (three lines), COMPACT (one line) or HIDDEN. The J key cycles these in game.").defineEnum("mode", Mode.FULL);
+        // A new name, so everyone starts on the compact strip (the old "mode" setting is ignored)
+        MODE = b.comment("COMPACT (one line), FULL (season, time, place and bank) or HIDDEN. The period key cycles these in game.").defineEnum("displayMode", Mode.COMPACT);
         OFFSET_X = b.comment("Extra distance from the side, in GUI pixels (move it clear of other mods' displays)").defineInRange("offsetX", 4, 0, 400);
         OFFSET_Y = b.comment("Extra distance from the top or bottom, in GUI pixels").defineInRange("offsetY", 4, 0, 400);
         b.pop();
