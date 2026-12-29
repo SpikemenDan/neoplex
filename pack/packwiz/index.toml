@@ -165,6 +165,10 @@ file = "config/recruits-server.toml"
 hash = "279247287342b247e3e275b00222fc386ac27528fae1880340c34632ebeb2693"
 
 [[files]]
+file = "config/rightclickharvest.json5"
+hash = "39ec6341d83a57d6353cc1b55337f6e48388845cd9a08e6e21f218497a5090cd"
+
+[[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
 
@@ -489,6 +493,11 @@ hash = "eb74cdbea22d10231d5e7af06ca8d20c2e759be0a2aeef909f72e029e60850cd"
 metafile = true
 
 [[files]]
+file = "mods/jamlib-neoforge-1-3-6-1-21-1.pw.toml"
+hash = "688ad7bbdebb79593d6c620efda9d1625b9e9f59c8e13ad3de7719793afbaba9"
+metafile = true
+
+[[files]]
 file = "mods/jei-1-21-1-neoforge-19-76-1-484.pw.toml"
 hash = "2c922cdc5fafa6bbb685392dab2f3930cd82e170dc028aa0e997b0f218bd277e"
 metafile = true
@@ -599,16 +608,16 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.26.0.jar"
-hash = "06070052f6b83d7d5a23d614805d30829853c05953e1bf0fe083a5e72c7e41ae"
+file = "mods/neoplex-core-0.26.1.jar"
+hash = "34afa4d29fda4877db3f10f161596b42da01a8263be738d3fa92e3d42d722e87"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.3.0.jar"
-hash = "b28a794fe7441ca5e65f81d073762b266917328acdc0a43381ded3f535070107"
+file = "mods/neoplex-fixes-1.3.2.jar"
+hash = "125ea8dd122b5b795b115fc82315deda313368b2723bc232c13a932afa8478e5"
 
 [[files]]
 file = "mods/neoplex-names-1.2.1.jar"
@@ -682,6 +691,11 @@ metafile = true
 [[files]]
 file = "mods/recruits-1-21-1-1-15-2.pw.toml"
 hash = "f92b052614d6d9547b2399b5df9c1507d5d521225ded68cba7f6be87121afbd5"
+metafile = true
+
+[[files]]
+file = "mods/rightclickharvest-neoforge-4-7-2-1-21-1.pw.toml"
+hash = "94a22878d0f1c5168dff55023a942730e95564eefc41bf9b5eadd09aa05ec848"
 metafile = true
 
 [[files]]

@@ -24,5 +24,6 @@ public final class NeoplexFixes {
         BIOME_MODIFIERS.register(modBus);
         modBus.addListener(RetiredStations::hideFromCreative);
         NeoForge.EVENT_BUS.register(RetiredStations.class);
+        NeoForge.EVENT_BUS.register(StopThreads.class);
     }
 }

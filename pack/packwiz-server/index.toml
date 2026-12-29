@@ -177,6 +177,10 @@ file = "config/recruits-server.toml"
 hash = "279247287342b247e3e275b00222fc386ac27528fae1880340c34632ebeb2693"
 
 [[files]]
+file = "config/rightclickharvest.json5"
+hash = "39ec6341d83a57d6353cc1b55337f6e48388845cd9a08e6e21f218497a5090cd"
+
+[[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
 
@@ -371,6 +375,11 @@ hash = "75b8fc4228ef999f5c58a8f083fdf7c855360f25917434f837431cf60da4da5e"
 metafile = true
 
 [[files]]
+file = "mods/dcintegration-neoforge-3-0-7-1-21.pw.toml"
+hash = "28191afb671d54a57121e721028a0af0c5c859bdac5de438cfb184ee9fd2ec6c"
+metafile = true
+
+[[files]]
 file = "mods/delightlib-26-05-18-1-21-neoforge.pw.toml"
 hash = "7bbd59bd0578e66198a4cec5e339f3251f04328693fdd47953945ec82871e66d"
 metafile = true
@@ -478,6 +487,11 @@ metafile = true
 [[files]]
 file = "mods/jade-1-21-1-neoforge-15-11-0.pw.toml"
 hash = "1ced97465cf3f5765616eabbf09f129e94da9949f94f673f500d76525d4ebd82"
+metafile = true
+
+[[files]]
+file = "mods/jamlib-neoforge-1-3-6-1-21-1.pw.toml"
+hash = "9579250987500674ad6fcf5c454152caf5d3b286537e2655f8835bab3e165424"
 metafile = true
 
 [[files]]
@@ -596,16 +610,16 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.26.0.jar"
-hash = "06070052f6b83d7d5a23d614805d30829853c05953e1bf0fe083a5e72c7e41ae"
+file = "mods/neoplex-core-0.26.1.jar"
+hash = "34afa4d29fda4877db3f10f161596b42da01a8263be738d3fa92e3d42d722e87"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.3.0.jar"
-hash = "b28a794fe7441ca5e65f81d073762b266917328acdc0a43381ded3f535070107"
+file = "mods/neoplex-fixes-1.3.2.jar"
+hash = "125ea8dd122b5b795b115fc82315deda313368b2723bc232c13a932afa8478e5"
 
 [[files]]
 file = "mods/netherportalfix-neoforge-1-21-1-21-1-1.pw.toml"
@@ -670,6 +684,11 @@ metafile = true
 [[files]]
 file = "mods/recruits-1-21-1-1-15-2.pw.toml"
 hash = "b08d1f4170bf249f63d5285c50ce18ad18ffcd0defaeee567f0e913868cde7d5"
+metafile = true
+
+[[files]]
+file = "mods/rightclickharvest-neoforge-4-7-2-1-21-1.pw.toml"
+hash = "bf8e79ead3e5dc147212f4c4cebf179033d9291a3a7c369d18711aaae35c98c3"
 metafile = true
 
 [[files]]

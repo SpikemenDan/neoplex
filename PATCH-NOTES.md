@@ -2,6 +2,16 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.46 (December 29, 2026)
+
+- **Discord chat:** the server's chat can be linked to our Discord, so you can talk between the game and Discord. Nothing to update on your side.
+- **Server restarts:** the server now closes properly when it's stopped after players have been on, so restarts are quicker.
+
+## 0.1.45 (December 29, 2026)
+
+- **Hoe harvest:** right-click a grown crop with a hoe to harvest it, and it replants itself. One plant at a time, and only with a hoe. Crops picked this way pay the same farm tax as breaking them.
+- **Fights:** a fight that starts outside carries on onto someone else's land (never your own) until 15 seconds pass without a hit, and pets or bystanders aren't dragged in. A death ends the fight.
+
 ## 0.1.44.1 (December 29, 2026)
 
 - **Joining fixed:** players could be sent back with "Invalid player data" when joining the server. That's fixed. Nothing changes in your game, so there's nothing to update.
