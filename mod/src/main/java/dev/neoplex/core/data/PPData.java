@@ -98,7 +98,9 @@ public final class PPData extends SavedData {
     public PlayerRecord player(UUID id) {
         return players.computeIfAbsent(id, k -> {
             setDirty();
-            return new PlayerRecord(Status.parse(Config.DEFAULT_STATUS.get(), Status.PLUNDERER));
+            PlayerRecord r = new PlayerRecord(Status.parse(Config.DEFAULT_STATUS.get(), Status.PLUNDERER));
+            if (r.status == Status.PROTECTED) r.freeDays = Config.NEW_SETTLER_FREE_DAYS.get(); // no joining fee, a few free days
+            return r;
         });
     }
 

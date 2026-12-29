@@ -26,12 +26,14 @@ import org.joml.Matrix4f;
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
     static final double RANGE = 16.0;
-    static final float MAX_ALPHA = 0.4f, HEIGHT = 0.9f;
+    static final float MAX_ALPHA = 0.55f, HEIGHT = 0.9f;
     /** Green around players' Safe Zones, blue around government land. */
     static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}, {0xFF, 0xF0, 0x70}};
     /** The Outskirts line is much lighter: you can still be attacked there. */
     static final float[] STRENGTH = {0, 1, 1, 0.5f};
     private static Boolean opac;
+    /** A soft pixel pattern with a bright line and a darker outline at the ground, so it shows in every biome. */
+    static final net.minecraft.resources.ResourceLocation TEXTURE = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(NeoplexCore.MOD_ID, "textures/misc/border.png");
 
     /** Claimed chunks are Safe Zones; Open Parties and Claims sends every claim to the game. */
     interface Claims { int kind(Minecraft mc, int cx, int cz); }
@@ -69,7 +71,7 @@ public final class SafeShimmer {
             }
 
         Matrix4f m = new Matrix4f(); // vertices are relative to the camera; the view goes on the shader's stack
-        BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         boolean drew = false;
         for (int dx = -2; dx <= 2; dx++)
             for (int dz = -2; dz <= 2; dz++) {
@@ -92,7 +94,8 @@ public final class SafeShimmer {
         stack.identity();
         stack.mul(e.getModelViewMatrix());
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        RenderSystem.setShaderTexture(0, TEXTURE);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
@@ -141,12 +144,13 @@ public final class SafeShimmer {
             int y = Math.max(ground(mc, bx, bz, py), ground(mc, bx - sz, bz - sx, py)); // both sides of the edge
             float x1 = (float) (bx - cam.x), z1 = (float) (bz - cam.z);
             float x2 = x1 + sx, z2 = z1 + sz;
-            float y0 = (float) (y + 0.02 - cam.y), y1 = y0 + HEIGHT;
+            float y0 = (float) (y + 0.01 - cam.y), y1 = y0 + HEIGHT;
             int ab = Math.round(a * 255);
-            bb.addVertex(m, x1, y0, z1).setColor(rgb[0], rgb[1], rgb[2], ab);
-            bb.addVertex(m, x2, y0, z2).setColor(rgb[0], rgb[1], rgb[2], ab);
-            bb.addVertex(m, x2, y1, z2).setColor(rgb[0], rgb[1], rgb[2], 0);
-            bb.addVertex(m, x1, y1, z1).setColor(rgb[0], rgb[1], rgb[2], 0);
+            int at = Math.round(a * 0.35f * 255); // the pattern carries most of the glow; the top still fades out
+            bb.addVertex(m, x1, y0, z1).setUv(0, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
+            bb.addVertex(m, x2, y0, z2).setUv(1, 1).setColor(rgb[0], rgb[1], rgb[2], ab);
+            bb.addVertex(m, x2, y1, z2).setUv(1, 0).setColor(rgb[0], rgb[1], rgb[2], at);
+            bb.addVertex(m, x1, y1, z1).setUv(0, 0).setColor(rgb[0], rgb[1], rgb[2], at);
             drew = true;
         }
         return drew;

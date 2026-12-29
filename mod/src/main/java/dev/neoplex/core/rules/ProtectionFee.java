@@ -44,6 +44,18 @@ public final class ProtectionFee {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             if (p != null && p.isSpectator()) p = null; // offline-mode login screen (MixAuth spectator) or an admin: not a day played
             if (p == null && loginOnly) continue;
+            if (r.freeDays > 0) { // a new Settler: insurance is free for their first few days played
+                r.freeDays--;
+                r.feeDay = today;
+                d.setDirty();
+                if (p != null) {
+                    if (r.freeDays == 0) p.sendSystemMessage(Theme.msg("Today is your last day of free insurance. From tomorrow it costs "
+                            + Economies.fmt(fee) + " a day from your bank, so put some coins in a bank to stay a Settler."));
+                    else if (r.freeDays == Config.NEW_SETTLER_FREE_DAYS.get() - 1) p.sendSystemMessage(Theme.msg("Welcome! You start as a Settler: you're insured, "
+                            + "and your first " + Config.NEW_SETTLER_FREE_DAYS.get() + " days of insurance are free."));
+                }
+                continue;
+            }
             if (r.feeDay < 0) { r.feeDay = today; d.setDirty(); continue; } // just became Protected: the joining fee covers today
             r.feeDay = today;
             d.setDirty();

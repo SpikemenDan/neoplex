@@ -28,6 +28,7 @@ public final class PlayerRecord {
     public int keptLevel = -1;        // Protected death: XP level held until respawn
     public float keptProgress;        // Protected death: XP bar progress held until respawn
     public long feeDay = -1;          // epoch day the protection fee was last charged
+    public int freeDays;              // new Settlers: insured days still free
     public final java.util.TreeMap<Long, Integer> activeMinutes = new java.util.TreeMap<>(); // epoch day -> active (not AFK) minutes, last 8 days
     public long lastCarried;          // coins carried when last seen (for the price level's average balance)
 
@@ -58,6 +59,7 @@ public final class PlayerRecord {
         t.putInt("keptLevel", keptLevel);
         t.putFloat("keptProgress", keptProgress);
         t.putLong("feeDay", feeDay);
+        if (freeDays > 0) t.putInt("freeDays", freeDays);
         t.putLong("debt", debt);
         t.putLong("vanishDebt", vanishDebt);
         t.putLong("ledger", ledgerBalance);
@@ -90,6 +92,7 @@ public final class PlayerRecord {
         r.keptLevel = t.contains("keptLevel") ? t.getInt("keptLevel") : -1;
         r.keptProgress = t.getFloat("keptProgress");
         r.feeDay = t.contains("feeDay") ? t.getLong("feeDay") : -1;
+        r.freeDays = t.getInt("freeDays");
         r.debt = t.getLong("debt");
         r.vanishDebt = Math.min(r.debt, t.getLong("vanishDebt"));
         r.ledgerBalance = t.getLong("ledger");

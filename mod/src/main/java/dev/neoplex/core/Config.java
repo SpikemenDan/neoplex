@@ -35,6 +35,7 @@ public final class Config {
     // Status
     public static final ModConfigSpec.ConfigValue<String> DEFAULT_STATUS;
     public static final ModConfigSpec.IntValue SWITCH_DELAY_HOURS;
+    public static final ModConfigSpec.IntValue NEW_SETTLER_FREE_DAYS;
 
     // Death penalty (Protected only)
     public static final ModConfigSpec.BooleanValue PROTECTED_KEEP_XP;
@@ -195,7 +196,8 @@ public final class Config {
         b.pop();
 
         b.push("status");
-        DEFAULT_STATUS = b.comment("Status for new players: PLUNDERER or PROTECTED").define("defaultStatus", "PLUNDERER");
+        DEFAULT_STATUS = b.comment("Status for new players: PROTECTED (Settler) or PLUNDERER (Drifter)").define("defaultStatus", "PROTECTED");
+        NEW_SETTLER_FREE_DAYS = b.comment("Days of free insurance for a player who starts as a Settler (days they play). No joining fee.").defineInRange("newSettlerFreeDays", 3, 0, 60);
         SWITCH_DELAY_HOURS = b.comment("Real-time hours before a status switch takes effect").defineInRange("switchDelayHours", 24, 0, 24 * 14);
         b.pop();
 
