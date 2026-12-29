@@ -18,3 +18,4 @@ key_key.recruits.team_screen_key:key.keyboard.unknown
 key_key.oneenoughitem.open_editor:key.keyboard.unknown
 key_placebo.toggleWings:key.keyboard.unknown
 key_placebo.toggleTrails:key.keyboard.unknown
+key_key.push_to_talk:key.keyboard.x

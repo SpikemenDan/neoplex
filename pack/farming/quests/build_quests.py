@@ -17,7 +17,7 @@ from food_collections import COLLECTIONS
 from milestones import GOALS, ICONS, MILESTONES
 from more_collections import MORE_COLLECTIONS
 from pages import BULK, DECOR, GROUPS, ICONS as QUEST_ICONS, ONE_TREE, PATH_PAGES, SET_PAGES
-from paths import BRIEF, PATHS
+from paths import BRIEF, MOVED, PATHS
 
 COLUMNS = 6  # items in a row
 CELL = 1.6  # space for one item in a set
@@ -42,6 +42,7 @@ DIFFICULTY = {tuple(line.split("\t")[:2]): int(line.split("\t")[2])
 
 def uid(*parts):
     """Stable IDs, so players keep their progress when the book is rebuilt."""
+    parts = (MOVED.get(parts[0], parts[0]), *parts[1:])
     n = int(hashlib.sha256("/".join(map(str, parts)).encode()).hexdigest()[:16], 16)
     return f"{n & 0x7FFFFFFFFFFFFFFF | 0x1000000000000000:016X}"
 
@@ -376,12 +377,16 @@ def main(out, art_out):
         made, top, book = [], 0.0, Page(page, lang)
         needs = {f"{t}/{q[0]}": [n if "/" in n else f"{t}/{n}" for n in filter(None, q[4].split("; "))]
                  for t in titles for q in chapters[t]}
-        column = columns(needs)
+        # Only lines inside a box place its quests. A need from another box is written in the text.
+        inside = lambda box: {k: [n for n in ns if n.split("/")[0] in box] for k, ns in needs.items() if k.split("/")[0] in box}
+        boxes = [(page, titles)] if page in ONE_TREE else [(t, [t]) for t in titles]
+        column = {k: c for _, box in boxes for k, c in columns(inside(box)).items()}
         w = max(max(column.values()) * 2.25 + 4.0, 11)
         # One box for each chapter, or one big tree when the chapters are too entangled for that.
-        for n, (name, box) in enumerate([(page, titles)] if page in ONE_TREE else [(t, [t]) for t in titles]):
-            spots = (untangle(needs, column) if page in ONE_TREE else
-                     tree([key for key in needs if key.split("/")[0] == name], needs, column))
+        for n, (name, box) in enumerate(boxes):
+            near = inside(box)
+            starts = sum(not ns for ns in near.values())
+            spots = untangle(near, column) if page in ONE_TREE else tree(list(near), near, column)
             h = 3.0 + max(y for _, y in spots.values()) * 2.1 + 1.8
             at, color = book.box(0, top, w, h), COLORS[scenery][n % len(COLORS[scenery])]
             name = name.removeprefix("Create: ")
@@ -396,11 +401,13 @@ def main(out, art_out):
                     q["icon"] = stack(QUEST_ICONS[name])
                 if needs[key]:
                     q["dependencies"] = [uid(n) for n in needs[key]]
+                    if not near[key]:
+                        q["hide_dependency_lines"] = True
                 leads = sum(key in n for n in needs.values())
                 if not any(n.startswith(title + "/") for n in needs[key]):  # a chapter's first quests
-                    shape, size, icon_size = "hexagon", 2.45, 0.86
+                    shape, size, icon_size = "hexagon", 2.45 if starts <= 2 else 1.75, 0.86
                 elif level >= 4:
-                    shape, size, icon_size = "gear", 2.0, 0.87
+                    shape, size, icon_size = "gear", 1.75, 0.87
                 else:
                     shape, size, icon_size = "circle", 1.8 if leads > 1 else 1.3, 0.96
                 q |= {"icon_scale": icon_size, "shape": f"neoplex_{shape}_{level}", "size": size}
@@ -409,9 +416,9 @@ def main(out, art_out):
                     q["rewards"].append(item_reward(key, *reward))
                 q["tasks"] = [task(key, what, count)]
                 describe(lang, q["id"], name, BRIEF.get(key, text), text if key in BRIEF else "")
-                away = [n for n in needs[key] if n not in column]
-                if away:  # lines can't cross pages, so say it
-                    first = " and ".join(f"{n.split('/')[1]} ({page_of[n.split('/')[0]]})" for n in away)
+                away = [n for n in needs[key] if n not in near]
+                if away:  # lines stay inside a box (Neoplex Fixes skips those over 13 units), so say it
+                    first = " and ".join(n.split("/")[1] + ("" if n in needs else f" ({page_of[n.split('/')[0]]})") for n in away)
                     lang.setdefault(f"quest.{q['id']}.quest_desc", []).append(f"First finish {first}.")
                 made.append(q)
             book.add(book.draw(art.board(w, h, color)), *at(w / 2, h / 2), w, h, 2)
@@ -443,7 +450,7 @@ def main(out, art_out):
                 x, y = at(*cells[n])
                 qid = uid(key)
                 describe(lang, qid, extra.get("title"), extra["about"], extra.get("text"))
-                made.append({"icon_scale": 0.95, "id": qid, "rewards": [xp_reward(key, XP[level]), money_reward(key, plex, lang)], "tasks": [goal],
+                made.append({"hide_dependent_lines": True, "icon_scale": 0.95, "id": qid, "rewards": [xp_reward(key, XP[level]), money_reward(key, plex, lang)], "tasks": [goal],
                              **({"icon": stack(extra["icon"])} if "icon" in extra else {}),
                              "shape": f"neoplex_slot_{level}", "size": 1.42, "x": round(x, 4), "y": round(y, 4)})
             key = f"{title}/trophy"

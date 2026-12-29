@@ -41,6 +41,9 @@ var keyFixes = []keyFix{
 	{name: "key_key.oneenoughitem.open_editor", from: "key.keyboard.r", to: "key.keyboard.unknown", mod: "oneenoughitem"},
 	{name: "key_placebo.toggleWings", from: "key.keyboard.keypad.8", to: "key.keyboard.unknown", mod: "placebo"},
 	{name: "key_placebo.toggleTrails", from: "key.keyboard.keypad.9", to: "key.keyboard.unknown", mod: "placebo"},
+	// Voice chat starts in push to talk with no key, so nobody can talk until
+	// they set one. X is free once the creative hotbar key is cleared.
+	{name: "key_key.push_to_talk", from: "key.keyboard.unknown", to: "key.keyboard.x", mod: "voicechat"},
 }
 
 // keyFix changes one shortcut. mod is part of the file name of a mod it has

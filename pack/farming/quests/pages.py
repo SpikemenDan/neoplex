@@ -4,21 +4,26 @@ Every set keeps its first name inside the code, because the quest IDs (and so pl
 """
 
 GROUPS = ["Start Here", "Farm and Kitchen", "Machines and Ships", "The World", "Milestones",
-          "Food Collections", "Machine Collections", "Building Collections", "World Collections"]
+          "Food Collections", "Building Collections", "World Collections"]
 
 # (group, page, icon, background from art.py, step-by-step chapters from paths.py, top to bottom)
 PATH_PAGES = [
     ("Start Here", "Getting Started", "minecraft:grass_block", "farm", ["Getting Started", "Eat Different Foods"]),
+    ("Start Here", "Backpacks and Shops", "sophisticatedbackpacks:diamond_backpack", "workshop", ["Backpacks", "Coins and Shops"]),
     ("Farm and Kitchen", "Farm to Table", "farmersdelight:cooking_pot", "farm",
-     ["Seasons and Crops", "The Kitchen", "Food From Everywhere"]),
+     ["Seasons and Crops", "The Kitchen"]),
     ("Farm and Kitchen", "Bake, Brew and Dine", "bakery:strawberry_cake_slice", "table",
      ["Bakery and Sweets", "Meadow and Cheese", "Wine, Beer and Tea", "Dinner by Candlelight"]),
+    ("Farm and Kitchen", "Food From Far Away", "ubesdelight:ube_cake", "nether",
+     ["Food From Everywhere", "Cave and Sea Food", "Cooking in the Nether", "Cooking in the End"]),
     ("Farm and Kitchen", "Fishing", "aquaculture:tuna", "sea", ["Fishing"]),
     ("Machines and Ships", "Create", "create:cogwheel", "workshop",
      ["Create: First Machines", "Create: Fluids and Steam", "Create: Brass and Beyond", "Create: Packages and Contraptions"]),
-    ("Machines and Ships", "Fuel, Trains and Airships", "aeronautics:propeller_bearing", "sky",
-     ["Airships", "Trains", "Fuel and Power"]),
-    ("Machines and Ships", "Weapons and Recruits", "cgs:revolver", "nether", ["Weapons and Radar", "Recruits"]),
+    ("Machines and Ships", "Create Workshop", "create:brown_toolbox", "workshop",
+     ["Create: Gears and Belts", "Create: On the Move", "Create: Signals and Displays", "Create: Tools and Gadgets"]),
+    ("Machines and Ships", "Trains and Fuel", "create:schedule", "night", ["Trains", "Fuel and Power"]),
+    ("Machines and Ships", "Airships", "aeronautics:propeller_bearing", "sky", ["Airships", "Cockpit", "Thrusters", "Wheels and Drills"]),
+    ("Machines and Ships", "Weapons and Recruits", "cgs:revolver", "nether", ["Guns", "Cannons", "Radar", "Recruits"]),
     ("The World", "Out in the World", "minecraft:filled_map", "night", ["Explore", "Wildlife", "Art, Music and Film"]),
 ]
 ONE_TREE = {"Create"}  # pages drawn as one tree instead of a box for each chapter
@@ -30,7 +35,10 @@ DECOR = {
     "Bake, Brew and Dine": "bakery:strawberry_cake_slice bakery:croissant vinery:chenet_wine minecraft:cookie minecraft:cake",
     "Fishing": "aquaculture:tuna minecraft:tropical_fish minecraft:pufferfish minecraft:nautilus_shell",
     "Create": "create:goggles create:wrench create:precision_mechanism create:brass_ingot",
-    "Fuel, Trains and Airships": "minecraft:elytra create:schedule create:goggles minecraft:feather minecraft:map",
+    "Food From Far Away": "ubesdelight:ube minecraft:chorus_fruit mynethersdelight:hot_wings minecraft:blaze_powder minecraft:nautilus_shell",
+    "Create Workshop": "create:goggles create:wrench create:brass_ingot minecraft:redstone create:andesite_alloy",
+    "Trains and Fuel": "create:schedule minecraft:coal minecraft:compass create:goggles",
+    "Airships": "minecraft:elytra minecraft:feather minecraft:map minecraft:compass create:goggles",
     "Weapons and Recruits": "minecraft:diamond_sword minecraft:crossbow minecraft:golden_helmet minecraft:fire_charge",
     "Out in the World": "minecraft:spyglass minecraft:ender_eye minecraft:filled_map naturalist:butterfly minecraft:music_disc_cat",
     "Travel and Life": "minecraft:golden_boots minecraft:elytra minecraft:oak_boat minecraft:emerald",
@@ -41,10 +49,6 @@ DECOR = {
     "Drinks": "vinery:chenet_wine vinery:mellohi_wine minecraft:honey_bottle minecraft:sweet_berries",
     "World Kitchen": "ubesdelight:ube minecraft:tropical_fish minecraft:cooked_salmon minecraft:nautilus_shell",
     "Nether and End Food": "mynethersdelight:hot_wings minecraft:chorus_fruit minecraft:blaze_powder minecraft:magma_cream",
-    "Create Parts": "create:goggles create:wrench create:precision_mechanism create:andesite_alloy",
-    "Create Add-ons": "create:wrench create:brass_ingot create:goggles minecraft:redstone",
-    "Ships and Trains": "minecraft:elytra create:schedule minecraft:feather minecraft:compass",
-    "Weapons and Radar": "minecraft:gunpowder minecraft:fire_charge minecraft:crossbow minecraft:spyglass",
     "Backpacks and Shops": "numismatics:sun numismatics:cog minecraft:emerald minecraft:bundle",
     "Bricks, Metal and Color": "minecraft:orange_dye minecraft:light_blue_dye minecraft:brush minecraft:brick minecraft:lime_dye",
     "Furniture": "minecraft:painting minecraft:red_bed minecraft:candle minecraft:item_frame",
@@ -84,19 +88,6 @@ SET_PAGES = [
         ("Every Desi Delight Dish", "Desi Delight"), ("Every Ocean's Delight Meal", "Ocean's Delight")]),
     ("Food Collections", "Nether and End Food", "mynethersdelight:hot_wings", "nether", [
         ("Every Nether's Delight Meal", "My Nether's Delight"), ("Every End's Delight Meal", "End's Delight")]),
-    ("Machine Collections", "Create Parts", "create:large_cogwheel", "workshop", [
-        ("Create: Every Moving Part", "Moving Parts"), ("Create: Every Machine", "Machines"),
-        ("Create: Fluids and Contraptions", "Fluids and Contraptions"), ("Create: Every Signal and Display", "Signals and Displays"),
-        ("Create: Every Tool and Gadget", "Tools and Gadgets"), ("Create: Every Material and Treat", "Materials and Treats")]),
-    ("Machine Collections", "Create Add-ons", "create_connected:brass_gearbox", "workshop", [
-        ("Create: Connected", "Connected"), ("Diesel Generators", "Diesel Generators"), ("Every Copycat", "Copycats")]),
-    ("Machine Collections", "Ships and Trains", "aeronautics:propeller_bearing", "sky", [
-        ("Every Airship Part", "Aeronautics"), ("Thrusters and Off-Road", "Propulsion and Off-Road"),
-        ("Every Train Part", "Trains and Loconautics"), ("Every Cockpit Control", "Aeroworks")]),
-    ("Machine Collections", "Weapons and Radar", "createbigcannons:cannon_mount", "nether", [
-        ("Every Cannon and Shell", "Big Cannons"), ("Every Gun and Upgrade", "Gunsmithing"), ("Every Radar Part", "Radars")]),
-    ("Machine Collections", "Backpacks and Shops", "sophisticatedbackpacks:diamond_backpack", "workshop", [
-        ("Every Backpack and Upgrade", "Backpacks"), ("Every Coin and Shop Block", "Numismatics")]),
     ("Building Collections", "Bricks, Metal and Color", "createdeco:dusk_bricks", "sky", [
         ("Every Color", "Colors"), ("Create Deco: Every Metal Piece", "Create Deco Metal"), ("Create Deco: Every Brick", "Create Deco Bricks")]),
     ("Building Collections", "Furniture", "candlelight:cherry_chair", "table", [
@@ -119,7 +110,6 @@ BULK = {
     "Every Fish": {1: (8, 15), 2: (4, 15), 3: (2, 20)},
     "Every Mob Drop": {1: (32, 15), 2: (16, 20), 3: (4, 20)},
     "Every Color": {1: (16, 3), 2: (16, 4)},
-    "Create: Every Material and Treat": {1: (32, 5), 2: (16, 8), 3: (4, 12)},
     **{name: FOOD for _, page, _, _, sets in SET_PAGES for name, _ in sets
        if page in ("Home Cooking", "Baking and Cheese", "Drinks", "World Kitchen", "Nether and End Food")},
 }
