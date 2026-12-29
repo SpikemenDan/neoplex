@@ -6,7 +6,8 @@
   "mixins": [
     "SableHoldingChunkMapMixin",
     "SableDependencyChainMixin",
-    "SableSerializerMixin"
+    "SableSerializerMixin",
+    "HarvestFakePlayerMixin"
   ],
   "client": [
     "client.OtherButtonsPanelTopMixin",
