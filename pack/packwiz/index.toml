@@ -13,6 +13,10 @@ file = "config/candlelight-common.toml"
 hash = "f21232c441bb5cf0fcd84c0a6848e6f6dac7c7fcfbdc140e5f871bfc54613978"
 
 [[files]]
+file = "config/carryon-common.toml"
+hash = "e0602ced3c3c05be4f3b3f92bb9b2a70629a84e2dfa668fca53de348a5b72619"
+
+[[files]]
 file = "config/farmersdelight-common.toml"
 hash = "1eecc5b541b94652f11619de138f2f958a71034e3466a7d7096f1b739060dce6"
 
@@ -245,6 +249,11 @@ hash = "8156adf377feda6b150424b848b0f420c36d3c15faac50a5d9b40e2c3cda8f65"
 metafile = true
 
 [[files]]
+file = "mods/carryon-neoforge-1-21-1-2-2-8.pw.toml"
+hash = "5cbd3266e0ce8ee9d07fe704fc36080a6270184db960ee4bd93a35d54bcd336a"
+metafile = true
+
+[[files]]
 file = "mods/cgs-aeronautics-compat-1-1-0.pw.toml"
 hash = "10dadf201c8cb2e0f1496905bab1b88205acc2fdc5de71dd2623e1cc34d26edf"
 metafile = true
@@ -277,6 +286,11 @@ metafile = true
 [[files]]
 file = "mods/create-dupe-fix-1-21-1-1-2.pw.toml"
 hash = "e93b10912e9ffa0af413e29b6f0d1841c24cceed63fd5f0b687aba76ebd1d83b"
+metafile = true
+
+[[files]]
+file = "mods/create-dyn-light-2-3-1-sodium-sable.pw.toml"
+hash = "4af7bbc5d2d8067ef57260c4bb593013de4d57d75ed3f61f1817380311ce69d1"
 metafile = true
 
 [[files]]
@@ -585,16 +599,16 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.25.1.jar"
-hash = "51c47fe6257f948744ca33db53895b617a56288225fce994bfedc944e144f4c1"
+file = "mods/neoplex-core-0.26.0.jar"
+hash = "06070052f6b83d7d5a23d614805d30829853c05953e1bf0fe083a5e72c7e41ae"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
 hash = "109df53880fc9f0c15ac2327fbad8a30cbe382a11335c2ca6bdd93cc1560a36f"
 
 [[files]]
-file = "mods/neoplex-fixes-1.2.0.jar"
-hash = "7a711001e00210943b7924a3923d7c29fc097d679f8ba387783a261d540cddaf"
+file = "mods/neoplex-fixes-1.3.0.jar"
+hash = "b28a794fe7441ca5e65f81d073762b266917328acdc0a43381ded3f535070107"
 
 [[files]]
 file = "mods/neoplex-names-1.2.1.jar"
@@ -703,6 +717,11 @@ metafile = true
 [[files]]
 file = "mods/sodium-neoforge-0-8-15-mc1-21-1.pw.toml"
 hash = "43f986d747dad310ce3f57b85e43d9c623d4509403cbed834c1981f837be5c92"
+metafile = true
+
+[[files]]
+file = "mods/sodiumdynamiclights-neoforge-1-0-10-1-21-1.pw.toml"
+hash = "4fc57f3f0fc374f469aa0522a37a3e908a7fa548244855315c5b360ca947bb46"
 metafile = true
 
 [[files]]

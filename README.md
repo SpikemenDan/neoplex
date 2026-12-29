@@ -15,6 +15,8 @@ Get Neoplex Launcher and follow the [Windows](launcher/README.md#windows) or [Ma
 
 Without the app: ask the host for the player zip and follow its README. Prism Launcher users can import `Neoplex-Prism-Instance.zip`, which updates itself on every launch.
 
+What changed in each update: [Patch Notes](PATCH-NOTES.md).
+
 The pack in `pack/packwiz/` contains no jar files, only links to each mod's official download.
 
 ## For Developers

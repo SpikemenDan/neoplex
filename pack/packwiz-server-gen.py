@@ -63,6 +63,9 @@ for d, _, names in os.walk(f'{PACK}/packwiz/moonlight-global-datapacks'):
         src = os.path.join(d, n)
         rel = os.path.relpath(src, f'{PACK}/packwiz').replace(os.sep, '/')
         index.append((rel, write(rel, read(src)), False))
+# Files for the server's main folder (the multiplayer list icon). The server app allows only these names there.
+for n in sorted(os.listdir(f'{PACK}/server-root')):
+    index.append((n, write(n, read(f'{PACK}/server-root/{n}')), False))
 index.sort()
 if len({f for f, _, _ in index}) != len(index): sys.exit('two files ended up with the same name')
 t = 'hash-format = "sha256"\n' + ''.join(f'\n[[files]]\nfile = {q(f)}\nhash = {q(h)}\n' + 'metafile = true\n' * m for f, h, m in index)
