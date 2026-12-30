@@ -12,7 +12,7 @@ import xaero.pac.common.server.player.config.api.v2.IPlayerConfigAPI;
 
 import java.util.UUID;
 
-/** Players an owner blocked never have full access to that land, not even on the owner's team or when it's open to everyone. */
+/** Players an owner blocked never have full access to that land, not even on the owner's team or when it's open to everyone. Some government land is for its staff alone. */
 public final class BlockedFromLand implements IChunkAccessOverriderAPI {
     private static final ChunkAccessOverride PASS = new ChunkAccessOverride(ChunkAccessOverrideType.PASS), PROTECT = new ChunkAccessOverride(ChunkAccessOverrideType.PROTECT);
 
@@ -21,6 +21,6 @@ public final class BlockedFromLand implements IChunkAccessOverriderAPI {
 
     @Override
     public ChunkAccessOverride overrideChunkAccess(ResourceLocation dim, int x, int z, IPlayerConfigAPI claim, Entity accessor, UUID accessorId, MinecraftServer server, ChunkAccessOverride current) {
-        return Gate.on && LandAccess.isBlocked(claim, accessor, accessorId) ? PROTECT : PASS;
+        return Gate.on && (LandAccess.isBlocked(claim, accessor, accessorId) || LandAccess.noBuilding(server, claim, dim, x, z, accessor, accessorId)) ? PROTECT : PASS;
     }
 }

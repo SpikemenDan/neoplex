@@ -81,10 +81,11 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     check('giving up a chunk refunds half', m && /Gave up 1 chunk.*Refund: 17/.test(m), m);
     m = await run(A, `/land sell ${cx + 1},${cz}`, /Gave up|own/);
   }
+  let digs, opens;
   // Teams: an Open Parties and Claims party, run from /land team and the Your Team page
   {
     // A refused block looks gone to the bot, so never the one under its feet (9, 8), or it falls and the server drops its clicks.
-    const digs = async (x, z = 8) => { const b = B.blockAt(new VV(x, -61, z)); if (b) await Promise.race([B.dig(b).catch(() => {}), sleep(7000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 ${z} minecraft:air`)); };
+    digs = async (x, z = 8, P = B) => { const b = P.blockAt(new VV(x, -61, z)); if (b) await Promise.race([P.dig(b).catch(() => {}), sleep(7000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 ${z} minecraft:air`)); };
     check("a stranger can't dig on someone's land", !(await digs(10)));
     m = await run(B, '/land team join Alice', /no invite/);
     check('nobody joins a team without an invite', !!m, m);
@@ -108,12 +109,12 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     // Who can do what on your land: /land access, /land friend and /land block
     const hand = async (item) => { cmd('kill @e[type=item]'); cmd('clear Bob'); if (item) cmd(`give Bob ${item}`); await sleep(500); const it = item && B.inventory.items().find(i => item.endsWith(i.name)); if (it) await B.equip(it, 'hand').catch(() => {}); };
     // true when it opened, false when the land's protection said no. Null means neither happened.
-    const opens = async (x, z) => {
+    opens = async (x, z, P = B) => {
       for (let n = 0; n < 3; n++) {
-        let win = null; const got = w => { win = w; }; B.on('windowOpen', got); B.chatLog.length = 0;
-        const refused = () => B.chatLog.some(l => /not allowed to interact|belongs to someone else/.test(l));
-        await B.activateBlock(B.blockAt(new VV(x, -60, z))).catch(() => {}); for (let i = 0; i < 10 && !win && !refused(); i++) await sleep(100);
-        B.removeListener('windowOpen', got); if (win) B.closeWindow(win); await sleep(200);
+        let win = null; const got = w => { win = w; }; P.on('windowOpen', got); P.chatLog.length = 0;
+        const refused = () => P.chatLog.some(l => /not allowed to interact|belongs to someone else/.test(l));
+        await P.activateBlock(P.blockAt(new VV(x, -60, z))).catch(() => {}); for (let i = 0; i < 10 && !win && !refused(); i++) await sleep(100);
+        P.removeListener('windowOpen', got); if (win) P.closeWindow(win); await sleep(200);
         if (win || refused()) return !!win;
       }
       return null;
@@ -1055,6 +1056,39 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     cmd('execute as Bob run gov land sell'); await sleep(1200);
     t0 = log.length; cmd('ppadmin treasury'); await sleep(800);
     check('giving it up refunds half to the treasury', tr() === after + 64, `${after}->${tr()}`);
+  }
+
+  { // Who can use government land: set by the officials who can buy it, never for its buildings and storage
+    const C = await mkBot('Carol'); await sleep(1500);
+    cmd('ppadmin role set economist Alice'); cmd('ppadmin role set minister Bob'); cmd('tp Bob 1400 -60 1400'); await sleep(2500);
+    cmd('execute as Bob run gov land buy'); await sleep(800); cmd('tp Bob 1450 -60 1450'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800);
+    for (const at of ['1449 -60 1448', '1401 -60 1398']) cmd(`setblock ${at} minecraft:chest`);
+    cmd('ppadmin warehouse add 1401 -60 1398'); await sleep(500);
+    cmd('tp Bob 1512 -60 1512'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800); cmd('setblock 1511 -60 1510 minecraft:chest'); cmd('execute as Bob run gov building new market'); await sleep(800);
+    const at = async (P, x) => { cmd(`tp ${P.username} ${x} -60 ${x}`); await sleep(1500); };
+    const gov = async (P, c, re) => (await run(P, '/land government ' + c, re)) || P.chatLog.join(' | ') + ' (none)';
+    const only = /Only officials who can buy government land/;
+    check("a player can't change government land", !/none/.test(await gov(C, 'access chests everyone', only)));
+    check("an official without the land power can't either", !/none/.test(await gov(A, 'access chests everyone', only)));
+    await at(C, 1450); check('government chests start closed', (await opens(1449, 1448, C)) === false);
+    m = await gov(B, 'access chests everyone', /Open Chests: Everyone/);
+    check('the minister can open government chests to everyone, and it is logged', !/none/.test(m) && /\[gov land\] Bob set Open Chests to Everyone/.test(require('fs').readFileSync(dir + '/neoplexcore-court.log', 'utf8')), m);
+    check('then anyone can open them', await opens(1449, 1448, C));
+    check('opening chests is not building', !(await digs(1451, 1449, C)));
+    await at(C, 1400); check('government storage stays closed to the public', (await opens(1401, 1398, C)) === false);
+    await at(C, 1512); check('so does every chest in a government building', (await opens(1511, 1510, C)) === false);
+    await at(A, 1400); check('officials still open it', await opens(1401, 1398, A)); await at(A, 1500);
+    m = await gov(B, 'block add Carol', /Blocked Carol/); await at(C, 1450);
+    check('the government can block a player', (await opens(1449, 1448, C)) === false, m);
+    m = await gov(B, 'block add Alice', /already works/); check("the government's own staff can't be blocked", !/none/.test(m), m);
+    m = await gov(B, 'access build everyone', /Everyone|Incorrect argument/); check("government land can't be opened for everyone to build on", /Incorrect/.test(m), m);
+    await gov(B, 'friend add Carol', /Carol is now a friend/); m = await gov(B, 'access build friends', /Build and Break: Friends/);
+    check('friends of the government can build', await digs(1448, 1450, C), m);
+    await at(C, 1400); check("but not beside its storage, and can't open it", !(await digs(1402, 1401, C)) && (await opens(1401, 1398, C)) === false);
+    cmd('ppadmin role clear Bob'); await sleep(500); m = await gov(B, 'access build government', only); check('losing the role takes the power away', !/none/.test(m), m);
+    cmd('ppadmin role set minister Bob'); await sleep(500); m = await gov(B, 'access build government', /Build and Break: Government/);
+    await at(C, 1450); check('closing it again works', !(await digs(1449, 1451, C)), m);
+    C.quit();
   }
 
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);

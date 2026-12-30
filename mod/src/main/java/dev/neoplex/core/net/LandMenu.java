@@ -149,7 +149,7 @@ final class LandMenu {
 
         land.add(Row.button("Show Borders", MenuPayload.CLIENT_BORDERS)); // label and switch handled on the player's own game
         land.add(TeamMenu.link(p));
-        if (owned > 0) land.add(AccessMenu.link(p));
+        AccessMenu.links(land, p, owned > 0);
         if (owned > 0 || dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null)
             land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
         land.add(Row.note("Click to pick chunks, yours to give them up. Drag to move, scroll to zoom."));
