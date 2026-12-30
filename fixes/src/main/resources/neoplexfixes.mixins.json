@@ -20,7 +20,9 @@
     "client.QuestScreenStartMixin",
     "client.RewardButtonMixin",
     "client.TaskButtonMixin",
+    "client.XaeroMinimapCaveViewMixin",
     "client.XaeroMinimapWriterMixin",
+    "client.XaeroWorldMapCaveViewMixin",
     "client.XaeroWorldMapWriterMixin",
     "client.XaeroWorldSaveReaderMixin"
   ],
