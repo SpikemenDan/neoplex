@@ -249,7 +249,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   if (cw) {
     const listed = () => cw.slots.filter((it, i) => i < 54 && it && it.name === 'iron_ingot').map(it => it.count);
     check('goods a player just sold are not for sale yet', listed().length === 0, listed().join());
-    cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 6'); await sleep(1800);
+    B.closeWindow(cw); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 6'); await sleep(800);
+    cw = await openCounter(B) || cw;
     check('goods staff put in are for sale at once, and only those', listed().join() === '6', listed().join());
     B.closeWindow(cw);
   }
