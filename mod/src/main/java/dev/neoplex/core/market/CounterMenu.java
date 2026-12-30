@@ -190,7 +190,7 @@ public final class CounterMenu extends ChestMenu {
                     if (ns.length == 0) { o.putString("why", "Sells " + MarketList.bundle(PriceBook.id(st)) + " at a time"); offers.add(o); continue; }
                     long[] pays = new long[ns.length];
                     for (int k = 0; k < ns.length; k++) pays[k] = Warehouse.offer(player, c, st.copyWithCount(ns[k]));
-                    if (pays[0] < 1) { o.putString("why", "The market has too much"); offers.add(o); continue; }
+                    if (pays[0] < 1) { o.putString("why", Warehouse.targetPrice(PriceBook.id(st)) * ns[0] < 1 ? "Worth less than 1 Plex" : "The market has too much"); offers.add(o); continue; }
                     o.putIntArray("n", ns);
                     o.putLongArray("pay", pays);
                 }

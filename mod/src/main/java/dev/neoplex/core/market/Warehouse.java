@@ -421,7 +421,7 @@ public final class Warehouse {
 
         int bundle = MarketList.bundle(id), want = stack.getCount() / bundle * bundle;
         if (want == 0) return Component.literal(name + " sells " + bundle + " at a time.");
-        if (sellQuote(id, bundle) < 1) return Component.literal("The market has too much " + name + " to pay for more right now.");
+        if (sellQuote(id, bundle) < 1) return Component.literal(targetPrice(id) * bundle < 1 ? name + " is worth less than 1 Plex." : "The market has too much " + name + " to pay for more right now.");
         ItemStack rest = ItemHandlerHelper.insertItemStacked(into, stack.copyWithCount(want), true);
         int k = (want - rest.getCount()) / bundle * bundle;
         if (k <= 0) return Component.literal("This counter's Stock is full for " + name + ". Ask a government employee to make room.");
