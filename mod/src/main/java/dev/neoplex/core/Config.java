@@ -292,10 +292,11 @@ public final class Config {
         FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
                 .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
         FARM_GOODS = b.comment("The farmer's market buys and sells every food and drink (anything with a food component) and every crop",
-                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component).",
+                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component; wood is farmed like a crop).",
                         "'*' matches anything and a leading '-' takes items back out.")
                 .defineListAllowEmpty("farmGoods", List.of("minecraft:cake", "*:*cake", "*:*_pie", "*:*wheel*", "minecraft:sugar_cane",
                         "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
+                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-minecraft:pufferfish",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",

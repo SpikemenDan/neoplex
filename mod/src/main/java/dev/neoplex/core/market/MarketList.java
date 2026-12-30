@@ -25,8 +25,8 @@ public final class MarketList {
 
     /** The types, in the order they're listed. */
     public enum Type {
-        ORES("Ores and Metals"), WOOD("Wood"), BLOCKS("Stone and Earth"), DROPS("Drops"),
-        MEALS("Meals"), DRINKS("Drinks"), MEAT("Meat and Fish"), CROPS("Farm Goods"), SEEDS("Seeds and Saplings"), OTHER("Other");
+        ORES("Ores and Metals"), BLOCKS("Stone and Earth"), DROPS("Drops"),
+        MEALS("Meals"), DRINKS("Drinks"), MEAT("Meat and Fish"), CROPS("Farm Goods"), WOOD("Wood"), SEEDS("Seeds and Saplings"), OTHER("Other");
         public final String title;
         Type(String title) { this.title = title; }
     }
@@ -84,6 +84,7 @@ public final class MarketList {
         String path = id.substring(id.indexOf(':') + 1);
         if (market.equals(FARM)) {
             if (Warehouse.importGood(id)) return Type.SEEDS;
+            if (is(s, "minecraft:logs") || path.endsWith("_log") || path.equals("bamboo")) return Type.WOOD;
             if (is(s, "c:foods/raw_meat", "c:foods/raw_fish", "c:foods/cooked_meat", "c:foods/cooked_fish", "minecraft:meat", "minecraft:fishes")) return Type.MEAT;
             // Cakes, pies and cheese wheels are blocks with no food component; Create's wheels only share the name.
             if (!s.has(DataComponents.FOOD) && path.contains("wheel") && !path.contains("cheese")) return Type.OTHER;
@@ -93,7 +94,7 @@ public final class MarketList {
             return s.getUseAnimation() == UseAnim.DRINK || is(s, "c:drinks") ? Type.DRINKS : Type.MEALS;
         }
         if (id.equals("numismatics:bank_terminal")) return Type.OTHER;
-        if (is(s, "minecraft:logs") || path.equals("bamboo") || path.endsWith("_resin")) return Type.WOOD;
+        if (path.endsWith("_resin")) return Type.DROPS;
         if (is(s, "minecraft:coals", "c:ingots", "c:ores", "c:raw_materials") || path.endsWith("_ingot") || path.endsWith("_alloy")) return Type.ORES;
         if (is(s, "c:gems", "c:dusts") && !path.startsWith("prismarine") || path.equals("sulfur") || path.equals("niter") || path.equals("rose_quartz")) return Type.ORES;
         if (path.endsWith("kelp")) return Type.DROPS;

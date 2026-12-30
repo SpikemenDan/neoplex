@@ -154,6 +154,14 @@ public final class NeoplexCore {
             changed = true;
             if ("PLUNDERER".equals(Config.DEFAULT_STATUS.get())) Config.DEFAULT_STATUS.set("PROTECTED");
         }
+        // Wood and bamboo are farmed, so they trade at the farmer's market. They stay in rawGoods, which keeps their normal stock and price.
+        if (!d.extra.getBoolean("woodToFarm")) {
+            d.extra.putBoolean("woodToFarm", true);
+            changed = true;
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String g : new String[] {"*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo"}) if (!farm.contains(g)) farm.add(g);
+            Config.FARM_GOODS.set(farm);
+        }
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

@@ -228,6 +228,13 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     await B.clickWindow(iron, 0, 1); // shift-click sells the stack
     m = await said(B, /Sold|full|closed|can't/);
     check('counter buys iron from the player at the stock price', m && /Sold 10 Iron Ingot for 79/.test(m), m);
+    cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
+    m = await said(B, /Sold|full|closed|doesn't/);
+    check("the government market sends wood to the farmer's market", m && /Try the farmer's market/.test(m), m);
+    cmd('item replace block 303 -61 301 container.20 with minecraft:oak_log 16'); await sleep(2500);
+    check("wood left on the government market's shelf isn't sold there", !cw.slots.some((it, i) => i < 54 && it && it.name === 'oak_log'), '');
+    cmd('item replace block 303 -61 301 container.20 with minecraft:air'); cmd('clear Bob minecraft:oak_log'); await sleep(500);
     B.closeWindow(cw); await sleep(500);
   }
   m = await run(B, '/pp', /Bank:/);
@@ -386,10 +393,14 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       m = await said(B, /Sold|at a time|doesn't|can't|full/); await sleep(500);
       check("the farmer's market buys cooked food at its stock price", m && /Sold 8 Bread for \d+/.test(m), m);
       check('what is left over after a bundle stays with the player', loaves() === 3, loaves());
+      cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/);
+      check("the farmer's market buys wood", m && /Sold 8 Oak Log for \d+/.test(m), m);
       B.chatLog.length = 0;
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rotten_flesh'), 0, 1);
       m = await said(B, /Sold|doesn't|can't/);
-      check("it doesn't buy rotten flesh", m && /only buys crops, food and drinks/.test(m), m);
+      check("it doesn't buy rotten flesh", m && /only buys crops, wood, food and drinks/.test(m), m);
       const seeds = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'wheat_seeds');
       B.chatLog.length = 0;
       if (seeds >= 0) await B.clickWindow(seeds, 1, 0);

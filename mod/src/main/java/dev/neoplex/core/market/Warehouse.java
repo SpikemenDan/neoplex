@@ -255,7 +255,28 @@ public final class Warehouse {
 
     /** Whether a counter of this kind deals in the item: market = raw goods, farm = food and crops. */
     public static boolean dealsIn(PPData.Counter c, String id) {
-        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id) && !farmGood(id); // food belongs to the farmer's market
+        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id) && !farmGood(id); // food and wood belong to the farmer's market
+    }
+
+    /**
+     * What lies in a counter's shelf or intake though the other market trades it: item id and how many. It isn't sold there,
+     * and nothing moves it but staff. A chest that a counter of the other kind also uses holds both on purpose.
+     */
+    public static Map<String, Integer> misplaced(MinecraftServer server, PPData.Counter c) {
+        boolean farm = "farm".equals(c.kind);
+        Set<String> shared = new java.util.HashSet<>();
+        for (PPData.Counter o : PPData.get(server).counters.values()) if ("farm".equals(o.kind) != farm) for (String k : new String[] {o.shelf, o.intake}) if (k != null) shared.addAll(split(k));
+        Map<String, Integer> out = new LinkedHashMap<>();
+        Set<String> seen = new java.util.HashSet<>();
+        for (String all : new String[] {c.shelf, c.intake}) if (all != null) for (String k : split(all)) {
+            IItemHandler h = k.isEmpty() || shared.contains(k) || !seen.add(k) ? null : handler(server, k);
+            if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty() && (farm ? MarketList.GOV : MarketList.FARM).equals(MarketList.market(PriceBook.id(st)))) out.merge(PriceBook.id(st), st.getCount(), Integer::sum);
+            }
+        }
+        return out;
     }
 
     /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
@@ -351,7 +372,7 @@ public final class Warehouse {
         String name = stack.getHoverName().getString();
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
-        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys crops, food and drinks, so it doesn't buy " + name + "."
+        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys crops, wood, food and drinks, so it doesn't buy " + name + "."
                 : "The government market only trades raw materials, so it doesn't buy " + name + "." + (farmGood(id) ? " Try the farmer's market." : " Sell it to players."));
         if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
         if (farm && dish(id) && !BaseValues.derived(id)) return Component.literal("The farmer's market can't price " + name + " from a recipe, so it doesn't buy it.");
@@ -400,7 +421,7 @@ public final class Warehouse {
         String id = PriceBook.id(stack);
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return "Sold here, not bought";
-        if (!dealsIn(counter, id)) return farm ? "Not a crop, food or drink" : farmGood(id) ? "Farmer's market only" : "Not a raw material";
+        if (!dealsIn(counter, id)) return farm ? "Not a crop, wood, food or drink" : farmGood(id) ? "Farmer's market only" : "Not a raw material";
         if (!tradable(stack)) return "Plain, undamaged items only";
         if (farm && dish(id) && !BaseValues.derived(id) || !bought(id)) return "Not bought right now";
         return null;

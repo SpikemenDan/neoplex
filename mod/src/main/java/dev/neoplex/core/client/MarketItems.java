@@ -17,7 +17,7 @@ import java.util.Locale;
 
 /** The All Items tab of a market's lectern: everything both markets trade on the left, the picked item's week on the right. */
 final class MarketItems {
-    private static final int ROW = 17, HEAD = 15;
+    private static final int ROW = 17;
     private static CompoundTag list; // kept while the game runs, and asked for again each time a counter opens
     private final LecternScreen s;
     private String market, picked = "";
@@ -26,9 +26,10 @@ final class MarketItems {
     private int scroll, maxScroll;
     private boolean asked;
 
-    private record Line(String heading, String id, float price) {}
+    private record Line(String heading, String id, float price, int count) {} // a type (and how many it holds) or an item
     private List<Line> lines = List.of();
     private String made = "";
+    private final java.util.Set<String> open = new java.util.HashSet<>(); // the drop-downs that are open; a search opens every one with a match
 
     MarketItems(LecternScreen s, String market) { this.s = s; this.market = market; }
 
@@ -66,6 +67,8 @@ final class MarketItems {
 
     private void pick(String id) { picked = id; item = null; waited = 0; ask("i:" + id); }
 
+    private String shown = "";
+
     /** The lines to show: a market's items under their types, or only what matches the search. */
     private void make() {
         String q = search.getValue().toLowerCase(Locale.ROOT).trim(), key = market + "|" + q;
@@ -74,20 +77,27 @@ final class MarketItems {
         lines = lines(market, q);
         String other = market.equals("gov") ? "farm" : "gov";
         if (lines.isEmpty() && !q.isEmpty() && !lines(other, q).isEmpty()) { market = other; made = market + "|" + q; lines = lines(market, q); } // it's sold at the other one
-        scroll = 0;
-        if (lines.stream().noneMatch(l -> picked.equals(l.id))) for (Line l : lines) if (l.id != null) { pick(l.id); break; }
+        if (!key.equals(shown)) scroll = 0; // opening a drop-down keeps the list where it is
+        shown = made;
+        if (!q.isEmpty() || picked.isEmpty()) { // the first match, or the first thing there is
+            String first = null;
+            for (Line l : lines) if (l.id != null) { if (l.id.equals(picked)) return; if (first == null) first = l.id; }
+            if (first == null && picked.isEmpty()) { ListTag all = list.getList(market, Tag.TAG_COMPOUND); if (!all.isEmpty()) first = all.getCompound(0).getString("id"); }
+            if (first != null) pick(first);
+        }
     }
 
     private List<Line> lines(String m, String q) {
         ListTag types = list.getList("types", Tag.TAG_STRING), items = list.getList(m, Tag.TAG_COMPOUND);
         List<Line> out = new ArrayList<>();
-        int last = -1;
+        int last = -1, head = 0, count = 0;
         for (int i = 0; i < items.size(); i++) {
             CompoundTag t = items.getCompound(i);
             String id = t.getString("id");
             if (!q.isEmpty() && !s.item(id).getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) continue;
-            if (t.getByte("t") != last) { last = t.getByte("t"); out.add(new Line(types.getString(last), null, 0)); }
-            out.add(new Line(null, id, t.getFloat("p")));
+            if (t.getByte("t") != last) { last = t.getByte("t"); head = out.size(); count = 0; out.add(null); }
+            out.set(head, new Line(types.getString(last), null, 0, ++count));
+            if (!q.isEmpty() || open.contains(types.getString(last))) out.add(new Line(null, id, t.getFloat("p"), 0));
         }
         return out;
     }
@@ -108,28 +118,35 @@ final class MarketItems {
         s.hit(x, sy, w, 16, () -> search.setFocused(true));
 
         int top = sy + 20, foot = y + h, area = foot - top, total = 0;
-        for (Line l : lines) total += l.id == null ? HEAD : ROW;
+        for (Line l : lines) total += ROW;
         maxScroll = Math.max(0, total - area);
         scroll = Math.min(scroll, maxScroll);
         g.enableScissor(x - 4, top, x + w + 4, foot);
         int ly = top - scroll;
         for (Line l : lines) {
-            int lh = l.id == null ? HEAD : ROW;
-            if (ly + lh > top && ly < foot) {
-                if (l.id == null) s.text(g, l.heading, x, ly + 5, NeoplexScreen.CORAL_TEXT);
-                else {
-                    boolean on = l.id.equals(picked), hover = my >= top && my < foot && LecternScreen.in(mx, my, x, ly, w - 6, ROW);
+            if (ly + ROW > top && ly < foot) {
+                boolean hover = my >= top && my < foot && LecternScreen.in(mx, my, x, ly, w - 6, ROW);
+                int y0 = Math.max(ly, top), hh = Math.min(ly + ROW, foot) - y0;
+                if (l.id == null) {
+                    boolean down = !search.getValue().isBlank() || open.contains(l.heading);
+                    NeoplexScreen.rounded(g, x - 3, ly + 1, w - 2, ROW - 2, hover ? 0xFFEBDDC8 : 0xFFF1E7D8);
+                    arrow(g, x + 3, ly + 5, down, NeoplexScreen.CORAL_TEXT);
+                    s.text(g, l.heading, x + 14, ly + 5, NeoplexScreen.CORAL_TEXT);
+                    String n = String.valueOf(l.count);
+                    s.text(g, n, x + w - 10 - s.font().width(n), ly + 5, NeoplexScreen.DIM);
+                    s.hit(x - 3, y0, w - 3, hh, () -> { unfocus(); if (!search.getValue().isBlank()) return; if (!open.remove(l.heading)) open.add(l.heading); made = ""; });
+                } else {
+                    boolean on = l.id.equals(picked);
                     if (on || hover) NeoplexScreen.rounded(g, x - 3, ly, w - 2, ROW, on ? 0xFFFFD9C9 : 0xFFFBEDE2);
                     ItemStack st = s.item(l.id);
                     g.renderItem(st, x, ly);
                     String p = LecternScreen.unit(l.price); // for one, so the numbers run down with the order
                     s.text(g, p, x + w - 10 - s.font().width(p), ly + 4, NeoplexScreen.INK);
                     s.text(g, s.cut(st.getHoverName().getString(), w - 38 - s.font().width(p)), x + 21, ly + 4, on ? NeoplexScreen.CORAL_TEXT : NeoplexScreen.INK);
-                    int y0 = Math.max(ly, top);
-                    s.hit(x - 3, y0, w - 3, Math.min(ly + ROW, foot) - y0, () -> { unfocus(); if (!l.id.equals(picked)) pick(l.id); });
+                    s.hit(x - 3, y0, w - 3, hh, () -> { unfocus(); if (!l.id.equals(picked)) pick(l.id); });
                 }
             }
-            ly += lh;
+            ly += ROW;
         }
         g.disableScissor();
         s.bar(g, x + w + 1, top, area, total, scroll, maxScroll);
@@ -211,6 +228,11 @@ final class MarketItems {
     }
 
     private static String ago(int hours) { return hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"); }
+
+    /** A drop-down's arrow: down when it's open, right when it's closed. */
+    private static void arrow(GuiGraphics g, int x, int y, boolean down, int c) {
+        for (int i = 0; i < 4; i++) if (down) g.fill(x + i, y + 1 + i, x + 7 - i, y + 2 + i, c); else g.fill(x + 1 + i, y + i, x + 2 + i, y + 7 - i, c);
+    }
 
     /** A little magnifying glass. */
     private static void lens(GuiGraphics g, int x, int y) {

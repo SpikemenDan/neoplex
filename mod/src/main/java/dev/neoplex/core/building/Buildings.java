@@ -430,6 +430,11 @@ public final class Buildings {
             if (shelf != null && isEmpty(shelf)) out.add("The shelf is empty");
             var intake = c.intake == null || c.intake.isEmpty() ? null : Warehouse.handler(server, c.intake);
             if (intake != null && isFull(intake)) out.add("The intake is full, so players can't sell");
+            var wrong = new TreeSet<>(Warehouse.misplaced(server, c).keySet());
+            if (!wrong.isEmpty()) { // named without counts, so it only alerts again when something new turns up
+                String first = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(wrong.first()))).getHoverName().getString();
+                out.add(first + (wrong.size() > 1 ? " and " + (wrong.size() - 1) + " more belong" : " belongs") + " at the " + ("farm".equals(c.kind) ? "government" : "farmer's") + " market");
+            }
         }
         if (kind(b).equals("warehouse") || kind(b).equals("market") || kind(b).equals("farm")) {
             var missing = Warehouse.audit(server, false);
