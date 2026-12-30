@@ -2775,6 +2775,10 @@
 				{
 					id: "19DD6AE2936438D9"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:loom"
+					}
 				}
 			]
 			x: 9.7289d
@@ -3993,6 +3997,10 @@
 				{
 					id: "161C86F0E887969E"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "createdeco:decal_creeper"
+					}
 				}
 			]
 			x: 24.1503d
@@ -5211,6 +5219,10 @@
 				{
 					id: "10C0F333089D25EF"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "createdeco:decal_warning"
+					}
 				}
 			]
 			x: 24.109d

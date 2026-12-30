@@ -1393,6 +1393,10 @@
 				{
 					id: "566FA409F1E56EC3"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:golden_boots"
+					}
 				}
 			]
 			x: 9.8629d
@@ -2384,6 +2388,10 @@
 				{
 					id: "76DC961CA630A290"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:saddle"
+					}
 				}
 			]
 			x: 24.1251d
@@ -3703,6 +3711,10 @@
 				{
 					id: "1F52DE2297315A7B"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:cake"
+					}
 				}
 			]
 			x: 24.1271d

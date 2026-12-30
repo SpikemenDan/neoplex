@@ -1350,6 +1350,10 @@
 				{
 					id: "17CABE16E5446C57"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "ubesdelight:rolling_pin_diamond"
+					}
 				}
 			]
 			x: 9.8629d
@@ -2678,6 +2682,10 @@
 				{
 					id: "3D360CC8979A6FB8"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:spyglass"
+					}
 				}
 			]
 			x: 24.1754d
@@ -3126,6 +3134,10 @@
 				{
 					id: "1A6E6899C6DE787D"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "zenadesidelight:cinnamon_chest_boat"
+					}
 				}
 			]
 			x: 10.0545d
@@ -3654,6 +3666,10 @@
 				{
 					id: "1CED36181BE0A8AA"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:heart_of_the_sea"
+					}
 				}
 			]
 			x: 23.9165d

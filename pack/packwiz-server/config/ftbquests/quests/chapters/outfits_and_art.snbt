@@ -1308,6 +1308,10 @@
 				{
 					id: "531C3FCED064532F"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:armor_stand"
+					}
 				}
 			]
 			x: 9.8629d
@@ -2448,6 +2452,10 @@
 				{
 					id: "58F3B497E741CDDC"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:jukebox"
+					}
 				}
 			]
 			x: 24.1503d

@@ -1657,6 +1657,10 @@
 				{
 					id: "70DDC485E84A6CB7"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "bakery:cake_display"
+					}
 				}
 			]
 			x: 9.8183d
@@ -2105,6 +2109,10 @@
 				{
 					id: "7654E6309C40ADBE"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "meadow:camera"
+					}
 				}
 			]
 			x: 24.0749d
