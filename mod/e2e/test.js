@@ -51,6 +51,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   catch (e) { check('vanilla clients can join', false, e.message); return finish(); }
   await sleep(1500);
   cmd('gamerule doImmediateRespawn false');
+  cmd('gamerule doMobSpawning false'); cmd('kill @e[type=slime]'); // the flat test world's slimes kill the bots
   cmd('tp Alice 8 -60 8'); cmd('tp Bob 9 -60 8');
   cmd('ppadmin config set activeMinHours 0'); await sleep(1500); // bots haven't played 3 hours this week
   await sleep(1500);
@@ -79,6 +80,84 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     m = await run(A, `/land sell ${cx + 2},${cz}`, /Gave up|own/);
     check('giving up a chunk refunds half', m && /Gave up 1 chunk.*Refund: 17/.test(m), m);
     m = await run(A, `/land sell ${cx + 1},${cz}`, /Gave up|own/);
+  }
+  // Teams: an Open Parties and Claims party, run from /land team and the Your Team page
+  {
+    // A refused block looks gone to the bot, so never the one under its feet (9, 8), or it falls and the server drops its clicks.
+    const digs = async (x, z = 8) => { const b = B.blockAt(new VV(x, -61, z)); if (b) await Promise.race([B.dig(b).catch(() => {}), sleep(7000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 ${z} minecraft:air`)); };
+    check("a stranger can't dig on someone's land", !(await digs(10)));
+    m = await run(B, '/land team join Alice', /no invite/);
+    check('nobody joins a team without an invite', !!m, m);
+    m = await run(A, '/land team create', /made a team/);
+    check('a player can make a team', !!m, m);
+    m = await run(A, '/land team invite Nobody_Here', /Nobody called/);
+    check('inviting a name that never played is refused', !!m, m);
+    m = await run(A, '/land team invite Bob', /Invited Bob/);
+    check('the leader can invite', !!m, m);
+    check("an invite alone doesn't open the land", !(await digs(11, 9)));
+    m = await run(B, '/land team join Alice', /joined Alice's team/);
+    check('the invited player can join', !!m, m);
+    check("team members can dig on each other's land", await digs(12));
+    m = await run(B, '/land team remove Alice', /can't remove/);
+    check("members can't remove the leader", !!m, m);
+    m = await run(A, '/land team remove Bob', /Removed Bob/);
+    check('the leader can remove a member', !!m, m);
+    check('a removed member is a stranger again', !(await digs(11)));
+    m = await run(A, '/land team disband', /disbanded/);
+    check('the leader can disband the team', !!m, m);
+    // Who can do what on your land: /land access, /land friend and /land block
+    const hand = async (item) => { cmd('kill @e[type=item]'); cmd('clear Bob'); if (item) cmd(`give Bob ${item}`); await sleep(500); const it = item && B.inventory.items().find(i => item.endsWith(i.name)); if (it) await B.equip(it, 'hand').catch(() => {}); };
+    // true when it opened, false when the land's protection said no. Null means neither happened.
+    const opens = async (x, z) => {
+      for (let n = 0; n < 3; n++) {
+        let win = null; const got = w => { win = w; }; B.on('windowOpen', got); B.chatLog.length = 0;
+        const refused = () => B.chatLog.some(l => /not allowed to interact|belongs to someone else/.test(l));
+        await B.activateBlock(B.blockAt(new VV(x, -60, z))).catch(() => {}); for (let i = 0; i < 10 && !win && !refused(); i++) await sleep(100);
+        B.removeListener('windowOpen', got); if (win) B.closeWindow(win); await sleep(200);
+        if (win || refused()) return !!win;
+      }
+      return null;
+    };
+    const flips = async () => { cmd('setblock 8 -60 6 minecraft:lever[face=floor,powered=false]'); for (let n = 0; n < 3; n++) { B.chatLog.length = 0; await sleep(400); await B.activateBlock(B.blockAt(new VV(8, -60, 6))).catch(() => {}); await sleep(400); if (/passed/i.test(await runConsole('execute if block 8 -60 6 minecraft:lever[powered=true]'))) return true; if (B.chatLog.some(l => /not allowed to interact|belongs to someone else/.test(l))) return false; } return null; };
+    const reaps = async () => { cmd('setblock 7 -61 7 minecraft:farmland'); cmd('setblock 7 -60 7 minecraft:wheat[age=7]'); await sleep(500); const b = B.blockAt(new VV(7, -60, 7)); await Promise.race([B.dig(b).catch(() => {}), sleep(2000)]); await sleep(400); return /passed/i.test(await runConsole('execute if block 7 -60 7 minecraft:air')); };
+    const milks = async () => {
+      await hand('minecraft:bucket'); const cow = Object.values(B.entities).find(e => e.name === 'cow'); if (!cow) return 'no cow';
+      await B.lookAt(cow.position.offset(0, 1, 0)); for (let n = 0; n < 3; n++) { B.useOn(cow); await sleep(500); if (B.inventory.items().some(x => x.name === 'milk_bucket')) return true; } return false;
+    };
+    const land = async (c, re) => { m = await run(A, '/land ' + c, re); if (!m) check('/land ' + c, false, A.chatLog.join(' | ')); return m; };
+    cmd('setblock 10 -60 10 minecraft:chest'); cmd('setblock 7 -60 9 minecraft:barrel'); cmd('summon minecraft:cow 9.5 -60 6.5 {NoAI:1b}'); cmd('tp Bob 9 -60 8'); await hand(); await sleep(800);
+    check('a stranger opens no chests, levers or crops', (await opens(10, 10)) === false && (await flips()) === false && !(await reaps()));
+    check("a stranger can't milk someone's cow", (await milks()) === false);
+    await land('access chests everyone', /Open Chests: Everyone/); await hand();
+    check('chests open to everyone open for a stranger', await opens(10, 10));
+    check('barrels count as chests', await opens(7, 9));
+    check('chests alone open nothing else', (await flips()) === false && !(await digs(6)));
+    await land('block add Bob', /Blocked Bob/);
+    check("a blocked player can't use what's open to everyone", (await opens(10, 10)) === false);
+    await land('friend add Bob', /Bob is now a friend/); // also unblocks him
+    check('adding a friend unblocks them', await opens(10, 10));
+    await land('access chests friends', /Open Chests: Friends/);
+    check('friends open chests set to friends', await opens(10, 10));
+    await land('friend remove Bob', /Removed Bob/);
+    check('chests set to friends stay shut for others', (await opens(10, 10)) === false);
+    await land('access doors everyone', /Doors and Buttons: Everyone/); await land('access crops everyone', /Harvest Crops: Everyone/); await land('access animals everyone', /Animals and Villagers: Everyone/);
+    check('doors and buttons can be opened to everyone', await flips());
+    check('crops can be opened to everyone', await reaps());
+    check('animals can be opened to everyone', (await milks()) === true);
+    await hand(); await land('friend add Bob', /Bob is now a friend/); await land('access build friends', /Build and Break: Friends/);
+    check('friends can build when building is set to friends', await digs(9, 9));
+    check('building includes chests', /like Build and Break/.test(await land('access chests me', /Open Chests/) || '') && await opens(10, 10));
+    await land('access build everyone', /Build and Break: Everyone/); await land('block add Bob', /Blocked Bob/);
+    check("a blocked player can't build on land open to everyone", !(await digs(5)) && (await opens(10, 10)) === false && (await flips()) === false);
+    await land('team create', /made a team/); await land('team invite Bob', /Invited Bob/); await run(B, '/land team join Alice', /joined/); await land('access build team', /Build and Break: Team/);
+    check('blocking works on a teammate too', !(await digs(5)) && (await opens(10, 10)) === false);
+    await land('block remove Bob', /Unblocked Bob/);
+    check('unblocking gives it back', await digs(10, 7));
+    check('blocking yourself is refused', !!(await land('block add Alice', /That's you/)));
+    await land('team disband', /disbanded/); for (const w of ['doors', 'crops', 'animals']) await land(`access ${w} me`, /Team/);
+    cmd('kill @e[type=cow]'); for (const b of ['10 -60 10', '7 -60 9', '8 -60 6', '7 -60 7']) cmd(`setblock ${b} minecraft:air`); for (const at of ['9 -61 9', '10 -61 7']) cmd(`setblock ${at} minecraft:grass_block`); cmd('setblock 7 -61 7 minecraft:grass_block'); cmd('clear Bob'); await sleep(500);
+    cmd('kill @e[type=item]'); // the dug dirt, so it isn't counted as a death drop later
+    cmd('setblock 10 -61 8 minecraft:grass_block'); cmd('setblock 11 -61 8 minecraft:grass_block'); cmd('setblock 12 -61 8 minecraft:grass_block'); await sleep(500);
   }
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);

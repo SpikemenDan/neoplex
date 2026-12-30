@@ -449,7 +449,7 @@ public final class Config {
 
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
-        QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no new FTB quest teams (parties) can be made. Existing ones keep sharing, and each member is paid. Land parties are separate and unaffected").define("questsPerPlayer", true);
+        QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no FTB quest teams (parties) can be made, and any that exist are closed, with their quest progress copied to every member. Land teams are separate and unaffected").define("questsPerPlayer", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
         b.pop();
 

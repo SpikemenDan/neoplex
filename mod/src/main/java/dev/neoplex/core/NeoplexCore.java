@@ -60,6 +60,7 @@ public final class NeoplexCore {
         dev.neoplex.core.market.Warehouse.forceLoadAll(server);
         if (!claimListenerAdded) {
             Opac.api(server).getServerClaimsManager().getActionListenerManager().register(new ClaimListener());
+            Opac.api(server).getServerClaimsManager().getChunkAccessOverriderManager().register(new dev.neoplex.core.opac.BlockedFromLand());
             claimListenerAdded = true;
         }
         LOGGER.info("Neoplex Core loaded");

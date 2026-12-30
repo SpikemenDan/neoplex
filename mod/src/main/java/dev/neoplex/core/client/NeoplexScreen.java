@@ -106,7 +106,7 @@ public final class NeoplexScreen extends Screen {
                     if (r.kind() == MenuPayload.INPUT) input.setValue(r.value());
         }
         if (refreshIn > 0 && --refreshIn == 0) request(tab, page);
-        if (onLand() && LandMap.due()) { page = LandMap.page(); request(tab, page); }
+        if (onLand() && mapShown && LandMap.due()) { page = LandMap.page(); request(tab, page); }
         if (ClientStatus.current == null) onClose(); // left the server, or the rules went off
     }
 
@@ -127,6 +127,8 @@ public final class NeoplexScreen extends Screen {
         return super.keyPressed(key, scan, mods);
     }
 
+    /** Whether the land map was on the page just drawn. The Land tab's other pages (Outskirts, Your Team) have none, and their buttons need the clicks. */
+    private boolean mapShown;
     private boolean onLand() {
         return data != null && tab < data.tabs().size() && data.tabs().get(tab).title().equals("Land");
     }
@@ -441,6 +443,7 @@ public final class NeoplexScreen extends Screen {
         g.disableScissor();
         if (!inputShown && input != null) { input.visible = false; if (input.isFocused()) input.setFocused(false); }
         int contentH = y - contentStart;
+        mapShown = mapEnd != Integer.MIN_VALUE;
         if (mapEnd != Integer.MIN_VALUE) LandMap.reserve = y - mapEnd; // what comes after the map (notes, Buy) must fit under it
         lastContentH = contentH;
         maxScroll = Math.max(0, contentH - (areaBottom - areaTop));
@@ -922,7 +925,7 @@ public final class NeoplexScreen extends Screen {
             input.setFocused(in);
             if (in) { input.mouseClicked(mx, my, button); return true; }
         }
-        if (asking == null && onLand() && LandMap.mousePressed(mx, my, button)) {
+        if (asking == null && onLand() && mapShown && LandMap.mousePressed(mx, my, button)) {
             String c = LandMap.takeCommand();
             if (c != null) run(c);
             return true;
@@ -963,7 +966,7 @@ public final class NeoplexScreen extends Screen {
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (asking != null) return true;
-        if (onLand() && LandMap.mouseScrolled(mx, my, dy)) return true;
+        if (onLand() && mapShown && LandMap.mouseScrolled(mx, my, dy)) return true;
         scroll = Math.max(0, Math.min(maxScroll, scroll - dy * 22));
         return true;
     }

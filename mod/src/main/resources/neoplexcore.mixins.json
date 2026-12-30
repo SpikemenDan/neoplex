@@ -8,6 +8,7 @@
     "AeroProtectionEventsMixin",
     "AeroCreateHelperMixin",
     "AeroCannonMixin",
+    "OpacBlockedMixin",
     "OpacBreakMixin",
     "CreateHarvestTaxMixin",
     "CheeseSliceMixin",

@@ -63,11 +63,18 @@ public final class QuestMoney {
     }
 
     private static Boolean soloApplied;
+    private static int closedFor;
 
-    /** Keeps FTB Teams' party creation in step with the questsPerPlayer setting. Cheap; called every few seconds. */
-    public static void applyPerPlayer() {
+    /** Keeps FTB Teams' party creation in step with the questsPerPlayer setting, and closes teams made before it. Cheap; called every few seconds. */
+    public static void applyPerPlayer(MinecraftServer server) {
         if (!ModList.get().isLoaded("ftbteams")) return;
         boolean solo = Config.QUESTS_PER_PLAYER.get();
+        int id = System.identityHashCode(server); // a single-player game can open another world
+        if (!solo) closedFor = 0;
+        else if (closedFor != id) {
+            closedFor = id;
+            QuestTeams.closeAll(server);
+        }
         if (soloApplied != null && soloApplied == solo) return;
         try {
             Object api = Class.forName("dev.ftb.mods.ftbteams.api.FTBTeamsAPI").getMethod("api").invoke(null);
