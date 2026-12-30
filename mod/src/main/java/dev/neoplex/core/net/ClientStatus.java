@@ -9,6 +9,9 @@ public final class ClientStatus {
     /** Outskirts chunks near the player: the first entry is the world's id, the rest chunk positions (null until the server says). */
     public static volatile java.util.List<Long> outskirts;
     public static volatile int menuVersion;
+    /** What the open counter or bank shows, and a counter that goes up with each update (see LecternPayload). */
+    public static volatile LecternPayload lectern;
+    public static volatile int lecternVersion;
 
     static void menu(MenuPayload m) {
         menu = m;

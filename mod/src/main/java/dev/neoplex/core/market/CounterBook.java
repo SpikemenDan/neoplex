@@ -1,8 +1,10 @@
 package dev.neoplex.core.market;
 
+import dev.neoplex.core.building.Buildings;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Treasury;
+import dev.neoplex.core.gov.Government;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 
 import java.util.ArrayList;
@@ -26,7 +29,7 @@ import java.util.UUID;
 /**
  * Certified market books. The government turns a Book and Quill into a written "Government Market" book with
  * /gov counter book <name>. Placed on any lectern, it becomes that counter: right-clicking the lectern opens the
- * market instead of the book, so nobody can take it off. The book's pages show the counter's status and shelf
+ * market instead of the book, and only whoever runs the counter can take it off (Take Book). The book's pages show the counter's status and shelf
  * prices and are rewritten every minute and on each use. Copies (generation above 0) and books from an older
  * certification (a different token) are ordinary books.
  */
@@ -79,16 +82,49 @@ public final class CounterBook {
 
     /** Called when a lectern is right-clicked. Returns the counter to open, or null to let the lectern act normally. */
     public static String onLectern(ServerLevel level, BlockPos pos) {
-        if (!(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern) || !lectern.hasBook()) return null;
         MinecraftServer server = level.getServer();
-        String name = counterOf(server, lectern.getBook());
-        if (name == null) return null;
+        String name = at(level, pos);
+        if (name == null || !(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern)) return null;
         PPData d = PPData.get(server);
         String key = Warehouse.key(level, pos);
         PPData.Counter c = d.counters.get(name);
         if (!key.equals(c.pos)) { c.pos = key; d.setDirty(); }
         refreshLectern(server, name, lectern);
         return name;
+    }
+
+    /** The counter whose certified book is on this lectern now, or null. */
+    public static String at(ServerLevel level, BlockPos pos) {
+        return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof LecternBlockEntity l && l.hasBook() ? counterOf(level.getServer(), l.getBook()) : null;
+    }
+
+    /** Whoever runs the counter may take its book: the building's manager, an official with its power, or an admin. */
+    public static boolean mayTake(ServerPlayer p, String name) {
+        MinecraftServer server = p.getServer();
+        PPData.Counter c = PPData.get(server).counters.get(name);
+        if (c == null) return false;
+        if (p.hasPermissions(2)) return true;
+        if (Buildings.get(server, name) != null) return Buildings.canRun(server, p.getUUID(), name);
+        return Government.can(server, p.getUUID(), Buildings.perm(c.kind));
+    }
+
+    /** Hands the lectern's book to the player. The counter keeps its chests and stock, and opens again wherever the book is put. */
+    public static String take(ServerPlayer p, ServerLevel level, BlockPos pos, String name) {
+        if (p.level() != level || !p.canInteractWithBlock(pos, 4)) return "You're too far from the lectern.";
+        if (!mayTake(p, name)) return "Only its manager or an official can take the book.";
+        if (!name.equals(at(level, pos)) || !(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern)) return "The book isn't on this lectern any more.";
+        ItemStack book = lectern.getBook().copy();
+        lectern.clearContent();
+        LecternBlock.resetBookState(p, level, pos, level.getBlockState(pos), false);
+        PPData d = PPData.get(p.getServer());
+        d.counters.get(name).pos = "";
+        d.setDirty();
+        if (p.getMainHandItem().isEmpty()) p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, book); // ready to put on another lectern
+        else if (!p.getInventory().add(book)) p.drop(book, false);
+        String who = p.getGameProfile().getName();
+        if (Buildings.get(p.getServer(), name) != null) Buildings.log(p.getServer(), name, who + " took the book off the lectern");
+        else Warehouse.log(p.getServer(), "[market] " + who + " took the book of " + name + " off its lectern");
+        return "You took the book. Put it on any lectern to open again.";
     }
 
     /** Once a minute: rewrites the pages of every certified book sitting on its lectern. */
@@ -102,6 +138,7 @@ public final class CounterBook {
             if (level.getBlockEntity(pos) instanceof LecternBlockEntity lectern && lectern.hasBook()
                     && e.getKey().equals(counterOf(server, lectern.getBook())))
                 refreshLectern(server, e.getKey(), lectern);
+            else { e.getValue().pos = ""; PPData.get(server).setDirty(); } // taken, or the lectern was broken: the checklist says so
         }
     }
 

@@ -393,6 +393,23 @@ public final class Warehouse {
         return Component.literal(msg);
     }
 
+    /** Why a counter won't buy this stack, in a few words, or null if it does. Only for showing: sell() decides. */
+    public static String refuses(PPData.Counter counter, ItemStack stack) {
+        String id = PriceBook.id(stack);
+        boolean farm = "farm".equals(counter.kind);
+        if (farm && importGood(id)) return "Sold here, not bought";
+        if (!dealsIn(counter, id)) return farm ? "Not a crop, food or drink" : farmGood(id) ? "Farmer's market only" : "Not a raw material";
+        if (!tradable(stack)) return "Plain, undamaged items only";
+        if (farm && dish(id) && !BaseValues.derived(id) || !bought(id)) return "Not bought right now";
+        return null;
+    }
+
+    /** What a counter would pay for the whole stack now, a vintage's bonus included. */
+    public static long offer(ServerPlayer player, PPData.Counter counter, ItemStack stack) {
+        long full = sellQuote(PriceBook.id(stack), stack.getCount());
+        return full + ("farm".equals(counter.kind) ? Vintage.bonusPay(full, Vintage.bonus(Vintage.of(stack, player.level()))) : 0);
+    }
+
     private static void announceFull(MinecraftServer server, String id, String name) {
         long now = System.currentTimeMillis();
         Long last = FULL_ANNOUNCED.get(id);

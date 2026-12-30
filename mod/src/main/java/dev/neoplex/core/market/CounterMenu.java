@@ -3,8 +3,11 @@ package dev.neoplex.core.market;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Treasury;
+import dev.neoplex.core.net.LecternPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +32,7 @@ import java.util.Map;
  * buy. Selling: shift-click a stack in your own inventory. One price both ways, from warehouse stock.
  */
 public final class CounterMenu extends ChestMenu {
-    private static final int HELP = 0, STATUS = 4, CLOSE = 8;
+    private static final int HELP = 0, TAKE = 2, STATUS = 4, CLOSE = 8;
     private static final int FIRST = 9, PER_PAGE = 36, PREV = 45, SELL_INFO = 49, NEXT = 53;
 
     private final ServerPlayer player;
@@ -38,19 +41,25 @@ public final class CounterMenu extends ChestMenu {
     private List<String> ids = List.of();
     private java.util.Set<String> importIds = java.util.Set.of();
     private int page;
+    private final net.minecraft.server.level.ServerLevel level;
+    private final net.minecraft.core.BlockPos lectern;
+    private String say = "";
+    private int ticks, seen;
 
-    public static void open(ServerPlayer player, String counterName) {
+    public static void open(ServerPlayer player, String counterName, net.minecraft.core.BlockPos lectern) {
         PPData.Counter c = PPData.get(player.getServer()).counters.get(counterName);
         boolean farm = c != null && "farm".equals(c.kind);
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CounterMenu(id, inv, (ServerPlayer) p, counterName, new SimpleContainer(54)),
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CounterMenu(id, inv, (ServerPlayer) p, counterName, lectern, new SimpleContainer(54)),
                 Component.literal((farm ? "Farmer's market: " : "Government market: ") + counterName)));
     }
 
-    private CounterMenu(int id, Inventory inv, ServerPlayer player, String counterName, SimpleContainer display) {
+    private CounterMenu(int id, Inventory inv, ServerPlayer player, String counterName, net.minecraft.core.BlockPos lectern, SimpleContainer display) {
         super(MenuType.GENERIC_9x6, id, inv, display, 6);
         this.player = player;
         this.display = display;
         this.counterName = counterName;
+        this.level = player.serverLevel();
+        this.lectern = lectern;
         refresh();
     }
 
@@ -77,6 +86,9 @@ public final class CounterMenu extends ChestMenu {
                 "Treasury: " + Economies.fmt(Treasury.balance(server)),
                 c.intake == null ? "This counter can't buy (no intake)" : "This counter buys",
                 c.shelf == null ? "This counter can't sell (no shelf)" : "This counter sells what's on its shelf"));
+        boolean take = CounterBook.mayTake(player, counterName);
+        if (take) display.setItem(TAKE, icon(new ItemStack(Items.WRITTEN_BOOK), "Take the book", ChatFormatting.YELLOW,
+                "The counter closes until you put", "it back on a lectern."));
         display.setItem(CLOSE, icon(new ItemStack(Items.BARRIER), "Close", ChatFormatting.GRAY));
 
         boolean farm = "farm".equals(c.kind);
@@ -120,6 +132,88 @@ public final class CounterMenu extends ChestMenu {
                         "Check a price first with /price."));
         if (page + 1 < pages) display.setItem(NEXT, icon(new ItemStack(Items.ARROW), "Next page", ChatFormatting.GRAY));
         broadcastChanges();
+        seen = mine();
+        if (LecternPayload.wanted(player)) LecternPayload.send(player, containerId, view(c, farm, shelf, pages, pct, take));
+    }
+
+    /** The same things as numbers, for the screen Neoplex Core draws. */
+    private CompoundTag view(PPData.Counter c, boolean farm, Map<String, ItemStack> shelf, int pages, int pct, boolean take) {
+        long cash = dev.neoplex.core.economy.Purse.cash(player);
+        CompoundTag t = new CompoundTag();
+        var b = dev.neoplex.core.building.Buildings.get(player.getServer(), counterName);
+        t.putString("kind", farm ? "farm" : "market");
+        t.putString("name", b == null ? counterName : dev.neoplex.core.building.Buildings.name(b));
+        t.putBoolean("open", Warehouse.isOpen());
+        t.putBoolean("buys", c.intake != null && !c.intake.isEmpty());
+        t.putBoolean("sells", c.shelf != null && !c.shelf.isEmpty());
+        t.putInt("full", pct);
+        t.putLong("treasury", Treasury.balance(player.getServer()));
+        t.putLong("cash", cash);
+        t.putInt("page", page);
+        t.putInt("pages", pages);
+        t.putInt("take", take ? TAKE : -1);
+        t.putString("say", say);
+        say = "";
+        ListTag goods = new ListTag();
+        for (int i = 0; i < PER_PAGE && page * PER_PAGE + i < ids.size(); i++) {
+            String id = ids.get(page * PER_PAGE + i);
+            boolean imported = importIds.contains(id);
+            ItemStack sample = shelf.get(id);
+            boolean food = !imported && sample.has(DataComponents.FOOD);
+            CompoundTag g = new CompoundTag();
+            g.putInt("slot", FIRST + i);
+            g.putString("id", id);
+            g.putInt("left", imported ? -1 : sample.getCount());
+            g.putString("extra", imported ? "From " + dev.neoplex.core.Config.MAINLAND_NAME.get() : Vintage.ages(id) ? "Includes the aged goods surcharge" : food ? "Includes the food surcharge" : "");
+            java.util.function.IntToLongFunction cost = n -> imported ? Warehouse.importPrice(id, n) : Warehouse.buyQuote(id, n, food);
+            int[] ns = {1, 8, 64};
+            long[] costs = new long[3];
+            for (int k = 0; k < 3; k++) {
+                int n = imported ? ns[k] : Math.min(ns[k], sample.getCount());
+                if (cost.applyAsLong(n) > cash && cash >= cost.applyAsLong(1)) { // as many as the cash buys, like the sale itself
+                    int lo = 1, hi = n;
+                    while (hi - lo > 1) { int m = (lo + hi) / 2; if (cost.applyAsLong(m) <= cash) lo = m; else hi = m; }
+                    n = lo;
+                }
+                ns[k] = n;
+                costs[k] = cost.applyAsLong(n);
+            }
+            g.putIntArray("n", ns);
+            g.putLongArray("cost", costs);
+            goods.add(g);
+        }
+        t.put("goods", goods);
+        ListTag offers = new ListTag();
+        for (int s = 54; s < slots.size(); s++) {
+            ItemStack st = slots.get(s).getItem();
+            CompoundTag o = new CompoundTag();
+            if (!st.isEmpty()) {
+                String why = Warehouse.refuses(c, st);
+                if (why != null) o.putString("why", why);
+                else o.putLong("pay", Warehouse.offer(player, c, st));
+            }
+            offers.add(o);
+        }
+        t.put("offers", offers);
+        return t;
+    }
+
+    /** Changes when the player's items or cash do, so the prices beside them stay right. */
+    private int mine() {
+        int h = Long.hashCode(dev.neoplex.core.economy.Purse.cash(player));
+        for (int s = 54; s < slots.size(); s++) { ItemStack st = slots.get(s).getItem(); h = h * 31 + (st.isEmpty() ? 0 : ItemStack.hashItemAndComponents(st) * 31 + st.getCount()); }
+        return h;
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        if (player != null && ++ticks % 10 == 0 && LecternPayload.wanted(player) && player.containerMenu == this && mine() != seen) refresh();
+    }
+
+    private void tell(Component line) {
+        say = line.getString();
+        player.sendSystemMessage(line);
     }
 
     private static ItemStack icon(ItemStack s, String name, ChatFormatting color, String... lore) {
@@ -139,7 +233,7 @@ public final class CounterMenu extends ChestMenu {
                 Slot s = slots.get(slot);
                 ItemStack stack = s.getItem();
                 if (!stack.isEmpty()) {
-                    player.sendSystemMessage(Warehouse.sell(player, c, stack));
+                    tell(Warehouse.sell(player, c, stack));
                     s.setChanged();
                     refresh();
                 }
@@ -151,6 +245,11 @@ public final class CounterMenu extends ChestMenu {
         }
         if (slot >= 0 && slot < 54 && (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE)) {
             if (slot == CLOSE) { player.closeContainer(); return; }
+            if (slot == TAKE && CounterBook.mayTake(player, counterName)) {
+                player.closeContainer();
+                player.sendSystemMessage(dev.neoplex.core.Theme.msg(CounterBook.take(player, level, lectern, counterName)));
+                return;
+            }
             if (slot == PREV && page > 0) { page--; refresh(); }
             else if (slot == NEXT) { page++; refresh(); }
             else if (slot >= FIRST && slot < FIRST + PER_PAGE) {
@@ -158,7 +257,7 @@ public final class CounterMenu extends ChestMenu {
                 if (k < ids.size()) {
                     int n = type == ClickType.QUICK_MOVE ? 64 : button == 1 ? 8 : 1;
                     String id = ids.get(k);
-                    player.sendSystemMessage(importIds.contains(id) ? Warehouse.buyImport(player, c, id, n) : Warehouse.buy(player, c, id, n));
+                    tell(importIds.contains(id) ? Warehouse.buyImport(player, c, id, n) : Warehouse.buy(player, c, id, n));
                     refresh();
                 }
             }
@@ -173,7 +272,7 @@ public final class CounterMenu extends ChestMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return p.isAlive() && counter() != null;
+        return p.isAlive() && counter() != null && counterName.equals(CounterBook.at(level, lectern)); // closes when the book is taken
     }
 
     @Override
