@@ -162,6 +162,26 @@ public final class NeoplexCore {
             for (String g : new String[] {"*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo"}) if (!farm.contains(g)) farm.add(g);
             Config.FARM_GOODS.set(farm);
         }
+        // Every mob's drops trade, pufferfish too, and only cheese wheels count as food, not machine wheels
+        if (!d.extra.getBoolean("mobDrops")) {
+            d.extra.putBoolean("mobDrops", true);
+            changed = true;
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            farm.remove("-minecraft:pufferfish");
+            if (farm.remove("*:*wheel*")) farm.add("*:*cheese_wheel*");
+            for (String g : new String[] {"-solonion:*", "-supplementaries:lumisene_bottle"}) if (!farm.contains(g)) farm.add(g); // lunch boxes hold food, and this bottle isn't worth a Plex
+            Config.FARM_GOODS.set(farm);
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            for (String id : new String[] {"minecraft:rabbit_hide", "minecraft:rabbit_foot", "minecraft:magma_cream", "minecraft:breeze_rod", "minecraft:turtle_scute", "minecraft:armadillo_scute", "minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight", "minecraft:snowball", "minecraft:seagrass", "minecraft:poppy", "naturalist:antler", "naturalist:fur", "naturalist:hide", "naturalist:tooth", "naturalist:snail_shell", "naturalist:scorpion_poison_gland", "naturalist:fat", "naturalist:glow_goop", "naturalist:azure_froglass", "naturalist:crimson_froglass", "naturalist:verdant_froglass", "mynethersdelight:strider_rock", "aquaculture:arrau_turtle", "aquaculture:box_turtle", "aquaculture:starshell_turtle"}) if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"minecraft:rabbit_hide=0.75", "minecraft:rabbit_foot=4", "minecraft:magma_cream=0.8", "minecraft:breeze_rod=8", "minecraft:turtle_scute=4", "minecraft:armadillo_scute=4", "minecraft:ochre_froglight=2", "minecraft:pearlescent_froglight=2", "minecraft:verdant_froglight=2", "minecraft:seagrass=0.05", "minecraft:poppy=0.05", "minecraft:pufferfish=1", "meadow:raw_buffalo_meat=1", "naturalist:antler=2", "naturalist:fur=1.5", "naturalist:hide=3", "naturalist:tooth=1", "naturalist:snail_shell=1", "naturalist:scorpion_poison_gland=2", "naturalist:fat=1", "naturalist:glow_goop=0.12", "naturalist:azure_froglass=0.5", "naturalist:crimson_froglass=0.5", "naturalist:verdant_froglass=0.5", "mynethersdelight:strider_rock=1", "aquaculture:arrau_turtle=1", "aquaculture:box_turtle=1", "aquaculture:starshell_turtle=1", "farmersdelight:ham=5", "minersdelight:squid=3", "minersdelight:glow_squid=8", "minersdelight:tentacles=0.25", "oceansdelight:tentacles=0.5", "minersdelight:silverfish_eggs=0.25", "ends_delight:shulker_meat=1", "ends_delight:raw_ender_mite_meat=0.5", "ends_delight:enderman_gristle=0.5"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

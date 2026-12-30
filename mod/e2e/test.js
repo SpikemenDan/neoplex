@@ -232,6 +232,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
     m = await said(B, /Sold|full|closed|doesn't/);
     check("the government market sends wood to the farmer's market", m && /Try the farmer's market/.test(m), m);
+    cmd('give Bob minecraft:rabbit_hide 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rabbit_hide'), 0, 1);
+    m = await said(B, /Sold|full|closed|doesn't/);
+    check('the government market buys rabbit hide, a mob drop', m && /Sold 8 Rabbit Hide for \d+/.test(m), m);
     cmd('item replace block 303 -61 301 container.20 with minecraft:oak_log 16'); await sleep(2500);
     check("wood left on the government market's shelf isn't sold there", !cw.slots.some((it, i) => i < 54 && it && it.name === 'oak_log'), '');
     cmd('item replace block 303 -61 301 container.20 with minecraft:air'); cmd('clear Bob minecraft:oak_log'); await sleep(500);
@@ -243,7 +247,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('give Bob minecraft:iron_ingot 1'); await sleep(500);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(B, '/price', /iron_ingot/);
-  check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
+  check('/price shows the stock-based price', m && /iron_ingot: 7\.92 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
   // What players sold waits an hour; what staff put in is for sale at once
   cw = await openCounter(B);
   if (cw) {
@@ -406,6 +410,15 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       m = await said(B, /Sold|at a time|doesn't|can't|full/); await sleep(500);
       check("the farmer's market buys cooked food at its stock price", m && /Sold 8 Bread for \d+/.test(m), m);
       check('what is left over after a bundle stays with the player', loaves() === 3, loaves());
+      const put = async (item, n) => { cmd(`give Bob minecraft:${item} ${n}`); await sleep(800); B.chatLog.length = 0;
+        await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === item), 0, 1); return said(B, /Sold|at a time|doesn't|can't|full|only buys/); };
+      m = await put('cake', 1); check("food that doesn't stack sells one at a time", m && /Sold 1 Cake for \d+/.test(m), m);
+      m = await put('pufferfish', 8); check('pufferfish trades', m && /Sold 8 Pufferfish for \d+/.test(m), m);
+      m = await put('poisonous_potato', 8); check("poisonous potatoes don't", m && /only buys/.test(m), m);
+      m = await put('golden_apple', 1); check('a golden apple sells for what goes into it', m && /Sold 1 Golden Apple for (9\d|1[0-3]\d)/.test(m), m);
+      m = await put('enchanted_golden_apple', 1); check("an enchanted one has no recipe, so it isn't bought", m && /can't price/.test(m), m);
+      m = await put('iron_sword', 1); check("gear isn't bought", m && /only buys/.test(m), m);
+      cmd('clear Bob minecraft:poisonous_potato'); cmd('clear Bob minecraft:enchanted_golden_apple'); cmd('clear Bob minecraft:iron_sword'); await sleep(300);
       cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
       m = await said(B, /Sold|at a time|doesn't|can't|full/);
@@ -532,7 +545,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('clear Alice'); cmd('give Alice minecraft:diamond_block 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'diamond_block').slot - 36);
   m = await run(A, '/price', /diamond_block/);
-  check('crafted items show a base value but no government price', m && /Base value 605/.test(m) && /players set this price/.test(m), m);
+  check('crafted items show a base value but no government price', m && /Base value 604\.8/.test(m) && /players set this price/.test(m), m);
   cmd('clear Alice'); cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(A, '/chart 7d', /Chart:/);
@@ -615,7 +628,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('clear Alice'); cmd('give Alice minecraft:gunpowder 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'gunpowder').slot - 36);
   m = await run(A, '/price', /gunpowder:/);
-  check('the new target price applies and the target supply is kept', m && /gunpowder: 6\.0 each/.test(m) && /of a normal 20000\. Target price 3\.0/.test(m), m);
+  check('the new target price applies and the target supply is kept', m && /gunpowder: 6 each/.test(m) && /of a normal 20000\. Target price 3\./.test(m), m);
   cmd('clear Alice');
 
   g0 = log.length; cmd('ppadmin treasury'); await sleep(800);

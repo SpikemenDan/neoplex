@@ -50,4 +50,21 @@ class MathTest {
         org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {8, 16}, dev.neoplex.core.rules.StockMath.amounts(8, 16));
         org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {64}, dev.neoplex.core.rules.StockMath.amounts(64, 64));
     }
+
+    @Test
+    void onePriceFormat() {
+        assertEquals("6.69", dev.neoplex.core.rules.StockMath.each(6.688));
+        assertEquals("0.1", dev.neoplex.core.rules.StockMath.each(0.1));
+        assertEquals("119", dev.neoplex.core.rules.StockMath.each(118.999));
+        assertEquals("118.72", dev.neoplex.core.rules.StockMath.each(118.72));
+        assertEquals("1,024.5", dev.neoplex.core.rules.StockMath.each(1024.5));
+        assertEquals("0.01", dev.neoplex.core.rules.StockMath.each(0.0004)); // never looks free
+        assertEquals("0", dev.neoplex.core.rules.StockMath.each(0));
+    }
+
+    @Test
+    void thingsThatDontStackTradeOneAtATime() {
+        assertEquals(1, dev.neoplex.core.rules.StockMath.bundle(0.5, 1));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {1}, dev.neoplex.core.rules.StockMath.amounts(1, 1));
+    }
 }

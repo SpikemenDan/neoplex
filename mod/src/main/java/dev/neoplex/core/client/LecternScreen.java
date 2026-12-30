@@ -485,7 +485,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     String cut(String s, int w) { return font.width(s) <= w ? s : font.plainSubstrByWidth(s, w - 5) + "…"; }
     static String num(long n) { return String.format(Locale.ROOT, "%,d", n); }
-    static String unit(double v) { return v >= 9.95 || Math.abs(v - Math.rint(v)) < 0.005 ? num(Math.round(v)) : String.format(Locale.ROOT, v < 1 ? "%.2f" : "%.1f", v); }
+    static String unit(double v) { return dev.neoplex.core.rules.StockMath.each(v); }
     private static String plex(long n) { return num(n) + " Plex"; }
     static boolean in(int mx, int my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
 

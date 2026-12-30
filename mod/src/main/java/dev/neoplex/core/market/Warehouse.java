@@ -329,9 +329,9 @@ public final class Warehouse {
         return out;
     }
 
-    /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
+    /** Only traded goods; and only plain, undamaged items that hold nothing else; never money itself. */
     public static boolean tradable(ItemStack s) {
-        if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged()) return false;
+        if (s.isEmpty() || s.isDamaged() || s.getMaxStackSize() <= 1 && !farmGood(PriceBook.id(s))) return false; // things that don't stack trade only as food or drink
         if (!s.getComponentsPatch().isEmpty() && !plainData(s) && !Vintage.onlyAge(s)) return false; // a cheese's Vintage is fine too
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
         String id = PriceBook.id(s);

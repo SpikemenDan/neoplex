@@ -160,7 +160,7 @@ final class MarketItems {
         s.bundle(g, st, n, x, y - 3);
         s.text(g, s.cut(st.getHoverName().getString(), w - 22), x + 21, y + 1, NeoplexScreen.INK);
         if (item == null) return;
-        String each = n > 1 ? n + " for " : "", price = each + LecternScreen.unit(item.getFloat("price") * n) + " Plex";
+        String each = n > 1 ? n + " for " : "", price = each + money(item.getFloat("price") * n, n) + " Plex";
         int gy = y + 20;
         if (item.getBoolean("imported")) { label(g, x, gy, w, "Price", price); label(g, x, gy + 14, w, "Supply", "Never Runs Out"); return; }
         int ph = (h - 20 - 10) / 3 - 14; // three plots, each under its own line of text
@@ -207,7 +207,7 @@ final class MarketItems {
         if (LecternScreen.in(mx, my, x, y, w, h)) {
             int i = Math.round((mx - x) * (n - 1) / (float) (w - 1));
             float v = points.getFloat(i);
-            if (v >= 0) { g.fill(mx, y, mx + 1, y + h, NeoplexScreen.GREY); s.tip(each + LecternScreen.unit(v * times) + unit, ago((n - 1 - i) * 168 / n)); }
+            if (v >= 0) { g.fill(mx, y, mx + 1, y + h, NeoplexScreen.GREY); s.tip(each + money(v * times, times) + unit, ago((n - 1 - i) * 168 / n)); }
         }
     }
 
@@ -226,6 +226,9 @@ final class MarketItems {
             if (hover) s.tip(LecternScreen.num((long) v) + " Bought", ago((n - 1 - i) * 168 / n));
         }
     }
+
+    /** The price of one with its decimals, or a bundle's total, which is whole like all money. */
+    private static String money(double v, int n) { return n > 1 ? LecternScreen.num(Math.round(v)) : LecternScreen.unit(v); }
 
     private static String ago(int hours) { return hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"); }
 
