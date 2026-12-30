@@ -225,10 +225,10 @@ public final class NeoplexScreen extends Screen {
         takeTitle(rows, data.tabs().get(tab).title());
 
         // the rest goes in boxes, one for each section
-        List<Box> all2 = boxes(rows);
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
         view = new View(left, w, mx, my, areaTop, areaBottom, delta);
+        List<Box> all2 = boxes(rows);
         boxesShown = 0;
         for (var b : boxes) b.visible = false;
         for (int i = 0; i < all2.size(); i++) {
@@ -357,7 +357,9 @@ public final class NeoplexScreen extends Screen {
         boolean half;
         MenuPayload.Row map, you, action; // the land map; your name and photo; the button beside the title
         final List<MenuPayload.Row> rows = new ArrayList<>();
-        boolean empty() { return title.isEmpty() && rows.isEmpty() && map == null && you == null; }
+        List<String[]> slots; // a market's goods, laid out like the inside of a chest: item, price
+        String open = ""; // the page a slot opens, its item's id after it
+        boolean empty() { return title.isEmpty() && rows.isEmpty() && map == null && you == null && slots == null; }
     }
 
     /** A new box starts at every section (or heading). A button named after its section ("Mark Intake" in Intake) goes beside the title. */
@@ -377,12 +379,25 @@ public final class NeoplexScreen extends Screen {
                 if (!b.empty()) out.add(b);
                 b = new Box();
                 b.map = r;
+            } else if (r.kind() == MenuPayload.LINK && r.icon().startsWith(MenuPayload.SLOTS)) {
+                if (!b.empty()) out.add(b);
+                b = new Box();
+                b.title = r.label();
+                b.slots = slotCache.computeIfAbsent(r.icon(), k -> java.util.Arrays.stream(k.substring(MenuPayload.SLOTS.length()).split(";")).map(x -> x.split("=", 2)).filter(x -> x.length == 2).toList());
+                b.open = r.command().replaceFirst("^" + MenuPayload.PAGE + "t:(\\w+):.*", MenuPayload.PAGE + "i:$1:");
+                b.half = b.slots.size() <= perLine((view.w - GAP) / 2);
+                out.add(b);
+                b = new Box();
             } else if (r.kind() == MenuPayload.BUTTON && b.action == null && !b.title.isEmpty() && verb(r.label(), b.title) != null) b.action = r;
             else b.rows.add(r);
         }
         if (!b.empty()) out.add(b);
         return out;
     }
+
+    private static final int SLOT = 18;
+    private final Map<String, List<String[]>> slotCache = new java.util.HashMap<>();
+    private static int perLine(int w) { return Math.max(1, (w - 2 * PAD) / SLOT); }
 
     /** "Mark" for "Mark Intake" beside Intake, "Remove" for "Remove Leo" beside Leo; null when the button is about something else. */
     private static String verb(String button, String name) {
@@ -397,6 +412,7 @@ public final class NeoplexScreen extends Screen {
     /** How tall a box is. Kept in step with {@link #draw}. */
     private int height(Box b, int w) {
         if (b.you != null) return 58;
+        if (b.slots != null) return HEAD + 10 + (b.slots.size() + perLine(w) - 1) / perLine(w) * SLOT;
         int iw = w - 2 * PAD, y = b.title.isEmpty() ? 4 : HEAD + 5;
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
@@ -438,6 +454,24 @@ public final class NeoplexScreen extends Screen {
                 drawButton(g, label, b.action.command(), x + w - 3 - bw, y0 + 2, bw, 14, v.mx, v.my, v.top, v.bottom);
             } else if (!b.info.isEmpty()) g.drawString(font, b.info, right - font.width(b.info), y0 + 5, value(b.infoColor), false);
             y = y0 + HEAD + 5;
+        }
+        if (b.slots != null) for (int i = 0, n = perLine(w); i < (b.slots.size() + n - 1) / n * n; i++) { // full lines, like a chest's, empty slots at the end
+            int sx = left + (iw - n * SLOT) / 2 + i % n * SLOT, sy = y + i / n * SLOT;
+            if (sy > v.bottom || sy + SLOT < v.top) continue;
+            g.fill(sx, sy, sx + SLOT, sy + SLOT, TAN);
+            g.fill(sx + 1, sy + 1, sx + SLOT, sy + SLOT, WHITE);
+            g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, SLOT_FILL);
+            if (i >= b.slots.size()) continue;
+            String[] s = b.slots.get(i);
+            ItemStack it = icon(s[0]);
+            g.renderItem(it, sx + 1, sy + 1);
+            if (v.over(sx, sy, SLOT, SLOT)) {
+                g.pose().pushPose(); g.pose().translate(0, 0, 200);
+                g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
+                g.pose().popPose();
+                tip = List.of(it.getHoverName().getString(), s[1]);
+            }
+            hit(sx, sy, SLOT, SLOT, b.open + s[0]);
         }
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
@@ -589,7 +623,7 @@ public final class NeoplexScreen extends Screen {
         if (!cmd.isEmpty() && y + h > view.top && y < view.bottom) hits.add(new Hit(x, Math.max(y, view.top), x + w, Math.min(y + h, view.bottom), () -> run(cmd)));
     }
 
-    static final int CARD = 0xFFFFFDF9, CARD_EDGE = 0xFFE3D6C3, CARD_HEAD = 0xFFFBEFE3, CARD_HOVER = 0xFFFFEFE6;
+    static final int SLOT_FILL = 0xFFEBE0CF, CARD = 0xFFFFFDF9, CARD_EDGE = 0xFFE3D6C3, CARD_HEAD = 0xFFFBEFE3, CARD_HOVER = 0xFFFFEFE6;
     private static void card(GuiGraphics g, int x, int y, int w, int h) {
         rounded(g, x, y, w, h, CARD_EDGE);
         rounded(g, x + 1, y + 1, w - 2, h - 2, CARD);

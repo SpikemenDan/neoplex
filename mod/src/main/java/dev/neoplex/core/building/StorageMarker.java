@@ -37,9 +37,9 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class StorageMarker {
     /** Jobs, with the label players see and the outline colour. */
-    public static final String[] JOBS = {"intake", "shelf", "storage", "vault", "dock"};
-    static final String[] LABELS = {"Intake", "Shelf", "Storage", "Coin Vault", "Dock"};
-    static final int[] COLORS = {0x4FA3FF, 0xFFB347, 0x7ED67E, 0xFFD700, 0x40E0D0};
+    public static final String[] JOBS = {"stock", "storage", "vault", "dock"};
+    static final String[] LABELS = {"Stock", "Storage", "Coin Vault", "Dock"};
+    static final int[] COLORS = {0x4FA3FF, 0x7ED67E, 0xFFD700, 0x40E0D0};
     static final long MARK_MS = 120_000, SHOW_MS = 30_000;
     static final int MAX_BLOCKS = 65_536;
 
@@ -47,12 +47,17 @@ public final class StorageMarker {
     private static final Map<UUID, Pending> MARKING = new ConcurrentHashMap<>();
     private static final Map<UUID, Object[]> SHOWING = new ConcurrentHashMap<>(); // {building id, until}
 
-    public static String label(String job) {
+    /** Stock is kept under its old names, "intake" and "shelf", so shops set up before need no new marks and an older version still reads them. */
+    private static String job(String saved) { return saved.equals("intake") || saved.equals("shelf") ? "stock" : saved; }
+
+    public static String label(String saved) {
+        String job = job(saved);
         for (int i = 0; i < JOBS.length; i++) if (JOBS[i].equals(job)) return LABELS[i];
         return job;
     }
 
-    static int color(String job) {
+    static int color(String saved) {
+        String job = job(saved);
         for (int i = 0; i < JOBS.length; i++) if (JOBS[i].equals(job)) return COLORS[i];
         return 0xFFFFFF;
     }
@@ -60,7 +65,7 @@ public final class StorageMarker {
     /** The jobs this kind of building uses. */
     public static List<String> jobs(String kind) {
         return switch (kind) {
-            case "market", "farm" -> List.of("intake", "shelf", "storage");
+            case "market", "farm" -> List.of("stock", "storage");
             case "bank" -> List.of("vault");
             case "warehouse" -> List.of("storage");
             case "dock" -> List.of("dock");
@@ -74,9 +79,9 @@ public final class StorageMarker {
         CompoundTag b = Buildings.get(server, id);
         if (b == null) return "No such building.";
         if (!Buildings.canRun(server, p.getUUID(), id)) return "Only its manager or an official can mark storage.";
-        if (!jobs(Buildings.kind(b)).contains(job)) return "A " + Buildings.pretty(Buildings.kind(b)) + " has no " + label(job) + ".";
+        if (!jobs(Buildings.kind(b)).contains(job(job))) return "A " + Buildings.pretty(Buildings.kind(b)) + " has no " + label(job) + ".";
         if (job.equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return "Only an official with the bank power can mark the coin vault.";
-        MARKING.put(p.getUUID(), new Pending(id, job, null, System.currentTimeMillis() + MARK_MS));
+        MARKING.put(p.getUUID(), new Pending(id, job.equals("stock") ? "intake" : job, null, System.currentTimeMillis() + MARK_MS));
         SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
         bar(p, "Marking " + label(job) + ": click the first corner inside " + Buildings.name(b));
         return null;
@@ -259,7 +264,7 @@ public final class StorageMarker {
                 BlockPos q = Warehouse.pos(s[1]);
                 if (q.getX() >= lo.getX() && q.getX() <= hi.getX() && q.getY() >= lo.getY() && q.getY() <= hi.getY() && q.getZ() >= lo.getZ() && q.getZ() <= hi.getZ()) n++;
             }
-            out.add(new String[] {a.getString("job"), lo.getX() + ", " + lo.getY() + ", " + lo.getZ() + (lo.equals(hi) ? "" : " to " + hi.getX() + ", " + hi.getY() + ", " + hi.getZ()), String.valueOf(n)});
+            out.add(new String[] {job(a.getString("job")), lo.getX() + ", " + lo.getY() + ", " + lo.getZ() + (lo.equals(hi) ? "" : " to " + hi.getX() + ", " + hi.getY() + ", " + hi.getZ()), String.valueOf(n)});
         }
         return out;
     }

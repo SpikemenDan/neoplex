@@ -203,11 +203,10 @@ final class GovMenu {
             }
             for (String at : StorageMarker.loose(server, id, job)) rows.add(Row.row("", "Container", at, WHITE));
             if (rows.size() == before) rows.add(Row.note(switch (job) {
-                case "intake" -> "What players sell lands here.";
-                case "shelf" -> "What players can buy. Staff fill it.";
+                case "stock" -> "What players sell goes here, and what they can buy.";
                 case "vault" -> "The bank's coins.";
                 case "dock" -> "Goods waiting to be shipped.";
-                default -> "Extra room for stock.";
+                default -> "Goods to hold back or ship.";
             }));
         }
     }

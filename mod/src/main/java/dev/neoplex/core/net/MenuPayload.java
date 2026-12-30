@@ -24,6 +24,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int BAR = 11, CHART = 12;
     /** SECTION's color when it's half a page wide. */
     public static final int HALF = 1;
+    /** A LINK whose icon starts with this is a market's goods, drawn as slots like the inside of a chest: "item=price;item=price;...". Older games draw the link. */
+    public static final String SLOTS = "slots:";
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
     /** A command the player's own game handles: switches the border glow on or off (client setting, no packet). */

@@ -70,20 +70,27 @@ final class PricesMenu {
     /** The most rows a page can hold: games drop anything after 200. */
     private static final int MOST = 190;
 
-    /** Everything this market trades, by type: a line for each, with its most valuable item's picture. */
+    /** Everything this market trades, by type: a box of slots for each, like the inside of a chest. */
     private static List<Row> list(ServerPlayer p, String m) {
         List<Row> out = new ArrayList<>();
         top(out, m);
         out.add(Row.input("Search", "", "Find", MenuPayload.PAGE + "s:" + m + ":{}"));
         out.add(Row.link("minecraft:chest", "Your Inventory", "", GREY, MenuPayload.PAGE + "m:" + m));
-        out.add(Row.section("All Items"));
+        out.add(Row.section(""));
         Map<MarketList.Type, List<MarketList.Entry>> types = new LinkedHashMap<>();
         for (var e : MarketList.of(m)) types.computeIfAbsent(e.type(), t -> new ArrayList<>()).add(e);
-        types.forEach((t, es) -> out.add(Row.link(es.get(0).id(), t.title, String.valueOf(es.size()), GREY, MenuPayload.PAGE + "t:" + m + ":" + t.name())));
+        types.forEach((t, es) -> out.add(Row.link(slots(es), t.title, String.valueOf(es.size()), GREY, MenuPayload.PAGE + "t:" + m + ":" + t.name())));
         return out;
     }
 
-    /** One type of item, the most valuable first. */
+    /** A type's items and what one of each costs, for the menu to draw as slots. */
+    private static String slots(List<MarketList.Entry> es) {
+        StringBuilder b = new StringBuilder(MenuPayload.SLOTS);
+        for (var e : es) b.append(e.id()).append('=').append(worth(one(e.id()))).append(';');
+        return b.toString();
+    }
+
+    /** One type of item, the most valuable first (older games open this; newer ones show it on the first page). */
     private static List<Row> type(String m, String type) {
         List<Row> out = new ArrayList<>();
         top(out, m);
