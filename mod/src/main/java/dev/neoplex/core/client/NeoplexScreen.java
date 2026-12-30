@@ -683,8 +683,8 @@ public final class NeoplexScreen extends Screen {
         g.fill(x0, y + ch, x0 + cw, y + ch + 1, TAN);
         if (lo <= hi) {
             if (hi - lo < hi * 0.05 + 1e-4) { lo -= hi * 0.05 + 0.01; hi += hi * 0.05 + 0.01; } // hardly moved: a level line in the middle
-            smallText(g, unit(hi), left, y, DIM);
-            smallText(g, unit(Math.max(0, lo)), left, y + ch - 6, DIM);
+            smallText(g, unit(hi, times), left, y, DIM);
+            smallText(g, unit(Math.max(0, lo), times), left, y + ch - 6, DIM);
             int lx = -1, ly = -1;
             for (int k = 0; k < v.length; k++) {
                 if (Double.isNaN(v[k])) { lx = -1; continue; }
@@ -702,7 +702,7 @@ public final class NeoplexScreen extends Screen {
                 if (!Double.isNaN(v[k])) {
                     g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
                     int hours = (v.length - 1 - k) * 168 / v.length;
-                    tip = List.of((times > 1 ? times + " for " : "") + (times > 1 ? String.format(java.util.Locale.ROOT, "%,d", Math.round(v[k])) : dev.neoplex.core.rules.StockMath.each(v[k])) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k], times) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
                 }
             }
         }
@@ -880,8 +880,9 @@ public final class NeoplexScreen extends Screen {
         return w;
     }
 
-    /** A price short enough for the edge of a graph. */
-    static String unit(double v) { return v < 1 ? String.format(java.util.Locale.ROOT, "%.2f", v) : v >= 10 ? String.format(java.util.Locale.ROOT, "%,.0f", v) : String.format(java.util.Locale.ROOT, "%.1f", v); }
+    /** A rectangle with its corner pixels cut, so it reads rounded at Minecraft's scale. */
+    /** A price on the graph: whole for a bundle, since money is whole, and up to 2 decimals for one item. */
+    static String unit(double v, int times) { return times > 1 ? String.format(java.util.Locale.ROOT, "%,d", Math.round(v)) : dev.neoplex.core.rules.StockMath.each(v); }
 
     /** A 1-pixel line drawn as small steps (the GUI has no line primitive). */
     static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {
