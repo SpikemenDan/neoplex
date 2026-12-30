@@ -84,10 +84,10 @@ final class PricesMenu {
         return out;
     }
 
-    /** A type's items and what one of each costs, for the menu to draw as slots. */
+    /** A type's items and what each costs, for as many as trade at once, for the menu to draw as slots. */
     private static String slots(List<MarketList.Entry> es) {
         StringBuilder b = new StringBuilder(MenuPayload.SLOTS);
-        for (var e : es) b.append(e.id()).append('=').append(worth(one(e.id()))).append(';');
+        for (var e : es) b.append(e.id()).append('=').append(price(e.id())).append(';');
         return b.toString();
     }
 
@@ -139,7 +139,7 @@ final class PricesMenu {
      * a greyed line saying where it's sold.
      */
     private static Row entry(String id, String name, String m, String where) {
-        if (m.equals(where)) return Row.link(id, name, worth(one(id)), WHITE, MenuPayload.PAGE + "i:" + m + ":" + id);
+        if (m.equals(where)) return Row.link(id, name, price(id), WHITE, MenuPayload.PAGE + "i:" + m + ":" + id);
         if (where == null) return Row.link(id, name, "Worth " + worth(DeathService.unitValue(id)), GREY, MenuPayload.PAGE + "i:" + m + ":" + id);
         return Row.row(id, name, "Sold at the " + marketName(where), ELSEWHERE);
     }
@@ -161,7 +161,13 @@ final class PricesMenu {
         if (percent > 0 && DeathService.countsContents(s)) out.add(Row.note("What's inside it counts too."));
     }
 
-    /** What one costs now, fractions and all, so a list's numbers run down with its order. */
+    /** What a list says an item costs: "64 for 16 Plex", or the price of one when they trade one at a time. */
+    private static String price(String id) {
+        int n = MarketList.bundle(id);
+        return n > 1 ? bundled(n, (long) StockMath.shown(one(id), n)) : worth(one(id));
+    }
+
+    /** What one costs now, fractions and all. */
     private static double one(String id) { return Warehouse.importGood(id) ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id); }
 
     /** "8 for 17 Plex", or "119 Plex" when they trade one at a time. */
@@ -211,7 +217,8 @@ final class PricesMenu {
         long pays = Warehouse.bought(id) ? Warehouse.sellQuote(id, bundle) : 0;
         out.add(Row.row(COIN, "The Market Pays", pays > 0 ? bundled(bundle, pays) : "Not Buying Right Now", pays > 0 ? GREEN : GREY));
         out.add(Row.row(COIN, "The Market Sells", stock >= bundle ? bundled(bundle, Warehouse.buyQuote(id, bundle, food)) : "None in Stock", stock >= bundle ? WHITE : GREY));
-        out.add(Row.row("minecraft:chest", "In Stock", stock + " of a Normal " + normal, WHITE));
+        out.add(Row.row("minecraft:chest", "In Stock", StockMath.amount(stock, s.getMaxStackSize()), WHITE));
+        out.add(Row.row("minecraft:chest", "Normal Stock", StockMath.amount(normal, s.getMaxStackSize()), WHITE));
         out.add(Row.bar(stock, normal));
         double ch = PriceHistory.change24h(server, id);
         if (!Double.isNaN(ch)) out.add(Row.row("minecraft:clock", "Last 24 Hours", String.format(Locale.ROOT, "%s%.0f%%", ch >= 0 ? "+" : "", ch), WHITE));

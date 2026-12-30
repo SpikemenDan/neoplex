@@ -33,7 +33,7 @@ import java.util.Locale;
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class LecternScreen extends Screen implements MenuAccess<ChestMenu> {
-    private static final int W = 396, H = 206, PAGE_W = 186, PAGE_H = 164, ROW = 17, FOOT = 47, TABS = 17;
+    private static final int W = 396, H = 206, PAGE_W = 186, PAGE_H = 164, ROW = 17, GOOD = 20, FOOT = 47, TABS = 17;
     private static final int CORAL = NeoplexScreen.CORAL, INK = NeoplexScreen.INK, GREY = NeoplexScreen.GREY, DIM = NeoplexScreen.DIM, WHITE = NeoplexScreen.WHITE,
             CORAL_DARK = NeoplexScreen.CORAL_DARK, GREEN = NeoplexScreen.STAMP_GREEN, RED = NeoplexScreen.STAMP_RED;
 
@@ -180,33 +180,30 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             text(g, t, rx + 16, y + 1, GREY);
             if (page + 1 < pages) small(g, rx + 20 + tw, y - 2, 12, "›", mx, my, () -> press(53, 0, ClickType.PICKUP));
         }
-        if (!goods.isEmpty()) {
-            text(g, "Stock", x + w - 46 - font.width("Stock"), y + 1, DIM);
-            text(g, "Price", x + w - 10 - font.width("Price"), y + 1, DIM);
-        }
+        if (!goods.isEmpty()) text(g, "Price", x + w - 10 - font.width("Price"), y + 1, DIM);
         int top = y + 14, foot = y + PAGE_H - FOOT, area = foot - top; // the list between the heading and the buttons
         CompoundTag picked = null;
         for (int i = 0; i < goods.size(); i++) if (goods.getCompound(i).getString("id").equals(good)) picked = goods.getCompound(i);
         if (picked == null && !goods.isEmpty()) { picked = goods.getCompound(0); good = picked.getString("id"); }
         if (goods.isEmpty()) wrap(g, data.getBoolean("sells") ? "Nothing in stock." : "This counter has no Stock chest yet.", x, top + 6, w, GREY);
-        int total = goods.size() * ROW;
+        int total = goods.size() * GOOD;
         maxScroll = Math.max(0, total - area);
         scroll = Math.max(0, Math.min(scroll, maxScroll));
         g.enableScissor(x - 4, top, x + w + 4, foot);
         for (int i = 0; i < goods.size(); i++) {
             CompoundTag t = goods.getCompound(i);
-            int gy = top + i * ROW - scroll;
-            if (gy + ROW <= top || gy >= foot) continue;
-            boolean on = t == picked, hover = my >= top && my < foot && in(mx, my, x, gy, w - 6, ROW);
-            String id = t.getString("id"), each = num(t.getLongArray("cost")[0]), l = t.getInt("left") < 0 ? "" : "×" + num(t.getInt("left"));
+            int gy = top + i * GOOD - scroll;
+            if (gy + GOOD <= top || gy >= foot) continue;
+            boolean on = t == picked, hover = my >= top && my < foot && in(mx, my, x, gy, w - 6, GOOD);
+            String id = t.getString("id"), each = num(t.getLongArray("cost")[0]);
+            int left = t.getInt("left"), ty = gy + (left < 0 ? 6 : 2); // what never runs out has no stock under its name
             ItemStack st = item(id);
-            if (on || hover) NeoplexScreen.rounded(g, x - 3, gy, w - 2, ROW, on ? 0xFFFFD9C9 : 0xFFFBEDE2);
-            bundle(g, st, t.getInt("bundle"), x, gy);
-            int lx = x + w - 46 - font.width(l);
-            text(g, each, x + w - 10 - font.width(each), gy + 4, INK);
-            text(g, l, lx, gy + 4, DIM);
-            text(g, cut(st.getHoverName().getString(), lx - x - 26), x + 21, gy + 4, on ? NeoplexScreen.CORAL_TEXT : INK);
-            hits.add(new Hit(x - 3, Math.max(gy, top), w - 3, Math.min(gy + ROW, foot) - Math.max(gy, top), () -> good = id));
+            if (on || hover) NeoplexScreen.rounded(g, x - 3, gy, w - 2, GOOD, on ? 0xFFFFD9C9 : 0xFFFBEDE2);
+            bundle(g, st, t.getInt("bundle"), x, gy + 2);
+            text(g, each, x + w - 10 - font.width(each), gy + 6, INK);
+            text(g, cut(st.getHoverName().getString(), w - 38 - font.width(each)), x + 21, ty, on ? NeoplexScreen.CORAL_TEXT : INK);
+            if (left >= 0) little(g, stock(left, st), x + 21, gy + 12, GREY);
+            hits.add(new Hit(x - 3, Math.max(gy, top), w - 3, Math.min(gy + GOOD, foot) - Math.max(gy, top), () -> good = id));
         }
         g.disableScissor();
         bar(g, x + w + 1, top, area, total, scroll, maxScroll);
@@ -217,7 +214,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         long[] cost = picked.getLongArray("cost");
         int slot = picked.getInt("slot");
         boolean some = picked.getInt("left") < 0 || picked.getInt("left") >= picked.getInt("bundle"), afford = data.getLong("cash") >= cost[0];
-        String note = !some ? "Only " + picked.getInt("left") + " left" : !afford ? "Not enough cash" : picked.getString("extra");
+        String note = !some ? "Only " + stock(picked.getInt("left"), item(good)) + " left" : !afford ? "Not enough cash" : picked.getString("extra");
         amounts(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, some && afford, mx, my,
                 k -> press(slot, k == 1 && n.length > 2 ? 1 : 0, k > 0 && k == n.length - 1 ? ClickType.QUICK_MOVE : ClickType.PICKUP));
     }
@@ -267,7 +264,8 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             if (i == stack) g.renderOutline(gx, gy, 18, 18, CORAL);
             if (st.isEmpty()) continue;
             g.renderItem(st, gx + 1, gy + 1);
-            g.renderItemDecorations(font, st, gx + 1, gy + 1);
+            g.renderItemDecorations(font, st, gx + 1, gy + 1, ""); // its wear
+            if (st.getCount() > 1) count(g, String.valueOf(st.getCount()), gx + 1, gy + 1);
             if (!sells) { g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(gx + 1, gy + 1, gx + 17, gy + 17, 0xB8EFE5D6); g.pose().popPose(); }
             if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? last(o.getIntArray("n")) + " for " + plex(o.getLongArray("pay")[o.getLongArray("pay").length - 1]) : o.getString("why")));
             int k = i;
@@ -369,7 +367,23 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     /** An item with how many trade at once on its corner, like a stack: the price beside it is for that many. */
     void bundle(GuiGraphics g, ItemStack st, int n, int x, int y) {
         g.renderItem(st, x, y);
-        if (n > 1) g.renderItemDecorations(font, st, x, y, String.valueOf(n));
+        if (n > 1) count(g, String.valueOf(n), x, y);
+    }
+
+    /** The number on a stack, with a dark edge all round: the game's own white one can't be read on light paper. */
+    static void count(GuiGraphics g, String n, int x, int y) {
+        var f = MenuFont.at(1);
+        g.pose().pushPose();
+        g.pose().translate(x + 17 - f.width(n), y + 9, 200);
+        for (int i = 0; i < 9; i++) if (i != 4) {
+            g.pose().pushPose();
+            g.pose().translate((i % 3 - 1) * 0.5f, (i / 3 - 1) * 0.5f, 0);
+            g.drawString(f, n, 0, 0, 0xFF2E2621, false);
+            g.pose().popPose();
+        }
+        g.pose().translate(0, 0, 1);
+        g.drawString(f, n, 0, 0, WHITE, false);
+        g.pose().popPose();
     }
 
     net.minecraft.client.gui.Font font() { return font; }
@@ -486,6 +500,15 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     String cut(String s, int w) { return font.width(s) <= w ? s : font.plainSubstrByWidth(s, w - 5) + "…"; }
     static String num(long n) { return String.format(Locale.ROOT, "%,d", n); }
+    /** "5 Stacks and 5 Units", by the item's own stack size. */
+    static String stock(long n, ItemStack of) { return dev.neoplex.core.rules.StockMath.amount(n, of.getMaxStackSize()); }
+    private static void little(GuiGraphics g, String s, int x, int y, int color) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.75f, 0.75f, 1);
+        g.drawString(MenuFont.at(0.75f), s, 0, 0, color, false);
+        g.pose().popPose();
+    }
     static String unit(double v) { return dev.neoplex.core.rules.StockMath.each(v); }
     private static String plex(long n) { return num(n) + " Plex"; }
     static boolean in(int mx, int my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }

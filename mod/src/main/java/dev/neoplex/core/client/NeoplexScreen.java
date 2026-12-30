@@ -477,6 +477,8 @@ public final class NeoplexScreen extends Screen {
                 g.pose().popPose();
                 tip = List.of(it.getHoverName().getString(), s[1]);
             }
+            int of = s[1].indexOf(" for "); // "64 for 16 Plex": 64 trade at once, shown like a stack's count
+            if (of > 0) LecternScreen.count(g, s[1].substring(0, of), sx + 1, sy + 1);
             hit(sx, sy, SLOT, SLOT, b.open + s[0]);
         }
         for (int i = 0; i < b.rows.size(); i++) {

@@ -91,7 +91,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 
 ### Trading and charts
 * `/trade <player>` opens a shared chest window with both offers, cash buttons and each side's market value. Both must accept, and any change clears the accepts. A one-sided offer reads "Accept gift". Trades are logged.
-* The menu's **Prices** tab has a Government Market and a Farmer's Market page. Each lists everything that market trades by type, the most valuable first (from `market/MarketList.java`), searches it, and has a Your Inventory page (the other market's items greyed out, with where they're sold, and items neither market trades with their base value, the one the death cost uses). An item's page shows what the market pays, what it sells for, stock against normal and a 7-day chart.
+* The menu's **Prices** tab has a Government Market and a Farmer's Market page. Each lists everything that market trades by type, the highest price first (from `market/MarketList.java`; both lists put how many trade at once on the item, like a stack, and show the price of that many), searches it, and has a Your Inventory page (the other market's items greyed out, with where they're sold, and items neither market trades with their base value, the one the death cost uses). An item's page shows what the market pays, what it sells for, stock against normal and a 7-day chart. Stock reads "5 Stacks and 5 Units" on every screen (`StockMath.amount`).
 * `/economy` opens a menu with the economy index, money traded and every item's value and 24 h change; `/chart [24h|7d|all]` draws the held item's price on a map item, and clicking an item in `/economy` charts it.
 
 ## Villager Recruits (pack mod, both sides)
