@@ -199,10 +199,10 @@
 	"quest.1222DAFDF636D179.quest_subtitle": "Blank Cake: chocolate"
 	"quest.123EC21E7DBB7F92.quest_subtitle": "Craft: Iron Hook, Note Block"
 	"quest.12454DBC227B9D7C.quest_desc": [
-		"The farmer's market buys crops and cooked food. Its prices drop as its shelves fill up, so bring something others don't."
+		"The farmer's market buys crops, wood and cooked food. Its prices drop as its stock grows, so bring something others don't."
 		"First finish A Real Meal (Farm to Table)."
 	]
-	"quest.12454DBC227B9D7C.quest_subtitle": "Prices drop as the shelves fill up."
+	"quest.12454DBC227B9D7C.quest_subtitle": "Prices drop as stock grows."
 	"quest.12454DBC227B9D7C.title": "Market Day"
 	"quest.124ACA1EF7529D59.quest_desc": [
 		"Link it with a display link."
@@ -776,7 +776,7 @@
 	"quest.1B7E6EFFE0EA9B87.quest_subtitle": "Hold the sneak key and take it slow."
 	"quest.1B7E6EFFE0EA9B87.title": "Sneak 2,500 Blocks"
 	"quest.1B800F996D413D75.quest_desc": [
-		"The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
+		"The farmer's market buys crops, wood, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.1B800F996D413D75.quest_subtitle": "Sell crops at the farmer's market."
 	"quest.1B800F996D413D75.title": "Sell Something"
@@ -970,7 +970,7 @@
 	"quest.1EBF6D455230215E.quest_subtitle": "Craft: Bread, Crunchy Bar, +2 more"
 	"quest.1EC3CAC19DA05A6F.quest_subtitle": "Craft: Red Nether Bricks, Iron Ingot"
 	"quest.1ECF19707DD27E97.quest_desc": [
-		"You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
+		"You start as a Settler: you pay for insurance each day you play and get your things back for a fee when you die. The first 3 days are free. Drifters pay nothing, but dying drops their things. Type /pp status drifter to switch; it takes a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.1ECF19707DD27E97.quest_subtitle": "Drifters drop their things. Settlers don't."
 	"quest.1ECF19707DD27E97.title": "Settler or Drifter"
@@ -1432,7 +1432,7 @@
 	"quest.364B014C0339FCE8.quest_subtitle": "Dye wool, or shear a dyed sheep."
 	"quest.366D903CD101AE01.quest_subtitle": "Dropped by creepers that skeletons shoot."
 	"quest.36840558D3872914.quest_desc": [
-		"/land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
+		"/land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, press J and make a team on the Your Team page of the Land tab. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.36840558D3872914.quest_subtitle": "Stand where you want to build."
 	"quest.36840558D3872914.title": "Claim Your Land"
