@@ -37,7 +37,7 @@ repositories {
     }
 }
 
-configurations { sable; createMod }
+configurations { sable; createMod; xaeroMap }
 
 dependencies {
     // Compile against the exact version the pack runs. Not bundled.
@@ -56,6 +56,13 @@ dependencies {
     compileOnly '9008.89:ftb-library-neoforge:2101.1.37'
     compileOnly 'maven.modrinth:jei:Eynzc0hl'                // 19.76.1.484
     compileOnly 'maven.modrinth:architectury-api:13.0.12+neoforge'
+    compileOnly 'maven.modrinth:xaeros-minimap:irjR7dHk'     // 26.6.0
+    xaeroMap 'maven.modrinth:xaeros-world-map:SnQ4SoDe'      // 1.47.0
+    compileOnly 'maven.modrinth:xaeros-world-map:SnQ4SoDe'
+    // XaeroLib ships inside both map jars.
+    compileOnly files(provider {
+        zipTree(configurations.xaeroMap.singleFile).matching { include 'META-INF/jarjar/xaerolib-*.jar' }.files
+    })
 }
 
 tasks.withType(ProcessResources).configureEach {

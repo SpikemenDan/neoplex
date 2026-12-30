@@ -1,10 +1,13 @@
 package dev.neoplex.fixes;
 
 import com.mojang.serialization.MapCodec;
+import dev.neoplex.fixes.client.map.ExploredCaves;
 import dev.neoplex.fixes.world.CreatureSpawnChance;
 import dev.neoplex.fixes.world.RetiredStations;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -25,5 +28,6 @@ public final class NeoplexFixes {
         modBus.addListener(RetiredStations::hideFromCreative);
         NeoForge.EVENT_BUS.register(RetiredStations.class);
         NeoForge.EVENT_BUS.register(StopThreads.class);
+        if (FMLEnvironment.dist.isClient() && ModList.get().isLoaded("xaeroworldmap")) ExploredCaves.start();
     }
 }
