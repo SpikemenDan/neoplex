@@ -61,12 +61,12 @@ public final class SafeShimmer {
         if (tick != linesAt || linesIn != mc.level) {
             linesAt = tick;
             linesIn = mc.level;
-            int[][] kinds = new int[7][7]; // 0 open land, 1 Safe Zone, 2 government land
+            int[][] kinds = new int[9][9]; // 0 open land, 1 Safe Zone, 2 government land
             boolean any = false;
-            for (int dx = -3; dx <= 3; dx++)
-                for (int dz = -3; dz <= 3; dz++)
-                    any |= (kinds[dx + 3][dz + 3] = claims.kind(mc, pcx + dx, pcz + dz)) != 0;
-            lines = any ? BorderPath.lines(kinds, pcx - 3, pcz - 3, me.x, me.y, me.z, (x, z, near) -> ground(mc, x, z, near)) : java.util.List.of();
+            for (int dx = -4; dx <= 4; dx++)
+                for (int dz = -4; dz <= 4; dz++)
+                    any |= (kinds[dx + 4][dz + 4] = claims.kind(mc, pcx + dx, pcz + dz)) != 0;
+            lines = any ? BorderPath.lines(kinds, pcx - 4, pcz - 4, me.x, me.y, me.z, (x, z, near) -> ground(mc, x, z, near)) : java.util.List.of();
         }
         if (lines.isEmpty()) return;
 
@@ -107,19 +107,23 @@ public final class SafeShimmer {
     /** The floor nearest a height, so the line sits on the ground above and in caves or tunnels; NONE if there is none close by. */
     static int ground(Minecraft mc, int x, int z, int near) {
         var pos = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int step = 0; step <= 24; step++) { // near, near+1, near-1, near+2, ...
-            int y = near + (step % 2 == 1 ? (step + 1) / 2 : -step / 2);
-            if (y > near + 8) continue;
-            var st = mc.level.getBlockState(pos.set(x, y - 1, z));
-            if (!st.blocksMotion() || skip(st.getBlock())) continue;
-            var up = mc.level.getBlockState(pos.set(x, y, z));
-            if (!up.blocksMotion() || skip(up.getBlock())) return y; // a fence on the floor counts as open space
-        }
+        for (int away = 0; away <= 40; away++) // near, near+1, near-1, near+2, ...; farther down than up, for cliffs and ravines
+            for (int side = 1; side >= -1; side -= 2) {
+                if (away == 0 && side < 0 || side > 0 && away > 12) continue;
+                int y = near + side * away;
+                var st = mc.level.getBlockState(pos.set(x, y - 1, z));
+                if (!st.blocksMotion() || skip(st)) continue;
+                var up = mc.level.getBlockState(pos.set(x, y, z));
+                if (!up.blocksMotion() || skip(up)) return y; // a fence or tree trunk on the floor counts as open space
+            }
         return BorderPath.NONE;
     }
 
-    /** Not ground for the line: leaves, and posts that stand on an edge (fences, walls, gates), so it stays on the floor. */
-    static boolean skip(net.minecraft.world.level.block.Block b) {
+    /** Not ground for the line: trees, and posts that stand on an edge (fences, walls, gates), so it stays on the floor. */
+    static boolean skip(net.minecraft.world.level.block.state.BlockState st) {
+        var b = st.getBlock();
+        if (st.is(net.minecraft.tags.BlockTags.LOGS)) // an upright log is a trunk or a pillar; a lying one can be a floor
+            return st.getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS).orElse(null) == net.minecraft.core.Direction.Axis.Y;
         return b instanceof net.minecraft.world.level.block.LeavesBlock || b instanceof net.minecraft.world.level.block.FenceBlock
                 || b instanceof net.minecraft.world.level.block.WallBlock || b instanceof net.minecraft.world.level.block.FenceGateBlock;
     }

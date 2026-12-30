@@ -12,8 +12,8 @@ import java.util.Map;
 public final class BorderPath {
     /** Points per block along a line. */
     static final int PER_BLOCK = 4;
-    static final double RANGE = 16.0, FULL = 6.0; // full strength within FULL blocks of you, gone at RANGE
-    static final float FADE = 0.75f, HEIGHT = 3.2f, LINE_H = 0.08f, LINE_W = 0.05f; // a soft tall light over a crisp line
+    static final double RANGE = 36.0, FULL = 8.0, LIGHT_RANGE = 26.0; // full strength within FULL blocks of you; the light fades out before the line does
+    static final float FADE = 0.75f, HEIGHT = 3.2f, LINE_H = 0.08f, LINE_W = 0.05f, UNDER = 1.5f; // a soft tall light over a crisp line
     /** Rows of the border texture: clear at the top, strongest near the bottom, solid in the last row. */
     private static final float CLEAR = 0f, STRONG = 0.97f, SOLID = 0.992f;
     /** How far a corner is rounded and a step in the ground is smoothed, in points on each side. */
@@ -23,7 +23,7 @@ public final class BorderPath {
     /** Returned by Ground where there is no floor to stand on. */
     public static final int NONE = Integer.MIN_VALUE;
 
-    /** The floor nearest a height in one block column, or NONE. */
+    /** The floor nearest a height in one block column, or NONE (then the line keeps the height it had). */
     public interface Ground { int floor(int x, int z, int near); }
 
     /** One line: where it runs (x, y, z), the ground under it, and what it goes around. A closed line ends where it starts. */
@@ -129,11 +129,10 @@ public final class BorderPath {
         int blocks = chain.size() * 16;
         // the ground under each block of the line, followed outward from the spot nearest the player
         int[] h = new int[len];
-        int s0 = seed - from, start = (int) Math.floor(py);
-        int here = start;
-        for (int i = s0; i < len; i++) h[i] = here = floor(chain, (from + i) % blocks, cx, cz, here, start, ground);
+        int s0 = seed - from, here = (int) Math.floor(py);
+        for (int i = s0; i < len; i++) h[i] = here = floor(chain, (from + i) % blocks, cx, cz, here, ground);
         here = h[s0];
-        for (int i = s0 - 1; i >= 0; i--) h[i] = here = floor(chain, (from + i) % blocks, cx, cz, here, start, ground);
+        for (int i = s0 - 1; i >= 0; i--) h[i] = here = floor(chain, (from + i) % blocks, cx, cz, here, ground);
 
         int n = len * PER_BLOCK + 1;
         float[] x = new float[n], z = new float[n], g = new float[n];
@@ -158,13 +157,12 @@ public final class BorderPath {
         out.add(new Line(kind, smooth(x, CORNER, closed), smooth(top, SLOPE, closed), smooth(z, CORNER, closed), g));
     }
 
-    private static int floor(List<Edge> chain, int c, int cx, int cz, int near, int start, Ground ground) {
+    private static int floor(List<Edge> chain, int c, int cx, int cz, int near, Ground ground) {
         Edge e = chain.get(c / 16);
         double mx = at(chain, c, cx, true) + e.dx * 0.5, mz = at(chain, c, cz, false) + e.dz * 0.5;
         int ix = (int) Math.floor(mx - e.dz * 0.5), iz = (int) Math.floor(mz + e.dx * 0.5); // the block inside the land
         int ox = (int) Math.floor(mx + e.dz * 0.5), oz = (int) Math.floor(mz - e.dx * 0.5); // and the one outside
         int y = Math.max(ground.floor(ix, iz, near), ground.floor(ox, oz, near));
-        if (y == NONE && near != start) y = Math.max(ground.floor(ix, iz, start), ground.floor(ox, oz, start));
         return y == NONE ? near : y;
     }
 
@@ -191,21 +189,27 @@ public final class BorderPath {
     }
 
     /**
-     * One line: a soft light above it, down to the ground where the line slopes over a step, and the line itself, drawn
+     * One line: a soft light above it, a little below it where it slopes over a step, and the line itself, drawn
      * standing and lying so it reads from every side. Strength changes a little at each point, so nothing shows a seam.
      */
     public static boolean draw(Line l, double camX, double camY, double camZ, double px, double pz, float time, Sink to) {
         boolean drew = false;
         for (int i = 0; i + 1 < l.size(); i++) {
             int j = i + 1;
-            float a1 = strength(px, pz, time, l.x[i], l.z[i]), a2 = strength(px, pz, time, l.x[j], l.z[j]);
+            float a1 = strength(px, pz, time, l.x[i], l.z[i], RANGE), a2 = strength(px, pz, time, l.x[j], l.z[j], RANGE);
             if (a1 < 0.01f && a2 < 0.01f) continue;
+            float b1 = strength(px, pz, time, l.x[i], l.z[i], LIGHT_RANGE), b2 = strength(px, pz, time, l.x[j], l.z[j], LIGHT_RANGE);
             float x1 = (float) (l.x[i] - camX), z1 = (float) (l.z[i] - camZ), x2 = (float) (l.x[j] - camX), z2 = (float) (l.z[j] - camZ);
             float y1 = (float) (l.y[i] + 0.02 - camY), y2 = (float) (l.y[j] + 0.02 - camY);
-            float g1 = (float) (l.ground[i] + 0.02 - camY), g2 = (float) (l.ground[j] + 0.02 - camY);
-            int f1 = Math.round(a1 * FADE * 255), f2 = Math.round(a2 * FADE * 255), l1 = Math.round(a1 * 255), l2 = Math.round(a2 * 255);
-            quad(to, x1, z1, x2, z2, y1 + LINE_H, y2 + LINE_H, y1 + HEIGHT, y2 + HEIGHT, f1, f2, STRONG, CLEAR);
-            if (y1 - g1 > 0.01f || y2 - g2 > 0.01f) quad(to, x1, z1, x2, z2, g1, g2, y1, y2, f1, f2, STRONG, STRONG);
+            float d1 = Math.min(UNDER, l.y[i] - l.ground[i]), d2 = Math.min(UNDER, l.y[j] - l.ground[j]);
+            int f1 = Math.round(b1 * FADE * 255), f2 = Math.round(b2 * FADE * 255), l1 = Math.round(a1 * 255), l2 = Math.round(a2 * 255);
+            if (f1 > 0 || f2 > 0) quad(to, x1, z1, x2, z2, y1 + LINE_H, y2 + LINE_H, y1 + HEIGHT, y2 + HEIGHT, f1, f2, STRONG, CLEAR);
+            if (d1 > 0.01f || d2 > 0.01f) { // below the line where it slopes over a step: soft, and gone a little way down
+                to.vertex(x1, y1 - d1, z1, 0, STRONG, Math.round(f1 * (1 - d1 / UNDER)));
+                to.vertex(x2, y2 - d2, z2, 1, STRONG, Math.round(f2 * (1 - d2 / UNDER)));
+                to.vertex(x2, y2, z2, 1, STRONG, f2);
+                to.vertex(x1, y1, z1, 0, STRONG, f1);
+            }
             quad(to, x1, z1, x2, z2, y1, y2, y1 + LINE_H, y2 + LINE_H, l1, l2, SOLID, SOLID);
             float len = (float) Math.hypot(x2 - x1, z2 - z1);
             if (len > 1e-4f) { // the same line lying on the ground
@@ -220,13 +224,13 @@ public final class BorderPath {
         return drew;
     }
 
-    /** How strong the border is at one point: full up close, gone at RANGE, with a slow wave along the edge. */
-    static float strength(double px, double pz, float time, float x, float z) {
+    /** How strong the border is at one point: full up close, easing out to nothing at its range, with a slow wave along the edge. */
+    static float strength(double px, double pz, float time, float x, float z, double range) {
         double d = Math.hypot(x - px, z - pz);
-        if (d >= RANGE) return 0;
-        float near = (float) Math.min(1, (RANGE - d) / (RANGE - FULL));
-        float wave = 0.85f + 0.15f * (float) Math.sin(time * 1.1 + (x + z) * 0.2);
-        return near * near * wave;
+        if (d >= range) return 0;
+        float near = (float) Math.min(1, (range - d) / (range - FULL));
+        float wave = 0.9f + 0.1f * (float) Math.sin(time * 1.1 + (x + z) * 0.2);
+        return near * near * (3 - 2 * near) * wave;
     }
 
     /** A standing piece between two points, from its bottom to its top at each of them. */

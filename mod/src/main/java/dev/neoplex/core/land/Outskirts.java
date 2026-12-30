@@ -103,12 +103,12 @@ public final class Outskirts {
         return out;
     }
 
-    /** "Alex's Outskirts", "Government Outskirts", or both where they overlap; empty for no owners. */
-    public static String title(MinecraftServer server, Set<UUID> os) {
+    /** Whose Outskirts these are, as this player reads it: "Alex's Outskirts", "Your and Government Outskirts"; empty for no owners. */
+    public static String title(ServerPlayer reader, Set<UUID> os) {
         List<String> players = new ArrayList<>();
-        for (UUID o : os) if (!GOVERNMENT.equals(o)) players.add(LandNames.ownerName(server, o));
+        for (UUID o : os) if (!GOVERNMENT.equals(o) && !o.equals(reader.getUUID())) players.add(LandNames.ownerName(reader.getServer(), o));
         players.sort(String.CASE_INSENSITIVE_ORDER);
-        return dev.neoplex.core.rules.OutskirtsWords.title(players, os.contains(GOVERNMENT));
+        return dev.neoplex.core.rules.OutskirtsWords.title(players, os.contains(GOVERNMENT), os.contains(reader.getUUID()));
     }
 
     /** Claims changed or someone switched status: look again. */

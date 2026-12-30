@@ -45,7 +45,7 @@ class BorderPathTest {
 
     @Test
     void chunksNextToEachOtherShareOneLine() {
-        assertEquals(1, BorderPath.lines(land(0, 0, 1, 1, 0, 1), -3, -3, 16, 64, 8, (x, z, near) -> 64).size());
+        assertEquals(1, BorderPath.lines(land(0, 0, 1, 1, 0, 1), -3, -3, 8, 64, 8, (x, z, near) -> 64).size());
     }
 
     @Test
@@ -85,7 +85,7 @@ class BorderPathTest {
 
     @Test
     void farAwayLandDrawsNothing() {
-        assertEquals(0, BorderPath.lines(land(0, 0, 1), -3, -3, 60, 64, 8, (x, z, near) -> 64).size());
+        assertEquals(0, BorderPath.lines(land(0, 0, 1), -3, -3, 90, 64, 8, (x, z, near) -> 64).size());
     }
 
     @Test
@@ -94,6 +94,6 @@ class BorderPathTest {
         int[] most = {0};
         assertTrue(BorderPath.draw(l, 8, 66, 8, 8, 8, 0, (x, y, z, u, v, a) -> { assertTrue(a >= 0 && a <= 255); most[0] = Math.max(most[0], a); }));
         assertTrue(most[0] > 100);
-        assertEquals(0, BorderPath.strength(0, 0, 0, (float) BorderPath.RANGE, 0));
+        assertEquals(0, BorderPath.strength(0, 0, 0, (float) BorderPath.RANGE, 0, BorderPath.RANGE));
     }
 }

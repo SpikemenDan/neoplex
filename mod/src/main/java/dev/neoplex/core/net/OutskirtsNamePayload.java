@@ -25,7 +25,7 @@ public record OutskirtsNamePayload(String name) implements CustomPacketPayload {
     /** Sends the name when it changed. */
     public static void update(ServerPlayer p) {
         if (p.connection == null || !p.connection.hasChannel(TYPE)) return;
-        String name = dev.neoplex.core.land.Outskirts.title(p.getServer(), dev.neoplex.core.land.Outskirts.owners(p.serverLevel(), p.blockPosition()));
+        String name = dev.neoplex.core.land.Outskirts.title(p, dev.neoplex.core.land.Outskirts.owners(p.serverLevel(), p.blockPosition()));
         if (name.equals(LAST.getOrDefault(p.getUUID(), ""))) return;
         LAST.put(p.getUUID(), name);
         PacketDistributor.sendToPlayer(p, new OutskirtsNamePayload(name));

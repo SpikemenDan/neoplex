@@ -14,6 +14,8 @@ class OutskirtsWordsTest {
         assertEquals("Government Outskirts", OutskirtsWords.title(List.of(), true));
         assertEquals("Alex's and Government Outskirts", OutskirtsWords.title(List.of("Alex"), true));
         assertEquals("Alex's, Sam's and Government Outskirts", OutskirtsWords.title(List.of("Alex", "Sam"), true));
+        assertEquals("Your Outskirts", OutskirtsWords.title(List.of(), false, true));
+        assertEquals("Your and Alex's Outskirts", OutskirtsWords.title(List.of("Alex"), false, true));
         assertEquals("", OutskirtsWords.title(List.of(), false));
     }
 }

@@ -178,7 +178,7 @@ final class LandMap {
                 char out = c == 'r' ? outskirtsAt(cx, cz) : 0;
                 if (out != 0) { // a light tint and no line; the ones under the mouse stand out a little
                     g.fill((int) Math.round(cxs + (cx - viewX) * cell), (int) Math.round(cys + (cz - viewZ) * cell),
-                            (int) Math.round(cxs + (cx + 1 - viewX) * cell), (int) Math.round(cys + (cz + 1 - viewZ) * cell), (out == hoverOutskirts ? 0x70000000 : 0x38000000) | OUTSKIRTS_TINT);
+                            (int) Math.round(cxs + (cx + 1 - viewX) * cell), (int) Math.round(cys + (cz + 1 - viewZ) * cell), (out == hoverOutskirts ? 0x80000000 : 0x50000000) | OUTSKIRTS_TINT);
                 }
                 if (c == '?' || c == 'r') continue;
                 int sx = (int) Math.round(cxs + (cx - viewX) * cell), sy = (int) Math.round(cys + (cz - viewZ) * cell);
