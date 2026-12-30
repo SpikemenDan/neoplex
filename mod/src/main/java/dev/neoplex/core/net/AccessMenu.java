@@ -29,7 +29,7 @@ final class AccessMenu {
     /** The rows on the Land page that open them. */
     static void links(List<Row> rows, ServerPlayer p, boolean ownsLand) {
         if (ownsLand) rows.add(Row.link("minecraft:iron_door", "Land Access", name(p.getUUID(), LandAccess.level(p.server, p.getUUID(), What.BUILD)), GREY, MenuPayload.PAGE + OWN));
-        if (Outskirts.speaksFor(p, true) != null) rows.add(Row.link("minecraft:lectern", "Government Land", "Access", GREY, MenuPayload.PAGE + GOV));
+        if (Outskirts.speaksFor(p, true) != null) rows.add(Row.link("minecraft:lectern", "Government Land", "", GREY, MenuPayload.PAGE + GOV));
     }
 
     static List<Row> rows(ServerPlayer p, String page) {
