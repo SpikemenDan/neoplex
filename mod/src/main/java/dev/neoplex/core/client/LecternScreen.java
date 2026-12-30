@@ -40,7 +40,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     private final ChestMenu menu;
     private CompoundTag data;
-    private int seen, scroll, maxScroll;
+    private int seen, heard, scroll, maxScroll;
     private String good = "";      // the picked thing to buy
     private int stack = -1;        // the picked stack to sell: its place in offers
     private boolean asking;        // Take Book: are you sure?
@@ -80,7 +80,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             seen = ClientStatus.lecternVersion;
             if (p.data().getInt("page") != data.getInt("page")) scroll = 0;
             data = p.data();
-            if (!data.getString("say").isEmpty()) { say = data.getString("say"); saidAt = net.minecraft.Util.getMillis(); }
+            if (data.getInt("said") != heard) { heard = data.getInt("said"); say = data.getString("say"); saidAt = net.minecraft.Util.getMillis(); }
         }
         if (minecraft.player == null || !minecraft.player.isAlive()) onClose();
     }

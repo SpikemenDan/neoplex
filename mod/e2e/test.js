@@ -287,29 +287,30 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   {
     const books = b => b.inventory.items().filter(i => i.name === 'written_book').reduce((n, i) => n + i.count, 0);
     const onLectern = async () => { const n = log.length; cmd('data get block 302 -60 300 Book.id'); await sleep(700); return log.slice(n).some(l => /written_book/.test(l)); };
-    cmd('clear Bob'); cmd('tp Alice 301 -60 302'); await sleep(2000);
+    const C = await mkBot('Cara'); // Alice is offline here
+    cmd('clear Bob'); cmd('tp Cara 301 -60 302'); await sleep(2500);
     cw = await openCounter(B);
     check('customers see no Take the book button', cw && !cw.slots[2], cw && cw.slots[2] && cw.slots[2].name);
     if (cw) { await B.clickWindow(2, 0, 0).catch(() => {}); await sleep(600); }
     check('a customer pressing that spot anyway takes nothing', books(B) === 0 && await onLectern());
     if (cw) { B.closeWindow(cw); await sleep(300); }
     cmd('ppadmin role set president Bob'); await sleep(800);
-    const aw = await openCounter(A);
-    let closed = false; A.once('windowClose', () => { closed = true; });
+    const aw = await openCounter(C);
+    let closed = false; C.once('windowClose', () => { closed = true; });
     cw = await openCounter(B);
     check('whoever runs the market sees Take the book', cw && cw.slots[2] && cw.slots[2].name === 'written_book', cw && cw.slots[2] && cw.slots[2].name);
     if (cw) { await B.clickWindow(2, 0, 0).catch(() => {}); await sleep(1200); }
     check('taking the book gives exactly one and empties the lectern', books(B) === 1 && !(await onLectern()), `${books(B)} in inventory`);
     check('a customer with the market open is sent out when the book goes', !!aw && closed);
-    if (aw && !closed) A.closeWindow(aw);
+    if (aw && !closed) C.closeWindow(aw);
     const empty = await openCounter(B); // an empty lectern opens nothing (this right-click also puts the held book back)
     const bk = B.inventory.items().find(i => i.name === 'written_book');
     if (bk) { B.setQuickBarSlot(bk.slot - 36); await sleep(300); await B.activateBlock(B.blockAt(new V(302, -60, 300))).catch(() => {}); await sleep(1000); }
     check('the book goes back on the lectern', !empty && books(B) === 0 && await onLectern(), `${books(B)} in inventory`);
-    cw = await openCounter(A);
+    cw = await openCounter(C);
     check('and the market opens again for everyone', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
-    if (cw) { A.closeWindow(cw); await sleep(300); }
-    cmd('ppadmin role clear Bob'); cmd('tp Alice 8 -60 8'); await sleep(1500);
+    if (cw) { C.closeWindow(cw); await sleep(300); }
+    C.quit(); cmd('ppadmin role clear Bob'); await sleep(1000);
   }
   let n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));

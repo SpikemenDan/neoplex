@@ -44,7 +44,7 @@ public final class CounterMenu extends ChestMenu {
     private final net.minecraft.server.level.ServerLevel level;
     private final net.minecraft.core.BlockPos lectern;
     private String say = "";
-    private int ticks, seen;
+    private int ticks, seen, saidCount;
 
     public static void open(ServerPlayer player, String counterName, net.minecraft.core.BlockPos lectern) {
         PPData.Counter c = PPData.get(player.getServer()).counters.get(counterName);
@@ -131,8 +131,8 @@ public final class CounterMenu extends ChestMenu {
                         "Food goes to the farmer's market.",
                         "Check a price first with /price."));
         if (page + 1 < pages) display.setItem(NEXT, icon(new ItemStack(Items.ARROW), "Next page", ChatFormatting.GRAY));
-        broadcastChanges();
         seen = mine();
+        broadcastChanges();
         if (LecternPayload.wanted(player)) LecternPayload.send(player, containerId, view(c, farm, shelf, pages, pct, take));
     }
 
@@ -153,7 +153,7 @@ public final class CounterMenu extends ChestMenu {
         t.putInt("pages", pages);
         t.putInt("take", take ? TAKE : -1);
         t.putString("say", say);
-        say = "";
+        t.putInt("said", saidCount);
         ListTag goods = new ListTag();
         for (int i = 0; i < PER_PAGE && page * PER_PAGE + i < ids.size(); i++) {
             String id = ids.get(page * PER_PAGE + i);
@@ -213,6 +213,7 @@ public final class CounterMenu extends ChestMenu {
 
     private void tell(Component line) {
         say = line.getString();
+        saidCount++;
         player.sendSystemMessage(line);
     }
 

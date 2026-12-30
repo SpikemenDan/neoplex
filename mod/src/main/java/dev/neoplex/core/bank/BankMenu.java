@@ -62,6 +62,7 @@ public final class BankMenu extends ChestMenu {
     private final net.minecraft.server.level.ServerLevel level;
     private final net.minecraft.core.BlockPos lectern;
     private String said = "";
+    private int saidCount;
 
     private BankMenu(int id, Inventory inv, ServerPlayer player, AtmService.Context ctx, String book, net.minecraft.core.BlockPos lectern) {
         this(id, inv, player, new SimpleContainer(27), ctx, book, lectern);
@@ -140,7 +141,7 @@ public final class BankMenu extends ChestMenu {
         t.putInt("deposit", coinIds.isEmpty() ? -1 : DEPOSIT);
         t.putInt("take", take ? TAKE : -1);
         t.putString("say", said);
-        said = "";
+        t.putInt("said", saidCount);
         ListTag coins = new ListTag();
         for (int i = 0; i < coinIds.size(); i++) {
             CompoundTag c = new CompoundTag();
@@ -236,6 +237,7 @@ public final class BankMenu extends ChestMenu {
 
     private void say(String text) {
         said = text;
+        saidCount++;
         player.displayClientMessage(Component.literal(text), true);
     }
 
