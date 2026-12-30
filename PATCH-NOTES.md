@@ -4,7 +4,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 
 ## 0.1.54 (December 30, 2026)
 
-- Everyone has their own quest book now, and nobody can make a quest team. Quest teams that already exist keep sharing, and every member is paid when the team claims a quest. Land parties aren't affected.
+- Everyone has their own quest book now, and nobody can make a quest team. Quest teams that already exist keep sharing and keep their members but can't invite anyone new, and every member is paid when the team claims a quest. Land parties aren't affected.
 
 ## 0.1.53 (December 30, 2026)
 
