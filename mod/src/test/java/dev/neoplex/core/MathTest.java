@@ -17,6 +17,17 @@ class MathTest {
     }
 
     @Test
+    void valuesReadShort() {
+        assertEquals("40", PenaltyMath.shortNumber(40));
+        assertEquals("1.5", PenaltyMath.shortNumber(1.5));
+        assertEquals("0.25", PenaltyMath.shortNumber(0.25));
+        assertEquals("0.01", PenaltyMath.shortNumber(0.002));
+        assertEquals("0", PenaltyMath.shortNumber(0));
+        assertEquals("1", PenaltyMath.shortNumber(0.9999));
+        assertEquals("4,096", PenaltyMath.shortNumber(4096.2));
+    }
+
+    @Test
     void landPriceGrowsWithOwnedChunks() {
         assertEquals(128, LandMath.price(128, 5, 0, false, 3, 0));
         assertEquals(192, LandMath.price(128, 5, 10, false, 3, 0));

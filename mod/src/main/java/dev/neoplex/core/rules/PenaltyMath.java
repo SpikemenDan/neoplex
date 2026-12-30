@@ -10,4 +10,10 @@ public final class PenaltyMath {
     }
 
     private PenaltyMath() {}
+
+    /** A value as short text: whole from 100 up, otherwise at most two decimals, and never 0 for something worth a little. */
+    public static String shortNumber(double v) {
+        if (v > 0 && v < 0.01) v = 0.01;
+        return new java.text.DecimalFormat(Math.abs(v) >= 100 ? "#,##0" : "0.##", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(v);
+    }
 }

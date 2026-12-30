@@ -20,8 +20,12 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int MAP = 6, BACK = 7, INPUT = 8, LINK = 9;
     /** SWATCH: colour choices (label = names joined by '|', value = hex colours joined by ',', color = the picked one, command has {} for the name). */
     public static final int SWATCH = 10;
-    /** BAR: a stock bar (value = "now/normal"); CHART: a small line chart (value = numbers joined by ',', empty for gaps). Older games skip both. */
+    /** BAR: a stock bar (value = "now/normal"); CHART: a small line chart (value = numbers joined by ',', empty for gaps; color = how many are sold at once). Older games skip both. */
     public static final int BAR = 11, CHART = 12;
+    /** SECTION's color when it's half a page wide. */
+    public static final int HALF = 1;
+    /** A LINK whose icon starts with this is a market's goods, drawn as slots like the inside of a chest: "item=price;item=price;...". Older games draw the link. */
+    public static final String SLOTS = "slots:";
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
     /** A command the player's own game handles: switches the border glow on or off (client setting, no packet). */
@@ -58,13 +62,15 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
         public static Row action(String label, String command) { return new Row(ACTION, "", label, "", 0, command); }
         public static Row note(String text) { return new Row(NOTE, "", text, "", 0, ""); }
         public static Row section(String text) { return new Row(SECTION, "", text, "", 0, ""); }
+        /** A section half a page wide; two in a row stand side by side (older games stack them). */
+        public static Row half(String text) { return new Row(SECTION, "", text, "", HALF, ""); }
         public static Row map(String cells, String legend) { return new Row(MAP, "", legend, cells, 0, ""); }
         public static Row back(String label, String page) { return new Row(BACK, "", label, "", 0, PAGE + page); }
         public static Row input(String label, String current, String command) { return new Row(INPUT, "", label, current, 0, command); }
         /** The same, with its button named (older games show "Save"). */
         public static Row input(String label, String current, String button, String command) { return new Row(INPUT, button, label, current, 0, command); }
         public static Row bar(long now, long normal) { return new Row(BAR, "", "", now + "/" + normal, 0, ""); }
-        public static Row chart(String values) { return new Row(CHART, "", "", values, 0, ""); }
+        public static Row chart(String values, int bundle) { return new Row(CHART, "", "", values, bundle, ""); }
         public static Row link(String icon, String label, String value, int color, String command) { return new Row(LINK, icon, label, value, color, command); }
         public static String confirm(String title, String body, String button, String command) {
             return CONFIRM + String.join("|", title.replace("|", "/"), body.replace("|", "/"), button.replace("|", "/"), command);

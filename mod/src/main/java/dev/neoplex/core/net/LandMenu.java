@@ -34,6 +34,7 @@ final class LandMenu {
         var level = p.serverLevel();
         var eco = Economies.get();
         UUID me = p.getUUID();
+        if (page.equals("build")) return build(p);
         List<Row> land = new ArrayList<>();
         if (page.equals("outskirts")) return outskirts(p);
         if (page.equals(TeamMenu.PAGE)) return TeamMenu.rows(p);
@@ -138,17 +139,7 @@ final class LandMenu {
             boolean builds = false;
             for (String k : dev.neoplex.core.building.Buildings.KINDS) builds |= dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k));
             if (!toGov.isEmpty() && toGov.size() == picked.size() && builds) {
-                String n = toGov.size() + (toGov.size() == 1 ? " Government Chunk" : " Government Chunks");
-                for (String k : dev.neoplex.core.building.Buildings.KINDS) {
-                    if (!dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k))) continue;
-                    String pretty = dev.neoplex.core.building.Buildings.pretty(k);
-                    land.add(Row.button("Make a " + pretty, Row.confirm("Make a " + pretty + "?", "These " + n.toLowerCase(java.util.Locale.ROOT) + " become a " + pretty + ". Then mark its storage from its page in the Government tab.", "Make It a " + pretty, "gov building new " + k)));
-                }
-                for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
-                    var bt = dev.neoplex.core.building.Buildings.get(server, id);
-                    if (bt.getString("dim").equals(dim.toString()) && dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(dev.neoplex.core.building.Buildings.kind(bt))))
-                        land.add(Row.button("Add to " + dev.neoplex.core.building.Buildings.name(bt), "gov building " + id + " extend"));
-                }
+                land.add(Row.button("Make a Building", MenuPayload.PAGE + "build"));
             } else if (toBuy.isEmpty() && toGive.isEmpty())
                 land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
         } else {
@@ -160,7 +151,7 @@ final class LandMenu {
         if (owned > 0) land.add(AccessMenu.link(p));
         if (owned > 0 || dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null)
             land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
-        land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and use the menu button in the map's corner to change your color."));
+        land.add(Row.note("Click to pick chunks, yours to give them up. Drag to move, scroll to zoom."));
         return land;
     }
 
@@ -171,7 +162,7 @@ final class LandMenu {
         rows.add(Row.back("Land", ""));
         rows.add(Row.section("Outskirts"));
         int os = dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get(), og = dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get();
-        rows.add(Row.note("The open land " + os + (os == 1 ? " chunk" : " chunks") + " around a Settler's land, and " + og + " around government land. Only the owner and their party can build or buy there. Nothing there can be blown up or burnt, but PvP is on and chests aren't locked."));
+        rows.add(Row.note("The first " + (os == 1 ? "chunk" : os + " chunks") + " around a Settler's land, and " + og + " around the government's. Only the owner and their party can build or buy there. PvP is on, and chests aren't locked."));
         boolean mine = p.getUUID() != null && dev.neoplex.core.data.PPData.get(server).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED;
         if (mine) {
             rows.add(Row.section("Who Can Buy in Yours"));
@@ -194,6 +185,25 @@ final class LandMenu {
             rows.add(Row.row(gov ? "minecraft:bell" : "minecraft:player_head", name, "", WHITE));
             rows.add(Row.button("Remove " + name, deny + (gov ? "government" : name)));
         }
+    }
+
+    /** What the picked government chunks can become: a new building, or part of one that's there. */
+    private static List<Row> build(ServerPlayer p) {
+        var server = p.getServer();
+        StringBuilder back = new StringBuilder();
+        for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
+        List<Row> rows = GovMenu.newBuilding(p);
+        rows.set(0, Row.back("Land", back.toString()));
+        boolean first = true;
+        for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
+            var b = dev.neoplex.core.building.Buildings.get(server, id);
+            String kind = dev.neoplex.core.building.Buildings.kind(b);
+            if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString()) || !dev.neoplex.core.gov.Government.can(server, p.getUUID(), dev.neoplex.core.building.Buildings.perm(kind))) continue;
+            if (first) rows.add(Row.section("Or Add to One"));
+            first = false;
+            rows.add(Row.link(GovMenu.icon(kind), dev.neoplex.core.building.Buildings.name(b), "", GREY, "gov building " + id + " extend"));
+        }
+        return rows;
     }
 
     private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }

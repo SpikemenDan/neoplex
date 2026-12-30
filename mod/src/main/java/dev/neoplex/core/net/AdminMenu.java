@@ -34,21 +34,34 @@ final class AdminMenu {
             {"questsPerPlayer", "Own Quest Book for Everyone", "", "minecraft:writable_book", "On, nobody can make a quest team, so every player finishes and is paid for quests on their own. Land parties aren't affected."},
             {"questMoney", "Quest Money", "", "minecraft:book", "Whether finishing quests pays Plex into the player's bank."}};
 
+    /** The groups on the Admin tab: name, icon, and the settings in it. */
+    static final String[][] GROUPS = {
+            {"Death and Insurance", "minecraft:totem_of_undying", "deathCashPercent", "deathCarriedPercent", "deathCountsContainers", "protectionDailyFee", "protectionJoinDays"},
+            {"Land", "minecraft:grass_block", "basePrice", "percentPerOwnedChunk", "donationRefund", "plundererDailyFeePerChunk", "govLandPrice", "outskirtsSettler", "outskirtsGovernment"},
+            {"Trade and Bounties", "minecraft:oak_boat", "mainlandPriceShare", "haulPayMin", "haulPayMax", "killReward"},
+            {"Quests", "minecraft:writable_book", "questMoney", "questsPerPlayer"}};
+
     static List<Row> rows(ServerPlayer p, String page) {
         if (page.equals("all")) return all();
+        for (String[] g : GROUPS) if (page.equals("group:" + g[0])) return group(g);
         if (page.startsWith("set:")) return setting(page.substring(4));
         List<Row> a = new ArrayList<>();
-        a.add(Row.heading("Admin", "Only operators see this", GREY));
-        a.add(Row.section("Common Settings"));
+        a.add(Row.heading("Admin", "", GREY));
+        for (String[] g : GROUPS) a.add(Row.link(g[1], g[0], "", GREY, MenuPayload.PAGE + "group:" + g[0]));
+        a.add(Row.section(""));
+        a.add(Row.link("minecraft:compass", "All Settings", String.valueOf(ConfigCommands.all().size()), GREY, MenuPayload.PAGE + "all"));
+        a.add(Row.note("Changes work right away for everyone."));
+        return a;
+    }
+
+    static List<Row> group(String[] g) {
+        List<Row> a = new ArrayList<>();
+        a.add(Row.back("Admin", ""));
+        a.add(Row.heading(g[0], "", WHITE));
         var all = ConfigCommands.all();
-        for (String[] c : COMMON) {
-            var cv = all.get(c[0]);
-            if (cv == null) continue;
-            a.add(Row.link(c[3], c[1], pretty(cv.get(), c[2]), WHITE, MenuPayload.PAGE + "set:" + c[0]));
-        }
-        a.add(Row.section("Everything Else"));
-        a.add(Row.link("minecraft:writable_book", "All Settings", all.size() + " settings", GREY, MenuPayload.PAGE + "all"));
-        a.add(Row.note("Changes take effect right away, are saved to the server's settings file, and are written to the court log."));
+        for (int i = 2; i < g.length; i++)
+            for (String[] c : COMMON)
+                if (c[0].equals(g[i]) && all.get(c[0]) != null) a.add(Row.link(c[3], c[1], pretty(all.get(c[0]).get(), c[2]), WHITE, MenuPayload.PAGE + "set:" + c[0]));
         return a;
     }
 
@@ -66,7 +79,9 @@ final class AdminMenu {
     @SuppressWarnings("unchecked")
     static List<Row> setting(String key) {
         List<Row> a = new ArrayList<>();
-        a.add(Row.back("Admin", ""));
+        String[] from = null;
+        for (String[] g : GROUPS) if (List.of(g).subList(2, g.length).contains(key)) from = g;
+        a.add(from == null ? Row.back("Admin", "") : Row.back(from[0], "group:" + from[0]));
         var cv = ConfigCommands.all().get(key);
         if (cv == null) { a.add(Row.note("No setting called " + key + ".")); return a; }
         String name = key, unit = "", about = null;

@@ -1,6 +1,7 @@
 package dev.neoplex.core.net;
 
 import dev.neoplex.core.building.Buildings;
+import dev.neoplex.core.building.StorageMarker;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
@@ -19,19 +20,20 @@ final class GovMenu {
     static List<Row> rows(ServerPlayer p, String page) {
         if (page.equals("new")) return newBuilding(p);
         if (page.startsWith("b:") && page.endsWith("/manager")) return manager(p, page.substring(2, page.length() - 8));
+        if (page.startsWith("b:") && page.indexOf('/') > 0) return part(p, page.substring(2, page.indexOf('/')), page.substring(page.indexOf('/') + 1));
         if (page.startsWith("b:")) return building(p, page.substring(2));
+        if (page.equals("officials")) return officials(p);
         var server = p.getServer();
         PPData d = PPData.get(server);
         List<Row> g = new ArrayList<>();
-        Role mine = Government.roleOf(server, p.getUUID());
-        g.add(Row.heading("Government", mine != null ? "You: " + mine.pretty : "", CORAL));
+        g.add(Row.heading("Government", "", CORAL));
         boolean setsUp = false;
         for (String k : Buildings.KINDS) setsUp |= Government.can(server, p.getUUID(), Buildings.perm(k));
         if (setsUp) g.add(Row.action("New Building", MenuPayload.PAGE + "new"));
 
         g.add(Row.section("Buildings"));
         List<String> ids = Buildings.ids(server);
-        if (ids.isEmpty()) g.add(Row.note(setsUp ? "No buildings yet. Stand on government land and press New Building." : "No buildings yet."));
+        if (ids.isEmpty()) g.add(Row.note(setsUp ? "No buildings yet. Stand on government land to make one." : "No buildings yet."));
         for (String id : ids) {
             CompoundTag b = Buildings.get(server, id);
             var check = Buildings.checklist(server, id);
@@ -46,13 +48,10 @@ final class GovMenu {
             g.add(Row.link(icon(Buildings.kind(b)), Buildings.name(b), value, color, MenuPayload.PAGE + "b:" + id));
         }
 
-        g.add(Row.section("Officials"));
-        for (Role role : Role.values()) {
-            var holders = Government.holders(server, role);
-            g.add(Row.row(roleIcon(role), role.pretty, holders.isEmpty() ? "Vacant" : String.join(", ", holders.stream().map(u -> d.player(u).lastName).toList()), holders.isEmpty() ? GREY : WHITE));
-        }
-        if (!d.employees.isEmpty())
-            g.add(Row.row("minecraft:leather_chestplate", "Employees", String.join(", ", d.employees.keySet().stream().map(u -> d.player(u).lastName).toList()), WHITE));
+        int filled = 0;
+        for (Role role : Role.values()) if (!Government.holders(server, role).isEmpty()) filled++;
+        g.add(Row.section(""));
+        g.add(Row.link("minecraft:golden_helmet", "Officials", filled + " of " + Role.values().size() + " Filled", GREY, MenuPayload.PAGE + "officials"));
 
         g.add(Row.section("Donate"));
         g.add(Row.input("Plex to Give", "", "Donate", Row.confirm("Donate {} Plex?", "It goes into the treasury and can't be taken back.", "Donate", "gov donate {}")));
@@ -63,60 +62,99 @@ final class GovMenu {
         return switch (kind) { case "farm" -> "minecraft:hay_block"; case "bank" -> "minecraft:gold_block"; case "warehouse" -> "minecraft:barrel"; case "dock" -> "minecraft:oak_boat"; default -> "minecraft:lectern"; };
     }
 
+    /** Who holds each office, and who works for the government. */
+    static List<Row> officials(ServerPlayer p) {
+        var server = p.getServer();
+        PPData d = PPData.get(server);
+        List<Row> g = new ArrayList<>();
+        g.add(Row.back("Government", ""));
+        g.add(Row.heading("Officials", "", CORAL));
+        for (Role role : Role.values()) {
+            var holders = Government.holders(server, role);
+            g.add(Row.row(roleIcon(role), role.pretty, holders.isEmpty() ? "Vacant" : String.join(", ", holders.stream().map(u -> d.player(u).lastName).toList()), holders.isEmpty() ? GREY : WHITE));
+        }
+        if (!d.employees.isEmpty()) {
+            g.add(Row.section("Employees"));
+            for (UUID u : d.employees.keySet()) g.add(Row.row("minecraft:player_head", d.player(u).lastName, "", WHITE));
+        }
+        return g;
+    }
+
+    /** One building: what still needs doing, and a link to each of its pages. */
     static List<Row> building(ServerPlayer p, String id) {
         var server = p.getServer();
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Government", ""));
         CompoundTag b = Buildings.get(server, id);
         if (b == null) { rows.add(Row.note("This building doesn't exist any more.")); return rows; }
-        String name = Buildings.name(b), kind = Buildings.kind(b);
+        String name = Buildings.name(b), kind = Buildings.kind(b), here = MenuPayload.PAGE + "b:" + id + "/";
         boolean runs = Buildings.canRun(server, p.getUUID(), id);
         boolean official = Government.can(server, p.getUUID(), Buildings.perm(kind));
-        boolean sees = runs || Government.can(server, p.getUUID(), Role.Perm.COURT);
-        rows.add(Row.heading(name, name.equals(Buildings.pretty(kind)) ? "" : Buildings.pretty(kind), GREY));
-        if (runs) {
-            // Mark storage like Create's glue: pick the job, then click two corners in the world
-            rows.add(Row.section("Mark Storage"));
-            boolean bankPower = Government.can(server, p.getUUID(), Buildings.perm("bank"));
-            for (String job : dev.neoplex.core.building.StorageMarker.jobs(kind)) {
-                if (job.equals("vault") && !bankPower) continue;
-                rows.add(Row.button("Mark " + dev.neoplex.core.building.StorageMarker.label(job), "gov building " + id + " mark " + job));
-            }
-            rows.add(Row.note("Pick a job, close the menu, then click two opposite corners. Every chest, barrel and vault in between gets that job. Click one chest twice to mark just it. Chests outside a marked area do nothing."));
-            var areas = dev.neoplex.core.building.StorageMarker.areas(server, id);
-            if (!areas.isEmpty()) {
-                rows.add(Row.button("Show Areas", "gov building " + id + " areas"));
-                for (int i = 0; i < areas.size(); i++) {
-                    String[] a = areas.get(i);
-                    String job = dev.neoplex.core.building.StorageMarker.label(a[0]);
-                    rows.add(Row.row("minecraft:slime_ball", job + " · " + a[2] + (a[2].equals("1") ? " Container" : " Containers"), a[1], WHITE));
-                    if (!a[0].equals("vault") || bankPower)
-                        rows.add(Row.button("Remove " + job + " Area " + (i + 1), Row.confirm("Remove This " + job + " Area?", "Its containers unlink. Nothing inside is touched.", "Remove", "gov building " + id + " unmark " + (i + 1))));
-                }
+        boolean sees = sees(p, id);
+        var todo = Buildings.checklist(server, id).stream().filter(c -> !(Boolean) c[1]).toList();
+        rows.add(Row.heading(name, (name.equals(Buildings.pretty(kind)) ? "" : Buildings.pretty(kind) + " · ") + (todo.isEmpty() ? "Open" : "Setting Up"), GREY));
+
+        if (!todo.isEmpty()) {
+            rows.add(Row.section("To Do"));
+            for (Object[] c : todo) {
+                String what = (String) c[0];
+                boolean book = what.contains("Book"), marked = !book && !what.contains("Port");
+                if (book && runs) rows.add(Row.action("Make the Counter Book", makeBook(id, name)));
+                if (marked && runs) rows.add(Row.link("minecraft:gray_dye", what, (String) c[2], GREY, here + "storage"));
+                else rows.add(Row.row("minecraft:gray_dye", what, (String) c[2], GREY));
             }
         }
-
         List<String> alerts = Buildings.alerts(server, id);
         if (!alerts.isEmpty() && sees) {
-            rows.add(Row.section("Alerts"));
+            rows.add(Row.section("Needs Attention"));
             for (String a : alerts) rows.add(Row.row("minecraft:bell", a, "", RED));
         }
 
-        rows.add(Row.section("Checklist"));
-        boolean ready = true;
-        for (Object[] c : Buildings.checklist(server, id)) {
-            boolean ok = (Boolean) c[1];
-            ready &= ok;
-            rows.add(Row.row(ok ? "minecraft:lime_dye" : "minecraft:gray_dye", (String) c[0], (String) c[2], ok ? GREEN : GREY));
-        }
-        rows.add(Row.note(ready ? "Open for business." : "Finish the list to open it."));
-        boolean hasBook = kind.equals("market") || kind.equals("farm") || kind.equals("bank");
-        if (runs && hasBook) rows.add(Row.button("Make the Counter Book", Row.confirm("Make the Counter Book?", "Hold a Book and Quill in your main hand. It becomes " + name + "'s book, and any older book for it stops working.", "Make It", "gov building " + id + " book")));
-
+        rows.add(Row.section(""));
         if (sees) {
-            var low = Buildings.lowStock(server, kind, 5);
-            if (!low.isEmpty()) {
-                rows.add(Row.section("Low Stock"));
+            int n = Buildings.storage(server, id).size();
+            rows.add(Row.link("minecraft:chest", "Storage", n + (n == 1 ? " Container" : " Containers"), GREY, here + "storage"));
+            if (!kind.equals("bank") && !kind.equals("dock")) {
+                int low = Buildings.lowStock(server, kind, LOW).size();
+                rows.add(Row.link("minecraft:wheat", "Low Stock", low == 0 ? "None" : low == LOW ? LOW + " or More" : low + (low == 1 ? " Item" : " Items"), low == 0 ? GREY : CORAL, here + "stock"));
+            }
+            rows.add(Row.link("minecraft:clock", "Activity", "", GREY, here + "activity"));
+        }
+        UUID m = Buildings.manager(b);
+        String mName = m == null ? "None" : PPData.get(server).player(m).lastName;
+        if (official) rows.add(Row.link("minecraft:player_head", "Manager", mName, m == null ? GREY : WHITE, here + "manager"));
+        else rows.add(Row.row("minecraft:player_head", "Manager", mName, m == null ? GREY : WHITE));
+        if (runs) rows.add(Row.link("minecraft:name_tag", "Settings", "", GREY, here + "settings"));
+        return rows;
+    }
+
+    /** How many low items the Low Stock page lists. */
+    private static final int LOW = 12;
+
+    private static boolean sees(ServerPlayer p, String id) {
+        return Buildings.canRun(p.getServer(), p.getUUID(), id) || Government.can(p.getServer(), p.getUUID(), Role.Perm.COURT);
+    }
+
+    private static String makeBook(String id, String name) {
+        return Row.confirm("Make the Counter Book?", "Hold a Book and Quill in your main hand. It becomes " + name + "'s book, and any older book for it stops working.", "Make It", "gov building " + id + " book");
+    }
+
+    /** One of a building's own pages: storage, stock, activity or settings. */
+    static List<Row> part(ServerPlayer p, String id, String what) {
+        var server = p.getServer();
+        List<Row> rows = new ArrayList<>();
+        CompoundTag b = Buildings.get(server, id);
+        rows.add(Row.back(b == null ? "Government" : Buildings.name(b), b == null ? "" : "b:" + id));
+        if (b == null) { rows.add(Row.note("This building doesn't exist any more.")); return rows; }
+        String name = Buildings.name(b), kind = Buildings.kind(b);
+        boolean runs = Buildings.canRun(server, p.getUUID(), id);
+        if (what.equals("settings") ? !runs : !sees(p, id)) { rows.add(Row.note("Only its staff can see this.")); return rows; }
+        switch (what) {
+            case "storage" -> storage(rows, p, id, kind, runs);
+            case "stock" -> {
+                rows.add(Row.heading("Low Stock", "", GREY));
+                var low = Buildings.lowStock(server, kind, LOW);
+                if (low.isEmpty()) rows.add(Row.note("Nothing is running low."));
                 for (Object[] l : low) {
                     String item = (String) l[0];
                     var it = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(item));
@@ -124,33 +162,53 @@ final class GovMenu {
                     rows.add(Row.row(item, it.getDescription().getString(), stock + " of a normal " + String.format(java.util.Locale.ROOT, "%,d", normal), stock == 0 ? RED : CORAL));
                 }
             }
-            var storage = Buildings.storage(server, id);
-            rows.add(Row.section("Storage"));
-            if (storage.isEmpty()) rows.add(Row.note("Nothing linked yet."));
-            for (String[] s : storage) {
-                var pos = dev.neoplex.core.market.Warehouse.pos(s[1]);
-                rows.add(Row.row("minecraft:chest", s[0], pos.getX() + ", " + pos.getY() + ", " + pos.getZ(), WHITE));
+            case "activity" -> {
+                rows.add(Row.heading("Activity", "", GREY));
+                var log = Buildings.logLines(b);
+                if (log.isEmpty()) rows.add(Row.note("Nothing yet."));
+                for (int i = 0; i < Math.min(20, log.size()); i++)
+                    rows.add(Row.row("", log.get(i)[1], ago(Long.parseLong(log.get(i)[0])), GREY));
             }
+            case "settings" -> {
+                rows.add(Row.heading("Settings", "", GREY));
+                rows.add(Row.input("Name", name, "gov building " + id + " name {}"));
+                rows.add(Row.section(""));
+                if (kind.equals("market") || kind.equals("farm") || kind.equals("bank")) rows.add(Row.button("Replace the Counter Book", makeBook(id, name)));
+                if (Government.can(server, p.getUUID(), Buildings.perm(kind)))
+                    rows.add(Row.button("Remove Building", Row.confirm("Remove " + name + "?", "Its book stops working and its storage unlinks. Nothing inside is touched, and the land stays the government's.", "Remove It", "gov building " + id + " remove")));
+            }
+            default -> rows.add(Row.note("That page doesn't exist."));
         }
-
-        rows.add(Row.section("Manager"));
-        UUID m = Buildings.manager(b);
-        String mName = m == null ? "None" : PPData.get(server).player(m).lastName;
-        if (official) rows.add(Row.link("minecraft:player_head", "Manager", mName, m == null ? GREY : WHITE, MenuPayload.PAGE + "b:" + id + "/manager"));
-        else rows.add(Row.row("minecraft:player_head", "Manager", mName, m == null ? GREY : WHITE));
-        rows.add(Row.note("Managers link storage and see stock, alerts and the log here. They can't take money or goods."));
-
-        if (runs) rows.add(Row.input("Rename", name, "gov building " + id + " name {}"));
-
-        if (sees) {
-            rows.add(Row.section("Activity"));
-            var log = Buildings.logLines(b);
-            if (log.isEmpty()) rows.add(Row.note("Nothing yet."));
-            for (int i = 0; i < Math.min(10, log.size()); i++)
-                rows.add(Row.row("minecraft:clock", log.get(i)[1], ago(Long.parseLong(log.get(i)[0])), GREY));
-        }
-        if (official) rows.add(Row.button("Remove Building", Row.confirm("Remove " + name + "?", "Its book stops working and its storage unlinks. Nothing inside is touched, and the land stays the government's.", "Remove It", "gov building " + id + " remove")));
         return rows;
+    }
+
+    /** A box for each job storage can have, with the marked areas in it and a button to mark one more. */
+    private static void storage(List<Row> rows, ServerPlayer p, String id, String kind, boolean runs) {
+        var server = p.getServer();
+        rows.add(Row.heading("Storage", "", GREY));
+        boolean bankPower = Government.can(server, p.getUUID(), Buildings.perm("bank"));
+        var areas = StorageMarker.areas(server, id);
+        if (runs && !areas.isEmpty()) rows.add(Row.action("Show Areas", "gov building " + id + " areas"));
+        for (String job : StorageMarker.jobs(kind)) {
+            String label = StorageMarker.label(job);
+            boolean marks = runs && (!job.equals("vault") || bankPower);
+            rows.add(Row.section(label));
+            if (marks) rows.add(Row.button("Mark " + label, "gov building " + id + " mark " + job));
+            int before = rows.size();
+            for (int i = 0; i < areas.size(); i++) {
+                String[] a = areas.get(i);
+                if (!a[0].equals(job)) continue;
+                rows.add(Row.row("", "Area " + (i + 1), a[2] + (a[2].equals("1") ? " Container" : " Containers") + " · " + a[1].split(" to ")[0], WHITE));
+                if (marks) rows.add(Row.button("Remove Area " + (i + 1), Row.confirm("Remove This " + label + " Area?", "Its containers unlink. Nothing inside is touched.", "Remove", "gov building " + id + " unmark " + (i + 1))));
+            }
+            for (String at : StorageMarker.loose(server, id, job)) rows.add(Row.row("", "Container", at, WHITE));
+            if (rows.size() == before) rows.add(Row.note(switch (job) {
+                case "stock" -> "What players sell goes here, and what they can buy.";
+                case "vault" -> "The bank's coins.";
+                case "dock" -> "Goods waiting to be shipped.";
+                default -> "Goods to hold back or ship.";
+            }));
+        }
     }
 
     static String ago(long at) {
@@ -167,8 +225,8 @@ final class GovMenu {
         b.add(Row.back("Government", ""));
         b.add(Row.heading("New Building", "", WHITE));
         int picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).size();
-        b.add(Row.note(picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked on the Land map become the building. Then mark its storage from its page here."
-                : "The government chunk you're standing on becomes the building. To use more chunks, pick them on the Land map first. Then mark its storage from its page here."));
+        b.add(Row.note(picked > 0 ? "On the " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked."
+                : "On the government chunk you're standing on. For more, pick chunks on the Land map first."));
         String[][] kinds = {
                 {"market", "Buys and sells raw materials"},
                 {"farm", "Crops, food and drinks"},
