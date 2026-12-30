@@ -75,6 +75,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     @Override
     protected void init() {
+        font = MenuFont.at(1);
         if (!data.getString("kind").equals("bank")) {
             if (items == null) items = new MarketItems(this, data.getString("kind").equals("farm") ? "farm" : "gov");
             items.init();
@@ -292,7 +293,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         g.pose().pushPose();
         g.pose().translate(x, y + 18, 0);
         g.pose().scale(2, 2, 1);
-        g.drawString(font, money, 0, 0, INK, false);
+        g.drawString(MenuFont.at(2), money, 0, 0, INK, false);
         g.pose().popPose();
         text(g, "Plex", x + font.width(money) * 2 + 4, y + 25, GREY);
         long cash = data.getLong("cash"), debt = data.getLong("debt");

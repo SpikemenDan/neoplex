@@ -60,6 +60,7 @@ public final class QuestTeams {
             Object own = ((java.util.Optional<?>) personal.invoke(manager, member)).orElseThrow(() -> new IllegalStateException("no quest book for " + member));
             Object ownData = dataOf.invoke(quests, (UUID) team.getMethod("getId").invoke(own));
             data.getMethod("mergeData", data).invoke(ownData, shared);
+            ownClaims(data, ownData, partyId, member);
             data.getMethod("clearCachedProgress").invoke(ownData);
             data.getMethod("markDirty").invoke(ownData);
         }
@@ -68,6 +69,23 @@ public final class QuestTeams {
         for (UUID member : members) {
             leave.invoke(party, member);
             Notify.notice(server, member, "Quest teams are gone. Your quest book kept your team's progress. To share land, make a team on the Your Team page of the Land tab.");
+        }
+    }
+
+    /**
+     * What the team claimed counts as claimed by this member. FTB Quests writes a team's claim down under no player (or
+     * the team's own ID), where a member's quest book would show it as still to claim.
+     */
+    @SuppressWarnings("unchecked")
+    private static void ownClaims(Class<?> data, Object ownData, UUID partyId, UUID member) throws ReflectiveOperationException {
+        var field = data.getDeclaredField("claimedRewards");
+        field.setAccessible(true);
+        var claims = (java.util.Map<Object, Long>) field.get(ownData);
+        Class<?> key = Class.forName("dev.ftb.mods.ftbquests.util.QuestKey");
+        Method uuid = key.getMethod("uuid"), id = key.getMethod("id"), create = key.getMethod("create", UUID.class, long.class);
+        for (var claim : List.copyOf(new java.util.HashMap<>(claims).entrySet())) {
+            Object who = uuid.invoke(claim.getKey());
+            if (who.equals(partyId) || who.equals(net.minecraft.Util.NIL_UUID)) claims.putIfAbsent(create.invoke(null, member, id.invoke(claim.getKey())), claim.getValue());
         }
     }
 

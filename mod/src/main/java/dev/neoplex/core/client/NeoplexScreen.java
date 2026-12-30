@@ -693,7 +693,7 @@ public final class NeoplexScreen extends Screen {
                 if (!Double.isNaN(v[k])) {
                     g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
                     int hours = (v.length - 1 - k) * 168 / v.length;
-                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k]) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                    tip = List.of((times > 1 ? times + " for " : "") + (times > 1 ? String.format(java.util.Locale.ROOT, "%,d", Math.round(v[k])) : dev.neoplex.core.rules.StockMath.each(v[k])) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
                 }
             }
         }
@@ -871,7 +871,7 @@ public final class NeoplexScreen extends Screen {
         return w;
     }
 
-    /** A rectangle with its corner pixels cut, so it reads rounded at Minecraft's scale. */
+    /** A price short enough for the edge of a graph. */
     static String unit(double v) { return v < 1 ? String.format(java.util.Locale.ROOT, "%.2f", v) : v >= 10 ? String.format(java.util.Locale.ROOT, "%,.0f", v) : String.format(java.util.Locale.ROOT, "%.1f", v); }
 
     /** A 1-pixel line drawn as small steps (the GUI has no line primitive). */

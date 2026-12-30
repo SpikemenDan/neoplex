@@ -201,6 +201,9 @@ final class GovMenu {
                 rows.add(Row.row("", "Area " + (i + 1), a[2] + (a[2].equals("1") ? " Container" : " Containers") + " · " + a[1].split(" to ")[0], WHITE));
                 if (marks) rows.add(Row.button("Remove Area " + (i + 1), Row.confirm("Remove This " + label + " Area?", "Its containers unlink. Nothing inside is touched.", "Remove", "gov building " + id + " unmark " + (i + 1))));
             }
+            var counter = job.equals("stock") ? PPData.get(server).counters.get(id) : null;
+            int held = counter == null ? 0 : dev.neoplex.core.market.Warehouse.held(server, counter).values().stream().mapToInt(Integer::intValue).sum();
+            if (held > 0) rows.add(Row.row("minecraft:clock", "On Hold for up to an Hour", held + (held == 1 ? " Item" : " Items"), GREY));
             for (String at : StorageMarker.loose(server, id, job)) rows.add(Row.row("", "Container", at, WHITE));
             if (rows.size() == before) rows.add(Row.note(switch (job) {
                 case "stock" -> "What players sell goes here, and what they can buy.";

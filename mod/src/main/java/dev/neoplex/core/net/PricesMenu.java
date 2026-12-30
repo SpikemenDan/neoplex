@@ -10,6 +10,7 @@ import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.rules.DeathService;
 import dev.neoplex.core.rules.PenaltyMath;
 import dev.neoplex.core.rules.Series;
+import dev.neoplex.core.rules.StockMath;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -143,9 +144,9 @@ final class PricesMenu {
         return Row.row(id, name, "Sold at the " + marketName(where), ELSEWHERE);
     }
 
-    /** A value that can be a fraction of a Plex: "40 Plex", "2.5 Plex", "0.25 Plex". */
+    /** A value that can be a fraction of a Plex: "40 Plex", "2.5 Plex", "0.25 Plex", with 2 decimals at most. */
     static String worth(double v) {
-        String n = PenaltyMath.shortNumber(v);
+        String n = StockMath.each(v);
         return n + " " + (n.equals("1") ? Config.CURRENCY_SINGULAR.get() : Config.CURRENCY_NAME.get());
     }
 
