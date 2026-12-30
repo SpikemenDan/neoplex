@@ -1,0 +1,8 @@
+name = "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1"
+filename = "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OsZiaDHq/versions/Z1K0Wxbf/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar"
+hash-format = "sha1"
+hash = "55c1844b44b0e9aebffddee811429d1d06db2778"

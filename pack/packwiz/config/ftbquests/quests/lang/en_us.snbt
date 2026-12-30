@@ -505,11 +505,8 @@
 	"quest.1723D9C6126B84E1.quest_subtitle": "Stonecutter: verdant bricks"
 	"quest.17397915A7825BD6.quest_subtitle": "Hangs in the ship of an End city."
 	"quest.175066BFDF9F83D6.quest_subtitle": "Grows in Spring, Summer"
-	"quest.175C9486578D16FF.quest_desc": [
-		"It picks the food that fills you the most."
-	]
-	"quest.175C9486578D16FF.quest_subtitle": "Eat straight from it."
-	"quest.175C9486578D16FF.title": "Wicker Basket"
+	"quest.175C9486578D16FF.quest_subtitle": "Upgrade the lunchbag with a block of iron for more room."
+	"quest.175C9486578D16FF.title": "Lunchbox"
 	"quest.175FBC16A715ECB8.quest_subtitle": "Fish in the jungle."
 	"quest.176504EFA6B7454F.quest_subtitle": "Craft: 1x2 Canvas"
 	"quest.1771F0F735FDBE79.quest_subtitle": "Craft: Bread, any cooked insect meat"
@@ -2428,8 +2425,8 @@
 	"quest.5972F45D49E75491.quest_subtitle": "Cooking Pot: Wheat Dough, Potato, +2 more"
 	"quest.597AEB2FBE44CD99.quest_subtitle": "Destroys the junk items you pick."
 	"quest.597AEB2FBE44CD99.title": "Trash Can"
-	"quest.5985B361F35F652C.quest_subtitle": "It shows what you have eaten lately."
-	"quest.5985B361F35F652C.title": "Food History Book"
+	"quest.5985B361F35F652C.quest_subtitle": "It shows your food score, your bonuses and what you have eaten lately."
+	"quest.5985B361F35F652C.title": "Food Book"
 	"quest.5987DC12C932CBAB.quest_subtitle": "Let the powder touch water."
 	"quest.598816E93513ECB9.quest_desc": [
 		"Extra crops never go to waste."
@@ -3150,9 +3147,9 @@
 	"quest.7501F4CD231B8615.quest_subtitle": "There are many kinds of village out here."
 	"quest.7501F4CD231B8615.title": "Find a Village"
 	"quest.750A0582B36B96D1.quest_desc": [
-		"The same food fills you less each time it comes up in your last 5 meals. Hover over a food to see how much. Drinks don't count."
+		"Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again takes nothing away. Your score starts over when you die."
 	]
-	"quest.750A0582B36B96D1.quest_subtitle": "The same food again fills you less."
+	"quest.750A0582B36B96D1.quest_subtitle": "Different foods give you bonuses."
 	"quest.750A0582B36B96D1.title": "Mix It Up"
 	"quest.750EB1A475D21D8A.quest_subtitle": "Plant it on soul sand. Grows all year round."
 	"quest.750FBB17B9CDD0B8.quest_subtitle": "Compacting, for 3x3 recipes too."
@@ -3402,7 +3399,7 @@
 	"quest.78A9E1567A8AB929.quest_subtitle": "Furnace: Black Terracotta"
 	"quest.78AB277EEBBC4C6D.quest_subtitle": "Stonecutter: scarlet bricks"
 	"quest.78AF58F86912E55A.quest_desc": [
-		"Fill it with different foods and take it with you."
+		"Fill it with different foods and take it with you. Eat straight from it."
 	]
 	"quest.78AF58F86912E55A.quest_subtitle": "Carry many different foods with you."
 	"quest.78AF58F86912E55A.title": "Pack a Lunch"

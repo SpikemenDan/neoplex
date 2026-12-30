@@ -82,7 +82,7 @@ hash = "55be7a8a9580a53e5bb32c5910498baf5f01af8aa675c464a99ac07e5dc2eab5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/getting_started.snbt"
-hash = "be59a9bbab9e942e82b0235cd0cce77b565ece28d17106c1133a680ae3509485"
+hash = "483ece4dc732be1f59358d74066a6491fecf38d08c05f78dacb1c48fbbc290a5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/home_cooking.snbt"
@@ -130,7 +130,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "8546a8f9f8c285747d09e735d63d42ccf8f6743ff8bcf587e56508f40d023c26"
+hash = "fd78f39e22b2b58fcfaa230e1d8bc53ef69869a46e98b9e00b24b75752bdf0b2"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -171,10 +171,6 @@ hash = "39ec6341d83a57d6353cc1b55337f6e48388845cd9a08e6e21f218497a5090cd"
 [[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
-
-[[files]]
-file = "config/solclassic-server.toml"
-hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
 [[files]]
 file = "config/supplementaries-common.toml"
@@ -340,6 +336,11 @@ metafile = true
 [[files]]
 file = "mods/createpropulsion-2-1.pw.toml"
 hash = "363f9e60f66f94f34c0fdc3984ddea5c261a443dbb86fa86398408ffdfd44963"
+metafile = true
+
+[[files]]
+file = "mods/creativecore-2-13-59.pw.toml"
+hash = "da6f29be9da1e07eddc488689efcd5543a6353ec1fa49d98db2cb26f9575dff1"
 metafile = true
 
 [[files]]
@@ -754,8 +755,8 @@ hash = "d54b66380cdb06c0e7b7a2de133eb32c8d11f527d48aacbfde15afaeff0f82d6"
 metafile = true
 
 [[files]]
-file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
-hash = "3eba800592210d3413d1d7111dce41474938d73f9329e7410bb8196cf0cf8fae"
+file = "mods/spice-of-life-onion-1-5-7.pw.toml"
+hash = "b5e99c6cc50b1a39b1ed165b50372d4a3ac5f973d645d46bdb40dcce26407fde"
 metafile = true
 
 [[files]]

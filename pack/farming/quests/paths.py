@@ -20,10 +20,10 @@ PATHS = [
         ("Market Day", "check", 1, 2, "Sell Something; The Kitchen/A Real Meal", "The farmer's market buys crops and cooked food. Its prices drop as its shelves fill up, so bring something others don't."),
     ]),
     ("Start Here", "Eat Different Foods", "minecraft:golden_carrot", [
-        ("Mix It Up", "check", 1, 1, "", "The same food fills you less each time it comes up in your last 5 meals. Hover over a food to see how much. Drinks don't count."),
-        ("Food History Book", "solclassic:food_history_book", 1, 1, "Mix It Up", "It shows what you have eaten lately.", "minecraft:wheat_seeds", 8),
-        ("Pack a Lunch", "solclassic:basket", 1, 1, "Mix It Up", "Fill it with different foods and take it with you.", "minecraft:paper", 8),
-        ("Wicker Basket", "solclassic:wicker_basket", 1, 2, "Pack a Lunch", "Eat straight from it. It picks the food that fills you the most.", "minecraft:gold_ingot", 2),
+        ("Mix It Up", "check", 1, 1, "", "Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again takes nothing away. Your score starts over when you die."),
+        ("Food Book", "solonion:food_book", 1, 1, "Mix It Up", "It shows your food score, your bonuses and what you have eaten lately.", "minecraft:wheat_seeds", 8),
+        ("Pack a Lunch", "solonion:lunchbag", 1, 1, "Mix It Up", "Fill it with different foods and take it with you. Eat straight from it.", "minecraft:paper", 8),
+        ("Lunchbox", "solonion:lunchbox", 1, 2, "Pack a Lunch", "Upgrade the lunchbag with a block of iron for more room.", "minecraft:gold_ingot", 2),
     ]),
     ("Start Here", "Backpacks", "sophisticatedbackpacks:diamond_backpack", [
         ("Upgrade Base", "sophisticatedbackpacks:upgrade_base", 1, 1, "Getting Started/Carry More", "Every upgrade starts with this.", "minecraft:string", 8),
@@ -555,7 +555,7 @@ BRIEF = {
     "Getting Started/Have Your Say": "Everyone can vote and run for office.",
     "Getting Started/Pick Things Up": "Pickups go straight into the backpack.",
     "Getting Started/Market Day": "Prices drop as the shelves fill up.",
-    "Eat Different Foods/Mix It Up": "The same food again fills you less.",
+    "Eat Different Foods/Mix It Up": "Different foods give you bonuses.",
     "Eat Different Foods/Pack a Lunch": "Carry many different foods with you.",
     "Seasons and Crops/Know the Season": "Crops grow slowly out of season.",
     "Seasons and Crops/Machine Harvest": "Let Create bring the crops in.",
@@ -612,6 +612,8 @@ BRIEF = {
 
 # Quests that moved to another chapter keep the ID from their first one, and so players keep their progress.
 MOVED = {
+    "Eat Different Foods/Food Book": "Eat Different Foods/Food History Book",
+    "Eat Different Foods/Lunchbox": "Eat Different Foods/Wicker Basket",
     "Cockpit/Take the Wheel": "Airships/Take the Wheel",
     "Cockpit/Steady Hands": "Airships/Steady Hands",
     "Thrusters/Pine Resin": "Airships/Pine Resin",
