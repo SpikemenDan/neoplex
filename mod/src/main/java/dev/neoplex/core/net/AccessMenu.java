@@ -46,7 +46,8 @@ final class AccessMenu {
                 String set = "land access " + w.word + " " + l.word;
                 if (w == What.BUILD && l == LandLevel.EVERYONE && now != l)
                     set = Row.confirm("Let Everyone Build?", "Anyone could break your land and take what's on it.", "Let Everyone", set);
-                rows.add(Row.button((l == now ? "\u2022 " : "") + l.label, set));
+                boolean on = l == now || now == LandLevel.FRIENDS && l == LandLevel.TEAM; // friends always include the team
+                rows.add(new Row(MenuPayload.BUTTON, l == LandLevel.EVERYONE ? MenuPayload.APART : "", (on ? "\u2022 " : "") + l.label, "", 0, set));
             }
         }
         rows.add(Row.section("Players"));
