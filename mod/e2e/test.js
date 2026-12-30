@@ -82,7 +82,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   }
   // Teams: an Open Parties and Claims party, run from /land team and the Your Team page
   {
-    const digs = async (x) => { const b = B.blockAt(new VV(x, -61, 8)); if (b) await Promise.race([B.dig(b).catch(() => {}), sleep(4000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 8 minecraft:air`)); };
+    const digs = async (x) => { const b = B.blockAt(new VV(x, -61, 8)); if (b) await Promise.race([B.dig(b).catch(() => {}), sleep(7000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 8 minecraft:air`)); };
     check("a stranger can't dig on someone's land", !(await digs(10)));
     m = await run(B, '/land team join Alice', /no invite/);
     check('nobody joins a team without an invite', !!m, m);
@@ -103,7 +103,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     check('a removed member is a stranger again', !(await digs(11)));
     m = await run(A, '/land team disband', /disbanded/);
     check('the leader can disband the team', !!m, m);
-    cmd('setblock 10 -61 8 minecraft:grass_block'); cmd('setblock 11 -61 8 minecraft:grass_block'); await sleep(500);
+    cmd('kill @e[type=item]'); // the dug dirt, so it isn't counted as a death drop later
+    cmd('setblock 10 -61 8 minecraft:grass_block'); cmd('setblock 11 -61 8 minecraft:grass_block'); cmd('setblock 12 -61 8 minecraft:grass_block'); await sleep(500);
   }
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);
