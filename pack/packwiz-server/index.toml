@@ -141,6 +141,10 @@ file = "config/ftbquests/quests/lang/en_us.snbt"
 hash = "8546a8f9f8c285747d09e735d63d42ccf8f6743ff8bcf587e56508f40d023c26"
 
 [[files]]
+file = "config/ftbteams-server.snbt"
+hash = "94cacab5c8d9011c5b7eb0e4a95708aa3e114c3bb751dab3cad44c8fe7e0ae24"
+
+[[files]]
 file = "config/handson_fishing-server.toml"
 hash = "600a4137ea0632e6f08931873772f730a51ada798ee672dd3fb9cae57a16f5ca"
 
@@ -614,8 +618,8 @@ hash = "7d3e5802c2e2c7c6101a7ba6f8d2b03c428137c7bc2c083353a853db54f7694f"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.26.6.jar"
-hash = "9256e71ddb615c23159153b24ad078d468e1a3928725c80c91ffb4692434f777"
+file = "mods/neoplex-core-0.26.7.jar"
+hash = "08f177d441bdf82bdbb60505201cd4ba50d9a8144e54b8ec03b7f04876966a82"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
