@@ -31,6 +31,7 @@ final class AdminMenu {
             {"mainlandPriceShare", "Mainland Pays", " of the market price", "minecraft:oak_boat", "What the Mainland pays for shipped goods, compared with the market price."},
             {"haulPayMin", "Crew Pay, Lowest", " of a shipment", "minecraft:oak_boat", "The smallest share of a shipment's value that its crew can earn."},
             {"haulPayMax", "Crew Pay, Highest", " of a shipment", "minecraft:oak_boat", "The largest share of a shipment's value that its crew can earn."},
+            {"questsPerPlayer", "Own Quest Book for Everyone", "", "minecraft:writable_book", "On, nobody can make a quest team, so every player finishes and is paid for quests on their own. Land parties aren't affected."},
             {"questMoney", "Quest Money", "", "minecraft:book", "Whether finishing quests pays Plex into the player's bank."}};
 
     static List<Row> rows(ServerPlayer p, String page) {
