@@ -22,6 +22,7 @@ neoForge {
         client {
             client()
             systemProperty 'neoplex.preview', 'true'
+            systemProperty 'neoplex.previewTop', System.getenv('PREVIEW_TOP') ?: 'false'
             programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
         }
     }

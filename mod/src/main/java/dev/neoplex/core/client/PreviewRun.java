@@ -29,7 +29,7 @@ import java.util.UUID;
 @EventBusSubscriber(modid = "neoplexcore", value = Dist.CLIENT)
 public final class PreviewRun {
     static final boolean ACTIVE = Boolean.getBoolean("neoplex.preview");
-    record Step(int wait, Runnable act) {}
+    record Step(int ticks, Runnable act) {}
     private static final List<Step> STEPS = new ArrayList<>();
     private static int at, left = 40, stage;
     static final Minecraft mc = Minecraft.getInstance();
@@ -76,6 +76,7 @@ public final class PreviewRun {
     static String building = "";
 
     static void script() {
+        if (Boolean.getBoolean("neoplex.previewTop")) try { var f = NeoplexScreen.class.getDeclaredField("previewTop"); f.setAccessible(true); f.setBoolean(null, true); } catch (Exception e) { log("ERROR " + e); }
         step(60, () -> cmd("neoplex on"));
         step(20, () -> server(p -> {
             cx = p.chunkPosition().x; cz = p.chunkPosition().z;
@@ -188,7 +189,7 @@ public final class PreviewRun {
             if (--left > 0) return;
             if (at >= STEPS.size()) { stage = 2; mc.stop(); return; }
             Step s = STEPS.get(at++);
-            left = s.wait();
+            left = s.ticks();
             s.act().run();
         } catch (Throwable t) { log("ERROR " + t); t.printStackTrace(); }
     }

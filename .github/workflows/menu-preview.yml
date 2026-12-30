@@ -5,18 +5,24 @@ on:
     branches: [claude/project-thread-25wt0w]
 permissions:
   contents: read
+concurrency: { group: menu-preview, cancel-in-progress: true }
 jobs:
   pictures:
+    strategy: { fail-fast: false, matrix: { look: [before, edge, top] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults: { run: { working-directory: mod } }
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - if: matrix.look == 'before'
+        run: git show bdd48f8:mod/src/main/java/dev/neoplex/core/client/NeoplexScreen.java > src/main/java/dev/neoplex/core/client/NeoplexScreen.java
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libopenal1 >/dev/null
       - run: ./gradlew build --no-daemon
       - name: Open every page
+        env: { PREVIEW_TOP: "${{ matrix.look == 'top' }}" }
         run: |
           mkdir -p run
           printf 'version:3955\nonboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\nsoundCategory_master:0.0\n' > run/options.txt
@@ -24,7 +30,7 @@ jobs:
           grep -a 'PREVIEW' run/preview.log > run/screenshots/rows.txt; cp run/logs/latest.log run/screenshots/ || true
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: pictures, path: mod/run/screenshots, retention-days: 3 }
+        with: { name: "pictures-${{ matrix.look }}", path: mod/run/screenshots, retention-days: 3 }
   bots:
     strategy: { fail-fast: false, matrix: { jar: [branch, released] } }
     runs-on: ubuntu-latest
@@ -39,7 +45,8 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p /tmp/srv/mods
-          if [ '${{ matrix.jar }}' = branch ]; then (cd mod && ./gradlew build --no-daemon -q) && cp mod/build/libs/neoplex-core-0.26.7.jar /tmp/srv/mods/
+          if [ '${{ matrix.jar }}' = branch ]; then (cd mod && ./gradlew build --no-daemon -q)
+            cp mod/build/libs/neoplex-core-0.26.7.jar /tmp/srv/mods/
           else gh release download core-v0.26.7 -p '*.jar' -D /tmp/srv/mods; fi
           cd /tmp/srv
           curl -fsSL -o i.jar https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar

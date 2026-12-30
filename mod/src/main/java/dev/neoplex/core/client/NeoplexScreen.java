@@ -156,7 +156,7 @@ public final class NeoplexScreen extends Screen {
         hits.clear();
         tip = null; tipColor = 0;
         cornerInfo = null;
-        edgeAction = null;
+        edgeAction = null; backRow = null; choices.clear();
         showSort = false;
         boolean inputShown = false;
         int w = Math.min(onLand() ? 640 : 440, width - 64), left = (width - w) / 2, top = height < 420 ? 60 : Math.max(60, height / 2 - 100);
@@ -209,7 +209,7 @@ public final class NeoplexScreen extends Screen {
         int areaTop = tight ? top - 12 : top + 18, areaBottom = panelBottom - 22;
         int y = areaTop - (int) scroll + slide;
         page(g, px, py, pw, ph, y);
-        if (!tight) title(g, left, top - 13 + slide, data.tabs().get(tab).title());
+        if (!tight) title(g, left + (previewTop ? topBack(g, left, top, mx, my) : 0), top - 13 + slide, data.tabs().get(tab).title());
 
         boolean showReply = reply != null && now - replyAt < 10000;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
@@ -220,7 +220,9 @@ public final class NeoplexScreen extends Screen {
             rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
         boolean bounties = data.tabs().get(tab).title().equals("Bounties");
         if (bounties) sortBounties(rows);
-        for (MenuPayload.Row r : rows) {
+        takeSpots(rows, tight);
+        for (int ri = 0; ri < rows.size(); ri++) {
+            MenuPayload.Row r = rows.get(ri);
             switch (r.kind()) {
                 case MenuPayload.HEADING -> {
                     if (onLand() && LandMap.compact(areaTop, areaBottom)) continue;
@@ -229,14 +231,6 @@ public final class NeoplexScreen extends Screen {
                     if (r.label().equalsIgnoreCase(data.tabs().get(tab).title())) { // the title already names the tab: its count goes on the folder's corner label
                         if (!r.value().isEmpty()) cornerInfo = r.value();
                         showSort = bounties && rows.stream().filter(x -> x.kind() == MenuPayload.ROW).count() > 1;
-                        int ax = left + w;
-                        for (MenuPayload.Row a : acts) {
-                            int bw = font.width(a.label()) + 20;
-                            ax -= bw;
-                            drawButton(g, a.label(), a.command(), ax, y + 3, bw, 18, mx, my, areaTop, areaBottom);
-                            ax -= 6;
-                        }
-                        y += acts.isEmpty() ? 0 : 24;
                         continue;
                     }
                     if (tab == 0 && minecraft != null && minecraft.player != null) { // you: a taped photo, your name, your status stamped in the corner
@@ -251,9 +245,8 @@ public final class NeoplexScreen extends Screen {
                         g.drawString(font, nm, 0, 0, INK, false);
                         g.pose().popPose();
                         if (!r.value().isEmpty()) stamp(g, r.value(), value(r.color()) == INK ? GREY : value(r.color()), left + w - 4, cy - 1 - (int) Math.round((left + w - 60 - nx - 40) * Math.tan(Math.toRadians(TILT))), mx, my);
-                        if (!acts.isEmpty()) edgeAction = acts.get(0);
-                        int ex = nx; // anything else (Pay Debt) under the name
-                        for (int k = 1; k < acts.size(); k++) {
+                        int ex = nx; // anything but the main button (Pay Debt) under the name
+                        for (int k = 0; k < acts.size(); k++) {
                             int bw = font.width(acts.get(k).label()) + 20;
                             drawButton(g, acts.get(k).label(), acts.get(k).command(), ex, cy + 10, bw, 16, mx, my, areaTop, areaBottom);
                             ex += bw + 6;
@@ -307,15 +300,28 @@ public final class NeoplexScreen extends Screen {
                     }
                     g.drawString(font, r.label(), lx, y + 4, GREY, false);
                     String v = r.value();
-                    int maxV = w - (lx - left) - font.width(r.label()) - 12;
+                    int right = left + w;
+                    if (ri + 1 < rows.size() && rows.get(ri + 1).kind() == MenuPayload.BUTTON && rows.get(ri + 1).label().startsWith("Remove ")) { // the row's own button, at its end
+                        int bw = font.width("Remove") + 16;
+                        right -= bw;
+                        drawButton(g, "Remove", rows.get(++ri).command(), right, y - 1, bw, 16, mx, my, areaTop, areaBottom);
+                        right -= 8;
+                    }
+                    int maxV = right - lx - font.width(r.label()) - 12;
                     if (font.width(v) > maxV && maxV > 20) v = font.plainSubstrByWidth(v, maxV - 6) + "…";
-                    g.drawString(font, v, left + w - font.width(v), y + 4, value(r.color()), false);
+                    g.drawString(font, v, right - font.width(v), y + 4, value(r.color()), false);
                     y += 24;
                 }
-                case MenuPayload.BUTTON -> {
-                    String label = r.command().equals(MenuPayload.CLIENT_BORDERS) ? (ClientConfig.BORDERS.get() ? "Show Borders: On" : "Show Borders: Off") : r.label();
-                    int bw = font.width(label) + 20, bh = 18;
-                    drawButton(g, label, r.command(), left, y + 3, bw, bh, mx, my, areaTop, areaBottom);
+                case MenuPayload.BUTTON -> { // buttons that follow each other share a line
+                    int bx = left;
+                    for (int k = ri; k < rows.size() && rows.get(k).kind() == MenuPayload.BUTTON; k++) {
+                        ri = k;
+                        String label = buttonLabel(rows.get(k));
+                        int bw = font.width(label) + 20;
+                        if (bx > left && bx + bw > left + w) { bx = left; y += 24; }
+                        drawButton(g, label, rows.get(k).command(), bx, y + 3, bw, 18, mx, my, areaTop, areaBottom);
+                        bx += bw + 6;
+                    }
                     y += 24;
                 }
                 case MenuPayload.NOTE -> { // explanations: smaller and grey, one per page line
@@ -339,14 +345,6 @@ public final class NeoplexScreen extends Screen {
                     g.drawString(font, v, left + w - 10 - font.width(v), y + 4, value(r.color()), false);
                     if (y + 14 > areaTop && y < areaBottom) { String c = r.command(); hits.add(new Hit(left - 4, Math.max(y - 2, areaTop), left + w + 4, Math.min(y + 14, areaBottom), () -> run(c))); }
                     y += 24;
-                }
-                case MenuPayload.BACK -> {
-                    String t = "‹ " + r.label();
-                    boolean hover = mx >= left && mx <= left + font.width(t) && my >= y + 2 && my < y + 13;
-                    g.drawString(font, t, left, y + 4, hover ? CORAL_TEXT : GREY, false);
-                    String c = r.command();
-                    hits.add(new Hit(left, y + 2, left + font.width(t), y + 13, () -> run(c)));
-                    y += 12;
                 }
                 case MenuPayload.INPUT -> {
                     g.drawString(font, r.label(), left, y + 4, GREY, false);
@@ -460,8 +458,28 @@ public final class NeoplexScreen extends Screen {
             }
             smallText(g, "Sort By", bx - 2 - Math.round(font.width("Sort By") * 0.75f), top - 7 + slide, GREY);
         }
-        if (cornerInfo != null) cornerLabel(g, fx + 18, fy + fh - 10, cornerInfo);
-        if (edgeAction != null) edgeButton(g, edgeAction.label(), edgeAction.command(), fx + fw - 18, fy + fh - 10, mx, my);
+        int cx = left + w; // what the page shows (which market, borders on or off), always on the title's line
+        if (previewTop && edgeAction != null) {
+            int bw = font.width(edgeAction.label()) + 20;
+            cx -= bw;
+            String c = edgeAction.command();
+            pill(g, cx, top - 13, bw, 18, edgeAction.label(), true, mx >= cx && mx <= cx + bw && my >= top - 13 && my <= top + 5);
+            hits.add(new Hit(cx, top - 13, cx + bw, top + 5, () -> run(c)));
+            cx -= 8;
+        }
+        for (MenuPayload.Row a : choices) {
+            boolean on = a.label().startsWith("\u2022 ") || a.command().equals(MenuPayload.CLIENT_BORDERS) && ClientConfig.BORDERS.get();
+            String label = buttonLabel(a).replace("\u2022 ", "");
+            int bw = font.width(label) + 14, bx = cx - bw;
+            pill(g, bx, top - 12, bw, 16, label, on, mx >= bx && mx <= cx && my >= top - 12 && my <= top + 4);
+            hits.add(new Hit(bx, top - 12, cx, top + 4, () -> run(a.command())));
+            cx = bx - 4;
+        }
+        // the folder's bottom edge: Back (or the page's count) on the left, the page's main button on the right
+        int ey = fy + fh - 10, edgeEnd = fx + 18;
+        if (backRow != null && !previewTop) edgeEnd += edgeButton(g, "\u2039 " + backRow.label(), backRow.command(), edgeEnd, false, ey, fw, mx, my) + 6;
+        int mainW = edgeAction == null || previewTop ? 0 : edgeButton(g, edgeAction.label(), edgeAction.command(), fx + fw - 18, true, ey, fx + fw - 24 - edgeEnd, mx, my);
+        if (cornerInfo != null && edgeEnd + cornerWidth(cornerInfo) + 6 <= fx + fw - 18 - mainW) cornerLabel(g, edgeEnd, ey, cornerInfo);
         if (showReply) {
             int ry = panelBottom - 26;
             var lines = font.split(reply, w);
@@ -479,7 +497,37 @@ public final class NeoplexScreen extends Screen {
 
     private String cornerInfo;
     static NeoplexScreen current;
-    private MenuPayload.Row edgeAction;
+    /** Every page has the same spots: Back at the folder's bottom left, the main button at its bottom right, choices on the title's line. */
+    private MenuPayload.Row edgeAction, backRow;
+    private final List<MenuPayload.Row> choices = new ArrayList<>();
+    static boolean previewTop; // TEMPORARY: the other layout in the pictures
+    private int topBack(GuiGraphics g, int left, int top, int mx, int my) {
+        for (MenuPayload.Row r : data.tabs().get(tab).rows()) if (r.kind() == MenuPayload.BACK) {
+            int bw = font.width("\u2039 " + r.label()) + 16;
+            pill(g, left, top - 12, bw, 16, "\u2039 " + r.label(), false, false);
+            return bw + 8;
+        }
+        return 0;
+    }
+
+    /** Takes the rows that have a fixed spot out of the page, so they never scroll away or move between pages. */
+    private void takeSpots(List<MenuPayload.Row> rows, boolean noTitle) {
+        for (MenuPayload.Row r : rows) if (r.kind() == MenuPayload.BACK) { backRow = r; break; }
+        rows.removeIf(r -> r.kind() == MenuPayload.BACK);
+        List<MenuPayload.Row> acts = rows.stream().filter(r -> r.kind() == MenuPayload.ACTION).toList();
+        if (acts.stream().anyMatch(a -> a.label().startsWith("\u2022 "))) { choices.addAll(acts); rows.removeAll(acts); } // pages to pick from
+        else if (!acts.isEmpty()) { edgeAction = acts.get(0); rows.remove(edgeAction); }
+        List<MenuPayload.Row> buttons = rows.stream().filter(r -> r.kind() == MenuPayload.BUTTON).toList();
+        if (!noTitle) for (MenuPayload.Row b : buttons) if (b.command().equals(MenuPayload.CLIENT_BORDERS)) { choices.add(b); rows.remove(b); }
+        if (edgeAction != null) return;
+        List<MenuPayload.Row> main = buttons.stream().filter(b -> isMain(b.label())).toList();
+        if (main.isEmpty()) main = buttons.stream().filter(b -> b.label().startsWith("Give Up ")).toList();
+        if (main.size() == 1) { edgeAction = main.get(0); rows.remove(edgeAction); } // several equal ones (Make a Market, a Bank...) stay together on the page
+    }
+
+    private static String buttonLabel(MenuPayload.Row r) {
+        return r.command().equals(MenuPayload.CLIENT_BORDERS) ? (ClientConfig.BORDERS.get() ? "Show Borders: On" : "Show Borders: Off") : r.label();
+    }
     private boolean showSort, tabsIconOnly;
 
     /** Placed bounties, by name or by price; the rest of the page stays where it is. */
@@ -652,20 +700,34 @@ public final class NeoplexScreen extends Screen {
         if (mx >= x && mx <= x + w && my >= y - 2 && my <= y + h + 2) tip = List.of(label, label.equals("Settler") ? "Insured: you keep your things when you die." : "Not insured: you drop what you carry.");
     }
 
-    /** The page's one big action (Switch to Drifter) as a cream tab on the folder's bottom edge, across from the corner label. */
-    private void edgeButton(GuiGraphics g, String label, String cmd, int right, int y, int mx, int my) {
+    /**
+     * A cream tab on the folder's bottom edge: the page's main button on the right, Back on the left. Falls back to the
+     * plain font when the blocky one doesn't fit. Returns its width.
+     */
+    private int edgeButton(GuiGraphics g, String label, String cmd, int x, boolean fromRight, int y, int maxW, int mx, int my) {
         Component c = Component.literal(label.toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
-        int w = font.width(c) + 34, h = 16, x = right - w;
+        boolean arrows = label.startsWith("Switch to ") || label.startsWith("Become ");
+        int pad = arrows ? 24 : 10, h = 16;
+        if (font.width(c) + pad + 10 > maxW) c = Component.literal(label);
+        int w = font.width(c) + pad + 10;
+        if (fromRight) x -= w;
         boolean hover = mx >= x && mx <= x + w && my >= y && my <= y + h;
         g.fill(x + 1, y + 3, x + w + 1, y + h + 2, 0x40281408);
         rounded(g, x, y, w, h, CORAL_DARK);
         rounded(g, x + 1, y + 1, w - 2, h - 2, CORAL_LIGHT);
         rounded(g, x + 1, y + 1, w - 2, h - 3, hover ? 0xFFFFECE2 : CREAM);
-        int ax = x + 8, ay = y + 3;
-        g.fill(ax, ay + 2, ax + 9, ay + 3, CORAL); g.fill(ax + 9, ay + 1, ax + 10, ay + 4, CORAL); g.fill(ax + 10, ay + 2, ax + 11, ay + 3, CORAL);
-        g.fill(ax + 2, ay + 7, ax + 11, ay + 8, CORAL); g.fill(ax + 1, ay + 6, ax + 2, ay + 9, CORAL); g.fill(ax, ay + 7, ax + 1, ay + 8, CORAL);
-        g.drawString(font, c, x + 24, y + 4, CORAL_DARK, false);
+        if (arrows) {
+            int ax = x + 8, ay = y + 3;
+            g.fill(ax, ay + 2, ax + 9, ay + 3, CORAL); g.fill(ax + 9, ay + 1, ax + 10, ay + 4, CORAL); g.fill(ax + 10, ay + 2, ax + 11, ay + 3, CORAL);
+            g.fill(ax + 2, ay + 7, ax + 11, ay + 8, CORAL); g.fill(ax + 1, ay + 6, ax + 2, ay + 9, CORAL); g.fill(ax, ay + 7, ax + 1, ay + 8, CORAL);
+        }
+        g.drawString(font, c, x + pad, y + 4, CORAL_DARK, false);
         hits.add(new Hit(x, y, x + w, y + h, () -> run(cmd)));
+        return w;
+    }
+
+    private int cornerWidth(String text) {
+        return font.width(Component.literal(text.toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE))) + 16;
     }
 
     /** The count for this page in a small Bungee label on the folder's corner. */
@@ -775,7 +837,7 @@ public final class NeoplexScreen extends Screen {
     }
 
     static boolean isMain(String label) {
-        for (String p : new String[] {"Buy ", "Pay ", "Donate", "Make ", "Become a Settler", "Hire"}) if (label.startsWith(p)) return true;
+        for (String p : new String[] {"Buy ", "Pay ", "Donate", "Make ", "Become a Settler", "Hire", "Turn "}) if (label.startsWith(p)) return true;
         return false;
     }
 
