@@ -880,7 +880,6 @@ public final class NeoplexScreen extends Screen {
         return w;
     }
 
-    /** A rectangle with its corner pixels cut, so it reads rounded at Minecraft's scale. */
     /** A price on the graph: whole for a bundle, since money is whole, and up to 2 decimals for one item. */
     static String unit(double v, int times) { return times > 1 ? String.format(java.util.Locale.ROOT, "%,d", Math.round(v)) : dev.neoplex.core.rules.StockMath.each(v); }
 
