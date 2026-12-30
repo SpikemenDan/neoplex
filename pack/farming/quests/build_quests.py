@@ -108,8 +108,8 @@ def xp_reward(key, xp):
 
 
 def money_reward(key, plex, lang):
-    """Neoplex Core pays this into the bank, reading the amount from the tag. A party claims it once."""
-    r = {"icon": stack("numismatics:cog"), "id": uid(key, "plex"), "tags": [f"neoplex_plex_{plex}"], "team_reward": True, "type": "custom"}
+    """Neoplex Core pays this into the bank, reading the amount from the tag. Everyone claims their own."""
+    r = {"icon": stack("numismatics:cog"), "id": uid(key, "plex"), "tags": [f"neoplex_plex_{plex}"], "type": "custom"}
     lang[f"reward.{r['id']}.title"] = f"{plex} Plex"
     return r
 
