@@ -94,6 +94,16 @@ final class LandMap {
         return rows[z].charAt(x);
     }
 
+    /** What kind of land a chunk is: m yours, g government, o someone else's, r unclaimed, ? not sent. */
+    private static char code(int cx, int cz) {
+        char c = raw(cx, cz);
+        if (c == 'r' || c == '?') return c;
+        Land l = LANDS.get(c);
+        return l == null ? c : l.kind();
+    }
+
+    private static int cell() { return ZOOMS[zoom]; }
+
     /** The chunks the picture covers: a little more than the view, so dragging doesn't redraw it every frame. */
     private static int px0, pz0, pw, ph, pcell;
     /** Whose land it is past the part the server described, from the claims the game already knows: a character per chunk of the picture. */
@@ -137,16 +147,6 @@ final class LandMap {
             far[i] = whose == 0 ? 'r' : (char) whose;
         }
     }
-
-    /** What kind of land a chunk is: m yours, g government, o someone else's, r unclaimed, ? not sent. */
-    private static char code(int cx, int cz) {
-        char c = raw(cx, cz);
-        if (c == 'r' || c == '?') return c;
-        Land l = LANDS.get(c);
-        return l == null ? c : l.kind();
-    }
-
-    private static int cell() { return ZOOMS[zoom]; }
 
     private static void ensureView() {
         var mc = Minecraft.getInstance();

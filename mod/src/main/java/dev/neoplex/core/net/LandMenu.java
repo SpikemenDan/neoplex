@@ -151,25 +151,6 @@ final class LandMenu {
         return land;
     }
 
-    /** What the picked government chunks can become: a new building, or part of one that's there. */
-    private static List<Row> build(ServerPlayer p) {
-        var server = p.getServer();
-        StringBuilder back = new StringBuilder();
-        for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
-        List<Row> rows = GovMenu.newBuilding(p);
-        rows.set(0, Row.back("Land", back.toString()));
-        boolean first = true;
-        for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
-            var b = dev.neoplex.core.building.Buildings.get(server, id);
-            String kind = dev.neoplex.core.building.Buildings.kind(b);
-            if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString()) || !dev.neoplex.core.gov.Government.can(server, p.getUUID(), dev.neoplex.core.building.Buildings.perm(kind))) continue;
-            if (first) rows.add(Row.section("Or Add to One"));
-            first = false;
-            rows.add(Row.link(GovMenu.icon(kind), dev.neoplex.core.building.Buildings.name(b), "", GREY, "gov building " + id + " extend"));
-        }
-        return rows;
-    }
-
     /** The Outskirts page: what they are, and who may buy land in yours (and the government's, for its officials). */
     static List<Row> outskirts(ServerPlayer p) {
         var server = p.getServer();
@@ -200,6 +181,25 @@ final class LandMenu {
             rows.add(Row.row(gov ? "minecraft:bell" : "minecraft:player_head", name, "", WHITE));
             rows.add(Row.button("Remove " + name, deny + (gov ? "government" : name)));
         }
+    }
+
+    /** What the picked government chunks can become: a new building, or part of one that's there. */
+    private static List<Row> build(ServerPlayer p) {
+        var server = p.getServer();
+        StringBuilder back = new StringBuilder();
+        for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
+        List<Row> rows = GovMenu.newBuilding(p);
+        rows.set(0, Row.back("Land", back.toString()));
+        boolean first = true;
+        for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
+            var b = dev.neoplex.core.building.Buildings.get(server, id);
+            String kind = dev.neoplex.core.building.Buildings.kind(b);
+            if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString()) || !dev.neoplex.core.gov.Government.can(server, p.getUUID(), dev.neoplex.core.building.Buildings.perm(kind))) continue;
+            if (first) rows.add(Row.section("Or Add to One"));
+            first = false;
+            rows.add(Row.link(GovMenu.icon(kind), dev.neoplex.core.building.Buildings.name(b), "", GREY, "gov building " + id + " extend"));
+        }
+        return rows;
     }
 
     private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }
