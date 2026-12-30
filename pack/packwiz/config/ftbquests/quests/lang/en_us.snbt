@@ -1432,7 +1432,7 @@
 	"quest.364B014C0339FCE8.quest_subtitle": "Dye wool, or shear a dyed sheep."
 	"quest.366D903CD101AE01.quest_subtitle": "Dropped by creepers that skeletons shoot."
 	"quest.36840558D3872914.quest_desc": [
-		"/land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
+		"/land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.36840558D3872914.quest_subtitle": "Stand where you want to build."
 	"quest.36840558D3872914.title": "Claim Your Land"
@@ -1707,7 +1707,7 @@
 	]
 	"quest.3D1146B9F97D05A6.quest_subtitle": "Cooking Pot: Raw Pasta, Egg, +2 more"
 	"quest.3D24CA268B83DAF0.quest_desc": [
-		"They show you what each mod does and give you a few useful items. Each quest also pays Plex into your bank once, and harder quests pay more. A party is paid once, to whoever claims it. The money rules run on the Neoplex server, or in your own world after the host types /neoplex on."
+		"They show you what each mod does and give you a few useful items. Each quest also pays Plex into your bank once, and harder quests pay more. Everyone has their own quests and gets paid for their own. The money rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.3D24CA268B83DAF0.quest_subtitle": "Quests are optional."
 	"quest.3D24CA268B83DAF0.title": "Welcome to Neoplex"

@@ -9,9 +9,13 @@
     "SableSerializerMixin",
     "HarvestFakePlayerMixin",
     "GoggleLinesServerMixin",
-    "NoMobRagdollMixin"
+    "NoMobRagdollMixin",
+    "QuestClaimsMixin"
   ],
   "client": [
+    "client.ClientSortButtonsMixin",
+    "client.ClientSortMixin",
+    "client.MouseTweaksMixin",
     "client.OtherButtonsPanelTopMixin",
     "client.QuestButtonMixin",
     "client.QuestPanelAccess",
