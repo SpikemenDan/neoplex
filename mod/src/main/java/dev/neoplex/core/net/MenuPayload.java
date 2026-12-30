@@ -32,6 +32,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final String CLIENT_BORDERS = "pp borders"; // older games just send it, and the server explains
     /** "confirm|Title|Body|Button label|command": ask first, run the command only after Confirm. */
     public static final String CONFIRM = "confirm|";
+    /** In a button's icon field: a line sets it apart from the button before it. Older games draw no line. */
+    public static final String APART = "|";
 
     private static final java.util.Set<String> SMALL = java.util.Set.of("a", "an", "the", "of", "in", "on", "to", "for", "and", "or", "at", "by", "as", "per");
 

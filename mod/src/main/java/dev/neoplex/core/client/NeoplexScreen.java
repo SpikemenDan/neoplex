@@ -422,7 +422,8 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.BUTTON, MenuPayload.ACTION -> {
                     int x = 0;
                     for (; i < b.rows.size() && isButton(b.rows.get(i)); i++) {
-                        int bw = font.width(buttonLabel(b.rows.get(i))) + 20;
+                        int bw = buttonWidth(b.rows.get(i));
+                        if (x > 0 && b.rows.get(i).icon().equals(MenuPayload.APART)) x += LINE_GAP;
                         if (x > 0 && x + bw > iw) { x = 0; y += 22; }
                         x += bw + 6;
                     }
@@ -435,6 +436,11 @@ public final class NeoplexScreen extends Screen {
         }
         return y + 4;
     }
+
+    private static final int LINE_GAP = 6;
+
+    /** As it's drawn: the mark of a picked button isn't part of its words. */
+    private int buttonWidth(MenuPayload.Row r) { return font.width(buttonLabel(r).replace("\u2022 ", "")) + 20; }
 
     private static boolean isButton(MenuPayload.Row r) { return r.kind() == MenuPayload.BUTTON || r.kind() == MenuPayload.ACTION; }
 
@@ -518,8 +524,11 @@ public final class NeoplexScreen extends Screen {
                     int bx = left;
                     for (; i < b.rows.size() && isButton(b.rows.get(i)); i++) {
                         String label = buttonLabel(b.rows.get(i));
-                        int bw = font.width(label) + 20;
+                        int bw = buttonWidth(b.rows.get(i));
+                        boolean apart = bx > left && b.rows.get(i).icon().equals(MenuPayload.APART);
+                        if (apart) bx += LINE_GAP;
                         if (bx > left && bx + bw > right) { bx = left; y += 22; }
+                        else if (apart) g.fill(bx - 7, y + 3, bx - 6, y + 19, GREY); // halfway between the two buttons
                         drawButton(g, label, b.rows.get(i).command(), bx, y + 2, bw, 18, v.mx, v.my, v.top, v.bottom);
                         bx += bw + 6;
                     }
