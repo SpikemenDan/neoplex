@@ -37,6 +37,7 @@ final class LandMenu {
         List<Row> land = new ArrayList<>();
         if (page.equals("outskirts")) return outskirts(p);
         if (page.equals(TeamMenu.PAGE)) return TeamMenu.rows(p);
+        if (AccessMenu.owns(page)) return AccessMenu.rows(p, page);
         int owned = Opac.ownedChunks(server, me);
         land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
 
@@ -156,6 +157,7 @@ final class LandMenu {
 
         land.add(Row.button("Show Borders", MenuPayload.CLIENT_BORDERS)); // label and switch handled on the player's own game
         land.add(TeamMenu.link(p));
+        if (owned > 0) land.add(AccessMenu.link(p));
         if (owned > 0 || dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null)
             land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
         land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and use the menu button in the map's corner to change your color."));

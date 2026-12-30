@@ -154,7 +154,7 @@ hash = "97964f6f88577ecb6498750ad0dc7e8edd9b5ecc6abe18f45606a726406ed84b"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "610233ba7bcd97f8e2766afde8bd5bc5c6d47ae7d361680267e5fb1757c270f0"
+hash = "4413ecf8f32175ce48825277fc4f7971148b609abab6857f6968d06f2015585f"
 
 [[files]]
 file = "config/ragdoll_corpse-common.toml"

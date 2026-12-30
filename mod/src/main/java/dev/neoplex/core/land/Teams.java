@@ -58,6 +58,7 @@ public final class Teams {
     /** Does the owner's main land setting let this player use their land? */
     public static boolean usesLandOf(MinecraftServer server, UUID owner, UUID player) {
         var config = Opac.api(server).getPlayerConfigManager().getLoadedConfig(owner);
+        if (LandAccess.isBlocked(config, null, player)) return false;
         var group = config.getPlayerGroups().get(config.getFromEffectiveConfig(PlayerConfigOptions.FULL_ACCESS));
         return group != null && group.isInGroup(config, player);
     }
@@ -147,14 +148,14 @@ public final class Teams {
     }
 
     /** A player by name: online first, then anyone who has played here. Never guesses an id for a name nobody uses. */
-    private static UUID known(MinecraftServer server, String name) {
+    static UUID known(MinecraftServer server, String name) {
         ServerPlayer online = server.getPlayerList().getPlayerByName(name);
         if (online != null) return online.getUUID();
         for (var e : PPData.get(server).players.entrySet()) if (name.equalsIgnoreCase(e.getValue().lastName)) return e.getKey();
         return null;
     }
 
-    private static String nameOf(MinecraftServer server, UUID player) {
+    static String nameOf(MinecraftServer server, UUID player) {
         ServerPlayer online = server.getPlayerList().getPlayer(player);
         return online != null ? online.getGameProfile().getName() : PPData.get(server).player(player).lastName;
     }

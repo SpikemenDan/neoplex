@@ -134,6 +134,9 @@ public final class Commands {
         }
         d.register(chart);
 
+        var access = literal("land"); // merged with the rest of /land below
+        dev.neoplex.core.land.LandAccess.addTo(access);
+        d.register(access);
         d.register(literal("land").then(literal("price").executes(Commands::landPrice))
                 .then(dev.neoplex.core.land.Teams.command())
                 .then(literal("outskirts")

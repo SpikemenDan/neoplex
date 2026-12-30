@@ -45,7 +45,7 @@ final class TeamMenu {
             return rows;
         }
 
-        boolean removes = false, shutOut = false;
+        boolean shutOut = false;
         List<IPartyMemberAPI> members = new ArrayList<>(team.getMemberInfoStream().toList());
         members.sort(java.util.Comparator.comparing((IPartyMemberAPI m) -> !m.isOwner()).thenComparing(m -> m.getUsername().toLowerCase(java.util.Locale.ROOT)));
         for (var m : members) {
@@ -55,11 +55,9 @@ final class TeamMenu {
             int color = m.isOwner() ? CORAL : online ? GREEN : GREY;
             if (!m.getUUID().equals(me)) shutOut |= !Teams.usesLandOf(server, me, m.getUUID());
             if (Teams.mayRemove(team, me, m.getUUID())) {
-                removes = true;
                 rows.add(Row.link("minecraft:player_head", name, value, color, Row.confirm("Remove " + name + "?", "They won't be able to use your team's land any more.", "Remove", "land team remove " + name)));
             } else rows.add(Row.row("minecraft:player_head", name, value, color));
         }
-        if (removes) rows.add(Row.note("Click someone to remove them."));
         if (shutOut) rows.add(Row.note("Your land settings don't let everyone on your team use your land right now."));
 
         if (Teams.mayInvite(team, me)) {
