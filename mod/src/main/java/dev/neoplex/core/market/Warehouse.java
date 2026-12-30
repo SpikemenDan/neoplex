@@ -483,6 +483,7 @@ public final class Warehouse {
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE);
         for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
         afterTrade(server, id, -taken, cost);
+        PriceHistory.bought(server, id, taken);
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost));
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)

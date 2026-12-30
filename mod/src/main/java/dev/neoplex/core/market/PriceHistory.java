@@ -14,6 +14,8 @@ import java.util.ArrayList;
  */
 public final class PriceHistory {
     public static final String ECONOMY = "neoplex:economy", VOLUME = "neoplex:volume", MONEY = "neoplex:money_";
+    /** Per item: how much the warehouse held each hour (supply), and how much players bought in it (demand). Kept 7 days. */
+    public static final String SUPPLY = "neoplex:supply/", DEMAND = "neoplex:demand/";
     public static final int HOURS_KEPT = 7 * 24;
 
     public static long hourNow() { return System.currentTimeMillis() / 3_600_000L; }
@@ -23,7 +25,21 @@ public final class PriceHistory {
     public static void note(MinecraftServer server, String itemId) {
         PPData d = PPData.get(server);
         put(d, itemId, PriceBook.unitValue(server, itemId));
+        hour(d, SUPPLY + itemId).set(hourNow(), Warehouse.stock(itemId));
         put(d, ECONOMY, index(server));
+    }
+
+    /** Players bought n of an item at a market. */
+    public static void bought(MinecraftServer server, String itemId, long n) {
+        PPData d = PPData.get(server);
+        hour(d, DEMAND + itemId).add(hourNow(), n);
+        d.setDirty();
+    }
+
+    private static Series hour(PPData d, String key) {
+        Series s = d.hourly.computeIfAbsent(key, k -> new Series());
+        s.prune(hourNow() - HOURS_KEPT);
+        return s;
     }
 
     public static void addVolume(MinecraftServer server, long money) {
@@ -42,8 +58,10 @@ public final class PriceHistory {
         if (hour == d.lastHistoryHour) return;
         d.lastHistoryHour = hour;
         for (String id : new ArrayList<>(d.hourly.keySet())) {
+            if (id.startsWith(SUPPLY) || id.startsWith(DEMAND)) { if (hour(d, id).size() == 0) d.hourly.remove(id); continue; }
             if (special(id)) continue;
             put(d, id, PriceBook.unitValue(server, id));
+            hour(d, SUPPLY + id).set(hour, Warehouse.stock(id));
         }
         put(d, ECONOMY, index(server));
         recordMoney(server);
@@ -53,7 +71,7 @@ public final class PriceHistory {
     }
 
     public static boolean special(String id) {
-        return id.equals(VOLUME) || id.equals(ECONOMY) || id.startsWith(MONEY);
+        return id.equals(VOLUME) || id.equals(ECONOMY) || id.startsWith(MONEY) || id.startsWith(SUPPLY) || id.startsWith(DEMAND);
     }
 
     /** Where money sits right now, for /chart money. */

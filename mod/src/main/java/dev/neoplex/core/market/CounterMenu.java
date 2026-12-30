@@ -204,6 +204,17 @@ public final class CounterMenu extends ChestMenu {
         return t;
     }
 
+    private long askedAt;
+
+    /** Answers the All Items tab. At most a few times a second, so a held key can't flood the server. */
+    public void ask(String what) {
+        long now = System.currentTimeMillis();
+        if (!dev.neoplex.core.Gate.on || now - askedAt < 100) return;
+        askedAt = now;
+        CompoundTag t = what.equals("list") ? MarketInfo.list() : what.startsWith("i:") ? MarketInfo.item(player.getServer(), what.substring(2)) : null;
+        if (t != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new LecternPayload.Info(t));
+    }
+
     /** Changes when the player's items or cash do, so the prices beside them stay right. */
     private int mine() {
         int h = Long.hashCode(dev.neoplex.core.economy.Purse.cash(player));

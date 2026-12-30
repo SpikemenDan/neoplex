@@ -23,6 +23,20 @@ public record LecternPayload(int containerId, CompoundTag data) implements Custo
 
     public static void send(ServerPlayer p, int containerId, CompoundTag data) { PacketDistributor.sendToPlayer(p, new LecternPayload(containerId, data)); }
 
+    /** Asks for the All Items tab: "list" (both markets) or "i:<item id>" (one item's numbers and last 7 days). */
+    public record Ask(String what) implements CustomPacketPayload {
+        public static final Type<Ask> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "lectern_ask"));
+        public static final StreamCodec<ByteBuf, Ask> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(256), Ask::what, Ask::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** The answer. */
+    public record Info(CompoundTag data) implements CustomPacketPayload {
+        public static final Type<Info> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "lectern_info"));
+        public static final StreamCodec<ByteBuf, Info> CODEC = StreamCodec.composite(ByteBufCodecs.COMPOUND_TAG, Info::data, Info::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     @Override
     public Type<? extends CustomPacketPayload> type() { return TYPE; }
 }
