@@ -3147,7 +3147,7 @@
 	"quest.7501F4CD231B8615.quest_subtitle": "There are many kinds of village out here."
 	"quest.7501F4CD231B8615.title": "Find a Village"
 	"quest.750A0582B36B96D1.quest_desc": [
-		"Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again takes nothing away. Your score starts over when you die."
+		"Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again fills you just as much, but your score slowly drops if you don't mix it up. It starts over when you die."
 	]
 	"quest.750A0582B36B96D1.quest_subtitle": "Different foods give you bonuses."
 	"quest.750A0582B36B96D1.title": "Mix It Up"

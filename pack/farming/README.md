@@ -15,6 +15,6 @@ What ties the farming mods together. Everything here runs on the server; players
 
 Run `build.py` again after updating Farmer's Delight or a Let's Do mod.
 
-Settings are in `server-config/`: Spice of Life Onion runs on its own default settings (different foods give bonuses, repeats take nothing away),
+Settings are in `server-config/`: Spice of Life Onion runs on its own default settings (different foods give bonuses; repeats fill as much as ever but slowly lower the score),
 `sereneseasons/seasons.toml` (3 real days per season), trophy banners without effects, and fish that stack.
 Quest files go in the server's `config/ftbquests/quests/`.

@@ -130,7 +130,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "fd78f39e22b2b58fcfaa230e1d8bc53ef69869a46e98b9e00b24b75752bdf0b2"
+hash = "663bfd30e988c7b4604ad4c800f50554c36c153b93e1be5459aed66981db9b7a"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -171,6 +171,10 @@ hash = "39ec6341d83a57d6353cc1b55337f6e48388845cd9a08e6e21f218497a5090cd"
 [[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
+
+[[files]]
+file = "config/solonion-client.json"
+hash = "abdccab8b64217e9c97e9106fb5e088f96cdd8553b0564bdefbe2aa8d33cf761"
 
 [[files]]
 file = "config/supplementaries-common.toml"

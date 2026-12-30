@@ -20,7 +20,7 @@ PATHS = [
         ("Market Day", "check", 1, 2, "Sell Something; The Kitchen/A Real Meal", "The farmer's market buys crops and cooked food. Its prices drop as its shelves fill up, so bring something others don't."),
     ]),
     ("Start Here", "Eat Different Foods", "minecraft:golden_carrot", [
-        ("Mix It Up", "check", 1, 1, "", "Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again takes nothing away. Your score starts over when you die."),
+        ("Mix It Up", "check", 1, 1, "", "Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again fills you just as much, but your score slowly drops if you don't mix it up. It starts over when you die."),
         ("Food Book", "solonion:food_book", 1, 1, "Mix It Up", "It shows your food score, your bonuses and what you have eaten lately.", "minecraft:wheat_seeds", 8),
         ("Pack a Lunch", "solonion:lunchbag", 1, 1, "Mix It Up", "Fill it with different foods and take it with you. Eat straight from it.", "minecraft:paper", 8),
         ("Lunchbox", "solonion:lunchbox", 1, 2, "Pack a Lunch", "Upgrade the lunchbag with a block of iron for more room.", "minecraft:gold_ingot", 2),
