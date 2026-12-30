@@ -9,10 +9,10 @@ import java.util.Map;
 
 /**
  * The land name under Xaero's minimap: one small centered line (green for player land, government blue for
- * government land) that shrinks to fit the map's width instead of wrapping. Used by the two Xaero mixins.
+ * government land, yellow for someone's Outskirts) that shrinks to fit the map's width instead of wrapping. Used by the Xaero mixins.
  */
 public final class MapClaimLabel {
-    static final int GREEN = 0xFF7ED69B, BLUE = 0xFF8CC8FF;
+    static final int GREEN = 0xFF7ED69B, BLUE = 0xFF8CC8FF, YELLOW = 0xFFFFE27A;
     static final float SIZE = 0.75f, SMALLEST = 0.6f;
     /** Lines we made, with the map width they must fit. By identity: Xaero keeps the same line object while it caches it. */
     private static final Map<Component, Integer> OURS = new com.google.common.collect.MapMaker().weakKeys().makeMap();
@@ -31,6 +31,23 @@ public final class MapClaimLabel {
         MutableComponent line = Component.literal(s).withStyle(st -> st.withColor((gov ? BLUE : GREEN) & 0xFFFFFF));
         OURS.put(line, width);
         return line;
+    }
+
+    private static Component outskirtsLine;
+    private static String outskirtsName = "";
+    private static int outskirtsWidth;
+
+    /** "Alex's Outskirts" in yellow while you stand in them, or null. The same line object until something changes. */
+    public static Component outskirts(int width) {
+        String name = dev.neoplex.core.net.ClientStatus.outskirts;
+        if (name == null || name.isEmpty()) return null;
+        if (outskirtsLine == null || !name.equals(outskirtsName) || width != outskirtsWidth) {
+            outskirtsLine = Component.literal(name).withStyle(st -> st.withColor(YELLOW & 0xFFFFFF));
+            outskirtsName = name;
+            outskirtsWidth = width;
+            OURS.put(outskirtsLine, width);
+        }
+        return outskirtsLine;
     }
 
     public static boolean ours(Component c) { return OURS.containsKey(c); }

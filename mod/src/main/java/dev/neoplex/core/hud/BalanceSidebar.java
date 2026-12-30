@@ -42,10 +42,7 @@ public final class BalanceSidebar {
             if (dev.neoplex.core.net.Network.hasDisplay(p)) { // their game draws the status display: no sidebar
                 if (LAST.containsKey(p.getUUID()) && !LAST.get(p.getUUID()).startsWith("display:"))
                     p.connection.send(new ClientboundSetObjectivePacket(OBJECTIVE, ClientboundSetObjectivePacket.METHOD_REMOVE));
-                var st = display(p, PPData.get(server).player(p.getUUID()));
-                String k = "display:" + st;
-                if (!k.equals(LAST.get(p.getUUID()))) { LAST.put(p.getUUID(), k); dev.neoplex.core.net.Network.send(p, st); }
-                dev.neoplex.core.net.OutskirtsPayload.update(p);
+                send(p);
                 continue;
             }
             if (!on) {
@@ -70,6 +67,28 @@ public final class BalanceSidebar {
             if (!debt.isEmpty()) line(p, "d", 1, Component.literal(debt).withStyle(ChatFormatting.RED));
             else p.connection.send(new ClientboundResetScorePacket("d", OBJ));
         }
+    }
+
+    private static void send(ServerPlayer p) {
+        var st = display(p, PPData.get(p.getServer()).player(p.getUUID()));
+        String k = "display:" + st;
+        if (!k.equals(LAST.get(p.getUUID()))) { LAST.put(p.getUUID(), k); dev.neoplex.core.net.Network.send(p, st); }
+        dev.neoplex.core.net.OutskirtsNamePayload.update(p);
+    }
+
+    /** The chunk each player was in, so walking into another one shows right away instead of up to a second later. */
+    private static final Map<UUID, String> CHUNK = new HashMap<>();
+
+    public static boolean crossedChunk(ServerPlayer p) {
+        String at = p.serverLevel().dimension().location() + "|" + p.chunkPosition().toLong();
+        String was = CHUNK.put(p.getUUID(), at);
+        return was != null && !was.equals(at);
+    }
+
+    /** Updates this player's display now, once the first update has set it up. */
+    public static void show(ServerPlayer p) {
+        String last = LAST.get(p.getUUID());
+        if (last != null && last.startsWith("display:") && dev.neoplex.core.net.Network.hasDisplay(p)) send(p);
     }
 
     /** The land's name where the player stands, or "Rogue Lands" for unclaimed land. */
@@ -104,6 +123,7 @@ public final class BalanceSidebar {
 
     public static void forget(UUID id) {
         LAST.remove(id);
+        CHUNK.remove(id);
     }
 
     private BalanceSidebar() {}
@@ -111,5 +131,6 @@ public final class BalanceSidebar {
     /** Forgets this world's state when the server stops (one game run can open several worlds). */
     public static void resetForNewWorld() {
         LAST.clear();
+        CHUNK.clear();
     }
 }

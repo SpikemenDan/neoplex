@@ -253,7 +253,7 @@ public final class Events {
         dev.neoplex.core.gov.Law.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
         dev.neoplex.core.land.OutskirtsEvents.forget(p.getUUID());
-        dev.neoplex.core.net.OutskirtsPayload.forget(p.getUUID());
+        dev.neoplex.core.net.OutskirtsNamePayload.forget(p.getUUID());
         dev.neoplex.core.building.StorageMarker.forget(p.getUUID());
     }
 
@@ -267,6 +267,10 @@ public final class Events {
 
     private static void onPlayerTickImpl(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (dev.neoplex.core.hud.BalanceSidebar.crossedChunk(p)) { // a new place shows at once, with its countdown
+            ZoneService.tick(p);
+            dev.neoplex.core.hud.BalanceSidebar.show(p);
+        }
         if (p.tickCount % 10 == 0) {
             ZoneService.tick(p);
             dev.neoplex.core.land.LandNames.tick(p);

@@ -23,7 +23,7 @@ public final class Network {
             if (ctx.player() instanceof ServerPlayer p && allowed(p)) PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab(), payload.page()));
         });
         reg.playToClient(PursePayload.TYPE, PursePayload.CODEC, (payload, ctx) -> ClientStatus.purse = payload.counts());
-        reg.playToClient(OutskirtsPayload.TYPE, OutskirtsPayload.CODEC, (payload, ctx) -> ClientStatus.outskirts = payload.chunks());
+        reg.playToClient(OutskirtsNamePayload.TYPE, OutskirtsNamePayload.CODEC, (payload, ctx) -> ClientStatus.outskirts = payload.name());
         reg.playToServer(PursePayload.Take.TYPE, PursePayload.Take.CODEC, (payload, ctx) -> {
             if (!(ctx.player() instanceof ServerPlayer p) || !allowed(p)) return;
             var ids = new java.util.ArrayList<>(dev.neoplex.core.economy.Economies.coins().keySet());
