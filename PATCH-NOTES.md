@@ -2,6 +2,12 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.55 (December 30, 2026)
+
+- **Food variety gives bonuses now.** The more different foods you have eaten lately, the higher your food score. At 3 you get an extra heart, then Strength at 5, Regeneration at 7, Speed at 10, extra toughness at 13, Strength II at 18, and another heart at 25 and at 31. Eating the same food again fills you just as much, but your score slowly drops if you don't mix it up. Drinks count too. Your score starts over when you die.
+- Open the Food Book, or press the SOL button next to the purse in your inventory, to see your score and bonuses. Lunchbags and lunchboxes let you eat straight from them.
+- Food History Books, baskets and wicker baskets are gone. The Eat Different Foods quests now ask for the Food Book, Lunchbag and Lunchbox, and quests you already finished stay finished.
+
 ## 0.1.54 (December 30, 2026)
 
 - Everyone has their own quest book now, and nobody can make a quest team. Quest teams that already exist keep sharing and keep their members but can't invite anyone new, and every member is paid when the team claims a quest. Land parties aren't affected.

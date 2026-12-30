@@ -90,7 +90,7 @@ hash = "55be7a8a9580a53e5bb32c5910498baf5f01af8aa675c464a99ac07e5dc2eab5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/getting_started.snbt"
-hash = "be59a9bbab9e942e82b0235cd0cce77b565ece28d17106c1133a680ae3509485"
+hash = "483ece4dc732be1f59358d74066a6491fecf38d08c05f78dacb1c48fbbc290a5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/home_cooking.snbt"
@@ -138,7 +138,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "8546a8f9f8c285747d09e735d63d42ccf8f6743ff8bcf587e56508f40d023c26"
+hash = "663bfd30e988c7b4604ad4c800f50554c36c153b93e1be5459aed66981db9b7a"
 
 [[files]]
 file = "config/ftbteams-server.snbt"
@@ -191,10 +191,6 @@ hash = "45d6412fbef649c44c242f5036a61e8563127a3309a6055e5ec6b9b713e88958"
 [[files]]
 file = "config/simplebackups-server.toml"
 hash = "bef4d3a00c4592215316b65fea55b65ffba26cbf64672358016cf9841ffbd49e"
-
-[[files]]
-file = "config/solclassic-server.toml"
-hash = "6a081b3b1f35df3fe6b8054dde24654ece60e523684887d2f13c15535bc284e8"
 
 [[files]]
 file = "config/supplementaries-common.toml"
@@ -370,6 +366,11 @@ metafile = true
 [[files]]
 file = "mods/createpropulsion-2-1.pw.toml"
 hash = "cc4005591b0af342303c3426f47ba8551c5f019d40fd4bd61a2cb53083fd82b3"
+metafile = true
+
+[[files]]
+file = "mods/creativecore-neoforge-v2-13-59-mc1-21-1.pw.toml"
+hash = "6d98f62d731136acae03974a309056253f095d944c0a209ac0b84afe2162c9e0"
 metafile = true
 
 [[files]]
@@ -745,8 +746,8 @@ hash = "ed3ed3d108d36499054be038ace8711810878b57be2ee9dcaa2ee1807205a32c"
 metafile = true
 
 [[files]]
-file = "mods/spiceoflife-classic-neoforge-2-16-1-21-1.pw.toml"
-hash = "9a6708df8bf3e637d74fddb6ae63643ee4b211bc7105a1b3006ad42cb4af8f8b"
+file = "mods/spice-of-life-onion-neoforge-v1-5-7-mc1-21-1.pw.toml"
+hash = "7b1b068a64fa782d1dcbb97a25d1a4a7eb7cded94e94aacd9054340186da61d7"
 metafile = true
 
 [[files]]

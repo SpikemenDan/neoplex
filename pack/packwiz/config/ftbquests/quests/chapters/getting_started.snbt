@@ -720,7 +720,7 @@
 					id: "10FEDDA3C35783EC"
 					item: {
 						count: 1
-						id: "solclassic:food_history_book"
+						id: "solonion:food_book"
 					}
 					type: "item"
 				}
@@ -769,7 +769,7 @@
 					id: "735462B9471F878A"
 					item: {
 						count: 1
-						id: "solclassic:basket"
+						id: "solonion:lunchbag"
 					}
 					type: "item"
 				}
@@ -818,7 +818,7 @@
 					id: "131D4EB75A2CF7EF"
 					item: {
 						count: 1
-						id: "solclassic:wicker_basket"
+						id: "solonion:lunchbox"
 					}
 					type: "item"
 				}
