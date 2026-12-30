@@ -160,7 +160,7 @@ public final class Outskirts {
     /** "Alex's land", "government land", or both. */
     public static String names(MinecraftServer server, Set<UUID> os) {
         List<String> n = new ArrayList<>();
-        for (UUID o : os) n.add(GOVERNMENT.equals(o) ? "government land" : LandNames.owner(server, o) + "'s land");
+        for (UUID o : os) n.add(GOVERNMENT.equals(o) ? "government land" : LandNames.ownerName(server, o) + "'s land");
         return String.join(" and ", n);
     }
 

@@ -443,8 +443,8 @@ public final class Buildings {
             }
         }
         if (kind(b).equals("warehouse") || kind(b).equals("market") || kind(b).equals("farm")) {
-            var missing = Warehouse.audit(server, false);
-            if (missing != null && !missing.isEmpty()) out.add(missing.size() + (missing.size() == 1 ? " item is" : " items are") + " missing from storage");
+            long missing = Warehouse.audit(server, false).values().stream().filter(gap -> gap < 0).count(); // extra goods that staff put in aren't missing
+            if (missing > 0) out.add(missing + (missing == 1 ? " item is" : " items are") + " missing from storage");
         }
         return out;
     }
