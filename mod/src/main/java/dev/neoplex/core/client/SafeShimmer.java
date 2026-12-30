@@ -20,17 +20,15 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 /**
- * A line of light around nearby claimed land, green for a player's Safe Zone and blue for government land: a crisp line on
- * the ground with a tall, soft light above it, fading out as you walk away. It runs around the land in one piece, rounded
- * at the corners and sloping with the ground (see {@link BorderPath}). Only where the Neoplex rules are on.
+ * A line of light around nearby claimed land, green for a player's Safe Zone and blue for government land: a crisp line
+ * that follows the blocks in one piece, with a soft light over it that fades out two blocks up, and fading as you walk away
+ * (see {@link BorderPath}). Only where the Neoplex rules are on.
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class SafeShimmer {
     /** Green around players' Safe Zones, blue around government land. */
     static final int[][] COLORS = {{0, 0, 0}, {0x8C, 0xFF, 0xB0}, {0x8C, 0xC8, 0xFF}};
     private static Boolean opac;
-    /** A smooth fade: clear at the top, solid in the bottom row, which draws the line. */
-    static final net.minecraft.resources.ResourceLocation TEXTURE = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(NeoplexCore.MOD_ID, "textures/misc/border.png");
 
     /** Claimed chunks are Safe Zones; Open Parties and Claims sends every claim to the game. */
     interface Claims { int kind(Minecraft mc, int cx, int cz); }
@@ -71,11 +69,11 @@ public final class SafeShimmer {
         if (lines.isEmpty()) return;
 
         Matrix4f m = new Matrix4f(); // vertices are relative to the camera; the view goes on the shader's stack
-        BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         boolean drew = false;
         for (BorderPath.Line l : lines) {
             int[] rgb = COLORS[l.kind()];
-            drew |= BorderPath.draw(l, cam.x, cam.y, cam.z, me.x, me.z, time, (x, y, z, u, v, alpha) -> bb.addVertex(m, x, y, z).setUv(u, v).setColor(rgb[0], rgb[1], rgb[2], alpha));
+            drew |= BorderPath.draw(l, cam.x, cam.y, cam.z, me.x, me.z, time, (x, y, z, alpha) -> bb.addVertex(m, x, y, z).setColor(rgb[0], rgb[1], rgb[2], alpha));
         }
         MeshData mesh = bb.build();
         if (!drew || mesh == null) { if (mesh != null) mesh.close(); return; }
@@ -87,8 +85,7 @@ public final class SafeShimmer {
         stack.identity();
         stack.mul(e.getModelViewMatrix());
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        RenderSystem.setShaderTexture(0, TEXTURE);
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
