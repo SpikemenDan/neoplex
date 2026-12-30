@@ -20,6 +20,11 @@ public enum LandLevel {
     /** The levels that make sense for a setting while building is at this level. */
     public static List<LandLevel> from(LandLevel build) { return List.of(values()).subList(build.ordinal(), values().length); }
 
+    /** The government has staff instead of a team, and its land is never open for everyone to build on. */
+    public static List<LandLevel> forGovernment(boolean building, LandLevel build) {
+        return from(build).stream().filter(l -> l != TEAM && !(building && l == EVERYONE)).toList();
+    }
+
     public static LandLevel byWord(String word) {
         for (LandLevel l : values()) if (l.word.equals(word)) return l;
         return null;

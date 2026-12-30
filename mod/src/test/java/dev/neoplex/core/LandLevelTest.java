@@ -17,4 +17,11 @@ class LandLevelTest {
         assertEquals(List.of(EVERYONE), LandLevel.from(EVERYONE));
         assertEquals(FRIENDS, LandLevel.byWord("friends"));
     }
+
+    @Test
+    void governmentLandHasNoTeamAndIsNeverOpenToBuildOn() {
+        assertEquals(List.of(ONLY_ME, FRIENDS), LandLevel.forGovernment(true, ONLY_ME));
+        assertEquals(List.of(ONLY_ME, FRIENDS, EVERYONE), LandLevel.forGovernment(false, ONLY_ME));
+        assertEquals(List.of(FRIENDS, EVERYONE), LandLevel.forGovernment(false, FRIENDS));
+    }
 }

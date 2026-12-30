@@ -48,11 +48,11 @@ public final class Government {
     /** Officials and employees may build and open containers on government land. */
     public static boolean worksOnGovLand(ServerPlayer p, net.minecraft.core.BlockPos pos) {
         if (!Config.GOV_LAND_ACCESS.get()) return false;
-        MinecraftServer server = p.getServer();
-        UUID id = p.getUUID();
-        if (roleOf(server, id) == null && !PPData.get(server).employees.containsKey(id)) return false;
-        return dev.neoplex.core.opac.Opac.isGovernmentLand(p.serverLevel(), pos);
+        return works(p.getServer(), p.getUUID()) && dev.neoplex.core.opac.Opac.isGovernmentLand(p.serverLevel(), pos);
     }
+
+    /** An official or an employee. */
+    public static boolean works(MinecraftServer server, UUID id) { return roleOf(server, id) != null || PPData.get(server).employees.containsKey(id); }
 
     /** True if the player's role has this power. */
     public static boolean can(MinecraftServer server, UUID id, Role.Perm perm) {
