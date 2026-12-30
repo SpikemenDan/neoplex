@@ -6,6 +6,7 @@ import dev.neoplex.core.data.Status;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
 import dev.neoplex.core.opac.Opac;
+import dev.neoplex.core.rules.Consent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -105,12 +106,17 @@ public final class Outskirts {
         return false;
     }
 
-    /** Why this player can't buy this chunk, or null. Overlaps: a yes (or belonging) from any one owner is enough. */
+    /** Why this player can't buy this chunk, or null. Everyone whose Outskirts it is has to agree. */
     public static String mayBuy(ServerPlayer p, ServerLevel level, int cx, int cz) {
-        Set<UUID> os = owners(level, cx, cz);
-        if (os.isEmpty()) return null;
-        for (UUID o : os) if (mayBuyFor(p, o) || allowed(p.getServer(), o, p.getUUID())) return null;
-        return "That's in the Outskirts of " + names(p.getServer(), os) + ". Ask them to let you buy there.";
+        MinecraftServer server = p.getServer();
+        Set<UUID> ask = Consent.missing(owners(level, cx, cz), o -> mayBuyFor(p, o) || allowed(server, o, p.getUUID()));
+        return ask.isEmpty() ? null : "That's in the Outskirts of " + names(server, ask) + ". Ask them to let you buy there.";
+    }
+
+    /** The same for the government buying: every Settler whose Outskirts it is has to let the government buy. */
+    static String mayGovernmentBuy(MinecraftServer server, ServerLevel level, int cx, int cz) {
+        Set<UUID> ask = Consent.missing(owners(level, cx, cz), o -> GOVERNMENT.equals(o) || allowed(server, o, GOVERNMENT));
+        return ask.isEmpty() ? null : "That's in the Outskirts of " + names(server, ask) + ". Ask them to let the government buy there.";
     }
 
     /** "Alex's land", "government land", or both. */

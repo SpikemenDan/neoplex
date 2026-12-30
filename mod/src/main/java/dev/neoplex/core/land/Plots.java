@@ -207,6 +207,7 @@ public final class Plots {
             }
         } finally {
             BUSY.set(false);
+            Outskirts.forget(); // claims made straight through the API skip the claim listener
         }
         if (paid > 0) Payments.chargeWithDebt(server, me, p, paid, Treasury.LAND);
         d.setDirty();
@@ -252,6 +253,7 @@ public final class Plots {
             }
         } finally {
             BUSY.set(false);
+            Outskirts.forget(); // claims made straight through the API skip the claim listener
         }
         d.setDirty();
         if (!refund) return 0;

@@ -76,6 +76,7 @@ public final class PlundererLand {
         ResourceLocation dim = (ResourceLocation) last[0];
         ChunkPos pos = (ChunkPos) last[1];
         mgr.unclaim(dim, pos.x, pos.z);
+        Outskirts.forget();
         PPData d = PPData.get(server);
         d.landPaid.remove(PPData.chunkKey(dim.toString(), pos.x, pos.z));
         d.setDirty();
