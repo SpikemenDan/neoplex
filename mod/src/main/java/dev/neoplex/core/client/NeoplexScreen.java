@@ -30,18 +30,12 @@ public final class NeoplexScreen extends Screen {
     /** The folder look: cream buttons with tan edges, peach tabs, lined paper. */
     static final int CREAM = 0xFFFBF6EE, TAN = 0xFFD9C7B0, TAN_DARK = 0xFFC4B096, RULE = 0xFFEEE5D7, MARGIN = 0xFFFFCAB8,
             CORAL_MID = 0xFFF67A50, CORAL_DEEP = 0xFFD6643E, TAB_FACE = 0xFFEC9676, TAB_TEXT = 0xFF78321C, STAMP_GREEN = 0xFF2E8B4E, STAMP_RED = 0xFFC8402E;
-    static final float TILT = 1.3f;
     static final int LINE_H = 12;
+    /** How far the open tab stands above the folder, and the buttons on its bottom edge reach below it. */
+    static final int TABS_H = 25, EDGE_H = 8;
     static final ResourceLocation FOLDER_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/folder.png"),
-            PENCIL_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/pencil.png"),
-            SPECKLE_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/speckle.png");
+            PENCIL_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/pencil.png");
 
-    /** The folder is drawn turned a little; the mouse is turned back the same way so clicks land where they look. */
-    private float tiltCx, tiltCy;
-    private double[] untilt(double mx, double my) {
-        double a = Math.toRadians(-TILT), dx = mx - tiltCx, dy = my - tiltCy;
-        return new double[] {tiltCx + dx * Math.cos(a) - dy * Math.sin(a), tiltCy + dx * Math.sin(a) + dy * Math.cos(a)};
-    }
     /** How raised each tab is, 0 to 1, so switching tabs animates; and when the page last changed. */
     private final float[] lift = new float[16];
     private long lastFrame, switchedAt;
@@ -83,6 +77,7 @@ public final class NeoplexScreen extends Screen {
 
     @Override
     protected void init() {
+        font = MenuFont.at(1); // Minecraft's letters with smooth edges, made for the current GUI scale
         input = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 150, 16, Component.literal("Text"));
         input.setBordered(false); // drawn as a white field with an ink outline instead
         input.setTextColor(INK);
@@ -159,21 +154,15 @@ public final class NeoplexScreen extends Screen {
         edgeAction = null; backRow = null; choices.clear();
         showSort = false;
         boolean inputShown = false;
-        int w = Math.min(onLand() ? 640 : 440, width - 64), left = (width - w) / 2, top = height < 420 ? 60 : Math.max(60, height / 2 - 100);
-        int fullBottom = height - 20;
-        boolean tight = onLand() && fullBottom - 22 - (top + 18) < 250; // small windows: no title on the Land page, so Buy fits under the map
-        int panelBottom = onLand() || lastContentH <= 0 ? fullBottom : Math.min(fullBottom, top + 18 + lastContentH + 26);
-        int px = left - 14, py = top - 22, pw = w + 28, ph = panelBottom - py; // the page
-        int fx = px - 12, fy = py - 12, fw = pw + 24, fh = ph + 24;           // the folder around it
-        tiltCx = fx + fw / 2f; tiltCy = fy + fh / 2f;
-        double[] um = untilt(mx0, my0);
-        int mx = (int) Math.floor(um[0]), my = (int) Math.floor(um[1]);
+        // one folder size for every page, in the middle of the screen (tabs and bottom edge included), so nothing moves between pages
+        int w = Math.min(520, width - 64), left = (width - w) / 2;
+        int fw = w + 52, fh = Math.min(380, height - TABS_H - EDGE_H - 12), fx = left - 26, fy = (height - TABS_H - fh - EDGE_H) / 2 + TABS_H; // the folder
+        int px = fx + 12, py = fy + 12, pw = fw - 24, ph = fh - 24; // the page in it
+        int top = py + 22, panelBottom = py + ph;
+        boolean tight = onLand() && fh < 245 && data.tabs().get(tab).rows().stream().anyMatch(x -> x.kind() == MenuPayload.MAP); // small windows: no title above the map, so it stays usable
+        int mx = mx0, my = my0;
 
         g.pose().pushPose();
-        g.pose().translate(tiltCx, tiltCy, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(TILT));
-        g.pose().translate(-tiltCx, -tiltCy, 0);
-
         if (data == null || data.tabs().isEmpty()) {
             folder(g, fx, fy, fw, fh);
             page(g, px, py, pw, ph, py + 30);
@@ -188,14 +177,14 @@ public final class NeoplexScreen extends Screen {
         lastFrame = now;
         int n = Math.min(data.tabs().size(), lift.length);
         int[] tx0 = new int[n], tws = new int[n];
-        int tx = fx + fw - 14;
         int full = 0;
         for (int i = 0; i < n; i++) full += font.width(data.tabs().get(i).title()) + 35;
         tabsIconOnly = full > fw - 28; // small windows: the closed tabs show only their icons
-        for (int i = n - 1; i >= 0; i--) {
-            String t = data.tabs().get(i).title();
-            int tw = tabsIconOnly && i != tab ? 26 : font.width(t) + 32;
-            tx -= tw; tx0[i] = tx; tws[i] = tw; tx -= 3;
+        int all = -3;
+        for (int i = 0; i < n; i++) all += (tws[i] = tabsIconOnly && i != tab ? 26 : font.width(data.tabs().get(i).title()) + 32) + 3;
+        int tx = fx + (fw - all) / 2; // in the middle of the folder's edge
+        for (int i = 0; i < n; i++) {
+            tx0[i] = tx; tx += tws[i] + 3;
             lift[i] += ((i == tab ? 1f : 0f) - lift[i]) * dt;
         }
         shadow(g, fx, fy, fw, fh);
@@ -209,7 +198,7 @@ public final class NeoplexScreen extends Screen {
         int areaTop = tight ? top - 12 : top + 18, areaBottom = panelBottom - 22;
         int y = areaTop - (int) scroll + slide;
         page(g, px, py, pw, ph, y);
-        if (!tight) title(g, left + (previewTop ? topBack(g, left, top, mx, my) : 0), top - 13 + slide, data.tabs().get(tab).title());
+        if (!tight) title(g, left, top - 13 + slide, data.tabs().get(tab).title());
 
         boolean showReply = reply != null && now - replyAt < 10000;
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
@@ -225,7 +214,6 @@ public final class NeoplexScreen extends Screen {
             MenuPayload.Row r = rows.get(ri);
             switch (r.kind()) {
                 case MenuPayload.HEADING -> {
-                    if (onLand() && LandMap.compact(areaTop, areaBottom)) continue;
                     List<MenuPayload.Row> acts = new ArrayList<>();
                     for (int k = rows.indexOf(r) + 1; k < rows.size() && rows.get(k).kind() == MenuPayload.ACTION; k++) acts.add(rows.get(k));
                     if (r.label().equalsIgnoreCase(data.tabs().get(tab).title())) { // the title already names the tab: its count goes on the folder's corner label
@@ -233,18 +221,18 @@ public final class NeoplexScreen extends Screen {
                         showSort = bounties && rows.stream().filter(x -> x.kind() == MenuPayload.ROW).count() > 1;
                         continue;
                     }
+                    if (onLand() && LandMap.compact(areaTop, areaBottom)) continue;
                     if (tab == 0 && minecraft != null && minecraft.player != null) { // you: a taped photo, your name, your status stamped in the corner
                         int cy = y + 30; // middle of the photo
                         photo(g, left + 2, cy - 22);
                         int nx = left + 60;
                         Component nm = Component.literal(r.label().toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
                         g.pose().pushPose();
-                        g.pose().translate(nx, cy - 8, 0);
-                        g.pose().scale(1.8f, 1.8f, 1f);
-                        g.drawString(font, nm, 1, 1, 0xFFDECCB6, false);
-                        g.drawString(font, nm, 0, 0, INK, false);
+                        g.pose().translate(nx, cy - 7, 0);
+                        g.pose().scale(1.5f, 1.5f, 1f);
+                        g.drawString(MenuFont.at(1.5f), nm, 0, 0, INK, false);
                         g.pose().popPose();
-                        if (!r.value().isEmpty()) stamp(g, r.value(), value(r.color()) == INK ? GREY : value(r.color()), left + w - 4, cy - 1 - (int) Math.round((left + w - 60 - nx - 40) * Math.tan(Math.toRadians(TILT))), mx, my);
+                        if (!r.value().isEmpty()) stamp(g, r.value(), value(r.color()) == INK ? GREY : value(r.color()), left + w, cy, mx, my);
                         int ex = nx; // anything but the main button (Pay Debt) under the name
                         for (int k = 0; k < acts.size(); k++) {
                             int bw = font.width(acts.get(k).label()) + 20;
@@ -261,7 +249,7 @@ public final class NeoplexScreen extends Screen {
                     g.pose().pushPose();
                     g.pose().translate(hx, y + 8, 0);
                     g.pose().scale(1.5f, 1.5f, 1f);
-                    g.drawString(font, r.label(), 0, 0, INK, false);
+                    g.drawString(MenuFont.at(1.5f), r.label(), 0, 0, INK, false);
                     g.pose().popPose();
                     int nameEnd = hx + Math.round(font.width(r.label()) * 1.5f);
                     if (!r.value().isEmpty()) {
@@ -282,10 +270,11 @@ public final class NeoplexScreen extends Screen {
                     y += 24;
                 }
                 case MenuPayload.SECTION -> {
+                    if (tight) continue; // "Picked on the Map: 2 Chunks", which the main button says too
                     if (r.label().isEmpty()) { divider(g, left + 30, left + w - 30, y + 6); y += 12; continue; } // a skipped line with a pencil line in it
-                    if (y > contentStart + 2) divider(g, left + 30, left + w - 30, y + 6);
-                    g.drawString(font, r.label(), left, y + 16, CORAL_TEXT, false);
-                    y += 24;
+                    if (y > contentStart + 2) { divider(g, left + 30, left + w - 30, y + 6); y += LINE_H; }
+                    g.drawString(font, r.label(), left, y + 4, CORAL_TEXT, false);
+                    y += ri + 1 < rows.size() && rows.get(ri + 1).kind() == MenuPayload.NOTE ? LINE_H : 24; // small text sits right under its heading
                 }
                 case MenuPayload.ROW -> {
                     int lx = left;
@@ -301,7 +290,7 @@ public final class NeoplexScreen extends Screen {
                     g.drawString(font, r.label(), lx, y + 4, GREY, false);
                     String v = r.value();
                     int right = left + w;
-                    if (ri + 1 < rows.size() && rows.get(ri + 1).kind() == MenuPayload.BUTTON && rows.get(ri + 1).label().startsWith("Remove ")) { // the row's own button, at its end
+                    if (ri + 1 < rows.size() && rows.get(ri + 1).kind() == MenuPayload.BUTTON && rows.get(ri + 1).label().startsWith("Remove " + r.label().split(" \u00b7 ")[0])) { // the row's own button (Remove Leo, Remove Storage Area 1), at its end
                         int bw = font.width("Remove") + 16;
                         right -= bw;
                         drawButton(g, "Remove", rows.get(++ri).command(), right, y - 1, bw, 16, mx, my, areaTop, areaBottom);
@@ -322,14 +311,17 @@ public final class NeoplexScreen extends Screen {
                         drawButton(g, label, rows.get(k).command(), bx, y + 3, bw, 18, mx, my, areaTop, areaBottom);
                         bx += bw + 6;
                     }
-                    y += 24;
+                    int next = ri + 1 < rows.size() ? rows.get(ri + 1).kind() : MenuPayload.NOTE;
+                    y += (next == MenuPayload.ROW || next == MenuPayload.LINK) && !(onLand() && LandMap.compact(areaTop, areaBottom)) ? 36 : 24;
                 }
                 case MenuPayload.NOTE -> { // explanations: smaller and grey, one per page line
-                    if (tight && r.label().startsWith("Click the map")) continue; // the how-to note, where there's no room
-                    for (FormattedCharSequence line : font.split(Component.literal(r.label()), Math.round(w / 0.75f))) {
+                    if (onLand() && LandMap.compact(areaTop, areaBottom) && r.label().startsWith("Click the map")) continue; // the how-to note, where there's no room
+                    for (FormattedCharSequence line : MenuFont.at(0.75f).split(Component.literal(r.label()), Math.round(w / 0.75f))) {
                         smallText(g, line, left, y + 6, GREY);
                         y += LINE_H;
                     }
+                    int next = ri + 1 < rows.size() ? rows.get(ri + 1).kind() : MenuPayload.NOTE;
+                    if (next != MenuPayload.NOTE && next != MenuPayload.SECTION) y += LINE_H; // room before whatever it explains
                 }
                 case MenuPayload.LINK -> {
                     boolean hover = mx >= left && mx <= left + w && my >= y - 2 && my < y + 14 && my >= areaTop && my < areaBottom;
@@ -352,17 +344,17 @@ public final class NeoplexScreen extends Screen {
                     int bw = font.width(saveLabel) + 20;
                     int iw = Math.min(180, w - font.width(r.label()) - bw - 24);
                     int ifx = left + w - bw - 8 - iw;
-                    input.setX(ifx + 4); input.setY(y + 2); input.setWidth(iw - 8);
+                    input.setX(ifx + 4); input.setY(y + 4); input.setWidth(iw - 8);
                     input.visible = y >= areaTop && y + 16 <= areaBottom;
                     inputShown = input.visible;
                     inputCommand = r.command();
                     if (input.visible) {
-                        rounded(g, ifx, y - 3, iw, 18, input.isFocused() ? CORAL : TAN_DARK);
-                        rounded(g, ifx + 1, y - 2, iw - 2, 16, WHITE);
+                        rounded(g, ifx, y - 1, iw, 18, input.isFocused() ? CORAL : TAN_DARK);
+                        rounded(g, ifx + 1, y, iw - 2, 16, WHITE);
                         if (input.isFocused()) input.render(g, mx, my, delta);
-                        else g.drawString(font, font.plainSubstrByWidth(input.getValue(), iw - 8), ifx + 4, y + 2, INK, false);
+                        else g.drawString(font, font.plainSubstrByWidth(input.getValue(), iw - 8), ifx + 4, y + 4, INK, false);
                     }
-                    drawButton(g, saveLabel, "\u0000input", left + w - bw, y - 3, bw, 18, mx, my, areaTop, areaBottom);
+                    drawButton(g, saveLabel, "\u0000input", left + w - bw, y - 1, bw, 18, mx, my, areaTop, areaBottom);
                     y += 24;
                 }
                 case MenuPayload.MAP -> {
@@ -459,14 +451,6 @@ public final class NeoplexScreen extends Screen {
             smallText(g, "Sort By", bx - 2 - Math.round(font.width("Sort By") * 0.75f), top - 7 + slide, GREY);
         }
         int cx = left + w; // what the page shows (which market, borders on or off), always on the title's line
-        if (previewTop && edgeAction != null) {
-            int bw = font.width(edgeAction.label()) + 20;
-            cx -= bw;
-            String c = edgeAction.command();
-            pill(g, cx, top - 13, bw, 18, edgeAction.label(), true, mx >= cx && mx <= cx + bw && my >= top - 13 && my <= top + 5);
-            hits.add(new Hit(cx, top - 13, cx + bw, top + 5, () -> run(c)));
-            cx -= 8;
-        }
         for (MenuPayload.Row a : choices) {
             boolean on = a.label().startsWith("\u2022 ") || a.command().equals(MenuPayload.CLIENT_BORDERS) && ClientConfig.BORDERS.get();
             String label = buttonLabel(a).replace("\u2022 ", "");
@@ -477,8 +461,8 @@ public final class NeoplexScreen extends Screen {
         }
         // the folder's bottom edge: Back (or the page's count) on the left, the page's main button on the right
         int ey = fy + fh - 10, edgeEnd = fx + 18;
-        if (backRow != null && !previewTop) edgeEnd += edgeButton(g, "\u2039 " + backRow.label(), backRow.command(), edgeEnd, false, ey, fw, mx, my) + 6;
-        int mainW = edgeAction == null || previewTop ? 0 : edgeButton(g, edgeAction.label(), edgeAction.command(), fx + fw - 18, true, ey, fx + fw - 24 - edgeEnd, mx, my);
+        if (backRow != null) edgeEnd += edgeButton(g, "\u2039 " + backRow.label(), backRow.command(), edgeEnd, false, ey, fw, mx, my) + 6;
+        int mainW = edgeAction == null ? 0 : edgeButton(g, edgeAction.label(), edgeAction.command(), fx + fw - 18, true, ey, fx + fw - 24 - edgeEnd, mx, my);
         if (cornerInfo != null && edgeEnd + cornerWidth(cornerInfo) + 6 <= fx + fw - 18 - mainW) cornerLabel(g, edgeEnd, ey, cornerInfo);
         if (showReply) {
             int ry = panelBottom - 26;
@@ -500,15 +484,6 @@ public final class NeoplexScreen extends Screen {
     /** Every page has the same spots: Back at the folder's bottom left, the main button at its bottom right, choices on the title's line. */
     private MenuPayload.Row edgeAction, backRow;
     private final List<MenuPayload.Row> choices = new ArrayList<>();
-    static boolean previewTop; // TEMPORARY: the other layout in the pictures
-    private int topBack(GuiGraphics g, int left, int top, int mx, int my) {
-        for (MenuPayload.Row r : data.tabs().get(tab).rows()) if (r.kind() == MenuPayload.BACK) {
-            int bw = font.width("\u2039 " + r.label()) + 16;
-            pill(g, left, top - 12, bw, 16, "\u2039 " + r.label(), false, false);
-            return bw + 8;
-        }
-        return 0;
-    }
 
     /** Takes the rows that have a fixed spot out of the page, so they never scroll away or move between pages. */
     private void takeSpots(List<MenuPayload.Row> rows, boolean noTitle) {
@@ -647,55 +622,40 @@ public final class NeoplexScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(0.75f, 0.75f, 1f);
-        g.drawString(font, s, 0, 0, color, false);
+        g.drawString(MenuFont.at(0.75f), s, 0, 0, color, false);
         g.pose().popPose();
     }
 
     /** Your face as a small photo taped to the page. */
     private void photo(GuiGraphics g, int x, int y) {
         g.pose().pushPose();
-        g.pose().translate(x + 20, y + 22, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(4f));
-        g.pose().translate(-20, -22, 0);
+        g.pose().translate(x, y, 0);
         g.fill(2, 3, 42, 47, 0x30402818);
         g.fill(0, 0, 40, 44, 0xFFFCFAF6);
         g.renderOutline(0, 0, 40, 44, 0xFFB4A898);
         g.fill(4, 4, 36, 36, 0xFFC4E2F0);
         PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), 4, 4, 32);
         g.pose().popPose();
-        tape(g, x + 6, y + 1, -30f);
-        tape(g, x + 34, y + 2, 25f);
-    }
-
-    private static void tape(GuiGraphics g, int cx, int cy, float deg) {
-        g.pose().pushPose();
-        g.pose().translate(cx, cy, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(deg));
-        g.fill(-9, -3, 9, 4, 0xB0EEE2C6);
-        g.pose().popPose();
+        g.fill(x + 11, y - 4, x + 29, y + 4, 0xD0EEE2C6); // tape
     }
 
     /** Settler or Drifter as a rubber stamp in the page's top-right corner; hover it for more. */
     private void stamp(GuiGraphics g, String label, int color, int right, int y, int mx, int my) {
         Component c = Component.literal(label.toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
-        float sc = 1.9f;
-        int tw = Math.round(font.width(c) * sc), w = tw + 18, h = 24, x = right - w;
+        float sc = 1.5f;
+        int tw = Math.round(font.width(c) * sc), w = tw + 16, h = 21, x = right - w;
         y -= h / 2;
         g.pose().pushPose();
-        g.pose().translate(x + w / 2f, y + h / 2f, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-6f));
-        g.pose().translate(-w / 2f, -h / 2f, 0);
+        g.pose().translate(x, y, 0);
         int ink = (color & 0xFFFFFF) | 0xE0000000;
         g.fill(2, 0, w - 2, 2, ink); g.fill(2, h - 2, w - 2, h, ink);
         g.fill(0, 2, 2, h - 2, ink); g.fill(w - 2, 2, w, h - 2, ink);
         g.fill(1, 1, 3, 3, ink); g.fill(w - 3, 1, w - 1, 3, ink); g.fill(1, h - 3, 3, h - 1, ink); g.fill(w - 3, h - 3, w - 1, h - 1, ink);
         g.pose().pushPose();
-        g.pose().translate(9, 5, 0);
+        g.pose().translate(8, 4, 0);
         g.pose().scale(sc, sc, 1f);
-        g.drawString(font, c, 0, 0, ink, false);
+        g.drawString(MenuFont.at(sc), c, 0, 0, ink, false);
         g.pose().popPose();
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        g.blit(SPECKLE_TEX, 0, 0, 0, 0, w, h, 64, 32); // worn ink
         g.pose().popPose();
         if (mx >= x && mx <= x + w && my >= y - 2 && my <= y + h + 2) tip = List.of(label, label.equals("Settler") ? "Insured: you keep your things when you die." : "Not insured: you drop what you carry.");
     }
@@ -892,10 +852,10 @@ public final class NeoplexScreen extends Screen {
         Component c = Component.literal(text.toUpperCase(java.util.Locale.ROOT)).withStyle(st -> st.withFont(BUNGEE));
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
-        g.pose().scale(1.6f, 1.6f, 1f);
-        g.drawString(font, c, 0, 0, INK, false);
+        g.pose().scale(1.5f, 1.5f, 1f);
+        g.drawString(MenuFont.at(1.5f), c, 0, 0, INK, false);
         g.pose().popPose();
-        g.fill(x, y + 17, x + Math.round(font.width(c) * 1.6f), y + 19, CORAL);
+        g.fill(x, y + 17, x + Math.round(font.width(c) * 1.5f), y + 19, CORAL);
     }
 
     void mainButton(GuiGraphics g, int x, int y, int w, int h, boolean hover, String label) { pill(g, x, y, w, h, label, true, hover); }
@@ -978,7 +938,6 @@ public final class NeoplexScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (asking == null && input != null && input.visible) {
             boolean in = mx >= input.getX() && mx <= input.getX() + input.getWidth() && my >= input.getY() && my <= input.getY() + input.getHeight();
             input.setFocused(in);
@@ -1009,21 +968,18 @@ public final class NeoplexScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (asking == null && LandMap.mouseDragged(mx, my)) return true;
         return super.mouseDragged(mx, my, button, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (LandMap.mouseReleased(mx, my)) return true;
         return super.mouseReleased(mx, my, button);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (asking != null) return true;
         if (onLand() && LandMap.mouseScrolled(mx, my, dy)) return true;
         scroll = Math.max(0, Math.min(maxScroll, scroll - dy * 22));

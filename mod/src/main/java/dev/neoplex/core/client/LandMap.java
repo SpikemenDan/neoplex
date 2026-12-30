@@ -134,7 +134,7 @@ final class LandMap {
         if (wantAt == 0) maybeRecentre();
         BUTTONS.clear();
         int cell = cell();
-        vx = left; vy = y; vw = w; vh = Math.max(compact(areaTop, areaBottom) ? 40 : 80, Math.min(VIEW_H, areaBottom - areaTop - above - 28 - Math.max(reserve, 72) - 10)); clipTop = areaTop; clipBottom = areaBottom; // room for the Buy button below; sized from the area, not the scrolled position, so it never grows while scrolling
+        vx = left; vy = y; vw = w; vh = Math.max(compact(areaTop, areaBottom) ? 40 : 80, Math.min(VIEW_H, areaBottom - areaTop - above - 28 - Math.max(reserve, 48) - 10)); clipTop = areaTop; clipBottom = areaBottom; // room for the Buy button below; sized from the area, not the scrolled position, so it never grows while scrolling
         double cxs = vx + vw / 2.0, cys = vy + vh / 2.0; // screen point of (viewX, viewZ)
 
         g.enableScissor(vx, Math.max(vy, areaTop), vx + vw, Math.min(vy + vh, areaBottom));
