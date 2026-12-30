@@ -13,7 +13,7 @@ import java.util.Map;
 public final class BorderPath {
     static final double RANGE = 36.0, FULL = 8.0, LIGHT_RANGE = 26.0; // full strength within FULL blocks of you; the light fades out before the line does
     /** How strong the line is, and the light where it is strongest. */
-    static final float LINE = 0.3f, LIGHT = 0.17f, DOT = 0.2f; // every other row has a few pixels this much brighter
+    static final float LINE = 0.44f, LIGHT = 0.245f, DOT = 0.2f; // every other row has a few pixels this much brighter
     /** The light reaches this far above the line, and this far sideways from a step. */
     static final float UP = 2f, SIDE = 1f;
     /** Pixels of light per block, and the thickness of the line. */
