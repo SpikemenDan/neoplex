@@ -77,6 +77,17 @@ public final class StockMath {
         return f.format(v);
     }
 
+    /** What a list shows beside an item: the price of one, or of a whole bundle, which is whole like all money and never looks free. */
+    public static double shown(double price, int bundle) { return bundle <= 1 || price <= 0 ? price : Math.max(1, Math.round(price * bundle)); }
+
+    /** How every screen writes a stock: "5 Units", "5 Stacks", "5 Stacks and 5 Units", or "0". A stack is the item's own size; what doesn't stack counts in units. */
+    public static String amount(long n, int stack) {
+        if (n <= 0) return "0";
+        long s = stack > 1 ? n / stack : 0, u = n - s * stack;
+        String a = s == 0 ? "" : String.format(java.util.Locale.ROOT, "%,d %s", s, s == 1 ? "Stack" : "Stacks"), b = u == 0 ? "" : String.format(java.util.Locale.ROOT, "%,d %s", u, u == 1 ? "Unit" : "Units");
+        return a.isEmpty() ? b : b.isEmpty() ? a : a + " and " + b;
+    }
+
     /** An age bonus on a sale, rounded down, so selling one at a time never earns more than selling a stack. */
     public static long agedBonus(long payout, double bonus) { return (long) Math.floor(payout * bonus + 1e-9); }
 

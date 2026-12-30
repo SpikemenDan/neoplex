@@ -74,6 +74,22 @@ class MathTest {
     }
 
     @Test
+    void listsShowTheBundlesPrice() {
+        assertEquals(6.69, dev.neoplex.core.rules.StockMath.shown(6.69, 1));
+        assertEquals(16, dev.neoplex.core.rules.StockMath.shown(0.25, 64));
+        assertEquals(22, dev.neoplex.core.rules.StockMath.shown(2.7499, 8));
+        assertEquals(1, dev.neoplex.core.rules.StockMath.shown(0.001, 64)); // never looks free
+        assertEquals(0, dev.neoplex.core.rules.StockMath.shown(0, 64));
+    }
+
+    @Test
+    void stockReadsAsStacksAndUnits() {
+        String[][] t = {{"5", "64", "5 Units"}, {"320", "64", "5 Stacks"}, {"325", "64", "5 Stacks and 5 Units"}, {"1", "64", "1 Unit"}, {"64", "64", "1 Stack"}, {"65", "64", "1 Stack and 1 Unit"},
+                {"20", "16", "1 Stack and 4 Units"}, {"3", "1", "3 Units"}, {"0", "64", "0"}, {"80000", "64", "1,250 Stacks"}};
+        for (String[] r : t) assertEquals(r[2], dev.neoplex.core.rules.StockMath.amount(Long.parseLong(r[0]), Integer.parseInt(r[1])));
+    }
+
+    @Test
     void thingsThatDontStackTradeOneAtATime() {
         assertEquals(1, dev.neoplex.core.rules.StockMath.bundle(0.5, 1));
         org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {1}, dev.neoplex.core.rules.StockMath.amounts(1, 1));

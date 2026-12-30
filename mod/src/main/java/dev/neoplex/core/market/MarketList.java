@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  * Everything the two markets trade, for any screen that lists it: which market, what type of thing, its price now, in
- * the order it's shown (by type, then most valuable first). Nothing here changes a price or a sale.
+ * the order it's shown (by type, then the highest price for what trades at once, so the numbers run down). Nothing here changes a price or a sale.
  */
 public final class MarketList {
     public static final String GOV = "gov", FARM = "farm";
@@ -32,7 +32,10 @@ public final class MarketList {
     }
 
     /** One traded item: what one costs now, and how many trade at once. The list is remade once a minute, so its order always fits its prices. */
-    public record Entry(String id, Type type, double price, int bundle) {}
+    public record Entry(String id, Type type, double price, int bundle) {
+        /** The price that goes beside the item with its bundle on the icon. */
+        public double shown() { return StockMath.shown(price, bundle); }
+    }
 
     private static List<Entry> gov = List.of(), farm = List.of();
     private static long madeAt;
@@ -46,7 +49,7 @@ public final class MarketList {
                 String id = BuiltInRegistries.ITEM.getKey(item).toString(), m = market(id);
                 if (m != null) (m.equals(FARM) ? f : g).add(new Entry(id, type(item, id, m), Warehouse.importGood(id) ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id), bundle(id)));
             }
-            Comparator<Entry> order = Comparator.comparing(Entry::type).thenComparing(Comparator.comparingDouble(Entry::price).reversed()).thenComparing(Entry::id);
+            Comparator<Entry> order = Comparator.comparing(Entry::type).thenComparing(Comparator.comparingDouble(Entry::shown).thenComparingDouble(Entry::price).reversed()).thenComparing(Entry::id);
             g.sort(order);
             f.sort(order);
             gov = List.copyOf(g);

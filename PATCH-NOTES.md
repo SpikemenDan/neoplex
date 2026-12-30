@@ -2,6 +2,11 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.57 (December 30, 2026)
+
+- **Market lists:** in the market book and on the Prices tab, an item shows how many trade at once, like a stack: bread has a 64 on it, and the price next to it is for all 64. Each category runs from the highest price to the lowest.
+- **Stock:** amounts read as stacks and units, like 5 Stacks and 5 Units.
+
 ## 0.1.56 (December 30, 2026)
 
 - **Market and bank books:** they open as a clean two-page book in the middle of the screen, with buttons that say what they do, like Sell 8. Hover over one to see the money. The All Items tab shows everything both markets trade, with a search and 7-day graphs.

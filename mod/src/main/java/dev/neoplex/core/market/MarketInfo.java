@@ -25,6 +25,7 @@ final class MarketInfo {
                 i.putString("id", e.id());
                 i.putByte("t", (byte) e.type().ordinal());
                 i.putFloat("p", (float) e.price());
+                i.putByte("n", (byte) e.bundle());
                 l.add(i);
             }
             t.put(m, l);

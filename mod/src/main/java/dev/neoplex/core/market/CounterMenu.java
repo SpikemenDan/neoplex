@@ -115,7 +115,7 @@ public final class CounterMenu extends ChestMenu {
             display.setItem(FIRST + i, icon(show, sample.getHoverName().getString(), ChatFormatting.WHITE,
                     "Price: " + PriceBook.fmtUnit(Warehouse.price(id)) + " each" + (Vintage.ages(id) ? " + aged-goods surcharge (sold fresh)" : food ? " + food surcharge" : ""),
                     offers(id, n -> Warehouse.buyQuote(id, n, food)),
-                    "In stock here: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id)));
+                    "In stock here: " + dev.neoplex.core.rules.StockMath.amount(sample.getCount(), sample.getMaxStackSize()), "Warehouse stock: " + dev.neoplex.core.rules.StockMath.amount(Warehouse.stock(id), sample.getMaxStackSize())));
         }
         if (page > 0) display.setItem(PREV, icon(new ItemStack(Items.ARROW), "Previous page", ChatFormatting.GRAY));
         display.setItem(SELL_INFO, farm

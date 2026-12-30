@@ -26,7 +26,7 @@ final class MarketItems {
     private int scroll, maxScroll;
     private boolean asked;
 
-    private record Line(String heading, String id, float price, int count) {} // a type (and how many it holds) or an item
+    private record Line(String heading, String id, float price, int count) {} // a type (and how many it holds) or an item (and how many trade at once)
     private List<Line> lines = List.of();
     private String made = "";
     private final java.util.Set<String> open = new java.util.HashSet<>(); // the drop-downs that are open; a search opens every one with a match
@@ -97,7 +97,7 @@ final class MarketItems {
             if (!q.isEmpty() && !s.item(id).getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) continue;
             if (t.getByte("t") != last) { last = t.getByte("t"); head = out.size(); count = 0; out.add(null); }
             out.set(head, new Line(types.getString(last), null, 0, ++count));
-            if (!q.isEmpty() || open.contains(types.getString(last))) out.add(new Line(null, id, t.getFloat("p"), 0));
+            if (!q.isEmpty() || open.contains(types.getString(last))) out.add(new Line(null, id, t.getFloat("p"), Math.max(1, t.getByte("n"))));
         }
         return out;
     }
@@ -139,8 +139,8 @@ final class MarketItems {
                     boolean on = l.id.equals(picked);
                     if (on || hover) NeoplexScreen.rounded(g, x - 3, ly, w - 2, ROW, on ? 0xFFFFD9C9 : 0xFFFBEDE2);
                     ItemStack st = s.item(l.id);
-                    g.renderItem(st, x, ly);
-                    String p = LecternScreen.unit(l.price); // for one, so the numbers run down with the order
+                    s.bundle(g, st, l.count, x, ly);
+                    String p = money(l.price * l.count, l.count);
                     s.text(g, p, x + w - 10 - s.font().width(p), ly + 4, NeoplexScreen.INK);
                     s.text(g, s.cut(st.getHoverName().getString(), w - 38 - s.font().width(p)), x + 21, ly + 4, on ? NeoplexScreen.CORAL_TEXT : NeoplexScreen.INK);
                     s.hit(x - 3, y0, w - 3, hh, () -> { unfocus(); if (!l.id.equals(picked)) pick(l.id); });
@@ -164,9 +164,9 @@ final class MarketItems {
         int gy = y + 20;
         if (item.getBoolean("imported")) { label(g, x, gy, w, "Price", price); label(g, x, gy + 14, w, "Supply", "Never Runs Out"); return; }
         int ph = (h - 20 - 10) / 3 - 14; // three plots, each under its own line of text
-        plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, n, each, " Plex", mx, my);
+        plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, v -> each + money(v * n, n) + " Plex", mx, my);
         gy += ph + 14;
-        plot(g, x, gy, w, ph, "Supply", LecternScreen.num(item.getLong("stock")), item.getList("supply", Tag.TAG_FLOAT), 0xFF4FA56C, 1, "", " in Stock", mx, my);
+        plot(g, x, gy, w, ph, "Supply", LecternScreen.stock(item.getLong("stock"), st), item.getList("supply", Tag.TAG_FLOAT), 0xFF4FA56C, v -> LecternScreen.stock((long) v, st) + " in Stock", mx, my);
         gy += ph + 14;
         bars(g, x, gy, w, ph, item.getList("demand", Tag.TAG_FLOAT), mx, my);
         gy += ph + 13;
@@ -184,7 +184,7 @@ final class MarketItems {
         g.fill(x, y + h, x + w, y + h + 1, NeoplexScreen.TAN);
     }
 
-    private void plot(GuiGraphics g, int x, int y, int w, int h, String name, String value, ListTag points, int color, int times, String each, String unit, int mx, int my) {
+    private void plot(GuiGraphics g, int x, int y, int w, int h, String name, String value, ListTag points, int color, java.util.function.DoubleFunction<String> says, int mx, int my) {
         label(g, x, y, w, name, value);
         y += 11;
         ground(g, x, y, w, h);
@@ -207,7 +207,7 @@ final class MarketItems {
         if (LecternScreen.in(mx, my, x, y, w, h)) {
             int i = Math.round((mx - x) * (n - 1) / (float) (w - 1));
             float v = points.getFloat(i);
-            if (v >= 0) { g.fill(mx, y, mx + 1, y + h, NeoplexScreen.GREY); s.tip(each + money(v * times, times) + unit, ago((n - 1 - i) * 168 / n)); }
+            if (v >= 0) { g.fill(mx, y, mx + 1, y + h, NeoplexScreen.GREY); s.tip(says.apply(v), ago((n - 1 - i) * 168 / n)); }
         }
     }
 
@@ -228,7 +228,7 @@ final class MarketItems {
     }
 
     /** The price of one with its decimals, or a bundle's total, which is whole like all money. */
-    private static String money(double v, int n) { return n > 1 ? LecternScreen.num(Math.round(v)) : LecternScreen.unit(v); }
+    private static String money(double v, int n) { return LecternScreen.unit(dev.neoplex.core.rules.StockMath.shown(v / n, n)); }
 
     private static String ago(int hours) { return hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"); }
 
