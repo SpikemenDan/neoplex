@@ -101,7 +101,7 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> VINTAGE_CHEESE, VINTAGE_CHEESE_EFFECTS, VINTAGE_NO_BONUS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
-    public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
+    public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS, STOCK_HOLD_MINUTES;
     public static final ModConfigSpec.IntValue AUDIT_TOLERANCE;
 
     // Trading
@@ -370,6 +370,8 @@ public final class Config {
         NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
                 .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
         STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
+        STOCK_HOLD_MINUTES = b.comment("What players sell to a market can't be bought until this many real minutes have passed, so staff can move it to Storage first. 0 = on sale at once")
+                .defineInRange("stockHoldMinutes", 60, 0, 10080);
         AUDIT_TOLERANCE = b.comment("Stock gaps up to this many items (e.g. items in transit on belts) aren't flagged by the audit")
                 .defineInRange("auditTolerance", 64, 0, 1_000_000);
         BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",

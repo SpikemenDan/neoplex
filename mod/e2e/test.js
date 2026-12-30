@@ -244,7 +244,19 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(B, '/price', /iron_ingot/);
   check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
-  // Employees move stock from the intake to the shelf
+  // What players sold waits an hour; what staff put in is for sale at once
+  cw = await openCounter(B);
+  if (cw) {
+    const listed = () => cw.slots.filter((it, i) => i < 54 && it && it.name === 'iron_ingot').map(it => it.count);
+    check('goods a player just sold are not for sale yet', listed().length === 0, listed().join());
+    cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 6'); await sleep(1800);
+    check('goods staff put in are for sale at once, and only those', listed().join() === '6', listed().join());
+    B.closeWindow(cw);
+  }
+  cmd('ppadmin config set stockHoldMinutes 0'); cmd('item replace block 303 -61 301 container.0 with minecraft:air'); await sleep(5500);
+  cw = await openCounter(B);
+  if (cw) { check('when the hold is over, sold goods are for sale from the same chest', cw.slots[9] && cw.slots[9].name === 'iron_ingot' && cw.slots[9].count === 10, cw.slots[9] && cw.slots[9].count); B.closeWindow(cw); await sleep(300); }
+  cmd('ppadmin config set stockHoldMinutes 60');
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
   cmd('item replace block 303 -61 301 container.1 with minecraft:coal 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
   cw = await openCounter(B);
@@ -279,7 +291,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   }
   cmd('ppadmin market allow minecraft:iron_ingot');
   b0 = log.length; cmd('data get block 302 -60 300 Book'); await sleep(800);
-  check('the book updates itself with the shelf', log.slice(b0).some(l => /On the shelf/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
+  check('the book updates itself with the shelf', log.slice(b0).some(l => /In stock/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
   cmd('give Bob minecraft:writable_book 1'); await sleep(600);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
   cmd('execute as Bob run ppadmin counter book shop'); await sleep(800);

@@ -187,7 +187,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         CompoundTag picked = null;
         for (int i = 0; i < goods.size(); i++) if (goods.getCompound(i).getString("id").equals(good)) picked = goods.getCompound(i);
         if (picked == null && !goods.isEmpty()) { picked = goods.getCompound(0); good = picked.getString("id"); }
-        if (goods.isEmpty()) wrap(g, data.getBoolean("sells") ? "The shelf is empty right now." : "This counter has no shelf yet.", x, top + 6, w, GREY);
+        if (goods.isEmpty()) wrap(g, data.getBoolean("sells") ? "Nothing in stock." : "This counter has no Stock chest yet.", x, top + 6, w, GREY);
         int total = goods.size() * ROW;
         maxScroll = Math.max(0, total - area);
         scroll = Math.max(0, Math.min(scroll, maxScroll));

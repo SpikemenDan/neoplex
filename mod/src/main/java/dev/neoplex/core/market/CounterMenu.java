@@ -84,8 +84,7 @@ public final class CounterMenu extends ChestMenu {
                 Warehouse.isOpen() ? ChatFormatting.GREEN : ChatFormatting.RED,
                 "Warehouse " + pct + "% full",
                 "Treasury: " + Economies.fmt(Treasury.balance(server)),
-                c.intake == null ? "This counter can't buy (no intake)" : "This counter buys",
-                c.shelf == null ? "This counter can't sell (no shelf)" : "This counter sells what's on its shelf"));
+                Warehouse.stockKeys(c).isEmpty() ? "This counter has no Stock chest yet" : "This counter buys, and sells what's in stock"));
         boolean take = CounterBook.mayTake(player, counterName);
         if (take) display.setItem(TAKE, icon(new ItemStack(Items.WRITTEN_BOOK), "Take the book", ChatFormatting.YELLOW,
                 "The counter closes until you put", "it back on a lectern."));
@@ -116,7 +115,7 @@ public final class CounterMenu extends ChestMenu {
             display.setItem(FIRST + i, icon(show, sample.getHoverName().getString(), ChatFormatting.WHITE,
                     "Price: " + PriceBook.fmtUnit(Warehouse.price(id)) + " each" + (Vintage.ages(id) ? " + aged-goods surcharge (sold fresh)" : food ? " + food surcharge" : ""),
                     offers(id, n -> Warehouse.buyQuote(id, n, food)),
-                    "On this shelf: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id)));
+                    "In stock here: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id)));
         }
         if (page > 0) display.setItem(PREV, icon(new ItemStack(Items.ARROW), "Previous page", ChatFormatting.GRAY));
         display.setItem(SELL_INFO, farm
@@ -142,8 +141,8 @@ public final class CounterMenu extends ChestMenu {
         t.putString("kind", farm ? "farm" : "market");
         t.putString("name", b == null ? counterName : dev.neoplex.core.building.Buildings.name(b));
         t.putBoolean("open", Warehouse.isOpen());
-        t.putBoolean("buys", c.intake != null && !c.intake.isEmpty());
-        t.putBoolean("sells", c.shelf != null && !c.shelf.isEmpty());
+        t.putBoolean("buys", !Warehouse.stockKeys(c).isEmpty());
+        t.putBoolean("sells", !Warehouse.stockKeys(c).isEmpty());
         t.putInt("full", pct);
         t.putLong("treasury", Treasury.balance(player.getServer()));
         t.putLong("cash", cash);

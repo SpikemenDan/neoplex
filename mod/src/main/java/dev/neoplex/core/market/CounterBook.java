@@ -157,17 +157,17 @@ public final class CounterBook {
         Warehouse.refreshIfOlder(server, 100);
         List<Filterable<Component>> pages = new ArrayList<>();
         int pct = Warehouse.slotsTotal() == 0 ? 0 : 100 * Warehouse.slotsUsed() / Warehouse.slotsTotal();
-        String status = !Warehouse.isOpen() ? "CLOSED (no warehouse)" : c.intake == null ? "Not buying (no intake)" : "Open";
+        String status = Warehouse.stockKeys(c).isEmpty() ? "Not set up (no Stock)" : !Warehouse.isOpen() ? "CLOSED" : "Open";
         boolean farm = "farm".equals(c.kind);
         pages.add(Filterable.passThrough(Component.literal(
                 (farm ? "Farmer's Market\n" : "Government Market\n") + name + "\n\n"
                         + "Status: " + status + "\n"
-                        + "Warehouse " + pct + "% full\n"
+                        + (Warehouse.slotsTotal() == 0 ? "" : "Storage " + pct + "% full\n")
                         + "Treasury " + Economies.fmt(Treasury.balance(server)) + "\n\n"
                         + "Right-click this lectern to buy and sell.\n\n"
                         + "The next pages show what a bundle costs.")));
         List<String> lines = new ArrayList<>();
-        Map<String, ItemStack> shelf = c.shelf == null ? Map.of() : Warehouse.shelf(server, c);
+        Map<String, ItemStack> shelf = Warehouse.shelf(server, c);
         for (var e : shelf.entrySet()) {
             String id = e.getKey();
             boolean food = e.getValue().has(DataComponents.FOOD);
@@ -176,9 +176,9 @@ public final class CounterBook {
             int bundle = MarketList.bundle(id);
             lines.add((bundle > 1 ? bundle + " " : "") + n + ": " + Economies.fmt(Warehouse.buyQuote(id, bundle, food)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), "") + " (" + e.getValue().getCount() + ")");
         }
-        if (lines.isEmpty()) lines.add("The shelf is empty.");
+        if (lines.isEmpty()) lines.add("Nothing in stock.");
         for (int i = 0; i < lines.size() && pages.size() < MAX_PAGES; i += LINES_PER_PAGE) {
-            StringBuilder b = new StringBuilder(i == 0 ? "On the shelf\n" : "");
+            StringBuilder b = new StringBuilder(i == 0 ? "In stock\n" : "");
             for (int j = i; j < Math.min(lines.size(), i + LINES_PER_PAGE); j++) b.append(lines.get(j)).append('\n');
             pages.add(Filterable.passThrough(Component.literal(b.toString())));
         }
