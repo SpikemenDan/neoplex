@@ -73,7 +73,7 @@ public final class MarketList {
     public static String market(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         Item item = rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
-        if (item == Items.AIR || item.getDefaultMaxStackSize() <= 1) return null; // the counters only take things that stack
+        if (item == Items.AIR || item.getDefaultMaxStackSize() <= 1 && !Warehouse.farmGood(id)) return null; // things that don't stack trade only as food or drink
         if (Warehouse.importGood(id)) return FARM;
         if (Warehouse.farmGood(id)) return Warehouse.dish(id) && !BaseValues.derived(id) ? null : FARM; // no recipe, no price
         return Warehouse.rawGood(id) ? GOV : null;
@@ -85,7 +85,7 @@ public final class MarketList {
         if (market.equals(FARM)) {
             if (Warehouse.importGood(id)) return Type.SEEDS;
             if (is(s, "minecraft:logs") || path.endsWith("_log") || path.equals("bamboo")) return Type.WOOD;
-            if (is(s, "c:foods/raw_meat", "c:foods/raw_fish", "c:foods/cooked_meat", "c:foods/cooked_fish", "minecraft:meat", "minecraft:fishes")) return Type.MEAT;
+            if (is(s, "c:foods/raw_meat", "c:foods/raw_fish", "c:foods/cooked_meat", "c:foods/cooked_fish", "minecraft:meat", "minecraft:fishes") || path.endsWith("_meat") || path.contains("tentacle") || path.endsWith("_gristle") || path.equals("silverfish_eggs")) return Type.MEAT;
             // Cakes, pies and cheese wheels are blocks with no food component; Create's wheels only share the name.
             if (!s.has(DataComponents.FOOD) && path.contains("wheel") && !path.contains("cheese")) return Type.OTHER;
             if (path.equals("honeycomb") || path.equals("egg")) return Type.CROPS;
@@ -98,6 +98,7 @@ public final class MarketList {
         if (is(s, "minecraft:coals", "c:ingots", "c:ores", "c:raw_materials") || path.endsWith("_ingot") || path.endsWith("_alloy")) return Type.ORES;
         if (is(s, "c:gems", "c:dusts") && !path.startsWith("prismarine") || path.equals("sulfur") || path.equals("niter") || path.equals("rose_quartz")) return Type.ORES;
         if (path.endsWith("kelp")) return Type.DROPS;
+        if (path.contains("frogl") || path.equals("glow_goop") || path.equals("seagrass") || path.equals("poppy") || path.endsWith("_shell")) return Type.DROPS;
         return item instanceof BlockItem && !path.equals("string") || path.equals("clay_ball") || path.equals("flint") ? Type.BLOCKS : Type.DROPS;
     }
 

@@ -121,9 +121,9 @@ public final class Events {
             String cashed = dev.neoplex.core.market.Shipping.cash(p); // holding a shipping receipt: cash it
             if (cashed != null) { p.sendSystemMessage(dev.neoplex.core.Theme.msg(cashed)); return; }
             var c = PPData.get(p.getServer()).counters.get(counter);
-            BankMenu.open(p, c.intake != null ? AtmService.Context.government(c.intake, "Government bank: " + counter) : AtmService.Context.PLAIN);
+            BankMenu.open(p, c.intake != null ? AtmService.Context.government(c.intake, "Government bank: " + counter) : AtmService.Context.PLAIN, counter, e.getPos());
         }
-        else dev.neoplex.core.market.CounterMenu.open(p, counter);
+        else dev.neoplex.core.market.CounterMenu.open(p, counter, e.getPos());
     }
 
     // ---- Death ----

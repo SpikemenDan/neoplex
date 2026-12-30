@@ -433,10 +433,14 @@ public final class Buildings {
         for (Object[] step : checklist(server, id)) if (!(Boolean) step[1]) return out; // no alerts while it's still being set up
         PPData.Counter c = PPData.get(server).counters.get(id);
         if (c != null && (kind(b).equals("market") || kind(b).equals("farm"))) {
-            var shelf = c.shelf == null || c.shelf.isEmpty() ? null : Warehouse.handler(server, c.shelf);
-            if (shelf != null && isEmpty(shelf)) out.add("The shelf is empty");
-            var intake = c.intake == null || c.intake.isEmpty() ? null : Warehouse.handler(server, c.intake);
-            if (intake != null && isFull(intake)) out.add("The intake is full, so players can't sell");
+            var stock = Warehouse.handler(server, String.join(";", Warehouse.stockKeys(c)));
+            if (stock != null && isEmpty(stock)) out.add("The Stock is empty");
+            if (stock != null && isFull(stock)) out.add("The Stock is full, so players can't sell");
+            var wrong = new TreeSet<>(Warehouse.misplaced(server, c).keySet());
+            if (!wrong.isEmpty()) { // named without counts, so it only alerts again when something new turns up
+                String first = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(wrong.first()))).getHoverName().getString();
+                out.add(first + (wrong.size() > 1 ? " and " + (wrong.size() - 1) + " more belong" : " belongs") + " at the " + ("farm".equals(c.kind) ? "government" : "farmer's") + " market");
+            }
         }
         if (kind(b).equals("warehouse") || kind(b).equals("market") || kind(b).equals("farm")) {
             var missing = Warehouse.audit(server, false);

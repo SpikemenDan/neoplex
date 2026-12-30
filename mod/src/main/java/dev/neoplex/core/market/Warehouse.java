@@ -44,8 +44,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The government warehouse: registered Create Item Vaults (any block with an item inventory works) plus the intake
- * and shelf storage of every certified counter. Stock is the total across all of them, and the government price of
+ * The government warehouse: registered Create Item Vaults (any block with an item inventory works) plus the Stock
+ * chests of every certified counter. Stock is the total across all of them, and the government price of
  * each item comes only from that stock. The government sells only what players sold it: nothing is created.
  */
 public final class Warehouse {
@@ -53,7 +53,6 @@ public final class Warehouse {
     private static boolean open;
     private static int slotsUsed, slotsTotal;
     private static long lastRefresh = -1;
-    private static final Map<String, Long> FULL_ANNOUNCED = new HashMap<>();
 
     // ---- Positions ----
 
@@ -109,6 +108,54 @@ public final class Warehouse {
         return l.isEmpty() ? null : String.join(";", l);
     }
 
+    /**
+     * A market counter's Stock: every chest linked to it, where players both sell and buy. Shops set up with an intake and
+     * a shelf keep both, saved as they were, so an older version still reads them. (A bank's intake is its coin vault.)
+     */
+    public static List<String> stockKeys(PPData.Counter c) {
+        java.util.LinkedHashSet<String> out = new java.util.LinkedHashSet<>(split(c.shelf));
+        out.addAll(split(c.intake));
+        return new ArrayList<>(out);
+    }
+
+    private static IItemHandler stockOf(MinecraftServer server, PPData.Counter c) { return handler(server, String.join(";", stockKeys(c))); }
+
+    /** Counters that share a Stock chest with this one, itself included. */
+    private static List<PPData.Counter> sharing(MinecraftServer server, PPData.Counter c) {
+        Set<String> mine = new java.util.HashSet<>(stockKeys(c));
+        List<PPData.Counter> out = new ArrayList<>();
+        for (PPData.Counter o : PPData.get(server).counters.values())
+            if (!"bank".equals(o.kind) && (o == c || stockKeys(o).stream().anyMatch(mine::contains))) out.add(o);
+        return out;
+    }
+
+    /** Drops holds that ran out, or whose goods staff took. Waits while a chest can't be read, so a restart loses nothing. */
+    private static void lookAtHolds(MinecraftServer server, PPData.Counter c) {
+        if (c.hold.isEmpty()) return;
+        for (String k : stockKeys(c)) if (handler(server, k) == null) return;
+        long now = System.currentTimeMillis(), longest = Config.STOCK_HOLD_MINUTES.get() * 60_000L;
+        for (String id : new ArrayList<>(c.hold.goods.keySet())) if (c.hold.look(id, count(stockOf(server, c), id), now, longest)) PPData.get(server).setDirty();
+    }
+
+    private static int count(IItemHandler h, String id) {
+        int n = 0;
+        if (h != null) for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (!st.isEmpty() && tradable(st) && PriceBook.id(st).equals(id)) n += st.getCount();
+        }
+        return n;
+    }
+
+    /** What players sold into a counter's Stock and can't be bought yet: item id and how many. */
+    public static Map<String, Integer> held(MinecraftServer server, PPData.Counter c) {
+        Map<String, Integer> out = new HashMap<>();
+        for (PPData.Counter o : sharing(server, c)) {
+            lookAtHolds(server, o);
+            for (String id : o.hold.goods.keySet()) out.merge(id, o.hold.held(id), Integer::sum);
+        }
+        return out;
+    }
+
     /** Keeps the warehouse and counter storage chunks loaded so stock can always be counted. */
     public static void forceLoad(MinecraftServer server, String key, boolean on) {
         ServerLevel l = level(server, key);
@@ -138,17 +185,17 @@ public final class Warehouse {
 
     // ---- Stock ----
 
-    /** Recounts every vault, intake and shelf. Called every few seconds and after each trade. */
+    /** Recounts every vault and every counter's Stock. Called every few seconds and after each trade. */
     public static void refresh(MinecraftServer server) {
         PPData d = PPData.get(server);
         Map<String, Long> s = new HashMap<>();
         Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
-        boolean anyVault = false;
+        Set<String> keys = new java.util.HashSet<>(d.vaults);
+        boolean anyStock = false;
         int used = 0, total = 0;
         for (String k : d.vaults) {
             IItemHandler h = handler(server, k);
             if (h == null || !seen.add(h)) continue;
-            anyVault = true;
             for (int i = 0; i < h.getSlots(); i++) {
                 total++;
                 ItemStack st = h.getStackInSlot(i);
@@ -158,9 +205,12 @@ public final class Warehouse {
             }
         }
         for (PPData.Counter c : d.counters.values()) {
-            for (String k : new String[]{c.intake, c.shelf}) {
+            boolean market = !"bank".equals(c.kind);
+            for (String k : stockKeys(c)) {
+                if (!keys.add(k)) continue;
                 IItemHandler h = handler(server, k);
                 if (h == null || !seen.add(h)) continue;
+                anyStock |= market;
                 for (int i = 0; i < h.getSlots(); i++) {
                     ItemStack st = h.getStackInSlot(i);
                     if (!st.isEmpty() && tradable(st)) s.merge(PriceBook.id(st), (long) st.getCount(), Long::sum);
@@ -168,7 +218,8 @@ public final class Warehouse {
             }
         }
         stock = s;
-        open = anyVault;
+        open = anyStock; // Storage is optional
+        for (PPData.Counter c : d.counters.values()) lookAtHolds(server, c);
         slotsUsed = used;
         slotsTotal = total;
         lastRefresh = server.getTickCount();
@@ -255,12 +306,32 @@ public final class Warehouse {
 
     /** Whether a counter of this kind deals in the item: market = raw goods, farm = food and crops. */
     public static boolean dealsIn(PPData.Counter c, String id) {
-        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id) && !farmGood(id); // food belongs to the farmer's market
+        return "farm".equals(c.kind) ? farmGood(id) : rawGood(id) && !farmGood(id); // food and wood belong to the farmer's market
     }
 
-    /** Only traded goods; and only plain, stackable, undamaged items that hold nothing else; never money itself. */
+    /**
+     * What lies in a counter's Stock though the other market trades it: item id and how many. It isn't sold there,
+     * and nothing moves it but staff. A chest that a counter of the other kind also uses holds both on purpose.
+     */
+    public static Map<String, Integer> misplaced(MinecraftServer server, PPData.Counter c) {
+        boolean farm = "farm".equals(c.kind);
+        Set<String> shared = new java.util.HashSet<>();
+        for (PPData.Counter o : PPData.get(server).counters.values()) if (!"bank".equals(o.kind) && "farm".equals(o.kind) != farm) shared.addAll(stockKeys(o));
+        Map<String, Integer> out = new LinkedHashMap<>();
+        for (String k : stockKeys(c)) {
+            IItemHandler h = shared.contains(k) ? null : handler(server, k);
+            if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty() && (farm ? MarketList.GOV : MarketList.FARM).equals(MarketList.market(PriceBook.id(st)))) out.merge(PriceBook.id(st), st.getCount(), Integer::sum);
+            }
+        }
+        return out;
+    }
+
+    /** Only traded goods; and only plain, undamaged items that hold nothing else; never money itself. */
     public static boolean tradable(ItemStack s) {
-        if (s.isEmpty() || s.getMaxStackSize() <= 1 || s.isDamaged()) return false;
+        if (s.isEmpty() || s.isDamaged() || s.getMaxStackSize() <= 1 && !farmGood(PriceBook.id(s))) return false; // things that don't stack trade only as food or drink
         if (!s.getComponentsPatch().isEmpty() && !plainData(s) && !Vintage.onlyAge(s)) return false; // a cheese's Vintage is fine too
         if (s.has(DataComponents.CONTAINER) || s.has(DataComponents.BUNDLE_CONTENTS)) return false;
         String id = PriceBook.id(s);
@@ -326,21 +397,6 @@ public final class Warehouse {
         return StockMath.charge(exact);
     }
 
-    /** How many of {@code item} the vaults could still take (counted up to {@code max}). */
-    public static int vaultRoom(MinecraftServer server, ItemStack item, int max) {
-        PPData d = PPData.get(server);
-        Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
-        int room = 0;
-        for (String k : d.vaults) {
-            IItemHandler h = handler(server, k);
-            if (h == null || !seen.add(h)) continue;
-            ItemStack rest = ItemHandlerHelper.insertItemStacked(h, item.copyWithCount(max - room), true);
-            room += (max - room) - rest.getCount();
-            if (room >= max) break;
-        }
-        return room;
-    }
-
     // ---- Selling to the government ----
 
     /** Sells up to the whole {@code stack} at a counter. The stack is shrunk by what was sold. */
@@ -351,36 +407,37 @@ public final class Warehouse {
         String name = stack.getHoverName().getString();
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
-        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys crops, food and drinks, so it doesn't buy " + name + "."
+        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys crops, wood, food and drinks, so it doesn't buy " + name + "."
                 : "The government market only trades raw materials, so it doesn't buy " + name + "." + (farmGood(id) ? " Try the farmer's market." : " Sell it to players."));
         if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
         if (farm && dish(id) && !BaseValues.derived(id)) return Component.literal("The farmer's market can't price " + name + " from a recipe, so it doesn't buy it.");
         if (!bought(id)) return Component.literal("The government isn't buying " + name + " right now.");
         refresh(server);
-        if (!open) return Component.literal("The market is closed: no warehouse vaults are registered or loaded.");
-        IItemHandler intake = handler(server, counter.intake);
-        if (intake == null) return Component.literal("This counter has no intake storage, so it can't buy.");
+        if (!open) return Component.literal("The market is closed: its Stock isn't set up or loaded.");
+        java.util.LinkedHashSet<String> order = new java.util.LinkedHashSet<>(split(counter.intake)); // in shops set up with both, sold goods still land in the old intake first
+        order.addAll(stockKeys(counter));
+        IItemHandler into = handler(server, String.join(";", order));
+        if (into == null) return Component.literal("This counter has no Stock chest, so it can't buy.");
 
-        int want = stack.getCount();
-        int room = vaultRoom(server, stack, want);
-        if (room <= 0) {
-            announceFull(server, id, name);
-            return Component.literal("The warehouse is full for " + name + ". Selling it is paused until there's room.");
-        }
-        ItemStack rest = ItemHandlerHelper.insertItemStacked(intake, stack.copyWithCount(Math.min(want, room)), true);
-        int k = Math.min(want, room) - rest.getCount();
-        if (k <= 0) return Component.literal("This counter's intake is full. Ask a government employee to empty it.");
+        int bundle = MarketList.bundle(id), want = stack.getCount() / bundle * bundle;
+        if (want == 0) return Component.literal(name + " sells " + bundle + " at a time.");
+        if (sellQuote(id, bundle) < 1) return Component.literal("The market has too much " + name + " to pay for more right now.");
+        ItemStack rest = ItemHandlerHelper.insertItemStacked(into, stack.copyWithCount(want), true);
+        int k = (want - rest.getCount()) / bundle * bundle;
+        if (k <= 0) return Component.literal("This counter's Stock is full for " + name + ". Ask a government employee to make room.");
         // The treasury can only pay what it has.
         long treasury = Treasury.balance(server);
         int vintage = farm ? Vintage.of(stack, player.level()) : 0;
         double bonus = Vintage.bonus(vintage);
-        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k--;
+        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k -= bundle;
         if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
 
         long full = sellQuote(id, k);
         ItemStack moved = stack.copyWithCount(k);
-        ItemStack left = ItemHandlerHelper.insertItemStacked(intake, moved, false);
+        ItemStack left = ItemHandlerHelper.insertItemStacked(into, moved, false);
         int stored = k - left.getCount();
+        for (PPData.Counter o : sharing(server, counter)) if (o != counter) o.hold.traded(id, stored);
+        counter.hold.sold(id, stored, count(into, id), System.currentTimeMillis() + Config.STOCK_HOLD_MINUTES.get() * 60_000L);
         if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
         long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it
@@ -393,13 +450,21 @@ public final class Warehouse {
         return Component.literal(msg);
     }
 
-    private static void announceFull(MinecraftServer server, String id, String name) {
-        long now = System.currentTimeMillis();
-        Long last = FULL_ANNOUNCED.get(id);
-        if (last != null && now - last < 3_600_000L) return;
-        FULL_ANNOUNCED.put(id, now);
-        server.getPlayerList().broadcastSystemMessage(Component.literal("[Market] The government warehouse is full for " + name
-                + ". Selling it is paused until there's more room.").withStyle(dev.neoplex.core.Theme.ACCENT), false);
+    /** Why a counter won't buy this stack, in a few words, or null if it does. Only for showing: sell() decides. */
+    public static String refuses(PPData.Counter counter, ItemStack stack) {
+        String id = PriceBook.id(stack);
+        boolean farm = "farm".equals(counter.kind);
+        if (farm && importGood(id)) return "Sold here, not bought";
+        if (!dealsIn(counter, id)) return farm ? "Not a crop, wood, food or drink" : farmGood(id) ? "Farmer's market only" : "Not a raw material";
+        if (!tradable(stack)) return "Plain, undamaged items only";
+        if (farm && dish(id) && !BaseValues.derived(id) || !bought(id)) return "Not bought right now";
+        return null;
+    }
+
+    /** What a counter would pay for the whole stack now, a vintage's bonus included. */
+    public static long offer(ServerPlayer player, PPData.Counter counter, ItemStack stack) {
+        long full = sellQuote(PriceBook.id(stack), stack.getCount());
+        return full + ("farm".equals(counter.kind) ? Vintage.bonusPay(full, Vintage.bonus(Vintage.of(stack, player.level()))) : 0);
     }
 
     // ---- Buying from the government ----
@@ -407,7 +472,7 @@ public final class Warehouse {
     /** What's on a counter's shelf: item id -> {count, a sample stack}. */
     public static Map<String, ItemStack> shelf(MinecraftServer server, PPData.Counter counter) {
         Map<String, ItemStack> out = new LinkedHashMap<>();
-        IItemHandler h = handler(server, counter.shelf);
+        IItemHandler h = stockOf(server, counter);
         if (h == null) return out;
         for (int i = 0; i < h.getSlots(); i++) {
             ItemStack st = h.getStackInSlot(i);
@@ -418,6 +483,11 @@ public final class Warehouse {
             if (acc == null) out.put(id, st.copy());
             else acc.grow(st.getCount());
         }
+        held(server, counter).forEach((id, n) -> { // sold to the market less than an hour ago
+            ItemStack all = out.get(id);
+            if (all == null) return;
+            if (all.getCount() <= n) out.remove(id); else all.shrink(n);
+        });
         return out;
     }
 
@@ -426,9 +496,11 @@ public final class Warehouse {
         MinecraftServer server = player.getServer();
         if (!"farm".equals(counter.kind) || !importGood(id)) return Component.literal("That isn't sold here.");
         net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        int bundle = MarketList.bundle(id);
+        n = n / bundle * bundle;
         long worth = dev.neoplex.core.economy.Purse.cash(player); // markets are paid in cash
         long cost = importPrice(id, n);
-        while (n > 0 && cost > worth) { n--; cost = importPrice(id, n); }
+        while (n > 0 && cost > worth) { n -= bundle; cost = importPrice(id, n); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS);
         ItemStack got = new ItemStack(item, n);
@@ -441,15 +513,17 @@ public final class Warehouse {
     public static Component buy(ServerPlayer player, PPData.Counter counter, String id, int n) {
         MinecraftServer server = player.getServer();
         refresh(server);
-        IItemHandler h = handler(server, counter.shelf);
-        if (h == null) return Component.literal("This counter has no shelf storage.");
+        IItemHandler h = stockOf(server, counter);
+        if (h == null) return Component.literal("This counter has no Stock chest.");
         ItemStack sample = shelf(server, counter).get(id);
-        if (sample == null) return Component.literal("That's sold out on this shelf.");
-        n = Math.min(n, sample.getCount());
+        if (sample == null) return Component.literal("That's sold out here.");
+        int bundle = MarketList.bundle(id);
+        n = Math.min(n, sample.getCount()) / bundle * bundle;
+        if (n <= 0) return Component.literal(sample.getHoverName().getString() + " sells " + bundle + " at a time, and only " + sample.getCount() + " are left.");
         boolean food = sample.has(DataComponents.FOOD);
         long cost = buyQuote(id, n, food);
         long worth = dev.neoplex.core.economy.Purse.cash(player); // markets are paid in cash
-        while (n > 0 && cost > worth) { n--; cost = buyQuote(id, n, food); }
+        while (n > 0 && cost > worth) { n -= bundle; cost = buyQuote(id, n, food); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
 
         int taken = 0;
@@ -461,23 +535,24 @@ public final class Warehouse {
             taken += ex.getCount();
             if (!ex.isEmpty()) got.add(ex);
         }
-        if (taken <= 0) return Component.literal("The shelf couldn't hand that over.");
+        if (taken <= 0) return Component.literal("The Stock chest couldn't hand that over.");
+        for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -taken);
         if (taken < n) cost = buyQuote(id, taken, food);
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE);
         for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
         afterTrade(server, id, -taken, cost);
+        PriceHistory.bought(server, id, taken);
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost));
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
                 + (Vintage.ages(id) ? " (includes the aged-goods surcharge; it comes out fresh)" : food ? " (includes the food surcharge)" : "") + ".");
     }
 
-    /** Takes up to n of an item out of the vaults, then intakes, then shelves. Returns what was taken (not merged). */
+    /** Takes up to n of an item out of the vaults, then the counters' Stock. Returns what was taken (not merged). */
     public static List<ItemStack> extract(MinecraftServer server, String id, long n) {
         PPData d = PPData.get(server);
         List<String> order = new ArrayList<>(d.vaults);
-        for (PPData.Counter c : d.counters.values()) if (!"bank".equals(c.kind) && c.intake != null) order.add(c.intake);
-        for (PPData.Counter c : d.counters.values()) if (!"bank".equals(c.kind) && c.shelf != null) order.add(c.shelf);
+        for (PPData.Counter c : d.counters.values()) if (!"bank".equals(c.kind)) for (String k : stockKeys(c)) if (!order.contains(k)) order.add(k);
         return extractFrom(server, order, id, n);
     }
 
@@ -539,7 +614,7 @@ public final class Warehouse {
 
     /**
      * Compares the stock the warehouse should hold (from its own sales and purchases) with what is really in the
-     * vaults, intakes and shelves. A gap bigger than the tolerance three checks in a row is flagged for the court.
+     * vaults and the counters' Stock. A gap bigger than the tolerance three checks in a row is flagged for the court.
      * Returns the gaps found now.
      */
     public static Map<String, Long> audit(MinecraftServer server, boolean report) {
@@ -598,7 +673,6 @@ public final class Warehouse {
     public static void resetForNewWorld() {
         lastRefresh = -1;
         open = false;
-        FULL_ANNOUNCED.clear();
         GOODS.clear();
         FARM.clear();
         IMPORTS.clear();

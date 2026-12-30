@@ -307,6 +307,17 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     await B.clickWindow(iron, 0, 1); // shift-click sells the stack
     m = await said(B, /Sold|full|closed|can't/);
     check('counter buys iron from the player at the stock price', m && /Sold 10 Iron Ingot for 79/.test(m), m);
+    cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
+    m = await said(B, /Sold|full|closed|doesn't/);
+    check("the government market sends wood to the farmer's market", m && /Try the farmer's market/.test(m), m);
+    cmd('give Bob minecraft:rabbit_hide 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rabbit_hide'), 0, 1);
+    m = await said(B, /Sold|full|closed|doesn't/);
+    check('the government market buys rabbit hide, a mob drop', m && /Sold 8 Rabbit Hide for \d+/.test(m), m);
+    cmd('item replace block 303 -61 301 container.20 with minecraft:oak_log 16'); await sleep(2500);
+    check("wood left on the government market's shelf isn't sold there", !cw.slots.some((it, i) => i < 54 && it && it.name === 'oak_log'), '');
+    cmd('item replace block 303 -61 301 container.20 with minecraft:air'); cmd('clear Bob minecraft:oak_log'); await sleep(500);
     B.closeWindow(cw); await sleep(500);
   }
   m = await run(B, '/pp', /Bank:/);
@@ -315,8 +326,21 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('give Bob minecraft:iron_ingot 1'); await sleep(500);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(B, '/price', /iron_ingot/);
-  check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
-  // Employees move stock from the intake to the shelf
+  check('/price shows the stock-based price', m && /iron_ingot: 7\.92 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
+  // What players sold waits an hour; what staff put in is for sale at once
+  cw = await openCounter(B);
+  if (cw) {
+    const listed = () => cw.slots.filter((it, i) => i < 54 && it && it.name === 'iron_ingot').map(it => it.count);
+    check('goods a player just sold are not for sale yet', listed().length === 0, listed().join());
+    B.closeWindow(cw); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 6'); await sleep(800);
+    cw = await openCounter(B) || cw;
+    check('goods staff put in are for sale at once, and only those', listed().join() === '6', listed().join());
+    B.closeWindow(cw);
+  }
+  cmd('ppadmin config set stockHoldMinutes 0'); cmd('item replace block 303 -61 301 container.0 with minecraft:air'); await sleep(5500);
+  cw = await openCounter(B);
+  if (cw) { check('when the hold is over, sold goods are for sale from the same chest', cw.slots[9] && cw.slots[9].name === 'iron_ingot' && cw.slots[9].count === 10, cw.slots[9] && cw.slots[9].count); B.closeWindow(cw); await sleep(300); }
+  cmd('ppadmin config set stockHoldMinutes 60');
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
   cmd('item replace block 303 -61 301 container.1 with minecraft:coal 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
   cw = await openCounter(B);
@@ -351,7 +375,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   }
   cmd('ppadmin market allow minecraft:iron_ingot');
   b0 = log.length; cmd('data get block 302 -60 300 Book'); await sleep(800);
-  check('the book updates itself with the shelf', log.slice(b0).some(l => /On the shelf/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
+  check('the book updates itself with the shelf', log.slice(b0).some(l => /In stock/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
   cmd('give Bob minecraft:writable_book 1'); await sleep(600);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
   cmd('execute as Bob run ppadmin counter book shop'); await sleep(800);
@@ -362,6 +386,35 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cw = await openCounter(B);
   check('the new book works', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
   if (cw) { B.closeWindow(cw); await sleep(300); }
+  // Taking the book off the lectern and putting it back
+  {
+    const books = b => b.inventory.items().filter(i => i.name === 'written_book').reduce((n, i) => n + i.count, 0);
+    const onLectern = async () => { const n = log.length; cmd('data get block 302 -60 300 Book.id'); await sleep(700); return log.slice(n).some(l => /written_book/.test(l)); };
+    const C = await mkBot('Cara'); // Alice is offline here
+    cmd('clear Bob'); cmd('tp Cara 301 -60 302'); await sleep(2500);
+    cw = await openCounter(B);
+    check('customers see no Take the book button', cw && !cw.slots[2], cw && cw.slots[2] && cw.slots[2].name);
+    if (cw) { await B.clickWindow(2, 0, 0).catch(() => {}); await sleep(600); }
+    check('a customer pressing that spot anyway takes nothing', books(B) === 0 && await onLectern());
+    if (cw) { B.closeWindow(cw); await sleep(300); }
+    cmd('ppadmin role set president Bob'); await sleep(800);
+    const aw = await openCounter(C);
+    let closed = false; C.once('windowClose', () => { closed = true; });
+    cw = await openCounter(B);
+    check('whoever runs the market sees Take the book', cw && cw.slots[2] && cw.slots[2].name === 'written_book', cw && cw.slots[2] && cw.slots[2].name);
+    if (cw) { await B.clickWindow(2, 0, 0).catch(() => {}); await sleep(1200); }
+    check('taking the book gives exactly one and empties the lectern', books(B) === 1 && !(await onLectern()), `${books(B)} in inventory`);
+    check('a customer with the market open is sent out when the book goes', !!aw && closed);
+    if (aw && !closed) C.closeWindow(aw);
+    const empty = await openCounter(B); // an empty lectern opens nothing (this right-click also puts the held book back)
+    const bk = B.inventory.items().find(i => i.name === 'written_book');
+    if (bk) { B.setQuickBarSlot(bk.slot - 36); await sleep(300); await B.activateBlock(B.blockAt(new V(302, -60, 300))).catch(() => {}); await sleep(1000); }
+    check('the book goes back on the lectern', !empty && books(B) === 0 && await onLectern(), `${books(B)} in inventory`);
+    cw = await openCounter(C);
+    check('and the market opens again for everyone', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
+    if (cw) { C.closeWindow(cw); await sleep(300); }
+    C.quit(); cmd('ppadmin role clear Bob'); await sleep(1000);
+  }
   let n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
@@ -421,23 +474,43 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('execute as Bob run ppadmin counter farmbook farm'); await sleep(800);
   cmd('ppadmin counter intake farm 312 -61 301'); cmd('ppadmin counter shelf farm 313 -61 301'); await sleep(500);
   await B.lookAt(new V(312.5, -59.5, 300.5)); await B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); await sleep(1000);
-  cmd('give Bob minecraft:bread 4'); cmd('give Bob minecraft:rotten_flesh 2'); await sleep(800);
+  cmd('give Bob minecraft:bread 7'); cmd('give Bob minecraft:rotten_flesh 2'); await sleep(800);
   { const fw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
     check("the farmer's market book opens the farmer's market", !!fw && /Farmer's market/.test(JSON.stringify(fw.title)), fw && JSON.stringify(fw.title));
     if (fw) {
       B.chatLog.length = 0;
+      const loaves = () => fw.slots.reduce((n, it, i) => n + (i >= 54 && it && it.name === 'bread' ? it.count : 0), 0);
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1);
-      m = await said(B, /Sold|doesn't|can't|full/);
-      check("the farmer's market buys cooked food at its stock price", m && /Sold 4 Bread for \d+/.test(m), m);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/); await sleep(500);
+      check('less than one bundle is refused, and nothing is taken', m && /Bread sells 8 at a time/.test(m) && loaves() === 7, `${m} ${loaves()} left`);
+      cmd('give Bob minecraft:bread 4'); await sleep(800);
+      B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/); await sleep(500);
+      check("the farmer's market buys cooked food at its stock price", m && /Sold 8 Bread for \d+/.test(m), m);
+      check('what is left over after a bundle stays with the player', loaves() === 3, loaves());
+      const put = async (item, n) => { cmd(`give Bob minecraft:${item} ${n}`); await sleep(800); B.chatLog.length = 0;
+        await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === item), 0, 1); return said(B, /Sold|at a time|doesn't|can't|full|only buys/); };
+      m = await put('cake', 1); check("food that doesn't stack sells one at a time", m && /Sold 1 Cake for \d+/.test(m), m);
+      m = await put('pufferfish', 8); check('pufferfish trades', m && /Sold 8 Pufferfish for \d+/.test(m), m);
+      m = await put('poisonous_potato', 8); check("poisonous potatoes don't", m && /only buys/.test(m), m);
+      m = await put('golden_apple', 1); check('a golden apple sells for what goes into it', m && /Sold 1 Golden Apple for (9\d|1[0-3]\d)/.test(m), m);
+      m = await put('enchanted_golden_apple', 1); check("an enchanted one has no recipe, so it isn't bought", m && /can't price/.test(m), m);
+      m = await put('iron_sword', 1); check("gear isn't bought", m && /only buys/.test(m), m);
+      cmd('clear Bob minecraft:poisonous_potato'); cmd('clear Bob minecraft:enchanted_golden_apple'); cmd('clear Bob minecraft:iron_sword'); await sleep(300);
+      cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/);
+      check("the farmer's market buys wood", m && /Sold 8 Oak Log for \d+/.test(m), m);
       B.chatLog.length = 0;
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rotten_flesh'), 0, 1);
       m = await said(B, /Sold|doesn't|can't/);
-      check("it doesn't buy rotten flesh", m && /only buys crops, food and drinks/.test(m), m);
+      check("it doesn't buy rotten flesh", m && /only buys crops, wood, food and drinks/.test(m), m);
       const seeds = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'wheat_seeds');
       B.chatLog.length = 0;
       if (seeds >= 0) await B.clickWindow(seeds, 1, 0);
       m = await said(B, /Bought|afford/);
-      check('seeds are imported from the Mainland and never run out', seeds >= 0 && m && /Bought 8 Wheat Seeds from the Mainland for \d+/.test(m), m + ' slot ' + seeds);
+      check('seeds are imported from the Mainland and never run out', seeds >= 0 && m && /Bought 64 Wheat Seeds from the Mainland for \d+/.test(m), m + ' slot ' + seeds);
       B.closeWindow(fw); await sleep(500);
     }
   }
@@ -551,7 +624,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('clear Alice'); cmd('give Alice minecraft:diamond_block 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'diamond_block').slot - 36);
   m = await run(A, '/price', /diamond_block/);
-  check('crafted items show a base value but no government price', m && /Base value 605/.test(m) && /players set this price/.test(m), m);
+  check('crafted items show a base value but no government price', m && /Base value 604\.8/.test(m) && /players set this price/.test(m), m);
   cmd('clear Alice'); cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(A, '/chart 7d', /Chart:/);
@@ -634,7 +707,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('clear Alice'); cmd('give Alice minecraft:gunpowder 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'gunpowder').slot - 36);
   m = await run(A, '/price', /gunpowder:/);
-  check('the new target price applies and the target supply is kept', m && /gunpowder: 6\.0 each/.test(m) && /of a normal 20000\. Target price 3\.0/.test(m), m);
+  check('the new target price applies and the target supply is kept', m && /gunpowder: 6 each/.test(m) && /of a normal 20000\. Target price 3\./.test(m), m);
   cmd('clear Alice');
 
   g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
@@ -893,7 +966,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   // Vintage: aged goods sell for more, the market sells them fresh, and aging bought goods never pays
   { cmd('ppadmin config set vintageCheese minecraft:pumpkin_pie'); cmd('ppadmin config set vintageDays 1');
     cmd('ppadmin config set vintageCheeseEffects minecraft:pumpkin_pie=minecraft:speed'); await sleep(2500);
-    cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:pumpkin_pie 2'); await sleep(6500);
+    cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:pumpkin_pie 8'); await sleep(6500);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
     cmd('execute as Bob run ppadmin vintage age 3'); await sleep(6500);
     const openFarm = () => new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
@@ -904,8 +977,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       sold = await said(B, /Sold|doesn't|can't|full/);
       B.closeWindow(fw); await sleep(500);
     }
-    check('aged goods sell for more, and the sale shows the Vintage', sold && /Sold 2 Pumpkin Pie \(Vintage 3, \+30%\) for \d+/.test(sold), sold);
-    cmd('item replace block 313 -61 301 container.0 with minecraft:pumpkin_pie 4'); await sleep(1500);
+    check('aged goods sell for more, and the sale shows the Vintage', sold && /Sold 8 Pumpkin Pie \(Vintage 3, \+30%\) for \d+/.test(sold), sold);
+    cmd('item replace block 313 -61 301 container.0 with minecraft:pumpkin_pie 16'); await sleep(1500);
     fw = await openFarm();
     if (fw) {
       B.chatLog.length = 0;
@@ -914,7 +987,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       bought = await said(B, /Bought|afford|sold out/);
       B.closeWindow(fw); await sleep(500);
     }
-    check('the market sells aged goods fresh, with the aged-goods surcharge', bought && /Bought 1 Pumpkin Pie for \d+.*aged-goods surcharge/.test(bought), bought);
+    check('the market sells aged goods fresh, with the aged-goods surcharge', bought && /Bought 8 Pumpkin Pie for \d+.*aged-goods surcharge/.test(bought), bought);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300); cmd('execute as Bob run ppadmin vintage age 10'); await sleep(6500);
     fw = await openFarm();
     if (fw) {
@@ -925,10 +998,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     }
     const cost = +(((bought || '').match(/for ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '')), pay = +(((resold || '').match(/for ([\d,]+)/) || [0, '1e9'])[1].replace(/,/g, ''));
     check('buying, fully aging and reselling never makes a profit', resold && /\(Vintage 10, \+50%\)/.test(resold) && pay <= cost, `bought for ${cost}, resold: ${resold}`);
-    cmd('clear Bob'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 2'); await sleep(800);
+    cmd('clear Bob'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 8'); await sleep(800);
     fw = await openFarm(); let q = null;
     if (fw) { B.chatLog.length = 0; await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1); q = await said(B, /Sold|doesn't|can't|only buys/); B.closeWindow(fw); await sleep(500); }
-    check("drinks stamped with a brewing quality still sell", q && /Sold 2 Bread for \d+/.test(q), q);
+    check("drinks stamped with a brewing quality still sell", q && /Sold 8 Bread for \d+/.test(q), q);
     cmd('clear Bob'); cmd('give Bob minecraft:pumpkin_pie[custom_data={neoplexVintage:-30L}] 1'); cmd('effect give Bob minecraft:hunger 4 255'); await sleep(4500);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
     await B.consume().catch(() => {}); await sleep(1000);

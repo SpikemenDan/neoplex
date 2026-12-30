@@ -105,16 +105,18 @@ public final class MarketCommands {
                             String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name"), "market");
                             if (err != null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg(err)); return 0; }
                             c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Certified market book for counter " + StringArgumentType.getString(c, "name")
-                                    + ". Put it on a lectern, then set the intake and shelf chests. Any older book for this counter no longer works."), true);
+                                    + ". Put it on a lectern, then set its Stock chest with counter stock. Any older book for this counter no longer works."), true);
                             return 1;
                         })))
                         .then(literal("farmbook").then(argument("name", StringArgumentType.word()).executes(c -> {
                             String err = dev.neoplex.core.market.CounterBook.certify(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "name"), "farm");
                             if (err != null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg(err)); return 0; }
                             c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Certified farmer's market book for counter " + StringArgumentType.getString(c, "name")
-                                    + ". Put it on a lectern, then set the intake and shelf chests. Any older book for this counter no longer works."), true);
+                                    + ". Put it on a lectern, then set its Stock chest with counter stock. Any older book for this counter no longer works."), true);
                             return 1;
                         })))
+                        .then(literal("stock").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> counterSet(c, "stock")))))
                         .then(literal("intake").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
                                 .executes(c -> counterSet(c, "intake")))))
                         .then(literal("shelf").then(argument("name", StringArgumentType.word()).then(argument("pos", BlockPosArgument.blockPos())
@@ -129,10 +131,11 @@ public final class MarketCommands {
         if (held.isEmpty()) { c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Hold an item to see its price.")); return 0; }
         String id = PriceBook.id(held);
         Warehouse.refresh(c.getSource().getServer());
+        int n = dev.neoplex.core.market.MarketList.bundle(id); // how many trade at once
         boolean food = held.has(DataComponents.FOOD);
         if (Warehouse.importGood(id)) {
             c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the farmer's market imports this from " + dev.neoplex.core.Config.MAINLAND_NAME.get()
-                    + " for " + Economies.fmt(Warehouse.importPrice(id, 1)) + " each. It doesn't buy it back."));
+                    + " for " + Economies.fmt(Warehouse.importPrice(id, n)) + (n == 1 ? " each" : " per " + n) + ". It doesn't buy it back."));
             return 1;
         }
         if (!Warehouse.traded(id)) {
@@ -140,8 +143,8 @@ public final class MarketCommands {
                     + PriceBook.fmtUnit(BaseValues.of(id)) + "."));
             return 1;
         }
-        String msg = id + ": " + PriceBook.fmtUnit(Warehouse.price(id)) + " each. Sell 1: " + Economies.fmt(Warehouse.sellQuote(id, 1))
-                + ", buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + (food ? " (with the food surcharge)" : "")
+        String msg = id + ": " + PriceBook.fmtUnit(Warehouse.price(id)) + " each. Sell " + n + ": " + Economies.fmt(Warehouse.sellQuote(id, n))
+                + ", buy " + n + ": " + Economies.fmt(Warehouse.buyQuote(id, n, food)) + (food ? " (with the food surcharge)" : "")
                 + ". Warehouse stock " + Warehouse.stock(id) + " of a normal " + Math.round(Warehouse.target(id))
                 + ". Target price " + PriceBook.fmtUnit(Warehouse.targetPrice(id)) + "."
                 + (Warehouse.tradable(held) ? "" : " The government doesn't trade this item.")
@@ -212,12 +215,13 @@ public final class MarketCommands {
                 c.getSource().sendFailure(dev.neoplex.core.Theme.msg("That block has no item storage (use a chest, barrel or vault)."));
                 return 0;
             }
-            if (what.equals("intake")) counter.intake = key; else counter.shelf = key;
+            if (what.equals("stock")) counter.intake = Warehouse.with(counter.intake, key); // one more chest to sell into and buy from
+            else if (what.equals("intake")) counter.intake = key; else counter.shelf = key;
             Warehouse.forceLoad(server, key, true);
         }
         d.setDirty();
         Warehouse.refresh(server);
-        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Counter " + name + ": " + what + " set to " + pos.toShortString() + "."), true);
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("Counter " + name + (what.equals("stock") ? ": Stock chest added at " : ": " + what + " set to ") + pos.toShortString() + "."), true);
         return 1;
     }
 
@@ -234,7 +238,7 @@ public final class MarketCommands {
         PPData d = PPData.get(c.getSource().getServer());
         StringBuilder sb = new StringBuilder("Market counters: " + d.counters.size());
         d.counters.forEach((n, k) -> sb.append("\n  ").append(n).append(k.pos == null || k.pos.isEmpty() ? " (book not on a lectern yet)" : " on the lectern at " + k.pos)
-                .append(", intake ").append(k.intake == null ? "none" : k.intake).append(", shelf ").append(k.shelf == null ? "none" : k.shelf));
+                .append(k.kind.equals("bank") ? ", vault " + (k.intake == null ? "none" : k.intake) : ", Stock " + (Warehouse.stockKeys(k).isEmpty() ? "none" : String.join(", ", Warehouse.stockKeys(k)))));
         c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(sb.toString()));
         return 1;
     }

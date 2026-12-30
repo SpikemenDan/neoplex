@@ -9,6 +9,11 @@ public final class ClientStatus {
     /** Whose Outskirts the player stands in, as shown under the minimap ("Alex's Outskirts"); empty for none. */
     public static volatile String outskirts = "";
     public static volatile int menuVersion;
+    /** What the open counter or bank shows, and a counter that goes up with each update (see LecternPayload). */
+    public static volatile LecternPayload lectern;
+    public static volatile int lecternVersion;
+    /** Answers for the All Items tab, picked up by the open screen. */
+    public static final java.util.Queue<net.minecraft.nbt.CompoundTag> marketInfo = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
     static void menu(MenuPayload m) {
         menu = m;

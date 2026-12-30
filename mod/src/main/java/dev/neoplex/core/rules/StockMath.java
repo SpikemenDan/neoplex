@@ -66,6 +66,17 @@ public final class StockMath {
         return mid > bundle && mid < most ? new int[] {bundle, mid, most} : most > bundle ? new int[] {bundle, most} : new int[] {bundle};
     }
 
+    /**
+     * The price of one item as every screen shows it: 2 decimals at most, "6.69", "0.1", "1,024". Money itself is whole;
+     * a sale's total is rounded by payout and charge.
+     */
+    public static String each(double price) {
+        double v = price > 0 ? Math.max(0.01, price) : 0;
+        java.text.DecimalFormat f = new java.text.DecimalFormat("#,##0.##", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT));
+        f.setRoundingMode(java.math.RoundingMode.HALF_UP);
+        return f.format(v);
+    }
+
     /** An age bonus on a sale, rounded down, so selling one at a time never earns more than selling a stack. */
     public static long agedBonus(long payout, double bonus) { return (long) Math.floor(payout * bonus + 1e-9); }
 

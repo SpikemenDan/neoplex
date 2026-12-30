@@ -26,6 +26,7 @@ import java.util.Map;
 public final class BaseValues {
     private static volatile Map<String, Double> values = Map.of();
     private static volatile Map<String, String> sources = Map.of();
+    private static final net.minecraft.tags.TagKey<Item> GOLDEN = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("c:foods/golden"));
 
     public static void compute(MinecraftServer server) {
         long t0 = System.currentTimeMillis();
@@ -100,6 +101,7 @@ public final class BaseValues {
             if (set.isEmpty()) continue;
             for (var holder : set.get()) {
                 String id = BuiltInRegistries.ITEM.getKey(holder.value()).toString();
+                if (holder.is(GOLDEN)) continue; // worth what goes into them, not what a plain fruit or vegetable is
                 if (!seeds.containsKey(id) && starting.putIfAbsent(id, v) == null) n++;
             }
         }
