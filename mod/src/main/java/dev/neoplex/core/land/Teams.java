@@ -9,6 +9,7 @@ import dev.neoplex.core.Notify;
 import dev.neoplex.core.Theme;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.opac.Opac;
+import dev.neoplex.core.rules.TeamRank;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.server.MinecraftServer;
@@ -42,22 +43,16 @@ public final class Teams {
         return parties(server).getAllStream().filter(t -> t.isInvited(player)).toList();
     }
 
-    /** 3 for the leader, 2 for a party admin, 1 for a moderator, 0 for everyone else. */
-    static int level(boolean leader, String rank) {
-        return leader ? 3 : "ADMIN".equals(rank) ? 2 : "MODERATOR".equals(rank) ? 1 : 0;
-    }
-
-    static int level(IServerPartyAPI t, UUID player) {
+    private static int level(IServerPartyAPI t, UUID player) {
         var m = t.getMemberInfo(player);
-        return m == null ? 0 : level(m.isOwner(), m.getRank().name());
+        return m == null ? 0 : TeamRank.level(m.isOwner(), m.getRank().name());
     }
 
     /** May this player invite people? The leader, and anyone made an admin or moderator in the parties menu. */
-    public static boolean mayInvite(IServerPartyAPI t, UUID player) { return level(t, player) > 0; }
+    public static boolean mayInvite(IServerPartyAPI t, UUID player) { return TeamRank.mayInvite(level(t, player)); }
 
-    /** May this player remove that one? Only someone of a lower rank, so never the leader. */
     public static boolean mayRemove(IServerPartyAPI t, UUID player, UUID other) {
-        return !player.equals(other) && level(t, player) > level(t, other);
+        return TeamRank.mayRemove(level(t, player), level(t, other));
     }
 
     /** Does the owner's main land setting let this player use their land? */
@@ -121,7 +116,7 @@ public final class Teams {
     static String leave(ServerPlayer p) {
         IServerPartyAPI t = of(p.server, p.getUUID());
         if (t == null) return "You aren't on a team.";
-        if (level(t, p.getUUID()) == 3) return "You lead this team, so you can only disband it.";
+        if (level(t, p.getUUID()) == TeamRank.LEADER) return "You lead this team, so you can only disband it.";
         if (t.removeMember(p.getUUID()) == null) return "Couldn't leave. Try again in a moment.";
         t.getOnlineMemberStream().forEach(m -> Notify.bar(m, p.getGameProfile().getName() + " left your team"));
         return "You left " + t.getOwner().getUsername() + "'s team.";
@@ -140,7 +135,7 @@ public final class Teams {
 
     static String disband(ServerPlayer p) {
         IServerPartyAPI t = of(p.server, p.getUUID());
-        if (t == null || level(t, p.getUUID()) != 3) return "Only a team's leader can disband it.";
+        if (t == null || level(t, p.getUUID()) != TeamRank.LEADER) return "Only a team's leader can disband it.";
         List<UUID> others = t.getMemberInfoStream().map(m -> m.getUUID()).filter(u -> !u.equals(p.getUUID())).toList();
         parties(p.server).removeParty(t);
         for (UUID u : others) Notify.notice(p.server, u, p.getGameProfile().getName() + " disbanded your team.");

@@ -92,10 +92,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     check('inviting a name that never played is refused', !!m, m);
     m = await run(A, '/land team invite Bob', /Invited Bob/);
     check('the leader can invite', !!m, m);
-    check("an invite alone doesn't open the land", !(await digs(10)));
+    check("an invite alone doesn't open the land", !(await digs(9)));
     m = await run(B, '/land team join Alice', /joined Alice's team/);
     check('the invited player can join', !!m, m);
-    check("team members can dig on each other's land", await digs(10));
+    check("team members can dig on each other's land", await digs(12));
     m = await run(B, '/land team remove Alice', /can't remove/);
     check("members can't remove the leader", !!m, m);
     m = await run(A, '/land team remove Bob', /Removed Bob/);

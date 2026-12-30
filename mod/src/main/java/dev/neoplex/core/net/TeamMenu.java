@@ -32,7 +32,6 @@ final class TeamMenu {
         var team = Teams.of(server, me);
         if (team == null) {
             rows.add(Row.note("People on a team can use each other's land. Quests and money stay your own."));
-            rows.add(Row.button("Make a Team", "land team create"));
             var invites = Teams.invites(server, me);
             if (!invites.isEmpty()) rows.add(Row.section("Invites"));
             for (var t : invites) {
@@ -41,6 +40,8 @@ final class TeamMenu {
                 rows.add(Row.button("Join " + leader, Row.confirm("Join " + leader + "'s Team?", "Everyone on it will be able to use your land, and you theirs. You can leave at any time.", "Join", "land team join " + leader)));
                 rows.add(Row.button("Decline " + leader, "land team decline " + leader));
             }
+            if (!invites.isEmpty()) rows.add(Row.section("Or Start Your Own"));
+            rows.add(Row.button("Make a Team", "land team create")); // after the invites, so the first button is the one they came for
             return rows;
         }
 
