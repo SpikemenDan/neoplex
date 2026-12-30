@@ -206,27 +206,26 @@ final class PricesMenu {
         }
         boolean food = s.has(DataComponents.FOOD);
         long stock = Warehouse.stock(id), normal = Math.max(1, Math.round(Warehouse.target(id)));
+        out.add(Row.chart(week(PPData.get(server).hourly.get(id), one(id)), bundle)); // first, so it shows without scrolling
         long pays = Warehouse.bought(id) ? Warehouse.sellQuote(id, bundle) : 0;
         out.add(Row.row(COIN, "The Market Pays", pays > 0 ? bundled(bundle, pays) : "Not Buying Right Now", pays > 0 ? GREEN : GREY));
         out.add(Row.row(COIN, "The Market Sells", stock >= bundle ? bundled(bundle, Warehouse.buyQuote(id, bundle, food)) : "None in Stock", stock >= bundle ? WHITE : GREY));
         out.add(Row.row("minecraft:chest", "In Stock", stock + " of a Normal " + normal, WHITE));
         out.add(Row.bar(stock, normal));
-        Series h = PPData.get(server).hourly.get(id);
-        out.add(Row.section("Last 7 Days"));
-        if (h == null || h.size() < 2) out.add(Row.note("Not enough trading yet to draw a chart."));
-        else {
-            StringBuilder b = new StringBuilder();
-            long now = PriceHistory.hourNow();
-            for (long hr = now - PriceHistory.HOURS_KEPT + 1; hr <= now; hr += 2) { // every second hour: 84 points
-                double v = h.at(hr);
-                if (b.length() > 0) b.append(',');
-                b.append(v > 0 ? String.format(Locale.ROOT, "%.2f", v) : "");
-            }
-            out.add(Row.chart(b.toString()));
-            double ch = PriceHistory.change24h(server, id);
-            if (!Double.isNaN(ch)) out.add(Row.note(String.format(Locale.ROOT, "%s%.0f%% in the last 24 hours.", ch >= 0 ? "+" : "", ch)));
-        }
+        double ch = PriceHistory.change24h(server, id);
+        if (!Double.isNaN(ch)) out.add(Row.row("minecraft:clock", "Last 24 Hours", String.format(Locale.ROOT, "%s%.0f%%", ch >= 0 ? "+" : "", ch), WHITE));
         return out;
+    }
+
+    /** The price every second hour of the last 7 days (84 points), empty before the first one known; today's alone when none is. */
+    private static String week(Series h, double now) {
+        StringBuilder b = new StringBuilder();
+        long to = PriceHistory.hourNow();
+        for (long hr = to - PriceHistory.HOURS_KEPT + 2; hr <= to; hr += 2) {
+            double v = hr == to ? now : h == null || h.size() == 0 || hr < h.bucket(0) ? 0 : h.at(hr);
+            b.append(v > 0 ? String.format(Locale.ROOT, "%.3f", v) : "").append(hr < to - 1 ? "," : "");
+        }
+        return b.toString();
     }
 
     private PricesMenu() {}

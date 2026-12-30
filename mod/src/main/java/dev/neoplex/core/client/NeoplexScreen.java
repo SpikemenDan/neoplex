@@ -658,34 +658,47 @@ public final class NeoplexScreen extends Screen {
         smallText(g, "Normal", bx + bw / 2 - 12, by + 12, DIM);
     }
 
-    /** The last week, a thin coral line over pencil grid lines. */
+    /** The last week's price, drawn like the market's own graph: a coral line, shaded underneath, and the price at any point on hover. */
     private void chart(GuiGraphics g, MenuPayload.Row r, int left, int w, int y) {
         String[] f = r.value().split(",", -1);
+        int times = Math.max(1, r.color()); // how many trade at once: the graph is the price of that many
         double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;
         double[] v = new double[f.length];
         for (int k = 0; k < f.length; k++) {
-            try { v[k] = f[k].isEmpty() ? Double.NaN : Double.parseDouble(f[k]); } catch (NumberFormatException e) { v[k] = Double.NaN; }
+            try { v[k] = f[k].isEmpty() ? Double.NaN : Double.parseDouble(f[k]) * times; } catch (NumberFormatException e) { v[k] = Double.NaN; }
             if (!Double.isNaN(v[k])) { lo = Math.min(lo, v[k]); hi = Math.max(hi, v[k]); }
         }
-        y += 4;
-        int ch = 64, cx0 = left + 28, cw = w - 28;
-        for (int k = 0; k <= 2; k++) g.fill(cx0, y + k * ch / 2, cx0 + cw, y + k * ch / 2 + 1, LINE);
+        y += 3;
+        int ch = 64, x0 = left + 28, cw = w - 28;
+        g.fill(x0, y, x0 + cw, y + ch, 0xFFF3EADB);
+        g.fill(x0, y + ch, x0 + cw, y + ch + 1, TAN);
         if (lo <= hi) {
-            if (hi - lo < 1e-6) { hi += 0.5; lo = Math.max(0, lo - 0.5); }
-            smallText(g, unit(hi), left, y - 2, DIM);
-            smallText(g, unit(lo), left, y + ch - 6, DIM);
-            int lx0 = -1, ly0 = -1;
+            if (hi - lo < hi * 0.05 + 1e-4) { lo -= hi * 0.05 + 0.01; hi += hi * 0.05 + 0.01; } // hardly moved: a level line in the middle
+            smallText(g, unit(hi), left, y, DIM);
+            smallText(g, unit(Math.max(0, lo)), left, y + ch - 6, DIM);
+            int lx = -1, ly = -1;
             for (int k = 0; k < v.length; k++) {
-                if (Double.isNaN(v[k])) { lx0 = -1; continue; }
-                int x = cx0 + (v.length == 1 ? 0 : k * (cw - 1) / (v.length - 1));
-                int yy = y + ch - 1 - (int) Math.round((v[k] - lo) / (hi - lo) * (ch - 2));
-                if (lx0 >= 0) line(g, lx0, ly0, x, yy, CORAL);
-                lx0 = x; ly0 = yy;
+                if (Double.isNaN(v[k])) { lx = -1; continue; }
+                int x = x0 + (v.length == 1 ? 0 : k * (cw - 1) / (v.length - 1)), yy = y + ch - 5 - (int) Math.round((v[k] - lo) / (hi - lo) * (ch - 8));
+                if (lx >= 0) {
+                    for (int c = lx; c < x; c++) g.fill(c, ly + (yy - ly) * (c - lx) / Math.max(1, x - lx) + 2, c + 1, y + ch, CORAL & 0xFFFFFF | 0x30000000);
+                    line(g, lx, ly, x, yy, CORAL);
+                }
+                else for (int c = x0; c < x; c += 6) g.fill(c, yy, Math.min(x, c + 3), yy + 1, DIM); // before anyone traded it
+                lx = x; ly = yy;
             }
-            if (lx0 >= 0) rounded(g, lx0 - 2, ly0 - 2, 4, 4, CORAL_DEEP);
+            if (lx >= 0) rounded(g, lx - 2, ly - 1, 4, 4, CORAL_DEEP);
+            if (view.over(x0, y, cw, ch) && v.length > 1) {
+                int k = Math.max(0, Math.min(v.length - 1, Math.round((view.mx - x0) * (v.length - 1) / (float) (cw - 1))));
+                if (!Double.isNaN(v[k])) {
+                    g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
+                    int hours = (v.length - 1 - k) * 168 / v.length;
+                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k]) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                }
+            }
         }
-        smallText(g, "7 Days Ago", cx0, y + ch + 4, DIM);
-        smallText(g, "Now", cx0 + cw - Math.round(font.width("Now") * 0.75f), y + ch + 4, DIM);
+        smallText(g, "7 Days Ago", x0, y + ch + 4, DIM);
+        smallText(g, "Now", x0 + cw - Math.round(font.width("Now") * 0.75f), y + ch + 4, DIM);
     }
 
     /** Placed bounties, by name or by price; the rest of the page stays where it is. */
