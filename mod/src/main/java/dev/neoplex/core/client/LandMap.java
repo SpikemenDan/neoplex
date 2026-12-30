@@ -70,8 +70,16 @@ final class LandMap {
         lastValue = value;
         String[] lines = value.split("\n");
         LANDS.clear();
+        outskirts = "";
+        OUTSKIRTS.clear();
         for (int i = 1; i < lines.length; i++) {
             String[] f = lines[i].split("\t", -1);
+            if (f.length == 3 && f[0].equals("~outskirts")) {
+                outskirts = f[1];
+                char ch = 0x100;
+                for (String o : f[2].split("\u001F", -1)) OUTSKIRTS.put(ch++, o);
+                continue;
+            }
             if (f.length < 6 || f[0].isEmpty()) continue;
             int rgb, n;
             try { rgb = Integer.parseInt(f[2], 16); n = Integer.parseInt(f[5]); } catch (NumberFormatException e) { continue; }
@@ -92,6 +100,19 @@ final class LandMap {
         int x = cx - ox, z = cz - oz;
         if (z < 0 || z >= gh || x < 0 || x >= gw || x >= rows[z].length()) return '?';
         return rows[z].charAt(x);
+    }
+
+    /** The Outskirts over unclaimed land: a character per chunk ('.' for none), and each one's "name|what it means". */
+    private static String outskirts = "";
+    private static final java.util.Map<Character, String> OUTSKIRTS = new java.util.HashMap<>();
+    static final int OUTSKIRTS_TINT = 0xFFE27A;
+
+    /** Whose Outskirts an unclaimed chunk is, or 0. */
+    private static char outskirtsAt(int cx, int cz) {
+        int x = cx - ox, z = cz - oz, i = z * gw + x;
+        if (x < 0 || z < 0 || x >= gw || z >= gh || i >= outskirts.length()) return 0;
+        char c = outskirts.charAt(i);
+        return c == '.' ? 0 : c;
     }
 
     /** What kind of land a chunk is: m yours, g government, o someone else's, r unclaimed, ? not sent. */
@@ -148,11 +169,17 @@ final class LandMap {
         boolean overMap = mx >= vx && mx < vx + vw && my >= Math.max(vy, areaTop) && my < Math.min(vy + vh, areaBottom) && !(pressed && dragged);
         char hc = overMap ? raw((int) Math.floor(viewX + (mx - cxs) / cell), (int) Math.floor(viewZ + (my - cys) / cell)) : '?';
         hoverLand = LANDS.containsKey(hc) ? hc : 0;
+        char hoverOutskirts = overMap && hc == 'r' ? outskirtsAt((int) Math.floor(viewX + (mx - cxs) / cell), (int) Math.floor(viewZ + (my - cys) / cell)) : 0;
         int x0 = (int) Math.floor(viewX - vw / 2.0 / cell) - 1, x1 = (int) Math.ceil(viewX + vw / 2.0 / cell) + 1;
         int z0 = (int) Math.floor(viewZ - vh / 2.0 / cell) - 1, z1 = (int) Math.ceil(viewZ + vh / 2.0 / cell) + 1;
         for (int cz = z0; cz <= z1; cz++)
             for (int cx = x0; cx <= x1; cx++) {
                 char c = raw(cx, cz);
+                char out = c == 'r' ? outskirtsAt(cx, cz) : 0;
+                if (out != 0) { // a light tint and no line; the ones under the mouse stand out a little
+                    g.fill((int) Math.round(cxs + (cx - viewX) * cell), (int) Math.round(cys + (cz - viewZ) * cell),
+                            (int) Math.round(cxs + (cx + 1 - viewX) * cell), (int) Math.round(cys + (cz + 1 - viewZ) * cell), (out == hoverOutskirts ? 0x70000000 : 0x38000000) | OUTSKIRTS_TINT);
+                }
                 if (c == '?' || c == 'r') continue;
                 int sx = (int) Math.round(cxs + (cx - viewX) * cell), sy = (int) Math.round(cys + (cz - viewZ) * cell);
                 int ex = (int) Math.round(cxs + (cx + 1 - viewX) * cell), ey = (int) Math.round(cys + (cz + 1 - viewZ) * cell);
@@ -216,6 +243,9 @@ final class LandMap {
             if (l != null) { // whose land this is, by the mouse, instead of a long list
                 NeoplexScreen.tip = List.of(l.name(), l.owner().equals("You") ? "Yours" : l.owner(), l.chunks() + (l.chunks() == 1 ? " Chunk" : " Chunks"));
                 NeoplexScreen.tipColor = 0xFF000000 | l.rgb();
+            } else if (hoverOutskirts != 0 && OUTSKIRTS.containsKey(hoverOutskirts)) {
+                NeoplexScreen.tip = List.of(OUTSKIRTS.get(hoverOutskirts).split("\\|", 2));
+                NeoplexScreen.tipColor = 0xFF000000 | OUTSKIRTS_TINT;
             } else {
                 int[] b = brushAt(mx, my);
                 String at = (code(b[0], b[1]) == 'r' ? "Rogue Lands · " : "") + "Chunk " + b[0] + ", " + b[1];

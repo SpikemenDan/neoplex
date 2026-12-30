@@ -33,7 +33,8 @@
   "client": [
     "RecruitsNobleScreenMixin",
     "XaeroClaimLineMixin",
-    "XaeroInfoLineMixin"
+    "XaeroInfoLineMixin",
+    "XaeroOutskirtsLineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

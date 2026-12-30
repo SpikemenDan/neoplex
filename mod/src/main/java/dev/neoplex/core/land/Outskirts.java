@@ -65,18 +65,50 @@ public final class Outskirts {
         if (mgr.get(dim, cx, cz) != null) return Set.of();
         Set<UUID> out = new LinkedHashSet<>();
         PPData d = PPData.get(level.getServer());
-        int settler = dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get(), gov = dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get();
-        int reach = Math.min(MAX_REACH, Math.max(settler, gov));
-        for (int dx = -reach; dx <= reach; dx++)
-            for (int dz = -reach; dz <= reach; dz++) {
+        for (int dx = -MAX_REACH; dx <= MAX_REACH; dx++)
+            for (int dz = -MAX_REACH; dz <= MAX_REACH; dz++) {
                 var claim = mgr.get(dim, cx + dx, cz + dz);
-                if (claim == null) continue;
-                UUID o = claim.getPlayerId();
-                int dist = Math.max(Math.abs(dx), Math.abs(dz));
-                if (GOVERNMENT.equals(o)) { if (dist <= gov) out.add(o); }
-                else if (dist <= settler && d.players.containsKey(o) && d.player(o).status == Status.PROTECTED) out.add(o);
+                if (claim != null && Math.max(Math.abs(dx), Math.abs(dz)) <= reach(d, claim.getPlayerId())) out.add(claim.getPlayerId());
             }
         return out.isEmpty() ? Set.of() : Set.copyOf(out);
+    }
+
+    /** How many chunks the Outskirts go around this owner's land: none around a Drifter's. */
+    private static int reach(PPData d, UUID owner) {
+        if (GOVERNMENT.equals(owner)) return Math.min(MAX_REACH, dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get());
+        boolean settler = d.players.containsKey(owner) && d.player(owner).status == Status.PROTECTED;
+        return settler ? Math.min(MAX_REACH, dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get()) : 0;
+    }
+
+    /** Whose Outskirts each chunk of a square is, for the land map: size by size chunks from (ox, oz), by [z][x], null for none. */
+    public static Set<UUID>[][] around(ServerLevel level, int ox, int oz, int size) {
+        @SuppressWarnings("unchecked") Set<UUID>[][] out = new Set[size][size];
+        if (!Gate.on) return out;
+        var mgr = Opac.api(level.getServer()).getServerClaimsManager();
+        var dim = level.dimension().location();
+        PPData d = PPData.get(level.getServer());
+        for (int z = -MAX_REACH; z < size + MAX_REACH; z++)
+            for (int x = -MAX_REACH; x < size + MAX_REACH; x++) {
+                var claim = mgr.get(dim, ox + x, oz + z);
+                if (claim == null) continue;
+                UUID o = claim.getPlayerId();
+                int r = reach(d, o);
+                for (int nz = Math.max(0, z - r); nz <= Math.min(size - 1, z + r); nz++)
+                    for (int nx = Math.max(0, x - r); nx <= Math.min(size - 1, x + r); nx++) {
+                        if (r == 0) continue;
+                        if (out[nz][nx] == null) out[nz][nx] = new java.util.TreeSet<>();
+                        out[nz][nx].add(o);
+                    }
+            }
+        return out;
+    }
+
+    /** "Alex's Outskirts", "Government Outskirts", or both where they overlap; empty for no owners. */
+    public static String title(MinecraftServer server, Set<UUID> os) {
+        List<String> players = new ArrayList<>();
+        for (UUID o : os) if (!GOVERNMENT.equals(o)) players.add(LandNames.ownerName(server, o));
+        players.sort(String.CASE_INSENSITIVE_ORDER);
+        return dev.neoplex.core.rules.OutskirtsWords.title(players, os.contains(GOVERNMENT));
     }
 
     /** Claims changed or someone switched status: look again. */
@@ -108,10 +140,16 @@ public final class Outskirts {
 
     /** Why this player can't buy this chunk, or null. Everyone whose Outskirts it is has to agree. */
     public static String mayBuy(ServerPlayer p, ServerLevel level, int cx, int cz) {
-        MinecraftServer server = p.getServer();
-        Set<UUID> ask = Consent.missing(owners(level, cx, cz), o -> mayBuyFor(p, o) || allowed(server, o, p.getUUID()));
-        return ask.isEmpty() ? null : "That's in the Outskirts of " + names(server, ask) + ". Ask them to let you buy there.";
+        Set<UUID> ask = toAsk(p, owners(level, cx, cz));
+        return ask.isEmpty() ? null : "That's in the Outskirts of " + names(p.getServer(), ask) + ". Ask them to let you buy there.";
     }
+
+    private static Set<UUID> toAsk(ServerPlayer p, Set<UUID> os) {
+        return Consent.missing(os, o -> mayBuyFor(p, o) || allowed(p.getServer(), o, p.getUUID()));
+    }
+
+    /** May this player buy in these owners' Outskirts without asking anyone? */
+    public static boolean canBuy(ServerPlayer p, Set<UUID> os) { return toAsk(p, os).isEmpty(); }
 
     /** The same for the government buying: every Settler whose Outskirts it is has to let the government buy. */
     static String mayGovernmentBuy(MinecraftServer server, ServerLevel level, int cx, int cz) {

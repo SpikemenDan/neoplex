@@ -90,6 +90,7 @@ final class LandMenu {
             }
         }
         cells.append(table);
+        cells.append(outskirtsLayer(p, level, claims, ox, oz));
         // legend: your colour | your party's colour (empty if none) | "Faction" or "Gang" | 1 if you may change the party's colour
         String legend = Integer.toHexString(dev.neoplex.core.land.MapColors.rgb(server, me)) + "|"
                 + (myParty == null ? "" : Integer.toHexString(dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()))) + "|"
@@ -158,6 +159,36 @@ final class LandMenu {
             land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
         land.add(Row.note("Click the map to pick chunks with the brush. Pick your own land to give it up. Scroll to zoom and drag to look around. Hover anyone's land to see whose it is, and use the menu button in the map's corner to change your color."));
         return land;
+    }
+
+    /**
+     * The Outskirts on the map, as one more line after the lands: "~outskirts", then a character per chunk ('.' for none),
+     * then each one's name and what it means. Older games skip a line with so few parts.
+     */
+    private static String outskirtsLayer(ServerPlayer p, net.minecraft.server.level.ServerLevel level, xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, int ox, int oz) {
+        var around = dev.neoplex.core.land.Outskirts.around(level, ox, oz, GRID);
+        var dim = level.dimension().location();
+        Map<java.util.Set<UUID>, Character> chars = new LinkedHashMap<>();
+        StringBuilder cells = new StringBuilder(GRID * GRID), names = new StringBuilder();
+        for (int z = 0; z < GRID; z++)
+            for (int x = 0; x < GRID; x++) {
+                var os = around[z][x];
+                if (os == null || claims.get(dim, ox + x, oz + z) != null) { cells.append('.'); continue; }
+                Character ch = chars.get(os);
+                if (ch == null) {
+                    ch = (char) (0x100 + chars.size());
+                    chars.put(os, ch);
+                    boolean yours = os.size() == 1 && os.contains(p.getUUID());
+                    boolean build = false, buy = true;
+                    for (UUID o : os) build |= dev.neoplex.core.land.Outskirts.belongs(p, o);
+                    buy = dev.neoplex.core.land.Outskirts.canBuy(p, os);
+                    String title = yours ? "Your Outskirts" : dev.neoplex.core.land.Outskirts.title(p.getServer(), os);
+                    String note = buy ? "You Can Buy Here" : build ? "You Can Build Here" : "Ask Them Before You Buy";
+                    names.append('\u001F').append(clean(title)).append('|').append(note);
+                }
+                cells.append(ch);
+            }
+        return chars.isEmpty() ? "" : "\n~outskirts\t" + cells + "\t" + names.substring(1);
     }
 
     /** The Outskirts page: what they are, and who may buy land in yours (and the government's, for its officials). */
