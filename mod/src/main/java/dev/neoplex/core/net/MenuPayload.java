@@ -22,6 +22,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int SWATCH = 10;
     /** BAR: a stock bar (value = "now/normal"); CHART: a small line chart (value = numbers joined by ',', empty for gaps). Older games skip both. */
     public static final int BAR = 11, CHART = 12;
+    /** SECTION's color when it's half a page wide. */
+    public static final int HALF = 1;
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
     /** A command the player's own game handles: switches the border glow on or off (client setting, no packet). */
@@ -58,6 +60,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
         public static Row action(String label, String command) { return new Row(ACTION, "", label, "", 0, command); }
         public static Row note(String text) { return new Row(NOTE, "", text, "", 0, ""); }
         public static Row section(String text) { return new Row(SECTION, "", text, "", 0, ""); }
+        /** A section half a page wide; two in a row stand side by side (older games stack them). */
+        public static Row half(String text) { return new Row(SECTION, "", text, "", HALF, ""); }
         public static Row map(String cells, String legend) { return new Row(MAP, "", legend, cells, 0, ""); }
         public static Row back(String label, String page) { return new Row(BACK, "", label, "", 0, PAGE + page); }
         public static Row input(String label, String current, String command) { return new Row(INPUT, "", label, current, 0, command); }

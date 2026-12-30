@@ -33,7 +33,7 @@ final class TerrainMap {
     private static int tickCount;
 
     private static DynamicTexture texture;
-    private static int texW, texH, texOx = Integer.MIN_VALUE, texOz;
+    private static int texW, texH, texOx = Integer.MIN_VALUE, texOz, texPx;
     private static long builtAt;
     private static int version, builtVersion = -1; // bumps whenever a chunk is remembered, so the picture is only rebuilt when something changed
 
@@ -111,14 +111,17 @@ final class TerrainMap {
         return c != null && !(c instanceof net.minecraft.world.level.chunk.EmptyLevelChunk);
     }
 
-    /** Builds the picture for the w×h chunks starting at chunk (ox, oz). Returns false without a level. */
-    static boolean update(int ox, int oz, int w, int h) {
+    /**
+     * Builds the picture for the w×h chunks starting at chunk (ox, oz), px pixels a chunk (16 is one a block, fewer when the
+     * map is zoomed out, so showing everything explored costs no more than showing a little). Returns false without a level.
+     */
+    static boolean update(int ox, int oz, int w, int h, int px) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return false;
         ensureLoaded(mc);
         long now = net.minecraft.Util.getMillis();
-        int pw = w * 16, ph = h * 16;
-        if (texture != null && pw == texW && ph == texH && ox == texOx && oz == texOz && (version == builtVersion || now - builtAt < 1000)) return true;
+        int pw = w * px, ph = h * px, step = 16 / px;
+        if (texture != null && pw == texW && ph == texH && px == texPx && ox == texOx && oz == texOz && (version == builtVersion || now - builtAt < 1000)) return true;
         if (texture == null || pw != texW || ph != texH) {
             if (texture != null) texture.close();
             texture = new DynamicTexture(pw, ph, false);
@@ -130,17 +133,32 @@ final class TerrainMap {
         for (int cz = 0; cz < h; cz++)
             for (int cx = 0; cx < w; cx++) {
                 byte[] c = SEEN.get(ChunkPos.asLong(ox + cx, oz + cz));
-                for (int z = 0; z < 16; z++)
-                    for (int x = 0; x < 16; x++) {
-                        int abgr = c == null ? 0xFF141414 : (MapColor.getColorFromPackedId(c[z * 16 + x] & 0xFF) | 0xFF000000);
-                        img.setPixelRGBA(cx * 16 + x, cz * 16 + z, abgr);
+                for (int z = 0; z < px; z++)
+                    for (int x = 0; x < px; x++) {
+                        int abgr = c == null ? ((cx * px + x + cz * px + z) % 8 == 0 ? UNSEEN_LINE : UNSEEN) : average(c, x * step, z * step, step);
+                        img.setPixelRGBA(cx * px + x, cz * px + z, abgr);
                     }
             }
         texture.upload();
-        texOx = ox; texOz = oz;
+        texOx = ox; texOz = oz; texPx = px;
         builtAt = now;
         builtVersion = version;
         return true;
+    }
+
+    /** Land you haven't seen yet: hatched paper (colours are ABGR here). */
+    private static final int UNSEEN = 0xFFBCCFDC, UNSEEN_LINE = 0xFFACC0CF;
+
+    /** The colour of a square of blocks, mixed when it's more than one. */
+    private static int average(byte[] c, int x0, int z0, int n) {
+        if (n == 1) return MapColor.getColorFromPackedId(c[z0 * 16 + x0] & 0xFF) | 0xFF000000;
+        int r = 0, g = 0, b = 0, k = 0, skip = Math.max(1, n / 4); // 16 samples are plenty
+        for (int z = z0; z < z0 + n; z += skip)
+            for (int x = x0; x < x0 + n; x += skip) {
+                int v = MapColor.getColorFromPackedId(c[z * 16 + x] & 0xFF);
+                r += v & 255; g += v >> 8 & 255; b += v >> 16 & 255; k++;
+            }
+        return 0xFF000000 | b / k << 16 | g / k << 8 | r / k;
     }
 
     static boolean seen(int cx, int cz) { return SEEN.containsKey(ChunkPos.asLong(cx, cz)); }

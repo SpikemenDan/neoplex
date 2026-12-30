@@ -264,6 +264,25 @@ public final class StorageMarker {
         return out;
     }
 
+    /** Where this job's containers stand that were linked one by one, outside any marked area. */
+    public static List<String> loose(MinecraftServer server, String id, String job) {
+        List<String> out = new ArrayList<>();
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) return out;
+        ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+        for (String[] s : Buildings.storage(server, id)) {
+            if (!s[0].startsWith(job.equals("vault") ? "Vault" : label(job))) continue;
+            BlockPos q = Warehouse.pos(s[1]);
+            boolean in = false;
+            for (int i = 0; i < areas.size() && !in; i++) {
+                BlockPos lo = BlockPos.of(areas.getCompound(i).getLong("lo")), hi = BlockPos.of(areas.getCompound(i).getLong("hi"));
+                in = q.getX() >= lo.getX() && q.getX() <= hi.getX() && q.getY() >= lo.getY() && q.getY() <= hi.getY() && q.getZ() >= lo.getZ() && q.getZ() <= hi.getZ();
+            }
+            if (!in) out.add(q.getX() + ", " + q.getY() + ", " + q.getZ());
+        }
+        return out;
+    }
+
     /** Forgets an area and unlinks the storage in it (nothing inside is touched). */
     public static String removeArea(ServerPlayer p, String id, int index) {
         MinecraftServer server = p.getServer();
