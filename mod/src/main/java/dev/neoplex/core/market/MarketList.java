@@ -15,7 +15,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Everything the two markets trade, for any screen that lists it: which market, what type of thing, its value, in
+ * Everything the two markets trade, for any screen that lists it: which market, what type of thing, its price now, in
  * the order it's shown (by type, then most valuable first). Nothing here changes a price or a sale.
  */
 public final class MarketList {
@@ -29,8 +29,8 @@ public final class MarketList {
         Type(String title) { this.title = title; }
     }
 
-    /** One traded item. value = its worth at normal stock, which only a vote or a new pack changes. */
-    public record Entry(String id, Type type, double value) {}
+    /** One traded item and what one costs now. The list is remade once a minute, so its order always fits its prices. */
+    public record Entry(String id, Type type, double price) {}
 
     private static List<Entry> gov = List.of(), farm = List.of();
     private static long madeAt;
@@ -38,13 +38,13 @@ public final class MarketList {
     /** What a market trades ("gov" or "farm"), by type and then from most to least valuable. */
     public static synchronized List<Entry> of(String market) {
         long now = System.currentTimeMillis();
-        if (madeAt == 0 || now - madeAt > 60_000) { // votes and /ppadmin values can change what's in it
+        if (madeAt == 0 || now - madeAt > 60_000) {
             List<Entry> g = new ArrayList<>(), f = new ArrayList<>();
             for (Item item : BuiltInRegistries.ITEM) {
                 String id = BuiltInRegistries.ITEM.getKey(item).toString(), m = market(id);
-                if (m != null) (m.equals(FARM) ? f : g).add(new Entry(id, type(item, id, m), Warehouse.importGood(id) ? Warehouse.importPrice(id, 1) : Warehouse.targetPrice(id)));
+                if (m != null) (m.equals(FARM) ? f : g).add(new Entry(id, type(item, id, m), Warehouse.importGood(id) ? Warehouse.importPrice(id, 1) : Warehouse.price(id)));
             }
-            Comparator<Entry> order = Comparator.comparing(Entry::type).thenComparing(Comparator.comparingDouble(Entry::value).reversed()).thenComparing(Entry::id);
+            Comparator<Entry> order = Comparator.comparing(Entry::type).thenComparing(Comparator.comparingDouble(Entry::price).reversed()).thenComparing(Entry::id);
             g.sort(order);
             f.sort(order);
             gov = List.copyOf(g);
