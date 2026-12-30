@@ -106,6 +106,7 @@ final class AdminMenu {
         }
         if (v instanceof Double d) return trim(d) + unit;
         if (v instanceof List<?> l) return l.size() + " entries";
+        if (unit.equals(" chunks") && v instanceof Integer i) return i == 0 ? "Off" : i + (i == 1 ? " chunk" : " chunks");
         return v + unit;
     }
 

@@ -135,7 +135,13 @@ public final class StorageMarker {
             halves.add(im);
             found.add(im);
         }
-        if (job.equals("vault") && found.size() > 1) found = found.subList(0, 1); // a bank has one coin vault
+        if (job.equals("vault")) { // a bank has one coin vault; keep the current one if it's in the box
+            PPData.Counter cur = PPData.get(server).counters.get(id);
+            String now = cur == null ? null : cur.intake;
+            BlockPos keep = found.stream().filter(q -> Warehouse.key(level, q).equals(now)).findFirst().orElse(null);
+            if (keep != null) found = List.of(keep);
+            else if (found.size() > 1) found = found.subList(0, 1);
+        }
         int n = 0;
         for (BlockPos q : found) if (assign(server, p.getGameProfile().getName(), p.getUUID(), id, level, q, job)) n++;
         CompoundTag b = Buildings.get(server, id);
@@ -227,6 +233,10 @@ public final class StorageMarker {
         BlockPos other = otherHalf(level, pos);
         if (other != null && Buildings.storage(server, id).stream().anyMatch(s -> s[1].equals(Warehouse.key(level, other)))) return; // grew into a double chest
         if (job.equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return;
+        if (job.equals("vault") && vaultAlive(server, id)) {
+            bar(p, "This bank already has a coin vault. Mark this one to replace it");
+            return;
+        }
         if (assign(server, p.getGameProfile().getName(), p.getUUID(), id, level, pos, job)) {
             Warehouse.refresh(server);
             Buildings.log(server, id, p.getGameProfile().getName() + " added a " + label(job) + " container at " + pos.toShortString());
@@ -327,4 +337,10 @@ public final class StorageMarker {
     public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); }
 
     private StorageMarker() {}
+
+    /** The bank's coin vault is set and its block is still there. */
+    static boolean vaultAlive(MinecraftServer server, String id) {
+        PPData.Counter c = PPData.get(server).counters.get(id);
+        return c != null && c.intake != null && !c.intake.isEmpty() && Warehouse.handler(server, c.intake) != null;
+    }
 }

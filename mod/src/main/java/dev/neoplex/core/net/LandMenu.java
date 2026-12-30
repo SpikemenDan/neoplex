@@ -166,7 +166,8 @@ final class LandMenu {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Land", ""));
         rows.add(Row.section("Outskirts"));
-        rows.add(Row.note("The open land " + dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get() + " chunk(s) around a Settler's land, and " + dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get() + " around government land. Only the owner and their party can build or buy there. Nothing there can be blown up or burnt, but PvP is on and chests aren't locked."));
+        int os = dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get(), og = dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get();
+        rows.add(Row.note("The open land " + os + (os == 1 ? " chunk" : " chunks") + " around a Settler's land, and " + og + " around government land. Only the owner and their party can build or buy there. Nothing there can be blown up or burnt, but PvP is on and chests aren't locked."));
         boolean mine = p.getUUID() != null && dev.neoplex.core.data.PPData.get(server).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED;
         if (mine) {
             rows.add(Row.section("Who Can Buy in Yours"));
