@@ -20,8 +20,8 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 /**
- * A line of light around nearby claimed land, green for a player's Safe Zone and blue for government land: a crisp line
- * that follows the blocks in one piece, with a soft light over it that fades out two blocks up, and fading as you walk away
+ * A line of light around nearby claimed land, green for a player's Safe Zone and blue for government land: a soft line
+ * that follows the blocks in one piece, with a faint light over it that fades out two blocks up, and fading as you walk away
  * (see {@link BorderPath}). Only where the Neoplex rules are on.
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)

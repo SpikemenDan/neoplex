@@ -117,7 +117,7 @@ class BorderPathTest {
         var l = lines(land(0, 0, 1), (x, z, near) -> 64).get(0);
         int[] most = {0};
         assertTrue(BorderPath.draw(l, 8, 66, 8, 8, 8, 0, (x, y, z, a) -> { assertTrue(a >= 0 && a <= 255); most[0] = Math.max(most[0], a); }));
-        assertTrue(most[0] > 100 && most[0] <= 255 * BorderPath.LINE);
+        assertTrue(most[0] > 255 * BorderPath.LINE * 0.7 && most[0] <= 255 * BorderPath.LINE);
         assertEquals(0, BorderPath.strength(0, 0, 0, (float) BorderPath.RANGE, 0, BorderPath.RANGE));
     }
 }
