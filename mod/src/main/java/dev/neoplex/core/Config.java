@@ -107,7 +107,7 @@ public final class Config {
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
     public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
-    public static final ModConfigSpec.BooleanValue QUEST_MONEY;
+    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER;
     public static final ModConfigSpec.LongValue QUEST_MAX_REWARD;
     public static final ModConfigSpec.BooleanValue SHIP_BOUNTY_PLEX;
     public static final ModConfigSpec.IntValue SHIP_BOUNTY_NOTICE_PRICE, SHIP_BOUNTIES_PER_DAY;
@@ -449,6 +449,7 @@ public final class Config {
 
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
+        QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no new FTB quest teams (parties) can be made. Existing ones keep sharing, and each member is paid. Land parties are separate and unaffected").define("questsPerPlayer", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
         b.pop();
 
