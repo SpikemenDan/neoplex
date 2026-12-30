@@ -190,7 +190,13 @@ public final class CounterMenu extends ChestMenu {
             if (!st.isEmpty()) {
                 String why = Warehouse.refuses(c, st);
                 if (why != null) o.putString("why", why);
-                else o.putLong("pay", Warehouse.offer(player, c, st));
+                else {
+                    int[] ns = {1, Math.min(8, st.getCount()), st.getCount()};
+                    long[] pays = new long[3];
+                    for (int k = 0; k < 3; k++) pays[k] = Warehouse.offer(player, c, st.copyWithCount(ns[k]));
+                    o.putIntArray("n", ns);
+                    o.putLongArray("pay", pays);
+                }
             }
             offers.add(o);
         }
@@ -235,6 +241,17 @@ public final class CounterMenu extends ChestMenu {
                 ItemStack stack = s.getItem();
                 if (!stack.isEmpty()) {
                     tell(Warehouse.sell(player, c, stack));
+                    s.setChanged();
+                    refresh();
+                }
+            } else if (type == ClickType.CLONE && (button == 1 || button == 8)) { // Sell 1 and Sell 8 on the drawn screen; a real middle click is button 2
+                Slot s = slots.get(slot);
+                ItemStack stack = s.getItem();
+                if (!stack.isEmpty()) {
+                    int n = Math.min(button, stack.getCount());
+                    ItemStack part = stack.copyWithCount(n);
+                    tell(Warehouse.sell(player, c, part)); // takes what it bought out of the part
+                    stack.shrink(n - part.getCount());
                     s.setChanged();
                     refresh();
                 }
