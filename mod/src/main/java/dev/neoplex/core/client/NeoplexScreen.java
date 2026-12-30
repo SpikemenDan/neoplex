@@ -872,7 +872,7 @@ public final class NeoplexScreen extends Screen {
     }
 
     /** A rectangle with its corner pixels cut, so it reads rounded at Minecraft's scale. */
-    static String unit(double v) { return v < 1 ? String.format(java.util.Locale.ROOT, "%.2f", v) : v >= 10 ? String.format(java.util.Locale.ROOT, "%,.0f", v) : String.format(java.util.Locale.ROOT, "%.1f", v); }
+    static String unit(double v) { return dev.neoplex.core.rules.StockMath.each(v); }
 
     /** A 1-pixel line drawn as small steps (the GUI has no line primitive). */
     static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {

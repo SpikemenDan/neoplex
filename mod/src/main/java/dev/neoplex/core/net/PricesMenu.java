@@ -145,7 +145,7 @@ final class PricesMenu {
 
     /** A value that can be a fraction of a Plex: "40 Plex", "2.5 Plex", "0.25 Plex". */
     static String worth(double v) {
-        String n = PenaltyMath.shortNumber(v);
+        String n = dev.neoplex.core.rules.StockMath.each(v);
         return n + " " + (n.equals("1") ? Config.CURRENCY_SINGULAR.get() : Config.CURRENCY_NAME.get());
     }
 
