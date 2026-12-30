@@ -19,7 +19,10 @@
     "client.QuestScreenMixin",
     "client.QuestScreenStartMixin",
     "client.RewardButtonMixin",
-    "client.TaskButtonMixin"
+    "client.TaskButtonMixin",
+    "client.XaeroMinimapWriterMixin",
+    "client.XaeroWorldMapWriterMixin",
+    "client.XaeroWorldSaveReaderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

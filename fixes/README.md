@@ -12,6 +12,7 @@ Build: `mod/gradlew -p fixes build`. The jar lands in `fixes/build/libs/`.
 | FTB Quests 2101.1.37 | Right-clicking a quest, task or reward opens the item's recipe in JEI. In editing mode, right-click still opens the editor's menu. |
 | FTB Quests 2101.1.37 | Two buttons on the right of the book open a finder: a search box, and a What's Next list while the box is empty. The book's search key opens it too, except in editing mode. |
 | FTB Quests 2101.1.37 | The book opened off center and never adapted its zoom. Every page now starts centered and fitted to the window, also after switching pages or resizing. Space brings that start back. |
+| Xaero's World Map 1.47.0 and Minimap 26.6.0 | The cave view drew every cave in the loaded area. It now shows only caves the player has been near: about 24 blocks through open space, not through walls or closed doors. The explored caves are kept in `neoplexfixes/explored-caves/` in the game folder. The surface map and dimensions with a roof (the Nether) are untouched. |
 | Let's Do mods | Their cooking pots and Farm & Charm's cutting board have no recipes in this pack. Placing or right-clicking one turns it into Farmer's Delight's, and anything inside pops out. They're hidden from the creative menu. |
 
 Remove a fix once the mod it's for has its own.
