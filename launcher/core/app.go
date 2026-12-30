@@ -209,7 +209,7 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 }
 
 func (a *App) spec(neo string) profileSpec {
-	return profileSpec{Name: "Neoplex", VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
+	return profileSpec{Name: profileName, VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
 }
 
 // installedNeoForge is the version our last install left in .minecraft, "" if

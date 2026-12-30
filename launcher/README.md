@@ -34,7 +34,7 @@ If something seems broken, press **Repair**. It checks every file and reinstalls
 1. Reads `pack/packwiz/pack.toml` from `main` in this repo and checks every file against its hash.
 2. Installs the NeoForge version that `pack.toml` names, with the official NeoForge installer. It uses the Java that the Minecraft Launcher downloaded, or gets the same one from Mojang.
 3. Downloads new and changed mods from their original sites, and deletes mods that left the pack. It only deletes files it added itself, so a player's own extra mods, worlds and settings stay.
-4. Adds or updates one profile, "Neoplex", in the Minecraft Launcher. Other profiles aren't touched, and the first run saves a copy next to the file as `launcher_profiles.json.before-neoplex`.
+4. Adds or updates one profile, "Neoplex", in the Minecraft Launcher. If there are extra copies of it for the same folder, it keeps the one used last, after saving a copy as `launcher_profiles.json.before-cleanup`. Other profiles aren't touched, and the first run saves a copy next to the file as `launcher_profiles.json.before-neoplex`.
 5. Opens the Minecraft Launcher.
 
 **Install** and **Update** do steps 1 to 4 only.

@@ -83,6 +83,7 @@ func main() {
 	}
 	c.Log("Neoplex Launcher %s", version)
 	go core.CleanUpUpdate()
+	c.TidyProfiles()
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
 	fixed := look.NewFixed(l.win, "Neoplex Launcher", look.PlayerIcon)
