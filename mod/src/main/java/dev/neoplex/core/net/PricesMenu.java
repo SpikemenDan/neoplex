@@ -1,10 +1,13 @@
 package dev.neoplex.core.net;
 
+import dev.neoplex.core.Config;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.market.PriceBook;
 import dev.neoplex.core.market.PriceHistory;
 import dev.neoplex.core.market.Warehouse;
+import dev.neoplex.core.rules.DeathService;
+import dev.neoplex.core.rules.PenaltyMath;
 import dev.neoplex.core.rules.Series;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,7 +27,8 @@ import static dev.neoplex.core.net.MenuPayload.Row;
 
 /**
  * The Prices tab: two markets, the items in your inventory and a search box. Picking an item shows what the market
- * pays and charges, the stock against a normal amount, and the last week. Items the other market deals in are greyed out.
+ * pays and charges, the stock against a normal amount, and the last week. Items the other market deals in are greyed out,
+ * and items neither trades show the base value that a death counts them at.
  * Pages: "gov" or "farm" (the list), "s:&lt;market&gt;:&lt;text&gt;" (search), "i:&lt;market&gt;:&lt;item id&gt;" (one item).
  */
 final class PricesMenu {
@@ -77,21 +81,44 @@ final class PricesMenu {
         }
         if (seen.isEmpty()) out.add(Row.note("Your inventory is empty. Search for an item above."));
         List<Row> mine = new ArrayList<>(), other = new ArrayList<>();
+        boolean worth = false;
         for (var e : seen.entrySet()) {
-            Row r = entry(e.getKey(), e.getValue().getHoverName().getString(), m);
-            (r.kind() == MenuPayload.LINK ? mine : other).add(r);
+            String where = market(e.getKey());
+            worth |= where == null;
+            (m.equals(where) ? mine : other).add(entry(e.getKey(), e.getValue().getHoverName().getString(), m, where));
         }
         out.addAll(mine);
         out.addAll(other);
         if (!seen.isEmpty()) out.add(Row.note("Click an item to see its price, stock and the last 7 days. Greyed-out items are sold somewhere else."));
+        if (worth) out.add(Row.note("\"Worth\" isn't a price. No market buys that item, and it's the value a death counts it at."));
         return out;
     }
 
-    /** One item in a list: a link when this market deals in it, otherwise a greyed line saying where it's sold. */
-    private static Row entry(String id, String name, String m) {
-        String where = market(id);
+    /**
+     * One item in a list: a link when this market deals in it, a link with its base value when neither does, otherwise
+     * a greyed line saying where it's sold.
+     */
+    private static Row entry(String id, String name, String m, String where) {
         if (m.equals(where)) return Row.link(id, name, shortPrice(id), GREEN, MenuPayload.PAGE + "i:" + m + ":" + id);
-        return Row.row(id, name, where == null ? "Not Traded" : "Sold at the " + marketName(where), ELSEWHERE);
+        if (where == null) return Row.link(id, name, "Worth " + worth(DeathService.unitValue(id)), GREY, MenuPayload.PAGE + "i:" + m + ":" + id);
+        return Row.row(id, name, "Sold at the " + marketName(where), ELSEWHERE);
+    }
+
+    /** A value that can be a fraction of a Plex: "40 Plex", "2.5 Plex", "0.25 Plex". */
+    static String worth(double v) {
+        String n = PenaltyMath.shortNumber(v);
+        return n + " " + (n.equals("1") ? Config.CURRENCY_SINGULAR.get() : Config.CURRENCY_NAME.get());
+    }
+
+    /** An item neither market trades: what it's worth when someone dies with it, and that nobody pays that for it. */
+    private static void untraded(List<Row> out, ItemStack s, String id) {
+        boolean coin = Economies.coins().containsKey(id); // coins count as cash, which has its own share
+        double percent = coin ? Config.DEATH_CASH_PERCENT.get() : Config.DEATH_CARRIED_PERCENT.get();
+        out.add(Row.row(COIN, "Its Value", worth(DeathService.unitValue(id)) + (s.getMaxStackSize() > 1 ? " Each" : ""), WHITE));
+        String dying = percent <= 0 ? "Dying with it costs nothing."
+                : "If you die as a Settler, you pay " + PenaltyMath.shortNumber(percent) + "% of its value.";
+        out.add(Row.note((coin ? "This is money. " : "Neither market buys this. ") + dying));
+        if (percent > 0 && DeathService.countsContents(s)) out.add(Row.note("What's inside it counts too."));
     }
 
     private static String shortPrice(String id) {
@@ -118,8 +145,7 @@ final class PricesMenu {
                 if (!name.toLowerCase(Locale.ROOT).contains(q) && !key.getPath().replace('_', ' ').contains(q)) continue;
                 String where = market(id);
                 if (where == null && found > 40) continue; // untraded items only fill a short list
-                Row r = entry(id, name, m);
-                (r.kind() == MenuPayload.LINK ? mine : other).add(r);
+                (m.equals(where) ? mine : other).add(entry(id, name, m, where));
                 if (++found >= 120) break;
             }
         }
@@ -139,7 +165,7 @@ final class PricesMenu {
         ItemStack s = new ItemStack(it);
         out.add(Row.section(s.getHoverName().getString()));
         String where = market(id);
-        if (where == null) { out.add(Row.note("Neither market trades this, so players set its price.")); return out; }
+        if (where == null) { untraded(out, s, id); return out; }
         if (!where.equals(m)) out.add(Row.note("This is sold at the " + marketName(where) + "."));
         if (Warehouse.importGood(id)) {
             out.add(Row.row(COIN, "The Farmer's Market Sells It For", Economies.fmt(Warehouse.importPrice(id, 1)) + " Each", WHITE));

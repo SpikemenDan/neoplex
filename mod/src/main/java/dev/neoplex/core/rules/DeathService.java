@@ -94,6 +94,19 @@ public final class DeathService {
         return new long[] {Math.round(cash[0]), Math.round(v)};
     }
 
+    /** What one of an item counts for in the death cost: a coin's face value, anything else's base value (empty, for containers). */
+    public static double unitValue(String id) {
+        Integer coin = Economies.coins().get(id);
+        return coin != null ? coin : dev.neoplex.core.market.BaseValues.of(id);
+    }
+
+    /** Whether what's inside this kind of item counts too, by the same rules as {@link #stackValue}. */
+    public static boolean countsContents(net.minecraft.world.item.ItemStack st) {
+        return Config.DEATH_COUNTS_CONTAINERS.get() && (st.has(net.minecraft.core.component.DataComponents.CONTAINER)
+                || st.has(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS)
+                || st.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM) != null);
+    }
+
     static double stackValue(net.minecraft.world.item.ItemStack st, java.util.Map<String, Integer> coins, int depth, int[] budget, boolean topLevel) {
         double[] cash = {0};
         double v = stackValue(st, coins, depth, budget, topLevel, cash);
