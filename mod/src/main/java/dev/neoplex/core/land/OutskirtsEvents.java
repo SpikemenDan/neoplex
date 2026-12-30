@@ -80,11 +80,12 @@ public final class OutskirtsEvents {
         if (!mayChange(e.getPlayer(), level, e.getPos())) e.setCanceled(true);
     }
 
-    /** Lighting fires. Opening chests and doors is fine: the Outskirts aren't storage. */
+    /** Lighting fires and hanging item frames, paintings or armor stands. Opening chests and doors is fine: the Outskirts aren't storage. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onUseOnBlock(PlayerInteractEvent.RightClickBlock e) {
         var item = e.getItemStack().getItem();
-        if (!(item instanceof FlintAndSteelItem || item instanceof FireChargeItem)) return;
+        if (!(item instanceof FlintAndSteelItem || item instanceof FireChargeItem || item instanceof net.minecraft.world.item.HangingEntityItem
+                || item instanceof net.minecraft.world.item.ArmorStandItem)) return;
         BlockPos at = e.getPos().relative(e.getFace() == null ? net.minecraft.core.Direction.UP : e.getFace());
         if (!mayChange(e.getEntity(), e.getLevel(), at) || !mayChange(e.getEntity(), e.getLevel(), e.getPos())) e.setUseItem(TriState.FALSE);
     }

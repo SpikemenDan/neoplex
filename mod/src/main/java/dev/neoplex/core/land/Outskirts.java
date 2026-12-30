@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Outskirts {
     public static final UUID GOVERNMENT = PlayerConfig.SERVER_CLAIM_UUID;
-    static final int SETTLER_REACH = 1, GOV_REACH = 2;
+    static final int MAX_REACH = 2;
     private static final long CACHE_MS = 3000;
     private record Cached(long at, Set<UUID> owners) {}
     private static final Map<String, Cached> CACHE = new ConcurrentHashMap<>();
@@ -64,14 +64,16 @@ public final class Outskirts {
         if (mgr.get(dim, cx, cz) != null) return Set.of();
         Set<UUID> out = new LinkedHashSet<>();
         PPData d = PPData.get(level.getServer());
-        for (int dx = -GOV_REACH; dx <= GOV_REACH; dx++)
-            for (int dz = -GOV_REACH; dz <= GOV_REACH; dz++) {
+        int settler = dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get(), gov = dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get();
+        int reach = Math.min(MAX_REACH, Math.max(settler, gov));
+        for (int dx = -reach; dx <= reach; dx++)
+            for (int dz = -reach; dz <= reach; dz++) {
                 var claim = mgr.get(dim, cx + dx, cz + dz);
                 if (claim == null) continue;
                 UUID o = claim.getPlayerId();
-                boolean near = Math.abs(dx) <= SETTLER_REACH && Math.abs(dz) <= SETTLER_REACH;
-                if (GOVERNMENT.equals(o)) out.add(o);
-                else if (near && d.players.containsKey(o) && d.player(o).status == Status.PROTECTED) out.add(o);
+                int dist = Math.max(Math.abs(dx), Math.abs(dz));
+                if (GOVERNMENT.equals(o)) { if (dist <= gov) out.add(o); }
+                else if (dist <= settler && d.players.containsKey(o) && d.player(o).status == Status.PROTECTED) out.add(o);
             }
         return out.isEmpty() ? Set.of() : Set.copyOf(out);
     }
@@ -88,6 +90,12 @@ public final class Outskirts {
         return Opac.sameParty(server, p.getUUID(), owner);
     }
 
+    /** Buying: the owner's party; for government land only the President or Infrastructure Minister (anyone else needs their yes). */
+    static boolean mayBuyFor(ServerPlayer p, UUID owner) {
+        if (GOVERNMENT.equals(owner)) return Government.can(p.getServer(), p.getUUID(), Role.Perm.LAND_WARRANTS);
+        return Opac.sameParty(p.getServer(), p.getUUID(), owner);
+    }
+
     /** May this player build and break here? */
     public static boolean mayBuild(ServerPlayer p, ServerLevel level, BlockPos pos) {
         if (p.isCreative() && p.hasPermissions(2)) return true;
@@ -101,7 +109,7 @@ public final class Outskirts {
     public static String mayBuy(ServerPlayer p, ServerLevel level, int cx, int cz) {
         Set<UUID> os = owners(level, cx, cz);
         if (os.isEmpty()) return null;
-        for (UUID o : os) if (belongs(p, o) || allowed(p.getServer(), o, p.getUUID())) return null;
+        for (UUID o : os) if (mayBuyFor(p, o) || allowed(p.getServer(), o, p.getUUID())) return null;
         return "That's in the Outskirts of " + names(p.getServer(), os) + ". Ask them to let you buy there.";
     }
 

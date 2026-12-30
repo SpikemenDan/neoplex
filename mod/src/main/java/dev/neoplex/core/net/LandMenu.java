@@ -140,7 +140,7 @@ final class LandMenu {
                 for (String k : dev.neoplex.core.building.Buildings.KINDS) {
                     if (!dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k))) continue;
                     String pretty = dev.neoplex.core.building.Buildings.pretty(k);
-                    land.add(Row.button("Make a " + pretty, Row.confirm("Make a " + pretty + "?", "These " + n.toLowerCase(java.util.Locale.ROOT) + " become a " + pretty + ". Storage placed inside links itself.", "Make It a " + pretty, "gov building new " + k)));
+                    land.add(Row.button("Make a " + pretty, Row.confirm("Make a " + pretty + "?", "These " + n.toLowerCase(java.util.Locale.ROOT) + " become a " + pretty + ". Then mark its storage from its page in the Government tab.", "Make It a " + pretty, "gov building new " + k)));
                 }
                 for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
                     var bt = dev.neoplex.core.building.Buildings.get(server, id);
@@ -166,7 +166,7 @@ final class LandMenu {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Land", ""));
         rows.add(Row.section("Outskirts"));
-        rows.add(Row.note("The open land 1 chunk around a Settler's land, and 2 around government land. Only the owner and their party can build or buy there. Nothing there can be blown up or burnt, but PvP is on and chests aren't locked."));
+        rows.add(Row.note("The open land " + dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get() + " chunk(s) around a Settler's land, and " + dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get() + " around government land. Only the owner and their party can build or buy there. Nothing there can be blown up or burnt, but PvP is on and chests aren't locked."));
         boolean mine = p.getUUID() != null && dev.neoplex.core.data.PPData.get(server).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED;
         if (mine) {
             rows.add(Row.section("Who Can Buy in Yours"));

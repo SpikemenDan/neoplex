@@ -1,0 +1,330 @@
+package dev.neoplex.core.building;
+
+import dev.neoplex.core.data.PPData;
+import dev.neoplex.core.gov.Government;
+import dev.neoplex.core.market.Shipping;
+import dev.neoplex.core.market.Warehouse;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Marking a building's storage like Create's glue: pick a job on the building's page, then click two corners. Every
+ * chest, barrel and vault in the box gets that job; a chest clicked twice is marked alone. Chests placed later inside a
+ * marked area take its job; chests outside every area do nothing. Areas show as coloured outlines while you mark.
+ */
+public final class StorageMarker {
+    /** Jobs, with the label players see and the outline colour. */
+    public static final String[] JOBS = {"intake", "shelf", "storage", "vault", "dock"};
+    static final String[] LABELS = {"Intake", "Shelf", "Storage", "Coin Vault", "Dock"};
+    static final int[] COLORS = {0x4FA3FF, 0xFFB347, 0x7ED67E, 0xFFD700, 0x40E0D0};
+    static final long MARK_MS = 120_000, SHOW_MS = 30_000;
+    static final int MAX_BLOCKS = 65_536;
+
+    private record Pending(String id, String job, BlockPos first, long until) {}
+    private static final Map<UUID, Pending> MARKING = new ConcurrentHashMap<>();
+    private static final Map<UUID, Object[]> SHOWING = new ConcurrentHashMap<>(); // {building id, until}
+
+    public static String label(String job) {
+        for (int i = 0; i < JOBS.length; i++) if (JOBS[i].equals(job)) return LABELS[i];
+        return job;
+    }
+
+    static int color(String job) {
+        for (int i = 0; i < JOBS.length; i++) if (JOBS[i].equals(job)) return COLORS[i];
+        return 0xFFFFFF;
+    }
+
+    /** The jobs this kind of building uses. */
+    public static List<String> jobs(String kind) {
+        return switch (kind) {
+            case "market", "farm" -> List.of("intake", "shelf", "storage");
+            case "bank" -> List.of("vault");
+            case "warehouse" -> List.of("storage");
+            case "dock" -> List.of("dock");
+            default -> List.of();
+        };
+    }
+
+    /** From the building's page: the next two clicks mark an area for this job. */
+    public static String start(ServerPlayer p, String id, String job) {
+        MinecraftServer server = p.getServer();
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) return "No such building.";
+        if (!Buildings.canRun(server, p.getUUID(), id)) return "Only its manager or an official can mark storage.";
+        if (!jobs(Buildings.kind(b)).contains(job)) return "A " + Buildings.pretty(Buildings.kind(b)) + " has no " + label(job) + ".";
+        if (job.equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return "Only an official with the bank power can mark the coin vault.";
+        MARKING.put(p.getUUID(), new Pending(id, job, null, System.currentTimeMillis() + MARK_MS));
+        SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
+        bar(p, "Marking " + label(job) + ": click the first corner inside " + Buildings.name(b));
+        return null;
+    }
+
+    public static void cancel(ServerPlayer p) {
+        if (MARKING.remove(p.getUUID()) != null) bar(p, "Marking stopped");
+    }
+
+    public static boolean marking(UUID id) { return MARKING.containsKey(id); }
+
+    /** Outlines of this building's areas for half a minute. */
+    public static void show(ServerPlayer p, String id) {
+        SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + SHOW_MS});
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onClick(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND) return;
+        Pending m = MARKING.get(p.getUUID());
+        if (m == null) return;
+        e.setCanceled(true); // the click marks a corner instead of opening the chest
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        MinecraftServer server = p.getServer();
+        if (System.currentTimeMillis() > m.until()) { MARKING.remove(p.getUUID()); bar(p, "Marking timed out. Start again from the building's page"); return; }
+        CompoundTag b = Buildings.get(server, m.id());
+        if (b == null) { MARKING.remove(p.getUUID()); return; }
+        BlockPos pos = e.getPos().immutable();
+        if (!m.id().equals(Buildings.at(server, p.serverLevel(), pos))) { bar(p, "That's outside " + Buildings.name(b) + "'s plot"); return; }
+        if (m.first() == null) {
+            MARKING.put(p.getUUID(), new Pending(m.id(), m.job(), pos, m.until()));
+            bar(p, "First corner set. Click the opposite corner, or the same block again for one chest");
+            return;
+        }
+        MARKING.remove(p.getUUID());
+        String msg = mark(p, m.id(), m.job(), m.first(), pos);
+        show(p, m.id());
+        bar(p, msg);
+    }
+
+    /** Gives every storage block in the box this job, and keeps the box so chests placed in it later join. */
+    static String mark(ServerPlayer p, String id, String job, BlockPos a, BlockPos c) {
+        MinecraftServer server = p.getServer();
+        ServerLevel level = p.serverLevel();
+        BlockPos lo = new BlockPos(Math.min(a.getX(), c.getX()), Math.min(a.getY(), c.getY()), Math.min(a.getZ(), c.getZ()));
+        BlockPos hi = new BlockPos(Math.max(a.getX(), c.getX()), Math.max(a.getY(), c.getY()), Math.max(a.getZ(), c.getZ()));
+        long vol = (long) (hi.getX() - lo.getX() + 1) * (hi.getY() - lo.getY() + 1) * (hi.getZ() - lo.getZ() + 1);
+        if (vol > MAX_BLOCKS) return "That area is too big. Mark a smaller box";
+        List<BlockPos> found = new ArrayList<>();
+        Set<BlockPos> halves = new HashSet<>();
+        for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
+            if (!id.equals(Buildings.at(server, level, q)) || !Buildings.isStorage(level, q)) continue;
+            BlockPos im = q.immutable();
+            BlockPos other = otherHalf(level, im);
+            if (other != null && halves.contains(other)) continue; // a double chest is one container
+            halves.add(im);
+            found.add(im);
+        }
+        if (job.equals("vault") && found.size() > 1) found = found.subList(0, 1); // a bank has one coin vault
+        int n = 0;
+        for (BlockPos q : found) if (assign(server, p.getGameProfile().getName(), p.getUUID(), id, level, q, job)) n++;
+        CompoundTag b = Buildings.get(server, id);
+        ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+        CompoundTag area = new CompoundTag();
+        area.putString("job", job);
+        area.putLong("lo", lo.asLong());
+        area.putLong("hi", hi.asLong());
+        areas.add(area);
+        b.put("areas", areas);
+        Buildings.dirty(server);
+        Warehouse.refresh(server);
+        Buildings.log(server, id, p.getGameProfile().getName() + " marked " + n + " " + (n == 1 ? "container" : "containers") + " as " + label(job));
+        return n == 0 ? "Area marked as " + label(job) + ". Chests placed in it will join"
+                : "Marked " + n + (n == 1 ? " container" : " containers") + " as " + label(job);
+    }
+
+    static BlockPos otherHalf(ServerLevel level, BlockPos pos) {
+        var st = level.getBlockState(pos);
+        if (!(st.getBlock() instanceof ChestBlock) || !st.hasProperty(ChestBlock.TYPE) || st.getValue(ChestBlock.TYPE) == ChestType.SINGLE) return null;
+        return pos.relative(ChestBlock.getConnectedDirection(st));
+    }
+
+    /** Takes the block off its old job in this building and gives it the new one. */
+    static boolean assign(MinecraftServer server, String who, UUID whoId, String id, ServerLevel level, BlockPos pos, String job) {
+        String key = Warehouse.key(level, pos);
+        unlink(server, id, key);
+        BlockPos other = otherHalf(level, pos);
+        if (other != null) unlink(server, id, Warehouse.key(level, other));
+        PPData d = PPData.get(server);
+        PPData.Counter c = d.counters.get(id);
+        switch (job) {
+            case "intake" -> { if (c == null) return false; c.intake = Warehouse.with(c.intake, key); }
+            case "shelf" -> { if (c == null) return false; c.shelf = Warehouse.with(c.shelf, key); }
+            case "vault" -> {
+                if (c == null) return false;
+                if (c.intake != null && !c.intake.isEmpty()) Warehouse.forceLoad(server, c.intake, false);
+                c.intake = key;
+            }
+            case "storage" -> d.vaults.add(key);
+            case "dock" -> {
+                CompoundTag b = Buildings.get(server, id);
+                UUID owner = Buildings.manager(b) != null ? Buildings.manager(b) : whoId;
+                String ownerName = d.player(owner).lastName;
+                String r = Shipping.addDock(server, owner, ownerName == null ? who : ownerName, level, pos, who);
+                if (r.startsWith("That block")) return false;
+            }
+            default -> { return false; }
+        }
+        if (!job.equals("dock")) Warehouse.forceLoad(server, key, true);
+        d.setDirty();
+        return true;
+    }
+
+    /** Takes a storage block off every job it has in this building. */
+    static void unlink(MinecraftServer server, String id, String key) {
+        PPData d = PPData.get(server);
+        PPData.Counter c = d.counters.get(id);
+        if (c != null) {
+            if ("bank".equals(c.kind)) { if (key.equals(c.intake)) c.intake = null; }
+            else { c.intake = Warehouse.without(c.intake, key); c.shelf = Warehouse.without(c.shelf, key); }
+        }
+        d.vaults.remove(key);
+        Shipping.docks(server).remove(key);
+        d.setDirty();
+    }
+
+    /** A chest placed inside a marked area takes that area's job (the newest area wins where they overlap). */
+    static String jobAt(CompoundTag b, BlockPos pos) {
+        ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+        for (int i = areas.size() - 1; i >= 0; i--) {
+            CompoundTag a = areas.getCompound(i);
+            BlockPos lo = BlockPos.of(a.getLong("lo")), hi = BlockPos.of(a.getLong("hi"));
+            if (pos.getX() >= lo.getX() && pos.getX() <= hi.getX() && pos.getY() >= lo.getY() && pos.getY() <= hi.getY() && pos.getZ() >= lo.getZ() && pos.getZ() <= hi.getZ())
+                return a.getString("job");
+        }
+        return null;
+    }
+
+    static void placed(ServerPlayer p, String id, ServerLevel level, BlockPos pos) {
+        MinecraftServer server = p.getServer();
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) return;
+        String job = jobAt(b, pos);
+        if (job == null) {
+            bar(p, "Not linked. Mark it from " + Buildings.name(b) + "'s page in the Neoplex menu (J)");
+            return;
+        }
+        BlockPos other = otherHalf(level, pos);
+        if (other != null && Buildings.storage(server, id).stream().anyMatch(s -> s[1].equals(Warehouse.key(level, other)))) return; // grew into a double chest
+        if (job.equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return;
+        if (assign(server, p.getGameProfile().getName(), p.getUUID(), id, level, pos, job)) {
+            Warehouse.refresh(server);
+            Buildings.log(server, id, p.getGameProfile().getName() + " added a " + label(job) + " container at " + pos.toShortString());
+            bar(p, "Linked as " + Buildings.name(b) + "'s " + label(job));
+        }
+    }
+
+    /** Areas for the menu: {job, "x, y, z to x, y, z", containers in it}. */
+    public static List<String[]> areas(MinecraftServer server, String id) {
+        List<String[]> out = new ArrayList<>();
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) return out;
+        ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+        var linked = Buildings.storage(server, id);
+        for (int i = 0; i < areas.size(); i++) {
+            CompoundTag a = areas.getCompound(i);
+            BlockPos lo = BlockPos.of(a.getLong("lo")), hi = BlockPos.of(a.getLong("hi"));
+            int n = 0;
+            for (String[] s : linked) {
+                BlockPos q = Warehouse.pos(s[1]);
+                if (q.getX() >= lo.getX() && q.getX() <= hi.getX() && q.getY() >= lo.getY() && q.getY() <= hi.getY() && q.getZ() >= lo.getZ() && q.getZ() <= hi.getZ()) n++;
+            }
+            out.add(new String[] {a.getString("job"), lo.getX() + ", " + lo.getY() + ", " + lo.getZ() + (lo.equals(hi) ? "" : " to " + hi.getX() + ", " + hi.getY() + ", " + hi.getZ()), String.valueOf(n)});
+        }
+        return out;
+    }
+
+    /** Forgets an area and unlinks the storage in it (nothing inside is touched). */
+    public static String removeArea(ServerPlayer p, String id, int index) {
+        MinecraftServer server = p.getServer();
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) return "No such building.";
+        if (!Buildings.canRun(server, p.getUUID(), id)) return "Only its manager or an official can change storage.";
+        ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+        if (index < 0 || index >= areas.size()) return "That area is gone already.";
+        CompoundTag a = areas.getCompound(index);
+        if (a.getString("job").equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return "Only an official with the bank power can change the coin vault.";
+        BlockPos lo = BlockPos.of(a.getLong("lo")), hi = BlockPos.of(a.getLong("hi"));
+        int n = 0;
+        for (String[] s : Buildings.storage(server, id)) {
+            BlockPos q = Warehouse.pos(s[1]);
+            if (q.getX() >= lo.getX() && q.getX() <= hi.getX() && q.getY() >= lo.getY() && q.getY() <= hi.getY() && q.getZ() >= lo.getZ() && q.getZ() <= hi.getZ()) {
+                unlink(server, id, s[1]);
+                Warehouse.forceLoad(server, s[1], false);
+                n++;
+            }
+        }
+        areas.remove(index);
+        b.put("areas", areas);
+        Buildings.dirty(server);
+        Warehouse.refresh(server);
+        Buildings.log(server, id, p.getGameProfile().getName() + " removed a " + label(a.getString("job")) + " area (" + n + " unlinked)");
+        return "Removed the " + label(a.getString("job")) + " area. " + n + (n == 1 ? " container" : " containers") + " unlinked; nothing inside was touched.";
+    }
+
+    /** Twice a second: outlines for players marking or looking at areas. */
+    public static void tick(MinecraftServer server) {
+        long now = System.currentTimeMillis();
+        for (var e : SHOWING.entrySet()) {
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            Object[] v = e.getValue();
+            if (p == null || now > (Long) v[1]) { SHOWING.remove(e.getKey()); continue; }
+            CompoundTag b = Buildings.get(server, (String) v[0]);
+            if (b == null) { SHOWING.remove(e.getKey()); continue; }
+            ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+            for (int i = 0; i < areas.size(); i++) {
+                CompoundTag a = areas.getCompound(i);
+                outline(p, BlockPos.of(a.getLong("lo")), BlockPos.of(a.getLong("hi")), color(a.getString("job")));
+            }
+            Pending m = MARKING.get(e.getKey());
+            if (m != null && m.first() != null) outline(p, m.first(), m.first(), color(m.job()));
+        }
+    }
+
+    private static void outline(ServerPlayer p, BlockPos lo, BlockPos hi, int rgb) {
+        if (p.blockPosition().distSqr(lo) > 96 * 96 && p.blockPosition().distSqr(hi) > 96 * 96) return;
+        var dust = new DustParticleOptions(new Vector3f(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f), 1.0f);
+        double x0 = lo.getX(), y0 = lo.getY(), z0 = lo.getZ(), x1 = hi.getX() + 1, y1 = hi.getY() + 1, z1 = hi.getZ() + 1;
+        double[][] corners = {{x0, y0, z0}, {x1, y0, z0}, {x1, y0, z1}, {x0, y0, z1}, {x0, y1, z0}, {x1, y1, z0}, {x1, y1, z1}, {x0, y1, z1}};
+        int[][] edges = {{0, 1}, {1, 2}, {2, 3}, {3, 0}, {4, 5}, {5, 6}, {6, 7}, {7, 4}, {0, 4}, {1, 5}, {2, 6}, {3, 7}};
+        ServerLevel level = p.serverLevel();
+        int budget = 600;
+        for (int[] ed : edges) {
+            double[] a = corners[ed[0]], c = corners[ed[1]];
+            double len = Math.max(Math.abs(c[0] - a[0]), Math.max(Math.abs(c[1] - a[1]), Math.abs(c[2] - a[2])));
+            int steps = Math.max(1, (int) Math.ceil(len * 2));
+            for (int s = 0; s <= steps && budget-- > 0; s++) {
+                double t = s / (double) steps;
+                level.sendParticles(p, dust, true, a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, a[2] + (c[2] - a[2]) * t, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
+    static void bar(ServerPlayer p, String text) {
+        p.displayClientMessage(Component.literal(text), true);
+    }
+
+    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); }
+
+    private StorageMarker() {}
+}

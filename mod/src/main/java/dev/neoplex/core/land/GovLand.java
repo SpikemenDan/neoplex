@@ -58,7 +58,7 @@ public final class GovLand {
         if (Opac.owner(level, official.blockPosition()) != null) return Component.literal("This chunk is already claimed.");
         if (LandRules.isDecoy(level, cx, cz) || LandRules.nearForbiddenStructure(level, cx, cz)) return Component.literal(Config.REFUSAL_MESSAGE.get());
         var near = Outskirts.owners(level, cx, cz);
-        if (!near.isEmpty() && !near.contains(Outskirts.GOVERNMENT) && near.stream().noneMatch(o -> Outskirts.allowed(server, o, official.getUUID()) || Outskirts.allowed(server, o, Outskirts.GOVERNMENT)))
+        if (!near.isEmpty() && !near.contains(Outskirts.GOVERNMENT) && near.stream().noneMatch(o -> Outskirts.allowed(server, o, Outskirts.GOVERNMENT)))
             return Component.literal("That's in the Outskirts of " + Outskirts.names(server, near) + ". Ask them to let the government buy there.");
         long price = price(server, level, cx, cz);
         PPData d = PPData.get(server);
@@ -88,7 +88,7 @@ public final class GovLand {
     static boolean holdsGovernmentStorage(MinecraftServer server, ServerLevel level, int cx, int cz) {
         PPData d = PPData.get(server);
         java.util.List<String> keys = new java.util.ArrayList<>(d.vaults);
-        for (PPData.Counter c : d.counters.values()) { keys.add(c.pos); keys.add(c.intake); keys.add(c.shelf); }
+        for (PPData.Counter c : d.counters.values()) { keys.add(c.pos); keys.addAll(Warehouse.split(c.intake)); keys.addAll(Warehouse.split(c.shelf)); }
         CompoundTag ship = d.extra.getCompound("shipping");
         keys.addAll(ship.getCompound("docks").getAllKeys());
         CompoundTag ports = ship.getCompound("ports");

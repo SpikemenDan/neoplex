@@ -74,7 +74,27 @@ final class GovMenu {
         boolean official = Government.can(server, p.getUUID(), Buildings.perm(kind));
         boolean sees = runs || Government.can(server, p.getUUID(), Role.Perm.COURT);
         rows.add(Row.heading(name, name.equals(Buildings.pretty(kind)) ? "" : Buildings.pretty(kind), GREY));
-        if (runs) rows.add(Row.action("Link a Chest", Row.confirm("Link a Chest?", "Look at a chest, barrel or vault inside " + name + "'s plot first. Storage placed inside links by itself.", "Link It", "gov building " + id + " link")));
+        if (runs) {
+            // Mark storage like Create's glue: pick the job, then click two corners in the world
+            rows.add(Row.section("Mark Storage"));
+            boolean bankPower = Government.can(server, p.getUUID(), Buildings.perm("bank"));
+            for (String job : dev.neoplex.core.building.StorageMarker.jobs(kind)) {
+                if (job.equals("vault") && !bankPower) continue;
+                rows.add(Row.button("Mark " + dev.neoplex.core.building.StorageMarker.label(job), "gov building " + id + " mark " + job));
+            }
+            rows.add(Row.note("Pick a job, close the menu, then click two opposite corners. Every chest, barrel and vault in between gets that job. Click one chest twice to mark just it. Chests outside a marked area do nothing."));
+            var areas = dev.neoplex.core.building.StorageMarker.areas(server, id);
+            if (!areas.isEmpty()) {
+                rows.add(Row.button("Show Areas", "gov building " + id + " areas"));
+                for (int i = 0; i < areas.size(); i++) {
+                    String[] a = areas.get(i);
+                    String job = dev.neoplex.core.building.StorageMarker.label(a[0]);
+                    rows.add(Row.row("minecraft:slime_ball", job + " · " + a[2] + (a[2].equals("1") ? " Container" : " Containers"), a[1], WHITE));
+                    if (!a[0].equals("vault") || bankPower)
+                        rows.add(Row.button("Remove " + job + " Area " + (i + 1), Row.confirm("Remove This " + job + " Area?", "Its containers unlink. Nothing inside is touched.", "Remove", "gov building " + id + " unmark " + (i + 1))));
+                }
+            }
+        }
 
         List<String> alerts = Buildings.alerts(server, id);
         if (!alerts.isEmpty() && sees) {
@@ -147,8 +167,8 @@ final class GovMenu {
         b.add(Row.back("Government", ""));
         b.add(Row.heading("New Building", "", WHITE));
         int picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).size();
-        b.add(Row.note(picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked on the Land map become the building. Storage placed inside links itself."
-                : "The government chunk you're standing on becomes the building. To use more chunks, pick them on the Land map first. Storage placed inside links itself."));
+        b.add(Row.note(picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked on the Land map become the building. Then mark its storage from its page here."
+                : "The government chunk you're standing on becomes the building. To use more chunks, pick them on the Land map first. Then mark its storage from its page here."));
         String[][] kinds = {
                 {"market", "Buys and sells raw materials"},
                 {"farm", "Crops, food and drinks"},
