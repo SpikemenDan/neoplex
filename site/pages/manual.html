@@ -1,0 +1,48 @@
+title: Install It Yourself
+nav: Manual
+description: How to install the Neoplex mods by hand, without the Neoplex launcher, on Windows, Mac or Linux.
+banner: factory | Industrial buildings
+lead: For Windows, Mac and Linux. The <a href="index.html#install">Neoplex launcher</a> does all of this for you.
+---
+<section class="band ">
+  <div class="top">
+    <h2>What You Need</h2>
+    <p class="ver">Version {{VERSION}}</p>
+  </div>
+  <div class="gets by"><a class="btn" href="https://maven.neoforged.net/releases/net/neoforged/neoforge/{{NEOFORGE}}/neoforge-{{NEOFORGE}}-installer.jar">NeoForge</a><a class="btn" href="Neoplex-Files.zip" download>Neoplex Files</a><a class="btn" href="#files">The Mods</a></div>
+  <div class="acc">
+    <details name="topic" id="by-hand" open>
+      <summary><h2>By Hand</h2><span>With the Minecraft Launcher</span></summary>
+      <div class="fold"><ol class="steps">
+        <li><b>Install NeoForge</b><span>Open the <a href="https://www.minecraft.net/download">Minecraft Launcher</a> once and close it. Then open the NeoForge {{NEOFORGE}} file and pick <b>Install client</b>. If it won't open, install <a href="https://adoptium.net/temurin/releases/?version=21">Java 21</a> first.</span></li>
+        <li><b>Make a Folder</b><span>Make an empty folder called <b>Neoplex</b>, for example in Documents. Unzip <b>Neoplex Files</b> into it, so <b>mods</b> and <b>config</b> sit right inside.</span></li>
+        <li><b>Add the Mods</b><span>Download everything under <a href="#files">The Mods</a> into that <b>mods</b> folder. Don't unzip them.</span></li>
+        <li><b>Point Minecraft at It</b><span>In the Minecraft Launcher, open <b>Installations</b> and edit the NeoForge one. Set <b>Game Directory</b> to your Neoplex folder. Under <b>More Options</b>, change <code>-Xmx2G</code> to <code>-Xmx6G</code>.</span></li>
+        <li><b>Play</b><span>Save it, select it and press <b>Play</b>.</span></li>
+      </ol></div>
+    </details>
+    <details name="topic" id="files">
+      <summary><h2>The Mods</h2><span>{{FILE_COUNT}} downloads</span></summary>
+      <div class="fold"><p>Each link downloads the exact file from Modrinth or CurseForge. Links you've clicked turn gray.</p>
+        <ul class="files" data-version="{{VERSION}}">{{FILES}}</ul>
+        <h3>Optional</h3>
+        <p>Sound Physics adds echoes. For a longer view distance on a strong Windows or Linux PC, get all of the others together.</p>
+        <ul class="files" data-version="{{VERSION}}">{{FILES_OPTIONAL}}</ul></div>
+    </details>
+    <details name="topic" id="prism">
+      <summary><h2>With Prism Launcher</h2><span>Gets every mod for you</span></summary>
+      <div class="fold"><p><a href="https://prismlauncher.org/download/">Prism Launcher</a> is a free launcher by other people. Set up this way, it checks for updates each time you play.</p><ol class="steps">
+        <li><b>Add an Instance</b><span>Choose Minecraft {{MC}} and NeoForge {{NEOFORGE}}.</span></li>
+        <li><b>Add the Installer</b><span>Download <a href="https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar">packwiz-installer-bootstrap.jar</a>. Right-click the instance, press <b>Folder</b>, and put the file in its <b>minecraft</b> folder.</span></li>
+        <li><b>Paste the Command</b><span>Press <b>Edit</b>, then <b>Settings</b>, then <b>Custom Commands</b>. Turn them on and paste the line below into <b>Pre-launch command</b>.</span></li>
+        <li><b>Set the Memory</b><span>In the same Settings, set the maximum memory to 6144 MiB.</span></li>
+        <li><b>Launch</b><span>Pick any optional mods when it asks.</span></li>
+      </ol>
+        <pre><code>"$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/SpikemenDan/neoplex/main/pack/packwiz/pack.toml</code></pre></div>
+    </details>
+    <details name="topic" id="updating">
+      <summary><h2>Updating</h2><span>By hand, it won't update itself</span></summary>
+      <div class="fold"><p>When the version on this page changes:</p><ul><li>Empty your <b>mods</b> folder and download the mods again.</li><li>Unzip <b>Neoplex Files</b> over your folder. Skip <b>options.txt</b> to keep your own settings and keys.</li><li>If the NeoForge number changed, install that too and set its Game Directory again.</li></ul><p>Your worlds stay where they are.</p></div>
+    </details>
+  </div>
+</section>

@@ -8,7 +8,7 @@ To swap a picture, replace its file in img/ and remove it from images.json (or c
 The mod list comes from the pack's packwiz files, so it always matches the pack. Names and
 descriptions are in mods.json; a mod that isn't there yet is listed under "More Mods".
 """
-import argparse, html, json, re, shutil, subprocess, tomllib
+import argparse, html, json, re, shutil, subprocess, tomllib, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,7 +23,7 @@ DOWNLOADS = {
     "SERVER_MAC": ("Mac", "https://github.com/SpikemenDan/neoplex/releases/latest/download/Neoplex-Server-Mac.zip"),
 }
 
-TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods", "host"])]
+TABS = [("Rules", ["rules", "status"]), ("Government", ["laws"]), ("Economy", ["land", "money"]), ("Guide", ["commands", "mods", "manual", "host"])]
 
 HERE = Path(__file__).parent
 ap = argparse.ArgumentParser()
@@ -34,6 +34,7 @@ esc = html.escape
 pack = tomllib.loads((pack_dir / "pack.toml").read_text())
 info = json.loads((HERE / "mods.json").read_text())
 groups = {t: [] for t in info["types"] + ["More Mods"]}
+files = []  # every mod's download, for installing by hand
 
 for f in sorted((pack_dir / "mods").glob("*.pw.toml")):
     t = tomllib.loads(f.read_text())
@@ -49,6 +50,7 @@ for f in sorted((pack_dir / "mods").glob("*.pw.toml")):
     assert link, f"no mod page for {t['filename']}: add it to \"curseforge\" in mods.json"
     label = f'<a href="{link}">{esc(name)}</a>'
     groups[kind].append((name, label, desc, optional))
+    files.append((name, t["download"]["url"], t["filename"], t.get("option", {}).get("optional", False)))
 
 libs = groups.pop("Libraries")
 out = []
@@ -76,7 +78,11 @@ for slug, p in credits["projects"].items():
     cards.append(f'<section><h2><a href="https://modrinth.com/project/{slug}">{esc(p["name"])}</a></h2>'
                  f'<p>By {esc(p["by"])}. License: <a href="{link}">{p["license"]}</a></p><div class="thumbs">{thumbs}</div></section>')
 
-values = {"CREDITS": "\n".join(cards), "MODS": "\n".join(out), "LIBS": ", ".join(l for _, l, _, _ in libs), "COUNT": str(count), "VERSION": esc(pack["version"]),
+def links(optional):
+    return "".join(f'<li><a href="{esc(url)}">{esc(name)}</a></li>' for name, url, _, o in sorted(files, key=lambda f: f[0].lower()) if o == optional)
+
+values = {"FILES": links(False), "FILES_OPTIONAL": links(True), "FILE_COUNT": str(sum(not o for *_, o in files)),
+          "NEOFORGE": esc(pack["versions"]["neoforge"]), "CREDITS": "\n".join(cards), "MODS": "\n".join(out), "LIBS": ", ".join(l for _, l, _, _ in libs), "COUNT": str(count), "VERSION": esc(pack["version"]),
           "MC": esc(pack["versions"]["minecraft"]), "UPDATED_ISO": updated.isoformat(),
           "UPDATED": f"{updated:%B} {updated.day}, {updated:%Y at %H:%M} UTC", **buttons}
 
@@ -113,4 +119,12 @@ for name, (meta, body) in pages.items():
     (dist / f"{name}.html").write_text(page)
 for f in ("style.css", "site.js", "icon.svg", "touch-icon.png"): shutil.copy(HERE / f, dist / f)
 for d in ("fonts", "img"): shutil.copytree(HERE / d, dist / d)
+
+# Our own files for a manual install: our mods and the settings. Other people's mods are only linked, never copied here.
+with zipfile.ZipFile(dist / "Neoplex-Files.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(pack_dir.rglob("*")):
+        rel = f.relative_to(pack_dir).as_posix()
+        if f.is_file() and rel not in ("pack.toml", "index.toml") and not rel.endswith(".pw.toml"):
+            assert not rel.endswith(".jar") or rel.startswith("mods/neoplex-"), f"{rel} isn't ours to share"
+            z.write(f, rel)
 print(f"Built {len(pages)} pages for pack {pack['version']} with {count} mods")
