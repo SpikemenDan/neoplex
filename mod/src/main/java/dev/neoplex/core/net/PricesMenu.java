@@ -131,7 +131,7 @@ final class PricesMenu {
      * a greyed line saying where it's sold.
      */
     private static Row entry(String id, String name, String m, String where) {
-        if (m.equals(where)) return Row.link(id, name, shortPrice(id), GREEN, MenuPayload.PAGE + "i:" + m + ":" + id);
+        if (m.equals(where)) return Row.link(id, name, worth(one(id)), WHITE, MenuPayload.PAGE + "i:" + m + ":" + id);
         if (where == null) return Row.link(id, name, "Worth " + worth(DeathService.unitValue(id)), GREY, MenuPayload.PAGE + "i:" + m + ":" + id);
         return Row.row(id, name, "Sold at the " + marketName(where), ELSEWHERE);
     }
@@ -153,12 +153,11 @@ final class PricesMenu {
         if (percent > 0 && DeathService.countsContents(s)) out.add(Row.note("What's inside it counts too."));
     }
 
-    private static String shortPrice(String id) {
-        if (Warehouse.importGood(id)) return "Costs " + Economies.fmt(Warehouse.importPrice(id, 1));
-        if (!Warehouse.bought(id)) return "Not Buying";
-        long one = Warehouse.sellQuote(id, 1);
-        return one > 0 ? "Pays " + Economies.fmt(one) : "Pays " + Economies.fmt(Warehouse.sellQuote(id, 64)) + " per 64";
-    }
+    /** What one costs now, fractions and all, so a list's numbers run down with its order. */
+    private static double one(String id) { return Warehouse.importGood(id) ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id); }
+
+    /** "8 for 17 Plex", or "119 Plex" when they trade one at a time. */
+    private static String bundled(int n, long price) { return (n > 1 ? n + " for " : "") + Economies.fmt(price); }
 
     private static List<Row> search(ServerPlayer p, String m, String text) {
         List<Row> out = new ArrayList<>();
@@ -192,17 +191,17 @@ final class PricesMenu {
         String where = market(id);
         if (where == null) { untraded(out, s, id); return out; }
         if (!where.equals(m)) out.add(Row.note("This is sold at the " + marketName(where) + "."));
+        int bundle = MarketList.bundle(id); // how many trade at once
         if (Warehouse.importGood(id)) {
-            out.add(Row.row(COIN, "The Farmer's Market Sells It For", Economies.fmt(Warehouse.importPrice(id, 1)) + " Each", WHITE));
+            out.add(Row.row(COIN, "The Market Sells", bundled(bundle, Warehouse.importPrice(id, bundle)), WHITE));
             out.add(Row.note("The market never buys this."));
             return out;
         }
         boolean food = s.has(DataComponents.FOOD);
         long stock = Warehouse.stock(id), normal = Math.max(1, Math.round(Warehouse.target(id)));
-        long one = Warehouse.sellQuote(id, 1);
-        if (Warehouse.bought(id)) out.add(Row.row(COIN, "The Market Pays", one > 0 ? Economies.fmt(one) + " Each" : Economies.fmt(Warehouse.sellQuote(id, 64)) + " per 64", GREEN));
-        else out.add(Row.row(COIN, "The Market Pays", "Not Buying Right Now", GREY));
-        out.add(Row.row(COIN, "It Sells For", stock > 0 ? Economies.fmt(Warehouse.buyQuote(id, 1, food)) + " Each" : "None in Stock", stock > 0 ? WHITE : GREY));
+        long pays = Warehouse.bought(id) ? Warehouse.sellQuote(id, bundle) : 0;
+        out.add(Row.row(COIN, "The Market Pays", pays > 0 ? bundled(bundle, pays) : "Not Buying Right Now", pays > 0 ? GREEN : GREY));
+        out.add(Row.row(COIN, "The Market Sells", stock >= bundle ? bundled(bundle, Warehouse.buyQuote(id, bundle, food)) : "None in Stock", stock >= bundle ? WHITE : GREY));
         out.add(Row.row("minecraft:chest", "In Stock", stock + " of a Normal " + normal, WHITE));
         out.add(Row.bar(stock, normal));
         Series h = PPData.get(server).hourly.get(id);

@@ -45,6 +45,27 @@ public final class StockMath {
     /** Spurs charged to a buyer: rounded up. */
     public static long charge(double exact) { return (long) Math.ceil(exact - 1e-9); }
 
+    /** The sizes goods trade in. */
+    private static final int[] BUNDLES = {1, 8, 16, 64};
+    public static final double BUNDLE_WORTH = 4;
+
+    /** How many of an item trade at once: the smallest bundle worth 4 or more at its normal price, so no sale rounds to nothing. */
+    public static int bundle(double normalPrice, int maxStack) {
+        int n = 1;
+        for (int b : BUNDLES) {
+            if (b > maxStack) break;
+            n = b;
+            if (b * normalPrice >= BUNDLE_WORTH - 1e-9) break;
+        }
+        return n;
+    }
+
+    /** The amounts on a shop's buttons: one bundle, a few, and a full stack. */
+    public static int[] amounts(int bundle, int maxStack) {
+        int mid = bundle == 1 ? 8 : 32, most = Math.max(bundle, maxStack / bundle * bundle);
+        return mid > bundle && mid < most ? new int[] {bundle, mid, most} : most > bundle ? new int[] {bundle, most} : new int[] {bundle};
+    }
+
     /** An age bonus on a sale, rounded down, so selling one at a time never earns more than selling a stack. */
     public static long agedBonus(long payout, double bonus) { return (long) Math.floor(payout * bonus + 1e-9); }
 
