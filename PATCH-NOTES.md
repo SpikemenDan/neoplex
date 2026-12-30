@@ -2,6 +2,20 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.56 (December 30, 2026)
+
+- **Market and bank books:** they open as a clean two-page book in the middle of the screen, with buttons that say what they do, like Sell 8. Hover over one to see the money. The All Items tab shows everything both markets trade, with a search and 7-day graphs.
+- **Bundles:** goods trade 1, 8, 16 or 64 at a time, so a sale never pays nothing. Foods that don't stack trade one at a time. The price of one item shows 2 decimals at most.
+- **What the markets trade:** wood and bamboo moved to the farmer's market. Mob drops from the whole pack and pufferfish can be sold too.
+- **Stock:** market buildings need one kind of chest now. Players sell into Stock and buy from it, and what a player sells goes on sale after an hour. Shops that are already set up keep their chests.
+- **Neoplex menu (J):** simpler pages with a few boxes each, in smooth text. Prices shows what each market trades in slots, like a chest. The land map shows all the land you've explored, your face where you are, and thick borders on the chunks you pick.
+- **Teams:** there's one kind of team now. Make one on the Your Team page of the Land tab to share your land and see each other on the map. Parties you already have are your team. Old quest teams are closed, and everyone in one keeps its finished quests.
+- **Land Access:** on the Land tab, choose who can build, open chests and doors, pick crops and use animals: only you, your team, friends or everyone. You can also block players. The President and Infrastructure Minister have the same page for government land.
+- **Quests are your own:** every quest pays each player for their own progress, and one checkmark means done.
+- **Outskirts and borders:** the name under the minimap says whose Outskirts you're in, and if you can't buy land there, the message says who to ask. The yellow line is gone. Land borders are one connected line with a soft light. The 5 second countdown shows right away when you leave a Safe Zone.
+- **Map:** only your team shows on the minimap and the M map. The cave view only shows caves you've been near, so caves from before this update come back when you walk through them again. The map no longer flickers when you jump in a cave or goes black inside a house.
+- **Sorting:** sort a chest, backpack or your inventory with the button next to it or a middle click, and hold Shift and drag to move many stacks. This is off in market, bank, trade and warrant screens.
+
 ## 0.1.55 (December 30, 2026)
 
 - **Food variety gives bonuses now.** The more different foods you have eaten lately, the higher your food score. At 3 you get an extra heart, then Strength at 5, Regeneration at 7, Speed at 10, extra toughness at 13, Strength II at 18, and another heart at 25 and at 31. Eating the same food again fills you just as much, but your score slowly drops if you don't mix it up. Drinks count too. Your score starts over when you die.

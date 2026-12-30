@@ -44,13 +44,14 @@ public final class MenuData {
         // Status
         List<Row> st = new ArrayList<>();
         boolean settler = r.status == Status.PROTECTED;
-        st.add(Row.heading("Status", Economies.fmt(eco.bank(p.getUUID())), WHITE)); // the count on the folder's corner
+        st.add(Row.heading("Status", "", WHITE));
         st.add(Row.heading(p.getGameProfile().getName(), settler ? "Settler" : "Drifter", settler ? GREEN : RED));
+        st.add(Row.half("Money"));
         st.add(Row.row(COIN, "Bank", Economies.fmt(eco.bank(p.getUUID())), WHITE));
         st.add(Row.row("minecraft:bundle", "Carried", Economies.fmt(eco.carried(p)), WHITE));
-        st.add(Row.section(""));
-        st.add(Row.row("minecraft:totem_of_undying", settler ? "Insurance per Play Day" : "Insurance", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) : "Not insured", settler ? WHITE : GREY));
-        st.add(Row.row("minecraft:paper", "Debt", Economies.fmt(Math.max(0, r.debt)), r.debt > 0 ? RED : GREEN));
+        if (r.debt > 0) st.add(Row.row("minecraft:paper", "Debt", Economies.fmt(r.debt), RED));
+        st.add(Row.half("Insurance"));
+        st.add(Row.row("minecraft:totem_of_undying", settler ? "Per Play Day" : "Not Insured", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) : "", settler ? WHITE : GREY));
         List<Row> top = new ArrayList<>(), after = new ArrayList<>();
         if (r.pendingStatus != null) {
             Duration left = Duration.ofMillis(Math.max(0, r.switchAtMillis - System.currentTimeMillis()));
@@ -64,7 +65,6 @@ public final class MenuData {
             top.add(Row.action(settler ? "Switch to Drifter" : "Become a Settler",
                     settler ? Row.confirm("Become a Drifter?", "You stop being insured" + when + ". After that, dying drops what you carry, and your land starts costing " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk. You can cancel until then.", "Become a Drifter", "pp status drifter")
                             : Row.confirm("Become a Settler?", "You pay " + Economies.fmt(join) + " now (bank " + Economies.fmt(bank) + " → " + Economies.fmt(bank - join) + "), then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " for each day you play. Insurance starts" + when + ", and cancelling before then refunds the " + Economies.fmt(join) + ".", "Pay " + Economies.fmt(join), "pp status settler")));
-            if (!settler && join > 0) after.add(Row.note("Joining costs " + Economies.fmt(join) + " now, then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " a day played." + (hours > 0 ? " It starts in " + hours + " h, and cancelling before then refunds it." : "")));
         }
         if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
         st.addAll(2, top);
@@ -86,6 +86,7 @@ public final class MenuData {
         } else if (!r.notices.isEmpty()) {
             int unread = 0;
             for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
+            st.add(Row.section(""));
             st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
                     dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
         }
@@ -99,8 +100,7 @@ public final class MenuData {
         List<Row> b = new ArrayList<>();
         List<String> placed = PlacedBounties.describe(server);
         String today = BountyService.describe(server).getString();
-        int openB = placed.size() + (today.startsWith("No ") ? 0 : 1);
-        b.add(Row.heading("Bounties", openB + (openB == 1 ? " Open Bounty" : " Open Bounties"), WHITE));
+        b.add(Row.heading("Bounties", "", WHITE));
         b.add(Row.section("Today's Bounty"));
         b.add(Row.note(today));
         b.add(Row.section("Placed by Players"));
@@ -110,7 +110,7 @@ public final class MenuData {
             if (i > 0 && j > i) b.add(Row.row("minecraft:skeleton_skull", line.substring(i + 4, j), line.substring(j + 2), CORAL));
             else b.add(Row.note(line));
         }
-        b.add(Row.note("Place one with /bounty place <player> <amount>. It's paid from your bank up front."));
+        b.add(Row.note("Place one with /bounty place <player> <amount>, paid from your bank."));
         tabs.add(new Tab("Bounties", b));
 
         // Prices

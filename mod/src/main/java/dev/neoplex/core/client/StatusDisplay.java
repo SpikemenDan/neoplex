@@ -81,7 +81,7 @@ public final class StatusDisplay {
         }
 
         @SubscribeEvent
-        public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.current = null; ClientStatus.outskirts = null; }
+        public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.current = null; ClientStatus.outskirts = ""; }
     }
 
     /** One piece of a display row: an item icon, the zone shield, or text. */

@@ -276,8 +276,7 @@ public final class Buildings {
             case "market", "farm" -> {
                 PPData.Counter c = d.counters.get(id);
                 if (Warehouse.contains(c.intake, key) || Warehouse.contains(c.shelf, key) || d.vaults.contains(key)) return "That's already linked.";
-                if (c.intake == null || c.intake.isEmpty()) { c.intake = key; what = "Intake Chest"; }
-                else if (c.shelf == null || c.shelf.isEmpty()) { c.shelf = key; what = "Shelf Chest"; }
+                if (c.intake == null || c.intake.isEmpty()) { c.intake = key; what = "Stock Chest"; }
                 else { d.vaults.add(key); what = "warehouse storage"; }
                 Warehouse.forceLoad(server, key, true);
             }
@@ -360,8 +359,8 @@ public final class Buildings {
         switch (kind(b)) {
             case "market", "farm" -> {
                 out.add(new Object[] {"Counter Book on a Lectern", c != null && c.pos != null && !c.pos.isEmpty(), c != null && c.pos != null && !c.pos.isEmpty() ? "Done" : "Missing"});
-                out.add(new Object[] {"Intake Chest", c != null && c.intake != null && !c.intake.isEmpty(), c != null && c.intake != null && !c.intake.isEmpty() ? "Done" : "Not Marked Yet"});
-                out.add(new Object[] {"Shelf Chest", c != null && c.shelf != null && !c.shelf.isEmpty(), c != null && c.shelf != null && !c.shelf.isEmpty() ? "Done" : "Not Marked Yet"});
+                boolean stock = stock(c) != null;
+                out.add(new Object[] {"Stock Chest", stock, stock ? "Done" : "Not Marked Yet"});
             }
             case "bank" -> {
                 out.add(new Object[] {"Bank Book on a Lectern", c != null && c.pos != null && !c.pos.isEmpty(), c != null && c.pos != null && !c.pos.isEmpty() ? "Done" : "Missing"});
@@ -399,11 +398,19 @@ public final class Buildings {
         if (b == null) return out;
         PPData d = PPData.get(server);
         PPData.Counter c = d.counters.get(id);
-        if (c != null) for (String k : Warehouse.split(c.intake)) out.add(new String[] {kind(b).equals("bank") ? "Vault" : "Intake Chest", k});
-        if (c != null) for (String k : Warehouse.split(c.shelf)) out.add(new String[] {"Shelf Chest", k});
+        if (c != null) for (String k : Warehouse.split(c.intake)) out.add(new String[] {kind(b).equals("bank") ? "Vault" : "Stock Chest", k});
+        if (c != null) for (String k : Warehouse.split(c.shelf)) out.add(new String[] {"Stock Chest", k});
         for (String k : d.vaults) if (inPlot(b, k)) out.add(new String[] {"Storage", k});
         if (kind(b).equals("dock")) for (String k : Shipping.docks(server).getAllKeys()) if (inPlot(b, k)) out.add(new String[] {"Dock of " + Shipping.docks(server).getCompound(k).getString("name"), k});
         return out;
+    }
+
+    /** A shop's Stock: every chest marked for it, those marked intake or shelf before the two became one included. Null when there's none. */
+    private static String stock(PPData.Counter c) {
+        if (c == null) return null;
+        Set<String> all = new java.util.LinkedHashSet<>(Warehouse.split(c.intake));
+        all.addAll(Warehouse.split(c.shelf));
+        return all.isEmpty() ? null : String.join(";", all);
     }
 
     /** What needs attention now. */
@@ -426,14 +433,18 @@ public final class Buildings {
         for (Object[] step : checklist(server, id)) if (!(Boolean) step[1]) return out; // no alerts while it's still being set up
         PPData.Counter c = PPData.get(server).counters.get(id);
         if (c != null && (kind(b).equals("market") || kind(b).equals("farm"))) {
-            var shelf = c.shelf == null || c.shelf.isEmpty() ? null : Warehouse.handler(server, c.shelf);
-            if (shelf != null && isEmpty(shelf)) out.add("The shelf is empty");
-            var intake = c.intake == null || c.intake.isEmpty() ? null : Warehouse.handler(server, c.intake);
-            if (intake != null && isFull(intake)) out.add("The intake is full, so players can't sell");
+            var stock = Warehouse.handler(server, String.join(";", Warehouse.stockKeys(c)));
+            if (stock != null && isEmpty(stock)) out.add("The Stock is empty");
+            if (stock != null && isFull(stock)) out.add("The Stock is full, so players can't sell");
+            var wrong = new TreeSet<>(Warehouse.misplaced(server, c).keySet());
+            if (!wrong.isEmpty()) { // named without counts, so it only alerts again when something new turns up
+                String first = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(wrong.first()))).getHoverName().getString();
+                out.add(first + (wrong.size() > 1 ? " and " + (wrong.size() - 1) + " more belong" : " belongs") + " at the " + ("farm".equals(c.kind) ? "government" : "farmer's") + " market");
+            }
         }
         if (kind(b).equals("warehouse") || kind(b).equals("market") || kind(b).equals("farm")) {
-            var missing = Warehouse.audit(server, false);
-            if (missing != null && !missing.isEmpty()) out.add(missing.size() + (missing.size() == 1 ? " item is" : " items are") + " missing from storage");
+            long missing = Warehouse.audit(server, false).values().stream().filter(gap -> gap < 0).count(); // extra goods that staff put in aren't missing
+            if (missing > 0) out.add(missing + (missing == 1 ? " item is" : " items are") + " missing from storage");
         }
         return out;
     }

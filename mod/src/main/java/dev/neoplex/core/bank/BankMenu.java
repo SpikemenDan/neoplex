@@ -6,9 +6,13 @@ import dev.neoplex.core.data.PlayerRecord;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Economy;
 import dev.neoplex.core.economy.NumismaticsEconomy;
+import dev.neoplex.core.market.CounterBook;
+import dev.neoplex.core.net.LecternPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -38,26 +42,37 @@ import java.util.List;
 public final class BankMenu extends ChestMenu {
     private static final int BALANCE = 1, DEBT = 3, CREDIT = 5, INTEREST = 7;
     private static final int DEPOSIT = 10, FIRST_COIN = 12; // coins in slots 12..17, smallest first
-    private static final int ORDER = 19, PAY_ALL = 21, PAY_64 = 23, CLOSE = 26;
+    private static final int TAKE = 18, ORDER = 19, PAY_ALL = 21, PAY_64 = 23, CLOSE = 26;
 
     private final ServerPlayer player;
     private final SimpleContainer display;
     private final List<String> coinIds; // smallest first
 
     /** Opened from a certified bank book on a lectern or from an ATM; ctx says where coins go. */
-    public static void open(ServerPlayer player, AtmService.Context ctx) {
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new BankMenu(id, inv, (ServerPlayer) p, ctx),
+    public static void open(ServerPlayer player, AtmService.Context ctx) { open(player, ctx, null, null); }
+
+    /** From a bank book: which book, and the lectern it's on. */
+    public static void open(ServerPlayer player, AtmService.Context ctx, String book, net.minecraft.core.BlockPos lectern) {
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new BankMenu(id, inv, (ServerPlayer) p, ctx, book, lectern),
                 Component.literal(ctx.label())));
     }
 
     private final AtmService.Context ctx;
+    private final String book;
+    private final net.minecraft.server.level.ServerLevel level;
+    private final net.minecraft.core.BlockPos lectern;
+    private String said = "";
+    private int saidCount;
 
-    private BankMenu(int id, Inventory inv, ServerPlayer player, AtmService.Context ctx) {
-        this(id, inv, player, new SimpleContainer(27), ctx);
+    private BankMenu(int id, Inventory inv, ServerPlayer player, AtmService.Context ctx, String book, net.minecraft.core.BlockPos lectern) {
+        this(id, inv, player, new SimpleContainer(27), ctx, book, lectern);
     }
 
-    private BankMenu(int id, Inventory inv, ServerPlayer player, SimpleContainer display, AtmService.Context ctx) {
+    private BankMenu(int id, Inventory inv, ServerPlayer player, SimpleContainer display, AtmService.Context ctx, String book, net.minecraft.core.BlockPos lectern) {
         super(MenuType.GENERIC_9x3, id, inv, display, 3);
+        this.book = book;
+        this.lectern = lectern;
+        this.level = player.serverLevel();
         this.player = player;
         this.ctx = ctx;
         this.display = display;
@@ -100,8 +115,46 @@ public final class BankMenu extends ChestMenu {
         display.setItem(ORDER, icon(r.cashFirst ? Items.GOLD_NUGGET : Items.GOLD_BLOCK,
                 "Pay with: " + (r.cashFirst ? "cash first, then bank" : "bank first, then cash"), ChatFormatting.YELLOW,
                 "Used for fees, land, tax, fines and death penalties", "Click to switch"));
+        boolean take = book != null && CounterBook.mayTake(player, book);
+        if (take) display.setItem(TAKE, icon(Items.WRITTEN_BOOK, "Take the book", ChatFormatting.YELLOW, "The bank closes until you put", "it back on a lectern."));
         display.setItem(CLOSE, icon(Items.BARRIER, "Close", ChatFormatting.GRAY));
         broadcastChanges();
+        if (LecternPayload.wanted(player)) LecternPayload.send(player, containerId, view(eco, r, take));
+    }
+
+    /** The same things as numbers, for the screen Neoplex Core draws. */
+    private CompoundTag view(Economy eco, PlayerRecord r, boolean take) {
+        CompoundTag t = new CompoundTag();
+        var b = book == null ? null : dev.neoplex.core.building.Buildings.get(player.getServer(), book);
+        t.putString("kind", "bank");
+        t.putString("name", b != null ? dev.neoplex.core.building.Buildings.name(b) : book != null ? book : ctx.label().startsWith("ATM") ? "ATM" : "Bank");
+        t.putString("owner", ctx.owner() == null ? "" : PPData.get(player.getServer()).player(ctx.owner()).lastName);
+        t.putDouble("fee", ctx.fee());
+        t.putLong("bank", eco.bank(player.getUUID()));
+        t.putLong("cash", eco.carried(player));
+        t.putLong("debt", Math.max(0, r.debt));
+        t.putBoolean("auto", Config.AUTO_REPAY_FROM_BANK.get());
+        t.putBoolean("cashFirst", r.cashFirst);
+        t.putInt("order", ORDER);
+        t.putInt("payAll", PAY_ALL);
+        t.putInt("pay64", PAY_64);
+        t.putInt("deposit", coinIds.isEmpty() ? -1 : DEPOSIT);
+        t.putInt("take", take ? TAKE : -1);
+        t.putString("say", said);
+        t.putInt("said", saidCount);
+        ListTag coins = new ListTag();
+        for (int i = 0; i < coinIds.size(); i++) {
+            CompoundTag c = new CompoundTag();
+            c.putString("id", coinIds.get(i));
+            c.putInt("slot", FIRST_COIN + i);
+            long value = Economies.coins().get(coinIds.get(i));
+            c.putLong("value", value);
+            c.putLong("one", value + (ctx.drawer() == null ? 0 : AtmService.feeOn(ctx, value)));
+            c.putLong("eight", value * 8 + (ctx.drawer() == null ? 0 : AtmService.feeOn(ctx, value * 8)));
+            coins.add(c);
+        }
+        t.put("coins", coins);
+        return t;
     }
 
     private static ItemStack icon(Item item, String name, ChatFormatting color, String... lore) {
@@ -136,6 +189,11 @@ public final class BankMenu extends ChestMenu {
         Economy eco = Economies.get();
         if (slot == CLOSE) {
             player.closeContainer();
+            return;
+        }
+        if (slot == TAKE && book != null && CounterBook.mayTake(player, book)) {
+            player.closeContainer();
+            player.sendSystemMessage(dev.neoplex.core.Theme.msg(CounterBook.take(player, level, lectern, book)));
             return;
         }
         if (slot == ORDER) {
@@ -178,6 +236,8 @@ public final class BankMenu extends ChestMenu {
     }
 
     private void say(String text) {
+        said = text;
+        saidCount++;
         player.displayClientMessage(Component.literal(text), true);
     }
 
@@ -188,7 +248,7 @@ public final class BankMenu extends ChestMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return p.isAlive();
+        return p.isAlive() && (book == null || book.equals(CounterBook.at(level, lectern))); // closes when the book is taken
     }
 
     @Override

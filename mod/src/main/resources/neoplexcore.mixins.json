@@ -8,6 +8,7 @@
     "AeroProtectionEventsMixin",
     "AeroCreateHelperMixin",
     "AeroCannonMixin",
+    "OpacBlockedMixin",
     "OpacBreakMixin",
     "CreateHarvestTaxMixin",
     "CheeseSliceMixin",
@@ -33,7 +34,8 @@
   "client": [
     "RecruitsNobleScreenMixin",
     "XaeroClaimLineMixin",
-    "XaeroInfoLineMixin"
+    "XaeroInfoLineMixin",
+    "XaeroOutskirtsLineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

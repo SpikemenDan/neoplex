@@ -9,9 +9,13 @@
     "SableSerializerMixin",
     "HarvestFakePlayerMixin",
     "GoggleLinesServerMixin",
-    "NoMobRagdollMixin"
+    "NoMobRagdollMixin",
+    "QuestClaimsMixin"
   ],
   "client": [
+    "client.ClientSortButtonsMixin",
+    "client.ClientSortMixin",
+    "client.MouseTweaksMixin",
     "client.OtherButtonsPanelTopMixin",
     "client.QuestButtonMixin",
     "client.QuestPanelAccess",
@@ -19,7 +23,12 @@
     "client.QuestScreenMixin",
     "client.QuestScreenStartMixin",
     "client.RewardButtonMixin",
-    "client.TaskButtonMixin"
+    "client.TaskButtonMixin",
+    "client.XaeroMinimapCaveViewMixin",
+    "client.XaeroMinimapWriterMixin",
+    "client.XaeroWorldMapCaveViewMixin",
+    "client.XaeroWorldMapWriterMixin",
+    "client.XaeroWorldSaveReaderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

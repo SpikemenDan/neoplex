@@ -51,6 +51,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   catch (e) { check('vanilla clients can join', false, e.message); return finish(); }
   await sleep(1500);
   cmd('gamerule doImmediateRespawn false');
+  cmd('gamerule doMobSpawning false'); cmd('kill @e[type=slime]'); // the flat test world's slimes kill the bots
   cmd('tp Alice 8 -60 8'); cmd('tp Bob 9 -60 8');
   cmd('ppadmin config set activeMinHours 0'); await sleep(1500); // bots haven't played 3 hours this week
   await sleep(1500);
@@ -79,6 +80,85 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     m = await run(A, `/land sell ${cx + 2},${cz}`, /Gave up|own/);
     check('giving up a chunk refunds half', m && /Gave up 1 chunk.*Refund: 17/.test(m), m);
     m = await run(A, `/land sell ${cx + 1},${cz}`, /Gave up|own/);
+  }
+  let digs, opens;
+  // Teams: an Open Parties and Claims party, run from /land team and the Your Team page
+  {
+    // A refused block looks gone to the bot, so never the one under its feet (9, 8), or it falls and the server drops its clicks.
+    digs = async (x, z = 8, P = B) => { const b = P.blockAt(new VV(x, -61, z)); if (b) await Promise.race([P.dig(b).catch(() => {}), sleep(7000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 ${z} minecraft:air`)); };
+    check("a stranger can't dig on someone's land", !(await digs(10)));
+    m = await run(B, '/land team join Alice', /no invite/);
+    check('nobody joins a team without an invite', !!m, m);
+    m = await run(A, '/land team create', /made a team/);
+    check('a player can make a team', !!m, m);
+    m = await run(A, '/land team invite Nobody_Here', /Nobody called/);
+    check('inviting a name that never played is refused', !!m, m);
+    m = await run(A, '/land team invite Bob', /Invited Bob/);
+    check('the leader can invite', !!m, m);
+    check("an invite alone doesn't open the land", !(await digs(11, 9)));
+    m = await run(B, '/land team join Alice', /joined Alice's team/);
+    check('the invited player can join', !!m, m);
+    check("team members can dig on each other's land", await digs(12));
+    m = await run(B, '/land team remove Alice', /can't remove/);
+    check("members can't remove the leader", !!m, m);
+    m = await run(A, '/land team remove Bob', /Removed Bob/);
+    check('the leader can remove a member', !!m, m);
+    check('a removed member is a stranger again', !(await digs(11)));
+    m = await run(A, '/land team disband', /disbanded/);
+    check('the leader can disband the team', !!m, m);
+    // Who can do what on your land: /land access, /land friend and /land block
+    const hand = async (item) => { cmd('kill @e[type=item]'); cmd('clear Bob'); if (item) cmd(`give Bob ${item}`); await sleep(500); const it = item && B.inventory.items().find(i => item.endsWith(i.name)); if (it) await B.equip(it, 'hand').catch(() => {}); };
+    // true when it opened, false when the land's protection said no. Null means neither happened.
+    opens = async (x, z, P = B) => {
+      for (let n = 0; n < 3; n++) {
+        let win = null; const got = w => { win = w; }; P.on('windowOpen', got); P.chatLog.length = 0;
+        const refused = () => P.chatLog.some(l => /not allowed to interact|belongs to someone else/.test(l));
+        await P.activateBlock(P.blockAt(new VV(x, -60, z))).catch(() => {}); for (let i = 0; i < 10 && !win && !refused(); i++) await sleep(100);
+        P.removeListener('windowOpen', got); if (win) P.closeWindow(win); await sleep(200);
+        if (win || refused()) return !!win;
+      }
+      return null;
+    };
+    const flips = async () => { cmd('setblock 8 -60 6 minecraft:lever[face=floor,powered=false]'); for (let n = 0; n < 3; n++) { B.chatLog.length = 0; await sleep(400); await B.activateBlock(B.blockAt(new VV(8, -60, 6))).catch(() => {}); await sleep(400); if (/passed/i.test(await runConsole('execute if block 8 -60 6 minecraft:lever[powered=true]'))) return true; if (B.chatLog.some(l => /not allowed to interact|belongs to someone else/.test(l))) return false; } return null; };
+    const reaps = async () => { cmd('setblock 7 -61 7 minecraft:farmland'); cmd('setblock 7 -60 7 minecraft:wheat[age=7]'); await sleep(500); const b = B.blockAt(new VV(7, -60, 7)); await Promise.race([B.dig(b).catch(() => {}), sleep(2000)]); await sleep(400); return /passed/i.test(await runConsole('execute if block 7 -60 7 minecraft:air')); };
+    const milks = async () => {
+      await hand('minecraft:bucket'); const cow = Object.values(B.entities).find(e => e.name === 'cow'); if (!cow) return 'no cow';
+      await B.lookAt(cow.position.offset(0, 1, 0)); for (let n = 0; n < 3; n++) { B.useOn(cow); await sleep(500); if (B.inventory.items().some(x => x.name === 'milk_bucket')) return true; } return false;
+    };
+    const land = async (c, re) => { m = await run(A, '/land ' + c, re); if (!m) check('/land ' + c, false, A.chatLog.join(' | ')); return m; };
+    cmd('setblock 10 -60 10 minecraft:chest'); cmd('setblock 7 -60 9 minecraft:barrel'); cmd('summon minecraft:cow 9.5 -60 6.5 {NoAI:1b}'); cmd('tp Bob 9 -60 8'); await hand(); await sleep(800);
+    check('a stranger opens no chests, levers or crops', (await opens(10, 10)) === false && (await flips()) === false && !(await reaps()));
+    check("a stranger can't milk someone's cow", (await milks()) === false);
+    await land('access chests everyone', /Open Chests: Everyone/); await hand();
+    check('chests open to everyone open for a stranger', await opens(10, 10));
+    check('barrels count as chests', await opens(7, 9));
+    check('chests alone open nothing else', (await flips()) === false && !(await digs(6)));
+    await land('block add Bob', /Blocked Bob/);
+    check("a blocked player can't use what's open to everyone", (await opens(10, 10)) === false);
+    await land('friend add Bob', /Bob is now a friend/); // also unblocks him
+    check('adding a friend unblocks them', await opens(10, 10));
+    await land('access chests friends', /Open Chests: Friends/);
+    check('friends open chests set to friends', await opens(10, 10));
+    await land('friend remove Bob', /Removed Bob/);
+    check('chests set to friends stay shut for others', (await opens(10, 10)) === false);
+    await land('access doors everyone', /Doors and Buttons: Everyone/); await land('access crops everyone', /Harvest Crops: Everyone/); await land('access animals everyone', /Animals and Villagers: Everyone/);
+    check('doors and buttons can be opened to everyone', await flips());
+    check('crops can be opened to everyone', await reaps());
+    check('animals can be opened to everyone', (await milks()) === true);
+    await hand(); await land('friend add Bob', /Bob is now a friend/); await land('access build friends', /Build and Break: Friends/);
+    check('friends can build when building is set to friends', await digs(9, 9));
+    check('building includes chests', /like Build and Break/.test(await land('access chests me', /Open Chests/) || '') && await opens(10, 10));
+    await land('access build everyone', /Build and Break: Everyone/); await land('block add Bob', /Blocked Bob/);
+    check("a blocked player can't build on land open to everyone", !(await digs(5)) && (await opens(10, 10)) === false && (await flips()) === false);
+    await land('team create', /made a team/); await land('team invite Bob', /Invited Bob/); await run(B, '/land team join Alice', /joined/); await land('access build team', /Build and Break: Team/);
+    check('blocking works on a teammate too', !(await digs(5)) && (await opens(10, 10)) === false);
+    await land('block remove Bob', /Unblocked Bob/);
+    check('unblocking gives it back', await digs(10, 7));
+    check('blocking yourself is refused', !!(await land('block add Alice', /That's you/)));
+    await land('team disband', /disbanded/); for (const w of ['doors', 'crops', 'animals']) await land(`access ${w} me`, /Team/);
+    cmd('kill @e[type=cow]'); for (const b of ['10 -60 10', '7 -60 9', '8 -60 6', '7 -60 7']) cmd(`setblock ${b} minecraft:air`); for (const at of ['9 -61 9', '10 -61 7']) cmd(`setblock ${at} minecraft:grass_block`); cmd('setblock 7 -61 7 minecraft:grass_block'); cmd('clear Bob'); await sleep(500);
+    cmd('kill @e[type=item]'); // the dug dirt, so it isn't counted as a death drop later
+    cmd('setblock 10 -61 8 minecraft:grass_block'); cmd('setblock 11 -61 8 minecraft:grass_block'); cmd('setblock 12 -61 8 minecraft:grass_block'); await sleep(500);
   }
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);
@@ -228,6 +308,17 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     await B.clickWindow(iron, 0, 1); // shift-click sells the stack
     m = await said(B, /Sold|full|closed|can't/);
     check('counter buys iron from the player at the stock price', m && /Sold 10 Iron Ingot for 79/.test(m), m);
+    cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
+    m = await said(B, /Sold|full|closed|doesn't/);
+    check("the government market sends wood to the farmer's market", m && /Try the farmer's market/.test(m), m);
+    cmd('give Bob minecraft:rabbit_hide 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rabbit_hide'), 0, 1);
+    m = await said(B, /Sold|full|closed|doesn't/);
+    check('the government market buys rabbit hide, a mob drop', m && /Sold 8 Rabbit Hide for \d+/.test(m), m);
+    cmd('item replace block 303 -61 301 container.20 with minecraft:oak_log 16'); await sleep(2500);
+    check("wood left on the government market's shelf isn't sold there", !cw.slots.some((it, i) => i < 54 && it && it.name === 'oak_log'), '');
+    cmd('item replace block 303 -61 301 container.20 with minecraft:air'); cmd('clear Bob minecraft:oak_log'); await sleep(500);
     B.closeWindow(cw); await sleep(500);
   }
   m = await run(B, '/pp', /Bank:/);
@@ -236,8 +327,21 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('give Bob minecraft:iron_ingot 1'); await sleep(500);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(B, '/price', /iron_ingot/);
-  check('/price shows the stock-based price', m && /iron_ingot: 7\.9 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
-  // Employees move stock from the intake to the shelf
+  check('/price shows the stock-based price', m && /iron_ingot: 7\.92 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
+  // What players sold waits an hour; what staff put in is for sale at once
+  cw = await openCounter(B);
+  if (cw) {
+    const listed = () => cw.slots.filter((it, i) => i < 54 && it && it.name === 'iron_ingot').map(it => it.count);
+    check('goods a player just sold are not for sale yet', listed().length === 0, listed().join());
+    B.closeWindow(cw); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 6'); await sleep(800);
+    cw = await openCounter(B) || cw;
+    check('goods staff put in are for sale at once, and only those', listed().join() === '6', listed().join());
+    B.closeWindow(cw);
+  }
+  cmd('ppadmin config set stockHoldMinutes 0'); cmd('item replace block 303 -61 301 container.0 with minecraft:air'); await sleep(5500);
+  cw = await openCounter(B);
+  if (cw) { check('when the hold is over, sold goods are for sale from the same chest', cw.slots[9] && cw.slots[9].name === 'iron_ingot' && cw.slots[9].count === 10, cw.slots[9] && cw.slots[9].count); B.closeWindow(cw); await sleep(300); }
+  cmd('ppadmin config set stockHoldMinutes 60');
   cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
   cmd('item replace block 303 -61 301 container.1 with minecraft:coal 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
   cw = await openCounter(B);
@@ -272,7 +376,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   }
   cmd('ppadmin market allow minecraft:iron_ingot');
   b0 = log.length; cmd('data get block 302 -60 300 Book'); await sleep(800);
-  check('the book updates itself with the shelf', log.slice(b0).some(l => /On the shelf/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
+  check('the book updates itself with the shelf', log.slice(b0).some(l => /In stock/.test(l) && /Iron Ingot: \d/.test(l)), log.slice(b0).join(' ').slice(0, 300));
   cmd('give Bob minecraft:writable_book 1'); await sleep(600);
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'writable_book').slot - 36); await sleep(300);
   cmd('execute as Bob run ppadmin counter book shop'); await sleep(800);
@@ -283,6 +387,35 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cw = await openCounter(B);
   check('the new book works', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
   if (cw) { B.closeWindow(cw); await sleep(300); }
+  // Taking the book off the lectern and putting it back
+  {
+    const books = b => b.inventory.items().filter(i => i.name === 'written_book').reduce((n, i) => n + i.count, 0);
+    const onLectern = async () => { const n = log.length; cmd('data get block 302 -60 300 Book.id'); await sleep(700); return log.slice(n).some(l => /written_book/.test(l)); };
+    const C = await mkBot('Cara'); // Alice is offline here
+    cmd('clear Bob'); cmd('tp Cara 301 -60 302'); await sleep(2500);
+    cw = await openCounter(B);
+    check('customers see no Take the book button', cw && !cw.slots[2], cw && cw.slots[2] && cw.slots[2].name);
+    if (cw) { await B.clickWindow(2, 0, 0).catch(() => {}); await sleep(600); }
+    check('a customer pressing that spot anyway takes nothing', books(B) === 0 && await onLectern());
+    if (cw) { B.closeWindow(cw); await sleep(300); }
+    cmd('ppadmin role set president Bob'); await sleep(800);
+    const aw = await openCounter(C);
+    let closed = false; C.once('windowClose', () => { closed = true; });
+    cw = await openCounter(B);
+    check('whoever runs the market sees Take the book', cw && cw.slots[2] && cw.slots[2].name === 'written_book', cw && cw.slots[2] && cw.slots[2].name);
+    if (cw) { await B.clickWindow(2, 0, 0).catch(() => {}); await sleep(1200); }
+    check('taking the book gives exactly one and empties the lectern', books(B) === 1 && !(await onLectern()), `${books(B)} in inventory`);
+    check('a customer with the market open is sent out when the book goes', !!aw && closed);
+    if (aw && !closed) C.closeWindow(aw);
+    const empty = await openCounter(B); // an empty lectern opens nothing (this right-click also puts the held book back)
+    const bk = B.inventory.items().find(i => i.name === 'written_book');
+    if (bk) { B.setQuickBarSlot(bk.slot - 36); await sleep(300); await B.activateBlock(B.blockAt(new V(302, -60, 300))).catch(() => {}); await sleep(1000); }
+    check('the book goes back on the lectern', !empty && books(B) === 0 && await onLectern(), `${books(B)} in inventory`);
+    cw = await openCounter(C);
+    check('and the market opens again for everyone', !!cw && /Government market/.test(JSON.stringify(cw.title)), cw && JSON.stringify(cw.title));
+    if (cw) { C.closeWindow(cw); await sleep(300); }
+    C.quit(); cmd('ppadmin role clear Bob'); await sleep(1000);
+  }
   let n0 = log.length; cmd('ppadmin treasury'); await sleep(800);
   check('money is conserved (no coins appear from nowhere)', log.slice(n0).some(l => /Coins in circulation 0 Plex/.test(l)), log.slice(n0).filter(l => /Treasury/.test(l)).join(' | '));
   n0 = log.length; cmd('ppadmin warehouse audit'); await sleep(800);
@@ -342,23 +475,43 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('execute as Bob run ppadmin counter farmbook farm'); await sleep(800);
   cmd('ppadmin counter intake farm 312 -61 301'); cmd('ppadmin counter shelf farm 313 -61 301'); await sleep(500);
   await B.lookAt(new V(312.5, -59.5, 300.5)); await B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); await sleep(1000);
-  cmd('give Bob minecraft:bread 4'); cmd('give Bob minecraft:rotten_flesh 2'); await sleep(800);
+  cmd('give Bob minecraft:bread 7'); cmd('give Bob minecraft:rotten_flesh 2'); await sleep(800);
   { const fw = await new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
     check("the farmer's market book opens the farmer's market", !!fw && /Farmer's market/.test(JSON.stringify(fw.title)), fw && JSON.stringify(fw.title));
     if (fw) {
       B.chatLog.length = 0;
+      const loaves = () => fw.slots.reduce((n, it, i) => n + (i >= 54 && it && it.name === 'bread' ? it.count : 0), 0);
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1);
-      m = await said(B, /Sold|doesn't|can't|full/);
-      check("the farmer's market buys cooked food at its stock price", m && /Sold 4 Bread for \d+/.test(m), m);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/); await sleep(500);
+      check('less than one bundle is refused, and nothing is taken', m && /Bread sells 8 at a time/.test(m) && loaves() === 7, `${m} ${loaves()} left`);
+      cmd('give Bob minecraft:bread 4'); await sleep(800);
+      B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/); await sleep(500);
+      check("the farmer's market buys cooked food at its stock price", m && /Sold 8 Bread for \d+/.test(m), m);
+      check('what is left over after a bundle stays with the player', loaves() === 3, loaves());
+      const put = async (item, n) => { cmd(`give Bob minecraft:${item} ${n}`); await sleep(800); B.chatLog.length = 0;
+        await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === item), 0, 1); return said(B, /Sold|at a time|doesn't|can't|full|only buys/); };
+      m = await put('cake', 1); check("food that doesn't stack sells one at a time", m && /Sold 1 Cake for \d+/.test(m), m);
+      m = await put('pufferfish', 8); check('pufferfish trades', m && /Sold 8 Pufferfish for \d+/.test(m), m);
+      m = await put('poisonous_potato', 8); check("poisonous potatoes don't", m && /only buys/.test(m), m);
+      m = await put('golden_apple', 1); check('a golden apple sells for what goes into it', m && /Sold 1 Golden Apple for (9\d|1[0-3]\d)/.test(m), m);
+      m = await put('enchanted_golden_apple', 1); check("an enchanted one has no recipe, so it isn't bought", m && /can't price/.test(m), m);
+      m = await put('iron_sword', 1); check("gear isn't bought", m && /only buys/.test(m), m);
+      cmd('clear Bob minecraft:poisonous_potato'); cmd('clear Bob minecraft:enchanted_golden_apple'); cmd('clear Bob minecraft:iron_sword'); await sleep(300);
+      cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
+      m = await said(B, /Sold|at a time|doesn't|can't|full/);
+      check("the farmer's market buys wood", m && /Sold 8 Oak Log for \d+/.test(m), m);
       B.chatLog.length = 0;
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rotten_flesh'), 0, 1);
       m = await said(B, /Sold|doesn't|can't/);
-      check("it doesn't buy rotten flesh", m && /only buys crops, food and drinks/.test(m), m);
+      check("it doesn't buy rotten flesh", m && /only buys crops, wood, food and drinks/.test(m), m);
       const seeds = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'wheat_seeds');
       B.chatLog.length = 0;
       if (seeds >= 0) await B.clickWindow(seeds, 1, 0);
       m = await said(B, /Bought|afford/);
-      check('seeds are imported from the Mainland and never run out', seeds >= 0 && m && /Bought 8 Wheat Seeds from the Mainland for \d+/.test(m), m + ' slot ' + seeds);
+      check('seeds are imported from the Mainland and never run out', seeds >= 0 && m && /Bought 64 Wheat Seeds from the Mainland for \d+/.test(m), m + ' slot ' + seeds);
       B.closeWindow(fw); await sleep(500);
     }
   }
@@ -472,7 +625,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('clear Alice'); cmd('give Alice minecraft:diamond_block 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'diamond_block').slot - 36);
   m = await run(A, '/price', /diamond_block/);
-  check('crafted items show a base value but no government price', m && /Base value 605/.test(m) && /players set this price/.test(m), m);
+  check('crafted items show a base value but no government price', m && /Base value 604\.8/.test(m) && /players set this price/.test(m), m);
   cmd('clear Alice'); cmd('give Alice minecraft:iron_ingot 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(A, '/chart 7d', /Chart:/);
@@ -555,7 +708,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   cmd('clear Alice'); cmd('give Alice minecraft:gunpowder 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'gunpowder').slot - 36);
   m = await run(A, '/price', /gunpowder:/);
-  check('the new target price applies and the target supply is kept', m && /gunpowder: 6\.0 each/.test(m) && /of a normal 20000\. Target price 3\.0/.test(m), m);
+  check('the new target price applies and the target supply is kept', m && /gunpowder: 6 each/.test(m) && /of a normal 20000\. Target price 3\./.test(m), m);
   cmd('clear Alice');
 
   g0 = log.length; cmd('ppadmin treasury'); await sleep(800);
@@ -814,7 +967,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   // Vintage: aged goods sell for more, the market sells them fresh, and aging bought goods never pays
   { cmd('ppadmin config set vintageCheese minecraft:pumpkin_pie'); cmd('ppadmin config set vintageDays 1');
     cmd('ppadmin config set vintageCheeseEffects minecraft:pumpkin_pie=minecraft:speed'); await sleep(2500);
-    cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:pumpkin_pie 2'); await sleep(6500);
+    cmd('clear Bob'); cmd('tp Bob 310 -60 300'); cmd('give Bob minecraft:pumpkin_pie 8'); await sleep(6500);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
     cmd('execute as Bob run ppadmin vintage age 3'); await sleep(6500);
     const openFarm = () => new Promise(res => { B.once('windowOpen', res); B.activateBlock(B.blockAt(new V(312, -60, 300))).catch(() => {}); setTimeout(() => res(null), 5000); });
@@ -825,8 +978,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       sold = await said(B, /Sold|doesn't|can't|full/);
       B.closeWindow(fw); await sleep(500);
     }
-    check('aged goods sell for more, and the sale shows the Vintage', sold && /Sold 2 Pumpkin Pie \(Vintage 3, \+30%\) for \d+/.test(sold), sold);
-    cmd('item replace block 313 -61 301 container.0 with minecraft:pumpkin_pie 4'); await sleep(1500);
+    check('aged goods sell for more, and the sale shows the Vintage', sold && /Sold 8 Pumpkin Pie \(Vintage 3, \+30%\) for \d+/.test(sold), sold);
+    cmd('item replace block 313 -61 301 container.0 with minecraft:pumpkin_pie 16'); await sleep(1500);
     fw = await openFarm();
     if (fw) {
       B.chatLog.length = 0;
@@ -835,7 +988,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       bought = await said(B, /Bought|afford|sold out/);
       B.closeWindow(fw); await sleep(500);
     }
-    check('the market sells aged goods fresh, with the aged-goods surcharge', bought && /Bought 1 Pumpkin Pie for \d+.*aged-goods surcharge/.test(bought), bought);
+    check('the market sells aged goods fresh, with the aged-goods surcharge', bought && /Bought 8 Pumpkin Pie for \d+.*aged-goods surcharge/.test(bought), bought);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300); cmd('execute as Bob run ppadmin vintage age 10'); await sleep(6500);
     fw = await openFarm();
     if (fw) {
@@ -846,10 +999,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     }
     const cost = +(((bought || '').match(/for ([\d,]+)/) || [0, '0'])[1].replace(/,/g, '')), pay = +(((resold || '').match(/for ([\d,]+)/) || [0, '1e9'])[1].replace(/,/g, ''));
     check('buying, fully aging and reselling never makes a profit', resold && /\(Vintage 10, \+50%\)/.test(resold) && pay <= cost, `bought for ${cost}, resold: ${resold}`);
-    cmd('clear Bob'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 2'); await sleep(800);
+    cmd('clear Bob'); cmd('give Bob minecraft:bread[custom_data={"brewery.beer_quality":2}] 8'); await sleep(800);
     fw = await openFarm(); let q = null;
     if (fw) { B.chatLog.length = 0; await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'bread'), 0, 1); q = await said(B, /Sold|doesn't|can't|only buys/); B.closeWindow(fw); await sleep(500); }
-    check("drinks stamped with a brewing quality still sell", q && /Sold 2 Bread for \d+/.test(q), q);
+    check("drinks stamped with a brewing quality still sell", q && /Sold 8 Bread for \d+/.test(q), q);
     cmd('clear Bob'); cmd('give Bob minecraft:pumpkin_pie[custom_data={neoplexVintage:-30L}] 1'); cmd('effect give Bob minecraft:hunger 4 255'); await sleep(4500);
     B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'pumpkin_pie').slot - 36); await sleep(300);
     await B.consume().catch(() => {}); await sleep(1000);
@@ -903,6 +1056,39 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     cmd('execute as Bob run gov land sell'); await sleep(1200);
     t0 = log.length; cmd('ppadmin treasury'); await sleep(800);
     check('giving it up refunds half to the treasury', tr() === after + 64, `${after}->${tr()}`);
+  }
+
+  { // Who can use government land: set by the officials who can buy it, never for its buildings and storage
+    const C = await mkBot('Carol'); await sleep(1500);
+    cmd('ppadmin role set economist Alice'); cmd('ppadmin role set minister Bob'); cmd('tp Bob 1400 -60 1400'); await sleep(2500);
+    cmd('execute as Bob run gov land buy'); await sleep(800); cmd('tp Bob 1450 -60 1450'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800);
+    for (const at of ['1449 -60 1448', '1401 -60 1398']) cmd(`setblock ${at} minecraft:chest`);
+    cmd('ppadmin warehouse add 1401 -60 1398'); await sleep(500);
+    cmd('tp Bob 1512 -60 1512'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800); cmd('setblock 1511 -60 1510 minecraft:chest'); cmd('execute as Bob run gov building new market'); await sleep(800);
+    const at = async (P, x) => { cmd(`tp ${P.username} ${x} -60 ${x}`); await sleep(1500); };
+    const gov = async (P, c, re) => (await run(P, '/land government ' + c, re)) || P.chatLog.join(' | ') + ' (none)';
+    const only = /Only officials who can buy government land/;
+    check("a player can't change government land", !/none/.test(await gov(C, 'access chests everyone', only)));
+    check("an official without the land power can't either", !/none/.test(await gov(A, 'access chests everyone', only)));
+    await at(C, 1450); check('government chests start closed', (await opens(1449, 1448, C)) === false);
+    m = await gov(B, 'access chests everyone', /Open Chests: Everyone/);
+    check('the minister can open government chests to everyone, and it is logged', !/none/.test(m) && /\[gov land\] Bob set Open Chests to Everyone/.test(require('fs').readFileSync(dir + '/neoplexcore-court.log', 'utf8')), m);
+    check('then anyone can open them', await opens(1449, 1448, C));
+    check('opening chests is not building', !(await digs(1451, 1449, C)));
+    await at(C, 1400); check('government storage stays closed to the public', (await opens(1401, 1398, C)) === false);
+    await at(C, 1512); check('so does every chest in a government building', (await opens(1511, 1510, C)) === false);
+    await at(A, 1400); check('officials still open it', await opens(1401, 1398, A)); await at(A, 1500);
+    m = await gov(B, 'block add Carol', /Blocked Carol/); await at(C, 1450);
+    check('the government can block a player', (await opens(1449, 1448, C)) === false, m);
+    m = await gov(B, 'block add Alice', /already works/); check("the government's own staff can't be blocked", !/none/.test(m), m);
+    m = await gov(B, 'access build everyone', /Everyone|Incorrect argument/); check("government land can't be opened for everyone to build on", /Incorrect/.test(m), m);
+    await gov(B, 'friend add Carol', /Carol is now a friend/); m = await gov(B, 'access build friends', /Build and Break: Friends/);
+    check('friends of the government can build', await digs(1448, 1450, C), m);
+    await at(C, 1400); check("but not beside its storage, and can't open it", !(await digs(1402, 1401, C)) && (await opens(1401, 1398, C)) === false);
+    cmd('ppadmin role clear Bob'); await sleep(500); m = await gov(B, 'access build government', only); check('losing the role takes the power away', !/none/.test(m), m);
+    cmd('ppadmin role set minister Bob'); await sleep(500); m = await gov(B, 'access build government', /Build and Break: Government/);
+    await at(C, 1450); check('closing it again works', !(await digs(1449, 1451, C)), m);
+    C.quit();
   }
 
   let p0 = log.length; cmd('ppadmin perf'); await sleep(800);

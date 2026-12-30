@@ -4,7 +4,7 @@
     python3 -I build.py <output jar>
 
 Wine "years" are called Vintages. quests/ holds the quest book's pictures, drawn by ../farming/quests/build_quests.py,
-and ftb_quests_theme.txt its colors and arrows.
+ftb_quests_theme.txt its colors and arrows, and quests/theme.txt the pictures of its read-and-tick steps.
 """
 import base64
 import json
@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 NAMES = {
     "vinery": {
         "tooltip.vinery.age": "Vintage %s",
@@ -53,7 +53,7 @@ def main(output):
             for language in LANGUAGES:
                 add(f"assets/{mod}/lang/{language}.json", json.dumps(names, indent=2) + "\n")
         here = Path(__file__).parent
-        add("assets/ftbquests/ftb_quests_theme.txt", (here / "ftb_quests_theme.txt").read_text())
+        add("assets/ftbquests/ftb_quests_theme.txt", (here / "ftb_quests_theme.txt").read_text() + "\n" + (here / "quests" / "theme.txt").read_text())
         for picture in sorted((here / "quests").glob("*.png")):
             add(f"assets/neoplexnames/textures/quests/{picture.name}", picture.read_bytes())
         for shape in sorted((here / "quests" / "shapes").iterdir()):

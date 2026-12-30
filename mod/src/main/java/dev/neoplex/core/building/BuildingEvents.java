@@ -34,8 +34,11 @@ public final class BuildingEvents {
             long now = System.currentTimeMillis();
             Long last = OPENED.get(k);
             if (last != null && now - last < 60_000) return;
-            OPENED.put(k, now);
-            Buildings.log(server, id, p.getGameProfile().getName() + " opened the " + s[0]);
+            server.execute(() -> { // after the click: land protection may have kept it closed
+                if (p.containerMenu == p.inventoryMenu) return;
+                OPENED.put(k, now);
+                Buildings.log(server, id, p.getGameProfile().getName() + " opened the " + s[0]);
+            });
             return;
         }
     }

@@ -18,8 +18,7 @@ public final class PriceBook {
 
     public static String fmtUnit(double v) {
         if (v < 0) return "no price yet";
-        if (v < 1) return String.format("%.2f", v);
-        return v >= 10 ? String.format("%,.0f", v) : String.format("%.1f", v);
+        return dev.neoplex.core.rules.StockMath.each(v);
     }
 
     private PriceBook() {}

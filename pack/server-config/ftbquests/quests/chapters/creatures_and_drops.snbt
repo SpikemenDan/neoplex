@@ -191,7 +191,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -229,7 +228,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -267,7 +265,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -305,7 +302,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -343,7 +339,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -381,7 +376,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -419,7 +413,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -457,7 +450,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -495,7 +487,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -533,7 +524,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -571,7 +561,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -609,7 +598,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -647,7 +635,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -685,7 +672,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -723,7 +709,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -761,7 +746,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -799,7 +783,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -837,7 +820,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -875,7 +857,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -913,7 +894,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -951,7 +931,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -989,7 +968,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1027,7 +1005,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1065,7 +1042,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1103,7 +1079,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1141,7 +1116,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1179,7 +1153,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1217,7 +1190,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1296,7 +1268,6 @@
 					tags: [
 						"neoplex_plex_10"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1307,6 +1278,10 @@
 				{
 					id: "1B134E1EDD5EC8EB"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "naturalist:plush_bear"
+					}
 				}
 			]
 			x: 9.8629d
@@ -1331,7 +1306,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1370,7 +1344,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1409,7 +1382,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1448,7 +1420,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1487,7 +1458,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1526,7 +1496,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1565,7 +1534,6 @@
 					tags: [
 						"neoplex_plex_15"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1604,7 +1572,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1643,7 +1610,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1682,7 +1648,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1721,7 +1686,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1760,7 +1724,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1799,7 +1762,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1838,7 +1800,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1877,7 +1838,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1916,7 +1876,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1955,7 +1914,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -1994,7 +1952,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2033,7 +1990,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2072,7 +2028,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2111,7 +2066,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2150,7 +2104,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2189,7 +2142,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2228,7 +2180,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2267,7 +2218,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2306,7 +2256,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2345,7 +2294,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2384,7 +2332,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2423,7 +2370,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2462,7 +2408,6 @@
 					tags: [
 						"neoplex_plex_12"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2500,7 +2445,6 @@
 					tags: [
 						"neoplex_plex_40"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2582,7 +2526,6 @@
 					tags: [
 						"neoplex_plex_120"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2593,6 +2536,10 @@
 				{
 					id: "3B5305059424D5F3"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "minecraft:zombie_head"
+					}
 				}
 			]
 			x: 24.1754d
@@ -2617,7 +2564,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2655,7 +2601,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2693,7 +2638,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2731,7 +2675,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2769,7 +2712,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2807,7 +2749,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2845,7 +2786,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2883,7 +2823,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2921,7 +2860,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2959,7 +2897,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -2997,7 +2934,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3035,7 +2971,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3073,7 +3008,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3111,7 +3045,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3149,7 +3082,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3187,7 +3119,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3225,7 +3156,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3263,7 +3193,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3301,7 +3230,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3339,7 +3267,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3377,7 +3304,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3415,7 +3341,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3453,7 +3378,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3491,7 +3415,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3529,7 +3452,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3567,7 +3489,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3605,7 +3526,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3643,7 +3563,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3681,7 +3600,6 @@
 					tags: [
 						"neoplex_plex_1"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3719,7 +3637,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3757,7 +3674,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3795,7 +3711,6 @@
 					tags: [
 						"neoplex_plex_2"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3833,7 +3748,6 @@
 					tags: [
 						"neoplex_plex_5"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3871,7 +3785,6 @@
 					tags: [
 						"neoplex_plex_5"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3909,7 +3822,6 @@
 					tags: [
 						"neoplex_plex_12"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3947,7 +3859,6 @@
 					tags: [
 						"neoplex_plex_12"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -3985,7 +3896,6 @@
 					tags: [
 						"neoplex_plex_40"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -4073,7 +3983,6 @@
 					tags: [
 						"neoplex_plex_20"
 					]
-					team_reward: true
 					type: "custom"
 				}
 			]
@@ -4084,6 +3993,10 @@
 				{
 					id: "3840DC6705187ECA"
 					type: "checkmark"
+					icon: {
+						count: 1
+						id: "aquaculture:treasure_chest"
+					}
 				}
 			]
 			x: 10.1453d

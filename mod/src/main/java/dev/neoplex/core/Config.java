@@ -101,7 +101,7 @@ public final class Config {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> VINTAGE_CHEESE, VINTAGE_CHEESE_EFFECTS, VINTAGE_NO_BONUS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_TARGETS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NOT_BOUGHT;
-    public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS;
+    public static final ModConfigSpec.IntValue STOCK_REFRESH_SECONDS, STOCK_HOLD_MINUTES;
     public static final ModConfigSpec.IntValue AUDIT_TOLERANCE;
 
     // Trading
@@ -292,11 +292,12 @@ public final class Config {
         FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
                 .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
         FARM_GOODS = b.comment("The farmer's market buys and sells every food and drink (anything with a food component) and every crop",
-                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component).",
+                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component; wood is farmed like a crop).",
                         "'*' matches anything and a leading '-' takes items back out.")
-                .defineListAllowEmpty("farmGoods", List.of("minecraft:cake", "*:*cake", "*:*_pie", "*:*wheel*", "minecraft:sugar_cane",
+                .defineListAllowEmpty("farmGoods", List.of("minecraft:cake", "*:*cake", "*:*_pie", "*:*cheese_wheel*", "minecraft:sugar_cane",
                         "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
-                        "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-minecraft:pufferfish",
+                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo",
+                        "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-solonion:*", "-supplementaries:lumisene_bottle",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
@@ -360,7 +361,8 @@ public final class Config {
                         "minecraft:cod", "minecraft:salmon", "farmersdelight:tomato", "farmersdelight:onion", "farmersdelight:cabbage",
                         "farmersdelight:rice_panicle", "ubesdelight:garlic", "ubesdelight:ginger", "ubesdelight:lemongrass", "ubesdelight:ube",
                         "numismatics:bank_terminal",
-                        "create:andesite_alloy", "create:brass_ingot", "create:rose_quartz", "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:niter", "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide"), () -> "", o -> o instanceof String);
+                        "create:andesite_alloy", "create:brass_ingot", "create:rose_quartz", "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:niter", "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide",
+                        "minecraft:rabbit_hide", "minecraft:rabbit_foot", "minecraft:magma_cream", "minecraft:breeze_rod", "minecraft:turtle_scute", "minecraft:armadillo_scute", "minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight", "minecraft:snowball", "minecraft:seagrass", "minecraft:poppy", "naturalist:antler", "naturalist:fur", "naturalist:hide", "naturalist:tooth", "naturalist:snail_shell", "naturalist:scorpion_poison_gland", "naturalist:fat", "naturalist:glow_goop", "naturalist:azure_froglass", "naturalist:crimson_froglass", "naturalist:verdant_froglass", "mynethersdelight:strider_rock", "aquaculture:arrau_turtle", "aquaculture:box_turtle", "aquaculture:starshell_turtle"), () -> "", o -> o instanceof String);
         ITEM_TARGETS = b.comment("Per-item targets, as item_id=price/supply. The target price is what the item costs at normal stock; the target",
                         "supply is how much stock is normal (bigger = the price moves more slowly). 'auto' keeps the worked-out value.",
                         "The economist changes these by vote (targetPrice and targetSupply).")
@@ -369,12 +371,14 @@ public final class Config {
         NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
                 .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
         STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
+        STOCK_HOLD_MINUTES = b.comment("What players sell to a market can't be bought until this many real minutes have passed, so staff can move it to Storage first. 0 = on sale at once")
+                .defineInRange("stockHoldMinutes", 60, 0, 10080);
         AUDIT_TOLERANCE = b.comment("Stock gaps up to this many items (e.g. items in transit on belts) aren't flagged by the audit")
                 .defineInRange("auditTolerance", 64, 0, 1_000_000);
         BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
                         "Every other item's base value is worked out from its recipes. Base values set each item's target stock and price scale.")
                 .defineListAllowEmpty("baseValues", List.of(
-                        "*:*_log=0.5", "*:*_stem=0.5", "create:andesite_alloy=0.37", "create:brass_ingot=1.9", "create:rose_quartz=9", "createbigcannons:cast_iron_ingot=4.4", "createbigcannons:steel_ingot=4.1", "createbigcannons:nethersteel_ingot=34", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
+                        "*:*_log=0.5", "*:*_stem=0.5", "create:andesite_alloy=0.37", "create:brass_ingot=1.9", "create:rose_quartz=9", "createbigcannons:cast_iron_ingot=4.4", "createbigcannons:steel_ingot=4.1", "createbigcannons:nethersteel_ingot=34", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "minecraft:rabbit_hide=0.75", "minecraft:rabbit_foot=4", "minecraft:magma_cream=0.8", "minecraft:breeze_rod=8", "minecraft:turtle_scute=4", "minecraft:armadillo_scute=4", "minecraft:ochre_froglight=2", "minecraft:pearlescent_froglight=2", "minecraft:verdant_froglight=2", "minecraft:seagrass=0.05", "minecraft:poppy=0.05", "minecraft:pufferfish=1", "meadow:raw_buffalo_meat=1", "naturalist:antler=2", "naturalist:fur=1.5", "naturalist:hide=3", "naturalist:tooth=1", "naturalist:snail_shell=1", "naturalist:scorpion_poison_gland=2", "naturalist:fat=1", "naturalist:glow_goop=0.12", "naturalist:azure_froglass=0.5", "naturalist:crimson_froglass=0.5", "naturalist:verdant_froglass=0.5", "mynethersdelight:strider_rock=1", "aquaculture:arrau_turtle=1", "aquaculture:box_turtle=1", "aquaculture:starshell_turtle=1", "farmersdelight:ham=5", "minersdelight:squid=3", "minersdelight:glow_squid=8", "minersdelight:tentacles=0.25", "oceansdelight:tentacles=0.5", "minersdelight:silverfish_eggs=0.25", "ends_delight:shulker_meat=1", "ends_delight:raw_ender_mite_meat=0.5", "ends_delight:enderman_gristle=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
                         "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
                         "minecraft:sand=0.1", "minecraft:red_sand=0.1", "minecraft:gravel=0.1", "minecraft:clay_ball=0.25", "minecraft:flint=0.2",
                         "minecraft:netherrack=0.05", "minecraft:end_stone=0.2", "minecraft:blackstone=0.1", "minecraft:basalt=0.1",
@@ -449,7 +453,7 @@ public final class Config {
 
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
-        QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no new FTB quest teams (parties) can be made. Existing ones keep sharing, and each member is paid. Land parties are separate and unaffected").define("questsPerPlayer", true);
+        QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no FTB quest teams (parties) can be made, and any that exist are closed, with their quest progress copied to every member. Land teams are separate and unaffected").define("questsPerPlayer", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
         b.pop();
 

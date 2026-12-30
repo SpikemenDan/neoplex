@@ -54,3 +54,11 @@ config = "neoplexcore.mixins.json"
 # Client-side restyle of Villager Recruits' screens. Skipped if Recruits isn't installed.
 [[mixins]]
 config = "neoplexcore.recruits.mixins.json"
+
+# Loads after FTB Teams, so our copy of its inventory button (hidden: land teams are the only teams) wins
+[[dependencies.${mod_id}]]
+modId = "ftbteams"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

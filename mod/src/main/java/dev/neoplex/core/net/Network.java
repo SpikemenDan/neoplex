@@ -23,7 +23,12 @@ public final class Network {
             if (ctx.player() instanceof ServerPlayer p && allowed(p)) PacketDistributor.sendToPlayer(p, MenuData.build(p, payload.tab(), payload.page()));
         });
         reg.playToClient(PursePayload.TYPE, PursePayload.CODEC, (payload, ctx) -> ClientStatus.purse = payload.counts());
-        reg.playToClient(OutskirtsPayload.TYPE, OutskirtsPayload.CODEC, (payload, ctx) -> ClientStatus.outskirts = payload.chunks());
+        reg.playToClient(OutskirtsNamePayload.TYPE, OutskirtsNamePayload.CODEC, (payload, ctx) -> ClientStatus.outskirts = payload.name());
+        reg.playToClient(LecternPayload.TYPE, LecternPayload.CODEC, (payload, ctx) -> { ClientStatus.lectern = payload; ClientStatus.lecternVersion++; });
+        reg.playToClient(LecternPayload.Info.TYPE, LecternPayload.Info.CODEC, (payload, ctx) -> dev.neoplex.core.net.ClientStatus.marketInfo.add(payload.data()));
+        reg.playToServer(LecternPayload.Ask.TYPE, LecternPayload.Ask.CODEC, (payload, ctx) -> {
+            if (ctx.player() instanceof ServerPlayer p && p.containerMenu instanceof dev.neoplex.core.market.CounterMenu m) m.ask(payload.what()); // only from an open counter
+        });
         reg.playToServer(PursePayload.Take.TYPE, PursePayload.Take.CODEC, (payload, ctx) -> {
             if (!(ctx.player() instanceof ServerPlayer p) || !allowed(p)) return;
             var ids = new java.util.ArrayList<>(dev.neoplex.core.economy.Economies.coins().keySet());

@@ -28,30 +28,23 @@ public final class NeoplexScreen extends Screen {
             PAPER = 0xFFF7F3EC, CORAL_TEXT = 0xFFB03C14;
     static int lastTab;
     /** The folder look: cream buttons with tan edges, peach tabs, lined paper. */
-    static final int CREAM = 0xFFFBF6EE, TAN = 0xFFD9C7B0, TAN_DARK = 0xFFC4B096, RULE = 0xFFEEE5D7, MARGIN = 0xFFFFCAB8,
-            CORAL_MID = 0xFFF67A50, CORAL_DEEP = 0xFFD6643E, TAB_FACE = 0xFFEC9676, TAB_TEXT = 0xFF78321C, STAMP_GREEN = 0xFF2E8B4E, STAMP_RED = 0xFFC8402E;
-    static final float TILT = 1.3f;
-    static final int LINE_H = 12;
-    static final ResourceLocation FOLDER_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/folder.png"),
-            PENCIL_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/pencil.png"),
-            SPECKLE_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/speckle.png");
+    static final int CREAM = 0xFFFBF6EE, TAN = 0xFFD9C7B0, TAN_DARK = 0xFFC4B096,             CORAL_MID = 0xFFF67A50, CORAL_DEEP = 0xFFD6643E, TAB_FACE = 0xFFEC9676, TAB_TEXT = 0xFF78321C, STAMP_GREEN = 0xFF2E8B4E, STAMP_RED = 0xFFC8402E;
+    /** How far the open tab stands above the folder, and the buttons on its bottom edge reach below it. */
+    static final int TABS_H = 25, EDGE_H = 8;
+    static final ResourceLocation FOLDER_TEX = ResourceLocation.fromNamespaceAndPath("neoplexcore", "textures/gui/folder.png");
 
-    /** The folder is drawn turned a little; the mouse is turned back the same way so clicks land where they look. */
-    private float tiltCx, tiltCy;
-    private double[] untilt(double mx, double my) {
-        double a = Math.toRadians(-TILT), dx = mx - tiltCx, dy = my - tiltCy;
-        return new double[] {tiltCx + dx * Math.cos(a) - dy * Math.sin(a), tiltCy + dx * Math.sin(a) + dy * Math.cos(a)};
-    }
     /** How raised each tab is, 0 to 1, so switching tabs animates; and when the page last changed. */
     private final float[] lift = new float[16];
-    private long lastFrame, switchedAt;
+    private long lastFrame;
     /** Bounties page: sort placed bounties by name (0) or by price (1). */
     private static int bountySort;
 
     private int tab;
     private String page = "";
-    private net.minecraft.client.gui.components.EditBox input;
-    private String inputCommand = "";
+    /** The page's text boxes, in order, and what each one's button runs. */
+    private final List<net.minecraft.client.gui.components.EditBox> boxes = new ArrayList<>();
+    private final List<String> boxCommands = new ArrayList<>();
+    private int boxesShown;
     /** A question waiting for Confirm or Cancel: title, body, button label, command. Null when none. */
     private String[] asking;
     private int seenVersion = -1;
@@ -83,12 +76,28 @@ public final class NeoplexScreen extends Screen {
 
     @Override
     protected void init() {
-        input = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 150, 16, Component.literal("Text"));
-        input.setBordered(false); // drawn as a white field with an ink outline instead
-        input.setTextColor(INK);
-        input.setMaxLength(160);
-        input.visible = false;
-        addWidget(input);
+        font = MenuFont.at(1); // Minecraft's letters with smooth edges, made for the current GUI scale
+        boxes.clear(); boxCommands.clear();
+        seenVersion = -1; // puts the values back in the text boxes
+    }
+
+    /** The page's n-th text box, made when it's first needed. */
+    private net.minecraft.client.gui.components.EditBox box(int n) {
+        while (boxes.size() <= n) {
+            var b = new net.minecraft.client.gui.components.EditBox(MenuFont.at(1), 0, 0, 150, 16, Component.literal("Text"));
+            b.setBordered(false); // drawn as a white field with an ink outline instead
+            b.setTextColor(INK);
+            b.setMaxLength(160);
+            b.visible = false;
+            boxes.add(b);
+            boxCommands.add("");
+        }
+        return boxes.get(n);
+    }
+
+    private net.minecraft.client.gui.components.EditBox typing() {
+        for (var b : boxes) if (b.visible && b.isFocused()) return b;
+        return null;
     }
 
     @Override
@@ -101,12 +110,12 @@ public final class NeoplexScreen extends Screen {
             data = ClientStatus.menu;
             if (data.tabs().isEmpty()) tab = 0; else tab = Math.min(tab, data.tabs().size() - 1);
             page = data.page();
-            if (input != null && !input.isFocused())
-                for (MenuPayload.Row r : data.tabs().isEmpty() ? List.<MenuPayload.Row>of() : data.tabs().get(tab).rows())
-                    if (r.kind() == MenuPayload.INPUT) input.setValue(r.value());
+            int k = 0;
+            for (MenuPayload.Row r : data.tabs().isEmpty() ? List.<MenuPayload.Row>of() : data.tabs().get(tab).rows())
+                if (r.kind() == MenuPayload.INPUT) { var b = box(k++); if (!b.isFocused()) b.setValue(r.value()); }
         }
         if (refreshIn > 0 && --refreshIn == 0) request(tab, page);
-        if (onLand() && LandMap.due()) { page = LandMap.page(); request(tab, page); }
+        if (onLand() && mapShown && LandMap.due()) { page = LandMap.page(); request(tab, page); }
         if (ClientStatus.current == null) onClose(); // left the server, or the rules went off
     }
 
@@ -117,8 +126,9 @@ public final class NeoplexScreen extends Screen {
             if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) { String c = asking[3]; asking = null; send(c); return true; }
             return true;
         }
-        if (input != null && input.isFocused()) {
-            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) { submitInput(); return true; }
+        var input = typing();
+        if (input != null) {
+            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) { submitInput(boxes.indexOf(input)); return true; }
             if (key != org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) return input.keyPressed(key, scan, mods);
             input.setFocused(false);
             return true;
@@ -127,6 +137,8 @@ public final class NeoplexScreen extends Screen {
         return super.keyPressed(key, scan, mods);
     }
 
+    /** Whether the land map was on the page just drawn. The Land tab's other pages (Outskirts, Your Team) have none, and their buttons need the clicks. */
+    private boolean mapShown;
     private boolean onLand() {
         return data != null && tab < data.tabs().size() && data.tabs().get(tab).title().equals("Land");
     }
@@ -155,28 +167,20 @@ public final class NeoplexScreen extends Screen {
         current = this;
         hits.clear();
         tip = null; tipColor = 0;
-        cornerInfo = null;
-        edgeAction = null;
+        edgeAction = null; backRow = null; choices.clear();
         showSort = false;
-        boolean inputShown = false;
-        int w = Math.min(onLand() ? 640 : 440, width - 64), left = (width - w) / 2, top = height < 420 ? 60 : Math.max(60, height / 2 - 100);
-        int fullBottom = height - 20;
-        boolean tight = onLand() && fullBottom - 22 - (top + 18) < 250; // small windows: no title on the Land page, so Buy fits under the map
-        int panelBottom = onLand() || lastContentH <= 0 ? fullBottom : Math.min(fullBottom, top + 18 + lastContentH + 26);
-        int px = left - 14, py = top - 22, pw = w + 28, ph = panelBottom - py; // the page
-        int fx = px - 12, fy = py - 12, fw = pw + 24, fh = ph + 24;           // the folder around it
-        tiltCx = fx + fw / 2f; tiltCy = fy + fh / 2f;
-        double[] um = untilt(mx0, my0);
-        int mx = (int) Math.floor(um[0]), my = (int) Math.floor(um[1]);
+        // one folder size for every page, in the middle of the screen (tabs and bottom edge included), so nothing moves between pages
+        int w = Math.min(520, width - 64), left = (width - w) / 2;
+        int fw = w + 52, fh = Math.min(380, height - TABS_H - EDGE_H - 12), fx = left - 26, fy = (height - TABS_H - fh - EDGE_H) / 2 + TABS_H; // the folder
+        int px = fx + 12, py = fy + 12, pw = fw - 24, ph = fh - 24; // the page in it
+        int top = py + 22, panelBottom = py + ph;
+        boolean tight = onLand() && fh < 245 && data.tabs().get(tab).rows().stream().anyMatch(x -> x.kind() == MenuPayload.MAP); // small windows: no title above the map, so it stays usable
+        int mx = mx0, my = my0;
 
         g.pose().pushPose();
-        g.pose().translate(tiltCx, tiltCy, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(TILT));
-        g.pose().translate(-tiltCx, -tiltCy, 0);
-
         if (data == null || data.tabs().isEmpty()) {
             folder(g, fx, fy, fw, fh);
-            page(g, px, py, pw, ph, py + 30);
+            page(g, px, py, pw, ph);
             g.drawCenteredString(font, "Loading…", width / 2, height / 2, GREY);
             g.pose().popPose();
             return;
@@ -188,14 +192,14 @@ public final class NeoplexScreen extends Screen {
         lastFrame = now;
         int n = Math.min(data.tabs().size(), lift.length);
         int[] tx0 = new int[n], tws = new int[n];
-        int tx = fx + fw - 14;
         int full = 0;
         for (int i = 0; i < n; i++) full += font.width(data.tabs().get(i).title()) + 35;
         tabsIconOnly = full > fw - 28; // small windows: the closed tabs show only their icons
-        for (int i = n - 1; i >= 0; i--) {
-            String t = data.tabs().get(i).title();
-            int tw = tabsIconOnly && i != tab ? 26 : font.width(t) + 32;
-            tx -= tw; tx0[i] = tx; tws[i] = tw; tx -= 3;
+        int all = -3;
+        for (int i = 0; i < n; i++) all += (tws[i] = tabsIconOnly && i != tab ? 26 : font.width(data.tabs().get(i).title()) + 32) + 3;
+        int tx = fx + (fw - all) / 2; // in the middle of the folder's edge
+        for (int i = 0; i < n; i++) {
+            tx0[i] = tx; tx += tws[i] + 3;
             lift[i] += ((i == tab ? 1f : 0f) - lift[i]) * dt;
         }
         shadow(g, fx, fy, fw, fh);
@@ -203,248 +207,61 @@ public final class NeoplexScreen extends Screen {
         folder(g, fx, fy, fw, fh);
         for (int i = 0; i < n; i++) if (lift[i] > 0.02f) g.fill(tx0[i] + 1, fy - 1, tx0[i] + tws[i] - 1, fy + 3, CORAL);
 
-        // the page slides in a touch when the tab changes
-        float st = Math.min(1f, (now - switchedAt) / 150f);
-        int slide = 0; // no page animation (user: keep it plain)
-        int areaTop = tight ? top - 12 : top + 18, areaBottom = panelBottom - 22;
-        int y = areaTop - (int) scroll + slide;
-        page(g, px, py, pw, ph, y);
-        if (!tight) title(g, left, top - 13 + slide, data.tabs().get(tab).title());
-
+        int areaTop = tight ? py + 10 : top + 14, areaBottom = panelBottom - 12;
+        page(g, px, py, pw, ph);
         boolean showReply = reply != null && now - replyAt < 10000;
+        if (shownRows != data.tabs().get(tab).rows()) { // written out once, not every frame: a market's list is long
+            shownRows = data.tabs().get(tab).rows();
+            titledRows.clear();
+            for (MenuPayload.Row r0 : shownRows)
+                titledRows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
+        }
+        List<MenuPayload.Row> rows = new ArrayList<>(titledRows);
+        if (data.tabs().get(tab).title().equals("Bounties")) {
+            sortBounties(rows);
+            showSort = rows.stream().filter(x -> x.kind() == MenuPayload.ROW).count() > 1;
+        }
+        takeSpots(rows, tight);
+        takeTitle(rows, data.tabs().get(tab).title());
+
+        // the rest goes in boxes, one for each section
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
-        int contentStart = y;
-        int mapEnd = Integer.MIN_VALUE;
-        List<MenuPayload.Row> rows = new ArrayList<>();
-        for (MenuPayload.Row r0 : data.tabs().get(tab).rows())
-            rows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
-        boolean bounties = data.tabs().get(tab).title().equals("Bounties");
-        if (bounties) sortBounties(rows);
-        for (MenuPayload.Row r : rows) {
-            switch (r.kind()) {
-                case MenuPayload.HEADING -> {
-                    if (onLand() && LandMap.compact(areaTop, areaBottom)) continue;
-                    List<MenuPayload.Row> acts = new ArrayList<>();
-                    for (int k = rows.indexOf(r) + 1; k < rows.size() && rows.get(k).kind() == MenuPayload.ACTION; k++) acts.add(rows.get(k));
-                    if (r.label().equalsIgnoreCase(data.tabs().get(tab).title())) { // the title already names the tab: its count goes on the folder's corner label
-                        if (!r.value().isEmpty()) cornerInfo = r.value();
-                        showSort = bounties && rows.stream().filter(x -> x.kind() == MenuPayload.ROW).count() > 1;
-                        int ax = left + w;
-                        for (MenuPayload.Row a : acts) {
-                            int bw = font.width(a.label()) + 20;
-                            ax -= bw;
-                            drawButton(g, a.label(), a.command(), ax, y + 3, bw, 18, mx, my, areaTop, areaBottom);
-                            ax -= 6;
-                        }
-                        y += acts.isEmpty() ? 0 : 24;
-                        continue;
-                    }
-                    if (tab == 0 && minecraft != null && minecraft.player != null) { // you: a taped photo, your name, your status stamped in the corner
-                        int cy = y + 30; // middle of the photo
-                        photo(g, left + 2, cy - 22);
-                        int nx = left + 60;
-                        Component nm = Component.literal(r.label().toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
-                        g.pose().pushPose();
-                        g.pose().translate(nx, cy - 8, 0);
-                        g.pose().scale(1.8f, 1.8f, 1f);
-                        g.drawString(font, nm, 1, 1, 0xFFDECCB6, false);
-                        g.drawString(font, nm, 0, 0, INK, false);
-                        g.pose().popPose();
-                        if (!r.value().isEmpty()) stamp(g, r.value(), value(r.color()) == INK ? GREY : value(r.color()), left + w - 4, cy - 1 - (int) Math.round((left + w - 60 - nx - 40) * Math.tan(Math.toRadians(TILT))), mx, my);
-                        if (!acts.isEmpty()) edgeAction = acts.get(0);
-                        int ex = nx; // anything else (Pay Debt) under the name
-                        for (int k = 1; k < acts.size(); k++) {
-                            int bw = font.width(acts.get(k).label()) + 20;
-                            drawButton(g, acts.get(k).label(), acts.get(k).command(), ex, cy + 10, bw, 16, mx, my, areaTop, areaBottom);
-                            ex += bw + 6;
-                        }
-                        y += 60;
-                        divider(g, left + 30, left + w - 30, y + 6);
-                        y += 12;
-                        continue;
-                    }
-                    // any other heading: the name a little bigger, its value beside it, buttons on the right
-                    int hx = left;
-                    g.pose().pushPose();
-                    g.pose().translate(hx, y + 8, 0);
-                    g.pose().scale(1.5f, 1.5f, 1f);
-                    g.drawString(font, r.label(), 0, 0, INK, false);
-                    g.pose().popPose();
-                    int nameEnd = hx + Math.round(font.width(r.label()) * 1.5f);
-                    if (!r.value().isEmpty()) {
-                        if (acts.isEmpty()) g.drawString(font, r.value(), left + w - font.width(r.value()), y + 16, value(r.color()), false);
-                        else { g.drawString(font, r.value(), nameEnd + 10, y + 16, value(r.color()), false); nameEnd += 10 + font.width(r.value()); }
-                    }
-                    int need = 0;
-                    for (MenuPayload.Row a : acts) need += font.width(a.label()) + 26;
-                    boolean below = !acts.isEmpty() && left + w - need < nameEnd + 8;
-                    if (below) y += 24;
-                    int ax = left + w;
-                    for (MenuPayload.Row a : acts) {
-                        int bw = font.width(a.label()) + 20;
-                        ax -= bw;
-                        drawButton(g, a.label(), a.command(), ax, y + 3, bw, 18, mx, my, areaTop, areaBottom);
-                        ax -= 6;
-                    }
-                    y += 24;
-                }
-                case MenuPayload.SECTION -> {
-                    if (r.label().isEmpty()) { divider(g, left + 30, left + w - 30, y + 6); y += 12; continue; } // a skipped line with a pencil line in it
-                    if (y > contentStart + 2) divider(g, left + 30, left + w - 30, y + 6);
-                    g.drawString(font, r.label(), left, y + 16, CORAL_TEXT, false);
-                    y += 24;
-                }
-                case MenuPayload.ROW -> {
-                    int lx = left;
-                    ItemStack ic = icon(r.icon());
-                    boolean faded = r.color() == 0xB8B8B9 && !ic.isEmpty(); // an item sold elsewhere: greyed out, says where on hover
-                    if (!ic.isEmpty()) { g.renderItem(ic, left, y - 2); lx += 22; }
-                    if (faded) {
-                        g.pose().pushPose(); g.pose().translate(0, 0, 200);
-                        g.fill(left - 1, y - 3, left + 17, y + 15, 0xB0FBF6EE);
-                        g.pose().popPose();
-                        if (mx >= left && mx <= left + w && my >= y - 2 && my < y + 14 && my >= areaTop && my < areaBottom) tip = List.of(r.label(), r.value());
-                    }
-                    g.drawString(font, r.label(), lx, y + 4, GREY, false);
-                    String v = r.value();
-                    int maxV = w - (lx - left) - font.width(r.label()) - 12;
-                    if (font.width(v) > maxV && maxV > 20) v = font.plainSubstrByWidth(v, maxV - 6) + "…";
-                    g.drawString(font, v, left + w - font.width(v), y + 4, value(r.color()), false);
-                    y += 24;
-                }
-                case MenuPayload.BUTTON -> {
-                    String label = r.command().equals(MenuPayload.CLIENT_BORDERS) ? (ClientConfig.BORDERS.get() ? "Show Borders: On" : "Show Borders: Off") : r.label();
-                    int bw = font.width(label) + 20, bh = 18;
-                    drawButton(g, label, r.command(), left, y + 3, bw, bh, mx, my, areaTop, areaBottom);
-                    y += 24;
-                }
-                case MenuPayload.NOTE -> { // explanations: smaller and grey, one per page line
-                    if (tight && r.label().startsWith("Click the map")) continue; // the how-to note, where there's no room
-                    for (FormattedCharSequence line : font.split(Component.literal(r.label()), Math.round(w / 0.75f))) {
-                        smallText(g, line, left, y + 6, GREY);
-                        y += LINE_H;
-                    }
-                }
-                case MenuPayload.LINK -> {
-                    boolean hover = mx >= left && mx <= left + w && my >= y - 2 && my < y + 14 && my >= areaTop && my < areaBottom;
-                    int lx = left;
-                    ItemStack ic = icon(r.icon());
-                    if (!ic.isEmpty()) { g.renderItem(ic, left, y - 2); lx += 22; }
-                    g.drawString(font, r.label(), lx, y + 4, hover ? CORAL_TEXT : INK, false);
-                    if (hover) divider(g, lx, left + w, y + 13);
-                    String v = r.value();
-                    int maxV = w - (lx - left) - font.width(r.label()) - 26;
-                    if (font.width(v) > maxV && maxV > 20) v = font.plainSubstrByWidth(v, maxV - 6) + "…";
-                    g.drawString(font, "›", left + w - font.width("›"), y + 4, hover ? CORAL_TEXT : DIM, false);
-                    g.drawString(font, v, left + w - 10 - font.width(v), y + 4, value(r.color()), false);
-                    if (y + 14 > areaTop && y < areaBottom) { String c = r.command(); hits.add(new Hit(left - 4, Math.max(y - 2, areaTop), left + w + 4, Math.min(y + 14, areaBottom), () -> run(c))); }
-                    y += 24;
-                }
-                case MenuPayload.BACK -> {
-                    String t = "‹ " + r.label();
-                    boolean hover = mx >= left && mx <= left + font.width(t) && my >= y + 2 && my < y + 13;
-                    g.drawString(font, t, left, y + 4, hover ? CORAL_TEXT : GREY, false);
-                    String c = r.command();
-                    hits.add(new Hit(left, y + 2, left + font.width(t), y + 13, () -> run(c)));
-                    y += 12;
-                }
-                case MenuPayload.INPUT -> {
-                    g.drawString(font, r.label(), left, y + 4, GREY, false);
-                    String saveLabel = r.icon().isEmpty() ? "Save" : r.icon(); // an input row's icon field names its button
-                    int bw = font.width(saveLabel) + 20;
-                    int iw = Math.min(180, w - font.width(r.label()) - bw - 24);
-                    int ifx = left + w - bw - 8 - iw;
-                    input.setX(ifx + 4); input.setY(y + 2); input.setWidth(iw - 8);
-                    input.visible = y >= areaTop && y + 16 <= areaBottom;
-                    inputShown = input.visible;
-                    inputCommand = r.command();
-                    if (input.visible) {
-                        rounded(g, ifx, y - 3, iw, 18, input.isFocused() ? CORAL : TAN_DARK);
-                        rounded(g, ifx + 1, y - 2, iw - 2, 16, WHITE);
-                        if (input.isFocused()) input.render(g, mx, my, delta);
-                        else g.drawString(font, font.plainSubstrByWidth(input.getValue(), iw - 8), ifx + 4, y + 2, INK, false);
-                    }
-                    drawButton(g, saveLabel, "\u0000input", left + w - bw, y - 3, bw, 18, mx, my, areaTop, areaBottom);
-                    y += 24;
-                }
-                case MenuPayload.MAP -> {
-                    LandMap.above = y - contentStart;
-                    int mh = LandMap.render(g, font, left, y + 2, w, mx, my, r.value(), r.label(), areaTop, areaBottom) + 2;
-                    y += (mh + LINE_H - 1) / LINE_H * LINE_H;
-                    mapEnd = y;
-                }
-                case MenuPayload.SWATCH -> {
-                    String[] names = r.label().split("\\|"), hex = r.value().split(",");
-                    int sx = left;
-                    for (int k = 0; k < hex.length && k < names.length; k++) {
-                        int col;
-                        try { col = 0xFF000000 | Integer.parseInt(hex[k], 16); } catch (NumberFormatException e) { continue; }
-                        boolean picked = k == r.color();
-                        boolean hover = mx >= sx && mx < sx + 16 && my >= y && my < y + 16 && my >= areaTop && my < areaBottom;
-                        if (picked) rounded(g, sx - 2, y - 2, 20, 20, CORAL);
-                        rounded(g, sx, y, 16, 16, col);
-                        if (hover) { tip = List.of(names[k], picked ? "Your Color" : "Click to Use"); }
-                        String cmd = r.command().replace("{}", names[k]);
-                        if (y + 16 > areaTop && y < areaBottom && !picked) hits.add(new Hit(sx, y, sx + 16, y + 16, () -> run(cmd)));
-                        sx += 22;
-                    }
-                    y += 24;
-                }
-                case MenuPayload.BAR -> { // stock against a normal amount: coral when short, green around normal
-                    long have = 0, normal = 1;
-                    try { String[] f = r.value().split("/"); have = Long.parseLong(f[0]); normal = Math.max(1, Long.parseLong(f[1])); } catch (Exception ignored) {}
-                    int bw = w, bx = left, by = y + 2;
-                    rounded(g, bx, by, bw, 8, TAN);
-                    rounded(g, bx + 1, by + 1, bw - 2, 6, CREAM);
-                    float f = Math.min(1f, have / (2f * normal)); // the middle of the bar is "normal"
-                    int fill = Math.round((bw - 2) * f);
-                    int col = f < 0.25f ? CORAL : f < 0.75f ? 0xFF7ED69B : 0xFF5BAE76;
-                    if (fill > 0) g.fill(bx + 1, by + 1, bx + 1 + fill, by + 7, col);
-                    g.fill(bx + bw / 2, by - 2, bx + bw / 2 + 1, by + 10, DIM);
-                    smallText(g, Component.literal("Normal").getVisualOrderText(), bx + bw / 2 - 12, by + 11, DIM);
-                    y += 24;
-                }
-                case MenuPayload.CHART -> { // the last week, a thin coral line over pencil grid lines
-                    String[] f = r.value().split(",", -1);
-                    double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;
-                    double[] v = new double[f.length];
-                    for (int k = 0; k < f.length; k++) {
-                        try { v[k] = f[k].isEmpty() ? Double.NaN : Double.parseDouble(f[k]); } catch (NumberFormatException e) { v[k] = Double.NaN; }
-                        if (!Double.isNaN(v[k])) { lo = Math.min(lo, v[k]); hi = Math.max(hi, v[k]); }
-                    }
-                    y += 8; // clear of the heading above
-                    int ch = 64, cx0 = left + 28, cw = w - 28;
-                    for (int k = 0; k <= 2; k++) g.fill(cx0, y + k * ch / 2, cx0 + cw, y + k * ch / 2 + 1, LINE);
-                    if (lo <= hi) {
-                        if (hi - lo < 1e-6) { hi += 0.5; lo = Math.max(0, lo - 0.5); }
-                        String hiS = unit(hi), loS = unit(lo);
-                        smallText(g, Component.literal(hiS).getVisualOrderText(), left, y - 2, DIM);
-                        smallText(g, Component.literal(loS).getVisualOrderText(), left, y + ch - 6, DIM);
-                        int lx0 = -1, ly0 = -1;
-                        for (int k = 0; k < v.length; k++) {
-                            if (Double.isNaN(v[k])) { lx0 = -1; continue; }
-                            int x = cx0 + (v.length == 1 ? 0 : k * (cw - 1) / (v.length - 1));
-                            int yy = y + ch - 1 - (int) Math.round((v[k] - lo) / (hi - lo) * (ch - 2));
-                            if (lx0 >= 0) line(g, lx0, ly0, x, yy, CORAL);
-                            lx0 = x; ly0 = yy;
-                        }
-                        if (lx0 >= 0) rounded(g, lx0 - 2, ly0 - 2, 4, 4, CORAL_DEEP);
-                    }
-                    smallText(g, Component.literal("7 Days Ago").getVisualOrderText(), cx0, y + ch + 3, DIM);
-                    String nowL = "Now";
-                    smallText(g, Component.literal(nowL).getVisualOrderText(), cx0 + cw - Math.round(font.width(nowL) * 0.75f), y + ch + 3, DIM);
-                    y += ch + 16;
-                }
-                default -> {}
+        int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
+        view = new View(left, w, mx, my, areaTop, areaBottom, delta);
+        List<Box> all2 = boxes(rows);
+        boxesShown = 0;
+        for (var b : boxes) b.visible = false;
+        for (int i = 0; i < all2.size(); i++) {
+            Box b = all2.get(i);
+            if (b.map != null) {
+                LandMap.above = y - contentStart;
+                y += LandMap.render(g, font, left, y, w, mx, my, b.map.value(), b.map.label(), areaTop, areaBottom);
+                mapEnd = y;
+                y = tiles(g, b.rows, y);
+            } else if (b.half && i + 1 < all2.size() && all2.get(i + 1).half) { // two small boxes share a line
+                Box b2 = all2.get(++i);
+                int hw = (w - GAP) / 2, h = Math.max(height(b, hw), height(b2, hw));
+                draw(g, b, left, hw, y, h);
+                draw(g, b2, left + w - hw, hw, y, h);
+                y += h + GAP;
+            } else {
+                int h = height(b, w);
+                draw(g, b, left, w, y, h);
+                y += h + GAP;
             }
         }
         g.disableScissor();
-        if (!inputShown && input != null) { input.visible = false; if (input.isFocused()) input.setFocused(false); }
+        for (var b : boxes) if (!b.visible && b.isFocused()) b.setFocused(false);
         int contentH = y - contentStart;
+        mapShown = mapEnd != Integer.MIN_VALUE;
         if (mapEnd != Integer.MIN_VALUE) LandMap.reserve = y - mapEnd; // what comes after the map (notes, Buy) must fit under it
-        lastContentH = contentH;
-        maxScroll = Math.max(0, contentH - (areaBottom - areaTop));
+        maxScroll = Math.max(0, contentH - GAP - (areaBottom - areaTop));
         if (scroll > maxScroll) scroll = maxScroll;
+        if (maxScroll > 0) { // there's more below: a thin bar on the page's edge
+            int bh = areaBottom - areaTop, th = Math.max(16, bh * bh / (bh + maxScroll)), ty = areaTop + (int) ((bh - th) * scroll / maxScroll);
+            g.fill(left + w + 6, areaTop, left + w + 8, areaBottom, 0xFFEDE3D4);
+            g.fill(left + w + 6, ty, left + w + 8, ty + th, TAN_DARK);
+        }
 
         if (showSort) { // Sort By Name | Price, on the title's line
             int bx = left + w;
@@ -454,14 +271,26 @@ public final class NeoplexScreen extends Screen {
                 int bw = font.width(names[k]) + 14;
                 bx -= bw;
                 boolean hv = mx >= bx && mx <= bx + bw && my >= top - 12 && my <= top + 4;
-                pill(g, bx, top - 12 + slide, bw, 16, names[k], bountySort == sortKey, hv);
+                pill(g, bx, top - 12, bw, 16, names[k], bountySort == sortKey, hv);
                 hits.add(new Hit(bx, top - 12, bx + bw, top + 4, () -> bountySort = sortKey));
                 bx -= 4;
             }
-            smallText(g, "Sort By", bx - 2 - Math.round(font.width("Sort By") * 0.75f), top - 7 + slide, GREY);
+            smallText(g, "Sort By", bx - 2 - Math.round(font.width("Sort By") * 0.75f), top - 7, GREY);
         }
-        if (cornerInfo != null) cornerLabel(g, fx + 18, fy + fh - 10, cornerInfo);
-        if (edgeAction != null) edgeButton(g, edgeAction.label(), edgeAction.command(), fx + fw - 18, fy + fh - 10, mx, my);
+        int cx = showSort ? left + w - 130 : left + w; // what the page shows (which market, borders on or off), always on the title's line
+        for (MenuPayload.Row a : choices) {
+            boolean on = a.label().startsWith("\u2022 ") || a.command().equals(MenuPayload.CLIENT_BORDERS) && ClientConfig.BORDERS.get();
+            String label = buttonLabel(a).replace("\u2022 ", "");
+            int bw = font.width(label) + 14, bx = cx - bw;
+            pill(g, bx, top - 12, bw, 16, label, on, mx >= bx && mx <= cx && my >= top - 12 && my <= top + 4);
+            hits.add(new Hit(bx, top - 12, cx, top + 4, () -> run(a.command())));
+            cx = bx - 4;
+        }
+        if (!tight) title(g, left, top - 13, cx - left - 8);
+        // the folder's bottom edge: Back on the left, the page's main button on the right
+        int ey = fy + fh - 10, edgeEnd = fx + 18;
+        if (backRow != null) edgeEnd += edgeButton(g, "\u2039 " + backRow.label(), backRow.command(), edgeEnd, false, ey, fw, mx, my) + 6;
+        if (edgeAction != null) edgeButton(g, edgeAction.label(), edgeAction.command(), fx + fw - 18, true, ey, fx + fw - 24 - edgeEnd, mx, my);
         if (showReply) {
             int ry = panelBottom - 26;
             var lines = font.split(reply, w);
@@ -477,10 +306,409 @@ public final class NeoplexScreen extends Screen {
         if (asking != null) drawConfirm(g, mx0, my0);
     }
 
-    private String cornerInfo;
+    /** What the title line says: the page's name, and a few small words after it. */
+    private String pageTitle = "", pageInfo = "";
     static NeoplexScreen current;
-    private MenuPayload.Row edgeAction;
+    /** Every page has the same spots: Back at the folder's bottom left, the main button at its bottom right, choices on the title's line. */
+    private MenuPayload.Row edgeAction, backRow;
+    private final List<MenuPayload.Row> choices = new ArrayList<>();
+
+    /** Takes the rows that have a fixed spot out of the page, so they never scroll away or move between pages. */
+    private void takeSpots(List<MenuPayload.Row> rows, boolean noTitle) {
+        for (MenuPayload.Row r : rows) if (r.kind() == MenuPayload.BACK) { backRow = r; break; }
+        rows.removeIf(r -> r.kind() == MenuPayload.BACK);
+        List<MenuPayload.Row> acts = rows.stream().filter(r -> r.kind() == MenuPayload.ACTION).toList();
+        if (acts.stream().anyMatch(a -> a.label().startsWith("\u2022 "))) { choices.addAll(acts); rows.removeAll(acts); } // pages to pick from
+        else if (!acts.isEmpty()) { edgeAction = acts.get(0); rows.remove(edgeAction); }
+        List<MenuPayload.Row> buttons = rows.stream().filter(r -> r.kind() == MenuPayload.BUTTON).toList();
+        if (!noTitle) for (MenuPayload.Row b : buttons) if (b.command().equals(MenuPayload.CLIENT_BORDERS)) { choices.add(b); rows.remove(b); }
+        if (edgeAction != null) return;
+        List<MenuPayload.Row> main = buttons.stream().filter(b -> isMain(b.label())).toList();
+        if (main.isEmpty()) main = buttons.stream().filter(b -> b.label().startsWith("Give Up ")).toList();
+        if (main.size() == 1) { edgeAction = main.get(0); rows.remove(edgeAction); } // several equal ones (Make a Market, a Bank...) stay together on the page
+    }
+
+    private static String buttonLabel(MenuPayload.Row r) {
+        return r.command().equals(MenuPayload.CLIENT_BORDERS) ? (ClientConfig.BORDERS.get() ? "Show Borders: On" : "Show Borders: Off") : r.label();
+    }
     private boolean showSort, tabsIconOnly;
+    private List<MenuPayload.Row> shownRows;
+    private final List<MenuPayload.Row> titledRows = new ArrayList<>();
+
+    /** The title line names the page you're on: the open page's own heading, or the tab's name. */
+    private void takeTitle(List<MenuPayload.Row> rows, String tabName) {
+        pageTitle = tabName; pageInfo = "";
+        for (MenuPayload.Row r : rows)
+            if (r.kind() == MenuPayload.HEADING && (backRow != null || r.label().equalsIgnoreCase(tabName))) { pageTitle = r.label(); pageInfo = r.value(); rows.remove(r); return; }
+        if (backRow != null && !rows.isEmpty() && rows.get(0).kind() == MenuPayload.SECTION && !rows.get(0).label().isEmpty()) pageTitle = rows.remove(0).label();
+    }
+
+    // ---- Boxes: every section of a page is a box with its name on top, so each group stands apart from the next ----
+
+    static final int GAP = 7, PAD = 9, HEAD = 17, ROW_H = 20, NOTE_H = 10;
+    private record View(int left, int w, int mx, int my, int top, int bottom, float delta) {
+        boolean over(int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h && my >= top && my < bottom; }
+    }
+    private View view;
+
+    private static final class Box {
+        String title = "", info = "";
+        int infoColor;
+        boolean half;
+        MenuPayload.Row map, you, action; // the land map; your name and photo; the button beside the title
+        final List<MenuPayload.Row> rows = new ArrayList<>();
+        List<String[]> slots; // a market's goods, laid out like the inside of a chest: item, price
+        String open = ""; // the page a slot opens, its item's id after it
+        boolean empty() { return title.isEmpty() && rows.isEmpty() && map == null && you == null && slots == null; }
+    }
+
+    /** A new box starts at every section (or heading). A button named after its section ("Mark Intake" in Intake) goes beside the title. */
+    private List<Box> boxes(List<MenuPayload.Row> rows) {
+        List<Box> out = new ArrayList<>();
+        Box b = new Box();
+        for (MenuPayload.Row r : rows) {
+            if (r.kind() == MenuPayload.SECTION || r.kind() == MenuPayload.HEADING) {
+                if (b.map != null) continue; // under the map there's no room for headings, and the main button says it all
+                if (!b.empty()) out.add(b);
+                b = new Box();
+                if (tab == 0 && r.kind() == MenuPayload.HEADING) { b.you = r; continue; }
+                b.title = r.label();
+                b.half = r.kind() == MenuPayload.SECTION && r.color() == MenuPayload.HALF;
+                if (r.kind() == MenuPayload.HEADING) { b.info = r.value(); b.infoColor = r.color(); }
+            } else if (r.kind() == MenuPayload.MAP) {
+                if (!b.empty()) out.add(b);
+                b = new Box();
+                b.map = r;
+            } else if (r.kind() == MenuPayload.LINK && r.icon().startsWith(MenuPayload.SLOTS)) {
+                if (!b.empty()) out.add(b);
+                b = new Box();
+                b.title = r.label();
+                b.slots = slotCache.computeIfAbsent(r.icon(), k -> java.util.Arrays.stream(k.substring(MenuPayload.SLOTS.length()).split(";")).map(x -> x.split("=", 2)).filter(x -> x.length == 2).toList());
+                b.open = r.command().replaceFirst("^" + MenuPayload.PAGE + "t:(\\w+):.*", MenuPayload.PAGE + "i:$1:");
+                b.half = b.slots.size() <= perLine((view.w - GAP) / 2);
+                out.add(b);
+                b = new Box();
+            } else if (r.kind() == MenuPayload.BUTTON && b.action == null && !b.title.isEmpty() && verb(r.label(), b.title) != null) b.action = r;
+            else b.rows.add(r);
+        }
+        if (!b.empty()) out.add(b);
+        return out;
+    }
+
+    private static final int SLOT = 18;
+    private final Map<String, List<String[]>> slotCache = new java.util.HashMap<>();
+    private static int perLine(int w) { return Math.max(1, (w - 2 * PAD) / SLOT); }
+
+    /** "Mark" for "Mark Intake" beside Intake, "Remove" for "Remove Leo" beside Leo; null when the button is about something else. */
+    private static String verb(String button, String name) {
+        int i = button.indexOf(' ');
+        if (i < 0 || name.isEmpty()) return null;
+        String about = button.substring(i + 1), n = name.split(" \u00b7 ")[0];
+        return about.startsWith(n) || n.startsWith(about) ? button.substring(0, i) : null;
+    }
+
+    private List<FormattedCharSequence> noteLines(String text, int w) { return MenuFont.at(0.75f).split(Component.literal(text), Math.round(w / 0.75f)); }
+
+    /** How tall a box is. Kept in step with {@link #draw}. */
+    private int height(Box b, int w) {
+        if (b.you != null) return 58;
+        if (b.slots != null) return HEAD + 10 + (b.slots.size() + perLine(w) - 1) / perLine(w) * SLOT;
+        int iw = w - 2 * PAD, y = b.title.isEmpty() ? 4 : HEAD + 5;
+        for (int i = 0; i < b.rows.size(); i++) {
+            MenuPayload.Row r = b.rows.get(i);
+            switch (r.kind()) {
+                case MenuPayload.NOTE -> y += noteLines(r.label(), iw).size() * NOTE_H + 5;
+                case MenuPayload.CHART -> y += 84;
+                case MenuPayload.BUTTON, MenuPayload.ACTION -> {
+                    int x = 0;
+                    for (; i < b.rows.size() && isButton(b.rows.get(i)); i++) {
+                        int bw = buttonWidth(b.rows.get(i));
+                        if (x > 0 && b.rows.get(i).icon().equals(MenuPayload.APART)) x += LINE_GAP;
+                        if (x > 0 && x + bw > iw) { x = 0; y += 22; }
+                        x += bw + 6;
+                    }
+                    i--;
+                    y += 24;
+                }
+                case MenuPayload.ROW -> { while (i + 1 < b.rows.size() && b.rows.get(i + 1).kind() == MenuPayload.BUTTON && verb(b.rows.get(i + 1).label(), r.label()) != null) i++; y += ROW_H; }
+                default -> y += r.kind() == MenuPayload.LINK || r.kind() == MenuPayload.INPUT ? ROW_H : 24;
+            }
+        }
+        return y + 4;
+    }
+
+    private static final int LINE_GAP = 6;
+
+    /** As it's drawn: the mark of a picked button isn't part of its words. */
+    private int buttonWidth(MenuPayload.Row r) { return font.width(buttonLabel(r).replace("\u2022 ", "")) + 20; }
+
+    private static boolean isButton(MenuPayload.Row r) { return r.kind() == MenuPayload.BUTTON || r.kind() == MenuPayload.ACTION; }
+
+    private void draw(GuiGraphics g, Box b, int x, int w, int y0, int h) {
+        View v = view;
+        if (b.you != null) { you(g, b, x, w, y0); return; }
+        if (y0 > v.bottom || y0 + h < v.top) { for (MenuPayload.Row r : b.rows) if (r.kind() == MenuPayload.INPUT) boxesShown++; return; }
+        card(g, x, y0, w, h);
+        int left = x + PAD, iw = w - 2 * PAD, right = left + iw, y = y0 + 4;
+        if (!b.title.isEmpty()) {
+            g.fill(x + 1, y0 + 2, x + w - 1, y0 + HEAD, CARD_HEAD); g.fill(x + 2, y0 + 1, x + w - 2, y0 + 2, CARD_HEAD);
+            g.fill(x + 1, y0 + HEAD, x + w - 1, y0 + HEAD + 1, CARD_EDGE);
+            g.drawString(font, b.title, left, y0 + 5, CORAL_TEXT, false);
+            if (b.action != null) {
+                String label = verb(b.action.label(), b.title);
+                int bw = font.width(label) + 16;
+                drawButton(g, label, b.action.command(), x + w - 3 - bw, y0 + 2, bw, 14, v.mx, v.my, v.top, v.bottom);
+            } else if (!b.info.isEmpty()) g.drawString(font, b.info, right - font.width(b.info), y0 + 5, value(b.infoColor), false);
+            y = y0 + HEAD + 5;
+        }
+        if (b.slots != null) for (int i = 0, n = perLine(w); i < (b.slots.size() + n - 1) / n * n; i++) { // full lines, like a chest's, empty slots at the end
+            int sx = left + (iw - n * SLOT) / 2 + i % n * SLOT, sy = y + i / n * SLOT;
+            if (sy > v.bottom || sy + SLOT < v.top) continue;
+            g.fill(sx, sy, sx + SLOT, sy + SLOT, TAN);
+            g.fill(sx + 1, sy + 1, sx + SLOT, sy + SLOT, WHITE);
+            g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, SLOT_FILL);
+            if (i >= b.slots.size()) continue;
+            String[] s = b.slots.get(i);
+            ItemStack it = icon(s[0]);
+            g.renderItem(it, sx + 1, sy + 1);
+            if (v.over(sx, sy, SLOT, SLOT)) {
+                g.pose().pushPose(); g.pose().translate(0, 0, 200);
+                g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
+                g.pose().popPose();
+                tip = List.of(it.getHoverName().getString(), s[1]);
+            }
+            hit(sx, sy, SLOT, SLOT, b.open + s[0]);
+        }
+        for (int i = 0; i < b.rows.size(); i++) {
+            MenuPayload.Row r = b.rows.get(i);
+            switch (r.kind()) {
+                case MenuPayload.ROW -> {
+                    int lx = left, end = right;
+                    ItemStack ic = icon(r.icon());
+                    boolean faded = r.color() == 0xB8B8B9 && !ic.isEmpty(); // an item sold elsewhere: greyed out, says where on hover
+                    if (!ic.isEmpty()) { g.renderItem(ic, left, y + 1); lx += 22; }
+                    if (faded) {
+                        g.pose().pushPose(); g.pose().translate(0, 0, 200);
+                        g.fill(left, y + 1, left + 16, y + 17, 0xB0FFFDF9);
+                        g.pose().popPose();
+                        if (v.over(left, y, iw, ROW_H)) tip = List.of(r.label(), r.value());
+                    }
+                    while (i + 1 < b.rows.size() && b.rows.get(i + 1).kind() == MenuPayload.BUTTON && verb(b.rows.get(i + 1).label(), r.label()) != null) { // the row's own buttons, at its end
+                        MenuPayload.Row a = b.rows.get(++i);
+                        String label = verb(a.label(), r.label());
+                        int bw = font.width(label) + 14;
+                        end -= bw;
+                        drawButton(g, label, a.command(), end, y + 2, bw, 15, v.mx, v.my, v.top, v.bottom);
+                        end -= 6;
+                    }
+                    g.drawString(font, r.label(), lx, y + 6, GREY, false);
+                    String t = fit(r.value(), end - lx - font.width(r.label()) - 10);
+                    g.drawString(font, t, end - font.width(t), y + 6, value(r.color()), false);
+                    y += ROW_H;
+                }
+                case MenuPayload.LINK -> {
+                    if (y > v.bottom || y + ROW_H < v.top) { y += ROW_H; continue; }
+                    boolean hover = v.over(x + 3, y, w - 6, ROW_H);
+                    if (hover) rounded(g, x + 3, y, w - 6, ROW_H - 1, CARD_HOVER);
+                    int lx = left;
+                    ItemStack ic = icon(r.icon());
+                    if (!ic.isEmpty()) { g.renderItem(ic, left, y + 1); lx += 22; }
+                    g.drawString(font, r.label(), lx, y + 6, hover ? CORAL_TEXT : INK, false);
+                    g.drawString(font, "\u203a", right - font.width("\u203a"), y + 6, hover ? CORAL_TEXT : DIM, false);
+                    String t = fit(r.value(), right - 10 - lx - font.width(r.label()) - 10);
+                    g.drawString(font, t, right - 10 - font.width(t), y + 6, value(r.color()), false);
+                    hit(x + 3, y, w - 6, ROW_H, r.command());
+                    y += ROW_H;
+                }
+                case MenuPayload.BUTTON, MenuPayload.ACTION -> { // buttons that follow each other share a line
+                    int bx = left;
+                    for (; i < b.rows.size() && isButton(b.rows.get(i)); i++) {
+                        String label = buttonLabel(b.rows.get(i));
+                        int bw = buttonWidth(b.rows.get(i));
+                        boolean apart = bx > left && b.rows.get(i).icon().equals(MenuPayload.APART);
+                        if (apart) bx += LINE_GAP;
+                        if (bx > left && bx + bw > right) { bx = left; y += 22; }
+                        else if (apart) g.fill(bx - 7, y + 3, bx - 6, y + 19, GREY); // halfway between the two buttons
+                        drawButton(g, label, b.rows.get(i).command(), bx, y + 2, bw, 18, v.mx, v.my, v.top, v.bottom);
+                        bx += bw + 6;
+                    }
+                    i--;
+                    y += 24;
+                }
+                case MenuPayload.NOTE -> { // explanations: smaller and grey
+                    for (FormattedCharSequence line : noteLines(r.label(), iw)) { smallText(g, line, left, y + 3, GREY); y += NOTE_H; }
+                    y += 5;
+                }
+                case MenuPayload.INPUT -> {
+                    int n = boxesShown++;
+                    var input = box(n);
+                    boxCommands.set(n, r.command());
+                    g.drawString(font, r.label(), left, y + 6, GREY, false);
+                    String saveLabel = r.icon().isEmpty() ? "Save" : r.icon(); // an input row's icon field names its button
+                    int bw = font.width(saveLabel) + 20, fw = Math.min(180, iw - font.width(r.label()) - bw - 16), ix = right - bw - 6 - fw;
+                    input.setX(ix + 5); input.setY(y + 6); input.setWidth(fw - 10);
+                    input.visible = y >= v.top && y + ROW_H <= v.bottom;
+                    if (input.visible) {
+                        rounded(g, ix, y + 1, fw, 17, input.isFocused() ? CORAL : TAN_DARK);
+                        rounded(g, ix + 1, y + 2, fw - 2, 15, WHITE);
+                        if (input.isFocused()) input.render(g, v.mx, v.my, v.delta);
+                        else g.drawString(font, font.plainSubstrByWidth(input.getValue(), fw - 10), ix + 5, y + 6, INK, false);
+                    }
+                    drawButton(g, saveLabel, "\u0000input" + n, right - bw, y + 1, bw, 17, v.mx, v.my, v.top, v.bottom);
+                    y += ROW_H;
+                }
+                case MenuPayload.SWATCH -> { swatches(g, r, left, y + 2); y += 24; }
+                case MenuPayload.BAR -> { bar(g, r, left, iw, y); y += 24; }
+                case MenuPayload.CHART -> { chart(g, r, left, iw, y); y += 84; }
+                default -> y += 24;
+            }
+        }
+    }
+
+    /** What's under the land map: a line of small notes, then the ways on from here as tiles side by side. */
+    private int tiles(GuiGraphics g, List<MenuPayload.Row> rows, int y) {
+        View v = view;
+        List<MenuPayload.Row> tiles = new ArrayList<>();
+        for (MenuPayload.Row r : rows) {
+            if (r.kind() == MenuPayload.LINK || isButton(r)) { tiles.add(r); continue; }
+            String text = r.kind() == MenuPayload.NOTE ? r.label() : r.label() + ": " + r.value();
+            if (r.kind() == MenuPayload.NOTE && LandMap.compact(v.top, v.bottom) && text.startsWith("Click")) continue; // the how-to, where there's no room
+            for (FormattedCharSequence line : noteLines(text, v.w)) { smallText(g, line, v.left, y + 2, GREY); y += NOTE_H; }
+            y += 2;
+        }
+        for (int i = 0; i < tiles.size(); i += 3) {
+            int n = Math.min(3, tiles.size() - i), tw = (v.w - GAP * (n - 1)) / n;
+            for (int k = 0; k < n; k++) {
+                MenuPayload.Row r = tiles.get(i + k);
+                int x = v.left + k * (tw + GAP);
+                boolean hover = v.over(x, y, tw, ROW_H);
+                card(g, x, y, tw, ROW_H);
+                if (hover) rounded(g, x + 1, y + 1, tw - 2, ROW_H - 2, CARD_HOVER);
+                int lx = x + 7;
+                ItemStack ic = icon(r.icon());
+                if (!ic.isEmpty()) { g.renderItem(ic, x + 5, y + 2); lx = x + 25; }
+                String label = fit(buttonLabel(r), tw - (lx - x) - 16);
+                g.drawString(font, label, lx, y + 6, hover ? CORAL_TEXT : INK, false);
+                String t = fit(r.value(), x + tw - 16 - lx - font.width(label) - 8);
+                if (r.kind() == MenuPayload.LINK) {
+                    g.drawString(font, "\u203a", x + tw - 10, y + 6, DIM, false);
+                    g.drawString(font, t, x + tw - 15 - font.width(t), y + 6, value(r.color()), false);
+                }
+                hit(x, y, tw, ROW_H, r.command());
+            }
+            y += ROW_H + GAP;
+        }
+        return y;
+    }
+
+    /** You: a taped photo, your name, your status stamped beside it. */
+    private void you(GuiGraphics g, Box b, int x, int w, int y) {
+        View v = view;
+        int cy = y + 27, nx = x + 58; // middle of the photo; where the name starts
+        photo(g, x + 2, cy - 22);
+        List<MenuPayload.Row> acts = b.rows.stream().filter(NeoplexScreen::isButton).toList();
+        Component nm = Component.literal(b.you.label().toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
+        g.pose().pushPose();
+        g.pose().translate(nx, cy - (acts.isEmpty() ? 6 : 15), 0);
+        g.pose().scale(1.5f, 1.5f, 1f);
+        g.drawString(MenuFont.at(1.5f), nm, 0, 0, INK, false);
+        g.pose().popPose();
+        if (!b.you.value().isEmpty()) stamp(g, b.you.value(), value(b.you.color()) == INK ? GREY : value(b.you.color()), x + w, cy, v.mx, v.my);
+        int ex = nx; // anything but the main button (Pay Debt) under the name
+        for (MenuPayload.Row a : acts) {
+            int bw = font.width(a.label()) + 20;
+            drawButton(g, a.label(), a.command(), ex, cy + 5, bw, 16, v.mx, v.my, v.top, v.bottom);
+            ex += bw + 6;
+        }
+    }
+
+    private String fit(String t, int w) {
+        if (font.width(t) <= w) return t;
+        return w <= 12 ? "" : font.plainSubstrByWidth(t, w - 6) + "\u2026";
+    }
+
+    /** A clickable part of the page, also when it's partly scrolled out. */
+    private void hit(int x, int y, int w, int h, String cmd) {
+        if (!cmd.isEmpty() && y + h > view.top && y < view.bottom) hits.add(new Hit(x, Math.max(y, view.top), x + w, Math.min(y + h, view.bottom), () -> run(cmd)));
+    }
+
+    static final int SLOT_FILL = 0xFFEBE0CF, CARD = 0xFFFFFDF9, CARD_EDGE = 0xFFE3D6C3, CARD_HEAD = 0xFFFBEFE3, CARD_HOVER = 0xFFFFEFE6;
+    private static void card(GuiGraphics g, int x, int y, int w, int h) {
+        rounded(g, x, y, w, h, CARD_EDGE);
+        rounded(g, x + 1, y + 1, w - 2, h - 2, CARD);
+    }
+
+    /** Colour choices. */
+    private void swatches(GuiGraphics g, MenuPayload.Row r, int sx, int y) {
+        String[] names = r.label().split("\\|"), hex = r.value().split(",");
+        for (int k = 0; k < hex.length && k < names.length; k++) {
+            int col;
+            try { col = 0xFF000000 | Integer.parseInt(hex[k], 16); } catch (NumberFormatException e) { continue; }
+            boolean picked = k == r.color();
+            if (picked) rounded(g, sx - 2, y - 2, 20, 20, CORAL);
+            rounded(g, sx, y, 16, 16, col);
+            if (view.over(sx, y, 16, 16)) tip = List.of(names[k], picked ? "Your Color" : "Click to Use");
+            if (!picked) hit(sx, y, 16, 16, r.command().replace("{}", names[k]));
+            sx += 22;
+        }
+    }
+
+    /** Stock against a normal amount: coral when short, green around normal. */
+    private void bar(GuiGraphics g, MenuPayload.Row r, int bx, int bw, int y) {
+        long have = 0, normal = 1;
+        try { String[] f = r.value().split("/"); have = Long.parseLong(f[0]); normal = Math.max(1, Long.parseLong(f[1])); } catch (Exception ignored) {}
+        int by = y + 3;
+        rounded(g, bx, by, bw, 8, TAN);
+        rounded(g, bx + 1, by + 1, bw - 2, 6, CREAM);
+        float f = Math.min(1f, have / (2f * normal)); // the middle of the bar is "normal"
+        int fill = Math.round((bw - 2) * f);
+        if (fill > 0) g.fill(bx + 1, by + 1, bx + 1 + fill, by + 7, f < 0.25f ? CORAL : f < 0.75f ? 0xFF7ED69B : 0xFF5BAE76);
+        g.fill(bx + bw / 2, by - 2, bx + bw / 2 + 1, by + 10, DIM);
+        smallText(g, "Normal", bx + bw / 2 - 12, by + 12, DIM);
+    }
+
+    /** The last week's price, drawn like the market's own graph: a coral line, shaded underneath, and the price at any point on hover. */
+    private void chart(GuiGraphics g, MenuPayload.Row r, int left, int w, int y) {
+        String[] f = r.value().split(",", -1);
+        int times = Math.max(1, r.color()); // how many trade at once: the graph is the price of that many
+        double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;
+        double[] v = new double[f.length];
+        for (int k = 0; k < f.length; k++) {
+            try { v[k] = f[k].isEmpty() ? Double.NaN : Double.parseDouble(f[k]) * times; } catch (NumberFormatException e) { v[k] = Double.NaN; }
+            if (!Double.isNaN(v[k])) { lo = Math.min(lo, v[k]); hi = Math.max(hi, v[k]); }
+        }
+        y += 3;
+        int ch = 64, x0 = left + 28, cw = w - 28;
+        g.fill(x0, y, x0 + cw, y + ch, 0xFFF3EADB);
+        g.fill(x0, y + ch, x0 + cw, y + ch + 1, TAN);
+        if (lo <= hi) {
+            if (hi - lo < hi * 0.05 + 1e-4) { lo -= hi * 0.05 + 0.01; hi += hi * 0.05 + 0.01; } // hardly moved: a level line in the middle
+            smallText(g, unit(hi, times), left, y, DIM);
+            smallText(g, unit(Math.max(0, lo), times), left, y + ch - 6, DIM);
+            int lx = -1, ly = -1;
+            for (int k = 0; k < v.length; k++) {
+                if (Double.isNaN(v[k])) { lx = -1; continue; }
+                int x = x0 + (v.length == 1 ? 0 : k * (cw - 1) / (v.length - 1)), yy = y + ch - 5 - (int) Math.round((v[k] - lo) / (hi - lo) * (ch - 8));
+                if (lx >= 0) {
+                    for (int c = lx; c < x; c++) g.fill(c, ly + (yy - ly) * (c - lx) / Math.max(1, x - lx) + 2, c + 1, y + ch, CORAL & 0xFFFFFF | 0x30000000);
+                    line(g, lx, ly, x, yy, CORAL);
+                }
+                else for (int c = x0; c < x; c += 6) g.fill(c, yy, Math.min(x, c + 3), yy + 1, DIM); // before anyone traded it
+                lx = x; ly = yy;
+            }
+            if (lx >= 0) rounded(g, lx - 2, ly - 1, 4, 4, CORAL_DEEP);
+            if (view.over(x0, y, cw, ch) && v.length > 1) {
+                int k = Math.max(0, Math.min(v.length - 1, Math.round((view.mx - x0) * (v.length - 1) / (float) (cw - 1))));
+                if (!Double.isNaN(v[k])) {
+                    g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
+                    int hours = (v.length - 1 - k) * 168 / v.length;
+                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k], times) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                }
+            }
+        }
+        smallText(g, "7 Days Ago", x0, y + ch + 4, DIM);
+        smallText(g, "Now", x0 + cw - Math.round(font.width("Now") * 0.75f), y + ch + 4, DIM);
+    }
 
     /** Placed bounties, by name or by price; the rest of the page stays where it is. */
     private static void sortBounties(List<MenuPayload.Row> rows) {
@@ -526,7 +754,6 @@ public final class NeoplexScreen extends Screen {
         final int idx = i;
         hits.add(new Hit(x, y0, x + w, edge, () -> {
             if (tab != idx || !page.isEmpty()) {
-                if (tab != idx) switchedAt = net.minecraft.Util.getMillis();
                 tab = idx; scroll = 0; page = data.tabs().get(idx).title().equals("Land") ? LandMap.page() : ""; request(tab, page);
             }
         }));
@@ -570,14 +797,11 @@ public final class NeoplexScreen extends Screen {
         g.fill(x + 8, y + h - 9, x + w - 8, y + h - 8, CORAL_LIGHT);
     }
 
-    /** Lined paper: a sheet peeking out behind, rules every 12 px lined up with the rows, a margin line and a folded corner. */
-    static void page(GuiGraphics g, int x, int y, int w, int h, int firstLine) {
+    /** A sheet of plain paper with another peeking out behind it and a folded corner. */
+    static void page(GuiGraphics g, int x, int y, int w, int h) {
         g.fill(x + 3, y + 3, x + w + 3, y + h + 3, 0xFFCEBCA4);
         g.fill(x + 2, y + 2, x + w + 2, y + h + 2, 0xFFECE2D2);
-        g.fillGradient(x, y, x + w, y + h, 0xFFFCF8F1, 0xFFF5EEE2);
-        int k0 = Math.floorMod(firstLine - (y + 30), LINE_H);
-        for (int ly = y + 30 + k0; ly < y + h - 6; ly += LINE_H) g.fill(x + 6, ly, x + w - 6, ly + 1, RULE);
-        g.fill(x + 8, y + 3, x + 9, y + h - 3, MARGIN);
+        g.fillGradient(x, y, x + w, y + h, 0xFFFAF5EC, 0xFFF4ECDF);
         int s = 12; // folded corner, bottom right
         for (int i = 0; i < s; i++) {
             g.fill(x + w - s + i, y + h - i - 1, x + w, y + h - i, 0xFFECE2D2);  // what's behind
@@ -586,100 +810,78 @@ public final class NeoplexScreen extends Screen {
         }
     }
 
-    /** A thin pencil line between sections. */
-    static void divider(GuiGraphics g, int x0, int x1, int y) {
-        if (x1 <= x0) return;
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        g.blit(PENCIL_TEX, x0, y - 1, x1 - x0, 3, 0, 0, 128, 3, 128, 3);
-    }
-
     /** Smaller grey text for the less important bits. */
     void smallText(GuiGraphics g, String s, int x, int y, int color) { smallText(g, Component.literal(s).getVisualOrderText(), x, y, color); }
     void smallText(GuiGraphics g, FormattedCharSequence s, int x, int y, int color) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(0.75f, 0.75f, 1f);
-        g.drawString(font, s, 0, 0, color, false);
+        g.drawString(MenuFont.at(0.75f), s, 0, 0, color, false);
         g.pose().popPose();
     }
 
     /** Your face as a small photo taped to the page. */
     private void photo(GuiGraphics g, int x, int y) {
         g.pose().pushPose();
-        g.pose().translate(x + 20, y + 22, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(4f));
-        g.pose().translate(-20, -22, 0);
+        g.pose().translate(x, y, 0);
         g.fill(2, 3, 42, 47, 0x30402818);
         g.fill(0, 0, 40, 44, 0xFFFCFAF6);
         g.renderOutline(0, 0, 40, 44, 0xFFB4A898);
         g.fill(4, 4, 36, 36, 0xFFC4E2F0);
         PlayerFaceRenderer.draw(g, minecraft.player.getSkin(), 4, 4, 32);
         g.pose().popPose();
-        tape(g, x + 6, y + 1, -30f);
-        tape(g, x + 34, y + 2, 25f);
-    }
-
-    private static void tape(GuiGraphics g, int cx, int cy, float deg) {
-        g.pose().pushPose();
-        g.pose().translate(cx, cy, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(deg));
-        g.fill(-9, -3, 9, 4, 0xB0EEE2C6);
-        g.pose().popPose();
+        g.fill(x + 11, y - 4, x + 29, y + 4, 0xD0EEE2C6); // tape
     }
 
     /** Settler or Drifter as a rubber stamp in the page's top-right corner; hover it for more. */
     private void stamp(GuiGraphics g, String label, int color, int right, int y, int mx, int my) {
         Component c = Component.literal(label.toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
-        float sc = 1.9f;
-        int tw = Math.round(font.width(c) * sc), w = tw + 18, h = 24, x = right - w;
+        float sc = 1.5f;
+        int tw = Math.round(font.width(c) * sc), w = tw + 16, h = 21, x = right - w;
         y -= h / 2;
         g.pose().pushPose();
-        g.pose().translate(x + w / 2f, y + h / 2f, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-6f));
-        g.pose().translate(-w / 2f, -h / 2f, 0);
+        g.pose().translate(x, y, 0);
         int ink = (color & 0xFFFFFF) | 0xE0000000;
         g.fill(2, 0, w - 2, 2, ink); g.fill(2, h - 2, w - 2, h, ink);
         g.fill(0, 2, 2, h - 2, ink); g.fill(w - 2, 2, w, h - 2, ink);
         g.fill(1, 1, 3, 3, ink); g.fill(w - 3, 1, w - 1, 3, ink); g.fill(1, h - 3, 3, h - 1, ink); g.fill(w - 3, h - 3, w - 1, h - 1, ink);
         g.pose().pushPose();
-        g.pose().translate(9, 5, 0);
+        g.pose().translate(8, 4, 0);
         g.pose().scale(sc, sc, 1f);
-        g.drawString(font, c, 0, 0, ink, false);
+        g.drawString(MenuFont.at(sc), c, 0, 0, ink, false);
         g.pose().popPose();
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        g.blit(SPECKLE_TEX, 0, 0, 0, 0, w, h, 64, 32); // worn ink
         g.pose().popPose();
         if (mx >= x && mx <= x + w && my >= y - 2 && my <= y + h + 2) tip = List.of(label, label.equals("Settler") ? "Insured: you keep your things when you die." : "Not insured: you drop what you carry.");
     }
 
-    /** The page's one big action (Switch to Drifter) as a cream tab on the folder's bottom edge, across from the corner label. */
-    private void edgeButton(GuiGraphics g, String label, String cmd, int right, int y, int mx, int my) {
+    /**
+     * A cream tab on the folder's bottom edge: the page's main button on the right, Back on the left. Falls back to the
+     * plain font when the blocky one doesn't fit. Returns its width.
+     */
+    private int edgeButton(GuiGraphics g, String label, String cmd, int x, boolean fromRight, int y, int maxW, int mx, int my) {
         Component c = Component.literal(label.toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
-        int w = font.width(c) + 34, h = 16, x = right - w;
+        boolean arrows = label.startsWith("Switch to ") || label.startsWith("Become ");
+        int pad = arrows ? 24 : 10, h = 16;
+        if (font.width(c) + pad + 10 > maxW) c = Component.literal(label);
+        int w = font.width(c) + pad + 10;
+        if (fromRight) x -= w;
         boolean hover = mx >= x && mx <= x + w && my >= y && my <= y + h;
         g.fill(x + 1, y + 3, x + w + 1, y + h + 2, 0x40281408);
         rounded(g, x, y, w, h, CORAL_DARK);
         rounded(g, x + 1, y + 1, w - 2, h - 2, CORAL_LIGHT);
         rounded(g, x + 1, y + 1, w - 2, h - 3, hover ? 0xFFFFECE2 : CREAM);
-        int ax = x + 8, ay = y + 3;
-        g.fill(ax, ay + 2, ax + 9, ay + 3, CORAL); g.fill(ax + 9, ay + 1, ax + 10, ay + 4, CORAL); g.fill(ax + 10, ay + 2, ax + 11, ay + 3, CORAL);
-        g.fill(ax + 2, ay + 7, ax + 11, ay + 8, CORAL); g.fill(ax + 1, ay + 6, ax + 2, ay + 9, CORAL); g.fill(ax, ay + 7, ax + 1, ay + 8, CORAL);
-        g.drawString(font, c, x + 24, y + 4, CORAL_DARK, false);
+        if (arrows) {
+            int ax = x + 8, ay = y + 3;
+            g.fill(ax, ay + 2, ax + 9, ay + 3, CORAL); g.fill(ax + 9, ay + 1, ax + 10, ay + 4, CORAL); g.fill(ax + 10, ay + 2, ax + 11, ay + 3, CORAL);
+            g.fill(ax + 2, ay + 7, ax + 11, ay + 8, CORAL); g.fill(ax + 1, ay + 6, ax + 2, ay + 9, CORAL); g.fill(ax, ay + 7, ax + 1, ay + 8, CORAL);
+        }
+        g.drawString(font, c, x + pad, y + 4, CORAL_DARK, false);
         hits.add(new Hit(x, y, x + w, y + h, () -> run(cmd)));
+        return w;
     }
 
-    /** The count for this page in a small Bungee label on the folder's corner. */
-    private void cornerLabel(GuiGraphics g, int x, int y, String text) {
-        Component c = Component.literal(text.toUpperCase(java.util.Locale.ROOT)).withStyle(s -> s.withFont(BUNGEE));
-        int w = font.width(c) + 16, h = 16;
-        rounded(g, x, y, w, h, CORAL_DARK);
-        rounded(g, x + 1, y + 1, w - 2, h - 3, INK);
-        g.fill(x + 3, y + 1, x + w - 3, y + 2, 0xFF464646);
-        g.drawString(font, c, x + 8, y + 4, CORAL_LIGHT, false);
-    }
-
-    /** A rectangle with its corner pixels cut, so it reads rounded at Minecraft's scale. */
-    static String unit(double v) { return v < 1 ? String.format(java.util.Locale.ROOT, "%.2f", v) : v >= 10 ? String.format(java.util.Locale.ROOT, "%,.0f", v) : String.format(java.util.Locale.ROOT, "%.1f", v); }
+    /** A price on the graph: whole for a bundle, since money is whole, and up to 2 decimals for one item. */
+    static String unit(double v, int times) { return times > 1 ? String.format(java.util.Locale.ROOT, "%,d", Math.round(v)) : dev.neoplex.core.rules.StockMath.each(v); }
 
     /** A 1-pixel line drawn as small steps (the GUI has no line primitive). */
     static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {
@@ -732,8 +934,9 @@ public final class NeoplexScreen extends Screen {
         int bh = 34 + body.size() * 11 + 14 + 18 + 12;
         int x = (width - bw) / 2, y = (height - bh) / 2;
         folder(g, x - 8, y - 8, bw + 16, bh + 16);
-        page(g, x, y, bw, bh, y + 34);
-        title(g, x + 14, y + 9, asking[0]);
+        page(g, x, y, bw, bh);
+        pageTitle = asking[0]; pageInfo = "";
+        title(g, x + 14, y + 9, bw - 28);
         int ty = y + 34;
         for (var line : body) { g.drawString(font, line, x + 14, ty, GREY, false); ty += 11; }
         int by = y + bh - 30;
@@ -749,11 +952,11 @@ public final class NeoplexScreen extends Screen {
         hits.add(new Hit(noX, by, noX + noW, by + 18, () -> asking = null));
     }
 
-    private void submitInput() {
-        String text = input.getValue().trim();
+    private void submitInput(int n) {
+        String text = boxes.get(n).getValue().trim();
         if (text.isEmpty()) return;
-        input.setFocused(false);
-        run(inputCommand.replace("{}", text));
+        boxes.get(n).setFocused(false);
+        run(boxCommands.get(n).replace("{}", text));
     }
 
     private final Map<String, Long> hoverSince = new HashMap<>();
@@ -775,7 +978,7 @@ public final class NeoplexScreen extends Screen {
     }
 
     static boolean isMain(String label) {
-        for (String p : new String[] {"Buy ", "Pay ", "Donate", "Make ", "Become a Settler", "Hire"}) if (label.startsWith(p)) return true;
+        for (String p : new String[] {"Buy ", "Pay ", "Donate", "Make ", "Become a Settler", "Hire", "Turn "}) if (label.startsWith(p)) return true;
         return false;
     }
 
@@ -825,15 +1028,18 @@ public final class NeoplexScreen extends Screen {
 
     static final ResourceLocation BUNGEE = ResourceLocation.fromNamespaceAndPath("neoplexcore", "bungee");
 
-    /** A screen title: big dark Bungee letters with a short coral underline. */
-    void title(GuiGraphics g, int x, int y, String text) {
-        Component c = Component.literal(text.toUpperCase(java.util.Locale.ROOT)).withStyle(st -> st.withFont(BUNGEE));
+    /** The page's title: big dark Bungee letters with a short coral underline, then a few small words about it. */
+    private void title(GuiGraphics g, int x, int y, int maxW) {
+        Component c = Component.literal(pageTitle.toUpperCase(java.util.Locale.ROOT)).withStyle(st -> st.withFont(BUNGEE));
+        if (font.width(c) * 1.5f > maxW) c = Component.literal(font.plainSubstrByWidth(pageTitle, Math.round(maxW / 1.5f)));
+        int w = Math.round(font.width(c) * 1.5f);
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
-        g.pose().scale(1.6f, 1.6f, 1f);
-        g.drawString(font, c, 0, 0, INK, false);
+        g.pose().scale(1.5f, 1.5f, 1f);
+        g.drawString(MenuFont.at(1.5f), c, 0, 0, INK, false);
         g.pose().popPose();
-        g.fill(x, y + 17, x + Math.round(font.width(c) * 1.6f), y + 19, CORAL);
+        g.fill(x, y + 17, x + w, y + 19, CORAL);
+        if (!pageInfo.isEmpty() && w + 10 + font.width(pageInfo) * 0.75f <= maxW) smallText(g, pageInfo, x + w + 10, y + 6, GREY);
     }
 
     void mainButton(GuiGraphics g, int x, int y, int w, int h, boolean hover, String label) { pill(g, x, y, w, h, label, true, hover); }
@@ -874,7 +1080,7 @@ public final class NeoplexScreen extends Screen {
         for (int i = 0; i < 16; i++) g.fill(x + 2 + inner[i], y + 2 + i, x + 18 - inner[i], y + 3 + i, WHITE);
     }
 
-    private int maxScroll, lastContentH;
+    private int maxScroll;
     private Component reply;
     private long replyAt;
 
@@ -887,7 +1093,7 @@ public final class NeoplexScreen extends Screen {
     }
 
     private void run(String command) {
-        if (command.equals("\u0000input")) { submitInput(); return; }
+        if (command.startsWith("\u0000input")) { submitInput(Integer.parseInt(command.substring(6))); return; }
         if (command.equals(MenuPayload.CLIENT_BORDERS)) {
             ClientConfig.BORDERS.set(!ClientConfig.BORDERS.get());
             ClientConfig.SPEC.save();
@@ -909,6 +1115,7 @@ public final class NeoplexScreen extends Screen {
     private void send(String command) {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
+        if (command.startsWith("gov building ") && (command.contains(" mark ") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
         if (command.startsWith("land buy") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
         if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
         refreshIn = 6; // ask for fresh numbers once the command has run
@@ -916,13 +1123,16 @@ public final class NeoplexScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
-        if (asking == null && input != null && input.visible) {
-            boolean in = mx >= input.getX() && mx <= input.getX() + input.getWidth() && my >= input.getY() && my <= input.getY() + input.getHeight();
-            input.setFocused(in);
-            if (in) { input.mouseClicked(mx, my, button); return true; }
+        if (asking == null) {
+            boolean typed = false;
+            for (var b : boxes) {
+                boolean in = b.visible && mx >= b.getX() - 4 && mx <= b.getX() + b.getWidth() + 4 && my >= b.getY() - 4 && my <= b.getY() + 13;
+                b.setFocused(in);
+                if (in) { b.mouseClicked(mx, my, button); typed = true; }
+            }
+            if (typed) return true;
         }
-        if (asking == null && onLand() && LandMap.mousePressed(mx, my, button)) {
+        if (asking == null && onLand() && mapShown && LandMap.mousePressed(mx, my, button)) {
             String c = LandMap.takeCommand();
             if (c != null) run(c);
             return true;
@@ -941,29 +1151,27 @@ public final class NeoplexScreen extends Screen {
 
     @Override
     public boolean charTyped(char c, int mods) {
-        if (input != null && input.isFocused()) return input.charTyped(c, mods);
+        var input = typing();
+        if (input != null) return input.charTyped(c, mods);
         return super.charTyped(c, mods);
     }
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (asking == null && LandMap.mouseDragged(mx, my)) return true;
         return super.mouseDragged(mx, my, button, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (LandMap.mouseReleased(mx, my)) return true;
         return super.mouseReleased(mx, my, button);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        if (asking == null) { double[] u = untilt(mx, my); mx = u[0]; my = u[1]; }
         if (asking != null) return true;
-        if (onLand() && LandMap.mouseScrolled(mx, my, dy)) return true;
+        if (onLand() && mapShown && LandMap.mouseScrolled(mx, my, dy)) return true;
         scroll = Math.max(0, Math.min(maxScroll, scroll - dy * 22));
         return true;
     }

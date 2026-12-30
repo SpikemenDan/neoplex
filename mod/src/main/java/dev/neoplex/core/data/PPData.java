@@ -73,6 +73,8 @@ public final class PPData extends SavedData {
     public static final class Counter {
         /** pos = the lectern the counter's book was last used on ("" until placed); token = the certified book's id. */
         public String pos, intake, shelf, token = "", kind = "market"; // kind: market or bank
+        /** What players sold here lately that isn't on sale yet. */
+        public final dev.neoplex.core.rules.Hold hold = new dev.neoplex.core.rules.Hold();
         public Counter(String pos, String intake, String shelf) { this.pos = pos; this.intake = intake; this.shelf = shelf; }
     }
 
@@ -151,6 +153,17 @@ public final class PPData extends SavedData {
             // First key in "intake"/"shelf" (what older versions read), extra ones apart, so a rollback stays safe.
             putKeys(one, "intake", c.intake);
             putKeys(one, "shelf", c.shelf);
+            if (!c.hold.isEmpty()) { // older versions skip this
+                CompoundTag held = new CompoundTag();
+                c.hold.goods.forEach((id, g) -> {
+                    CompoundTag i = new CompoundTag();
+                    i.putInt("seen", g.seen);
+                    i.putIntArray("n", g.lots.stream().mapToInt(dev.neoplex.core.rules.Hold.Lot::n).toArray());
+                    i.putLongArray("until", g.lots.stream().mapToLong(dev.neoplex.core.rules.Hold.Lot::until).toArray());
+                    held.put(id, i);
+                });
+                one.put("held", held);
+            }
             ct.put(name, one);
         });
         tag.put("counters", ct);
@@ -260,6 +273,16 @@ public final class PPData extends SavedData {
                     getKeys(one, "intake"), getKeys(one, "shelf"));
             cn.token = one.getString("token");
             if (one.contains("kind")) cn.kind = one.getString("kind");
+            CompoundTag held = one.getCompound("held");
+            for (String id : held.getAllKeys()) {
+                CompoundTag i = held.getCompound(id);
+                var g = new dev.neoplex.core.rules.Hold.Goods();
+                g.seen = i.getInt("seen");
+                int[] n = i.getIntArray("n");
+                long[] until = i.getLongArray("until");
+                for (int k = 0; k < Math.min(n.length, until.length); k++) g.lots.add(new dev.neoplex.core.rules.Hold.Lot(n[k], until[k]));
+                cn.hold.goods.put(id, g);
+            }
             d.counters.put(name, cn);
         }
         CompoundTag at = tag.getCompound("atms");

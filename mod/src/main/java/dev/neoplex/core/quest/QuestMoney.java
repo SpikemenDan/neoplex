@@ -23,7 +23,8 @@ import net.minecraft.server.MinecraftServer;
 /**
  * Quest money. A quest in the FTB Quests book carries a "custom" reward tagged neoplex_plex_&lt;amount&gt;. When a player claims
  * it, the Mainland pays that much new money into their bank, once per player per reward, however teams or progress change.
- * Team quests are claimed once per team, so everyone in the claimer's party team at that moment is paid too.
+ * A reward the quest file marks as a team's is claimed once per team, so everyone in the claimer's party team at that
+ * moment is paid too. The pack's own quests have none of those.
  * FTB Quests is optional: everything goes through reflection, and nothing happens while the Neoplex rules are off.
  */
 public final class QuestMoney {
@@ -63,11 +64,18 @@ public final class QuestMoney {
     }
 
     private static Boolean soloApplied;
+    private static int closedFor;
 
-    /** Keeps FTB Teams' party creation in step with the questsPerPlayer setting. Cheap; called every few seconds. */
-    public static void applyPerPlayer() {
+    /** Keeps FTB Teams' party creation in step with the questsPerPlayer setting, and closes teams made before it. Cheap; called every few seconds. */
+    public static void applyPerPlayer(MinecraftServer server) {
         if (!ModList.get().isLoaded("ftbteams")) return;
         boolean solo = Config.QUESTS_PER_PLAYER.get();
+        int id = System.identityHashCode(server); // a single-player game can open another world
+        if (!solo) closedFor = 0;
+        else if (closedFor != id) {
+            closedFor = id;
+            QuestTeams.closeAll(server);
+        }
         if (soloApplied != null && soloApplied == solo) return;
         try {
             Object api = Class.forName("dev.ftb.mods.ftbteams.api.FTBTeamsAPI").getMethod("api").invoke(null);
@@ -86,7 +94,8 @@ public final class QuestMoney {
         if (amount <= 0) return;
         long id = reward.getClass().getField("id").getLong(reward);
         boolean paid = pay(player, id, amount);
-        // Team quests are claimed once for the whole team: everyone in the team when it's claimed gets paid too.
+        if (!(Boolean) reward.getClass().getMethod("isTeamReward").invoke(reward)) return; // everyone claims their own
+        // A team's reward is claimed once for the whole team: everyone in the team when it's claimed gets paid too.
         var server = player.getServer();
         for (UUID mate : teammates(player)) {
             if (mate.equals(player.getUUID())) continue;

@@ -57,9 +57,8 @@ public final class GovLand {
         int cx = official.chunkPosition().x, cz = official.chunkPosition().z;
         if (Opac.owner(level, official.blockPosition()) != null) return Component.literal("This chunk is already claimed.");
         if (LandRules.isDecoy(level, cx, cz) || LandRules.nearForbiddenStructure(level, cx, cz)) return Component.literal(Config.REFUSAL_MESSAGE.get());
-        var near = Outskirts.owners(level, cx, cz);
-        if (!near.isEmpty() && !near.contains(Outskirts.GOVERNMENT) && near.stream().noneMatch(o -> Outskirts.allowed(server, o, Outskirts.GOVERNMENT)))
-            return Component.literal("That's in the Outskirts of " + Outskirts.names(server, near) + ". Ask them to let the government buy there.");
+        String ask = Outskirts.mayGovernmentBuy(server, level, cx, cz);
+        if (ask != null) return Component.literal(ask);
         long price = price(server, level, cx, cz);
         PPData d = PPData.get(server);
         if (Treasury.balance(server) < price)
@@ -68,6 +67,7 @@ public final class GovLand {
         if (limit >= 0 && spentToday(d) + price > limit)
             return Component.literal("The government has spent " + Economies.fmt(spentToday(d)) + " of today's " + Economies.fmt(limit) + " for land.");
         var claim = Opac.api(server).getServerClaimsManager().claim(level.dimension().location(), PlayerConfig.SERVER_CLAIM_UUID, 0, cx, cz, false);
+        Outskirts.forget(); // claims made straight through the API skip the claim listener
         if (claim == null || !PlayerConfig.SERVER_CLAIM_UUID.equals(claim.getPlayerId())) return Component.literal("The chunk couldn't be claimed.");
         Treasury.spend(server, Treasury.LAND, price);
         String key = PPData.chunkKey(level.dimension().location().toString(), cx, cz);
@@ -115,6 +115,7 @@ public final class GovLand {
             return Component.literal("A government vault, counter, bank, dock or trade port is in this chunk or next to it. Remove it before giving the land up.");
         long paid = t.contains(key) ? t.getLong(key) : 0; // land the admin set up for free refunds nothing
         Opac.api(server).getServerClaimsManager().unclaim(level.dimension().location(), cx, cz);
+        Outskirts.forget();
         if (Opac.owner(level, official.blockPosition()) != null) return Component.literal("The chunk couldn't be given up.");
         t.remove(key); d.extra.put("govLand", t);
         long refund = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());

@@ -1,0 +1,6 @@
+{
+  "icon": "ftbteams:textures/teams.png",
+  "sort_index": 550,
+  "required_mods": ["neoplexcore_hides_quest_teams"],
+  "click": ["ftbteams:open_gui"]
+}

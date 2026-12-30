@@ -7,17 +7,17 @@ needs: titles of quests to do first, split by "; ". The first one is the branch 
 
 PATHS = [
     ("Start Here", "Getting Started", "minecraft:grass_block", [
-        ("Welcome to Neoplex", "check", 1, 1, "", "Quests are optional. They show you what each mod does and give you a few useful items. Each quest also pays Plex into your bank once, and harder quests pay more. A party is paid once, to whoever claims it. The money rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
-        ("Settler or Drifter", "check", 1, 1, "Welcome to Neoplex", "You start as a Drifter: dying drops your things. Settlers pay for insurance and get their things back for a fee. Type /pp status settler to sign up; it starts after a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
-        ("Claim Your Land", "check", 1, 1, "Settler or Drifter", "Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, make a party in Open Parties and Claims, not in FTB Teams. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Welcome to Neoplex", "check", 1, 1, "", "Quests are optional. They show you what each mod does and give you a few useful items. Each quest also pays Plex into your bank once, and harder quests pay more. Everyone has their own quests and gets paid for their own. The money rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Settler or Drifter", "check", 1, 1, "Welcome to Neoplex", "You start as a Settler: you pay for insurance each day you play and get your things back for a fee when you die. The first 3 days are free. Drifters pay nothing, but dying drops their things. Type /pp status drifter to switch; it takes a day. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Claim Your Land", "check", 1, 1, "Settler or Drifter", "Stand where you want to build. /land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, press J and make a team on the Your Team page of the Land tab. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
         ("Visit the Bank", "check", 1, 1, "Welcome to Neoplex", "Right-click the bank book at the government bank to put coins in or take them out. Land and insurance are paid from your bank balance. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
-        ("Sell Something", "check", 1, 1, "Visit the Bank", "The farmer's market buys crops, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
+        ("Sell Something", "check", 1, 1, "Visit the Bank", "The farmer's market buys crops, wood, meals and drinks. The government market buys other raw goods. Use the book at the counter; prices drop as stock grows. /price shows what the item in your hand is worth. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."),
         ("Have Your Say", "check", 1, 1, "Settler or Drifter", "Everyone can vote and run for office, Drifters too. Votes happen outside the game."),
         ("Your First Tools", "minecraft:stone_pickaxe", 1, 1, "Welcome to Neoplex", "Mine some stone and make a pickaxe.", "minecraft:torch", 16),
         ("Carry More", "sophisticatedbackpacks:backpack", 1, 1, "Your First Tools", "Craft a backpack. Wear it on your back so your hands stay free.", "minecraft:string", 8),
         ("Bigger Backpack", "sophisticatedbackpacks:iron_backpack", 1, 2, "Carry More", "Upgrade it with metal for more slots. Look up copper, iron, gold and diamond in the recipe list.", "minecraft:leather", 4),
         ("Pick Things Up", "sophisticatedbackpacks:pickup_upgrade", 1, 2, "Carry More", "Upgrades go in the slots on the side of the backpack. This one puts items straight into it.", "sophisticatedbackpacks:upgrade_base", 1),
-        ("Market Day", "check", 1, 2, "Sell Something; The Kitchen/A Real Meal", "The farmer's market buys crops and cooked food. Its prices drop as its shelves fill up, so bring something others don't."),
+        ("Market Day", "check", 1, 2, "Sell Something; The Kitchen/A Real Meal", "The farmer's market buys crops, wood and cooked food. Its prices drop as its stock grows, so bring something others don't."),
     ]),
     ("Start Here", "Eat Different Foods", "minecraft:golden_carrot", [
         ("Mix It Up", "check", 1, 1, "", "Eating many different foods gives you bonuses: extra hearts, strength, regeneration, speed and toughness. Eating the same food again fills you just as much, but your score slowly drops if you don't mix it up. It starts over when you die."),
@@ -554,7 +554,7 @@ BRIEF = {
     "Getting Started/Sell Something": "Sell crops at the farmer's market.",
     "Getting Started/Have Your Say": "Everyone can vote and run for office.",
     "Getting Started/Pick Things Up": "Pickups go straight into the backpack.",
-    "Getting Started/Market Day": "Prices drop as the shelves fill up.",
+    "Getting Started/Market Day": "Prices drop as stock grows.",
     "Eat Different Foods/Mix It Up": "Different foods give you bonuses.",
     "Eat Different Foods/Pack a Lunch": "Carry many different foods with you.",
     "Seasons and Crops/Know the Season": "Crops grow slowly out of season.",

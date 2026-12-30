@@ -121,9 +121,9 @@ public final class Events {
             String cashed = dev.neoplex.core.market.Shipping.cash(p); // holding a shipping receipt: cash it
             if (cashed != null) { p.sendSystemMessage(dev.neoplex.core.Theme.msg(cashed)); return; }
             var c = PPData.get(p.getServer()).counters.get(counter);
-            BankMenu.open(p, c.intake != null ? AtmService.Context.government(c.intake, "Government bank: " + counter) : AtmService.Context.PLAIN);
+            BankMenu.open(p, c.intake != null ? AtmService.Context.government(c.intake, "Government bank: " + counter) : AtmService.Context.PLAIN, counter, e.getPos());
         }
-        else dev.neoplex.core.market.CounterMenu.open(p, counter);
+        else dev.neoplex.core.market.CounterMenu.open(p, counter, e.getPos());
     }
 
     // ---- Death ----
@@ -253,7 +253,7 @@ public final class Events {
         dev.neoplex.core.gov.Law.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
         dev.neoplex.core.land.OutskirtsEvents.forget(p.getUUID());
-        dev.neoplex.core.net.OutskirtsPayload.forget(p.getUUID());
+        dev.neoplex.core.net.OutskirtsNamePayload.forget(p.getUUID());
         dev.neoplex.core.building.StorageMarker.forget(p.getUUID());
     }
 
@@ -267,6 +267,10 @@ public final class Events {
 
     private static void onPlayerTickImpl(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (dev.neoplex.core.hud.BalanceSidebar.crossedChunk(p)) { // a new place shows at once, with its countdown
+            ZoneService.tick(p);
+            dev.neoplex.core.hud.BalanceSidebar.show(p);
+        }
         if (p.tickCount % 10 == 0) {
             ZoneService.tick(p);
             dev.neoplex.core.land.LandNames.tick(p);
@@ -310,7 +314,7 @@ public final class Events {
         Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
         Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
         if (server.getTickCount() % 100 == 0) Perf.run("AtmDrawers", () -> AtmService.watchDrawers(server));
-        if (server.getTickCount() % 100 == 20) dev.neoplex.core.quest.QuestMoney.applyPerPlayer();
+        if (server.getTickCount() % 100 == 20) dev.neoplex.core.quest.QuestMoney.applyPerPlayer(server);
         if (server.getTickCount() % 1200 == 0) {
             Perf.run("BankService", () -> BankService.tick(server));
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));

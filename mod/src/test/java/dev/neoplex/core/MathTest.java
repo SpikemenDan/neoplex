@@ -17,6 +17,17 @@ class MathTest {
     }
 
     @Test
+    void valuesReadShort() {
+        assertEquals("40", PenaltyMath.shortNumber(40));
+        assertEquals("1.5", PenaltyMath.shortNumber(1.5));
+        assertEquals("0.25", PenaltyMath.shortNumber(0.25));
+        assertEquals("0.01", PenaltyMath.shortNumber(0.002));
+        assertEquals("0", PenaltyMath.shortNumber(0));
+        assertEquals("1", PenaltyMath.shortNumber(0.9999));
+        assertEquals("4,096", PenaltyMath.shortNumber(4096.2));
+    }
+
+    @Test
     void landPriceGrowsWithOwnedChunks() {
         assertEquals(128, LandMath.price(128, 5, 0, false, 3, 0));
         assertEquals(192, LandMath.price(128, 5, 10, false, 3, 0));
@@ -39,5 +50,32 @@ class MathTest {
     void refundIsShareOfPaid() {
         assertEquals(64, LandMath.refund(128, 0.5));
         assertEquals(0, LandMath.refund(128, 0));
+    }
+
+    @org.junit.jupiter.api.Test
+    void bundlesAreWorthAboutFour() {
+        double[][] t = {{64, 64, 1}, {4, 64, 1}, {1.5, 64, 8}, {0.5, 64, 8}, {0.25, 64, 16}, {0.1, 64, 64}, {0.05, 64, 64}, {0.05, 16, 16}, {1, 16, 8}};
+        for (double[] r : t) org.junit.jupiter.api.Assertions.assertEquals((int) r[2], dev.neoplex.core.rules.StockMath.bundle(r[0], (int) r[1]), "price " + r[0] + " stack " + r[1]);
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {1, 8, 64}, dev.neoplex.core.rules.StockMath.amounts(1, 64));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {8, 32, 64}, dev.neoplex.core.rules.StockMath.amounts(8, 64));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {8, 16}, dev.neoplex.core.rules.StockMath.amounts(8, 16));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {64}, dev.neoplex.core.rules.StockMath.amounts(64, 64));
+    }
+
+    @Test
+    void onePriceFormat() {
+        assertEquals("6.69", dev.neoplex.core.rules.StockMath.each(6.688));
+        assertEquals("0.1", dev.neoplex.core.rules.StockMath.each(0.1));
+        assertEquals("119", dev.neoplex.core.rules.StockMath.each(118.999));
+        assertEquals("118.72", dev.neoplex.core.rules.StockMath.each(118.72));
+        assertEquals("1,024.5", dev.neoplex.core.rules.StockMath.each(1024.5));
+        assertEquals("0.01", dev.neoplex.core.rules.StockMath.each(0.0004)); // never looks free
+        assertEquals("0", dev.neoplex.core.rules.StockMath.each(0));
+    }
+
+    @Test
+    void thingsThatDontStackTradeOneAtATime() {
+        assertEquals(1, dev.neoplex.core.rules.StockMath.bundle(0.5, 1));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {1}, dev.neoplex.core.rules.StockMath.amounts(1, 1));
     }
 }
