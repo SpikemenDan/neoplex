@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.53 (December 30, 2026)
+
+- Only players leave a body when they die. Animals and monsters die the normal way again, with no ragdoll.
+
 ## 0.1.52 (December 30, 2026)
 
 - **The Outskirts:** the open land 1 chunk around a Settler's land and 2 chunks around government land. Explosions, cannons, fire and lava can't damage blocks there, but PvP stays on and explosions still hurt. Only the owner and their party can build, break or buy there. The owner can let a neighbour buy on the Outskirts page of the Land tab. A very light yellow line marks it, and the top right says Outskirts.
