@@ -49,6 +49,7 @@ public final class Config {
 
     // Land
     public static final ModConfigSpec.LongValue LAND_BASE_PRICE;
+    public static final ModConfigSpec.IntValue OUTSKIRTS_SETTLER, OUTSKIRTS_GOVERNMENT;
     public static final ModConfigSpec.IntValue PLOTS_PER_PURCHASE;
     public static final ModConfigSpec.IntValue PLOTS_MAX_AWAY;
     public static final ModConfigSpec.BooleanValue PLOTS_NEARBY_ONLY;
@@ -218,6 +219,8 @@ public final class Config {
 
         b.push("land");
         LAND_BASE_PRICE = b.comment("Base price of one chunk").defineInRange("basePrice", 32L, 0L, Long.MAX_VALUE);
+        OUTSKIRTS_SETTLER = b.comment("Outskirts around a Settler's land, in chunks (0 = none). Strangers can't build, break or buy there, and blocks can't be blown up or burnt; PvP stays on").defineInRange("outskirtsSettler", 1, 0, 2);
+        OUTSKIRTS_GOVERNMENT = b.comment("Outskirts around government land, in chunks (0 = none)").defineInRange("outskirtsGovernment", 2, 0, 2);
         LAND_PERCENT_PER_OWNED = b.comment("Price rises by this percent for every chunk the buyer already owns").defineInRange("percentPerOwnedChunk", 3.56, 0.0, 1000.0);
         PLOTS_NEARBY_ONLY = b.comment("Chunks bought together must touch the chunk you stand in or land you own, as one connected group").define("buyNearbyOnly", true);
         PLOTS_PER_PURCHASE = b.comment("Most chunks one purchase can include").defineInRange("chunksPerPurchase", 64, 1, 256);

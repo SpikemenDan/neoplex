@@ -22,7 +22,7 @@ import java.util.*;
 
 /**
  * Government buildings: an official marks the connected government chunks they stand in as a Market, Farmer's Market,
- * Bank, Warehouse or Dock. Storage placed inside links itself; the building keeps a checklist, alerts, a manager and an
+ * Bank, Warehouse or Dock. Storage is marked by two corners (StorageMarker); the building keeps a checklist, alerts, a manager and an
  * activity log. Saved in PPData.extra "buildings". A Market, Farmer's Market or Bank uses the counter of the same id.
  */
 public final class Buildings {
@@ -166,7 +166,7 @@ public final class Buildings {
         dirty(server);
         log(server, id, p.getGameProfile().getName() + " made this plot a " + pretty(kind));
         dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
-        return "This plot (" + plot.size() + (plot.size() == 1 ? " chunk" : " chunks") + ") is now a " + pretty(kind) + ". Storage you place inside links itself.";
+        return "This plot (" + plot.size() + (plot.size() == 1 ? " chunk" : " chunks") + ") is now a " + pretty(kind) + ". Next, mark its storage: open its page in the Neoplex menu (J) and press Mark Storage.";
     }
 
     /** Chunks already part of a building in this dimension. */
@@ -275,7 +275,7 @@ public final class Buildings {
         switch (kind(b)) {
             case "market", "farm" -> {
                 PPData.Counter c = d.counters.get(id);
-                if (key.equals(c.intake) || key.equals(c.shelf) || d.vaults.contains(key)) return "That's already linked.";
+                if (Warehouse.contains(c.intake, key) || Warehouse.contains(c.shelf, key) || d.vaults.contains(key)) return "That's already linked.";
                 if (c.intake == null || c.intake.isEmpty()) { c.intake = key; what = "Intake Chest"; }
                 else if (c.shelf == null || c.shelf.isEmpty()) { c.shelf = key; what = "Shelf Chest"; }
                 else { d.vaults.add(key); what = "warehouse storage"; }
@@ -332,7 +332,7 @@ public final class Buildings {
         if (!Government.can(server, p.getUUID(), perm(kind(b)))) return "Removing it needs the " + perm(kind(b)).id + " power.";
         PPData d = PPData.get(server);
         PPData.Counter c = d.counters.get(id);
-        if (c != null) { for (String k : new String[] {c.intake, c.shelf}) if (k != null && !k.isEmpty()) Warehouse.forceLoad(server, k, false); d.counters.remove(id); }
+        if (c != null) { d.counters.remove(id); for (String k : Warehouse.split(c.intake)) Warehouse.forceLoad(server, k, false); for (String k : Warehouse.split(c.shelf)) Warehouse.forceLoad(server, k, false); }
         if (kind(b).equals("warehouse") || kind(b).equals("market") || kind(b).equals("farm"))
             d.vaults.removeIf(k -> { boolean in = inPlot(b, k); if (in) Warehouse.forceLoad(server, k, false); return in; });
         if (kind(b).equals("dock")) {
@@ -354,22 +354,22 @@ public final class Buildings {
         List<Object[]> out = new ArrayList<>();
         if (b == null) return out;
         int n = chunks(b).size();
-        out.add(new Object[] {"Plot marked out", true, n + (n == 1 ? " chunk" : " chunks")});
+        out.add(new Object[] {"Plot Marked Out", true, n + (n == 1 ? " chunk" : " chunks")});
         PPData d = PPData.get(server);
         PPData.Counter c = d.counters.get(id);
         switch (kind(b)) {
             case "market", "farm" -> {
-                out.add(new Object[] {"Counter book on a lectern", c != null && c.pos != null && !c.pos.isEmpty(), c != null && c.pos != null && !c.pos.isEmpty() ? "Done" : "Missing"});
-                out.add(new Object[] {"Intake chest", c != null && c.intake != null && !c.intake.isEmpty(), c != null && c.intake != null && !c.intake.isEmpty() ? "Done" : "Place a chest inside"});
-                out.add(new Object[] {"Shelf chest", c != null && c.shelf != null && !c.shelf.isEmpty(), c != null && c.shelf != null && !c.shelf.isEmpty() ? "Done" : "Place another chest"});
+                out.add(new Object[] {"Counter Book on a Lectern", c != null && c.pos != null && !c.pos.isEmpty(), c != null && c.pos != null && !c.pos.isEmpty() ? "Done" : "Missing"});
+                out.add(new Object[] {"Intake Chest", c != null && c.intake != null && !c.intake.isEmpty(), c != null && c.intake != null && !c.intake.isEmpty() ? "Done" : "Not Marked Yet"});
+                out.add(new Object[] {"Shelf Chest", c != null && c.shelf != null && !c.shelf.isEmpty(), c != null && c.shelf != null && !c.shelf.isEmpty() ? "Done" : "Not Marked Yet"});
             }
             case "bank" -> {
-                out.add(new Object[] {"Bank book on a lectern", c != null && c.pos != null && !c.pos.isEmpty(), c != null && c.pos != null && !c.pos.isEmpty() ? "Done" : "Missing"});
-                out.add(new Object[] {"Coin vault", c != null && c.intake != null && !c.intake.isEmpty(), c != null && c.intake != null && !c.intake.isEmpty() ? "Done" : "Place a chest inside"});
+                out.add(new Object[] {"Bank Book on a Lectern", c != null && c.pos != null && !c.pos.isEmpty(), c != null && c.pos != null && !c.pos.isEmpty() ? "Done" : "Missing"});
+                out.add(new Object[] {"Coin Vault", c != null && c.intake != null && !c.intake.isEmpty(), c != null && c.intake != null && !c.intake.isEmpty() ? "Done" : "Not Marked Yet"});
             }
             case "warehouse" -> {
                 long v = d.vaults.stream().filter(k -> inPlot(b, k)).count();
-                out.add(new Object[] {"Storage vaults", v > 0, v > 0 ? v + " linked" : "Place a vault or chest inside"});
+                out.add(new Object[] {"Storage Vaults", v > 0, v > 0 ? v + " linked" : "Not Marked Yet"});
             }
             case "dock" -> {
                 long k = Shipping.docks(server).getAllKeys().stream().filter(x -> inPlot(b, x)).count();
@@ -379,8 +379,8 @@ public final class Buildings {
                     ServerLevel lv = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(b.getString("dim"))));
                     if (lv != null && Shipping.portAt(server, lv, cp.getMiddleBlockPosition(64)) != null) { port = true; break; }
                 }
-                out.add(new Object[] {"At a trade port", port, port ? "Yes" : "Ask an admin for a port here"});
-                out.add(new Object[] {"Dock containers", k > 0, k > 0 ? k + " linked" : "Place a chest inside"});
+                out.add(new Object[] {"At a Trade Port", port, port ? "Yes" : "Ask an Admin for a Port Here"});
+                out.add(new Object[] {"Dock Containers", k > 0, k > 0 ? k + " linked" : "Not Marked Yet"});
             }
             default -> {}
         }
@@ -399,8 +399,8 @@ public final class Buildings {
         if (b == null) return out;
         PPData d = PPData.get(server);
         PPData.Counter c = d.counters.get(id);
-        if (c != null && c.intake != null && !c.intake.isEmpty()) out.add(new String[] {kind(b).equals("bank") ? "Vault" : "Intake Chest", c.intake});
-        if (c != null && c.shelf != null && !c.shelf.isEmpty()) out.add(new String[] {"Shelf Chest", c.shelf});
+        if (c != null) for (String k : Warehouse.split(c.intake)) out.add(new String[] {kind(b).equals("bank") ? "Vault" : "Intake Chest", k});
+        if (c != null) for (String k : Warehouse.split(c.shelf)) out.add(new String[] {"Shelf Chest", k});
         for (String k : d.vaults) if (inPlot(b, k)) out.add(new String[] {"Storage", k});
         if (kind(b).equals("dock")) for (String k : Shipping.docks(server).getAllKeys()) if (inPlot(b, k)) out.add(new String[] {"Dock of " + Shipping.docks(server).getCompound(k).getString("name"), k});
         return out;

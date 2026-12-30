@@ -23,6 +23,8 @@ final class AdminMenu {
             {"basePrice", "Land Base Price", " Plex", "minecraft:grass_block", "What a player's first chunk costs."},
             {"percentPerOwnedChunk", "Land Price Rise per Chunk", "%", "minecraft:grass_block", "How much more each chunk costs for every chunk the buyer already owns."},
             {"donationRefund", "Land Refund", " of the price", "minecraft:grass_block", "How much of the price comes back when someone gives up a chunk."},
+            {"outskirtsSettler", "Outskirts Around Settler Land", " chunks", "minecraft:fern", "How far the Outskirts reach around a Settler's land. 0 turns them off."},
+            {"outskirtsGovernment", "Outskirts Around Government Land", " chunks", "minecraft:fern", "How far the Outskirts reach around government land. 0 turns them off."},
             {"plundererDailyFeePerChunk", "Drifter Land Fee per Day", " Plex a chunk", "minecraft:grass_block", "What a Drifter pays each day for every chunk they own."},
             {"govLandPrice", "Government Land Price", " Plex", "minecraft:iron_pickaxe", "What the government pays for each chunk it buys."},
             {"killReward", "Daily Bounty Reward", " Plex", "minecraft:iron_sword", "What the Mainland pays for killing the daily bounty target."},
@@ -104,6 +106,7 @@ final class AdminMenu {
         }
         if (v instanceof Double d) return trim(d) + unit;
         if (v instanceof List<?> l) return l.size() + " entries";
+        if (unit.equals(" chunks") && v instanceof Integer i) return i == 0 ? "Off" : i + (i == 1 ? " chunk" : " chunks");
         return v + unit;
     }
 

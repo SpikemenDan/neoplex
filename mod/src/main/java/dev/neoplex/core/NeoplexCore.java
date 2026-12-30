@@ -28,6 +28,8 @@ public final class NeoplexCore {
         container.registerConfig(ModConfig.Type.CLIENT, dev.neoplex.core.client.ClientConfig.SPEC);
         modBus.addListener(dev.neoplex.core.net.Network::register);
         NeoForge.EVENT_BUS.register(Commands.class);
+        NeoForge.EVENT_BUS.register(dev.neoplex.core.land.OutskirtsEvents.class);
+        NeoForge.EVENT_BUS.register(dev.neoplex.core.building.StorageMarker.class);
         CuriosCompat.register();
         CarryOnCompat.register();
         dev.neoplex.core.quest.QuestMoney.init();

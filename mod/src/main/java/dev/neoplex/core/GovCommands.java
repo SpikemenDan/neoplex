@@ -170,6 +170,20 @@ public final class GovCommands {
                             if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return say(c, "Look at a chest, barrel or vault inside the plot.");
                             return say(c, dev.neoplex.core.building.Buildings.link(p.getServer(), p.getGameProfile().getName(), p.getUUID(), id, p.serverLevel(), bh.getBlockPos()));
                         }))
+                        .then(literal("mark").then(argument("job", StringArgumentType.word())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.StorageMarker.JOBS, b))
+                                .executes(c -> {
+                                    String err = dev.neoplex.core.building.StorageMarker.start(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "job"));
+                                    return err == null ? 1 : say(c, err);
+                                })))
+                        .then(literal("stopmark").executes(c -> { dev.neoplex.core.building.StorageMarker.cancel(c.getSource().getPlayerOrException()); return 1; }))
+                        .then(literal("areas").executes(c -> {
+                            dev.neoplex.core.building.StorageMarker.show(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
+                            c.getSource().getPlayerOrException().displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the storage areas for 30 seconds"), true);
+                            return 1;
+                        }))
+                        .then(literal("unmark").then(argument("area", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
+                                .executes(c -> say(c, dev.neoplex.core.building.StorageMarker.removeArea(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "area") - 1)))))
                         .then(literal("book").executes(c -> {
                             var p = c.getSource().getPlayerOrException();
                             String id = StringArgumentType.getString(c, "id");

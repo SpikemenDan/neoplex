@@ -148,8 +148,9 @@ public final class PPData extends SavedData {
             one.putString("pos", c.pos == null ? "" : c.pos);
             one.putString("token", c.token == null ? "" : c.token);
             one.putString("kind", c.kind);
-            if (c.intake != null) one.putString("intake", c.intake);
-            if (c.shelf != null) one.putString("shelf", c.shelf);
+            // First key in "intake"/"shelf" (what older versions read), extra ones apart, so a rollback stays safe.
+            putKeys(one, "intake", c.intake);
+            putKeys(one, "shelf", c.shelf);
             ct.put(name, one);
         });
         tag.put("counters", ct);
@@ -256,7 +257,7 @@ public final class PPData extends SavedData {
         for (String name : ct.getAllKeys()) {
             CompoundTag one = ct.getCompound(name);
             Counter cn = new Counter(one.getString("pos"),
-                    one.contains("intake") ? one.getString("intake") : null, one.contains("shelf") ? one.getString("shelf") : null);
+                    getKeys(one, "intake"), getKeys(one, "shelf"));
             cn.token = one.getString("token");
             if (one.contains("kind")) cn.kind = one.getString("kind");
             d.counters.put(name, cn);
@@ -295,5 +296,19 @@ public final class PPData extends SavedData {
         d.lastHistoryHour = tag.contains("lastHistoryHour") ? tag.getLong("lastHistoryHour") : -1;
         for (Tag t : b.getList("past", Tag.TAG_STRING)) d.bountyPastTargets.add(UUID.fromString(t.getAsString()));
         return d;
+    }
+
+    private static void putKeys(CompoundTag one, String name, String keys) {
+        if (keys == null) return;
+        int cut = keys.indexOf(';');
+        one.putString(name, cut < 0 ? keys : keys.substring(0, cut));
+        if (cut >= 0) one.putString(name + "More", keys.substring(cut + 1));
+    }
+
+    private static String getKeys(CompoundTag one, String name) {
+        if (!one.contains(name)) return null;
+        String k = one.getString(name);
+        String more = one.getString(name + "More");
+        return more.isEmpty() ? k : k + ";" + more;
     }
 }

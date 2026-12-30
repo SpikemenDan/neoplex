@@ -74,11 +74,39 @@ public final class Warehouse {
     /** The item inventory at a registered position, or null if it's gone or not loaded. */
     public static IItemHandler handler(MinecraftServer server, String key) {
         if (key == null) return null;
+        if (key.indexOf(';') >= 0) { // a counter with several intake or shelf chests: they act as one
+            List<IItemHandler> parts = new ArrayList<>();
+            for (String k : split(key)) { IItemHandler h = handler(server, k); if (h != null) parts.add(h); }
+            return parts.isEmpty() ? null : parts.size() == 1 ? parts.get(0) : new MultiHandler(parts);
+        }
         ServerLevel l = level(server, key);
         if (l == null) return null;
         BlockPos p = pos(key);
         if (!l.isLoaded(p)) return null;
         return l.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
+    }
+
+    /** A counter's intake or shelf: one storage key, or several joined with ";". */
+    public static List<String> split(String keys) {
+        List<String> out = new ArrayList<>();
+        if (keys == null) return out;
+        for (String k : keys.split(";")) if (!k.isEmpty()) out.add(k);
+        return out;
+    }
+
+    public static boolean contains(String keys, String key) { return split(keys).contains(key); }
+
+    public static String with(String keys, String key) {
+        List<String> l = split(keys);
+        if (!l.contains(key)) l.add(key);
+        return String.join(";", l);
+    }
+
+    /** Null when nothing is left, as an empty intake or shelf always was. */
+    public static String without(String keys, String key) {
+        List<String> l = split(keys);
+        l.remove(key);
+        return l.isEmpty() ? null : String.join(";", l);
     }
 
     /** Keeps the warehouse and counter storage chunks loaded so stock can always be counted. */
@@ -102,8 +130,8 @@ public final class Warehouse {
     private static List<String> allStorage(PPData d) {
         List<String> all = new ArrayList<>(d.vaults);
         for (PPData.Counter c : d.counters.values()) {
-            if (c.intake != null) all.add(c.intake);
-            if (c.shelf != null) all.add(c.shelf);
+            all.addAll(split(c.intake));
+            all.addAll(split(c.shelf));
         }
         return all;
     }

@@ -6,6 +6,8 @@ public final class ClientStatus {
     public static volatile java.util.List<Long> purse; // coins in the purse, highest first (null until the server says)
     /** The last Neoplex menu the server sent, and a counter that goes up with each one. */
     public static volatile MenuPayload menu;
+    /** Outskirts chunks near the player: the first entry is the world's id, the rest chunk positions (null until the server says). */
+    public static volatile java.util.List<Long> outskirts;
     public static volatile int menuVersion;
 
     static void menu(MenuPayload m) {

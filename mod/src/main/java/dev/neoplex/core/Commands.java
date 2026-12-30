@@ -135,6 +135,14 @@ public final class Commands {
         d.register(chart);
 
         d.register(literal("land").then(literal("price").executes(Commands::landPrice))
+                .then(literal("outskirts")
+                        .then(literal("allow").then(literal("government").executes(c -> outskirts(c, null, false, true)))
+                                .then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> outskirts(c, "player", false, true))))
+                        .then(literal("deny").then(literal("government").executes(c -> outskirts(c, null, false, false)))
+                                .then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> outskirts(c, "player", false, false))))
+                        .then(literal("government")
+                                .then(literal("allow").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> outskirts(c, "player", true, true))))
+                                .then(literal("deny").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> outskirts(c, "player", true, false))))))
                 .then(literal("buy").then(argument("chunks", StringArgumentType.greedyString()).executes(c ->
                         say(c, dev.neoplex.core.land.Plots.buy(c.getSource().getPlayerOrException(), dev.neoplex.core.land.Plots.picked(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chunks"), false))))))
                 .then(literal("sell").then(argument("chunks", StringArgumentType.greedyString()).executes(c -> {
@@ -280,6 +288,21 @@ public final class Commands {
                 })))
                 .then(literal("info").then(argument("player", EntityArgument.player())
                         .executes(c -> info(c.getSource(), EntityArgument.getPlayer(c, "player"))))));
+    }
+
+    /** Lets a player (or the government) buy land in your Outskirts, or the government's when you speak for it. */
+    private static int outskirts(CommandContext<CommandSourceStack> c, String arg, boolean forGov, boolean yes) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var p = c.getSource().getPlayerOrException();
+        java.util.UUID id;
+        String name;
+        if (arg == null) { id = dev.neoplex.core.land.Outskirts.GOVERNMENT; name = "The government"; }
+        else {
+            var g = net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles(c, arg).iterator().next();
+            id = g.getId();
+            name = g.getName();
+        }
+        c.getSource().sendSystemMessage(dev.neoplex.core.land.Outskirts.allow(p, id, name, forGov, yes));
+        return 1;
     }
 
     private static int say(CommandContext<CommandSourceStack> c, String msg) {

@@ -73,6 +73,7 @@ public final class Events {
 
     private static void onRightClickBlockImpl(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        if (dev.neoplex.core.building.StorageMarker.marking(p.getUUID())) return; // the click marks a storage corner
         var level = p.serverLevel();
         if (dev.neoplex.core.gov.Law.trySearch(p, e.getPos())) { e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS); return; }
         dev.neoplex.core.building.BuildingEvents.opened(p, e.getPos());
@@ -251,6 +252,9 @@ public final class Events {
         dev.neoplex.core.land.LandNames.forget(p.getUUID());
         dev.neoplex.core.gov.Law.forget(p.getUUID());
         dev.neoplex.core.hud.BalanceSidebar.forget(p.getUUID());
+        dev.neoplex.core.land.OutskirtsEvents.forget(p.getUUID());
+        dev.neoplex.core.net.OutskirtsPayload.forget(p.getUUID());
+        dev.neoplex.core.building.StorageMarker.forget(p.getUUID());
     }
 
     // ---- Ticks ----
@@ -298,6 +302,7 @@ public final class Events {
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post e) {
         var server = e.getServer();
+        if (server.getTickCount() % 10 == 0) Perf.run("StorageMarker", () -> dev.neoplex.core.building.StorageMarker.tick(server));
         if (server.getTickCount() % 20 != 0) return;
         Perf.run("StatusService", () -> StatusService.applyDue(server));
         Perf.run("BountyService", () -> BountyService.tick(server));

@@ -62,6 +62,8 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
                     Component.literal(Config.REFUSAL_MESSAGE.get()));
         }
+        String outskirts = Outskirts.mayBuy(player, level, cx, cz);
+        if (outskirts != null) return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID, Component.literal(outskirts));
         long price = LandRules.price(server, playerId, level, cx, cz);
         if (!Payments.canAfford(server, player, price, dev.neoplex.core.economy.Treasury.LAND)) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
@@ -74,7 +76,9 @@ public final class ClaimListener implements IClaimActionListenerAPI {
     @Override
     public void handleSuccessfulClaimingAction(UUID playerId, ResourceLocation dim, int cx, int cz,
             ClaimingAction action, IServerClaimsManagerAPI claims, MinecraftServer server) {
-        if (!dev.neoplex.core.Gate.on || Plots.BUSY.get()) return;
+        if (!dev.neoplex.core.Gate.on) return;
+        Outskirts.forget();
+        if (Plots.BUSY.get()) return;
         String key = PPData.chunkKey(dim.toString(), cx, cz);
         PPData data = PPData.get(server);
         if (action == ClaimingAction.CLAIM) {

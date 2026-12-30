@@ -25,7 +25,10 @@
     "NumismaticsDepositorCardMixin",
     "NumismaticsDeductableMixin",
     "NumismaticsSalepointCardMixin",
-    "NumismaticsSalepointMenuMixin"
+    "NumismaticsSalepointMenuMixin",
+    "FireOutskirtsMixin",
+    "FluidOutskirtsMixin",
+    "BucketOutskirtsMixin"
   ],
   "client": [
     "RecruitsNobleScreenMixin",

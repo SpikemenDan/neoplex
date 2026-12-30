@@ -81,7 +81,7 @@ public final class StatusDisplay {
         }
 
         @SubscribeEvent
-        public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.current = null; }
+        public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.current = null; ClientStatus.outskirts = null; }
     }
 
     /** One piece of a display row: an item icon, the zone shield, or text. */
@@ -149,7 +149,7 @@ public final class StatusDisplay {
 
     // Paper and ink, like the quest book and the Neoplex menu
     static final int CREAM = 0xFFFCF8F1, CREAM_LOW = 0xFFF4ECDF, BEHIND = 0xFFE8DCCB, EDGE = 0xFF5B4632, INK = 0xFFFFFFFF,
-            SOFT_INK = 0xFFD0D0D0, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, SLOT = 0xFFB49A7A;
+            SOFT_INK = 0xFFD0D0D0, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, OUTSKIRTS_INK = 0xFFFFE27A, SLOT = 0xFFB49A7A;
 
     /** Season colours: main, dark, light. The frame, ribbon and rosette all take them, so the season reads at a glance. */
     static int[] seasonColors(String key) {
@@ -203,7 +203,7 @@ public final class StatusDisplay {
         int graceLeft = s == null || s.safe() ? 0 : (int) Math.ceil((roguedAt + s.grace() * 1000L - now) / 1000.0);
         String noteText = s == null ? "" : s.safe()
                 ? "Safe Zone" + (s.owner().isEmpty() ? "" : " · " + s.owner())
-                : graceLeft > 0 ? "" : "Anything goes";
+                : graceLeft > 0 ? "" : outskirts(s) ? "PvP on · only " + s.owner() + " can build" : "Anything goes";
         String key = overworld ? seasonKey(season) : "none";
         int[] sc = seasonColors(key);
         String bank = s == null ? "" : bankText(s.bank(), now);
@@ -259,8 +259,8 @@ public final class StatusDisplay {
             float slide = sincePlace < 300 ? 1f - ease(sincePlace / 300f) : 0f;
             g.pose().pushPose();
             if (slide > 0) g.pose().translate(slide * 24, 0, 0);
-            dot(g, x + 10, ty + 2, s.safe(), pulse(now - placeAt));
-            g.drawString(font, s.place() + (graceLeft > 0 ? " (" + graceLeft + ")" : ""), x + 22, ty, alpha(s.safe() ? SAFE_INK : ROGUE_INK, 1f - slide), true);
+            dot(g, x + 10, ty + 2, s, pulse(now - placeAt));
+            g.drawString(font, s.place() + (graceLeft > 0 ? " (" + graceLeft + ")" : ""), x + 22, ty, alpha(ink(s), 1f - slide), true);
             g.pose().popPose();
             ty += 14;
             if (noteH > 0) {
@@ -284,7 +284,7 @@ public final class StatusDisplay {
     static void renderCompact(GuiGraphics g, Minecraft mc, Font font, StatusPayload s, String bank, String clock, boolean overworld, int[] sc, String key) {
         String line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
         int gl = s == null ? 0 : graceLeft(s, net.minecraft.Util.getMillis());
-        String zone = s == null ? "" : (s.safe() ? "Safe Zone" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
+        String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
         int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock));
         int w2 = s == null ? 0 : 9 + font.width(zone);
         String money = s == null ? "" : bank + (s.debt().isEmpty() ? "" : "  owes " + s.debt());
@@ -310,8 +310,8 @@ public final class StatusDisplay {
         g.drawString(font, line1, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
         if (s == null) return;
         x = left ? ox : sw - ox - w2;
-        dot(g, x + 1, y + 13, s.safe(), 0f);
-        g.drawString(font, zone, x + 9, y + 12, s.safe() ? SAFE_INK : ROGUE_INK, true);
+        dot(g, x + 1, y + 13, s, 0f);
+        g.drawString(font, zone, x + 9, y + 12, ink(s), true);
         x = left ? ox : sw - ox - w3;
         coinMark(g, x + 1, y + 24);
         g.drawString(font, bank, x + 9, y + 23, INK, true);
@@ -347,9 +347,14 @@ public final class StatusDisplay {
 
         static void card(GuiGraphics g, int x, int y, int w, int h, int[] sc) {} // no box: text straight on the screen, like Sunlit Valley
 
-    /** A small round dot: green in a Safe Zone, red in the Rogue Lands. */
-    static void dot(GuiGraphics g, int x, int y, boolean safe, float pulse) {
-        int main = safe ? 0xFF3FAE62 : 0xFFD9453D;
+    /** The server names open land near someone's Safe Zone "Outskirts": PvP is on, but strangers can't build there. */
+    static boolean outskirts(StatusPayload s) { return !s.safe() && "Outskirts".equals(s.place()); }
+
+    static int ink(StatusPayload s) { return s.safe() ? SAFE_INK : outskirts(s) ? OUTSKIRTS_INK : ROGUE_INK; }
+
+    /** A small round dot: green in a Safe Zone, yellow in the Outskirts, red in the Rogue Lands. */
+    static void dot(GuiGraphics g, int x, int y, StatusPayload s, float pulse) {
+        int main = s.safe() ? 0xFF3FAE62 : outskirts(s) ? 0xFFE0C020 : 0xFFD9453D;
         g.fill(x + 1, y, x + 4, y + 5, main);
         g.fill(x, y + 1, x + 5, y + 4, main);
         g.fill(x + 1, y + 1, x + 2, y + 2, 0x80FFFFFF);
