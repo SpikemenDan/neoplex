@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -275,6 +276,72 @@ func TestProfile(t *testing.T) {
 	}
 	if _, _, err := applyProfile([]byte("not json"), spec, now); err == nil {
 		t.Fatal("accepted a broken file")
+	}
+}
+
+// The Minecraft Launcher can save our profile under an ID of its own.
+func TestOneProfile(t *testing.T) {
+	dir := t.TempDir()
+	game := filepath.Join(dir, "Neoplex")
+	p := filepath.Join(dir, "launcher_profiles.json")
+	read := func() map[string]map[string]any {
+		var d struct{ Profiles map[string]map[string]any }
+		b, _ := os.ReadFile(p)
+		if err := json.Unmarshal(b, &d); err != nil {
+			t.Fatal(err)
+		}
+		return d.Profiles
+	}
+	write := func(m map[string]map[string]any) {
+		b, _ := json.Marshal(map[string]any{"profiles": m, "version": 4})
+		os.WriteFile(p, b, 0o644)
+	}
+	running := false
+	a := &App{DataDir: dir, MinecraftDir: dir, launcherRunning: func() bool { return running }}
+	a.Settings.MemoryMB = 4096
+	write(nil)
+	for i := range 4 { // each update, the launcher gives our profile a new ID
+		if err := a.updateProfiles(a.spec("21.1." + strconv.Itoa(i))); err != nil {
+			t.Fatal(err)
+		}
+		m := read()
+		if len(m) != 1 {
+			t.Fatalf("update %d left %d profiles", i, len(m))
+		}
+		for _, v := range m {
+			write(map[string]map[string]any{"id" + strconv.Itoa(i): v})
+		}
+	}
+	// With the new ID and nothing to change, an open launcher is no problem.
+	running = true
+	if err := a.updateProfiles(a.spec("21.1.3")); err != nil {
+		t.Fatal(err)
+	}
+	running = false
+
+	own := func(day, args string) map[string]any {
+		return map[string]any{"name": "Neoplex", "type": "custom", "gameDir": game, "javaArgs": args, "lastUsed": "2026-12-" + day + "T00:00:00.000Z"}
+	}
+	other, moved := own("30", "x"), own("30", "y")
+	other["name"] = "My Neoplex"
+	moved["gameDir"] = filepath.Join(dir, "Elsewhere")
+	all := map[string]map[string]any{"neoplex": own("01", "a"), "b": own("20", "-Dmine=1"), "c": own("10", "c"), "other": other, "moved": moved,
+		"vanilla": {"name": "", "type": "latest-release", "lastUsed": "1970-01-01T00:00:00.000Z"}}
+	write(all)
+	before, _ := os.ReadFile(p)
+	running = true
+	a.TidyProfiles()
+	if len(read()) != 6 {
+		t.Fatal("changed the file while the launcher was running")
+	}
+	running = false
+	a.TidyProfiles()
+	m := read()
+	if len(m) != 4 || m["b"]["javaArgs"] != "-Dmine=1" || m["other"] == nil || m["moved"] == nil || m["vanilla"] == nil {
+		t.Fatalf("kept %v", m)
+	}
+	if b, _ := os.ReadFile(p + ".before-cleanup"); string(b) != string(before) {
+		t.Fatal("no copy of the old file")
 	}
 }
 
