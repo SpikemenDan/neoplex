@@ -40,4 +40,14 @@ class MathTest {
         assertEquals(64, LandMath.refund(128, 0.5));
         assertEquals(0, LandMath.refund(128, 0));
     }
+
+    @org.junit.jupiter.api.Test
+    void bundlesAreWorthAboutFour() {
+        double[][] t = {{64, 64, 1}, {4, 64, 1}, {1.5, 64, 8}, {0.5, 64, 8}, {0.25, 64, 16}, {0.1, 64, 64}, {0.05, 64, 64}, {0.05, 16, 16}, {1, 16, 8}};
+        for (double[] r : t) org.junit.jupiter.api.Assertions.assertEquals((int) r[2], dev.neoplex.core.rules.StockMath.bundle(r[0], (int) r[1]), "price " + r[0] + " stack " + r[1]);
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {1, 8, 64}, dev.neoplex.core.rules.StockMath.amounts(1, 64));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {8, 32, 64}, dev.neoplex.core.rules.StockMath.amounts(8, 64));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {8, 16}, dev.neoplex.core.rules.StockMath.amounts(8, 16));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {64}, dev.neoplex.core.rules.StockMath.amounts(64, 64));
+    }
 }

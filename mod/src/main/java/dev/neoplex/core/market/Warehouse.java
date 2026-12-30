@@ -361,20 +361,22 @@ public final class Warehouse {
         IItemHandler intake = handler(server, counter.intake);
         if (intake == null) return Component.literal("This counter has no intake storage, so it can't buy.");
 
-        int want = stack.getCount();
+        int bundle = MarketList.bundle(id), want = stack.getCount() / bundle * bundle;
+        if (want == 0) return Component.literal(name + " sells " + bundle + " at a time.");
+        if (sellQuote(id, bundle) < 1) return Component.literal("The market has too much " + name + " to pay for more right now.");
         int room = vaultRoom(server, stack, want);
         if (room <= 0) {
             announceFull(server, id, name);
             return Component.literal("The warehouse is full for " + name + ". Selling it is paused until there's room.");
         }
         ItemStack rest = ItemHandlerHelper.insertItemStacked(intake, stack.copyWithCount(Math.min(want, room)), true);
-        int k = Math.min(want, room) - rest.getCount();
+        int k = (Math.min(want, room) - rest.getCount()) / bundle * bundle;
         if (k <= 0) return Component.literal("This counter's intake is full. Ask a government employee to empty it.");
         // The treasury can only pay what it has.
         long treasury = Treasury.balance(server);
         int vintage = farm ? Vintage.of(stack, player.level()) : 0;
         double bonus = Vintage.bonus(vintage);
-        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k--;
+        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k -= bundle;
         if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
 
         long full = sellQuote(id, k);
@@ -443,9 +445,11 @@ public final class Warehouse {
         MinecraftServer server = player.getServer();
         if (!"farm".equals(counter.kind) || !importGood(id)) return Component.literal("That isn't sold here.");
         net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        int bundle = MarketList.bundle(id);
+        n = n / bundle * bundle;
         long worth = dev.neoplex.core.economy.Purse.cash(player); // markets are paid in cash
         long cost = importPrice(id, n);
-        while (n > 0 && cost > worth) { n--; cost = importPrice(id, n); }
+        while (n > 0 && cost > worth) { n -= bundle; cost = importPrice(id, n); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS);
         ItemStack got = new ItemStack(item, n);
@@ -462,11 +466,13 @@ public final class Warehouse {
         if (h == null) return Component.literal("This counter has no shelf storage.");
         ItemStack sample = shelf(server, counter).get(id);
         if (sample == null) return Component.literal("That's sold out on this shelf.");
-        n = Math.min(n, sample.getCount());
+        int bundle = MarketList.bundle(id);
+        n = Math.min(n, sample.getCount()) / bundle * bundle;
+        if (n <= 0) return Component.literal(sample.getHoverName().getString() + " sells " + bundle + " at a time, and only " + sample.getCount() + " are left.");
         boolean food = sample.has(DataComponents.FOOD);
         long cost = buyQuote(id, n, food);
         long worth = dev.neoplex.core.economy.Purse.cash(player); // markets are paid in cash
-        while (n > 0 && cost > worth) { n--; cost = buyQuote(id, n, food); }
+        while (n > 0 && cost > worth) { n -= bundle; cost = buyQuote(id, n, food); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
 
         int taken = 0;

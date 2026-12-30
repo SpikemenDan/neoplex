@@ -75,7 +75,7 @@ public final class CounterMenu extends ChestMenu {
         Warehouse.refreshIfOlder(server, 20);
         display.setItem(HELP, icon(new ItemStack(Items.BOOK), "How this counter works", ChatFormatting.YELLOW,
                 "Buy: click an item below.",
-                "  Left = 1, right = 8, shift = 64.",
+                "  Left = one bundle, right = more, shift = most.",
                 "Sell: shift-click a stack in your inventory.",
                 "One price both ways. It falls as the",
                 "warehouse fills and rises as it empties."));
@@ -107,8 +107,7 @@ public final class CounterMenu extends ChestMenu {
                 ItemStack s = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)));
                 display.setItem(FIRST + i, icon(s, s.getHoverName().getString(), ChatFormatting.WHITE,
                         "Imported from " + dev.neoplex.core.Config.MAINLAND_NAME.get() + ": never runs out",
-                        "Buy 1: " + Economies.fmt(Warehouse.importPrice(id, 1)) + "   Buy 8: " + Economies.fmt(Warehouse.importPrice(id, 8)),
-                        "Left: buy 1   Right: buy 8   Shift: buy 64"));
+                        offers(id, n -> Warehouse.importPrice(id, n))));
                 continue;
             }
             ItemStack sample = shelf.get(id);
@@ -116,9 +115,8 @@ public final class CounterMenu extends ChestMenu {
             ItemStack show = sample.copyWithCount(Math.min(64, Math.max(1, sample.getCount())));
             display.setItem(FIRST + i, icon(show, sample.getHoverName().getString(), ChatFormatting.WHITE,
                     "Price: " + PriceBook.fmtUnit(Warehouse.price(id)) + " each" + (Vintage.ages(id) ? " + aged-goods surcharge (sold fresh)" : food ? " + food surcharge" : ""),
-                    "Buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + "   Buy 8: " + Economies.fmt(Warehouse.buyQuote(id, Math.min(8, sample.getCount()), food)),
-                    "On this shelf: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id),
-                    "Left: buy 1   Right: buy 8   Shift: buy 64"));
+                    offers(id, n -> Warehouse.buyQuote(id, n, food)),
+                    "On this shelf: " + sample.getCount() + "   Warehouse stock: " + Warehouse.stock(id)));
         }
         if (page > 0) display.setItem(PREV, icon(new ItemStack(Items.ARROW), "Previous page", ChatFormatting.GRAY));
         display.setItem(SELL_INFO, farm
@@ -166,18 +164,16 @@ public final class CounterMenu extends ChestMenu {
             g.putInt("left", imported ? -1 : sample.getCount());
             g.putString("extra", imported ? "From " + dev.neoplex.core.Config.MAINLAND_NAME.get() : Vintage.ages(id) ? "Includes the aged goods surcharge" : food ? "Includes the food surcharge" : "");
             java.util.function.IntToLongFunction cost = n -> imported ? Warehouse.importPrice(id, n) : Warehouse.buyQuote(id, n, food);
-            int[] ns = {1, 8, 64};
-            long[] costs = new long[3];
-            for (int k = 0; k < 3; k++) {
-                int n = imported ? ns[k] : Math.min(ns[k], sample.getCount());
-                if (cost.applyAsLong(n) > cash && cash >= cost.applyAsLong(1)) { // as many as the cash buys, like the sale itself
-                    int lo = 1, hi = n;
-                    while (hi - lo > 1) { int m = (lo + hi) / 2; if (cost.applyAsLong(m) <= cash) lo = m; else hi = m; }
-                    n = lo;
-                }
+            int bundle = MarketList.bundle(id);
+            int[] ns = MarketList.amounts(id);
+            long[] costs = new long[ns.length];
+            for (int k = 0; k < ns.length; k++) {
+                int n = imported ? ns[k] : Math.max(bundle, Math.min(ns[k], sample.getCount()) / bundle * bundle);
+                while (n > bundle && cost.applyAsLong(n) > cash) n -= bundle; // as many as the cash buys, like the sale itself
                 ns[k] = n;
                 costs[k] = cost.applyAsLong(n);
             }
+            g.putInt("bundle", bundle);
             g.putIntArray("n", ns);
             g.putLongArray("cost", costs);
             goods.add(g);
@@ -191,9 +187,11 @@ public final class CounterMenu extends ChestMenu {
                 String why = Warehouse.refuses(c, st);
                 if (why != null) o.putString("why", why);
                 else {
-                    int[] ns = {1, Math.min(8, st.getCount()), st.getCount()};
-                    long[] pays = new long[3];
-                    for (int k = 0; k < 3; k++) pays[k] = Warehouse.offer(player, c, st.copyWithCount(ns[k]));
+                    int[] ns = sales(st);
+                    if (ns.length == 0) { o.putString("why", "Sells " + MarketList.bundle(PriceBook.id(st)) + " at a time"); offers.add(o); continue; }
+                    long[] pays = new long[ns.length];
+                    for (int k = 0; k < ns.length; k++) pays[k] = Warehouse.offer(player, c, st.copyWithCount(ns[k]));
+                    if (pays[0] < 1) { o.putString("why", "The market has too much"); offers.add(o); continue; }
                     o.putIntArray("n", ns);
                     o.putLongArray("pay", pays);
                 }
@@ -215,6 +213,43 @@ public final class CounterMenu extends ChestMenu {
         if (t != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new LecternPayload.Info(t));
     }
 
+    /** The amounts this stack can sell in: a bundle, a few, and all its whole bundles. Half stacks elsewhere fill up a first bundle. */
+    private int[] sales(ItemStack st) {
+        String id = PriceBook.id(st);
+        int bundle = MarketList.bundle(id), whole = st.getCount() / bundle * bundle;
+        if (whole == 0 && carried(st) >= bundle) whole = bundle;
+        List<Integer> out = new ArrayList<>();
+        for (int n : MarketList.amounts(id)) if (n < whole) out.add(n);
+        if (whole > 0) out.add(whole);
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    /** How many of exactly this item the player carries. */
+    private int carried(ItemStack st) {
+        int n = 0;
+        for (int s = 54; s < slots.size(); s++) if (ItemStack.isSameItemSameComponents(st, slots.get(s).getItem())) n += slots.get(s).getItem().getCount();
+        return n;
+    }
+
+    /** Sells n of a stack, taking from the clicked slot first and then from the same item in other slots. */
+    private void sell(PPData.Counter c, int slot, int n) {
+        ItemStack kind = slots.get(slot).getItem().copy();
+        n = Math.min(n, carried(kind));
+        if (kind.isEmpty() || n <= 0) return;
+        ItemStack part = kind.copyWithCount(n);
+        tell(Warehouse.sell(player, c, part)); // takes what it bought out of the part
+        int sold = n - part.getCount();
+        for (int k = -1; k < slots.size() - 54 && sold > 0; k++) {
+            Slot s = slots.get(k < 0 ? slot : 54 + k);
+            if (!ItemStack.isSameItemSameComponents(kind, s.getItem())) continue;
+            int take = Math.min(sold, s.getItem().getCount());
+            s.getItem().shrink(take);
+            s.setChanged();
+            sold -= take;
+        }
+        refresh();
+    }
+
     /** Changes when the player's items or cash do, so the prices beside them stay right. */
     private int mine() {
         int h = Long.hashCode(dev.neoplex.core.economy.Purse.cash(player));
@@ -234,6 +269,14 @@ public final class CounterMenu extends ChestMenu {
         player.sendSystemMessage(line);
     }
 
+    /** "Left: 8 for 9 Plex   Right: 32 for 36 Plex   Shift: ..." */
+    private static String offers(String id, java.util.function.IntToLongFunction cost) {
+        int[] ns = MarketList.amounts(id);
+        StringBuilder b = new StringBuilder();
+        for (int k = 0; k < ns.length; k++) b.append(k == 0 ? "Left: " : k == 1 && ns.length > 2 ? "   Right: " : "   Shift: ").append(ns[k]).append(" for ").append(Economies.fmt(cost.applyAsLong(ns[k])));
+        return b.toString();
+    }
+
     private static ItemStack icon(ItemStack s, String name, ChatFormatting color, String... lore) {
         s.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(dev.neoplex.core.Theme.style(color)).withStyle(st -> st.withItalic(false)));
         List<Component> lines = new ArrayList<>();
@@ -247,25 +290,14 @@ public final class CounterMenu extends ChestMenu {
         PPData.Counter c = counter();
         if (c == null) { player.closeContainer(); return; }
         if (slot >= 54 && slot < slots.size()) {
+            ItemStack stack = slots.get(slot).getItem();
             if (type == ClickType.QUICK_MOVE) {
-                Slot s = slots.get(slot);
-                ItemStack stack = s.getItem();
                 if (!stack.isEmpty()) {
-                    tell(Warehouse.sell(player, c, stack));
-                    s.setChanged();
-                    refresh();
+                    int[] ns = sales(stack);
+                    sell(c, slot, ns.length == 0 ? stack.getCount() : ns[ns.length - 1]); // too few: the sale says how many it takes
                 }
-            } else if (type == ClickType.CLONE && (button == 1 || button == 8)) { // Sell 1 and Sell 8 on the drawn screen; a real middle click is button 2
-                Slot s = slots.get(slot);
-                ItemStack stack = s.getItem();
-                if (!stack.isEmpty()) {
-                    int n = Math.min(button, stack.getCount());
-                    ItemStack part = stack.copyWithCount(n);
-                    tell(Warehouse.sell(player, c, part)); // takes what it bought out of the part
-                    stack.shrink(n - part.getCount());
-                    s.setChanged();
-                    refresh();
-                }
+            } else if (type == ClickType.CLONE && java.util.Arrays.stream(sales(stack)).anyMatch(n -> n == button)) {
+                sell(c, slot, button); // the drawn screen's Sell buttons send the amount; a real middle click is button 2, never one of them
             } else if (type != ClickType.PICKUP_ALL && type != ClickType.QUICK_CRAFT) {
                 super.clicked(slot, button, type, p); // normal moves inside your own inventory
             }
@@ -284,8 +316,9 @@ public final class CounterMenu extends ChestMenu {
             else if (slot >= FIRST && slot < FIRST + PER_PAGE) {
                 int k = page * PER_PAGE + slot - FIRST;
                 if (k < ids.size()) {
-                    int n = type == ClickType.QUICK_MOVE ? 64 : button == 1 ? 8 : 1;
                     String id = ids.get(k);
+                    int[] ns = MarketList.amounts(id);
+                    int n = ns[type == ClickType.QUICK_MOVE ? ns.length - 1 : button == 1 ? Math.min(1, ns.length - 1) : 0];
                     tell(importIds.contains(id) ? Warehouse.buyImport(player, c, id, n) : Warehouse.buy(player, c, id, n));
                     refresh();
                 }

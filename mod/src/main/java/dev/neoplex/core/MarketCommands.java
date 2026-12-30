@@ -129,10 +129,11 @@ public final class MarketCommands {
         if (held.isEmpty()) { c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Hold an item to see its price.")); return 0; }
         String id = PriceBook.id(held);
         Warehouse.refresh(c.getSource().getServer());
+        int n = dev.neoplex.core.market.MarketList.bundle(id); // how many trade at once
         boolean food = held.has(DataComponents.FOOD);
         if (Warehouse.importGood(id)) {
             c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the farmer's market imports this from " + dev.neoplex.core.Config.MAINLAND_NAME.get()
-                    + " for " + Economies.fmt(Warehouse.importPrice(id, 1)) + " each. It doesn't buy it back."));
+                    + " for " + Economies.fmt(Warehouse.importPrice(id, n)) + (n == 1 ? " each" : " per " + n) + ". It doesn't buy it back."));
             return 1;
         }
         if (!Warehouse.traded(id)) {
@@ -140,8 +141,8 @@ public final class MarketCommands {
                     + PriceBook.fmtUnit(BaseValues.of(id)) + "."));
             return 1;
         }
-        String msg = id + ": " + PriceBook.fmtUnit(Warehouse.price(id)) + " each. Sell 1: " + Economies.fmt(Warehouse.sellQuote(id, 1))
-                + ", buy 1: " + Economies.fmt(Warehouse.buyQuote(id, 1, food)) + (food ? " (with the food surcharge)" : "")
+        String msg = id + ": " + PriceBook.fmtUnit(Warehouse.price(id)) + " each. Sell " + n + ": " + Economies.fmt(Warehouse.sellQuote(id, n))
+                + ", buy " + n + ": " + Economies.fmt(Warehouse.buyQuote(id, n, food)) + (food ? " (with the food surcharge)" : "")
                 + ". Warehouse stock " + Warehouse.stock(id) + " of a normal " + Math.round(Warehouse.target(id))
                 + ". Target price " + PriceBook.fmtUnit(Warehouse.targetPrice(id)) + "."
                 + (Warehouse.tradable(held) ? "" : " The government doesn't trade this item.")

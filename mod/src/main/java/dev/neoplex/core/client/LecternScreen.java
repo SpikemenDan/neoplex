@@ -33,7 +33,7 @@ import java.util.Locale;
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class LecternScreen extends Screen implements MenuAccess<ChestMenu> {
-    private static final int W = 396, H = 206, PAGE_W = 186, PAGE_H = 164, ROW = 17, FOOT = 47;
+    private static final int W = 396, H = 206, PAGE_W = 186, PAGE_H = 164, ROW = 17, FOOT = 47, TABS = 17;
     private static final int CORAL = NeoplexScreen.CORAL, INK = NeoplexScreen.INK, GREY = NeoplexScreen.GREY, DIM = NeoplexScreen.DIM, WHITE = NeoplexScreen.WHITE,
             CORAL_DARK = NeoplexScreen.CORAL_DARK, GREEN = NeoplexScreen.STAMP_GREEN, RED = NeoplexScreen.STAMP_RED;
 
@@ -42,10 +42,14 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     private int seen, heard, scroll, maxScroll;
     private String good = "";      // the picked thing to buy
     private int stack = -1;        // the picked stack to sell: its place in offers
+    private ItemStack kind = ItemStack.EMPTY; // what was in it when it was picked, so a sold-out pick never becomes something else
+    private boolean picked;
     private boolean asking;        // Take Book: are you sure?
     private String say = "";
     private long saidAt;
     private List<Component> tip;
+    private boolean all;           // the All Items tab instead of the shop
+    private MarketItems items;
 
     private record Hit(int x, int y, int w, int h, Runnable act) {
         boolean at(double mx, double my) { return mx >= x && my >= y && mx < x + w && my < y + h; }
@@ -58,7 +62,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         LecternPayload p = ClientStatus.lectern;
         if (p == null || !(e.getNewScreen() instanceof ContainerScreen s) || s.getMenu().containerId != p.containerId()) return;
         var win = net.minecraft.client.Minecraft.getInstance().getWindow();
-        if (win.getGuiScaledWidth() < W || win.getGuiScaledHeight() < H + 12) return; // no room: the plain chest still works
+        if (win.getGuiScaledWidth() < W || win.getGuiScaledHeight() < H + 6 + TABS) return; // no room: the plain chest still works
         e.setNewScreen(new LecternScreen(s.getMenu(), s.getTitle(), p.data()));
     }
 
@@ -67,6 +71,14 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         this.menu = menu;
         this.data = data;
         this.seen = ClientStatus.lecternVersion;
+    }
+
+    @Override
+    protected void init() {
+        if (!data.getString("kind").equals("bank")) {
+            if (items == null) items = new MarketItems(this, data.getString("kind").equals("farm") ? "farm" : "gov");
+            items.init();
+        }
     }
 
     @Override public ChestMenu getMenu() { return menu; }
@@ -81,6 +93,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             data = p.data();
             if (data.getInt("said") != heard) { heard = data.getInt("said"); say = data.getString("say"); saidAt = net.minecraft.Util.getMillis(); }
         }
+        if (all) items.tick();
         if (minecraft.player == null || !minecraft.player.isAlive()) onClose();
     }
 
@@ -98,9 +111,13 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         if (asking && key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) { asking = false; return true; }
+        if (all && items.typing()) return items.key(key, scan, mods);
         if (minecraft.options.keyInventory.matches(key, scan)) { onClose(); return true; }
         return super.keyPressed(key, scan, mods);
     }
+
+    @Override
+    public boolean charTyped(char c, int mods) { return all && items.typing() ? items.type(c, mods) : super.charTyped(c, mods); }
 
     /** Presses a slot of the chest behind this screen; the server answers with fresh numbers. */
     private void press(int slot, int button, ClickType type) {
@@ -116,11 +133,16 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         g.fill(0, 0, width, height, 0x60101014);
         hits.clear();
         tip = null;
-        int x = (width - W) / 2, y = (height - H - 6) / 2; // the tabs on the bottom edge count too
+        boolean bank = data.getString("kind").equals("bank");
+        int up = bank ? 0 : TABS, x = (width - W) / 2, y = up + (height - H - 6 - up) / 2; // the tabs on both edges count too
         int px = asking ? -1 : mx, py = asking ? -1 : my;
         NeoplexScreen.shadow(g, x, y, W, H);
+        if (!bank) {
+            int tw = tab(g, x + 14, y, "Shop", !all, px, py, () -> { all = false; items.unfocus(); });
+            tab(g, x + 17 + tw, y, "All Items", all, px, py, () -> all = true);
+        }
         NeoplexScreen.folder(g, x, y, W, H);
-        boolean bank = data.getString("kind").equals("bank");
+        if (!bank) g.fill(x + (all ? 18 + tabWidth("Shop") : 15), y - 1, x + (all ? 16 + tabWidth("Shop") + tabWidth("All Items") : 13 + tabWidth("Shop")), y + 3, CORAL); // the open tab runs into the folder
         int left = x + 9, right = x + W - 9 - PAGE_W, top = y + 28;
         blocky(g, data.getString("name"), x + 14, y + 13, WHITE, CORAL_DARK, 1);
         String money = plex(data.getLong("cash"));
@@ -132,6 +154,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         paper(g, right, top);
         g.fill(x + W / 2 - 1, top - 1, x + W / 2 + 1, top + PAGE_H + 1, NeoplexScreen.CORAL_DEEP); // the fold
         if (bank) { account(g, left + 10, top + 8, PAGE_W - 20, px, py); coins(g, right + 10, top + 8, PAGE_W - 20, px, py); }
+        else if (all) { items.left(g, left + 10, top + 8, PAGE_W - 20, PAGE_H - 14, px, py); items.right(g, right + 10, top + 8, PAGE_W - 20, PAGE_H - 14, px, py); }
         else { buy(g, left + 10, top + 8, PAGE_W - 20, px, py); sell(g, right + 10, top + 8, PAGE_W - 20, px, py); }
         int ey = y + H - 9;
         if (data.getInt("take") >= 0) {
@@ -177,7 +200,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             String id = t.getString("id"), each = num(t.getLongArray("cost")[0]), l = t.getInt("left") < 0 ? "" : "×" + num(t.getInt("left"));
             ItemStack st = item(id);
             if (on || hover) NeoplexScreen.rounded(g, x - 3, gy, w - 2, ROW, on ? 0xFFFFD9C9 : 0xFFFBEDE2);
-            g.renderItem(st, x, gy);
+            bundle(g, st, t.getInt("bundle"), x, gy);
             int lx = x + w - 46 - font.width(l);
             text(g, each, x + w - 10 - font.width(each), gy + 4, INK);
             text(g, l, lx, gy + 4, DIM);
@@ -185,33 +208,38 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             hits.add(new Hit(x - 3, Math.max(gy, top), w - 3, Math.min(gy + ROW, foot) - Math.max(gy, top), () -> good = id));
         }
         g.disableScissor();
-        if (maxScroll > 0) { // a thin bar on the page's edge
-            int bh = Math.max(12, area * area / total);
-            g.fill(x + w + 1, top, x + w + 3, foot, 0xFFE9DDCB);
-            g.fill(x + w + 1, top + (area - bh) * scroll / maxScroll, x + w + 3, top + (area - bh) * scroll / maxScroll + bh, CORAL);
-        }
+        bar(g, x + w + 1, top, area, total, scroll, maxScroll);
         if (picked == null) return;
         g.fill(x, foot + 2, x + w, foot + 3, NeoplexScreen.TAN);
         text(g, cut(item(good).getHoverName().getString(), w), x, foot + 8, INK);
         int[] n = picked.getIntArray("n");
         long[] cost = picked.getLongArray("cost");
         int slot = picked.getInt("slot");
-        String note = data.getLong("cash") < cost[0] ? "Not enough cash: take coins out at a bank" : picked.getString("extra");
-        three(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, data.getLong("cash") >= cost[0], mx, my,
-                k -> press(slot, k == 1 ? 1 : 0, k == 2 ? ClickType.QUICK_MOVE : ClickType.PICKUP));
+        boolean some = picked.getInt("left") < 0 || picked.getInt("left") >= picked.getInt("bundle"), afford = data.getLong("cash") >= cost[0];
+        String note = !some ? "Only " + picked.getInt("left") + " left" : !afford ? "Not enough cash" : picked.getString("extra");
+        amounts(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, some && afford, mx, my,
+                k -> press(slot, k == 1 && n.length > 2 ? 1 : 0, k > 0 && k == n.length - 1 ? ClickType.QUICK_MOVE : ClickType.PICKUP));
     }
 
-    /** One, eight or the lot: three buttons that say what they do, with the money shown when the mouse is on one. */
-    private void three(GuiGraphics g, int x, int y, int w, String verb, int[] n, long[] money, String word, String note, boolean can, int mx, int my, java.util.function.IntConsumer act) {
-        int bw = (w - 8) / 3;
-        for (int k = 0; k < 3; k++) {
-            if (k > 0 && n[k] <= n[k - 1]) continue; // fewer left, or less cash: the same button twice says nothing
-            int which = k, bx = x + k * (bw + 4);
+    /** A bundle, a few or a stack: buttons that say what they do, with the money shown when the mouse is on one. */
+    private void amounts(GuiGraphics g, int x, int y, int w, String verb, int[] n, long[] money, String word, String note, boolean can, int mx, int my, java.util.function.IntConsumer act) {
+        int shown = 0, at = 0;
+        for (int k = 0; k < n.length; k++) if (k == 0 || n[k] > n[k - 1]) shown++; // fewer left, or less cash: the same button twice says nothing
+        int bw = (w - 4 * (shown - 1)) / shown;
+        for (int k = 0; k < n.length; k++) {
+            if (k > 0 && n[k] <= n[k - 1]) continue;
+            int which = k, bx = x + at++ * (bw + 4);
             wide(g, bx, y, bw, verb + n[k], can, mx, my, () -> act.accept(which));
             if (!in(mx, my, bx, y, bw, 18)) continue;
             Component line = Component.literal(word + plex(money[k]));
             tip = note.isEmpty() ? List.of(line) : List.of(line, Component.literal(note));
         }
+    }
+
+    private void pick(int first, int i) {
+        stack = i;
+        kind = menu.slots.get(first + i).getItem().copy();
+        picked = true;
     }
 
     /** Right page of a counter: your own things, dimmed when this counter doesn't buy them, and what the picked stack brings. */
@@ -223,33 +251,38 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         text(g, state, x + w - sw + 6, y + 1, WHITE);
         var offers = data.getList("offers", Tag.TAG_COMPOUND);
         int first = menu.slots.size() - 36, sx = x + (w - 162) / 2, sy = y + 15;
-        if (stack >= 0 && (stack >= offers.size() || !offers.getCompound(stack).contains("pay"))) stack = -1;
-        if (stack < 0) for (int i = 0; i < offers.size() && stack < 0; i++) if (offers.getCompound(i).contains("pay")) stack = i;
+        if (!picked) for (int i = 0; i < Math.min(36, offers.size()) && !picked; i++) if (offers.getCompound(i).contains("pay")) pick(first, i);
+        if (stack >= 0 && !ItemStack.isSameItemSameComponents(kind, menu.slots.get(first + stack).getItem())) { // sold or moved: on to the same thing elsewhere, or nothing
+            stack = -1;
+            for (int i = 0; i < 36 && stack < 0; i++) if (ItemStack.isSameItemSameComponents(kind, menu.slots.get(first + i).getItem())) stack = i;
+        }
         for (int i = 0; i < 36; i++) {
             int gx = sx + i % 9 * 18, gy = sy + i / 9 * 18 + (i >= 27 ? 4 : 0);
             ItemStack st = menu.slots.get(first + i).getItem();
             CompoundTag o = i < offers.size() ? offers.getCompound(i) : new CompoundTag();
             boolean sells = o.contains("pay") && !st.isEmpty(), hover = in(mx, my, gx, gy, 18, 18);
             g.fill(gx, gy, gx + 18, gy + 18, 0xFFD8C9B4);
-            g.fill(gx + 1, gy + 1, gx + 17, gy + 17, i == stack && sells ? 0xFFFFD9C9 : hover && sells ? 0xFFFBEDE2 : 0xFFEFE5D6);
-            if (i == stack && sells) g.renderOutline(gx, gy, 18, 18, CORAL);
+            g.fill(gx + 1, gy + 1, gx + 17, gy + 17, i == stack ? 0xFFFFD9C9 : hover && sells ? 0xFFFBEDE2 : 0xFFEFE5D6);
+            if (i == stack) g.renderOutline(gx, gy, 18, 18, CORAL);
             if (st.isEmpty()) continue;
             g.renderItem(st, gx + 1, gy + 1);
             g.renderItemDecorations(font, st, gx + 1, gy + 1);
             if (!sells) { g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(gx + 1, gy + 1, gx + 17, gy + 17, 0xB8EFE5D6); g.pose().popPose(); }
-            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? st.getCount() + " for " + plex(o.getLongArray("pay")[2]) : o.getString("why")));
+            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? last(o.getIntArray("n")) + " for " + plex(o.getLongArray("pay")[o.getLongArray("pay").length - 1]) : o.getString("why")));
             int k = i;
-            if (sells) hits.add(new Hit(gx, gy, 18, 18, () -> { stack = k; if (hasShiftDown()) press(first + k, 0, ClickType.QUICK_MOVE); }));
+            hits.add(new Hit(gx, gy, 18, 18, () -> { pick(first, k); if (sells && hasShiftDown()) press(first + k, 0, ClickType.QUICK_MOVE); }));
         }
         int foot = y + PAGE_H - FOOT;
         g.fill(x, foot + 2, x + w, foot + 3, NeoplexScreen.TAN);
-        if (stack < 0) { wrap(g, "Nothing to sell here.", x, foot + 9, w, GREY); return; }
+        if (stack < 0) { if (!picked) wrap(g, "Nothing to sell here.", x, foot + 9, w, GREY); return; }
         text(g, cut(menu.slots.get(first + stack).getItem().getHoverName().getString(), w), x, foot + 8, INK);
         CompoundTag offer = offers.getCompound(stack);
+        if (!offer.contains("pay")) { text(g, cut(offer.getString("why"), w), x, foot + 24, GREY); return; }
         int slot = first + stack;
         String why = !data.getBoolean("open") ? "The market is closed" : !data.getBoolean("buys") ? "This counter isn't buying" : "";
-        three(g, x, foot + 20, w, "Sell ", offer.getIntArray("n"), offer.getLongArray("pay"), "You get ", why, why.isEmpty(), mx, my,
-                k -> press(slot, k == 0 ? 1 : k == 1 ? 8 : 0, k == 2 ? ClickType.QUICK_MOVE : ClickType.CLONE));
+        int[] n = offer.getIntArray("n");
+        amounts(g, x, foot + 20, w, "Sell ", n, offer.getLongArray("pay"), "You get ", why, why.isEmpty(), mx, my,
+                k -> press(slot, n[k], ClickType.CLONE)); // the server knows these amounts by their number
     }
 
     /** Left page of a bank: what you have, putting coins in, debt, and which money pays first. */
@@ -330,12 +363,45 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     // ---- Small pieces ----
 
+    private static int last(int[] a) { return a.length == 0 ? 0 : a[a.length - 1]; }
+
+    /** An item with how many trade at once on its corner, like a stack: the price beside it is for that many. */
+    void bundle(GuiGraphics g, ItemStack st, int n, int x, int y) {
+        g.renderItem(st, x, y);
+        if (n > 1) g.renderItemDecorations(font, st, x, y, String.valueOf(n));
+    }
+
+    net.minecraft.client.gui.Font font() { return font; }
+    void hit(int x, int y, int w, int h, Runnable act) { hits.add(new Hit(x, y, w, h, act)); }
+    void tip(String... lines) { tip = java.util.Arrays.stream(lines).map(l -> (Component) Component.literal(l)).toList(); }
+
+    /** A thin scroll bar on the page's edge, only when there's more to see. */
+    void bar(GuiGraphics g, int x, int top, int area, int total, int scroll, int max) {
+        if (max <= 0) return;
+        int bh = Math.max(12, area * area / total), by = top + (area - bh) * scroll / max;
+        g.fill(x, top, x + 2, top + area, 0xFFE9DDCB);
+        g.fill(x, by, x + 2, by + bh, CORAL);
+    }
+
+    private int tabWidth(String s) { return font.width(s) + 20; }
+
+    /** A tab on the folder's top edge, like the Neoplex menu's. */
+    private int tab(GuiGraphics g, int x, int y, String s, boolean on, int mx, int my, Runnable act) {
+        int w = tabWidth(s), h = on ? TABS : TABS - 3, y0 = y - h;
+        boolean hover = !on && in(mx, my, x, y0, w, h);
+        NeoplexScreen.rounded(g, x, y0, w, h + 5, CORAL_DARK);
+        NeoplexScreen.rounded(g, x + 1, y0 + 1, w - 2, h + 4, on ? CORAL : hover ? 0xFFF3A888 : NeoplexScreen.TAB_FACE);
+        text(g, s, x + 10, y0 + (on ? 5 : 4), on ? WHITE : NeoplexScreen.TAB_TEXT);
+        hits.add(new Hit(x, y0, w, h, act));
+        return w;
+    }
+
     private void paper(GuiGraphics g, int x, int y) {
         g.fill(x + 2, y + 2, x + PAGE_W + 2, y + PAGE_H + 2, 0xFFD9B8A6);
         g.fillGradient(x, y, x + PAGE_W, y + PAGE_H, 0xFFFCF8F1, 0xFFF5EEE2);
     }
 
-    private void text(GuiGraphics g, String s, int x, int y, int color) { g.drawString(font, s, x, y, color, false); }
+    void text(GuiGraphics g, String s, int x, int y, int color) { g.drawString(font, s, x, y, color, false); }
 
     private void blocky(GuiGraphics g, String s, int x, int y, int color, int shade, int scale) {
         Component c = Component.literal(s.toUpperCase(Locale.ROOT)).withStyle(st -> st.withFont(NeoplexScreen.BUNGEE));
@@ -355,7 +421,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         if (can) hits.add(new Hit(x, y, w, 18, act));
     }
 
-    private void pill(GuiGraphics g, int x, int y, int w, String s, boolean on, boolean can, int mx, int my, Runnable act) {
+    void pill(GuiGraphics g, int x, int y, int w, String s, boolean on, boolean can, int mx, int my, Runnable act) {
         face(g, x, y, w, 17, on, can, can && in(mx, my, x, y, w, 17));
         text(g, s, x + (w - font.width(s)) / 2, y + 4, on ? WHITE : can ? INK : DIM);
         if (can) hits.add(new Hit(x, y, w, 17, act));
@@ -417,14 +483,15 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         g.pose().popPose();
     }
 
-    private String cut(String s, int w) { return font.width(s) <= w ? s : font.plainSubstrByWidth(s, w - 5) + "…"; }
-    private static String num(long n) { return String.format(Locale.ROOT, "%,d", n); }
+    String cut(String s, int w) { return font.width(s) <= w ? s : font.plainSubstrByWidth(s, w - 5) + "…"; }
+    static String num(long n) { return String.format(Locale.ROOT, "%,d", n); }
+    static String unit(double v) { return v >= 9.95 || Math.abs(v - Math.rint(v)) < 0.005 ? num(Math.round(v)) : String.format(Locale.ROOT, v < 1 ? "%.2f" : "%.1f", v); }
     private static String plex(long n) { return num(n) + " Plex"; }
-    private static boolean in(int mx, int my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
+    static boolean in(int mx, int my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
 
-    private final java.util.Map<String, ItemStack> items = new java.util.HashMap<>();
-    private ItemStack item(String id) {
-        return items.computeIfAbsent(id, k -> { var rl = ResourceLocation.tryParse(k); return rl == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(rl)); });
+    private final java.util.Map<String, ItemStack> icons = new java.util.HashMap<>();
+    ItemStack item(String id) {
+        return icons.computeIfAbsent(id, k -> { var rl = ResourceLocation.tryParse(k); return rl == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(rl)); });
     }
 
     // ---- Mouse ----
@@ -432,6 +499,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button != 0) return true;
+        if (all && !asking) items.unfocus();
         for (int i = hits.size() - 1; i >= 0; i--) {
             Hit h = hits.get(i);
             if (!h.at(mx, my)) continue;
@@ -444,6 +512,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        if (all) { if (!asking) items.scroll(dy); return true; }
         if (!asking) scroll = Math.max(0, Math.min(maxScroll, scroll - (int) Math.round(dy * ROW)));
         return true;
     }

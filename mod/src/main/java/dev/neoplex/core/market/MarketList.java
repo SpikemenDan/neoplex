@@ -1,5 +1,7 @@
 package dev.neoplex.core.market;
 
+import dev.neoplex.core.rules.StockMath;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,14 +25,14 @@ public final class MarketList {
 
     /** The types, in the order they're listed. */
     public enum Type {
-        ORES("Ores and Metals"), WOOD("Wood"), BLOCKS("Stone and Earth"), DROPS("Drops"), SPECIAL("Special"),
-        MEALS("Meals"), DRINKS("Drinks"), MEAT("Meat and Fish"), CROPS("Crops"), SEEDS("Seeds and Saplings");
+        ORES("Ores and Metals"), WOOD("Wood"), BLOCKS("Stone and Earth"), DROPS("Drops"),
+        MEALS("Meals"), DRINKS("Drinks"), MEAT("Meat and Fish"), CROPS("Farm Goods"), SEEDS("Seeds and Saplings"), OTHER("Other");
         public final String title;
         Type(String title) { this.title = title; }
     }
 
-    /** One traded item and what one costs now. The list is remade once a minute, so its order always fits its prices. */
-    public record Entry(String id, Type type, double price) {}
+    /** One traded item: what one costs now, and how many trade at once. The list is remade once a minute, so its order always fits its prices. */
+    public record Entry(String id, Type type, double price, int bundle) {}
 
     private static List<Entry> gov = List.of(), farm = List.of();
     private static long madeAt;
@@ -42,7 +44,7 @@ public final class MarketList {
             List<Entry> g = new ArrayList<>(), f = new ArrayList<>();
             for (Item item : BuiltInRegistries.ITEM) {
                 String id = BuiltInRegistries.ITEM.getKey(item).toString(), m = market(id);
-                if (m != null) (m.equals(FARM) ? f : g).add(new Entry(id, type(item, id, m), Warehouse.importGood(id) ? Warehouse.importPrice(id, 1) : Warehouse.price(id)));
+                if (m != null) (m.equals(FARM) ? f : g).add(new Entry(id, type(item, id, m), Warehouse.importGood(id) ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id), bundle(id)));
             }
             Comparator<Entry> order = Comparator.comparing(Entry::type).thenComparing(Comparator.comparingDouble(Entry::price).reversed()).thenComparing(Entry::id);
             g.sort(order);
@@ -52,6 +54,19 @@ public final class MarketList {
             madeAt = now;
         }
         return FARM.equals(market) ? farm : gov;
+    }
+
+    /** How many of an item both markets buy and sell at once (1, 8, 16 or 64). It follows the normal price, so it doesn't move with stock. */
+    public static int bundle(String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        int max = rl == null ? 64 : BuiltInRegistries.ITEM.get(rl).getDefaultMaxStackSize();
+        return StockMath.bundle(Warehouse.importGood(id) ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.targetPrice(id), max);
+    }
+
+    /** The amounts on a shop's buttons for an item, smallest first. */
+    public static int[] amounts(String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        return StockMath.amounts(bundle(id), rl == null ? 64 : BuiltInRegistries.ITEM.get(rl).getDefaultMaxStackSize());
     }
 
     /** Which market trades an item, or null when neither does. */
@@ -70,13 +85,18 @@ public final class MarketList {
         if (market.equals(FARM)) {
             if (Warehouse.importGood(id)) return Type.SEEDS;
             if (is(s, "c:foods/raw_meat", "c:foods/raw_fish", "c:foods/cooked_meat", "c:foods/cooked_fish", "minecraft:meat", "minecraft:fishes")) return Type.MEAT;
+            // Cakes, pies and cheese wheels are blocks with no food component; Create's wheels only share the name.
+            if (!s.has(DataComponents.FOOD) && path.contains("wheel") && !path.contains("cheese")) return Type.OTHER;
+            if (path.equals("honeycomb") || path.equals("egg")) return Type.CROPS;
+            if (path.contains("golden_") || path.contains("chocolate") || path.contains("honeyed")) return Type.MEALS;
             if (is(s, "c:crops", "c:foods/fruit", "c:foods/vegetable", "c:foods/berry")) return Type.CROPS;
             return s.getUseAnimation() == UseAnim.DRINK || is(s, "c:drinks") ? Type.DRINKS : Type.MEALS;
         }
-        if (id.equals("numismatics:bank_terminal")) return Type.SPECIAL;
+        if (id.equals("numismatics:bank_terminal")) return Type.OTHER;
         if (is(s, "minecraft:logs") || path.equals("bamboo") || path.endsWith("_resin")) return Type.WOOD;
         if (is(s, "minecraft:coals", "c:ingots", "c:ores", "c:raw_materials") || path.endsWith("_ingot") || path.endsWith("_alloy")) return Type.ORES;
         if (is(s, "c:gems", "c:dusts") && !path.startsWith("prismarine") || path.equals("sulfur") || path.equals("niter") || path.equals("rose_quartz")) return Type.ORES;
+        if (path.endsWith("kelp")) return Type.DROPS;
         return item instanceof BlockItem && !path.equals("string") || path.equals("clay_ball") || path.equals("flint") ? Type.BLOCKS : Type.DROPS;
     }
 

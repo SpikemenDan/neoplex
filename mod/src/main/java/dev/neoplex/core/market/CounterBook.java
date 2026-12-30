@@ -165,7 +165,7 @@ public final class CounterBook {
                         + "Warehouse " + pct + "% full\n"
                         + "Treasury " + Economies.fmt(Treasury.balance(server)) + "\n\n"
                         + "Right-click this lectern to buy and sell.\n\n"
-                        + "Prices on the next pages are each, for buying from the shelf.")));
+                        + "The next pages show what a bundle costs.")));
         List<String> lines = new ArrayList<>();
         Map<String, ItemStack> shelf = c.shelf == null ? Map.of() : Warehouse.shelf(server, c);
         for (var e : shelf.entrySet()) {
@@ -173,7 +173,8 @@ public final class CounterBook {
             boolean food = e.getValue().has(DataComponents.FOOD);
             String n = e.getValue().getHoverName().getString();
             if (n.length() > 16) n = n.substring(0, 15) + ".";
-            lines.add(n + ": " + Economies.fmt(Warehouse.buyQuote(id, 1, food)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), "") + " (" + e.getValue().getCount() + ")");
+            int bundle = MarketList.bundle(id);
+            lines.add((bundle > 1 ? bundle + " " : "") + n + ": " + Economies.fmt(Warehouse.buyQuote(id, bundle, food)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), "") + " (" + e.getValue().getCount() + ")");
         }
         if (lines.isEmpty()) lines.add("The shelf is empty.");
         for (int i = 0; i < lines.size() && pages.size() < MAX_PAGES; i += LINES_PER_PAGE) {
@@ -186,7 +187,8 @@ public final class CounterBook {
             for (String id : Warehouse.imports()) {
                 String n = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id))).getHoverName().getString();
                 if (n.length() > 16) n = n.substring(0, 15) + ".";
-                imp.add(n + ": " + Economies.fmt(Warehouse.importPrice(id, 1)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), ""));
+                int bundle = MarketList.bundle(id);
+                imp.add((bundle > 1 ? bundle + " " : "") + n + ": " + Economies.fmt(Warehouse.importPrice(id, bundle)).replace(" " + dev.neoplex.core.Config.CURRENCY_NAME.get(), "").replace(" " + dev.neoplex.core.Config.CURRENCY_SINGULAR.get(), ""));
             }
             for (int i = 0; i < imp.size() && pages.size() < MAX_PAGES - 1; i += LINES_PER_PAGE) {
                 StringBuilder b = new StringBuilder(i == 0 ? "From " + dev.neoplex.core.Config.MAINLAND_NAME.get() + "\n" : "");

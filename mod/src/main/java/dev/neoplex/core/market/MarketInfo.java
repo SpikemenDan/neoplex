@@ -37,8 +37,9 @@ final class MarketInfo {
         if (m == null) return null;
         CompoundTag t = new CompoundTag();
         t.putString("item", id);
+        t.putInt("bundle", MarketList.bundle(id));
         boolean imported = Warehouse.importGood(id);
-        t.putFloat("price", (float) (imported ? Warehouse.importPrice(id, 1) : Warehouse.price(id)));
+        t.putFloat("price", (float) (imported ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id)));
         t.putBoolean("imported", imported);
         if (imported) return t; // it never runs out and its price doesn't move
         t.putLong("stock", Warehouse.stock(id));
