@@ -2,6 +2,12 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.52 (December 30, 2026)
+
+- **The Outskirts:** the open land 1 chunk around a Settler's land and 2 chunks around government land. Explosions, cannons, fire and lava can't damage blocks there, but PvP stays on and explosions still hurt. Only the owner and their party can build, break or buy there. The owner can let a neighbour buy on the Outskirts page of the Land tab. A very light yellow line marks it, and the top right says Outskirts.
+- If you built on open land next to someone's claim, you need their yes to change it or buy it.
+- **Government buildings:** storage is marked by two corners, like Create's glue. On the building's page, press Mark Intake, Shelf, Storage, Coin Vault or Dock, then click two corners. A market can have several intake and shelf chests. Chests outside a marked area don't link by themselves anymore, and chests already linked keep their jobs.
+
 ## 0.1.51 (December 29, 2026)
 
 - **Land borders:** a thin, clean line on the ground with a soft glow above it. F1 hides them, and you can switch them off with Show Borders on the Land page of the Neoplex menu (J). That only changes your own screen.
