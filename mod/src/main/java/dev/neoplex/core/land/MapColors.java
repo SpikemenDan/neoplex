@@ -70,7 +70,7 @@ public final class MapColors {
     public static Component setTeam(ServerPlayer p, String name) {
         var party = dev.neoplex.core.opac.Opac.api(p.server).getPartyManager().getPartyByMember(p.getUUID());
         String word = teamWord(p.server, p.getUUID()).toLowerCase(Locale.ROOT);
-        if (party == null) return Component.literal("You aren't in a " + word + ". Make one in the parties menu of Open Parties and Claims.");
+        if (party == null) return Component.literal("You aren't in a " + word + ". Make a team on the Your Team page of the Land tab.");
         if (!canEditTeam(p)) return Component.literal("Only your " + word + "'s leader can change its color.");
         String want = name.trim().replace('_', ' ');
         for (int i = 0; i < NAMES.length; i++) {

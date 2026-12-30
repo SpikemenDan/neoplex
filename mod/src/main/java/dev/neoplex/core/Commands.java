@@ -135,6 +135,7 @@ public final class Commands {
         d.register(chart);
 
         d.register(literal("land").then(literal("price").executes(Commands::landPrice))
+                .then(dev.neoplex.core.land.Teams.command())
                 .then(literal("outskirts")
                         .then(literal("allow").then(literal("government").executes(c -> outskirts(c, null, false, true)))
                                 .then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> outskirts(c, "player", false, true))))

@@ -80,6 +80,31 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     check('giving up a chunk refunds half', m && /Gave up 1 chunk.*Refund: 17/.test(m), m);
     m = await run(A, `/land sell ${cx + 1},${cz}`, /Gave up|own/);
   }
+  // Teams: an Open Parties and Claims party, run from /land team and the Your Team page
+  {
+    const digs = async (x) => { const b = B.blockAt(new VV(x, -61, 8)); if (b) await Promise.race([B.dig(b).catch(() => {}), sleep(4000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 8 minecraft:air`)); };
+    check("a stranger can't dig on someone's land", !(await digs(10)));
+    m = await run(B, '/land team join Alice', /no invite/);
+    check('nobody joins a team without an invite', !!m, m);
+    m = await run(A, '/land team create', /made a team/);
+    check('a player can make a team', !!m, m);
+    m = await run(A, '/land team invite Nobody_Here', /Nobody called/);
+    check('inviting a name that never played is refused', !!m, m);
+    m = await run(A, '/land team invite Bob', /Invited Bob/);
+    check('the leader can invite', !!m, m);
+    check("an invite alone doesn't open the land", !(await digs(10)));
+    m = await run(B, '/land team join Alice', /joined Alice's team/);
+    check('the invited player can join', !!m, m);
+    check("team members can dig on each other's land", await digs(10));
+    m = await run(B, '/land team remove Alice', /can't remove/);
+    check("members can't remove the leader", !!m, m);
+    m = await run(A, '/land team remove Bob', /Removed Bob/);
+    check('the leader can remove a member', !!m, m);
+    check('a removed member is a stranger again', !(await digs(11)));
+    m = await run(A, '/land team disband', /disbanded/);
+    check('the leader can disband the team', !!m, m);
+    cmd('setblock 10 -61 8 minecraft:grass_block'); cmd('setblock 11 -61 8 minecraft:grass_block'); await sleep(500);
+  }
   m = await run(B, '/pp', /Zone:/);
   check('claimed chunk is a safe zone', m && /Zone: safe/.test(m), m);
   cmd('ppadmin setstatus Alice plunderer'); await sleep(300);
