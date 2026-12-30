@@ -122,3 +122,14 @@
     }
   }
 }
+
+// Install It Yourself: gray out the mods already downloaded, starting over with each pack version
+{
+  const links = document.querySelectorAll(".files a"), key = "got-" + document.querySelector(".files")?.dataset.version;
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+  links.forEach(a => {
+    a.classList.toggle("got", got.includes(a.href));
+    a.addEventListener("click", () => { a.classList.add("got"); got.push(a.href); try { localStorage.setItem(key, JSON.stringify(got)); } catch {} });
+  });
+}
