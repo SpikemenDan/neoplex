@@ -51,6 +51,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   catch (e) { check('vanilla clients can join', false, e.message); return finish(); }
   await sleep(1500);
   cmd('gamerule doImmediateRespawn false');
+  cmd('gamerule doMobSpawning false'); cmd('kill @e[type=slime]'); // the flat test world's slimes kill the bots
   cmd('tp Alice 8 -60 8'); cmd('tp Bob 9 -60 8');
   cmd('ppadmin config set activeMinHours 0'); await sleep(1500); // bots haven't played 3 hours this week
   await sleep(1500);
@@ -82,7 +83,6 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   }
   // Teams: an Open Parties and Claims party, run from /land team and the Your Team page
   {
-    cmd('difficulty peaceful'); // slimes of the flat test world kill the bots
     // A refused block looks gone to the bot, so never the one under its feet (9, 8), or it falls and the server drops its clicks.
     const digs = async (x, z = 8) => { const b = B.blockAt(new VV(x, -61, z)); if (b) await Promise.race([B.dig(b).catch(() => {}), sleep(7000)]); await sleep(500); return /passed/i.test(await runConsole(`execute if block ${x} -61 ${z} minecraft:air`)); };
     check("a stranger can't dig on someone's land", !(await digs(10)));
@@ -155,7 +155,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     check('unblocking gives it back', await digs(10, 7));
     check('blocking yourself is refused', !!(await land('block add Alice', /That's you/)));
     await land('team disband', /disbanded/); for (const w of ['doors', 'crops', 'animals']) await land(`access ${w} me`, /Team/);
-    cmd('kill @e[type=cow]'); for (const b of ['10 -60 10', '7 -60 9', '8 -60 6', '7 -60 7']) cmd(`setblock ${b} minecraft:air`); for (const at of ['9 -61 9', '10 -61 7']) cmd(`setblock ${at} minecraft:grass_block`); cmd('setblock 7 -61 7 minecraft:grass_block'); cmd('clear Bob'); cmd('difficulty normal'); await sleep(500);
+    cmd('kill @e[type=cow]'); for (const b of ['10 -60 10', '7 -60 9', '8 -60 6', '7 -60 7']) cmd(`setblock ${b} minecraft:air`); for (const at of ['9 -61 9', '10 -61 7']) cmd(`setblock ${at} minecraft:grass_block`); cmd('setblock 7 -61 7 minecraft:grass_block'); cmd('clear Bob'); await sleep(500);
     cmd('kill @e[type=item]'); // the dug dirt, so it isn't counted as a death drop later
     cmd('setblock 10 -61 8 minecraft:grass_block'); cmd('setblock 11 -61 8 minecraft:grass_block'); cmd('setblock 12 -61 8 minecraft:grass_block'); await sleep(500);
   }
