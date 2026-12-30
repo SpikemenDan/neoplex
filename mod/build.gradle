@@ -19,6 +19,11 @@ neoForge {
             server()
             programArgument '--nogui'
         }
+        client {
+            client()
+            systemProperty 'neoplex.preview', 'true'
+            programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
+        }
     }
 }
 
@@ -39,6 +44,7 @@ dependencies {
     compileOnly 'maven.modrinth:jei:Eynzc0hl'                       // 19.76.1.484, only to keep its item list off those screens (optional)
     compileOnly 'maven.modrinth:xaeros-minimap:irjR7dHk'             // neoforge-1.21.1-26.6.0, for the one-line land name under its map (optional)
 
+    runtimeOnly 'maven.modrinth:open-parties-and-claims:ZekDWLzZ' // preview run only
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
