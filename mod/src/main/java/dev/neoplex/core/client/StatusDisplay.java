@@ -12,8 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,8 +24,6 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * The status display: where you are, your bank balance, and the season and time, in a corner of the
@@ -35,8 +31,7 @@ import java.util.List;
  * world where Neoplex rules are on.
  */
 public final class StatusDisplay {
-    static final int CORAL = 0xFFFF8559, RED = 0xFFFF6B5E, GREEN = 0xFF7ED69B, WHITE = 0xFFFFFFFF, GREY = 0xFFD0D0D0;
-    static final KeyMapping CYCLE = new KeyMapping("Neoplex corner display (full, compact, hidden)",
+    static final KeyMapping TOGGLE = new KeyMapping("Neoplex corner display on or off",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_PERIOD, "Neoplex");
     // J and . are free in the full pack (N is Simple Voice Chat's and the guns mod's)
     static final KeyMapping MENU = new KeyMapping("Neoplex menu",
@@ -51,7 +46,7 @@ public final class StatusDisplay {
         }
 
         @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) { e.register(CYCLE); e.register(MENU); }
+        public static void keys(RegisterKeyMappingsEvent e) { e.register(TOGGLE); e.register(MENU); }
     }
 
     @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
@@ -66,14 +61,11 @@ public final class StatusDisplay {
                     mc.player.displayClientMessage(Component.literal("The Neoplex menu works where the Neoplex rules are on."), true);
                 else NeoplexScreen.open();
             }
-            while (CYCLE.consumeClick()) {
-                ClientConfig.Mode m = ClientConfig.MODE.get();
-                ClientConfig.Mode next = m == ClientConfig.Mode.COMPACT ? ClientConfig.Mode.FULL : m == ClientConfig.Mode.FULL ? ClientConfig.Mode.HIDDEN : ClientConfig.Mode.COMPACT;
-                ClientConfig.MODE.set(next);
+            while (TOGGLE.consumeClick()) {
+                ClientConfig.MODE.set(shown() ? ClientConfig.Mode.HIDDEN : ClientConfig.Mode.COMPACT);
                 ClientConfig.SPEC.save();
-                var mc = Minecraft.getInstance();
-                if (mc.player != null) mc.player.displayClientMessage(Component.literal("Status display: " + next.name().toLowerCase(java.util.Locale.ROOT)), true);
             }
+            if (Minecraft.getInstance().level != null) track(ClientStatus.current, net.minecraft.Util.getMillis());
         }
 
         @SubscribeEvent
@@ -85,42 +77,10 @@ public final class StatusDisplay {
         public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.current = null; ClientStatus.outskirts = ""; }
     }
 
-    /** One piece of a display row: an item icon, the zone shield, or text. */
-    private record Seg(ItemStack item, int shield, Component text) {
-        static Seg item(ItemStack i) { return new Seg(i, 0, null); }
-        static Seg shield(boolean safe) { return new Seg(null, safe ? 1 : 2, null); }
-        static Seg text(Component c) { return new Seg(null, 0, c); }
-        int width(Font f) { return text != null ? f.width(text) : 16; }
-    }
-
-    // Bank animation: the shown number eases toward the real one, and the change shows beside it for a while.
-    private static long bankTarget = Long.MIN_VALUE, bankShownFrom, bankDelta;
+    // Bank animation: the shown number eases toward the real one.
+    private static long bankTarget = Long.MIN_VALUE, bankShownFrom;
     private static long bankChangedAt;
     private static String bankSuffix = "";
-    // Zone changes: the place row slides in and a note under it says what that means, then folds away.
-    private static String lastPlace;
-    private static Boolean lastSafe;
-    private static long placeAt = 0, roguedAt = 0; // 0, not MIN_VALUE: now - MIN_VALUE overflows
-    private static float safeMix = 1f; // 1 = green, 0 = red, eased between
-    static final long NOTE_MS = 4000;
-    private static final int ROW = 11;
-
-    private static final ItemStack CLOCK = new ItemStack(Items.CLOCK);
-    private static ItemStack coin;
-
-    static ItemStack coin() {
-        if (coin == null) coin = new ItemStack(Items.GOLD_NUGGET); // Numismatics' coins look like grey gears at this size
-        return coin;
-    }
-
-    static ItemStack seasonIcon(String season) {
-        String l = season.toLowerCase(java.util.Locale.ROOT);
-        if (l.contains("spring")) return new ItemStack(Items.OAK_SAPLING);
-        if (l.contains("summer")) return new ItemStack(Items.SUNFLOWER);
-        if (l.contains("autumn") || l.contains("fall")) return new ItemStack(Items.PUMPKIN);
-        if (l.contains("winter")) return new ItemStack(Items.SNOWBALL);
-        return ItemStack.EMPTY;
-    }
 
     /** The bank text as it should look right now, counting toward the latest balance. */
     static String bankText(String bank, long now) {
@@ -136,7 +96,6 @@ public final class StatusDisplay {
         if (bankTarget == Long.MIN_VALUE) { bankTarget = value; bankShownFrom = value; }
         else if (value != bankTarget) {
             bankShownFrom = shownBank(now);
-            bankDelta = value - bankTarget + (now - bankChangedAt < 3000 ? bankDelta : 0);
             bankTarget = value;
             bankChangedAt = now;
         }
@@ -149,11 +108,9 @@ public final class StatusDisplay {
         return Math.round(bankShownFrom + (bankTarget - bankShownFrom) * t);
     }
 
-    // Paper and ink, like the quest book and the Neoplex menu
-    static final int CREAM = 0xFFFCF8F1, CREAM_LOW = 0xFFF4ECDF, BEHIND = 0xFFE8DCCB, EDGE = 0xFF5B4632, INK = 0xFFFFFFFF,
-            SOFT_INK = 0xFFD0D0D0, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, OUTSKIRTS_INK = 0xFFFFE27A, SLOT = 0xFFB49A7A;
+    static final int INK = 0xFFFFFFFF, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, OUTSKIRTS_INK = 0xFFFFE27A;
 
-    /** Season colours: main, dark, light. The frame, ribbon and rosette all take them, so the season reads at a glance. */
+    /** Season colours: main, dark, light. */
     static int[] seasonColors(String key) {
         return switch (key) {
             case "spring" -> new int[]{0xFF7BB662, 0xFF4F8A3C, 0xFFA6D68C};
@@ -175,102 +132,26 @@ public final class StatusDisplay {
 
     static ResourceLocation hud(String name) { return ResourceLocation.fromNamespaceAndPath(NeoplexCore.MOD_ID, "textures/gui/hud/" + name + ".png"); }
 
+    static boolean shown() { return ClientConfig.MODE.get() != ClientConfig.Mode.HIDDEN; }
+
+    /** Three quiet rows, flush with the screen edge: the time with the season and day, a zone dot with the zone, then the bank. */
     static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
-        vignette(g, ClientStatus.current, net.minecraft.Util.getMillis());
-        ClientConfig.Mode mode = ClientConfig.MODE.get();
-        if (mode == ClientConfig.Mode.HIDDEN) return;
-        Font font = mc.font;
+        if (!shown() || mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
         long now = net.minecraft.Util.getMillis();
         StatusPayload s = ClientStatus.current;
+        flash(g, now);
+        Font font = mc.font;
         boolean overworld = mc.level.dimension() == Level.OVERWORLD; // seasons and the clock only mean something there
-        String season = overworld ? season(mc.level) : "";
-        if (season.endsWith(" · ")) season = season.substring(0, season.length() - 3);
         String clock = overworld ? time(mc.level) : "";
-
-        if (s == null) { lastSafe = null; lastPlace = null; bankTarget = Long.MIN_VALUE; }
-        else {
-            if (lastPlace != null && !s.place().equals(lastPlace)) placeAt = now;
-            if (Boolean.TRUE.equals(lastSafe) && !s.safe()) roguedAt = now;
-            lastPlace = s.place();
-            lastSafe = s.safe();
-            float goal = s.safe() ? 1f : 0f;
-            safeMix += (goal - safeMix) * 0.12f;
-            if (Math.abs(goal - safeMix) < 0.01f) safeMix = goal;
-        }
-        boolean compact = mode == ClientConfig.Mode.COMPACT;
-        long sincePlace = now - placeAt;
-        float note = s == null || compact || (!s.safe() && graceLeft(s, now) > 0) ? 0f : sincePlace < 250 ? sincePlace / 250f : sincePlace < NOTE_MS - 400 ? 1f : sincePlace < NOTE_MS ? (NOTE_MS - sincePlace) / 400f : 0f;
-        int graceLeft = s == null || s.safe() ? 0 : (int) Math.ceil((roguedAt + s.grace() * 1000L - now) / 1000.0);
-        String noteText = s == null ? "" : s.safe()
-                ? "Safe Zone" + (s.owner().isEmpty() ? "" : " · " + s.owner())
-                : graceLeft > 0 ? "" : outskirts(s) ? "PvP on · only " + s.owner() + " can build" : "Anything goes";
-        String key = overworld ? seasonKey(season) : "none";
+        String key = overworld ? seasonKey(season(mc.level)) : "none";
         int[] sc = seasonColors(key);
+        if (s == null) bankTarget = Long.MIN_VALUE;
         String bank = s == null ? "" : bankText(s.bank(), now);
         String debt = s == null || s.debt().isEmpty() ? "" : "(-" + StockMath.cents(s.debt().split(" ")[0]) + ")"; // "(-47.00)" behind the balance
 
-        if (compact) { renderCompact(g, mc, font, s, bank, debt, clock, overworld, sc, key); return; }
-
-        // The compact display's look with each thing on its own row: one text size, even rows, all flush with the screen edge
-        String day = overworld ? seasonDay(mc.level, true) : dimensionName(mc.level);
-        String place = s == null ? "" : s.place() + (graceLeft > 0 ? " (" + graceLeft + ")" : "");
-        int noteH = Math.round(note * ROW);
-        int h = ROW * ((overworld ? 2 : 1) + (s == null ? 0 : 2)) + noteH;
-
-        int sw = g.guiWidth(), shh = g.guiHeight();
-        int ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
-        ClientConfig.Corner c = ClientConfig.CORNER.get();
-        boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT;
-        int y = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT) ? oy : shh - h - oy;
-        if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc); // stay below the potion effect icons
-
-        if (overworld) {
-            g.drawString(font, clock, left ? ox : sw - ox - font.width(clock), y + 1, INK, true);
-            y += ROW;
-        }
-        int x = left ? ox : sw - ox - font.width(day) - (overworld ? 14 : 0);
-        if (overworld) {
-            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-            g.blit(hud("rosette_" + key), x, y - 1, 11, 11, 0, 0, 64, 64, 64, 64);
-            x += 14;
-        }
-        g.drawString(font, day, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
-        y += ROW;
-        if (s == null) return;
-
-        // A new place slides in from the screen edge
-        float slide = sincePlace < 300 ? 1f - ease(sincePlace / 300f) : 0f;
-        x = left ? ox : sw - ox - 9 - font.width(place);
-        g.pose().pushPose();
-        g.pose().translate(left ? -slide * 24 : slide * 24, 0, 0);
-        dot(g, x + 1, y + 2, s);
-        g.drawString(font, place, x + 9, y + 1, alpha(ink(s), 1f - slide), true);
-        g.pose().popPose();
-        y += ROW;
-        if (noteH > 0) {
-            g.enableScissor(0, y, sw, y + noteH);
-            g.drawString(font, noteText, left ? ox + 9 : sw - ox - font.width(noteText), y + 1 + noteH - ROW, alpha(SOFT_INK, note), true);
-            g.disableScissor();
-            y += noteH;
-        }
-        int moneyW = font.width(debt.isEmpty() ? bank : bank + " " + debt);
-        x = left ? ox : sw - ox - 9 - moneyW;
-        coinMark(g, x + 1, y + 2);
-        g.drawString(font, bank, x + 9, y + 1, INK, true);
-        if (!debt.isEmpty()) g.drawString(font, debt, x + 9 + font.width(bank + " "), y + 1, ROGUE_INK, true);
-        if (bankDelta != 0 && now - bankChangedAt < 2500) { // what came in or went out, beside the balance
-            float t = (now - bankChangedAt) / 2500f;
-            String d = (bankDelta > 0 ? "+" : "−") + StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta)));
-            g.drawString(font, d, left ? x + 15 + moneyW : x - 5 - font.width(d), y + 1, alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - t * t), true);
-        }
-    }
-
-    /** Three quiet rows, right-aligned: season and day with the time, a zone dot with the zone, then the bank. */
-    static void renderCompact(GuiGraphics g, Minecraft mc, Font font, StatusPayload s, String bank, String debt, String clock, boolean overworld, int[] sc, String key) {
-        String line1 = overworld ? seasonDay(mc.level, false) : dimensionName(mc.level);
-        int gl = s == null ? 0 : graceLeft(s, net.minecraft.Util.getMillis());
+        String line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
+        int gl = s == null ? 0 : graceLeft(s, now);
         String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
         int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock));
         int w2 = s == null ? 0 : 9 + font.width(zone);
@@ -305,12 +186,12 @@ public final class StatusDisplay {
         if (!debt.isEmpty()) g.drawString(font, debt, x + 9 + font.width(bank + " "), y + 23, ROGUE_INK, true);
     }
 
-    /** "Spring, Day 6", or "Early Spring, Day 6" in full: the season and the day within it, from Serene Seasons if it's there. */
-    static String seasonDay(ClientLevel level, boolean full) {
+    /** "Spring, Day 6": the season and the day within it, from Serene Seasons if it's there. */
+    static String seasonDay(ClientLevel level) {
         String sub = season(level);
         if (sub.endsWith(" · ")) sub = sub.substring(0, sub.length() - 3);
         if (sub.isEmpty()) return "Day " + (level.getDayTime() / 24000L + 1);
-        String name = !full && sub.contains(" ") ? sub.substring(sub.lastIndexOf(' ') + 1) : sub;
+        String name = sub.contains(" ") ? sub.substring(sub.lastIndexOf(' ') + 1) : sub;
         int day = seasonDayNumber(level);
         return day > 0 ? name + ", Day " + day : name;
     }
@@ -353,24 +234,31 @@ public final class StatusDisplay {
         g.fill(x + 1, y + 1, x + 2, y + 2, 0xFFFFF0A6);
     }
 
-    private static Boolean vSafe = null;
-    private static boolean vGrace = false;
-    private static long vAt = -100_000L;
-    private static boolean vGreen = true;
+    private static Boolean wasSafe = null;
+    private static boolean wasGrace = false;
+    private static long roguedAt = 0; // 0, not MIN_VALUE: now - MIN_VALUE overflows
+    private static long flashAt = -100_000L;
+    private static boolean flashGreen = true;
+
+    /** Watches for zone changes every tick, also while the display is hidden, so nothing old plays when it comes back. */
+    static void track(StatusPayload s, long now) {
+        if (s == null) { wasSafe = null; wasGrace = false; return; }
+        boolean left = Boolean.TRUE.equals(wasSafe) && !s.safe();
+        if (left) roguedAt = now;
+        boolean inGrace = (left || Boolean.FALSE.equals(wasSafe)) && graceLeft(s, now) > 0;
+        if (Boolean.FALSE.equals(wasSafe) && s.safe()) { flashAt = now; flashGreen = true; }
+        if (wasGrace && !inGrace && !s.safe()) { flashAt = now; flashGreen = false; }
+        wasSafe = s.safe();
+        wasGrace = inGrace;
+    }
 
     /** A very light flash around the screen edge: green on walking into a Safe Zone, red when the grace period runs out. */
-    static void vignette(GuiGraphics g, StatusPayload s, long now) {
-        if (s == null) { vSafe = null; vGrace = false; return; }
-        boolean inGrace = !s.safe() && Boolean.FALSE.equals(vSafe) && graceLeft(s, now) > 0;
-        if (Boolean.FALSE.equals(vSafe) && s.safe()) { vAt = now; vGreen = true; }
-        if (vGrace && !inGrace && !s.safe()) { vAt = now; vGreen = false; }
-        vSafe = s.safe();
-        vGrace = inGrace;
-        long t = now - vAt;
+    static void flash(GuiGraphics g, long now) {
+        long t = now - flashAt;
         if (t < 0 || t > 1400) return;
         float a = t < 200 ? t / 200f : 1f - (t - 200) / 1200f;
         int peak = Math.round(a * 0x38);
-        int rgb = vGreen ? 0x3FAE62 : 0xD9453D;
+        int rgb = flashGreen ? 0x3FAE62 : 0xD9453D;
         int on = (peak << 24) | rgb, off = rgb;
         int w = g.guiWidth(), h = g.guiHeight(), d = Math.max(24, Math.min(w, h) / 6);
         g.fillGradient(0, 0, w, d, on, off);
@@ -390,33 +278,6 @@ public final class StatusDisplay {
         for (String part : p.split(" ")) if (!part.isEmpty()) b.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1)).append(' ');
         return b.toString().trim();
     }
-
-    /** Sky colour across a day, midnight to midnight. */
-    static int sky(float t) {
-        int night = 0x1B2340, dawn = 0xFF8559, day = 0x7EC8F2;
-        if (t < 0.20f) return night;
-        if (t < 0.27f) return lerp(night, dawn, (t - 0.20f) / 0.07f);
-        if (t < 0.33f) return lerp(dawn, day, (t - 0.27f) / 0.06f);
-        if (t < 0.71f) return day;
-        if (t < 0.76f) return lerp(day, dawn, (t - 0.71f) / 0.05f);
-        if (t < 0.82f) return lerp(dawn, night, (t - 0.76f) / 0.06f);
-        return night;
-    }
-
-    static int lerp(int a, int b, float t) {
-        t = Math.max(0f, Math.min(1f, t));
-        int r = (int) (((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t);
-        int gg = (int) (((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t);
-        int bb = (int) ((a & 255) + ((b & 255) - (a & 255)) * t);
-        return (r << 16) | (gg << 8) | bb;
-    }
-
-    static int alpha(int rgb, float a) {
-        int al = Math.max(8, Math.min(255, Math.round(a * 255)));
-        return (al << 24) | (rgb & 0xFFFFFF);
-    }
-
-    static float ease(float t) { t = Math.max(0f, Math.min(1f, t)); return 1 - (1 - t) * (1 - t) * (1 - t); }
 
     /** Height the vanilla effect icons take in the top-right corner: beneficial row at the top, harmful row under it. */
     static int effectRows(Minecraft mc) {
