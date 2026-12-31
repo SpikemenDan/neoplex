@@ -130,7 +130,7 @@ final class TeamMenu {
         if (!said.isEmpty()) rows.add(Row.section(""));
         for (var l : said) {
             rows.add(Row.row("minecraft:player_head", l.name(), ago(l.at()), GREY));
-            rows.add(Row.note(l.text()));
+            rows.add(new Row(MenuPayload.NOTE, "", l.text(), "", WHITE, "")); // darker than an explanation
         }
         return rows;
     }

@@ -591,7 +591,7 @@ public final class NeoplexScreen extends Screen {
                     y += 24;
                 }
                 case MenuPayload.NOTE -> { // explanations: smaller and grey
-                    for (FormattedCharSequence line : noteLines(r.label(), iw)) { smallText(g, line, left, y + 3, GREY); y += NOTE_H; }
+                    for (FormattedCharSequence line : noteLines(r.label(), iw)) { smallText(g, line, left, y + 3, r.color() == 0 ? GREY : INK); y += NOTE_H; }
                     y += 5;
                 }
                 case MenuPayload.INPUT -> {

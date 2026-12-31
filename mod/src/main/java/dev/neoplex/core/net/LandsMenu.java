@@ -91,7 +91,7 @@ final class LandsMenu {
         rows.add(Row.note("Farms and machines in these chunks keep running with nobody near" + (KeepLoaded.whileAway(p) ? "." : ", while you're online.")));
         rows.add(Row.row("minecraft:redstone_torch", "In Use", now.size() + " of " + KeepLoaded.limit(p), WHITE));
         long add = picked.stream().filter(c -> now.stream().noneMatch(s -> s.x() == c[0] && s.z() == c[1] && s.dim().toString().equals(here))).count();
-        if (add > 0) rows.add(Row.button("Keep " + count((int) add) + " Loaded", "land load menu"));
+        if (add > 0) rows.add(Row.button("Keep " + add + (add == 1 ? " Chunk" : " Chunks") + " Loaded", "land load menu"));
         else if (picked.isEmpty()) rows.add(Row.note("To add chunks, pick them on the Land map first."));
         if (!now.isEmpty()) rows.add(Row.section("Chunks"));
         for (var s : now) {

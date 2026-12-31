@@ -64,7 +64,7 @@ final class ShipMenu {
 
     private static String closing(Shipping.Port x) {
         if (x.retireAt() == 0) return "";
-        long days = Math.max(1, (x.retireAt() - System.currentTimeMillis()) / 86_400_000L);
+        long days = Math.ceilDiv(x.retireAt() - System.currentTimeMillis(), 86_400_000L);
         return " · Closes in " + days + (days == 1 ? " Day" : " Days");
     }
 
