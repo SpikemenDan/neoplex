@@ -41,7 +41,7 @@ public final class PurseButton {
     private static int[] card(InventoryScreen s) {
         List<String> ids = new ArrayList<>(NumismaticsEconomy.COINS.keySet());
         int w = 8 + ids.size() * CELL;
-        return new int[] {s.getGuiLeft() + 176 - w + 3, s.getGuiTop() - CARD_H - 4, w, CARD_H};
+        return new int[] {s.getGuiLeft() + (176 - w) / 2, s.getGuiTop() - CARD_H - 4, w, CARD_H};
     }
 
     @SubscribeEvent

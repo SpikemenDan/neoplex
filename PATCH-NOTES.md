@@ -13,6 +13,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Hoes:** breaking a natural leaf, wild grass, a vine or seagrass with a hoe clears the same kind around it. From iron up, right-clicking a ripe crop picks and replants the ripe ones around it too. Better hoes reach further, leaves you placed stay, and sneaking does just one.
 - **Quests:** a step you mark as done yourself is a gray check that turns green.
 - **Corner display:** only the compact view is left, and the period key or F1 hides it. Your balance shows .00, with debt behind it in red.
+- **Purse:** its card is centered above the inventory.
 - **Fixed:** a chest never opens as the market anymore, and removing someone from your team works.
 
 ## 0.1.57 (December 30, 2026)
