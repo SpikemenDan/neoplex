@@ -1,6 +1,7 @@
 package dev.neoplex.core.client;
 
 import dev.neoplex.core.NeoplexCore;
+import dev.neoplex.core.market.CounterMenu;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.LecternPayload;
 import net.minecraft.client.gui.GuiGraphics;
@@ -267,7 +268,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             g.renderItemDecorations(font, st, gx + 1, gy + 1, ""); // its wear
             if (st.getCount() > 1) count(g, String.valueOf(st.getCount()), gx + 1, gy + 1);
             if (!sells) { g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(gx + 1, gy + 1, gx + 17, gy + 17, 0xB8EFE5D6); g.pose().popPose(); }
-            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? last(o.getIntArray("n")) + " for " + plex(o.getLongArray("pay")[o.getLongArray("pay").length - 1]) : o.getString("why")));
+            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? units(o, 1) : o.getString("why")));
             int k = i;
             hits.add(new Hit(gx, gy, 18, 18, () -> { pick(first, k); if (sells && hasShiftDown()) press(first + k, 0, ClickType.QUICK_MOVE); }));
         }
@@ -279,9 +280,20 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         if (!offer.contains("pay")) { text(g, cut(offer.getString("why"), w), x, foot + 24, GREY); return; }
         int slot = first + stack;
         String why = !data.getBoolean("open") ? "The market is closed" : !data.getBoolean("buys") ? "This counter isn't buying" : "";
-        int[] n = offer.getIntArray("n");
-        amounts(g, x, foot + 20, w, "Sell ", n, offer.getLongArray("pay"), "You get ", why, why.isEmpty(), mx, my,
-                k -> press(slot, n[k], ClickType.CLONE)); // the server knows these amounts by their number
+        int one = offer.getIntArray("n")[0], bw = (w - 4) / 2;
+        for (int k = 0; k < 2; k++) {
+            int bx = x + k * (bw + 4), send = k == 0 ? one : CounterMenu.SELL_ALL;
+            wide(g, bx, foot + 20, bw, k == 0 ? "Sell " + one : "Sell All", why.isEmpty(), mx, my, () -> press(slot, send, ClickType.CLONE));
+            if (!in(mx, my, bx, foot + 20, bw, 18)) continue;
+            Component line = Component.literal(units(offer, k * 2));
+            tip = why.isEmpty() ? List.of(line) : List.of(line, Component.literal(why));
+        }
+    }
+
+    /** "64 Units for 6 Plex": one of an offer's amounts (a bundle, the stack, everything) and what it brings. */
+    private static String units(CompoundTag offer, int k) {
+        int n = offer.getIntArray("n")[k];
+        return num(n) + (n == 1 ? " Unit for " : " Units for ") + plex(offer.getLongArray("pay")[k]);
     }
 
     /** Left page of a bank: what you have, putting coins in, debt, and which money pays first. */
@@ -361,8 +373,6 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     }
 
     // ---- Small pieces ----
-
-    private static int last(int[] a) { return a.length == 0 ? 0 : a[a.length - 1]; }
 
     /** An item with how many trade at once on its corner, like a stack: the price beside it is for that many. */
     void bundle(GuiGraphics g, ItemStack st, int n, int x, int y) {
