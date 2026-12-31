@@ -95,7 +95,7 @@ final class LandsMenu {
         else if (picked.isEmpty()) rows.add(Row.note("To add chunks, pick them on the Land map first."));
         if (!now.isEmpty()) rows.add(Row.section("Chunks"));
         for (var s : now) {
-            String at = s.x() + ", " + s.z(), dim = s.dim().toString();
+            String at = (s.x() * 16 + 8) + ", " + (s.z() * 16 + 8), dim = s.dim().toString();
             rows.add(Row.row("minecraft:filled_map", at, dim.equals(here) ? "" : "In " + ShipMenu.dimension(dim), GREY));
             rows.add(Row.button("Stop " + at, "land unload " + dim + " " + s.x() + "," + s.z()));
         }
