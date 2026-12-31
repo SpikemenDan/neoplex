@@ -58,8 +58,10 @@ final class TerrainMap {
                     byte[] scanned = scan(level, x, z);
                     if (scanned == null) continue; // nothing in it yet
                     byte[] old = SEEN.put(k, scanned);
-                    if (old == null || !java.util.Arrays.equals(old, scanned)) version++;
-                    changed = true;
+                    if (old == null || !java.util.Arrays.equals(old, scanned)) {
+                        version++;
+                        changed = true;
+                    }
                     budget--;
                 }
         }

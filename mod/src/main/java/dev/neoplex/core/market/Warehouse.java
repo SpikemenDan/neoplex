@@ -30,6 +30,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
+import java.io.BufferedWriter;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -42,6 +44,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /**
  * The government warehouse: registered Create Item Vaults (any block with an item inventory works) plus the Stock
@@ -692,21 +697,56 @@ public final class Warehouse {
         d.setDirty();
     }
 
-    /** Appends to the court log in the server folder (every market sale, purchase and audit flag). */
+    private static final ExecutorService LOG_IO = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "neoplexcore-court-log");
+        t.setDaemon(true);
+        return t;
+    });
+    private static Path logPath;
+    private static BufferedWriter logWriter;
+
+    /** Appends to the court log in the server folder off the server thread (every market sale, purchase and audit flag). */
     public static void log(MinecraftServer server, String line) {
+        Path f = server.getServerDirectory().resolve("neoplexcore-court.log");
+        String entry = LocalDateTime.now().withNano(0) + " " + line + System.lineSeparator();
+        LOG_IO.execute(() -> writeLog(f, entry));
+    }
+
+    private static void writeLog(Path f, String entry) {
         try {
-            Path f = server.getServerDirectory().resolve("neoplexcore-court.log");
-            Files.writeString(f, LocalDateTime.now().withNano(0) + " " + line + System.lineSeparator(),
-                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            if (!f.equals(logPath) || logWriter == null) {
+                closeLog();
+                logPath = f;
+                logWriter = Files.newBufferedWriter(f, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            }
+            logWriter.write(entry);
+            logWriter.flush();
         } catch (Exception e) {
+            closeLog();
             NeoplexCore.LOGGER.warn("Couldn't write the court log: {}", e.toString());
         }
+    }
+
+    private static void closeLog() {
+        if (logWriter != null) {
+            try { logWriter.close(); } catch (Exception ignored) {}
+            logWriter = null;
+        }
+        logPath = null;
     }
 
     private Warehouse() {}
 
     /** Forgets this world's state when the server stops (one game run can open several worlds). */
     public static void resetForNewWorld() {
+        try {
+            LOG_IO.submit(Warehouse::closeLog).get(5, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            NeoplexCore.LOGGER.warn("Timed out flushing the court log: {}", e.toString());
+        }
+        stock = Map.of();
+        slotsUsed = 0;
+        slotsTotal = 0;
         lastRefresh = -1;
         open = false;
         GOODS.clear();
