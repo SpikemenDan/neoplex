@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(value = FactionEvents.class, remap = false)
 public abstract class RecruitsCommandMixin {
-    @Inject(method = "", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "onTypeCommandEvent", at = @At("HEAD"), cancellable = true, require = 0)
     private void neoplex$onlyTeam(CommandEvent e, CallbackInfo ci) {
         if (Gate.on && e.getParseResults() != null && !e.getParseResults().getReader().getString().matches("/?team\\b.*")) ci.cancel();
     }
