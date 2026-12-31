@@ -108,7 +108,7 @@ final class GovMenu {
             case ENFORCE -> "Place bounties and use court warrants";
             case PROPOSE -> "";
         });
-        if (role == Role.ECONOMIST) can.add("Make rule changes a justice approves");
+        if (role == Role.TREASURER) can.add("Make rule changes a justice approves");
         if (!can.isEmpty()) g.add(Row.section("Can"));
         for (String s : can) g.add(Row.row("minecraft:paper", s, "", WHITE));
         return g;

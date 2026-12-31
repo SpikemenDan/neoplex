@@ -208,6 +208,8 @@ public final class NeoplexCore {
                 try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
             }
         }
+        // The Treasurer does the Economist's work now
+        if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

@@ -162,7 +162,7 @@ final class RulesMenu {
         return rows;
     }
 
-    /** Who makes the change: the Economist first, then everyone else. */
+    /** Who makes the change: the Treasurer first, then everyone else. */
     private static List<Row> who(ServerPlayer p, String page) {
         int q = page.indexOf('?');
         String[] kv = (q < 0 ? page : page.substring(0, q)).substring(TO.length()).split(" ", 2);
@@ -175,13 +175,13 @@ final class RulesMenu {
         rows.add(Row.row(t[2], t[0], now(key, value) + t[1], WHITE));
         rows.add(Row.section("Players"));
         java.util.function.Function<PlayerPicker.Known, String> ask = k -> Row.confirm("Approve This Change?", t[0] + ": " + now(key, value) + t[1] + ". " + k.name() + " can make it once, and everyone is told.", "Approve", "handle issue " + k.id() + " " + key + " " + value);
-        for (var id : Government.holders(p.server, Role.ECONOMIST)) {
+        for (var id : Government.holders(p.server, Role.TREASURER)) {
             var k = PlayerPicker.get(p.server, id.toString());
-            if (k != null && !id.equals(p.getUUID())) rows.add(Row.link("minecraft:player_head", k.name(), Role.ECONOMIST.pretty, GREEN, ask.apply(k)));
+            if (k != null && !id.equals(p.getUUID())) rows.add(Row.link("minecraft:player_head", k.name(), Role.TREASURER.pretty, GREEN, ask.apply(k)));
         }
         rows.addAll(PlayerPicker.rows(p, page, true, k -> {
             Role role = Government.roleOf(p.server, k.id());
-            return role == Role.ECONOMIST ? null : new PlayerPicker.Choice(role == null ? "" : role.pretty, GREY, ask.apply(k));
+            return role == Role.TREASURER ? null : new PlayerPicker.Choice(role == null ? "" : role.pretty, GREY, ask.apply(k));
         }));
         return rows;
     }
