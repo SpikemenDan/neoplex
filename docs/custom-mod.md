@@ -64,6 +64,7 @@ Players see Settlers (insured) and Drifters, Safe Zones and Rogue Lands. In the 
 * Every item has a base value: about 180 set in `baseValues`, about 2,000 worked out from recipes (ingredients plus 5%), the rest by rarity. The pack's own recipes (saddle, name tag, bell and quiver, in `pack/packwiz/moonlight-global-datapacks/neoplex-overrides`) count like any other. `/price` shows the held item; `/ppadmin values export` writes them all to a CSV.
 * **Chunks that stay loaded.** The Land tab's Keep Loaded page marks chunks of your land to keep running with nobody near, up to OPAC's limit (or `/land load` and `/land unload` with `here`, `all` or chunk numbers). OPAC keeps the list and checks the limit and the distance.
 * Farm tax on player land is taken as goods into the market vaults: crops 5%, mob drops 10%. The Your Land page (or `/gov tax`) shows today's count.
+* **Quests that count harvests.** Item steps tagged `neoplex_gather` in the quest book (crops, flowers and saplings, fish and mob drops, set in `pack/farming/quests/pages.py`) add up what a player gathers and aren't filled by holding items (`quest/QuestHarvest.java`). A harvest, catch or kill counts for whoever did it; what machines, water or mob farms gather counts for the owner of the land, also while they're away. Only new items count, where they come into the world, so bought, traded and picked-up ones don't, and neither does a plant someone placed (`quest/Planted.java`, saved per dimension as `neoplexcore_planted`). A cinnamon log counts as 4 cinnamon, a rice panicle as 1 rice. With `questsCountHarvests` off, or the rules off, holding the items finishes them again.
 * Villagers never sell food, crops (`c:crops`), or anything a data pack puts in the item tag `neoplexcore:no_villager_sales` (`noFoodTrades`). Each such offer becomes another item at the same emerald price and uses, from `tradeReplacements` (for example bread becomes 8 bone meal, cooked cod 8 worms, anything unlisted 4 paper); villagers that already had food offers get them swapped when a player opens their trades. Wandering traders, which are rare, may still sell food. The red merchant's presents never hold gunpowder or TNT.
 
 ### The farmer's market
@@ -119,6 +120,7 @@ Players hire recruits with coins. The overrides are in `pack/server-config/recru
 | `bank` | The bank menu, ATMs and the Numismatics card mixin. |
 | `market` | Warehouse, counters, base values, price history, charts, the economy menu, the daily economy and shipping. |
 | `gov` | Roles, government, economy warrants (`Policy`), Sheriff warrants (`Law`), farm tax and the price index. |
+| `quest` | Quest money, closing old quest teams, and quests that count harvests. |
 | `trade`, `hud` | `/trade` and the sidebar. |
 | `AeroCompat` and mixins | AeroClaims, OPAC and Numismatics hooks. |
 

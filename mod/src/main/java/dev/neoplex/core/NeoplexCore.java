@@ -39,6 +39,7 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> { if (Gate.on) dev.neoplex.core.quest.QuestHarvest.tick(e.getServer()); }); // before the last save
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.land.TeamChat::onCommand);
         // With the rules turned off, a purse can't be used: its coins go back into the inventory (or at the player's feet)
@@ -85,6 +86,7 @@ public final class NeoplexCore {
         dev.neoplex.core.bank.AtmService.resetForNewWorld();
         dev.neoplex.core.rules.CombatTracker.resetForNewWorld();
         dev.neoplex.core.rules.HoeArea.resetForNewWorld();
+        dev.neoplex.core.quest.QuestHarvest.resetForNewWorld();
         dev.neoplex.core.market.Warehouse.resetForNewWorld();
         dev.neoplex.core.market.MarketList.resetForNewWorld();
         dev.neoplex.core.gov.Law.resetForNewWorld();
