@@ -18,6 +18,8 @@
     "AmbushBountyMixin",
     "ProtectionMessageMixin",
     "RightClickHarvestTaxMixin",
+    "RightClickHarvestAreaMixin",
+    "HoeAreaMixin",
     "NumismaticsVendorMixin",
     "RecruitsPaymentMixin",
     "RecruitsHireMixin",

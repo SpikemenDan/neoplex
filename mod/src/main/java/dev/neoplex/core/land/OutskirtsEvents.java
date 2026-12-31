@@ -30,6 +30,7 @@ public final class OutskirtsEvents {
 
     /** One quiet line above the hotbar, at most every few seconds. */
     static void refuse(ServerPlayer p, ServerLevel level, BlockPos pos) {
+        if (dev.neoplex.core.rules.HoeArea.working()) return;
         long now = System.currentTimeMillis();
         Long last = LAST.get(p.getUUID());
         if (last != null && now - last < GAP_MS) return;

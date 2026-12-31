@@ -46,6 +46,10 @@ public final class Config {
     public static final ModConfigSpec.IntValue COMBAT_TAG_SECONDS;
     public static final ModConfigSpec.IntValue GRACE_SECONDS;
 
+    // Hoes
+    public static final java.util.Map<net.minecraft.world.item.Tiers, ModConfigSpec.IntValue> HOE_AREA = new java.util.EnumMap<>(net.minecraft.world.item.Tiers.class),
+            HOE_CROP_AREA = new java.util.EnumMap<>(net.minecraft.world.item.Tiers.class);
+
     // Land
     public static final ModConfigSpec.LongValue LAND_BASE_PRICE;
     public static final ModConfigSpec.IntValue OUTSKIRTS_SETTLER, OUTSKIRTS_GOVERNMENT;
@@ -212,6 +216,17 @@ public final class Config {
         b.push("combat");
         COMBAT_TAG_SECONDS = b.comment("Logging out within this many seconds of PvP damage counts as a death").defineInRange("combatTagSeconds", 15, 0, 300);
         GRACE_SECONDS = b.comment("No PvP damage for this long after leaving a safe zone").defineInRange("graceSeconds", 5, 0, 60);
+        b.pop();
+
+        b.push("hoes");
+        for (var tier : net.minecraft.world.item.Tiers.values()) {
+            String name = tier.name().charAt(0) + tier.name().substring(1).toLowerCase(java.util.Locale.ROOT);
+            int size = switch (tier) { case NETHERITE -> 9; case DIAMOND -> 7; case IRON -> 5; default -> 3; };
+            HOE_AREA.put(tier, b.comment("How many blocks wide, deep and high a " + name.toLowerCase(java.util.Locale.ROOT) + " hoe clears natural leaves or wild plants around the one it breaks. 1 = just that one; even numbers count as one less")
+                    .defineInRange("hoeArea" + name, size, 1, 9));
+            HOE_CROP_AREA.put(tier, b.comment("How many blocks wide and deep a " + name.toLowerCase(java.util.Locale.ROOT) + " hoe picks ripe crops around the one right-clicked. 1 = just that one")
+                    .defineInRange("hoeCropArea" + name, size - 2, 1, 9));
+        }
         b.pop();
 
         b.push("land");

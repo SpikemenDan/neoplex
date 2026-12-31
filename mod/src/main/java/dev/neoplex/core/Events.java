@@ -257,6 +257,7 @@ public final class Events {
         dev.neoplex.core.land.OutskirtsEvents.forget(p.getUUID());
         dev.neoplex.core.net.OutskirtsNamePayload.forget(p.getUUID());
         dev.neoplex.core.building.StorageMarker.forget(p.getUUID());
+        dev.neoplex.core.rules.HoeArea.forget(p.getUUID());
     }
 
     // ---- Ticks ----
@@ -308,6 +309,7 @@ public final class Events {
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post e) {
         var server = e.getServer();
+        Perf.run("HoeArea", () -> dev.neoplex.core.rules.HoeArea.tick(server));
         if (server.getTickCount() % 10 == 0) Perf.run("StorageMarker", () -> dev.neoplex.core.building.StorageMarker.tick(server));
         if (server.getTickCount() % 20 != 0) return;
         Perf.run("StatusService", () -> StatusService.applyDue(server));

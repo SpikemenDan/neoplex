@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:vine",
+    {"id": "yungscavebiomes:prickly_vines", "required": false},
+    {"id": "yungscavebiomes:prickly_vines_plant", "required": false}
+  ]
+}

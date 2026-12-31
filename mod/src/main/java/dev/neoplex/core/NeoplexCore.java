@@ -82,6 +82,7 @@ public final class NeoplexCore {
         dev.neoplex.core.gov.Government.resetForNewWorld();
         dev.neoplex.core.bank.AtmService.resetForNewWorld();
         dev.neoplex.core.rules.CombatTracker.resetForNewWorld();
+        dev.neoplex.core.rules.HoeArea.resetForNewWorld();
         dev.neoplex.core.market.Warehouse.resetForNewWorld();
         dev.neoplex.core.market.MarketList.resetForNewWorld();
         dev.neoplex.core.gov.Law.resetForNewWorld();
