@@ -37,7 +37,6 @@ final class LandMenu {
         if (page.equals("build")) return build(p);
         List<Row> land = new ArrayList<>();
         if (page.equals("outskirts")) return outskirts(p);
-        if (page.equals(TeamMenu.PAGE)) return TeamMenu.rows(p);
         if (AccessMenu.owns(page)) return AccessMenu.rows(p, page);
         int owned = Opac.ownedChunks(server, me);
         land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
@@ -94,10 +93,10 @@ final class LandMenu {
         }
         cells.append(table);
         cells.append(outskirtsLayer(p, level, claims, ox, oz));
-        // legend: your colour | your party's colour (empty if none) | "Faction" or "Gang" | 1 if you may change the party's colour
+        // legend: your colour | your team's colour (empty if none) | what games before 0.28 call it | 1 if you may change its colour | its name
         String legend = Integer.toHexString(dev.neoplex.core.land.MapColors.rgb(server, me)) + "|"
                 + (myParty == null ? "" : Integer.toHexString(dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()))) + "|"
-                + dev.neoplex.core.land.MapColors.teamWord(server, me) + "|" + (dev.neoplex.core.land.MapColors.canEditTeam(p) ? "1" : "0");
+                + "Team|" + (dev.neoplex.core.land.MapColors.canEditTeam(p) ? "1" : "0") + "|" + (myParty == null ? "" : dev.neoplex.core.land.Teams.name(myParty));
         land.add(Row.map(cells.toString(), legend));
         long bank = eco.bank(me);
 
@@ -148,7 +147,6 @@ final class LandMenu {
         }
 
         land.add(Row.button("Show Borders", MenuPayload.CLIENT_BORDERS)); // label and switch handled on the player's own game
-        land.add(TeamMenu.link(p));
         AccessMenu.links(land, p, owned > 0);
         if (owned > 0 || dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null)
             land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
@@ -191,7 +189,7 @@ final class LandMenu {
         rows.add(Row.back("Land", ""));
         rows.add(Row.section("Outskirts"));
         int os = dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get(), og = dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get();
-        rows.add(Row.note("The first " + (os == 1 ? "chunk" : os + " chunks") + " around a Settler's land, and " + og + " around the government's. Only the owner and their party can build or buy there. PvP is on, and chests aren't locked."));
+        rows.add(Row.note("The first " + (os == 1 ? "chunk" : os + " chunks") + " around a Settler's land, and " + og + " around the government's. Only the owner and their team can build or buy there. PvP is on, and chests aren't locked."));
         boolean mine = p.getUUID() != null && dev.neoplex.core.data.PPData.get(server).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED;
         if (mine) {
             rows.add(Row.section("Who Can Buy in Yours"));

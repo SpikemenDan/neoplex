@@ -83,11 +83,15 @@ public final class MenuData {
             }
             r.noticesSeen = System.currentTimeMillis();
             d.setDirty();
-        } else if (!r.notices.isEmpty()) {
+        } else if (open == 0 && TeamMenu.owns(page)) {
+            final String teamPage = page;
+            st = safe(() -> TeamMenu.rows(p, teamPage));
+        } else {
+            st.add(Row.section(""));
+            st.add(TeamMenu.link(p));
             int unread = 0;
             for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
-            st.add(Row.section(""));
-            st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
+            if (!r.notices.isEmpty()) st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
                     dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
         }
         tabs.add(new Tab("Status", st));
