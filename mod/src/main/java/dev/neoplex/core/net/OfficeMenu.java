@@ -250,7 +250,7 @@ final class OfficeMenu {
         }
         List<Row> rows = page("Amount", FINE + ":" + who.id(), "Fine " + who.name());
         rows.add(Row.row(COIN, "Fine", Economies.fmt(n), WHITE));
-        rows.add(Row.input("Reason", "", "Fine", Row.confirm("Fine " + who.name() + " " + Economies.fmt(n) + "?", "For: {}. What they can't pay becomes debt.", "Fine " + Economies.fmt(n), "gov fine " + who.id() + " " + n + " {}")));
+        rows.add(Row.input("Reason", "", "Fine", Row.confirm("Fine " + who.name() + " " + Economies.fmt(n) + "?", "For: {}. What they can't pay puts their bank below zero.", "Fine " + Economies.fmt(n), "gov fine " + who.id() + " " + n + " {}")));
         return rows;
     }
 
