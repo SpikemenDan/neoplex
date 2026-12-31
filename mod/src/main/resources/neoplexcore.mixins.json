@@ -33,6 +33,7 @@
     "QuestArmadilloScuteMixin",
     "QuestFishMixin",
     "QuestStepMixin",
+    "CryingPortalFrameMixin",
     "NumismaticsVendorMixin",
     "NumismaticsShopOwnerAccess",
     "RecruitsPaymentMixin",
@@ -58,7 +59,8 @@
     "XaeroClaimLineMixin",
     "XaeroInfoLineMixin",
     "XaeroOutskirtsLineMixin",
-    "QuestProgressMixin"
+    "QuestProgressMixin",
+    "XaeroMapBoxMixin"
   ],
   "injectors": {
     "defaultRequire": 1
