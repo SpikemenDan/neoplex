@@ -102,6 +102,11 @@ public final class StatusDisplay {
     private static long bankTarget = Long.MIN_VALUE, bankShownFrom;
     private static long bankChangedAt;
     private static String bankSuffix = "";
+    private static long bankDelta; // what came in or went out lately
+    // Big size: a note about a new place shows for a moment
+    private static final long NOTE_MS = 4000;
+    private static String lastPlace;
+    private static long placeAt = -100_000L;
 
     /** The bank text as it should look right now, counting toward the latest balance: what's in it, less what is owed. */
     static String bankText(String bank, String debt, long now) {
@@ -110,9 +115,10 @@ public final class StatusDisplay {
         boolean below = owed.find();
         long value = StockMath.whole(in.group(1)) - (below ? StockMath.whole(owed.group(1)) : 0);
         bankSuffix = below ? owed.group(2) : in.group(2);
-        if (bankTarget == Long.MIN_VALUE) { bankTarget = value; bankShownFrom = value; }
+        if (bankTarget == Long.MIN_VALUE) { bankTarget = value; bankShownFrom = value; bankDelta = 0; }
         else if (value != bankTarget) {
             bankShownFrom = shownBank(now);
+            bankDelta = value - bankTarget + (now - bankChangedAt < 2500 ? bankDelta : 0);
             bankTarget = value;
             bankChangedAt = now;
         }
@@ -127,7 +133,7 @@ public final class StatusDisplay {
         return Math.round(bankShownFrom + (bankTarget - bankShownFrom) * t);
     }
 
-    static final int INK = 0xFFFFFFFF, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, OUTSKIRTS_INK = 0xFFFFE27A;
+    static final int INK = 0xFFFFFFFF, SAFE_INK = 0xFF7ED69B, ROGUE_INK = 0xFFFF6B5E, OUTSKIRTS_INK = 0xFFFFE27A, SOFT_INK = 0xFFD0D0D0;
 
     /** Season colours: main, dark, light. */
     static int[] seasonColors(String key) {
@@ -153,53 +159,55 @@ public final class StatusDisplay {
 
     static boolean shown() { return ClientConfig.MODE.get() != ClientConfig.Mode.HIDDEN; }
 
-    /** Three quiet rows, flush with the screen edge: the time with the season and day, a zone dot with the zone, then the bank. */
+    /** Two sizes, both flush with the screen edge and clear of what else is on the screen. The player picks the size and the corner in the menu. */
     static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (!shown() || mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
         long now = net.minecraft.Util.getMillis();
         StatusPayload s = ClientStatus.current;
         flash(g, now);
-        Font font = mc.font;
+        ClientConfig.Corner c = ClientConfig.CORNER.get();
+        boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT, top = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT;
+        if (!top && mc.screen instanceof ChatScreen) return; // the line you type on runs along the bottom
         boolean overworld = mc.level.dimension() == Level.OVERWORLD; // seasons and the clock only mean something there
-        String clock = overworld ? time(mc.level) : "";
         String key = overworld ? seasonKey(season(mc.level)) : "none";
-        int[] sc = seasonColors(key);
         if (s == null) bankTarget = Long.MIN_VALUE;
         String money = s == null ? "" : bankText(s.bank(), s.debt(), now); // one number, "-47.00 Plex" in red below zero
-
-        String line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
         int gl = s == null ? 0 : graceLeft(s, now);
-        String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
-        int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock));
-        int w2 = s == null ? 0 : 9 + font.width(zone);
-        int w3 = s == null ? 0 : 9 + font.width(money);
-        int w = Math.max(w1, Math.max(w2, w3));
-        if (w <= 0) return;
-        int rows = s == null ? 1 : 3, h = rows * 11;
-        int sw = g.guiWidth(), shh = g.guiHeight();
-        int ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
-        ClientConfig.Corner c = ClientConfig.CORNER.get();
-        boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT;
-        boolean top = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT;
-        if (!top && mc.screen instanceof ChatScreen) return; // the line you type on runs along the bottom
-        List<HudSpot.Box> others = taken(mc, sw, shh);
+        int color = 0xFF000000 | (seasonColors(key)[2] & 0xFFFFFF);
+        if (ClientConfig.SIZE.get() == ClientConfig.Size.BIG) big(g, mc, s, left, top, overworld, key, color, money, gl, now);
+        else compact(g, mc, s, left, top, overworld, key, color, money, gl);
+    }
+
+    /** Where the display's top edge goes, and how far from the side it starts. The chat moves up over a display in a bottom corner. */
+    private static int[] spot(GuiGraphics g, Minecraft mc, boolean left, boolean top, int[][] rows, List<HudSpot.Box> others) {
+        int sw = g.guiWidth(), sh = g.guiHeight(), ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
+        others.addAll(taken(mc, sw, sh));
         var chat = mc.gui.getChat();
-        if (top) others.add(new HudSpot.Box(0, shh - 40 - (float) (ChatComponent.getHeight(mc.options.chatHeightUnfocused().get()) * chat.getScale()), chat.getWidth() + 12, shh - 40)); // for the bottom corners the chat moves up instead
-        int[] move = HudSpot.place(sw, shh, left, top, ox, oy, s == null ? new int[] {w1} : new int[] {w1, w2, w3}, 11, others);
-        ox += move[0];
-        int y = top ? oy + move[1] : shh - h - oy - move[1];
-        if (!top && (left ? ox : sw - ox - w) < chat.getWidth() + 12) chatLift = Math.max(0, shh - 40 - (y - 2)); // chat sits on top of it
-        // each row lines up with the screen edge on its side
-        int x = left ? ox : sw - ox - w1;
+        if (top) others.add(new HudSpot.Box(0, sh - 40 - (float) (ChatComponent.getHeight(mc.options.chatHeightUnfocused().get()) * chat.getScale()), chat.getWidth() + 12, sh - 40)); // for the bottom corners the chat moves up instead
+        int[] move = HudSpot.place(sw, sh, left, top, ox, oy, rows, others);
+        return new int[] {ox + move[0], oy + move[1]};
+    }
+
+    private static void liftChat(GuiGraphics g, Minecraft mc, boolean left, int x, int w, int y) {
+        if ((left ? x : g.guiWidth() - x - w) < mc.gui.getChat().getWidth() + 12) chatLift = Math.max(0, g.guiHeight() - 40 - (y - 2));
+    }
+
+    /** Three quiet rows: the time with the season and day, a zone dot with the zone, then the bank. */
+    private static void compact(GuiGraphics g, Minecraft mc, StatusPayload s, boolean left, boolean top, boolean overworld, String key, int color, String money, int gl) {
+        Font font = mc.font;
+        String clock = overworld ? time(mc.level) : "", line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
+        String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
+        int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock)), w2 = 9 + font.width(zone), w3 = 9 + font.width(money);
+        int[][] rows = s == null ? new int[][] {{w1, 11}} : new int[][] {{w1, 11}, {w2, 11}, {w3, 11}};
+        int[] at = spot(g, mc, left, top, rows, new ArrayList<>());
+        int sw = g.guiWidth(), ox = at[0], y = top ? at[1] : g.guiHeight() - rows.length * 11 - at[1];
+        if (!top) liftChat(g, mc, left, ox, Math.max(w1, s == null ? 0 : Math.max(w2, w3)), y);
         // time first, then the season's icon and "Summer, Day 9"
+        int x = left ? ox : sw - ox - w1;
         if (!clock.isEmpty()) { g.drawString(font, clock, x, y + 1, INK, true); x += font.width(clock) + 6; }
-        if (overworld) {
-            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-            g.blit(hud("rosette_" + key), x, y - 1, 11, 11, 0, 0, 64, 64, 64, 64);
-            x += 14;
-        }
-        g.drawString(font, line1, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
+        if (overworld) { rosette(g, key, x, y - 1, 11); x += 14; }
+        g.drawString(font, line1, x, y + 1, color, true);
         if (s == null) return;
         x = left ? ox : sw - ox - w2;
         dot(g, x + 1, y + 13, s);
@@ -208,6 +216,80 @@ public final class StatusDisplay {
         coinMark(g, x + 1, y + 24);
         g.drawString(font, money, x + 9, y + 23, money.startsWith("-") ? ROGUE_INK : INK, true);
     }
+
+    /** The season in big letters with its day, a big clock, the land's own name (and for a moment whose it is), then the bank with what came in or went out. */
+    private static void big(GuiGraphics g, Minecraft mc, StatusPayload s, boolean left, boolean top, boolean overworld, String key, int color, String money, int gl, long now) {
+        Font font = mc.font, clockFont = MenuFont.at(1.5f);
+        String season = overworld ? season(mc.level) : dimensionName(mc.level);
+        if (season.endsWith(" · ")) season = season.substring(0, season.length() - 3);
+        Component title = Component.literal((season.isEmpty() ? "Overworld" : season).toUpperCase(java.util.Locale.ROOT)).withStyle(st -> st.withFont(NeoplexScreen.BUNGEE));
+        int seasonDay = overworld ? seasonDayNumber(mc.level) : 0;
+        String day = !overworld ? "" : "Day " + (seasonDay > 0 ? seasonDay : mc.level.getDayTime() / 24000L + 1), clock = overworld ? time(mc.level) : "";
+        String place = s == null ? "" : s.place() + (gl > 0 ? " (" + gl + ")" : "");
+        int titleW = font.width(title), w1 = 22 + titleW + (day.isEmpty() ? 0 : 7 + font.width(day)), w2 = Math.round(clockFont.width(clock) * 1.5f), w3 = 9 + font.width(place), w4 = 9 + font.width(money);
+        List<int[]> r = new ArrayList<>();
+        r.add(new int[] {w1, 20});
+        if (overworld) r.add(new int[] {w2, 18});
+        if (s != null) { r.add(new int[] {w3, 13}); r.add(new int[] {w4, 11}); }
+        List<HudSpot.Box> others = new ArrayList<>();
+        int[] at = spot(g, mc, left, top, r.toArray(int[][]::new), others);
+        int sw = g.guiWidth(), sh = g.guiHeight(), ox = at[0];
+        // the note folds out under the land's name, where there's room for it
+        String text = s == null || gl > 0 ? "" : s.safe() ? "Safe Zone" + (s.owner().isEmpty() ? "" : " · " + s.owner()) : outskirts(s) ? "PvP on · only " + s.owner() + " can build" : "Anything goes";
+        long since = now - placeAt;
+        float note = text.isEmpty() || since >= NOTE_MS ? 0f : since < 250 ? since / 250f : since < NOTE_MS - 400 ? 1f : (NOTE_MS - since) / 400f;
+        if (note > 0) {
+            r.add(r.size() - 1, new int[] {9 + font.width(text), 12});
+            if (!HudSpot.free(sw, sh, left, top, ox, at[1], r.toArray(int[][]::new), others)) note = 0;
+            r.remove(r.size() - 2);
+        }
+        int noteH = Math.round(note * 12), y = top ? at[1] : sh - at[1] - noteH - HudSpot.height(r.toArray(int[][]::new), 0, r.size());
+        if (!top) liftChat(g, mc, left, ox, r.stream().mapToInt(q -> q[0]).max().orElse(0), y);
+
+        int x = left ? ox : sw - ox - w1;
+        rosette(g, key, x, y, 18);
+        g.drawString(font, title, x + 22, y + 5, color, true);
+        if (!day.isEmpty()) g.drawString(font, day, x + 29 + titleW, y + 5, SOFT_INK, true);
+        y += 20;
+        if (overworld) {
+            g.pose().pushPose();
+            g.pose().translate(left ? ox : sw - ox - w2, y + 1, 0);
+            g.pose().scale(1.5f, 1.5f, 1f);
+            g.drawString(clockFont, clock, 0, 0, INK, true);
+            g.pose().popPose();
+            y += 18;
+        }
+        if (s == null) return;
+        float t = Math.max(0f, Math.min(1f, since / 300f)), slide = (1 - t) * (1 - t) * (1 - t); // a new place slides in from the screen edge
+        x = left ? ox : sw - ox - w3;
+        g.pose().pushPose();
+        g.pose().translate(left ? -slide * 24 : slide * 24, 0, 0);
+        dot(g, x + 1, y + 2, s);
+        g.drawString(font, place, x + 9, y + 1, alpha(ink(s), 1f - slide), true);
+        g.pose().popPose();
+        y += 13;
+        if (noteH > 0) {
+            g.enableScissor(0, y - 1, sw, y - 1 + noteH);
+            g.drawString(font, text, left ? ox + 9 : sw - ox - font.width(text), y - 1 + noteH - 12, alpha(SOFT_INK, note), true);
+            g.disableScissor();
+            y += noteH;
+        }
+        x = left ? ox : sw - ox - w4;
+        coinMark(g, x + 1, y + 2);
+        g.drawString(font, money, x + 9, y + 1, money.startsWith("-") ? ROGUE_INK : INK, true);
+        if (bankDelta != 0 && now - bankChangedAt < 2500) {
+            float a = (now - bankChangedAt) / 2500f;
+            String d = (bankDelta > 0 ? "+" : "-") + StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta)));
+            g.drawString(font, d, left ? x + w4 + 6 : x - 5 - font.width(d), y + 1, alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - a * a), true);
+        }
+    }
+
+    private static void rosette(GuiGraphics g, String key, int x, int y, int size) {
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(hud("rosette_" + key), x, y, size, size, 0, 0, 64, 64, 64, 64);
+    }
+
+    private static int alpha(int rgb, float a) { return Math.max(8, Math.min(255, Math.round(a * 255))) << 24 | rgb & 0xFFFFFF; } // the game draws text with almost no alpha as solid
 
     /** "Spring, Day 6": the season and the day within it, from Serene Seasons if it's there. */
     static String seasonDay(ClientLevel level) {
@@ -265,7 +347,9 @@ public final class StatusDisplay {
 
     /** Watches for zone changes every tick, also while the display is hidden, so nothing old plays when it comes back. */
     static void track(StatusPayload s, long now) {
-        if (s == null) { wasSafe = null; wasGrace = false; return; }
+        if (s == null) { wasSafe = null; wasGrace = false; lastPlace = null; return; }
+        if (lastPlace != null && !lastPlace.equals(s.place())) placeAt = now;
+        lastPlace = s.place();
         boolean left = Boolean.TRUE.equals(wasSafe) && !s.safe();
         if (left) roguedAt = now;
         boolean inGrace = (left || Boolean.FALSE.equals(wasSafe)) && graceLeft(s, now) > 0;

@@ -12,32 +12,40 @@ final class HudSpot {
     }
 
     /**
-     * How far to move in from the corner, sideways and up or down. The rows are as wide as given and lie against the corner's side.
-     * Up or down comes first, since the rows then still touch the side. {0, 0} when there's no free spot at all.
+     * How far to move in from the corner, sideways and up or down. The rows are {width, height} from top to bottom and lie against the
+     * corner's side. Up or down comes first, since the rows then still touch the side. {0, 0} when there's no free spot at all.
      */
-    static int[] place(int sw, int sh, boolean left, boolean top, int ox, int oy, int[] rows, int rowH, List<Box> taken) {
+    static int[] place(int sw, int sh, boolean left, boolean top, int ox, int oy, int[][] rows, List<Box> taken) {
         java.util.TreeSet<Integer> xs = new java.util.TreeSet<>(List.of(0)), ys = new java.util.TreeSet<>(List.of(0));
         for (Box b : taken) {
             xs.add((int) Math.ceil(left ? b.x1 + GAP - ox : sw - ox - (b.x0 - GAP)));
             for (int i = 0; i < rows.length; i++) // each row can be the one that has to get past it
-                ys.add((int) Math.ceil(top ? b.y1 + GAP - oy - i * rowH : sh - oy - (rows.length - 1 - i) * rowH - (b.y0 - GAP)));
+                ys.add((int) Math.ceil(top ? b.y1 + GAP - oy - height(rows, 0, i) : sh - oy - height(rows, i + 1, rows.length) - (b.y0 - GAP)));
         }
         int[] best = {0, 0};
         int cost = Integer.MAX_VALUE;
         for (int dx : xs) for (int dy : ys) {
-            if (dx < 0 || dy < 0 || dy + 2 * dx >= cost || !free(sw, sh, left, top, ox + dx, oy + dy, rows, rowH, taken)) continue;
+            if (dx < 0 || dy < 0 || dy + 2 * dx >= cost || !free(sw, sh, left, top, ox + dx, oy + dy, rows, taken)) continue;
             best = new int[] {dx, dy};
             cost = dy + 2 * dx;
         }
         return best;
     }
 
-    private static boolean free(int sw, int sh, boolean left, boolean top, int x, int y, int[] rows, int rowH, List<Box> taken) {
-        if (y + rows.length * rowH > sh) return false;
+    static int height(int[][] rows, int from, int to) {
+        int h = 0;
+        for (int i = from; i < to; i++) h += rows[i][1];
+        return h;
+    }
+
+    /** Whether the rows cover nothing when they start x and y in from the corner. */
+    static boolean free(int sw, int sh, boolean left, boolean top, int x, int y, int[][] rows, List<Box> taken) {
+        int h = height(rows, 0, rows.length);
+        if (y + h > sh) return false;
         for (int i = 0; i < rows.length; i++) {
-            float x0 = left ? x : sw - x - rows[i], y0 = (top ? y : sh - y - rows.length * rowH) + i * rowH;
-            if (x0 < 0 || x0 + rows[i] > sw) return false;
-            for (Box b : taken) if (b.near(x0, y0, x0 + rows[i], y0 + rowH)) return false;
+            float x0 = left ? x : sw - x - rows[i][0], y0 = (top ? y : sh - y - h) + height(rows, 0, i);
+            if (x0 < 0 || x0 + rows[i][0] > sw) return false;
+            for (Box b : taken) if (b.near(x0, y0, x0 + rows[i][0], y0 + rows[i][1])) return false;
         }
         return true;
     }

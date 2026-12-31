@@ -7,9 +7,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class HudSpotTest {
-    private static final int[] ROWS = {130, 70, 95};
+    private static final int[][] ROWS = {{130, 11}, {70, 11}, {95, 11}};
 
-    private static int[] place(int sw, int sh, boolean left, boolean top, HudSpot.Box... taken) { return HudSpot.place(sw, sh, left, top, 4, 4, ROWS, 11, List.of(taken)); }
+    private static int[] place(int sw, int sh, boolean left, boolean top, HudSpot.Box... taken) { return HudSpot.place(sw, sh, left, top, 4, 4, ROWS, List.of(taken)); }
 
     private static HudSpot.Box hotbar(int sw, int sh) { return new HudSpot.Box(sw / 2f - 91, sh - 76, sw / 2f + 91, sh); }
 
@@ -37,4 +37,11 @@ class HudSpotTest {
 
     @Test
     void staysPutWhenNothingIsFree() { assertArrayEquals(new int[] {0, 0}, place(320, 180, true, true, new HudSpot.Box(0, 0, 320, 180))); }
+
+    @Test
+    void tallRowsCountInFull() {
+        int[][] big = {{160, 18}, {80, 17}, {90, 13}, {95, 12}};
+        assertArrayEquals(new int[] {0, 0}, HudSpot.place(640, 360, true, true, 4, 4, big, List.of(new HudSpot.Box(0, 68, 200, 90))));
+        assertArrayEquals(new int[] {0, 86}, HudSpot.place(640, 360, true, true, 4, 4, big, List.of(new HudSpot.Box(0, 60, 200, 86))));
+    }
 }
