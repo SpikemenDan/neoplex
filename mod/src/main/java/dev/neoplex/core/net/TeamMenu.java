@@ -41,7 +41,9 @@ final class TeamMenu {
         var team = Teams.of(p.server, p.getUUID());
         if (team == null) return none(p);
         var member = page.equals(PAGE) ? null : Teams.member(team, page.substring(PAGE.length() + 1));
-        return member == null ? team(p, team) : member(p, team, member);
+        int mine = Teams.level(team, p.getUUID());
+        boolean ranks = member != null && TeamRank.mayName(mine) && mine > Teams.level(team, member.getUUID()); // not after a removal or a hand over with the page open
+        return ranks ? member(team, member, mine) : team(p, team);
     }
 
     /** Not on a team: invites to answer, and a button to start one. */
@@ -58,7 +60,6 @@ final class TeamMenu {
             rows.add(Row.button("Decline " + name, "land team decline " + leader));
             rows.add(Row.button("Join " + name, Row.confirm("Join " + name + "?", "Everyone on it will be able to use your land, and you theirs. You can leave at any time.", "Join", "land team join " + leader)));
         }
-        if (!invites.isEmpty()) rows.add(Row.section("Or Start Your Own"));
         rows.add(Row.button("Make a Team", "land team create"));
         return rows;
     }
@@ -86,14 +87,13 @@ final class TeamMenu {
             else if (Teams.mayRemove(team, me, m.getUUID())) rows.add(Row.link("minecraft:player_head", name, value, color, remove(name)));
             else rows.add(Row.row("minecraft:player_head", name, value, color));
         }
-        if (shutOut) rows.add(Row.note("Your land settings don't let everyone on your team use your land right now."));
-
         if (Teams.mayInvite(team, me)) {
-            rows.add(Row.section("Invite"));
-            rows.add(Row.input("Player Name", "", "Invite", "land team invite {}"));
             team.getInvitedPlayersStream().forEach(i -> rows.add(Row.link("minecraft:paper", i.getUsername(), "Invited", GREY,
                     Row.confirm("Cancel the Invite?", i.getUsername() + " won't be able to join any more.", "Cancel Invite", "land team cancel " + i.getUsername()))));
+            rows.add(Row.input("Player Name", "", "Invite", "land team invite {}"));
         }
+
+        if (shutOut) rows.add(Row.note("Your land settings don't let everyone on your team use your land right now."));
 
         boolean names = TeamRank.mayName(mine), colors = MapColors.canEditTeam(p);
         if (names || colors) rows.add(Row.section(names ? "Name and Color" : "Color"));
@@ -114,23 +114,20 @@ final class TeamMenu {
     }
 
     /** One member, for those who can change their rank. */
-    private static List<Row> member(ServerPlayer p, IServerPartyAPI team, IPartyMemberAPI m) {
-        int mine = Teams.level(team, p.getUUID()), theirs = Teams.level(team, m.getUUID());
+    private static List<Row> member(IServerPartyAPI team, IPartyMemberAPI m, int mine) {
+        int theirs = Teams.level(team, m.getUUID());
+        boolean leads = mine == TeamRank.LEADER;
         String name = m.getUsername();
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Your Team", PAGE));
         rows.add(Row.section(name));
-        if (TeamRank.mayName(mine) && mine > theirs) {
-            rows.add(Row.section("Rank"));
-            for (int to = 0; to < Math.min(mine, TeamRank.LEADER); to++)
-                rows.add(Row.button((to == theirs ? "\u2022 " : "") + rank(to), "land team " + rank(to).toLowerCase(Locale.ROOT) + " " + name));
-            rows.add(Row.note("Moderators invite and remove people and pick the color." + (mine == TeamRank.LEADER ? " Admins can also change the name and ranks." : "")));
-        }
-        if (Teams.mayRemove(team, p.getUUID(), m.getUUID())) {
-            rows.add(Row.section(""));
-            if (mine == TeamRank.LEADER) rows.add(Row.button("Hand Over the Team", Row.confirm("Make " + name + " the Leader?", "You stay on the team as an admin. Only " + name + " can hand it back.", "Hand Over", "land team leader " + name)));
-            rows.add(Row.button("Remove From Team", remove(name)));
-        }
+        rows.add(Row.section("Rank"));
+        for (int to = 0; to < mine; to++)
+            rows.add(Row.button((to == theirs ? "\u2022 " : "") + rank(to), "land team " + rank(to).toLowerCase(Locale.ROOT) + " " + name));
+        rows.add(Row.note("Moderators invite and remove people and pick the color." + (leads ? " Admins can also change the name and ranks." : "")));
+        rows.add(Row.section(""));
+        if (leads) rows.add(Row.button("Hand Over the Team", Row.confirm("Make " + name + " the Leader?", "You stay on the team as an admin. Only " + name + " can hand it back.", "Hand Over", "land team leader " + name)));
+        rows.add(Row.button("Remove From Team", remove(name)));
         return rows;
     }
 

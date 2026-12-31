@@ -138,7 +138,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "0d86c1ead77040e2fdcaa4e2a5cf0aeb19658a492adc7986562b73056a99122f"
+hash = "8f93b59c0fc74b96c866eb0db3e2cfaeba46b9a5ecf532e7749a6291bd5815a4"
 
 [[files]]
 file = "config/ftbteams-server.snbt"

@@ -1432,7 +1432,7 @@
 	"quest.364B014C0339FCE8.quest_subtitle": "Dye wool, or shear a dyed sheep."
 	"quest.366D903CD101AE01.quest_subtitle": "Dropped by creepers that skeletons shoot."
 	"quest.36840558D3872914.quest_desc": [
-		"/land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, press J and make a team on the Your Team page of the Land tab. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
+		"/land price shows the cost and /oclaims claim buys the chunk you stand in. Drifters need a land warrant from the government first. To share land with friends, press J and make a team on the Your Team page of the Status tab. These rules run on the Neoplex server, or in your own world after the host types /neoplex on."
 	]
 	"quest.36840558D3872914.quest_subtitle": "Stand where you want to build."
 	"quest.36840558D3872914.title": "Claim Your Land"
