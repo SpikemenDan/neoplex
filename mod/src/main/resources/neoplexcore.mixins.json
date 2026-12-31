@@ -30,6 +30,7 @@
     "FireOutskirtsMixin",
     "FluidOutskirtsMixin",
     "BucketOutskirtsMixin",
+    "RecruitsCommandMixin",
     "BackpackOpenMixin",
     "BackpackStaysOpenMixin"
   ],

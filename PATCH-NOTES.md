@@ -10,7 +10,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Your Team:** it's on the Status tab now, with a name and a color you can change. Click a member to change their rank, and choose if your team can see where you are.
 - **Backpacks:** only your team can open the backpack you're wearing.
 - **Corner display:** only the compact view is left, and the period key or F1 hides it. Your balance shows .00, with debt behind it in red.
-- **Fixed:** opening a chest no longer shows the market sometimes.
+- **Fixed:** a chest never opens as the market anymore, and removing someone from your team works.
 
 ## 0.1.57 (December 30, 2026)
 
