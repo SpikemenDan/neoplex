@@ -10,6 +10,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
@@ -156,7 +157,6 @@ public final class StatusDisplay {
     static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (!shown() || mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
-        List<HudSpot.Box> others = taken(mc, g.guiWidth(), g.guiHeight());
         long now = net.minecraft.Util.getMillis();
         StatusPayload s = ClientStatus.current;
         flash(g, now);
@@ -183,10 +183,13 @@ public final class StatusDisplay {
         boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT;
         boolean top = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT;
         if (!top && mc.screen instanceof ChatScreen) return; // the line you type on runs along the bottom
+        List<HudSpot.Box> others = taken(mc, sw, shh);
+        var chat = mc.gui.getChat();
+        if (top) others.add(new HudSpot.Box(0, shh - 40 - (float) (ChatComponent.getHeight(mc.options.chatHeightUnfocused().get()) * chat.getScale()), chat.getWidth() + 12, shh - 40)); // for the bottom corners the chat moves up instead
         int[] move = HudSpot.place(sw, shh, left, top, ox, oy, s == null ? new int[] {w1} : new int[] {w1, w2, w3}, 11, others);
         ox += move[0];
         int y = top ? oy + move[1] : shh - h - oy - move[1];
-        if (!top && (left ? ox : sw - ox - w) < mc.gui.getChat().getWidth() + 12) chatLift = Math.max(0, shh - 40 - (y - 2)); // chat sits on top of it
+        if (!top && (left ? ox : sw - ox - w) < chat.getWidth() + 12) chatLift = Math.max(0, shh - 40 - (y - 2)); // chat sits on top of it
         // each row lines up with the screen edge on its side
         int x = left ? ox : sw - ox - w1;
         // time first, then the season's icon and "Summer, Day 9"
