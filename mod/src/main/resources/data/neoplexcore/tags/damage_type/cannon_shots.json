@@ -1,0 +1,12 @@
+{
+  "values": [
+    { "id": "createbigcannons:cannon_projectile", "required": false },
+    { "id": "createbigcannons:big_cannon_projectile", "required": false },
+    { "id": "createbigcannons:machine_gun_fire", "required": false },
+    { "id": "createbigcannons:machine_gun_fire_in_water", "required": false },
+    { "id": "createbigcannons:grapeshot", "required": false },
+    { "id": "createbigcannons:shrapnel", "required": false },
+    { "id": "createbigcannons:flak", "required": false },
+    { "id": "createbigcannons:traffic_cone", "required": false }
+  ]
+}

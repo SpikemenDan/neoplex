@@ -43,12 +43,14 @@ final class AdminMenu {
 
     static List<Row> rows(ServerPlayer p, String page) {
         if (page.equals("all")) return all();
+        if (page.equals(ShipMenu.PORTS)) return ShipMenu.ports(p);
         for (String[] g : GROUPS) if (page.equals("group:" + g[0])) return group(g);
         if (page.startsWith("set:")) return setting(page.substring(4));
         List<Row> a = new ArrayList<>();
         a.add(Row.heading("Admin", "", GREY));
         for (String[] g : GROUPS) a.add(Row.link(g[1], g[0], "", GREY, MenuPayload.PAGE + "group:" + g[0]));
         a.add(Row.section(""));
+        a.add(Row.link("minecraft:oak_boat", "Trade Ports", String.valueOf(dev.neoplex.core.market.Shipping.ports(p.server).size()), GREY, MenuPayload.PAGE + ShipMenu.PORTS));
         a.add(Row.link("minecraft:compass", "All Settings", String.valueOf(ConfigCommands.all().size()), GREY, MenuPayload.PAGE + "all"));
         a.add(Row.note("Changes work right away for everyone."));
         return a;
@@ -89,8 +91,7 @@ final class AdminMenu {
         Object cur = cv.get();
         a.add(Row.heading(name, pretty(cur, unit), CORAL));
         ModConfigSpec.ValueSpec spec = (ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath());
-        if (about == null && spec != null && spec.getComment() != null)
-            about = spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+        if (about == null) about = comment(spec);
         if (about != null && !about.isEmpty()) a.add(Row.note(about));
         if (spec != null && spec.getDefault() != null) a.add(Row.row("minecraft:compass", "Default", pretty(spec.getDefault(), unit), GREY));
         if (spec != null && spec.getRange() != null) a.add(Row.row("minecraft:compass", "Allowed", spec.getRange().toString().replace("Range: ", "").replace(" ~ ", " to "), GREY));
@@ -112,6 +113,19 @@ final class AdminMenu {
                     "From " + (cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur)) + " to {}. This changes it for everyone, right away.", "Change It", "ppadmin config set " + key + " {}")));
         }
         return a;
+    }
+
+    private static String comment(ModConfigSpec.ValueSpec spec) {
+        return spec == null || spec.getComment() == null ? null : spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+    }
+
+    /** A setting as people know it: its name, icon and what it does. Settings nobody changes often go by their key. */
+    @SuppressWarnings("unchecked")
+    static String[] about(String key) {
+        for (String[] c : COMMON) if (c[0].equalsIgnoreCase(key)) return new String[] {c[1], c[3], c[4]};
+        var cv = ConfigCommands.all().get(key);
+        String text = cv == null ? null : comment((ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath()));
+        return new String[] {key, "minecraft:compass", text == null ? "" : text};
     }
 
     static String pretty(Object v, String unit) {

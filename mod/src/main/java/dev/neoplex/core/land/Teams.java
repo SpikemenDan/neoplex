@@ -36,8 +36,8 @@ import static net.minecraft.commands.Commands.literal;
  * are something else and stay off, so quests and their money are each player's own.
  */
 public final class Teams {
-    /** The same limits as maxPartyMembers and maxPartyInvites in the pack's Open Parties and Claims settings. */
-    static final int MAX_MEMBERS = 64, MAX_INVITES = 16;
+    /** The same limits as maxPartyMembers, maxPartyInvites and maxPartyAllies in the pack's Open Parties and Claims settings. */
+    static final int MAX_MEMBERS = 64, MAX_INVITES = 16, MAX_ALLIES = 64;
 
     private static IPartyManagerAPI parties(MinecraftServer server) { return Opac.api(server).getPartyManager(); }
 
@@ -190,6 +190,34 @@ public final class Teams {
         return "Declined the invite to " + name(t) + ".";
     }
 
+    /** Another team by its id, or by its leader's name. */
+    private static IServerPartyAPI team(MinecraftServer server, String who) {
+        try { return parties(server).getPartyById(UUID.fromString(who)); } catch (IllegalArgumentException e) {
+            return parties(server).getAllStream().filter(t -> t.getOwner().getUsername().equalsIgnoreCase(who)).findFirst().orElse(null);
+        }
+    }
+
+    /** Every team but the player's own. */
+    public static List<IServerPartyAPI> others(MinecraftServer server, IServerPartyAPI mine) {
+        return parties(server).getAllStream().filter(t -> !t.getId().equals(mine.getId())).toList();
+    }
+
+    /** Counts another team as an ally, or stops. Each team decides for itself, so it takes both to be allies of each other. */
+    static String ally(ServerPlayer p, String who, boolean on) {
+        IServerPartyAPI t = of(p.server, p.getUUID());
+        if (t == null) return "You aren't on a team.";
+        if (!mayInvite(t, p.getUUID())) return "Only your team's leader, admins and moderators can choose allies.";
+        IServerPartyAPI o = team(p.server, who);
+        if (o == null || o.getId().equals(t.getId())) return "There's no other team like that.";
+        if (t.isAlly(o.getId()) == on) return name(o) + (on ? " is already your ally." : " isn't your ally.");
+        if (on && t.getAllyCount() >= MAX_ALLIES) return "Your team has too many allies.";
+        if (on) t.addAllyParty(o.getId()); else t.removeAllyParty(o.getId());
+        String news = name(t) + (on ? " counts your team as an ally" : " doesn't count your team as an ally any more");
+        o.getOnlineMemberStream().forEach(m -> Notify.bar(m, news));
+        t.getOnlineMemberStream().filter(m -> m != p).forEach(m -> Notify.bar(m, name(o) + (on ? " is an ally now" : " isn't an ally any more")));
+        return name(o) + (on ? o.isAlly(t.getId()) ? " and your team are allies now." : " is your ally now. Ask them to add your team too." : " isn't your ally any more.");
+    }
+
     static String leave(ServerPlayer p) {
         IServerPartyAPI t = of(p.server, p.getUUID());
         if (t == null) return "You aren't on a team.";
@@ -264,6 +292,8 @@ public final class Teams {
         named(team, "join", Teams::join);
         named(team, "decline", Teams::decline);
         named(team, "remove", Teams::remove);
+        named(team, "ally", (p, n) -> ally(p, n, true));
+        named(team, "unally", (p, n) -> ally(p, n, false));
         return team;
     }
 

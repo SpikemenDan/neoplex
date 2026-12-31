@@ -14,6 +14,9 @@
     "CheeseSliceMixin",
     "CannonShotMixin",
     "CannonBlastMixin",
+    "CannonHitMixin",
+    "CannonFluidMixin",
+    "CannonGasMixin",
     "AmbushCampMixin",
     "AmbushBountyMixin",
     "ProtectionMessageMixin",
@@ -36,7 +39,9 @@
     "BucketOutskirtsMixin",
     "RecruitsCommandMixin",
     "BackpackOpenMixin",
-    "BackpackStaysOpenMixin"
+    "BackpackStaysOpenMixin",
+    "SweepTeammatesMixin",
+    "GunBurnTeammatesMixin"
   ],
   "client": [
     "RecruitsNobleScreenMixin",

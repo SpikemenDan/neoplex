@@ -414,7 +414,7 @@ public final class Config {
                         "minecraft:kelp=0.1", "minecraft:nether_wart=0.5", "minecraft:chorus_fruit=0.5", "minecraft:beef=1",
                         "minecraft:porkchop=1", "minecraft:chicken=1", "minecraft:mutton=1", "minecraft:rabbit=1", "minecraft:cod=1",
                         "minecraft:salmon=1", "minecraft:milk_bucket=12", "minecraft:water_bucket=11", "minecraft:lava_bucket=12",
-                        "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32", "minecraft:name_tag=16", "minecraft:saddle=24",
+                        "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32",
                         "numismatics:spur=1", "numismatics:bevel=8", "numismatics:sprocket=16", "numismatics:cog=64",
                         "numismatics:crown=512", "numismatics:sun=4096",
                         // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)

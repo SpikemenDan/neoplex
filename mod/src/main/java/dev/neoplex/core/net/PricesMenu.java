@@ -31,7 +31,7 @@ import static dev.neoplex.core.net.MenuPayload.Row;
  * The Prices tab: a page for each market with everything it trades by type (most valuable first), a search box, and what you carry. Picking an
  * item shows what the market pays and charges, the stock against a normal amount, and the last week. In your inventory,
  * items the other market deals in are greyed out, and items neither trades show the base value a death counts them at.
- * Pages: "gov" or "farm" (the list), "t:&lt;market&gt;:&lt;type&gt;" (one type), "m:&lt;market&gt;" (your inventory), "s:&lt;market&gt;:&lt;text&gt;" (search), "i:&lt;market&gt;:&lt;item id&gt;" (one item).
+ * Pages: "gov" or "farm" (the list), "t:&lt;market&gt;:&lt;type&gt;" (one type), "m:&lt;market&gt;" (your inventory), "s:&lt;market&gt;:&lt;text&gt;" (search), "shipping:&lt;market&gt;" and "economy:&lt;market&gt;" (in ShipMenu), "i:&lt;market&gt;:&lt;item id&gt;" (one item).
  */
 final class PricesMenu {
     static final String GOV = MarketList.GOV, FARM = MarketList.FARM;
@@ -53,6 +53,9 @@ final class PricesMenu {
             if (f.length == 3) return search(p, f[1], f[2]);
         }
         if (page.equals("m:" + GOV) || page.equals("m:" + FARM)) return inventory(p, page.substring(2));
+        String market = page.endsWith(":" + FARM) ? FARM : GOV; // the one to go back to
+        if (page.startsWith(ShipMenu.SHIPPING + ":")) return ShipMenu.shipping(p, market);
+        if (page.startsWith(ShipMenu.ECONOMY + ":")) return ShipMenu.economy(p, market);
         return list(p, FARM.equals(page) ? FARM : GOV);
     }
 
@@ -82,6 +85,8 @@ final class PricesMenu {
         top(out, m);
         out.add(Row.input("Search", "", "Find", MenuPayload.PAGE + "s:" + m + ":{}"));
         out.add(Row.link("minecraft:chest", "Your Inventory", "", GREY, MenuPayload.PAGE + "m:" + m));
+        out.add(Row.link("minecraft:oak_boat", "Shipping", "", GREY, MenuPayload.PAGE + ShipMenu.SHIPPING + ":" + m));
+        out.add(Row.link("minecraft:gold_ingot", "Economy", "", GREY, MenuPayload.PAGE + ShipMenu.ECONOMY + ":" + m));
         out.add(Row.section(""));
         Map<MarketList.Type, List<MarketList.Entry>> types = new LinkedHashMap<>();
         for (var e : MarketList.of(m)) types.computeIfAbsent(e.type(), t -> new ArrayList<>()).add(e);
