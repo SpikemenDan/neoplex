@@ -280,10 +280,6 @@
 				{
 					id: "540BE22EA0ADE113"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "ubesdelight:ube_cake"
-					}
 				}
 			]
 		}

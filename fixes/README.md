@@ -8,7 +8,7 @@ Build: `mod/gradlew -p fixes build`. The jar lands in `fixes/build/libs/`.
 | --- | --- |
 | Sable 2.0.7 | A physics object whose last block just broke (a ragdoll in an explosion, for example) crashed the server with "Body has been removed" if the world saved or its chunk unloaded in the same moment. |
 | FTB Quests 2101.1.37 | A collection's prize drew an arrow from every item when hovered. Quests with `hide_dependency_lines` now stay without lines. |
-| FTB Quests 2101.1.37 | A finished quest showed a checkmark on each reward. Claimed rewards fade instead, so only the task has one. |
+| FTB Quests 2101.1.37 | A finished quest showed a checkmark on each reward, and a second one on a checkmark step. Claimed rewards fade instead, and a checkmark step is one green check that says Done. |
 | FTB Quests 2101.1.37 | Right-clicking a quest, task or reward opens the item's recipe in JEI. In editing mode, right-click still opens the editor's menu. |
 | FTB Quests 2101.1.37 | Two buttons on the right of the book open a finder: a search box, and a What's Next list while the box is empty. The book's search key opens it too, except in editing mode. |
 | FTB Quests 2101.1.37 | The book opened off center and never adapted its zoom. Every page now starts centered and fitted to the window, also after switching pages or resizing. Space brings that start back. |

@@ -2203,10 +2203,6 @@
 				{
 					id: "5121F0BA3573A974"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "sereneseasons:calendar"
-					}
 				}
 			]
 			x: 9.7736d
@@ -4008,10 +4004,6 @@
 				{
 					id: "3673C97C90DF00DF"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:bee_nest"
-					}
 				}
 			]
 			x: 24.2257d
@@ -5228,10 +5220,6 @@
 				{
 					id: "7140CA7520932921"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "aquaculture:nether_star_hook"
-					}
 				}
 			]
 			x: 24.109d
