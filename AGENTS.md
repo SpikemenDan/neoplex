@@ -33,13 +33,14 @@ If your task must touch a second lane (for example, rebuilding `neoplex-core-*.j
 
 1. **Pick a task:** Look for open issues labeled `status:ready` + `agent-ready` (no conflicting `status:in-progress` issue in the same `area:*` lane).
 2. **Claim it:** Swap `status:ready` → `status:in-progress` and post a short comment with your branch name and intended files.
-3. **Work & verify:**
+3. **Share a schema first:** Before building or editing code/configs (especially market lists, prices, migrations, UI layouts, or launcher channels), present a clear schema table (add/remove/keep, values, exclusions, owned files) and wait for owner confirmation.
+4. **Work & verify:**
    - **Mod (`mod/`):** `./gradlew build --no-daemon` (compiles + runs JUnit tests). Run `mod/e2e/test.js` when changing gameplay/economy rules.
    - **Launcher (`launcher/`):** `go vet ./... && go test ./...`. Build scripts support `beta` (`./build-windows.sh beta`, `./build-windows.sh server beta`, `./build-mac.sh beta`, `./build-linux.sh beta`).
    - **Pack (`pack/`):** Verify `pack/packwiz/mods/neoplex-core-*.jar` and `pack/packwiz-server/mods/neoplex-core-*.jar` match byte-for-byte and that `index.toml` and `pack.toml` SHA256 hashes match.
    - **Docs (`PATCH-NOTES.md`, `docs/`, `site/`):** Keep player-facing changes accurate and note Safe Zone / balance / UI changes under the right pack version.
-4. **Open a PR:** Link the issue (`Closes #<n>`), set labels to match `area:*` + `status:review`, target `beta` (or `main` for hotfixes), and complete the PR checklist.
-5. **If blocked:** Swap to `status:blocked` (and add `needs-human` if an owner decision is required) and comment with the exact blocker and next option.
+5. **Open a PR:** Link the issue (`Closes #<n>`), set labels to match `area:*` + `status:review`, target `beta` (or `main` for hotfixes), and complete the PR checklist.
+6. **If blocked:** Swap to `status:blocked` (and add `needs-human` if an owner decision is required) and comment with the exact blocker and next option.
 
 ## Release Rules
 
