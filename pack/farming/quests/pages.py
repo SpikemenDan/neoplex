@@ -113,3 +113,6 @@ BULK = {
     **{name: FOOD for _, page, _, _, sets in SET_PAGES for name, _ in sets
        if page in ("Home Cooking", "Baking and Cheese", "Drinks", "World Kitchen", "Nether and End Food")},
 }
+
+# Sets whose items count when players gather them, not when they hold them. Neoplex Core does the counting (quest/QuestHarvest).
+GATHERED = {"Every Crop", "Every Flower and Sapling", "Every Fish", "Every Mob Drop"}

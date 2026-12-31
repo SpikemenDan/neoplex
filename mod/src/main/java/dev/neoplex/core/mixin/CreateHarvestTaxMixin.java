@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import java.util.function.Consumer;
 
-/** Crops that Create machines harvest on a player's claim pay the same farm tax as hand farming. */
+/** Crops that Create machines harvest on a player's claim pay the same farm tax as hand farming, and count for its owner's quests. */
 @Pseudo
 @Mixin(targets = "com.simibubi.create.foundation.utility.BlockHelper", remap = false)
 public abstract class CreateHarvestTaxMixin {
     @ModifyVariable(method = "destroyBlockAs", at = @At("HEAD"), argsOnly = true, require = 0)
     private static Consumer<ItemStack> neoplex$farmTax(Consumer<ItemStack> out, Level level, BlockPos pos, Player player, ItemStack tool, float chance, Consumer<ItemStack> same) {
         if (!dev.neoplex.core.Gate.on) return out;
-        return FarmTax.machineDrops(level, pos, out);
+        return FarmTax.machineDrops(level, pos, dev.neoplex.core.quest.QuestHarvest.machine(level, pos, player, out));
     }
 }

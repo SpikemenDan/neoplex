@@ -23,6 +23,16 @@
     "RightClickHarvestTaxMixin",
     "RightClickHarvestAreaMixin",
     "HoeAreaMixin",
+    "QuestClickMixin",
+    "QuestBrushMixin",
+    "QuestPickMixin",
+    "QuestGrapesMixin",
+    "QuestPlantedMixin",
+    "QuestLootMixin",
+    "QuestTurtleScuteMixin",
+    "QuestArmadilloScuteMixin",
+    "QuestFishMixin",
+    "QuestStepMixin",
     "NumismaticsVendorMixin",
     "NumismaticsShopOwnerAccess",
     "RecruitsPaymentMixin",
@@ -47,7 +57,8 @@
     "RecruitsNobleScreenMixin",
     "XaeroClaimLineMixin",
     "XaeroInfoLineMixin",
-    "XaeroOutskirtsLineMixin"
+    "XaeroOutskirtsLineMixin",
+    "QuestProgressMixin"
   ],
   "injectors": {
     "defaultRequire": 1
