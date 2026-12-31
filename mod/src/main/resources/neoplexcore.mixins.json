@@ -12,6 +12,7 @@
     "OpacBreakMixin",
     "CreateHarvestTaxMixin",
     "CheeseSliceMixin",
+    "WineYearMixin",
     "CannonShotMixin",
     "CannonBlastMixin",
     "CannonHitMixin",

@@ -282,15 +282,17 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             g.renderItemDecorations(font, st, gx + 1, gy + 1, ""); // its wear
             if (st.getCount() > 1) count(g, String.valueOf(st.getCount()), gx + 1, gy + 1);
             if (!sells) { g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(gx + 1, gy + 1, gx + 17, gy + 17, 0xB8EFE5D6); g.pose().popPose(); }
-            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? units(o, 1) : o.getString("why")));
+            if (hover) tip = List.of(o.getInt("vintage") > 0 ? Component.literal(st.getHoverName().getString() + ", Vintage " + o.getInt("vintage")) : st.getHoverName(), Component.literal(sells ? units(o, 1) : o.getString("why")));
             int k = i;
             hits.add(new Hit(gx, gy, 18, 18, () -> { pick(first, k); if (sells && hasShiftDown()) press(first + k, 0, ClickType.QUICK_MOVE); }));
         }
         int foot = y + PAGE_H - FOOT;
         g.fill(x, foot + 2, x + w, foot + 3, NeoplexScreen.TAN);
         if (stack < 0) { if (!picked) wrap(g, "Nothing to sell here.", x, foot + 9, w, GREY); return; }
-        text(g, cut(menu.slots.get(first + stack).getItem().getHoverName().getString(), w), x, foot + 8, INK);
         CompoundTag offer = offers.getCompound(stack);
+        String aged = offer.getInt("vintage") > 0 ? "Vintage " + offer.getInt("vintage") : "";
+        text(g, cut(menu.slots.get(first + stack).getItem().getHoverName().getString(), w - (aged.isEmpty() ? 0 : font.width(aged) + 6)), x, foot + 8, INK);
+        text(g, aged, x + w - font.width(aged), foot + 8, GREY);
         if (!offer.contains("pay")) { text(g, cut(offer.getString("why"), w), x, foot + 24, GREY); return; }
         int slot = first + stack;
         String why = !data.getBoolean("open") ? "The market is closed" : !data.getBoolean("buys") ? "This counter isn't buying" : "";

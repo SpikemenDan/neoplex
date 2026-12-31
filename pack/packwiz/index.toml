@@ -130,7 +130,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "745cdcb9d4bd6aeffb7c5450ab61e0dd2d620c63d66b90f99ade37e858ee166d"
+hash = "342c321e724029e812a60abf54242d3868057a03ab1f462bc480c2266b363637"
 
 [[files]]
 file = "config/handson_fishing-server.toml"
@@ -190,7 +190,7 @@ hash = "704f492b2034f3cd28f72b18febbc5e1ea9f829b453fa41fc1cb0faa9e871143"
 
 [[files]]
 file = "config/vinery-common.toml"
-hash = "6674f824fdba3ca1a972e811cca0321d674ea3b2e0d03475e77e53d570221f0f"
+hash = "a4a5517001bf489d376e8b762c731276abd10949b040e82f3a82f0c57f5d2c30"
 
 [[files]]
 file = "config/vista-client.toml"

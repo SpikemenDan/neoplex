@@ -6,6 +6,7 @@ import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.market.MarketList;
 import dev.neoplex.core.market.PriceBook;
 import dev.neoplex.core.market.PriceHistory;
+import dev.neoplex.core.market.Vintage;
 import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.rules.DeathService;
 import dev.neoplex.core.rules.PenaltyMath;
@@ -233,6 +234,8 @@ final class PricesMenu {
         long pays = Warehouse.bought(id) ? Warehouse.sellQuote(id, bundle) : 0;
         out.add(Row.row(COIN, "The Market Pays", pays > 0 ? bundled(bundle, pays) : "Not Buying Right Now", pays > 0 ? GREEN : GREY));
         out.add(Row.row(COIN, "The Market Sells", stock >= bundle ? bundled(bundle, Warehouse.buyQuote(id, bundle, food)) : "None in Stock", stock >= bundle ? WHITE : GREY));
+        int[] vintages = Vintage.listed(id);
+        if (vintages.length > 0) out.add(Row.vintages(Vintage.about(), vintages, Vintage.pays(id, vintages)));
         out.add(Row.row("minecraft:chest", "In Stock", StockMath.amount(stock, s.getMaxStackSize()), WHITE));
         out.add(Row.row("minecraft:chest", "Normal Stock", StockMath.amount(normal, s.getMaxStackSize()), WHITE));
         out.add(Row.bar(stock, normal));

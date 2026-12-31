@@ -158,12 +158,19 @@ final class MarketItems {
         ItemStack st = s.item(picked);
         int n = item == null ? 1 : Math.max(1, item.getInt("bundle"));
         s.bundle(g, st, n, x, y - 3);
-        s.text(g, s.cut(st.getHoverName().getString(), w - 22), x + 21, y + 1, NeoplexScreen.INK);
+        s.text(g, s.cut(st.getHoverName().getString(), w - (item != null && item.contains("about") ? 36 : 22)), x + 21, y + 1, NeoplexScreen.INK);
         if (item == null) return;
         String each = n > 1 ? n + " for " : "", price = each + money(item.getFloat("price") * n, n) + " Plex";
         int gy = y + 20;
         if (item.getBoolean("imported")) { label(g, x, gy, w, "Price", price); label(g, x, gy + 14, w, "Supply", "Never Runs Out"); return; }
-        int ph = (h - 20 - 10) / 3 - 14; // three plots, each under its own line of text
+        int[] vintages = item.getIntArray("vintages");
+        if (vintages.length > 0) { // what each Vintage sells for; the plots under it get a little lower
+            if (NeoplexScreen.what(g, x + w - 12, y - 1, mx, my)) s.tip(item.getString("about").split("\n"));
+            NeoplexScreen.smallText(g, "Pays", x, gy + 10, NeoplexScreen.GREY);
+            NeoplexScreen.vintages(g, vintages, item.getLongArray("pays"), x + 22, gy - 3, w - 22);
+            gy += 25;
+        }
+        int ph = (y + h - gy - 10) / 3 - 14; // three plots, each under its own line of text
         plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, v -> each + money(v * n, n) + " Plex", mx, my);
         gy += ph + 14;
         plot(g, x, gy, w, ph, "Supply", LecternScreen.stock(item.getLong("stock"), st), item.getList("supply", Tag.TAG_FLOAT), 0xFF4FA56C, v -> LecternScreen.stock((long) v, st) + " in Stock", mx, my);
