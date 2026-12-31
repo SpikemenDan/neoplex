@@ -208,6 +208,12 @@ public final class NeoplexCore {
                 try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
             }
         }
+        // A Vintage takes 2 hours instead of 4, unless an admin picked another length
+        if (!d.extra.getBoolean("vintage2Hours")) {
+            d.extra.putBoolean("vintage2Hours", true);
+            changed = true;
+            if (Config.VINTAGE_DAYS.get() == 12) Config.VINTAGE_DAYS.set(6);
+        }
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

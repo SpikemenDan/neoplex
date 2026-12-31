@@ -254,7 +254,7 @@ public final class NeoplexScreen extends Screen {
             shownRows = data.tabs().get(tab).rows();
             titledRows.clear();
             for (MenuPayload.Row r0 : shownRows)
-                titledRows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
+                titledRows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART || r0.kind() == MenuPayload.VINTAGES ? r0 : r0.titled());
         }
         List<MenuPayload.Row> rows = new ArrayList<>(titledRows);
         if (data.tabs().get(tab).title().equals("Bounties") && page.isEmpty()) {
@@ -533,6 +533,7 @@ public final class NeoplexScreen extends Screen {
             switch (r.kind()) {
                 case MenuPayload.NOTE -> y += noteLines(r.label(), iw).size() * NOTE_H + 5;
                 case MenuPayload.CHART -> y += 84;
+                case MenuPayload.VINTAGES -> y += 28;
                 case MenuPayload.BUTTON, MenuPayload.ACTION -> {
                     int x = 0;
                     for (; i < b.rows.size() && isButton(b.rows.get(i)); i++) {
@@ -679,6 +680,15 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.SWATCH -> { swatches(g, r, left, y + 2); y += 24; }
                 case MenuPayload.BAR -> { bar(g, r, left, iw, y); y += 24; }
                 case MenuPayload.CHART -> { chart(g, r, left, iw, y); y += 84; }
+                case MenuPayload.VINTAGES -> {
+                    if (what(g, right - 12, y0 + 2, v.mx, v.over(right - 12, y0 + 2, 12, 12) ? v.my : -1)) tip = List.of(r.label().split("\n"));
+                    String[] f = r.value().split(",");
+                    int[] vintages = new int[f.length];
+                    long[] pays = new long[f.length];
+                    for (int k = 0; k < f.length; k++) { String[] p = f[k].split("="); vintages[k] = Integer.parseInt(p[0]); pays[k] = Long.parseLong(p[1]); }
+                    vintages(g, vintages, pays, left, y + 1, iw);
+                    y += 28;
+                }
                 default -> y += 24;
             }
         }
@@ -798,6 +808,35 @@ public final class NeoplexScreen extends Screen {
         if (fill > 0) g.fill(bx + 1, by + 1, bx + 1 + fill, by + 7, f < 0.25f ? CORAL : f < 0.75f ? 0xFF7ED69B : 0xFF5BAE76);
         g.fill(bx + bw / 2, by - 2, bx + bw / 2 + 1, by + 10, DIM);
         smallText(g, "Normal", bx + bw / 2 - 12, by + 12, DIM);
+    }
+
+    /** What each Vintage sells for: a line of small boxes, the Vintage over its price. From the last one on, the price stays. */
+    static void vintages(GuiGraphics g, int[] v, long[] pays, int left, int y, int w) {
+        int n = Math.min(v.length, pays.length);
+        for (int k = 0; k < n; k++) {
+            int x = left + k * (w + 2) / n, bw = left + (k + 1) * (w + 2) / n - 2 - x;
+            g.fill(x, y, x + bw, y + 23, TAN);
+            g.fill(x + 1, y + 1, x + bw - 1, y + 22, 0xFFF3EADB);
+            middle(g, v[k] == 0 ? "Fresh" : v[k] + (k == n - 1 ? "+" : ""), x, y + 3, bw, GREY);
+            middle(g, String.format(java.util.Locale.ROOT, "%,d", pays[k]), x, y + 12, bw, INK);
+        }
+    }
+
+    /** Words in the middle of a small box, smaller when they don't fit. */
+    private static void middle(GuiGraphics g, String s, int x, int y, int w, int color) {
+        var f = MenuFont.at(1);
+        if (f.width(s) <= w - 4) g.drawString(f, s, x + (w - f.width(s) + 1) / 2, y, color, false);
+        else smallText(g, s, x + (w - Math.round(f.width(s) * 0.75f) + 1) / 2, y + 1, color);
+    }
+
+    /** A little ? to hover for an explanation. */
+    static boolean what(GuiGraphics g, int x, int y, int mx, int my) {
+        boolean hover = mx >= x && mx < x + 12 && my >= y && my < y + 12;
+        rounded(g, x, y, 12, 12, TAN_DARK);
+        rounded(g, x + 1, y + 1, 10, 10, hover ? 0xFFFFECE2 : WHITE);
+        var f = MenuFont.at(1);
+        g.drawString(f, "?", x + (12 - f.width("?") + 1) / 2, y + 2, CORAL_TEXT, false);
+        return hover;
     }
 
     /** The last week's price, drawn like the market's own graph: a coral line, shaded underneath, and the price at any point on hover. */
@@ -944,8 +983,8 @@ public final class NeoplexScreen extends Screen {
     }
 
     /** Smaller grey text for the less important bits. */
-    void smallText(GuiGraphics g, String s, int x, int y, int color) { smallText(g, Component.literal(s).getVisualOrderText(), x, y, color); }
-    void smallText(GuiGraphics g, FormattedCharSequence s, int x, int y, int color) {
+    static void smallText(GuiGraphics g, String s, int x, int y, int color) { smallText(g, Component.literal(s).getVisualOrderText(), x, y, color); }
+    static void smallText(GuiGraphics g, FormattedCharSequence s, int x, int y, int color) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(0.75f, 0.75f, 1f);

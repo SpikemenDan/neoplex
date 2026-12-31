@@ -22,6 +22,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int SWATCH = 10;
     /** BAR: a stock bar (value = "now/normal"); CHART: a small line chart (value = numbers joined by ',', empty for gaps; color = how many are sold at once). Older games skip both. */
     public static final int BAR = 11, CHART = 12;
+    /** VINTAGES: what each Vintage of an item sells for, in one line (value = "0=40,1=44,..."), with a ? on the box's title that says what a Vintage is (label). Older games skip it. */
+    public static final int VINTAGES = 13;
     /** A section of the Status tab: the game leaves out the lines it has no room for, since the full log is a click away. */
     public static final String LOG = "Money Log";
     /** SECTION's color when it's half a page wide. */
@@ -79,6 +81,11 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
         public static Row amount(String label, long start, String button, String command) { return new Row(INPUT, button, label, "" + start, AMOUNT, command); }
         public static Row bar(long now, long normal) { return new Row(BAR, "", "", now + "/" + normal, 0, ""); }
         public static Row chart(String values, int bundle) { return new Row(CHART, "", "", values, bundle, ""); }
+        public static Row vintages(String about, int[] vintages, long[] pays) {
+            StringBuilder b = new StringBuilder();
+            for (int k = 0; k < vintages.length; k++) b.append(k > 0 ? "," : "").append(vintages[k]).append('=').append(pays[k]);
+            return new Row(VINTAGES, "", about, b.toString(), 0, "");
+        }
         public static Row link(String icon, String label, String value, int color, String command) { return new Row(LINK, icon, label, value, color, command); }
         public static String confirm(String title, String body, String button, String command) {
             return CONFIRM + String.join("|", title.replace("|", "/"), body.replace("|", "/"), button.replace("|", "/"), command);

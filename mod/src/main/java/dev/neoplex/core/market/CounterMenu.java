@@ -196,6 +196,7 @@ public final class CounterMenu extends ChestMenu {
                     if (pays[0] < 1) { o.putString("why", Warehouse.targetPrice(PriceBook.id(st)) * ns[0] < 1 ? "Worth less than 1 Plex" : "The market has too much"); offers.add(o); continue; }
                     o.putIntArray("n", ns);
                     o.putLongArray("pay", pays);
+                    if (farm) o.putInt("vintage", Vintage.of(st, level));
                 }
             }
             offers.add(o);
@@ -250,10 +251,10 @@ public final class CounterMenu extends ChestMenu {
         refresh();
     }
 
-    /** Changes when the player's items or cash do, so the prices beside them stay right. */
+    /** Changes when the player's items (their Vintage too) or cash do, so the prices beside them stay right. */
     private int mine() {
         int h = Long.hashCode(dev.neoplex.core.economy.Purse.cash(player));
-        for (int s = 54; s < slots.size(); s++) { ItemStack st = slots.get(s).getItem(); h = h * 31 + (st.isEmpty() ? 0 : ItemStack.hashItemAndComponents(st) * 31 + st.getCount()); }
+        for (int s = 54; s < slots.size(); s++) { ItemStack st = slots.get(s).getItem(); h = h * 31 + (st.isEmpty() ? 0 : (ItemStack.hashItemAndComponents(st) * 31 + st.getCount()) * 31 + Vintage.of(st, level)); }
         return h;
     }
 

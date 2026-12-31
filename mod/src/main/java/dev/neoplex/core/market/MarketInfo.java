@@ -43,6 +43,8 @@ final class MarketInfo {
         t.putFloat("price", (float) (imported ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id)));
         t.putBoolean("imported", imported);
         if (imported) return t; // it never runs out and its price doesn't move
+        int[] vintages = Vintage.listed(id);
+        if (vintages.length > 0) { t.putIntArray("vintages", vintages); t.putLongArray("pays", Vintage.pays(id, vintages)); t.putString("about", Vintage.about()); }
         t.putLong("stock", Warehouse.stock(id));
         t.putLong("normal", Math.max(1, Math.round(Warehouse.target(id))));
         var hourly = PPData.get(server).hourly;

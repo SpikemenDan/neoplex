@@ -13,6 +13,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
 - **Nether portals:** the frame can be obsidian, crying obsidian or any mix of both.
+- **Vintages:** wine and cheese gain one every 2 hours the server runs, instead of 4. Hover over a bottle or cheese to see its Vintage and the time to the next one, and open its page on Prices or in the market book for what each Vintage sells for. What you already have counts at the new pace too, so its Vintage about doubles.
 - **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
 
 ## 0.1.58 (December 31, 2026)

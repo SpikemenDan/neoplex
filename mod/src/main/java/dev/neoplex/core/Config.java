@@ -320,8 +320,8 @@ public final class Config {
                 .defineListAllowEmpty("plainDataKeys", List.of("brewery.beer_quality"), () -> "", o -> o instanceof String);
         DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
                         "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
-        VINTAGE_DAYS = b.comment("Minecraft days per Vintage, for wine and cheese (keep it the same as Vinery's daysPerYear)")
-                .defineInRange("vintageDays", 12, 1, 100000);
+        VINTAGE_DAYS = b.comment("Minecraft days per Vintage, for wine and cheese (6 = 2 hours of the server running). Vinery's wine follows this too")
+                .defineInRange("vintageDays", 6, 1, 100000);
         VINTAGE_BONUS = b.comment("The farmer's market pays this much more per Vintage, as a share of the current price (that sale only)")
                 .defineInRange("vintageBonus", 0.10, 0.0, 10.0);
         VINTAGE_MAX_BONUS = b.comment("The most the age bonus can add").defineInRange("vintageMaxBonus", 0.50, 0.0, 1.0);
