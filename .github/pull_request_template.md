@@ -4,7 +4,9 @@
 ## Channel & Lane
 - **Target branch:** `beta` / `main`
 - **Area(s):** `area:...`
-- **Agent / thread:** (branch name)
+- **Developer:** `<name>` (lowercase, matching `dev/<name>/<issue>-<slug>`)
+- **Branch:** `dev/<name>/<issue>-<slug>`
+- **Agent (if used):** (e.g. Antigravity, Claude, Codex, or `none`)
 
 ## Checklist
 - [ ] Stayed within the assigned `area:*` file scope (or coordinated cross-lane edits on the issue)

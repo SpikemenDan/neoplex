@@ -8,11 +8,12 @@ This repository uses GitHub Issues, PRs, and labels to coordinate parallel agent
 |---|---|---|
 | `main` | Live release for players and servers | `launcher-v*` (`latest`), `core-v*` (`--latest=false`) |
 | `beta` | Single shared beta integration & playtest branch (`Neoplex Launcher Beta` / `Neoplex Server Beta`) | `launcher-beta-v*` (`--prerelease --latest=false`), `Neoplex Core` CI build |
-| `dev/<name>/<issue>-<slug>` | Short-lived task branch per dev/agent (e.g. `dev/spikygummy/201-protection-fee`), branched off `beta` | CI builds & tests only |
-| `agent/<issue>-<slug>` | Alias for autonomous agent task branches, branched off `beta` | CI builds & tests only |
+| `dev/<name>/<issue>-<slug>` | Short-lived task branch for any developer or agent working for them (lowercase `<name>`, e.g. `dev/spikemendan/201-protection-fee`, `dev/spikygummy/202-quest-harvest`), branched off `beta` | CI builds & tests only |
+| `agent/<issue>-<slug>` | **Headless automation only** (no human owner, e.g. scheduled CI bots), branched off `beta` | CI builds & tests only |
 
 Rules:
-- Branch off `beta` for upcoming pack work, or off `main` for live hotfixes.
+- **Ask for the developer name first:** Before creating a branch, claiming an issue, or editing files, **every AI agent must ask the user which developer name (`<name>`) to work under** (if not already provided in the conversation). Use lowercase `dev/<name>/<issue>-<slug>` for the branch — never guess a name or silently default to `agent/`.
+- **Branch off `beta`** for upcoming pack work, or off `main` for live hotfixes.
 - **Avoid permanent personal integration branches** (like long-lived per-person branches); they drift on binary `neoplex-core-*.jar` files and `index.toml` hashes. Test any task branch directly in `Neoplex Launcher Beta` using its `Branch` stepper (or `NEOPLEX_PACK_URL`).
 - **Delete merged/superseded branches** once merged into `beta` or `main` (check open PRs like `#113` before deleting an unmerged branch).
 - **Never merge an older feature branch's rebuilt `pack/packwiz*/mods/neoplex-core-*.jar` over a newer integration branch.** If two branches modify `mod/`, merge source first and rebuild the JAR **once** on the integration branch, then update `index.toml` and `pack.toml` hashes.
@@ -34,16 +35,17 @@ If your task must touch a second lane (for example, rebuilding `neoplex-core-*.j
 
 ## Issue & PR Workflow
 
-1. **Pick a task:** Look for open issues labeled `status:ready` + `agent-ready` (no conflicting `status:in-progress` issue in the same `area:*` lane).
-2. **Claim it:** Swap `status:ready` → `status:in-progress` and post a short comment with your branch name and intended files.
-3. **Share a schema first:** Before building or editing code/configs (especially market lists, prices, migrations, UI layouts, or launcher channels), present a clear schema table (add/remove/keep, values, exclusions, owned files) and wait for owner confirmation.
-4. **Work & verify:**
+1. **Confirm developer name:** If not already stated, ask the user which developer name (`<name>`) to work under (`dev/<name>/<issue>-<slug>`).
+2. **Pick a task:** Look for open issues labeled `status:ready` + `agent-ready` (no conflicting `status:in-progress` issue in the same `area:*` lane).
+3. **Claim it:** Swap `status:ready` → `status:in-progress` and post a short comment with your `dev/<name>/<issue>-<slug>` branch name and intended files.
+4. **Share a schema first:** Before building or editing code/configs (especially market lists, prices, migrations, UI layouts, or launcher channels), present a clear schema table (add/remove/keep, values, exclusions, owned files) and wait for owner confirmation.
+5. **Work & verify:**
    - **Mod (`mod/`):** `./gradlew build --no-daemon` (compiles + runs JUnit tests). Run `mod/e2e/test.js` when changing gameplay/economy rules.
    - **Launcher (`launcher/`):** `go vet ./... && go test ./...`. Build scripts support `beta` (`./build-windows.sh beta`, `./build-windows.sh server beta`, `./build-mac.sh beta`, `./build-linux.sh beta`).
    - **Pack (`pack/`):** Verify `pack/packwiz/mods/neoplex-core-*.jar` and `pack/packwiz-server/mods/neoplex-core-*.jar` match byte-for-byte and that `index.toml` and `pack.toml` SHA256 hashes match.
    - **Docs (`PATCH-NOTES.md`, `docs/`, `site/`):** Keep player-facing changes accurate and note Safe Zone / balance / UI changes under the right pack version.
-5. **Open a PR:** Link the issue (`Closes #<n>`), set labels to match `area:*` + `status:review`, target `beta` (or `main` for hotfixes), and complete the PR checklist.
-6. **If blocked:** Swap to `status:blocked` (and add `needs-human` if an owner decision is required) and comment with the exact blocker and next option.
+6. **Open a PR:** Link the issue (`Closes #<n>`), set labels to match `area:*` + `status:review`, target `beta` (or `main` for hotfixes), and complete the PR checklist.
+7. **If blocked:** Swap to `status:blocked` (and add `needs-human` if an owner decision is required) and comment with the exact blocker and next option.
 
 ## Release Rules
 
