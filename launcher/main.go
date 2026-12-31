@@ -44,8 +44,10 @@ type model struct {
 	installed string
 	latest    string // pack version online, "" while unknown
 	options   []core.Option
-	minecraft string // the game version
-	newer     string // newer launcher version, if any
+	minecraft string   // the game version
+	newer     string   // newer launcher version, if any
+	branch    string   // active pack branch (beta channel only)
+	branches  []string // selectable pack branches (beta channel only)
 	pick      *picked
 	picking   bool // the folder window is open
 }
@@ -86,6 +88,10 @@ func main() {
 	c.TidyProfiles()
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
+	if core.IsBeta() {
+		l.m.branch = c.PackBranch()
+		l.m.branches = []string{l.m.branch}
+	}
 	fixed := look.NewFixed(l.win, core.PlayerTitle(), look.PlayerIcon)
 	go l.checkOnline()
 	go func() {
@@ -128,11 +134,43 @@ func (l *launcher) checkOnline() {
 			defer cancel()
 		}
 	}
+	if core.IsBeta() {
+		branches := core.FetchBranches(ctx)
+		if cur := l.core.PackBranch(); !slices.Contains(branches, cur) {
+			branches = append(branches, cur)
+		}
+		l.update(func(m *model) { m.branches = branches })
+	}
 	if p, err := l.core.FetchPack(ctx); err == nil {
 		l.update(func(m *model) { m.latest, m.options, m.minecraft = p.Version, p.Options, p.Minecraft })
 	} else {
 		l.core.Log("startup check: %v", err)
 	}
+}
+
+func (l *launcher) setBranch(branch string) {
+	if !core.IsBeta() {
+		return
+	}
+	if err := l.core.SetPackBranch(branch); err != nil {
+		l.core.Log("branch: %v", err)
+		return
+	}
+	chosen := l.core.PackBranch()
+	l.update(func(m *model) { m.branch, m.latest, m.note = chosen, "", "" })
+	go func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		if p, err := l.core.FetchPack(ctx); err == nil {
+			l.update(func(m *model) {
+				if m.branch == chosen {
+					m.latest, m.options, m.minecraft = p.Version, p.Options, p.Minecraft
+				}
+			})
+		} else {
+			l.core.Log("branch check (%s): %v", chosen, err)
+		}
+	}()
 }
 
 // updateSelf replaces this app with version v and closes it. If that can't be

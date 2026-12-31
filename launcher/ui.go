@@ -30,8 +30,9 @@ type ui struct {
 	action     widget.Clickable
 	update     widget.Clickable
 	repair     widget.Clickable
-	less, more widget.Clickable
-	optional   map[string]*look.Check
+	less, more             widget.Clickable
+	prevBranch, nextBranch widget.Clickable
+	optional               map[string]*look.Check
 	gameDir    widget.Clickable
 	mcDir      widget.Clickable
 	openMC     widget.Clickable
@@ -52,6 +53,8 @@ type view struct {
 	progress                       core.Progress
 	err                            *core.UserError
 	note, installed, latest, newer string
+	branch                         string
+	branches                       []string
 	options                        []core.Option
 	picking                        bool
 }
@@ -67,7 +70,7 @@ func (u *ui) snapshot() view {
 	m := &u.l.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.newer, m.options, m.picking}
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.newer, m.branch, m.branches, m.options, m.picking}
 }
 
 // layout reads the clicks, then draws the window.
@@ -151,6 +154,23 @@ func (u *ui) handle(gtx layout.Context, v view) {
 	}
 	if u.more.Clicked(gtx) && !busy && s.MemoryMB < 16384 {
 		s.MemoryMB += 1024
+	}
+	if core.IsBeta() && !busy && len(v.branches) > 1 {
+		step := 0
+		if u.prevBranch.Clicked(gtx) {
+			step = -1
+		} else if u.nextBranch.Clicked(gtx) {
+			step = 1
+		}
+		if step != 0 {
+			i := slices.Index(v.branches, v.branch)
+			if i < 0 {
+				i = 0
+			}
+			next := (i + step + len(v.branches)) % len(v.branches)
+			u.l.setBranch(v.branches[next])
+			return
+		}
 	}
 	for id, w := range u.optional {
 		if !w.Click.Clicked(gtx) || busy {
@@ -277,7 +297,22 @@ func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	if v.picking {
 		gtx = gtx.Disabled()
 	}
-	return u.Stepper("Memory", fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024), &u.less, &u.more)(gtx)
+	mem := u.Stepper("Memory", fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024), &u.less, &u.more)
+	if !core.IsBeta() {
+		return mem(gtx)
+	}
+	name := v.branch
+	if name == "" {
+		name = core.PackBranch()
+	}
+	if len(name) > 20 {
+		name = name[:19] + "…"
+	}
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		layout.Rigid(mem),
+		layout.Rigid(layout.Spacer{Width: 20}.Layout),
+		layout.Rigid(u.Stepper("Branch", " "+name+" ", &u.prevBranch, &u.nextBranch)),
+	)
 }
 
 // mods is a row of checkboxes for the optional mods.

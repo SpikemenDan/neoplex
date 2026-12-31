@@ -98,3 +98,58 @@ func TestLatestBetaVersion(t *testing.T) {
 		t.Fatalf("got %q, want empty when ahead", got)
 	}
 }
+
+func TestBranchHelpersAndFetch(t *testing.T) {
+	for _, good := range []string{"beta", "main", "dev/spikygummy/201-fix", "agent/202-loot-map", "release-1.0_a"} {
+		if !ValidBranch(good) {
+			t.Errorf("expected valid branch %q", good)
+		}
+	}
+	for _, bad := range []string{"", "../main", "a//b", "trailing/", "has space", "bad?query"} {
+		if ValidBranch(bad) {
+			t.Errorf("expected invalid branch %q", bad)
+		}
+	}
+
+	setChannel(t, "beta")
+	if got := PackURLForBranch("dev/spikygummy/201-fix"); got != "https://raw.githubusercontent.com/SpikemenDan/neoplex/dev/spikygummy/201-fix/pack/packwiz/pack.toml" {
+		t.Fatalf("PackURLForBranch: %q", got)
+	}
+	if got := ServerPackURLForBranch("../bad"); got != "https://raw.githubusercontent.com/SpikemenDan/neoplex/beta/pack/packwiz-server/pack.toml" {
+		t.Fatalf("ServerPackURLForBranch fallback: %q", got)
+	}
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`[
+			{"name": "main"},
+			{"name": "gh-pages"},
+			{"name": "beta"},
+			{"name": "dev/spikygummy/201-fix"},
+			{"name": "agent/205-docs"},
+			{"name": "bad branch"},
+			{"name": "agent/205-docs"}
+		]`))
+	}))
+	defer srv.Close()
+
+	got := fetchBranches(context.Background(), srv.URL)
+	want := []string{"beta", "agent/205-docs", "dev/spikygummy/201-fix", "main"}
+	if len(got) != len(want) {
+		t.Fatalf("fetchBranches len: got %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("fetchBranches[%d]: got %v, want %v", i, got, want)
+		}
+	}
+
+	// Offline/error fallback always keeps beta.
+	errSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer errSrv.Close()
+	if fb := fetchBranches(context.Background(), errSrv.URL); len(fb) != 1 || fb[0] != "beta" {
+		t.Fatalf("fallback: got %v, want [beta]", fb)
+	}
+}

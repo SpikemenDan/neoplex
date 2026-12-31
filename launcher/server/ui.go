@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"runtime"
+	"slices"
 	"strings"
 	"time"
 
@@ -36,8 +37,9 @@ type ui struct {
 	force, stopClose, stay                            widget.Clickable
 	action, update, repair, folder, log               widget.Clickable
 	toggle                                            widget.Clickable // the console
-	dir, less, more                                   widget.Clickable
-	auto                                              look.Check
+	dir, less, more        widget.Clickable
+	prevBranch, nextBranch widget.Clickable
+	auto                   look.Check
 
 	console bool
 	list    widget.List
@@ -59,6 +61,8 @@ type view struct {
 	progress                                         core.Progress
 	err                                              *core.UserError
 	note, installed, latest, minecraft, newer, setup string
+	branch                                           string
+	branches                                         []string
 	accepted, autoStart, picking, closing            bool
 	server                                           core.ServerStatus
 }
@@ -72,7 +76,7 @@ func (u *ui) snapshot() view {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.minecraft, m.newer, m.setup,
-		m.accepted, m.autoStart, m.picking, m.closing, st}
+		m.branch, m.branches, m.accepted, m.autoStart, m.picking, m.closing, st}
 }
 
 func (u *ui) layout(gtx layout.Context) layout.Dimensions {
@@ -189,6 +193,23 @@ func (u *ui) handle(gtx layout.Context, v view) {
 	}
 	if u.more.Clicked(gtx) && free && *mem < core.MaxServerMB {
 		*mem += 1024
+	}
+	if core.IsBeta() && free && len(v.branches) > 1 {
+		step := 0
+		if u.prevBranch.Clicked(gtx) {
+			step = -1
+		} else if u.nextBranch.Clicked(gtx) {
+			step = 1
+		}
+		if step != 0 {
+			i := slices.Index(v.branches, v.branch)
+			if i < 0 {
+				i = 0
+			}
+			next := (i + step + len(v.branches)) % len(v.branches)
+			h.setBranch(v.branches[next])
+			return
+		}
 	}
 	if *mem != old {
 		if err := h.core.SaveSettings(); err != nil {
@@ -337,7 +358,24 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 			kids = append(kids, look.Gap(8))
 		}
 		kids = append(kids, layout.Rigid(u.Path(&u.dir, u.h.core.Dir(), "Change the server folder")), look.Gap(10),
-			layout.Rigid(u.Stepper("Memory", fmt.Sprintf("%d GB", u.h.core.Settings.MemoryMB/1024), &u.less, &u.more)))
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				mem := u.Stepper("Memory", fmt.Sprintf("%d GB", u.h.core.Settings.MemoryMB/1024), &u.less, &u.more)
+				if !core.IsBeta() {
+					return mem(gtx)
+				}
+				name := v.branch
+				if name == "" {
+					name = core.PackBranch()
+				}
+				if len(name) > 20 {
+					name = name[:19] + "…"
+				}
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(mem),
+					layout.Rigid(layout.Spacer{Width: 20}.Layout),
+					layout.Rigid(u.Stepper("Branch", " "+name+" ", &u.prevBranch, &u.nextBranch)),
+				)
+			}))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
