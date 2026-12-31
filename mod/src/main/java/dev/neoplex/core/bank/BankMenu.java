@@ -204,8 +204,7 @@ public final class BankMenu extends ChestMenu {
             Statement.credit(server, player.getUUID(), Statement.Kind.DEPOSIT, taken);
             say(taken > 0 ? "Deposited " + Economies.fmt(taken) + "." : "You have no coins to deposit.");
         } else if (slot >= FIRST_COIN && slot < FIRST_COIN + coinIds.size()) {
-            String below = BankService.refuse(server, player.getUUID(), "take money out");
-            if (below != null) { say(below); refresh(); return; }
+            if (BankService.owed(server, player.getUUID()) > 0) { say("Your bank is below zero"); refresh(); return; }
             String id = coinIds.get(slot - FIRST_COIN);
             if (ctx.drawer() != null) { say(AtmService.withdraw(player, ctx, id, rightClick ? 8 : 1)); refresh(); return; }
             int value = Economies.coins().get(id);
