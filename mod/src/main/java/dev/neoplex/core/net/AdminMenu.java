@@ -43,12 +43,14 @@ final class AdminMenu {
 
     static List<Row> rows(ServerPlayer p, String page) {
         if (page.equals("all")) return all();
+        if (page.equals(ShipMenu.PORTS)) return ShipMenu.ports(p);
         for (String[] g : GROUPS) if (page.equals("group:" + g[0])) return group(g);
         if (page.startsWith("set:")) return setting(page.substring(4));
         List<Row> a = new ArrayList<>();
         a.add(Row.heading("Admin", "", GREY));
         for (String[] g : GROUPS) a.add(Row.link(g[1], g[0], "", GREY, MenuPayload.PAGE + "group:" + g[0]));
         a.add(Row.section(""));
+        a.add(Row.link("minecraft:oak_boat", "Trade Ports", String.valueOf(dev.neoplex.core.market.Shipping.ports(p.server).size()), GREY, MenuPayload.PAGE + ShipMenu.PORTS));
         a.add(Row.link("minecraft:compass", "All Settings", String.valueOf(ConfigCommands.all().size()), GREY, MenuPayload.PAGE + "all"));
         a.add(Row.note("Changes work right away for everyone."));
         return a;

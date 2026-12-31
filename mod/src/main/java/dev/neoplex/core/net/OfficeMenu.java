@@ -13,6 +13,7 @@ import dev.neoplex.core.land.GovLand;
 import dev.neoplex.core.land.LandNames;
 import dev.neoplex.core.land.LandRules;
 import dev.neoplex.core.land.Plots;
+import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.opac.Opac;
 import dev.neoplex.core.rules.PlacedBounties;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,11 +33,11 @@ import static dev.neoplex.core.net.MenuPayload.Row;
  */
 final class OfficeMenu {
     static final String LAND = "govland";
-    private static final String STAFF = "staff", HIRE = "staff:hire", TREASURY = "treasury", FINE = "fine", WARRANTS = "warrants", WARRANT = "warrant", PERMITS = "permits", BOUNTIES = "bounties", BOUNTY = "bounty";
+    private static final String STAFF = "staff", HIRE = "staff:hire", TREASURY = "treasury", FINE = "fine", WARRANTS = "warrants", WARRANT = "warrant", PERMITS = "permits", BOUNTIES = "bounties", BOUNTY = "bounty", WAREHOUSE = "warehouse";
 
     static boolean owns(String page) {
         String base = page.split("[:?]", 2)[0];
-        return List.of(STAFF, TREASURY, FINE, WARRANTS, WARRANT, PERMITS, BOUNTIES, BOUNTY, LAND).contains(base) || RulesMenu.owns(page);
+        return List.of(STAFF, TREASURY, FINE, WARRANTS, WARRANT, PERMITS, BOUNTIES, BOUNTY, LAND, WAREHOUSE, ShipMenu.DOCKS).contains(base) || RulesMenu.owns(page);
     }
 
     private static boolean can(ServerPlayer p, Perm perm) { return Government.can(p.server, p.getUUID(), perm); }
@@ -54,6 +55,8 @@ final class OfficeMenu {
             mine.add(Row.link("minecraft:filled_map", "Buy or Give Up Land", "", GREY, MenuPayload.PAGE + LAND));
             mine.add(Row.link("minecraft:oak_sign", "Land Warrants", "", GREY, MenuPayload.PAGE + PERMITS));
         }
+        if (ShipMenu.givesDocks(p)) mine.add(Row.link("minecraft:barrel", "Docks", "", GREY, MenuPayload.PAGE + ShipMenu.DOCKS));
+        if (can(p, Perm.WAREHOUSE)) mine.add(Row.link("minecraft:chest", "Warehouse", ShipMenu.full(), GREY, MenuPayload.PAGE + WAREHOUSE));
         if (can(p, Perm.COURT)) mine.add(Row.link("minecraft:gold_nugget", "Fine Someone", "", GREY, MenuPayload.PAGE + FINE));
         if (can(p, Perm.COURT) || can(p, Perm.ENFORCE)) {
             int n = Law.active(p.server).size();
@@ -71,6 +74,8 @@ final class OfficeMenu {
         if (RulesMenu.owns(page)) return RulesMenu.rows(p, page);
         if (page.startsWith(STAFF)) return !can(p, Perm.HIRE) ? null : PlayerPicker.owns(page, HIRE) ? hire(p, page) : staff(p);
         if (page.equals(TREASURY)) return can(p, Perm.TREASURY) ? treasury(p) : null;
+        if (page.startsWith(ShipMenu.DOCKS)) return ShipMenu.givesDocks(p) ? ShipMenu.docks(p, page) : null;
+        if (page.equals(WAREHOUSE)) return can(p, Perm.WAREHOUSE) ? warehouse(p) : null;
         if (page.equals(LAND)) return land(p, "Government", "");
         if (page.startsWith(PERMITS)) return can(p, Perm.LAND_WARRANTS) ? permits(p, page) : null;
         if (page.startsWith(FINE)) return can(p, Perm.COURT) ? fine(p, page) : null;
@@ -212,6 +217,19 @@ final class OfficeMenu {
     }
 
     private static int left(ServerPlayer p, UUID who, String key) { return Math.max(0, LandRules.warrantChunksLeft(p.server, who, key.equals("land") ? LandRules.LAND_WARRANT : key)); }
+
+    /** Whether what's in the markets' storage is what their records say. */
+    private static List<Row> warehouse(ServerPlayer p) {
+        var gaps = Warehouse.audit(p.server, false);
+        List<Row> rows = page("Government", "", "Warehouse");
+        rows.add(Row.row("minecraft:chest", "Storage", ShipMenu.full(), WHITE));
+        rows.add(Row.section("Stock Check"));
+        if (gaps.isEmpty()) { rows.add(Row.note("The stock matches the records.")); return rows; }
+        gaps.entrySet().stream().sorted(Map.Entry.comparingByValue()).limit(100).forEach(e -> rows.add(Row.row(e.getKey(), ShipMenu.name(e.getKey()), String.format(java.util.Locale.ROOT, "%,d %s", Math.abs(e.getValue()), e.getValue() < 0 ? "Missing" : "Extra"), e.getValue() < 0 ? RED : WHITE)));
+        if (gaps.size() > 100) rows.add(Row.note("And " + (gaps.size() - 100) + " more."));
+        rows.add(Row.button("Accept This Count", Row.confirm("Accept This Count?", "What's in storage now becomes the record, so what's missing isn't looked for any more.", "Accept It", "gov warehouse accept")));
+        return rows;
+    }
 
     // ---- The court ----
 

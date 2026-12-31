@@ -1,7 +1,9 @@
 package dev.neoplex.core.net;
 
 import dev.neoplex.core.land.MapColors;
+import dev.neoplex.core.land.TeamChat;
 import dev.neoplex.core.land.Teams;
+import dev.neoplex.core.rules.PickList;
 import dev.neoplex.core.rules.TeamRank;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,9 +21,9 @@ import static dev.neoplex.core.net.MenuPayload.Row;
 
 /** The Your Team pages of the Status tab: "team" to make, join, name, color and leave a team, and "team:Alex" for one member. */
 final class TeamMenu {
-    private static final String PAGE = "team";
+    private static final String PAGE = "team", CHAT = "teamchat", ALLIES = "teamallies";
 
-    static boolean owns(String page) { return page.equals(PAGE) || page.startsWith(PAGE + ":"); }
+    static boolean owns(String page) { return page.equals(PAGE) || page.startsWith(PAGE + ":") || page.equals(CHAT) || page.split("\\?", 2)[0].equals(ALLIES); }
 
     /** The row on the Status page that opens it. */
     static Row link(ServerPlayer p) {
@@ -40,6 +42,8 @@ final class TeamMenu {
     static List<Row> rows(ServerPlayer p, String page) {
         var team = Teams.of(p.server, p.getUUID());
         if (team == null) return none(p);
+        if (page.equals(CHAT)) return chat(p);
+        if (page.startsWith(ALLIES)) return allies(p, team, page);
         var member = page.equals(PAGE) ? null : Teams.member(team, page.substring(PAGE.length() + 1));
         int mine = Teams.level(team, p.getUUID());
         boolean ranks = member != null && TeamRank.mayName(mine) && mine > Teams.level(team, member.getUUID()); // not after a removal or a hand over with the page open
@@ -71,6 +75,11 @@ final class TeamMenu {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Status", ""));
         rows.add(Row.section(Teams.name(team)));
+
+        var said = TeamChat.said(p);
+        int allies = team.getAllyCount();
+        rows.add(Row.link("minecraft:writable_book", "Team Chat", said.isEmpty() ? "" : said.get(0).name() + ", " + ago(said.get(0).at()), GREY, MenuPayload.PAGE + CHAT));
+        rows.add(Row.link("minecraft:white_banner", "Allied Teams", allies == 0 ? "None" : String.valueOf(allies), GREY, MenuPayload.PAGE + ALLIES));
 
         rows.add(Row.section("Members"));
         boolean shutOut = false;
@@ -110,6 +119,50 @@ final class TeamMenu {
         if (team.getOwner().getUUID().equals(me))
             rows.add(Row.button("Disband Team", Row.confirm("Disband Your Team?", "Everyone leaves it, and you can't use each other's land any more. Nobody loses any land.", "Disband", "land team disband")));
         else rows.add(Row.button("Leave Team", Row.confirm("Leave the Team?", "You and your team can't use each other's land any more. Your own land stays yours.", "Leave", "land team leave")));
+        return rows;
+    }
+
+    /** What the team said lately, the newest on top, under a box to say something. */
+    private static List<Row> chat(ServerPlayer p) {
+        List<Row> rows = new ArrayList<>(List.of(Row.back("Your Team", PAGE), Row.section("Team Chat")));
+        rows.add(Row.input("Message", "", "Send", "opm {}"));
+        var said = TeamChat.said(p);
+        if (!said.isEmpty()) rows.add(Row.section(""));
+        for (var l : said) {
+            rows.add(Row.row("minecraft:player_head", l.name(), ago(l.at()), GREY));
+            rows.add(Row.note(l.text()));
+        }
+        return rows;
+    }
+
+    /** Teams this one counts as allies, and for those who may choose, the others: first the ones that already count it as theirs. */
+    private static List<Row> allies(ServerPlayer p, IServerPartyAPI team, String page) {
+        List<Row> rows = new ArrayList<>(List.of(Row.back("Your Team", PAGE), Row.section("Allied Teams")));
+        boolean picks = Teams.mayInvite(team, p.getUUID());
+        List<PickList.Entry<IServerPartyAPI>> more = new ArrayList<>();
+        rows.add(Row.section("Your Allies"));
+        for (var t : Teams.others(p.server, team)) {
+            String name = Teams.name(t);
+            if (!team.isAlly(t.getId())) { more.add(new PickList.Entry<>(t, name, t.isAlly(team.getId()))); continue; }
+            boolean both = t.isAlly(team.getId());
+            rows.add(Row.row(banner(p.server, t), name, both ? "Allies" : "Waiting for Them", both ? GREEN : GREY));
+            if (picks) rows.add(Row.button("Remove " + name, Row.confirm("Stop Being Allies With " + name + "?", "They're told.", "Stop", "land team unally " + t.getId())));
+        }
+        if (rows.size() == 3) rows.add(Row.note("None yet."));
+        if (!picks || more.isEmpty()) return rows;
+        rows.add(Row.section("Other Teams"));
+        int at = page.indexOf('?');
+        String typed = at < 0 ? "" : page.substring(at + 1);
+        if (more.size() >= PickList.SEARCH_FROM || !typed.isEmpty()) rows.add(Row.input("Name", typed, "Search", MenuPayload.PAGE + ALLIES + "?{}"));
+        var found = PickList.find(more, typed);
+        for (var t : found.shown()) {
+            boolean wants = t.isAlly(team.getId());
+            String name = Teams.name(t);
+            rows.add(Row.link(banner(p.server, t), name, wants ? "Wants to Be Allies" : "Led by " + t.getOwner().getUsername(), wants ? CORAL : GREY, Row.confirm("Be Allies With " + name + "?",
+                    wants ? "They added your team already. It doesn't open your land to them." : "They're told. It counts once they add your team too. It doesn't open your land to them.", "Add Them", "land team ally " + t.getId())));
+        }
+        if (found.shown().isEmpty()) rows.add(Row.note("No team by that name."));
+        if (found.more() > 0) rows.add(Row.note("And " + found.more() + " more."));
         return rows;
     }
 

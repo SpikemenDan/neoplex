@@ -243,7 +243,7 @@ final class LandMenu {
     }
 
     /** The map with the same chunks still picked. */
-    private static String picks(ServerPlayer p) {
+    static String picks(ServerPlayer p) {
         StringBuilder back = new StringBuilder();
         for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
         return back.toString();

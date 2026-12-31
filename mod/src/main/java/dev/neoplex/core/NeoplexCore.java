@@ -40,6 +40,7 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.land.TeamChat::onCommand);
         // With the rules turned off, a purse can't be used: its coins go back into the inventory (or at the player's feet)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
             if (Gate.on || !(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
@@ -73,6 +74,7 @@ public final class NeoplexCore {
         // One game run can open several worlds: forget everything this one held in memory.
         dev.neoplex.core.land.LandNames.resetForNewWorld();
         dev.neoplex.core.land.Lands.resetForNewWorld();
+        dev.neoplex.core.land.TeamChat.resetForNewWorld();
         dev.neoplex.core.rules.ZoneService.resetForNewWorld();
         Events.resetForNewWorld();
         dev.neoplex.core.hud.BalanceSidebar.resetForNewWorld();

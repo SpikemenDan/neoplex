@@ -129,6 +129,7 @@ public final class NeoplexScreen extends Screen {
                     if (!b.isFocused()) b.setValue(r.value());
                 }
         }
+        if (page.equals("teamchat") && refreshIn == 0 && asking == null) refreshIn = 40; // others write too
         if (refreshIn > 0 && --refreshIn == 0) request(tab, page);
         search();
         if (onLand() && mapShown && LandMap.due()) { page = LandMap.page(); request(tab, page); }
@@ -770,7 +771,7 @@ public final class NeoplexScreen extends Screen {
                 if (!Double.isNaN(v[k])) {
                     g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
                     int hours = (v.length - 1 - k) * 168 / v.length;
-                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k], times) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k], times) + (r.color() < 0 ? "" : " Plex"), hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
                 }
             }
         }
@@ -1030,6 +1031,7 @@ public final class NeoplexScreen extends Screen {
         boxes.get(n).setFocused(false);
         if (boxCommands.get(n).startsWith(MenuPayload.CONFIRM)) text = text.replace('|', '/'); // it splits the question from the command
         run(boxCommands.get(n).replace("{}", text));
+        if (boxCommands.get(n).startsWith("opm ")) { boxes.get(n).setValue(""); boxes.get(n).setFocused(true); } // ready for the next message
     }
 
     private final Map<String, Long> hoverSince = new HashMap<>();
