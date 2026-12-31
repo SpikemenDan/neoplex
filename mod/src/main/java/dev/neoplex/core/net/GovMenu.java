@@ -27,6 +27,7 @@ final class GovMenu {
         if (page.startsWith("b:") && page.indexOf('/') > 0) return part(p, page.substring(2, page.indexOf('/')), page.substring(page.indexOf('/') + 1));
         if (page.startsWith("b:")) return building(p, page.substring(2));
         if (page.equals("officials")) return officials(p);
+        if (OfficeMenu.owns(page)) { List<Row> office = OfficeMenu.rows(p, page); if (office != null) return office; }
         var server = p.getServer();
         PPData d = PPData.get(server);
         List<Row> g = new ArrayList<>();
@@ -56,6 +57,8 @@ final class GovMenu {
         for (Role role : Role.values()) if (!Government.holders(server, role).isEmpty()) filled++;
         g.add(Row.section(""));
         g.add(Row.link("minecraft:golden_helmet", "Officials", filled + " of " + Role.values().size() + " Filled", GREY, MenuPayload.PAGE + "officials"));
+
+        OfficeMenu.links(g, p);
 
         g.add(Row.section("Donate"));
         g.add(Row.input("Plex to Give", "", "Donate", Row.confirm("Donate {} Plex?", "It goes into the treasury and can't be taken back.", "Donate", "gov donate {}")));

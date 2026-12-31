@@ -222,15 +222,15 @@ public final class Government {
                     r.owedHours++;
                     Role boss = Role.parse(d.employees.get(id));
                     dev.neoplex.core.Notify.bar(p, "An hour of government work (" + r.owedHours + " unpaid, "
-                            + (boss != null ? "the " + boss.pretty : "your boss") + " pays with /gov payroll)");
+                            + (boss != null ? "the " + boss.pretty : "your boss") + " pays)");
                 }
             }
         }
         d.setDirty();
     }
 
-    /** A hirer pays an employee's unpaid hours from the treasury. */
-    public static String payroll(MinecraftServer server, ServerPlayer payer, UUID id) {
+    /** A hirer pays an employee's unpaid hours from the treasury, if that comes to no more than {@code most}. */
+    public static String payroll(MinecraftServer server, ServerPlayer payer, UUID id, long most) {
         PPData d = PPData.get(server);
         String hiredBy = d.employees.get(id);
         if (hiredBy == null) return "That player isn't a government employee.";
@@ -240,6 +240,7 @@ public final class Government {
         PlayerRecord r = d.player(id);
         if (r.owedHours <= 0) return r.lastName + " has no unpaid hours.";
         long amount = wageNow(server) * r.owedHours;
+        if (amount > most) return r.lastName + " is owed " + Economies.fmt(amount) + " now. Nothing was paid.";
         long paid = Treasury.payOut(server, Treasury.WAGES, id, amount);
         int hours = r.owedHours;
         if (paid >= amount) r.owedHours = 0;

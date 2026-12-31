@@ -39,6 +39,7 @@ final class LandMenu {
         if (page.equals("outskirts")) return outskirts(p);
         if (AccessMenu.owns(page)) return AccessMenu.rows(p, page);
         if (LandsMenu.owns(page)) return LandsMenu.rows(p, page);
+        if (page.equals(OfficeMenu.LAND)) { List<Row> gov = OfficeMenu.land(p, "Land", picks(p)); if (gov != null) return gov; }
         int owned = Opac.ownedChunks(server, me);
         land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
 
@@ -149,6 +150,8 @@ final class LandMenu {
                 land.add(Row.button("Make a Building", MenuPayload.PAGE + "build"));
             } else if (toBuy.isEmpty() && toGive.isEmpty())
                 land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
+            if ((toBuy.size() == picked.size() || toGov.size() == picked.size()) && dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.gov.Role.Perm.LAND_WARRANTS))
+                land.add(Row.link(toGov.isEmpty() ? "minecraft:golden_helmet" : "minecraft:filled_map", toGov.isEmpty() ? "For the Government" : "Give Up", "", GREY, MenuPayload.PAGE + OfficeMenu.LAND));
         } else {
             Plots.PICKED.remove(me);
         }
@@ -225,10 +228,8 @@ final class LandMenu {
     /** What the picked government chunks can become: a new building, or part of one that's there. */
     private static List<Row> build(ServerPlayer p) {
         var server = p.getServer();
-        StringBuilder back = new StringBuilder();
-        for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
         List<Row> rows = GovMenu.newBuilding(p);
-        rows.set(0, Row.back("Land", back.toString()));
+        rows.set(0, Row.back("Land", picks(p)));
         boolean first = true;
         for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
             var b = dev.neoplex.core.building.Buildings.get(server, id);
@@ -239,6 +240,13 @@ final class LandMenu {
             rows.add(Row.link(GovMenu.icon(kind), dev.neoplex.core.building.Buildings.name(b), "", GREY, "gov building " + id + " extend"));
         }
         return rows;
+    }
+
+    /** The map with the same chunks still picked. */
+    private static String picks(ServerPlayer p) {
+        StringBuilder back = new StringBuilder();
+        for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
+        return back.toString();
     }
 
     private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }

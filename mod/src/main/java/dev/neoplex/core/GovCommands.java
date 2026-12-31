@@ -30,7 +30,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -58,7 +57,10 @@ public final class GovCommands {
                 .then(literal("index").executes(c -> say(c, PriceIndex.describe(c.getSource().getServer()))))
                 .then(literal("payroll").requires(hirer()).executes(c -> say(c, Government.payrollList(c.getSource().getServer(), c.getSource().getPlayer())))
                         .then(argument("player", GameProfileArgument.gameProfile()).executes(c ->
-                                say(c, Government.payroll(c.getSource().getServer(), c.getSource().getPlayer(), one(c).getId())))))
+                                say(c, Government.payroll(c.getSource().getServer(), c.getSource().getPlayer(), one(c).getId(), Long.MAX_VALUE)))
+                                // the menu says how much it asked about, so hours worked since aren't paid unseen
+                                .then(argument("amount", LongArgumentType.longArg(1)).executes(c ->
+                                        say(c, Government.payroll(c.getSource().getServer(), c.getSource().getPlayer(), one(c).getId(), LongArgumentType.getLong(c, "amount")))))))
                 .then(literal("hire").requires(hirer())
                         .then(argument("player", GameProfileArgument.gameProfile()).executes(GovCommands::hire)))
                 .then(literal("fire").requires(hirer())
@@ -68,8 +70,13 @@ public final class GovCommands {
                 .then(literal("donate").then(argument("amount", LongArgumentType.longArg(1)).executes(GovCommands::donate)))
                 .then(literal("land").requires(perm(Role.Perm.LAND_WARRANTS))
                         .then(literal("price").executes(c -> say(c, dev.neoplex.core.land.GovLand.quote(c.getSource().getPlayerOrException()).getString())))
-                        .then(literal("buy").executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(c.getSource().getPlayerOrException()).getString())))
-                        .then(literal("sell").executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(c.getSource().getPlayerOrException()).getString()))))
+                        // alone: the chunk you stand in. From the menu: the most it may cost, then "x,z ..." or "menu" for what's picked on the Land map
+                        .then(literal("buy").executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(c.getSource().getPlayerOrException(), "", Long.MAX_VALUE).getString()))
+                                .then(argument("total", LongArgumentType.longArg(0)).then(argument("chunks", StringArgumentType.greedyString()).executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(
+                                        c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chunks"), LongArgumentType.getLong(c, "total")).getString())))))
+                        .then(literal("sell").executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(c.getSource().getPlayerOrException(), "").getString()))
+                                .then(argument("chunks", StringArgumentType.greedyString()).executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(
+                                        c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chunks")).getString())))))
                 .then(literal("roles").executes(c -> say(c, rolesInfo(c.getSource().getServer()))))
                 .then(literal("fine").requires(perm(Role.Perm.COURT))
                         .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", LongArgumentType.longArg(1))
@@ -209,8 +216,7 @@ public final class GovCommands {
     }
 
     private static GameProfile one(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        Collection<GameProfile> g = GameProfileArgument.getGameProfiles(c, "player");
-        return g.iterator().next();
+        return dev.neoplex.core.gov.PlayerArg.one(c);
     }
 
     private static int roster(CommandContext<CommandSourceStack> c) {

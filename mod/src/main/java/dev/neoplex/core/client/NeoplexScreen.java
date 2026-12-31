@@ -125,7 +125,7 @@ public final class NeoplexScreen extends Screen {
                     boolean amount = r.color() == MenuPayload.AMOUNT;
                     b.setFilter(amount ? s -> s.matches("\\d{0,12}") : s -> true);
                     if (amount) amounts.add(b); else amounts.remove(b);
-                    if (r.command().startsWith(MenuPayload.PAGE)) searched = r.value();
+                    if (isSearch(r.command())) searched = r.value();
                     if (!b.isFocused()) b.setValue(r.value());
                 }
         }
@@ -135,9 +135,12 @@ public final class NeoplexScreen extends Screen {
         if (ClientStatus.current == null) onClose(); // left the server, or the rules went off
     }
 
+    /** A box that filters the list under it as you type; other boxes that open a page wait for their button. */
+    private static boolean isSearch(String command) { return command.startsWith(MenuPayload.PAGE) && command.endsWith("?{}"); }
+
     private void search() {
         var b = typing();
-        if (b == null || !boxCommands.get(boxes.indexOf(b)).startsWith(MenuPayload.PAGE)) return;
+        if (b == null || !isSearch(boxCommands.get(boxes.indexOf(b)))) return;
         String now = b.getValue().trim();
         if (!now.equals(lastTyped)) { lastTyped = now; still = 0; }
         else if (++still == 8 && !now.equals(searched)) { searched = now; run(boxCommands.get(boxes.indexOf(b)).replace("{}", now)); }
@@ -1022,9 +1025,10 @@ public final class NeoplexScreen extends Screen {
 
     private void submitInput(int n) {
         String text = boxes.get(n).getValue().trim();
-        if (boxCommands.get(n).startsWith(MenuPayload.PAGE)) searched = text;
-        else if (text.isEmpty() || amounts.contains(boxes.get(n)) && text.matches("0+")) return; // no Plex at all; a setting can be 0
+        if (isSearch(boxCommands.get(n))) searched = text;
+        else if (text.isEmpty() || amounts.contains(boxes.get(n)) && boxCommands.get(n).startsWith(MenuPayload.CONFIRM) && text.matches("0+")) return; // no Plex at all; a setting can be 0
         boxes.get(n).setFocused(false);
+        if (boxCommands.get(n).startsWith(MenuPayload.CONFIRM)) text = text.replace('|', '/'); // it splits the question from the command
         run(boxCommands.get(n).replace("{}", text));
     }
 
@@ -1186,6 +1190,7 @@ public final class NeoplexScreen extends Screen {
         minecraft.player.connection.sendCommand(command);
         if (command.startsWith("gov building ") && (command.contains(" mark ") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
         if (command.startsWith("land buy") || command.startsWith("land split picked") || command.startsWith("land join picked") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
+        if (command.startsWith("gov land ")) { LandMap.clearPicked(); if (tab == 1) page = LandMap.page(); }
         if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
         refreshIn = 6; // ask for fresh numbers once the command has run
     }

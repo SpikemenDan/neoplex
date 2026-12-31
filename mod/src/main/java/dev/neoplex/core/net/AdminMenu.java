@@ -89,8 +89,7 @@ final class AdminMenu {
         Object cur = cv.get();
         a.add(Row.heading(name, pretty(cur, unit), CORAL));
         ModConfigSpec.ValueSpec spec = (ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath());
-        if (about == null && spec != null && spec.getComment() != null)
-            about = spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+        if (about == null) about = comment(spec);
         if (about != null && !about.isEmpty()) a.add(Row.note(about));
         if (spec != null && spec.getDefault() != null) a.add(Row.row("minecraft:compass", "Default", pretty(spec.getDefault(), unit), GREY));
         if (spec != null && spec.getRange() != null) a.add(Row.row("minecraft:compass", "Allowed", spec.getRange().toString().replace("Range: ", "").replace(" ~ ", " to "), GREY));
@@ -112,6 +111,19 @@ final class AdminMenu {
                     "From " + (cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur)) + " to {}. This changes it for everyone, right away.", "Change It", "ppadmin config set " + key + " {}")));
         }
         return a;
+    }
+
+    private static String comment(ModConfigSpec.ValueSpec spec) {
+        return spec == null || spec.getComment() == null ? null : spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+    }
+
+    /** A setting as people know it: its name, icon and what it does. Settings nobody changes often go by their key. */
+    @SuppressWarnings("unchecked")
+    static String[] about(String key) {
+        for (String[] c : COMMON) if (c[0].equalsIgnoreCase(key)) return new String[] {c[1], c[3], c[4]};
+        var cv = ConfigCommands.all().get(key);
+        String text = cv == null ? null : comment((ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath()));
+        return new String[] {key, "minecraft:compass", text == null ? "" : text};
     }
 
     static String pretty(Object v, String unit) {
