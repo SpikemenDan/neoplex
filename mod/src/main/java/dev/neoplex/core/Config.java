@@ -19,7 +19,6 @@ public final class Config {
 
     // Bank and credit
     public static final ModConfigSpec.LongValue LAND_REPOSSESS_DEBT;
-    public static final ModConfigSpec.BooleanValue AUTO_REPAY_FROM_BANK;
     public static final ModConfigSpec.IntValue TERMINAL_RANGE;
     public static final ModConfigSpec.BooleanValue TERMINALS_GOVERNMENT_ONLY;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> REMOVED_RECIPES;
@@ -119,7 +118,6 @@ public final class Config {
 
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
-    public static final ModConfigSpec.BooleanValue PAY_DEBT_FIRST;
 
     // Government, wages and votes
     public static final ModConfigSpec.LongValue WAGE_BASE;
@@ -144,7 +142,7 @@ public final class Config {
     public static final ModConfigSpec.LongValue PROTECTION_DAILY_FEE;
     public static final ModConfigSpec.IntValue PROTECTION_JOIN_DAYS;
     public static final ModConfigSpec.BooleanValue PROTECTION_CHARGE_LOGIN_DAYS_ONLY;
-    public static final ModConfigSpec.LongValue PROTECTION_RESERVE_DAYS;
+    public static final ModConfigSpec.IntValue PROTECTION_CHANCE_MINUTES;
     public static final ModConfigSpec.DoubleValue DEATH_CARRIED_PERCENT, DEATH_CASH_PERCENT;
     public static final ModConfigSpec.BooleanValue DEATH_COUNTS_CONTAINERS;
     public static final ModConfigSpec.BooleanValue FINES_REVOKE_PROTECTION;
@@ -180,8 +178,7 @@ public final class Config {
         b.pop();
 
         b.push("bank");
-        LAND_REPOSSESS_DEBT = b.comment("A Drifter whose debt is over this when land fees are billed loses one chunk a day (no refund)").defineInRange("landRepossessDebt", 1024L, 0L, Long.MAX_VALUE);
-        AUTO_REPAY_FROM_BANK = b.comment("Money in a player's bank pays off their debt automatically (checked every minute)").define("autoRepayFromBank", true);
+        LAND_REPOSSESS_DEBT = b.comment("A Drifter whose bank is further below zero than this when land fees are billed loses one chunk a day (no refund)").defineInRange("landRepossessDebt", 1024L, 0L, Long.MAX_VALUE);
         TERMINAL_RANGE = b.comment("/bank can deposit or withdraw coins only within this many blocks of a Numismatics bank terminal. 0 = anywhere.")
                 .defineInRange("terminalRange", 8, 0, 64);
         TERMINALS_GOVERNMENT_ONLY = b.comment("Only ops can place bank terminals. Off: anyone can place one they bought, and it becomes their ATM")
@@ -208,11 +205,11 @@ public final class Config {
 
         b.push("deathPenalty");
         PROTECTED_KEEP_XP = b.comment("Settlers also keep their XP").define("protectedKeepXp", true);
-        DEBT_REVOKES_PROTECTION = b.comment("A Settler whose death penalty leaves them in debt loses protection (they keep that death's items)")
+        DEBT_REVOKES_PROTECTION = b.comment("A Settler whose death penalty takes their bank below zero loses protection (they keep that death's items)")
                 .define("debtRevokesProtection", false);
-        DEBT_GRACE_HOURS = b.comment("Hours to pay the debt off before protection is lost. Paying in time keeps protection. 0 = instantly.")
+        DEBT_GRACE_HOURS = b.comment("Hours to bring the bank back up before protection is lost. Doing it in time keeps protection. 0 = instantly.")
                 .defineInRange("debtGraceHours", 24, 0, 24 * 14);
-        DEBT_REVOKE_THRESHOLD = b.comment("Only revoke when total debt after the death is above this. 0 = any debt.")
+        DEBT_REVOKE_THRESHOLD = b.comment("Only revoke when the bank is further below zero than this. 0 = anything below zero.")
                 .defineInRange("debtRevokeThreshold", 0L, 0L, Long.MAX_VALUE);
         b.pop();
 
@@ -273,8 +270,8 @@ public final class Config {
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
         PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Drifters need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
         PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 64L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 8L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
+        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees take the bank below zero.").defineInRange("plundererDailyFeePerChunk", 8L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's bank is too far below zero at billing (landRepossessDebt), the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
                 .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold", "betterstrongholds:stronghold"), () -> "", o -> o instanceof String);
         STRUCTURE_BUFFER_CHUNKS = b.comment("Also refuse this many chunks around those structures, so the edge cannot be mapped").defineInRange("structureBufferChunks", 2, 0, 16);
@@ -296,7 +293,6 @@ public final class Config {
         b.push("market");
         STARTING_TREASURY = b.comment("Money the treasury starts with on a new world. After that, new money only comes from shipping to the Mainland,",
                         "so the market can buy from the first players.").defineInRange("startingTreasury", 8_000L, 0L, Long.MAX_VALUE);
-        PAY_DEBT_FIRST = b.comment("Government payments settle the player's debt before reaching their bank").define("paysDebtFirst", true);
         EMPTY_PRICE_MULTIPLIER = b.comment("Price of an item when the warehouse holds none, as a multiple of its base value.",
                         "At the target stock the price is the base value; above it the price keeps falling toward zero (no floor).")
                 .defineInRange("emptyPriceMultiplier", 2.0, 1.01, 100.0);
@@ -486,14 +482,14 @@ public final class Config {
         b.pop();
 
         b.push("display");
-        BALANCE_SIDEBAR = b.comment("Show each player without Neoplex Core their own bank balance and debt in the scoreboard sidebar. Players with Core get the status display instead, whatever this says (they hide it with J)").define("balanceSidebar", true);
+        BALANCE_SIDEBAR = b.comment("Show each player without Neoplex Core their own bank balance in the scoreboard sidebar. Players with Core get the status display instead, whatever this says (they hide it with J)").define("balanceSidebar", true);
         b.pop();
 
         b.push("protection_fee");
-        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Settler. If a Settler can't pay it from bank plus coins, they become a Drifter.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
+        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Settler. It comes from the bank only. A Settler whose bank can't cover it becomes a Drifter.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
         PROTECTION_JOIN_DAYS = b.comment("The one-time fee to become Settler is this many days of the daily fee").defineInRange("protectionJoinDays", 7, 0, 365);
         PROTECTION_CHARGE_LOGIN_DAYS_ONLY = b.comment("Charge the daily fee only for days the player logs in (false = every day, offline too, from the bank)").define("protectionChargeLoginDaysOnly", true);
-        PROTECTION_RESERVE_DAYS = b.comment("Automatic debt repayment leaves this many days of the insurance in a Settler's bank").defineInRange("protectionReserveDays", 1L, 0L, 30L);
+        PROTECTION_CHANCE_MINUTES = b.comment("Minutes of play a Settler whose bank can't cover a due fee has to put it in before they become a Drifter. 0 = at once.").defineInRange("protectionChanceMinutes", 30, 0, 24 * 60);
         b.pop();
 
         b.push("death_cost");
@@ -503,7 +499,7 @@ public final class Config {
         b.pop();
 
         b.push("court");
-        FINES_REVOKE_PROTECTION = b.comment("Unpaid court fines and taxes that become debt start a countdown to becoming a Drifter (paying the debt stops it)").define("finesRevokeProtection", true);
+        FINES_REVOKE_PROTECTION = b.comment("A court fine that takes a bank below zero starts a countdown to becoming a Drifter (bringing it back to 0 stops it)").define("finesRevokeProtection", true);
         FINES_GRACE_HOURS = b.comment("Hours to pay an unpaid fine or tax before becoming a Drifter").defineInRange("finesGraceHours", 24, 0, 24 * 14);
         b.pop();
 

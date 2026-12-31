@@ -1,5 +1,6 @@
 package dev.neoplex.core.economy;
 
+import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,52 +32,58 @@ public final class Payments {
 
     public static boolean canAfford(MinecraftServer server, ServerPlayer player, long amount, String category) {
         if (cashOnly(category)) return Economies.get().carried(player) >= amount;
-        return bankOnly(category) ? Economies.get().bank(player.getUUID()) >= amount : canAfford(server, player, amount);
+        return bankOnly(category) ? Economies.get().bank(player.getUUID()) >= amount && !BankService.below(server, player.getUUID()) : canAfford(server, player, amount);
     }
 
     /**
-     * Bank first, then carried coins (if online), unless the player chose cash first at a bank. Any shortfall becomes
-     * debt owed to the treasury.
+     * Bank first, then carried coins (if online), unless the player chose cash first at a bank. Any shortfall takes the
+     * bank below zero: debt owed to the treasury.
      */
     public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category) {
-        return chargeWithDebt(server, id, onlineOrNull, amount, category, 0);
+        return chargeWithDebt(server, id, onlineOrNull, amount, category, Statement.bill(category), 0, "");
     }
 
-    /** Same, but never takes the last keepInBank from the bank: what can't be covered otherwise becomes debt. */
-    public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category, long keepInBank) {
+    /** Same, with what the player's money log says about it. */
+    public static Charge chargeWithDebt(MinecraftServer server, UUID id, ServerPlayer onlineOrNull, long amount, String category, Statement.Kind kind, int count, String note) {
         Economy eco = Economies.get();
         if (cashOnly(category) && onlineOrNull != null) { // never touches the bank and never makes debt
             long cash = eco.takeCarried(onlineOrNull, amount);
             Treasury.receive(server, category, cash);
+            Statement.add(server, id, kind, cash, count, note);
             return new Charge(0, cash, 0);
         }
         if (bankOnly(category)) onlineOrNull = null; // never takes carried coins
         boolean cashFirst = onlineOrNull != null && PPData.get(server).player(id).cashFirst;
-        long usableBank = Math.max(0, eco.bank(id) - Math.max(0, keepInBank));
         long bank, carried;
         if (cashFirst) {
             carried = eco.takeCarried(onlineOrNull, amount);
-            bank = eco.withdrawBank(id, Math.min(usableBank, amount - carried));
+            bank = eco.withdrawBank(id, amount - carried);
         } else {
-            bank = eco.withdrawBank(id, Math.min(usableBank, amount));
+            bank = eco.withdrawBank(id, amount);
             carried = onlineOrNull != null ? eco.takeCarried(onlineOrNull, amount - bank) : 0;
         }
         Treasury.receive(server, category, bank + carried);
         long shortfall = amount - bank - carried;
-        if (shortfall > 0) {
-            PPData d = PPData.get(server);
-            d.player(id).debt += shortfall;
-            if (Treasury.disappears(category)) d.player(id).vanishDebt += shortfall; // repaid later, it disappears too
-            d.setDirty();
-        }
+        if (shortfall > 0) owe(server, id, shortfall, category);
+        Statement.add(server, id, kind, amount, count, note);
         return new Charge(bank, carried, Math.max(0, shortfall));
     }
 
+    /** Takes a bank below zero by this much. */
+    private static void owe(MinecraftServer server, UUID id, long amount, String category) {
+        PPData d = PPData.get(server);
+        d.player(id).debt += amount;
+        if (Treasury.disappears(category)) d.player(id).vanishDebt += amount; // repaid later, it disappears too
+        d.setDirty();
+    }
+
     /** Charge only if fully affordable. Returns false and takes nothing otherwise. */
-    public static boolean tryCharge(MinecraftServer server, ServerPlayer player, long amount, String category) {
+    public static boolean tryCharge(MinecraftServer server, ServerPlayer player, long amount, String category) { return tryCharge(server, player, amount, category, ""); }
+
+    public static boolean tryCharge(MinecraftServer server, ServerPlayer player, long amount, String category, String note) {
         if (amount <= 0) return true;
         if (!canAfford(server, player, amount, category)) return false;
-        chargeWithDebt(server, player.getUUID(), player, amount, category);
+        chargeWithDebt(server, player.getUUID(), player, amount, category, Statement.bill(category), 0, note);
         return true;
     }
 

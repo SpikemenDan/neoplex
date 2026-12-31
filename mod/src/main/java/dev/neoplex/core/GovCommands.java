@@ -339,9 +339,12 @@ public final class GovCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         long n = LongArgumentType.getLong(c, "amount");
         MinecraftServer server = c.getSource().getServer();
+        String below = dev.neoplex.core.bank.BankService.refuse(server, p.getUUID(), "donate");
+        if (below != null) return say(c, below);
         if (Economies.get().bank(p.getUUID()) < n) return say(c, "You don't have " + Economies.fmt(n) + " in your bank.");
         long got = Economies.get().withdrawBank(p.getUUID(), n);
         Treasury.receive(server, Treasury.DONATION, got);
+        dev.neoplex.core.economy.Statement.add(server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.DONATION, got);
         Government.announce(server, p.getGameProfile().getName() + " donated " + Economies.fmt(got) + " to the government.");
         Warehouse.log(server, "[gov] " + p.getGameProfile().getName() + " donated " + got);
         return say(c, "Donated " + Economies.fmt(got) + " to the government. Thank you. Donations can't be taken back.");
@@ -354,11 +357,11 @@ public final class GovCommands {
     private static int fineWith(CommandContext<CommandSourceStack> c, GameProfile g, long n, String why) {
         MinecraftServer server = c.getSource().getServer();
         ServerPlayer target = server.getPlayerList().getPlayer(g.getId());
-        var ch = Payments.chargeWithDebt(server, g.getId(), target, n, Treasury.PENALTY);
+        var ch = Payments.chargeWithDebt(server, g.getId(), target, n, Treasury.PENALTY, dev.neoplex.core.economy.Statement.Kind.FINE, 0, why);
         if (ch.toDebt() > 0) dev.neoplex.core.rules.StatusService.startDebtCountdown(server, g.getId(), "a court fine");
         Warehouse.log(server, "[court] " + c.getSource().getTextName() + " fined " + g.getName() + " " + n + ": " + why);
         if (target != null) target.sendSystemMessage(dev.neoplex.core.Theme.msg("You were fined " + Economies.fmt(n) + ": " + why + "."));
-        return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? " (" + Economies.fmt(ch.toDebt()) + " became debt)." : "."));
+        return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? ". Their bank is at " + Economies.fmt(dev.neoplex.core.bank.BankService.balance(server, g.getId())) + " now." : "."));
     }
 
 

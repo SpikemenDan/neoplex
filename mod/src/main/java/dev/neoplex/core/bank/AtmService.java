@@ -4,6 +4,7 @@ import dev.neoplex.core.Config;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Economy;
+import dev.neoplex.core.economy.Statement;
 import dev.neoplex.core.economy.Treasury;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
@@ -134,19 +135,22 @@ public final class AtmService {
     /** Owner's account pays the player (deposit). */
     private static void ownerPays(MinecraftServer server, Context c, UUID player, long amount) {
         if (amount <= 0) return;
-        if (c.government()) Economies.get().depositBank(player, amount); // coins became bank money
-        else { Economies.get().withdrawBank(c.owner(), amount); Economies.get().depositBank(player, amount); }
+        if (!c.government()) Economies.get().withdrawBank(c.owner(), amount); // at the government's, coins became bank money
+        Statement.credit(server, player, Statement.Kind.DEPOSIT, amount);
     }
 
     /** Player's account pays the owner (withdrawal). */
     private static void playerPays(MinecraftServer server, Context c, UUID player, long amount, long fee) {
         Economy eco = Economies.get();
         eco.withdrawBank(player, amount + fee);
+        Statement.add(server, player, Statement.Kind.WITHDRAWAL, amount);
+        Statement.add(server, player, Statement.Kind.BANK_FEE, fee);
         if (c.government()) {
             if (fee > 0) Treasury.receive(server, Treasury.FEES, fee); // the government bank charges no fee today
         } else {
             long tax = Math.round(fee * c.taxShare());
-            eco.depositBank(c.owner(), amount + fee - tax);
+            Statement.credit(server, c.owner(), Statement.Kind.ATM_IN, amount);
+            Statement.credit(server, c.owner(), Statement.Kind.ATM_FEES, fee - tax);
             if (tax > 0) Treasury.receive(server, Treasury.FEES, tax);
         }
     }
@@ -208,6 +212,11 @@ public final class AtmService {
         tax = c.government() ? 0 : Math.round(fee * c.taxShare());
         ownerPays(server, c, p.getUUID(), moved - fee);
         if (tax > 0) { Economies.get().withdrawBank(c.owner(), tax); Treasury.receive(server, Treasury.FEES, tax); }
+        Statement.add(server, p.getUUID(), Statement.Kind.BANK_FEE, fee);
+        if (!c.government()) { // the coins are in the owner's drawer now
+            Statement.add(server, c.owner(), Statement.Kind.ATM_OUT, moved);
+            Statement.add(server, c.owner(), Statement.Kind.ATM_FEES, fee - tax);
+        }
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " deposited " + moved + " at " + c.drawer() + " fee " + fee);
         noteDrawer(server, c.drawer());
         return "Deposited " + Economies.fmt(moved) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")." : ".");
@@ -259,6 +268,8 @@ public final class AtmService {
         }
         long amount = (long) value * n;
         long fee = feeOn(c, amount);
+        String below = BankService.refuse(server, p.getUUID(), "take money out");
+        if (below != null) return below;
         if (Economies.get().bank(p.getUUID()) < amount + fee) return "Not enough money in your account (" + Economies.fmt(amount + fee) + " with the fees).";
         int left = n;
         for (int i = 0; i < h.getSlots() && left > 0; i++) {

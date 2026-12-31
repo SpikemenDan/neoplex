@@ -1,13 +1,13 @@
 package dev.neoplex.core.hud;
 
 import dev.neoplex.core.Config;
+import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.data.PlayerRecord;
 import dev.neoplex.core.economy.Economies;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.numbers.BlankFormat;
-import net.minecraft.network.protocol.game.ClientboundResetScorePacket;
 import net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket;
 import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket;
 import net.minecraft.network.protocol.game.ClientboundSetScorePacket;
@@ -50,11 +50,10 @@ public final class BalanceSidebar {
                 continue;
             }
             PlayerRecord r = PPData.get(server).player(p.getUUID());
-            String bank = "Bank: " + Economies.fmt(Economies.get().bank(p.getUUID()));
+            String bank = "Bank: " + Economies.fmt(BankService.balance(server, p.getUUID()));
             String carried = "Cash: " + Economies.fmt(Economies.get().carried(p));
-            String debt = r.debt > 0 ? "Debt: " + Economies.fmt(r.debt) : "";
             String status = r.status.pretty() + (r.pendingStatus != null ? " (changing)" : "");
-            String key = bank + carried + debt + status;
+            String key = bank + carried + status;
             if (key.equals(LAST.get(p.getUUID()))) continue;
             if (!LAST.containsKey(p.getUUID())) {
                 p.connection.send(new ClientboundSetObjectivePacket(OBJECTIVE, ClientboundSetObjectivePacket.METHOD_ADD));
@@ -62,10 +61,8 @@ public final class BalanceSidebar {
             }
             LAST.put(p.getUUID(), key);
             line(p, "a", 4, Component.literal(status).withStyle(r.status.name().equals("PROTECTED") ? ChatFormatting.GREEN : ChatFormatting.RED));
-            line(p, "b", 3, Component.literal(bank).withStyle(dev.neoplex.core.Theme.ACCENT));
+            line(p, "b", 3, r.debt > 0 ? Component.literal(bank).withStyle(ChatFormatting.RED) : Component.literal(bank).withStyle(dev.neoplex.core.Theme.ACCENT));
             line(p, "c", 2, Component.literal(carried).withStyle(ChatFormatting.WHITE));
-            if (!debt.isEmpty()) line(p, "d", 1, Component.literal(debt).withStyle(ChatFormatting.RED));
-            else p.connection.send(new ClientboundResetScorePacket("d", OBJ));
         }
     }
 

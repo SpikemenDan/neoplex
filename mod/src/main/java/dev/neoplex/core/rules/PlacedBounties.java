@@ -40,8 +40,9 @@ public final class PlacedBounties {
     /** A player places a bounty, paid from their bank first, then carried coins. */
     public static String placeByPlayer(MinecraftServer server, ServerPlayer placer, ServerPlayer target, long amount) {
         String bad = check(server, placer.getUUID(), target, amount);
+        if (bad == null) bad = dev.neoplex.core.bank.BankService.refuse(server, placer.getUUID(), "place bounties");
         if (bad != null) return bad;
-        if (!Payments.tryCharge(server, placer, amount, Treasury.BOUNTY_HELD)) return "Your bank doesn't have " + Economies.fmt(amount) + ". Bounties are paid from the bank.";
+        if (!Payments.tryCharge(server, placer, amount, Treasury.BOUNTY_HELD, target.getGameProfile().getName())) return "Your bank doesn't have " + Economies.fmt(amount) + ". Bounties are paid from the bank.";
         PPData d = PPData.get(server);
         d.treasury -= amount; // tryCharge handed it to the treasury; it is held instead
         add(server, d, placer.getUUID(), target, amount);
@@ -112,7 +113,7 @@ public final class PlacedBounties {
         addHeld(d, -n);
         UUID placer = b.getUUID("placer");
         if (placer.equals(GOV)) d.treasury += n;
-        else Economies.get().depositBank(placer, n);
+        else dev.neoplex.core.economy.Statement.credit(server, placer, dev.neoplex.core.economy.Statement.Kind.REFUND, n, 0, "Bounty on " + b.getString("targetName"));
         Treasury.flow(server, Treasury.BOUNTY_HELD, -n);
     }
 
@@ -143,7 +144,7 @@ public final class PlacedBounties {
             if (killer.equals(placer) || Opac.sameParty(server, killer, placer) || Opac.sameParty(server, killer, victim.getUUID())) continue;
             long n = b.getLong("amount");
             addHeld(d, -n);
-            Economies.get().depositBank(killer, n);
+            dev.neoplex.core.economy.Statement.credit(server, killer, dev.neoplex.core.economy.Statement.Kind.BOUNTY, n);
             Treasury.flow(server, Treasury.BOUNTY, n);
             won += n;
             l.remove(i);

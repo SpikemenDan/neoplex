@@ -13,11 +13,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import java.time.LocalDate;
 import java.util.Map;
 import java.util.UUID;
 
-/** Debt upkeep (interest, automatic repayment) and the bank-terminal rules. */
+/** A bank is one number that can go below zero (PlayerRecord.debt holds that part), and the bank-terminal rules. */
 public final class BankService {
     public static final ResourceLocation TERMINAL_ID = ResourceLocation.parse("numismatics:bank_terminal");
 
@@ -39,38 +38,64 @@ public final class BankService {
         return false;
     }
 
-    /** Pays debt from the bank. Returns the amount repaid. */
-    public static long repayFromBank(MinecraftServer server, UUID id, long max) {
-        PPData d = PPData.get(server);
-        PlayerRecord r = d.player(id);
-        long want = Math.min(max, r.debt);
-        if (want <= 0) return 0;
-        long paid = Economies.get().withdrawBank(id, want);
-        if (paid > 0) {
-            r.debt -= paid;
-            dev.neoplex.core.economy.Treasury.receive(server, dev.neoplex.core.economy.Treasury.DEBT_REPAID, paid);
-            dev.neoplex.core.economy.Treasury.vanishRepaid(server, r, paid);
-            d.setDirty();
-        }
-        return paid;
+    /** The one number a player sees as their bank: below zero while they owe the government. */
+    public static long balance(MinecraftServer server, UUID id) {
+        return Economies.get().bank(id) - owed(server, id);
     }
 
-    /** Called once a minute. */
-    public static void tick(MinecraftServer server) {
+    /** How far below zero a bank is, or 0. */
+    public static long owed(MinecraftServer server, UUID id) {
+        PlayerRecord r = PPData.get(server).players.get(id);
+        return r == null ? 0 : r.debt;
+    }
+
+    public static boolean below(MinecraftServer server, UUID id) { return owed(server, id) > 0; }
+
+    /** Why something is closed to a player whose bank is below zero, or null if it isn't. what: "buy land". */
+    public static String refuse(MinecraftServer server, UUID id, String what) {
+        long owed = owed(server, id);
+        return owed <= 0 ? null : "Your bank is at " + Economies.fmt(-owed) + ". Bring it back to 0 to " + what + ".";
+    }
+
+    /** What the last settle of each bank put toward its debt, for the money log's line about where that money came from. */
+    private static final Map<UUID, Long> SETTLED = new java.util.HashMap<>();
+
+    public static long takeSettled(UUID id) { Long n = SETTLED.remove(id); return n == null ? 0 : n; }
+
+    /**
+     * Money that reaches a bank below zero pays that off first, so a bank never holds money and owes some at once.
+     * Runs whenever a balance changes, whoever changed it.
+     */
+    public static void settle(MinecraftServer server, UUID id) {
         PPData d = PPData.get(server);
-        for (Map.Entry<UUID, PlayerRecord> e : d.players.entrySet()) {
-            PlayerRecord r = e.getValue();
-            if (r.debt <= 0) continue;
-            if (Config.AUTO_REPAY_FROM_BANK.get()) {
-                long keep = r.status == dev.neoplex.core.data.Status.PROTECTED ? dev.neoplex.core.rules.ProtectionFee.reserve() : 0; // leave the next protection fee
-                long paid = repayFromBank(server, e.getKey(), Math.min(r.debt, Math.max(0, Economies.get().bank(e.getKey()) - keep)));
-                ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                if (paid > 0 && p != null) {
-                    dev.neoplex.core.Notify.bar(p, Economies.fmt(paid) + " paid off debt. Debt left: " + Economies.fmt(r.debt));
-                }
-            }
+        PlayerRecord r = d.players.get(id);
+        if (r == null || r.debt <= 0) return;
+        long n = Math.min(r.debt, Economies.get().bank(id));
+        if (n <= 0) return;
+        r.debt -= n; // first: taking the money out changes the balance, which runs this again
+        long paid = Economies.get().withdrawBank(id, n);
+        r.debt += n - paid;
+        dev.neoplex.core.economy.Treasury.receive(server, dev.neoplex.core.economy.Treasury.DEBT_REPAID, paid);
+        dev.neoplex.core.economy.Treasury.vanishRepaid(server, r, paid);
+        SETTLED.merge(id, paid, Long::sum);
+        d.setDirty();
+    }
+
+    /**
+     * When the rules start in a world. Before 0.29 a bank could hold a day's insurance beside a debt: the two become one
+     * number, and those players get the pass a death gives, so nobody loses their insurance to the change itself.
+     */
+    public static void start(MinecraftServer server) {
+        for (Map.Entry<UUID, PlayerRecord> e : PPData.get(server).players.entrySet()) {
+            if (e.getValue().debt <= 0 || Economies.get().bank(e.getKey()) <= 0) continue;
+            settle(server, e.getKey());
+            takeSettled(e.getKey());
+            e.getValue().diedSinceFee = true;
         }
     }
+
+    /** Forgets this world's state when the server stops (one game run can open several worlds). */
+    public static void resetForNewWorld() { SETTLED.clear(); }
 
     private BankService() {}
 }

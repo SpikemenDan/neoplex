@@ -57,8 +57,10 @@ final class BountyMenu {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Players", PLACE));
         rows.add(Row.section("Bounty on " + who.name()));
-        rows.add(Row.row(COIN, "Bank", Economies.fmt(Economies.get().bank(p.getUUID())), WHITE));
-        rows.add(Row.amount("Amount", Config.PLACED_BOUNTY_MIN.get(), "Place", Row.confirm("Put {} Plex on " + who.name() + "?",
+        long bank = dev.neoplex.core.bank.BankService.balance(p.server, p.getUUID());
+        rows.add(Row.row(COIN, "Bank", Economies.fmt(bank), bank < 0 ? RED : WHITE));
+        if (bank < 0) rows.add(Row.note(dev.neoplex.core.bank.BankService.refuse(p.server, p.getUUID(), "place bounties")));
+        else rows.add(Row.amount("Amount", Config.PLACED_BOUNTY_MIN.get(), "Place", Row.confirm("Put {} Plex on " + who.name() + "?",
                 "You pay it from your bank now, and everyone is told. If nobody claims it in " + Config.PLACED_BOUNTY_HOURS.get() + " hours, it comes back.", "Pay {} Plex", "bounty place " + who.name() + " {}")));
         return rows;
     }

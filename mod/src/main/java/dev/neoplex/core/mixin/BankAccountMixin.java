@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.UUID;
@@ -56,6 +57,28 @@ public abstract class BankAccountMixin implements BalanceAccess {
     private void neoplex$deductCoinOnCredit(Coin coin, int count, ReasonHolder reason, CallbackInfoReturnable<Boolean> cir) {
         if (!dev.neoplex.core.Gate.on) return;
         neoplex$tryCredit(coin.toSpurs(count), cir);
+    }
+
+    /** Whoever changes a balance (this mod, a shop, a depositor, a command): a bank below zero is paid up first. */
+    @Inject(method = "setBalance", at = @At("RETURN"))
+    private void neoplex$settle(int balance, CallbackInfo ci) {
+        if (dev.neoplex.core.Gate.on && neoplex$isPlayerAccount()) CreditHooks.changed(id);
+    }
+
+    /** What Numismatics itself pays in: a shop, depositor or salepoint with this player's card. */
+    @Inject(method = "deposit(I)V", at = @At("RETURN"))
+    private void neoplex$logDeposit(int amount, CallbackInfo ci) {
+        if (dev.neoplex.core.Gate.on && neoplex$isPlayerAccount()) CreditHooks.paidIn(id, amount);
+    }
+
+    @Inject(method = "deduct(ILdev/ithundxr/createnumismatics/content/backend/ReasonHolder;)Z", at = @At("RETURN"))
+    private void neoplex$logCard(int amount, ReasonHolder reason, CallbackInfoReturnable<Boolean> cir) {
+        if (dev.neoplex.core.Gate.on && neoplex$isPlayerAccount() && cir.getReturnValueZ()) CreditHooks.paidByCard(id, amount);
+    }
+
+    @Inject(method = "deduct(Ldev/ithundxr/createnumismatics/content/backend/Coin;ILdev/ithundxr/createnumismatics/content/backend/ReasonHolder;)Z", at = @At("RETURN"))
+    private void neoplex$logCardCoins(Coin coin, int count, ReasonHolder reason, CallbackInfoReturnable<Boolean> cir) {
+        if (dev.neoplex.core.Gate.on && neoplex$isPlayerAccount() && cir.getReturnValueZ()) CreditHooks.paidByCard(id, coin.toSpurs(count));
     }
 
     /** Only steps in when the balance is short: empties the account and puts the rest on the owner's debt. */

@@ -31,6 +31,9 @@ public final class NumismaticsEconomy implements Economy {
         COINS.put("numismatics:spur", 1);
     }
 
+    /** True while this mod makes a deposit, so the money log only adds a line of its own for the ones Numismatics makes. */
+    public static boolean OURS;
+
     @Override public String name() { return "numismatics"; }
 
     private static BankAccount account(UUID player) {
@@ -69,7 +72,9 @@ public final class NumismaticsEconomy implements Economy {
     public void depositBank(UUID player, long amount) {
         if (amount <= 0) return;
         BankAccount acc = account(player);
-        acc.deposit((int) Math.min(amount, Integer.MAX_VALUE - (long) acc.getBalance()));
+        OURS = true;
+        try { acc.deposit((int) Math.min(amount, Integer.MAX_VALUE - (long) acc.getBalance())); }
+        finally { OURS = false; }
         acc.markDirty();
     }
 
