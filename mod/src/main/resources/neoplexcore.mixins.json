@@ -24,6 +24,8 @@
     "RightClickHarvestAreaMixin",
     "HoeAreaMixin",
     "CryingPortalFrameMixin",
+    "OddPortalLightMixin",
+    "OddPortalStaysMixin",
     "NumismaticsVendorMixin",
     "NumismaticsShopOwnerAccess",
     "RecruitsPaymentMixin",
