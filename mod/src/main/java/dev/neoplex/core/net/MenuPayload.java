@@ -26,6 +26,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int HALF = 1;
     /** A LINK whose icon starts with this is a market's goods, drawn as slots like the inside of a chest: "item=price;item=price;...". A price like "64 for 16 Plex" puts the 64 on the item, like a stack; "5/320" is a stock and its normal amount, written beside the item. Older games draw the link. */
     public static final String SLOTS = "slots:";
+    /** An INPUT's color when its box takes a whole amount of Plex: only digits. Older games take any text, and the command refuses what isn't a number. */
+    public static final int AMOUNT = 1;
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
     /** A command the player's own game handles: switches the border glow on or off (client setting, no packet). */
@@ -56,7 +58,7 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
 
     public record Row(int kind, String icon, String label, String value, int color, String command) {
         /** The same row with its words in Title Case, as the menu shows them. */
-        public Row titled() { return new Row(kind, icon, tc(label), tc(value), color, command); }
+        public Row titled() { return new Row(kind, icon, icon.equals("minecraft:player_head") ? label : tc(label), tc(value), color, command); } // a player's name stays as it is
         public static Row heading(String label, String value, int color) { return new Row(HEADING, "", label, value, color, ""); }
         public static Row row(String icon, String label, String value, int color) { return new Row(ROW, icon, label, value, color, ""); }
         public static Row button(String label, String command) { return new Row(BUTTON, "", label, "", 0, command); }
@@ -71,6 +73,8 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
         public static Row input(String label, String current, String command) { return new Row(INPUT, "", label, current, 0, command); }
         /** The same, with its button named (older games show "Save"). */
         public static Row input(String label, String current, String button, String command) { return new Row(INPUT, button, label, current, 0, command); }
+        /** An amount of Plex to type, with the button that uses it: {} in the command, and in a question it asks first, is what was typed. */
+        public static Row amount(String label, long start, String button, String command) { return new Row(INPUT, button, label, "" + start, AMOUNT, command); }
         public static Row bar(long now, long normal) { return new Row(BAR, "", "", now + "/" + normal, 0, ""); }
         public static Row chart(String values, int bundle) { return new Row(CHART, "", "", values, bundle, ""); }
         public static Row link(String icon, String label, String value, int color, String command) { return new Row(LINK, icon, label, value, color, command); }

@@ -72,6 +72,7 @@ public final class NeoplexCore {
         Gate.stopped();
         // One game run can open several worlds: forget everything this one held in memory.
         dev.neoplex.core.land.LandNames.resetForNewWorld();
+        dev.neoplex.core.land.Lands.resetForNewWorld();
         dev.neoplex.core.rules.ZoneService.resetForNewWorld();
         Events.resetForNewWorld();
         dev.neoplex.core.hud.BalanceSidebar.resetForNewWorld();
