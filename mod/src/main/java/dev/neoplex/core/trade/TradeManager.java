@@ -76,6 +76,19 @@ public final class TradeManager {
         return null;
     }
 
+    /** Who asked this player to trade, or null. */
+    public static UUID askedBy(UUID player) {
+        Request r = REQUESTS.get(player);
+        return r == null || r.expiresAt < System.currentTimeMillis() ? null : r.from;
+    }
+
+    /** Why these two can't trade right now, in a word or two for the menu, or null. */
+    public static String unable(ServerPlayer a, ServerPlayer b) {
+        if (SESSIONS.containsKey(b.getUUID())) return "Trading";
+        if (CombatTracker.isTagged(a.getUUID()) || CombatTracker.isTagged(b.getUUID())) return "In a Fight";
+        return cantTrade(a, b) == null ? null : "Too Far Away";
+    }
+
     static void ended(TradeSession s) {
         SESSIONS.values().removeIf(x -> x == s);
     }

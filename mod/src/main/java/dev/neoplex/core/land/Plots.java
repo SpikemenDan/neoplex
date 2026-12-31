@@ -191,7 +191,7 @@ public final class Plots {
                 List<ChunkPos> done = new ArrayList<>();
                 for (ChunkPos c : cs) {
                     if (mgr.get(dim, c.x, c.z) != null) break;
-                    if (mgr.claim(dim, me, 0, c.x, c.z, false) == null) break;
+                    if (mgr.claim(dim, me, -1, c.x, c.z, false) == null) break;
                     done.add(c);
                 }
                 if (done.size() < cs.size()) { for (ChunkPos c : done) mgr.unclaim(dim, c.x, c.z); continue; }
@@ -244,6 +244,7 @@ public final class Plots {
         var mgr = Opac.api(server).getServerClaimsManager();
         PPData d = PPData.get(server);
         long paid = 0;
+        var lands = Lands.touched(server, owner, dim, cs);
         BUSY.set(true);
         try {
             for (ChunkPos c : cs) {
@@ -255,6 +256,7 @@ public final class Plots {
             BUSY.set(false);
             Outskirts.forget(); // claims made straight through the API skip the claim listener
         }
+        Lands.tidy(server, owner, lands);
         d.setDirty();
         if (!refund) return 0;
         long back = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
@@ -265,16 +267,17 @@ public final class Plots {
     /** "menu" means what the player picked on the Land map (only the unowned or only the owned part); otherwise "x,z x,z ...". */
     public static List<long[]> picked(ServerPlayer p, String arg, boolean owned) {
         if (!arg.trim().equals("menu")) return parse(arg);
-        var mgr = Opac.api(p.getServer()).getServerClaimsManager();
-        ResourceLocation dim = p.serverLevel().dimension().location();
-        List<long[]> out = new ArrayList<>();
-        for (long[] c : PICKED.getOrDefault(p.getUUID(), List.of())) {
-            var claim = mgr.get(dim, (int) c[0], (int) c[1]);
-            boolean mine = claim != null && p.getUUID().equals(claim.getPlayerId());
-            if (owned ? mine : claim == null) out.add(c);
-        }
+        List<long[]> all = PICKED.getOrDefault(p.getUUID(), List.of());
         PICKED.remove(p.getUUID());
-        return out;
+        return owned ? owned(p, all) : all.stream().filter(c -> owner(p, c) == null).toList();
+    }
+
+    /** Those of these chunks that are the player's own. */
+    public static List<long[]> owned(ServerPlayer p, List<long[]> chunks) { return chunks.stream().filter(c -> p.getUUID().equals(owner(p, c))).toList(); }
+
+    private static UUID owner(ServerPlayer p, long[] c) {
+        var claim = Opac.api(p.server).getServerClaimsManager().get(p.serverLevel().dimension().location(), (int) c[0], (int) c[1]);
+        return claim == null ? null : claim.getPlayerId();
     }
 
     /** Parses "x,z x,z ..." (chunk coordinates). */
