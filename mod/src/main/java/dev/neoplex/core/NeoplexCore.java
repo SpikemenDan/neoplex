@@ -193,6 +193,16 @@ public final class NeoplexCore {
             Config.BASE_VALUES.set(vals);
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
+        // Saddles and name tags have recipes now, so they're worth what goes into them
+        if (!d.extra.getBoolean("craftedSaddles")) {
+            d.extra.putBoolean("craftedSaddles", true);
+            changed = true;
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            if (vals.removeAll(java.util.List.of("minecraft:name_tag=16", "minecraft:saddle=24"))) {
+                Config.BASE_VALUES.set(vals);
+                try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+            }
+        }
         if (changed) {
             d.setDirty();
             Config.SPEC.save();
