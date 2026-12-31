@@ -628,8 +628,8 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.28.0.jar"
-hash = "7ea455a08ccc3a2e5cebad4c63a4253cfb9613516fd9a6ff686f8468f149347d"
+file = "mods/neoplex-core-0.29.0.jar"
+hash = "74c366af4bb09ff9a2a9277517458db2a6947e7da0d2faebd4d1a2b42d61c30b"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
@@ -974,12 +974,40 @@ file = "moonlight-global-datapacks/neoplex-overrides/data/lootr/loot_table/rewar
 hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 
 [[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/minecraft/recipe/bell.json"
+hash = "2e7fef8c2a4b96e53fdf8cba16855ae56862e7b97e2b2a78279687ee56a1998f"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/minecraft/recipe/name_tag.json"
+hash = "82cda1f9cbcd9b4a0e0b86bcc09bf036dd1dc41225604d32e122fa56f6d7fece"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/minecraft/recipe/saddle.json"
+hash = "1d064d9601129055c4caa8b95940e160ba31e47d83c1afff5f327b674cba39cc"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/neoplex/advancement/recipes/gold_ingot.json"
+hash = "21fd61010f424f295a74a70331e207bb84bfb91e4de4619dbe950ddd559e1187"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/neoplex/advancement/recipes/leather.json"
+hash = "924b390e3b3331cbc611b470cc9dde6157aef9dd376f04a4ef03d9c3e689db08"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/neoplex/advancement/recipes/paper.json"
+hash = "1d237f541112c53529854f5ba0e9d6e7fa35872554ea69eacad5f23518e24968"
+
+[[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/data/numismatics/advancement/recipes/misc/crafting/salepoint.json"
 hash = "8977c75936b5219ae83fc02a5ea1bc1a63be45c3023feafa2ef902c2218c9d87"
 
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/data/numismatics/recipe/crafting/salepoint.json"
 hash = "8977c75936b5219ae83fc02a5ea1bc1a63be45c3023feafa2ef902c2218c9d87"
+
+[[files]]
+file = "moonlight-global-datapacks/neoplex-overrides/data/supplementaries/recipe/quiver.json"
+hash = "d9d31fe86f77b3b97d3d4e90163bbe8a6c52805e2af248094c47f2a7df49fe3e"
 
 [[files]]
 file = "moonlight-global-datapacks/neoplex-overrides/pack.mcmeta"

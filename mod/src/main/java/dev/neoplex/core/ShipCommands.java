@@ -43,12 +43,14 @@ public final class ShipCommands {
         // The government decides who gets a dock (user 2026-12-23: licences are the government's choice).
         d.register(literal("gov").then(literal("dock").requires(licensers())
                 .then(literal("add").then(argument("player", GameProfileArgument.gameProfile()).then(argument("pos", BlockPosArgument.blockPos()).executes(c -> {
-                    var g = GameProfileArgument.getGameProfiles(c, "player").iterator().next();
+                    var g = dev.neoplex.core.gov.PlayerArg.one(c);
                     return say(c, Shipping.addDock(c.getSource().getServer(), g.getId(), g.getName(), c.getSource().getLevel(),
                             BlockPosArgument.getLoadedBlockPos(c, "pos"), c.getSource().getTextName()));
                 }))))
                 .then(literal("remove").then(argument("pos", BlockPosArgument.blockPos()).executes(c ->
                         say(c, Shipping.removeDock(c.getSource().getServer(), c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos"), c.getSource().getTextName())))))
+                .then(literal("close").then(argument("dock", StringArgumentType.greedyString()).executes(c ->
+                        say(c, Shipping.removeDock(c.getSource().getServer(), StringArgumentType.getString(c, "dock"), c.getSource().getTextName())))))
                 .then(literal("list").executes(c -> say(c, Shipping.listDocks(c.getSource().getServer()))))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))

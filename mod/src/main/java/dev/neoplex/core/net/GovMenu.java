@@ -27,6 +27,8 @@ final class GovMenu {
         if (page.startsWith("b:") && page.indexOf('/') > 0) return part(p, page.substring(2, page.indexOf('/')), page.substring(page.indexOf('/') + 1));
         if (page.startsWith("b:")) return building(p, page.substring(2));
         if (page.equals("officials")) return officials(p);
+        if (page.startsWith("officials:")) { Role r = Role.parse(page.substring(10)); return r == null ? officials(p) : role(p, r); }
+        if (OfficeMenu.owns(page)) { List<Row> office = OfficeMenu.rows(p, page); if (office != null) return office; }
         var server = p.getServer();
         PPData d = PPData.get(server);
         List<Row> g = new ArrayList<>();
@@ -57,6 +59,8 @@ final class GovMenu {
         g.add(Row.section(""));
         g.add(Row.link("minecraft:golden_helmet", "Officials", filled + " of " + Role.values().size() + " Filled", GREY, MenuPayload.PAGE + "officials"));
 
+        OfficeMenu.links(g, p);
+
         g.add(Row.section("Donate"));
         g.add(Row.input("Plex to Give", "", "Donate", Row.confirm("Donate {} Plex?", "It goes into the treasury and can't be taken back.", "Donate", "gov donate {}")));
         return g;
@@ -75,12 +79,38 @@ final class GovMenu {
         g.add(Row.heading("Officials", "", CORAL));
         for (Role role : Role.values()) {
             var holders = Government.holders(server, role);
-            g.add(Row.row(roleIcon(role), role.pretty, holders.isEmpty() ? "Vacant" : String.join(", ", holders.stream().map(u -> d.player(u).lastName).toList()), holders.isEmpty() ? GREY : WHITE));
+            g.add(Row.link(roleIcon(role), role.pretty, holders.isEmpty() ? "Vacant" : String.join(", ", holders.stream().map(u -> d.player(u).lastName).toList()), holders.isEmpty() ? GREY : WHITE, MenuPayload.PAGE + "officials:" + role.name()));
         }
         if (!d.employees.isEmpty()) {
             g.add(Row.section("Employees"));
             for (UUID u : d.employees.keySet()) g.add(Row.row("minecraft:player_head", d.player(u).lastName, "", WHITE));
         }
+        return g;
+    }
+
+    /** What one office pays and may do. */
+    private static List<Row> role(ServerPlayer p, Role role) {
+        List<Row> g = new ArrayList<>();
+        g.add(Row.back("Officials", "officials"));
+        g.add(Row.heading(role.pretty, "", CORAL));
+        var holders = Government.holders(p.server, role);
+        int seats = Government.seats(role);
+        g.add(Row.row("minecraft:player_head", seats == 1 ? "Held by" : "Held by, " + seats + " Seats", holders.isEmpty() ? "Nobody" : String.join(", ", holders.stream().map(u -> PPData.get(p.server).player(u).lastName).toList()), holders.isEmpty() ? GREY : WHITE));
+        g.add(Row.row(COIN, "Pay", dev.neoplex.core.economy.Economies.fmt(Government.roleWage(p.server, role)) + " an Hour", WHITE));
+        List<String> can = new ArrayList<>();
+        for (Role.Perm x : Role.Perm.values()) if (x != Role.Perm.PROPOSE && (x == Role.Perm.HIRE ? Government.canHire(role) : role.can(x))) can.add(switch (x) {
+            case HIRE -> "Hire and pay employees";
+            case TREASURY -> "See the treasury";
+            case WAREHOUSE -> "Run the markets, warehouse and docks";
+            case BANK -> "Run the bank";
+            case LAND_WARRANTS -> "Buy government land and give land warrants";
+            case COURT -> "Fine players, and issue warrants and rule changes";
+            case ENFORCE -> "Place bounties and use court warrants";
+            case PROPOSE -> "";
+        });
+        if (role == Role.ECONOMIST) can.add("Make rule changes a justice approves");
+        if (!can.isEmpty()) g.add(Row.section("Can"));
+        for (String s : can) g.add(Row.row("minecraft:paper", s, "", WHITE));
         return g;
     }
 
@@ -165,6 +195,8 @@ final class GovMenu {
                 rows.add(Row.input("Name", name, "gov building " + id + " name {}"));
                 rows.add(Row.section(""));
                 if (kind.equals("market") || kind.equals("farm") || kind.equals("bank")) rows.add(Row.button("Replace the Counter Book", makeBook(id, name)));
+                if (kind.equals("bank") && Government.can(server, p.getUUID(), Role.Perm.BANK))
+                    rows.add(Row.button("Make an ATM the Government's", Row.confirm("Make This ATM the Government's?", "The one you're looking at becomes free to use, backed by the treasury. Whoever owns it now doesn't any more.", "Make It", "gov bank government")));
                 if (Government.can(server, p.getUUID(), Buildings.perm(kind)))
                     rows.add(Row.button("Remove Building", Row.confirm("Remove " + name + "?", "Its book stops working and its storage unlinks. Nothing inside is touched, and the land stays the government's.", "Remove It", "gov building " + id + " remove")));
             }

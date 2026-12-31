@@ -2,6 +2,17 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.59 (December 31, 2026)
+
+- **One bank balance:** debt is now your bank below zero, like -47. Anything you put in brings it back up, so there's no Pay Debt button.
+- **Below zero:** you can't buy land, place bounties, take money out or buy from the government market until it's back to 0. The farmer's market stays open, and what you sell is paid in coins.
+- **Insurance:** if your bank can't cover the day, you have 30 minutes of play to put it in before you become a Drifter.
+- **Money Log:** Status (J) shows what you earned, spent and lost, and how much went to debt.
+- **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
+- **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
+- **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
+- **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
+
 ## 0.1.58 (December 31, 2026)
 
 - **Selling:** every item in the market book has two buttons, one bundle and Sell All. Part stacks count together.

@@ -1,0 +1,24 @@
+{
+  "values": [
+    "#minecraft:is_explosion",
+    "#neoplexcore:cannon_shots",
+    "minecraft:in_fire",
+    "minecraft:campfire",
+    "minecraft:on_fire",
+    "minecraft:lava",
+    "minecraft:hot_floor",
+    "minecraft:lightning_bolt",
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "minecraft:dragon_breath",
+    "minecraft:sonic_boom",
+    "minecraft:falling_block",
+    "minecraft:falling_anvil",
+    "minecraft:falling_stalactite",
+    { "id": "createbigcannons:molten_metal", "required": false },
+    { "id": "supplementaries:cannonball", "required": false },
+    { "id": "supplementaries:player_cannonball", "required": false },
+    { "id": "ntgl:explosive", "required": false },
+    { "id": "loconautics:hose_spray", "required": false }
+  ]
+}

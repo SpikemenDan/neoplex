@@ -651,9 +651,10 @@ public final class Warehouse {
             long gap = stock(id) - d.expectedStock.getOrDefault(id, 0L);
             if (gap < 0) gap = Math.min(0, gap + Shipping.remaining(server, id)); // loaded for today's shipment, on its way to a dock
             if (gap != 0) gaps.put(id, gap);
+            if (!report) continue; // a look at it isn't one of the hourly checks
             if (Math.abs(gap) > tol) {
                 int strikes = d.auditStrikes.merge(id, 1, Integer::sum);
-                if (report && strikes == 3) {
+                if (strikes == 3) {
                     String msg = "[Audit] Warehouse stock of " + id + " is " + (gap < 0 ? "missing " + (-gap) : gap + " more than expected")
                             + " (expected " + d.expectedStock.getOrDefault(id, 0L) + ", counted " + stock(id) + ").";
                     log(server, msg);
