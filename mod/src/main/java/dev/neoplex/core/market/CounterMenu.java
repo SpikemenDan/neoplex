@@ -225,14 +225,23 @@ public final class CounterMenu extends ChestMenu {
         return new int[] {bundle, Math.min(all, Math.max(bundle, st.getCount() / bundle * bundle)), all};
     }
 
-    /** How many of exactly this item the player carries. */
+    /** Whether two stacks sell together: exact match normally, or matching item + same Vintage on a farmer's market counter. */
+    private boolean sameGood(ItemStack a, ItemStack b) {
+        if (ItemStack.isSameItemSameComponents(a, b)) return true;
+        PPData.Counter c = counter();
+        if (c == null || !"farm".equals(c.kind) || !ItemStack.isSameItem(a, b)) return false;
+        return Vintage.aging(a) && Vintage.aging(b) && Warehouse.tradable(a) && Warehouse.tradable(b)
+                && Vintage.of(a, level) == Vintage.of(b, level);
+    }
+
+    /** How many of this item (and same Vintage on a farmer's market) the player carries. */
     private int carried(ItemStack st) {
         int n = 0;
-        for (int s = 54; s < slots.size(); s++) if (ItemStack.isSameItemSameComponents(st, slots.get(s).getItem())) n += slots.get(s).getItem().getCount();
+        for (int s = 54; s < slots.size(); s++) if (sameGood(st, slots.get(s).getItem())) n += slots.get(s).getItem().getCount();
         return n;
     }
 
-    /** Sells n of a stack, taking from the clicked slot first and then from the same item in other slots. */
+    /** Sells n of a stack, taking from the clicked slot first and then from the same item (or same Vintage) in other slots. */
     private void sell(PPData.Counter c, int slot, int n) {
         ItemStack kind = slots.get(slot).getItem().copy();
         n = Math.min(n, carried(kind));
@@ -242,7 +251,7 @@ public final class CounterMenu extends ChestMenu {
         int sold = n - part.getCount();
         for (int k = -1; k < slots.size() - 54 && sold > 0; k++) {
             Slot s = slots.get(k < 0 ? slot : 54 + k);
-            if (!ItemStack.isSameItemSameComponents(kind, s.getItem())) continue;
+            if (!sameGood(kind, s.getItem())) continue;
             int take = Math.min(sold, s.getItem().getCount());
             s.getItem().shrink(take);
             s.setChanged();

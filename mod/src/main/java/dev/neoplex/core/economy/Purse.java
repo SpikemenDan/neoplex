@@ -103,6 +103,33 @@ public final class Purse {
         if (moved) { inv.setChanged(); Purse.sync(p); }
     }
 
+    /** Moves up to max coins (or the whole stack when max <= 0) from the player's cursor into the purse. */
+    public static void depositCarried(ServerPlayer p, int max) {
+        ItemStack held = p.containerMenu.getCarried();
+        if (!isCoin(held)) return;
+        int n = max <= 0 ? held.getCount() : Math.min(max, held.getCount());
+        if (n <= 0) return;
+        add(p, held.copyWithCount(n));
+        held.shrink(n);
+        if (held.isEmpty()) p.containerMenu.setCarried(ItemStack.EMPTY);
+        p.containerMenu.broadcastChanges();
+        sync(p);
+    }
+
+    /** Moves the coin stack in one of the player's own inventory slots into the purse. */
+    public static void depositSlot(ServerPlayer p, int slotIndex) {
+        if (slotIndex < 0 || slotIndex >= p.containerMenu.slots.size()) return;
+        var slot = p.containerMenu.slots.get(slotIndex);
+        if (slot.container != p.getInventory() || !slot.mayPickup(p)) return;
+        ItemStack st = slot.getItem();
+        if (!isCoin(st)) return;
+        add(p, st);
+        slot.set(ItemStack.EMPTY);
+        slot.setChanged();
+        p.containerMenu.broadcastChanges();
+        sync(p);
+    }
+
     /** Moves up to one stack of a coin into the inventory, for a chest or handing it over. Returns how many moved. */
     public static int takeOut(ServerPlayer p, String coinId, int n) {
         PlayerRecord r = rec(p);

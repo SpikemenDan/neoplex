@@ -23,12 +23,13 @@ import java.util.List;
 
 /**
  * A small pouch next to the recipe book in the inventory. Clicking it shows a little card with the purse's total and
- * every coin from biggest to smallest. Clicking the card puts the inventory's loose coins in; shift-clicking a coin takes a
- * stack of it out, for a chest, a shop or handing money to someone.
+ * every coin from biggest to smallest. Clicking or dragging coins onto the pouch or card puts them in (right-click for
+ * one), shift-clicking coins in your inventory puts them in while open, clicking the card with an empty hand adds all
+ * loose coins, and shift-clicking a coin on the card takes a stack out.
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class PurseButton {
-    static boolean open;
+    static boolean open, pressedOnPurse;
     static final int SIZE = 12, CELL = 28, CARD_H = 34;
 
     private static boolean available() {
@@ -91,17 +92,41 @@ public final class PurseButton {
             if (in(mx, my, x, y, CELL - 2, 13)) {
                 String name = new ItemStack(item).getHoverName().getString();
                 tip = n + " " + name + (n == 1 ? "" : "s") + ", worth " + String.format("%,d Plex", n * NumismaticsEconomy.COINS.get(ids.get(i)))
-                        + ". Click to put your loose coins in" + (n > 0 ? ", shift-click to take a stack out." : ".");
+                        + ". Drop coins here, click to add all, or shift-click coins in your inventory" + (n > 0 ? ". Shift-click here to take a stack out." : ".");
             }
         }
         g.pose().popPose();
         if (tip != null) g.renderTooltip(font, Component.literal(tip), mx, my);
     }
 
+    private static boolean isCoin(ItemStack st) {
+        return !st.isEmpty() && NumismaticsEconomy.COINS.containsKey(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
+    }
+
+    private static boolean onPurse(InventoryScreen s, double mx, double my) {
+        int[] b = button(s);
+        if (in(mx, my, b[0], b[1], SIZE, SIZE)) return true;
+        if (!open) return false;
+        int[] c = card(s);
+        return in(mx, my, c[0] - 4, c[1] - 4, c[2] + 8, c[3] + 8);
+    }
+
     @SubscribeEvent
     public static void click(ScreenEvent.MouseButtonPressed.Pre e) {
-        if (!(e.getScreen() instanceof InventoryScreen s) || !available() || e.getButton() != 0) return;
+        if (!(e.getScreen() instanceof InventoryScreen s) || !available()) return;
+        int btn = e.getButton();
+        if (btn != 0 && btn != 1) return;
         double mx = e.getMouseX(), my = e.getMouseY();
+        ItemStack held = s.getMenu().getCarried();
+        if (isCoin(held) && onPurse(s, mx, my)) {
+            pressedOnPurse = true;
+            PacketDistributor.sendToServer(new PursePayload.Take(-3, btn == 1 ? 1 : 0));
+            open = true;
+            e.setCanceled(true);
+            return;
+        }
+        pressedOnPurse = false;
+        if (btn != 0) return;
         int[] b = button(s);
         if (in(mx, my, b[0], b[1], SIZE, SIZE)) {
             open = !open;
@@ -110,12 +135,34 @@ public final class PurseButton {
             return;
         }
         if (!open) return;
+        if (Screen.hasShiftDown() && held.isEmpty()) {
+            var slot = s.getSlotUnderMouse();
+            var player = Minecraft.getInstance().player;
+            if (slot != null && player != null && slot.container == player.getInventory() && isCoin(slot.getItem())) {
+                PacketDistributor.sendToServer(new PursePayload.Take(-4, slot.index));
+                e.setCanceled(true);
+                return;
+            }
+        }
         int[] c = card(s);
         if (!in(mx, my, c[0] - 4, c[1] - 4, c[2] + 8, c[3] + 8)) return;
         e.setCanceled(true); // clicks on the card never reach the slots underneath
         if (!Screen.hasShiftDown()) { PacketDistributor.sendToServer(new PursePayload.Take(-2, 0)); return; }
         int i = (int) ((mx - c[0] - 4) / CELL);
         if (my >= c[1] + 15 && i >= 0 && i < NumismaticsEconomy.COINS.size()) PacketDistributor.sendToServer(new PursePayload.Take(i, 64));
+    }
+
+    @SubscribeEvent
+    public static void release(ScreenEvent.MouseButtonReleased.Pre e) {
+        if (pressedOnPurse) { pressedOnPurse = false; return; }
+        if (!(e.getScreen() instanceof InventoryScreen s) || !available()) return;
+        int btn = e.getButton();
+        if (btn != 0 && btn != 1) return;
+        ItemStack held = s.getMenu().getCarried();
+        if (!isCoin(held) || !onPurse(s, e.getMouseX(), e.getMouseY())) return;
+        PacketDistributor.sendToServer(new PursePayload.Take(-3, btn == 1 ? 1 : 0));
+        open = true;
+        e.setCanceled(true);
     }
 
     /** A little leather pouch with a coral drawstring. */

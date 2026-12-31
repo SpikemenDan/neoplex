@@ -225,6 +225,15 @@ public final class NeoplexCore {
             Config.FARM_GOODS.set(farm);
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
+        // Common building stones, clay blocks and bricks trade at the government market
+        if (!d.extra.getBoolean("buildingBlocks")) {
+            d.extra.putBoolean("buildingBlocks", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            for (String id : new String[] {"minecraft:granite", "minecraft:diorite", "minecraft:andesite", "minecraft:clay", "minecraft:brick", "minecraft:bricks"}) if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         // The Treasurer does the Economist's work now
         if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {

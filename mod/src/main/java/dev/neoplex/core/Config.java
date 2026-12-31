@@ -371,7 +371,7 @@ public final class Config {
                         "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo", "*:*_sapling",
                         "minecraft:dirt", "minecraft:cobblestone", "minecraft:cobbled_deepslate", "minecraft:sand", "minecraft:red_sand",
                         "minecraft:gravel", "minecraft:clay_ball", "minecraft:flint", "minecraft:netherrack", "minecraft:end_stone",
-                        "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff", "minecraft:calcite", "minecraft:soul_sand",
+                        "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff", "minecraft:calcite", "minecraft:granite", "minecraft:diorite", "minecraft:andesite", "minecraft:clay", "minecraft:brick", "minecraft:bricks", "minecraft:soul_sand",
                         "minecraft:soul_soil", "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:ice",
                         "minecraft:coal", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:copper_ingot", "create:zinc_ingot",
                         "minecraft:diamond", "minecraft:lapis_lazuli", "minecraft:redstone", "minecraft:quartz",

@@ -35,6 +35,8 @@ public final class Network {
             if (payload.count() > 0 && payload.coin() >= 0 && payload.coin() < ids.size())
                 dev.neoplex.core.economy.Purse.takeOut(p, ids.get(payload.coin()), Math.min(payload.count(), 64));
             else if (payload.coin() == -2) dev.neoplex.core.economy.Purse.sweep(p); // put loose coins in
+            else if (payload.coin() == -3) dev.neoplex.core.economy.Purse.depositCarried(p, payload.count()); // put cursor coins in (0 = all)
+            else if (payload.coin() == -4) dev.neoplex.core.economy.Purse.depositSlot(p, payload.count()); // shift-click inventory coin slot in
             else dev.neoplex.core.economy.Purse.sync(p);
         });
     }
