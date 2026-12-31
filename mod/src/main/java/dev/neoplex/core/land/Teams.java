@@ -9,16 +9,22 @@ import dev.neoplex.core.Notify;
 import dev.neoplex.core.Theme;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.opac.Opac;
+import dev.neoplex.core.rules.TeamName;
 import dev.neoplex.core.rules.TeamRank;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import xaero.pac.common.parties.party.member.PartyMemberRank;
+import xaero.pac.common.parties.party.member.api.IPartyMemberAPI;
+import xaero.pac.common.server.parties.party.IServerParty;
 import xaero.pac.common.server.parties.party.api.IPartyManagerAPI;
 import xaero.pac.common.server.parties.party.api.IServerPartyAPI;
+import xaero.pac.common.server.player.config.api.v2.IPlayerConfigAPI;
 import xaero.pac.common.server.player.config.api.v2.PlayerConfigOptions;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 import static net.minecraft.commands.Commands.argument;
@@ -43,7 +49,14 @@ public final class Teams {
         return parties(server).getAllStream().filter(t -> t.isInvited(player)).toList();
     }
 
-    private static int level(IServerPartyAPI t, UUID player) {
+    /** The name everyone sees: the one Open Parties and Claims keeps for the party, or "Alex's Team" until it has one. */
+    public static String name(IServerPartyAPI t) {
+        String own = t.getEffectiveName(), first = t.getOwner().getUsername() + "'s Team";
+        return own.equals(t.getDefaultName()) ? first : TeamName.shown(own, first);
+    }
+
+    /** 3 for the leader, 2 for a team admin, 1 for a moderator, 0 for everyone else. */
+    public static int level(IServerPartyAPI t, UUID player) {
         var m = t.getMemberInfo(player);
         return m == null ? 0 : TeamRank.level(m.isOwner(), m.getRank().name());
     }
@@ -54,6 +67,13 @@ public final class Teams {
     public static boolean mayRemove(IServerPartyAPI t, UUID player, UUID other) {
         return TeamRank.mayRemove(level(t, player), level(t, other));
     }
+
+    /** Can the player's team see where they are? */
+    public static boolean shares(ServerPlayer p) {
+        return config(p.server, p.getUUID()).getEffective(PlayerConfigOptions.SHARE_LOCATION_WITH_PARTY);
+    }
+
+    private static IPlayerConfigAPI config(MinecraftServer server, UUID player) { return Opac.api(server).getPlayerConfigManager().getLoadedConfig(player); }
 
     /** Does the owner's main land setting let this player use their land? */
     public static boolean usesLandOf(MinecraftServer server, UUID owner, UUID player) {
@@ -66,7 +86,63 @@ public final class Teams {
     static String create(ServerPlayer p) {
         if (of(p.server, p.getUUID()) != null) return "You're already on a team.";
         if (parties(p.server).createPartyForOwner(p) == null) return "Couldn't make a team. Try again in a moment.";
+        config(p.server, p.getUUID()).tryToSet(PlayerConfigOptions.PARTY_NAME, ""); // a team they had before may have left its name
+        p.server.getCommands().sendCommands(p); // teams have commands of their own, like /opm to talk to it
         return "You made a team. Invite your friends to it.";
+    }
+
+    static String rename(ServerPlayer p, String typed) {
+        IServerPartyAPI t = of(p.server, p.getUUID());
+        if (t == null) return "You aren't on a team.";
+        if (!TeamRank.mayName(level(t, p.getUUID()))) return "Only your team's leader and admins can name it.";
+        String name = TeamName.clean(typed), first = t.getOwner().getUsername() + "'s Team", problem = TeamName.problem(name);
+        if (problem != null) return problem;
+        if (parties(p.server).getAllStream().anyMatch(o -> !o.getId().equals(t.getId()) && TeamName.same(name(o), name))) return "Another team has that name.";
+        // Kept where Open Parties and Claims keeps it, in the leader's settings, so its own screens show it too
+        if (config(p.server, t.getOwner().getUUID()).tryToSet(PlayerConfigOptions.PARTY_NAME, name.equals(first) ? "" : name) != IPlayerConfigAPI.SetResult.SUCCESS)
+            return "This server doesn't let teams change their name.";
+        t.getOnlineMemberStream().filter(m -> m != p).forEach(m -> Notify.bar(m, "Your team is called " + name + " now"));
+        return "Your team is called " + name + " now.";
+    }
+
+    static String rank(ServerPlayer p, String name, PartyMemberRank to) {
+        IServerPartyAPI t = of(p.server, p.getUUID());
+        if (t == null) return "You aren't on a team.";
+        var m = member(t, name);
+        if (m == null) return name + " isn't on your team.";
+        if (!TeamRank.mayRank(level(t, p.getUUID()), level(t, m.getUUID()), TeamRank.level(false, to.name()))) return "You can't change " + m.getUsername() + "'s rank to that.";
+        if (!t.setRank(m, to)) return "Couldn't change " + m.getUsername() + "'s rank.";
+        String now = (to == PartyMemberRank.ADMIN ? "an admin" : "a " + to.name().toLowerCase(Locale.ROOT)) + " of ";
+        ServerPlayer them = p.server.getPlayerList().getPlayer(m.getUUID());
+        if (them != null) {
+            p.server.getCommands().sendCommands(them);
+            Notify.bar(them, "You're " + now + name(t) + " now");
+        }
+        return m.getUsername() + " is " + now + "your team now.";
+    }
+
+    /** Hands the team to another member. It keeps its name, which lives in the leader's settings. */
+    static String lead(ServerPlayer p, String name) {
+        IServerPartyAPI t = of(p.server, p.getUUID());
+        if (t == null || level(t, p.getUUID()) != TeamRank.LEADER) return "Only your team's leader can choose a new one.";
+        var m = member(t, name);
+        if (m == null) return name + " isn't on your team.";
+        UUID to = m.getUUID();
+        if (to.equals(p.getUUID())) return "You already lead your team.";
+        String called = config(p.server, p.getUUID()).getEffective(PlayerConfigOptions.PARTY_NAME), who = m.getUsername();
+        if (!((IServerParty<?, ?, ?>) t).changeOwner(to, who)) return "Couldn't make " + who + " the leader.";
+        config(p.server, to).tryToSet(PlayerConfigOptions.PARTY_NAME, called);
+        config(p.server, p.getUUID()).tryToSet(PlayerConfigOptions.PARTY_NAME, "");
+        ServerPlayer them = p.server.getPlayerList().getPlayer(to);
+        p.server.getCommands().sendCommands(p);
+        if (them != null) p.server.getCommands().sendCommands(them);
+        Notify.notice(p.server, to, p.getGameProfile().getName() + " made you the leader of " + name(t) + ".");
+        return who + " leads your team now.";
+    }
+
+    static String share(ServerPlayer p, boolean on) {
+        if (config(p.server, p.getUUID()).tryToSet(PlayerConfigOptions.SHARE_LOCATION_WITH_PARTY, on) != IPlayerConfigAPI.SetResult.SUCCESS) return "This server doesn't let players change that.";
+        return on ? "Your team can see where you are." : "Your team can't see where you are now.";
     }
 
     static String invite(ServerPlayer p, String name) {
@@ -82,9 +158,8 @@ public final class Teams {
         if (t.getMemberCount() >= MAX_MEMBERS) return "Your team is full.";
         if (t.getInviteCount() >= MAX_INVITES) return "Your team has too many open invites. Cancel one first.";
         if (t.invitePlayer(who, real) == null) return "Couldn't invite " + real + ".";
-        String leader = t.getOwner().getUsername();
-        Notify.notice(p.server, who, "team:" + t.getId(), leader + "'s team invited you. Join on the Your Team page of the Land tab, or type /land team join " + leader + ".",
-                leader + "'s team invited you");
+        String asks = p.getGameProfile().getName() + " invited you to " + name(t);
+        Notify.notice(p.server, who, "team:" + t.getId(), asks + ". Answer on the Your Team page of the Status tab.", asks);
         return "Invited " + real + ".";
     }
 
@@ -105,32 +180,33 @@ public final class Teams {
         if (t.addMember(p.getUUID(), null, name) == null) return "Couldn't join. Try again in a moment.";
         if (t.isInvited(p.getUUID())) t.uninvitePlayer(p.getUUID());
         t.getOnlineMemberStream().filter(m -> m != p).forEach(m -> Notify.bar(m, name + " joined your team"));
-        return "You joined " + t.getOwner().getUsername() + "'s team.";
+        p.server.getCommands().sendCommands(p);
+        return "You joined " + name(t) + ".";
     }
 
     static String decline(ServerPlayer p, String leader) {
         IServerPartyAPI t = invitedBy(p, leader);
         if (t == null || t.uninvitePlayer(p.getUUID()) == null) return "You have no invite from " + leader + ".";
-        return "Declined the invite from " + t.getOwner().getUsername() + ".";
+        return "Declined the invite to " + name(t) + ".";
     }
 
     static String leave(ServerPlayer p) {
         IServerPartyAPI t = of(p.server, p.getUUID());
         if (t == null) return "You aren't on a team.";
-        if (level(t, p.getUUID()) == TeamRank.LEADER) return "You lead this team, so you can only disband it.";
+        if (level(t, p.getUUID()) == TeamRank.LEADER) return "You lead this team. Make someone else the leader first, or disband it.";
         if (t.removeMember(p.getUUID()) == null) return "Couldn't leave. Try again in a moment.";
         t.getOnlineMemberStream().forEach(m -> Notify.bar(m, p.getGameProfile().getName() + " left your team"));
-        return "You left " + t.getOwner().getUsername() + "'s team.";
+        return "You left " + name(t) + ".";
     }
 
     static String remove(ServerPlayer p, String name) {
         IServerPartyAPI t = of(p.server, p.getUUID());
         if (t == null) return "You aren't on a team.";
-        var m = t.getMemberInfoStream().filter(x -> x.getUsername().equalsIgnoreCase(name)).findFirst().orElse(null);
+        var m = member(t, name);
         if (m == null) return name + " isn't on your team.";
         if (!mayRemove(t, p.getUUID(), m.getUUID())) return "You can't remove " + m.getUsername() + ".";
         if (t.removeMember(m.getUUID()) == null) return "Couldn't remove " + m.getUsername() + ".";
-        Notify.notice(p.server, m.getUUID(), t.getOwner().getUsername() + "'s team removed you.");
+        Notify.notice(p.server, m.getUUID(), "You were removed from " + name(t) + ".");
         return "Removed " + m.getUsername() + " from your team.";
     }
 
@@ -138,9 +214,16 @@ public final class Teams {
         IServerPartyAPI t = of(p.server, p.getUUID());
         if (t == null || level(t, p.getUUID()) != TeamRank.LEADER) return "Only a team's leader can disband it.";
         List<UUID> others = t.getMemberInfoStream().map(m -> m.getUUID()).filter(u -> !u.equals(p.getUUID())).toList();
+        String name = name(t);
         parties(p.server).removeParty(t);
-        for (UUID u : others) Notify.notice(p.server, u, p.getGameProfile().getName() + " disbanded your team.");
+        config(p.server, p.getUUID()).tryToSet(PlayerConfigOptions.PARTY_NAME, "");
+        for (UUID u : others) Notify.notice(p.server, u, p.getGameProfile().getName() + " disbanded " + name + ".");
         return "Your team is disbanded.";
+    }
+
+    /** Someone on the team, by name in any case. */
+    public static IPartyMemberAPI member(IServerPartyAPI t, String name) {
+        return t.getMemberInfoStream().filter(m -> m.getUsername().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 
     private static IServerPartyAPI invitedBy(ServerPlayer p, String leader) {
@@ -169,7 +252,13 @@ public final class Teams {
         var team = literal("team")
                 .then(literal("create").executes(c -> act(c, null, (p, n) -> create(p))))
                 .then(literal("leave").executes(c -> act(c, null, (p, n) -> leave(p))))
-                .then(literal("disband").executes(c -> act(c, null, (p, n) -> disband(p))));
+                .then(literal("disband").executes(c -> act(c, null, (p, n) -> disband(p))))
+                .then(literal("name").then(argument("name", StringArgumentType.greedyString()).executes(c -> act(c, "name", Teams::rename))))
+                .then(literal("share").then(literal("on").executes(c -> act(c, null, (p, n) -> share(p, true))))
+                        .then(literal("off").executes(c -> act(c, null, (p, n) -> share(p, false)))));
+        named(team, "leader", Teams::lead);
+        for (PartyMemberRank r : List.of(PartyMemberRank.MEMBER, PartyMemberRank.MODERATOR, PartyMemberRank.ADMIN))
+            named(team, r.name().toLowerCase(Locale.ROOT), (p, n) -> rank(p, n, r));
         named(team, "invite", Teams::invite);
         named(team, "cancel", Teams::cancel);
         named(team, "join", Teams::join);
