@@ -255,7 +255,7 @@ public final class NeoplexScreen extends Screen {
         List<MenuPayload.Row> rows = new ArrayList<>(titledRows);
         if (data.tabs().get(tab).title().equals("Bounties") && page.isEmpty()) {
             sortBounties(rows);
-            showSort = rows.stream().filter(x -> x.kind() == MenuPayload.ROW).count() > 1;
+            showSort = rows.stream().filter(x -> x.kind() == MenuPayload.ROW && x.icon().equals("minecraft:skeleton_skull")).count() > 1;
         }
         takeSpots(rows, tight);
         takeTitle(rows, data.tabs().get(tab).title());
@@ -263,7 +263,7 @@ public final class NeoplexScreen extends Screen {
         // the rest goes in boxes, one for each section
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
-        view = new View(left, w, mx, my, areaTop, areaBottom, delta);
+        view = new View(left, w, mx, my, areaTop, areaBottom);
         List<Box> all2 = boxes(rows);
         boxesShown = 0;
         for (var b : boxes) b.visible = false;
@@ -382,7 +382,7 @@ public final class NeoplexScreen extends Screen {
     // ---- Boxes: every section of a page is a box with its name on top, so each group stands apart from the next ----
 
     static final int GAP = 7, PAD = 9, HEAD = 17, ROW_H = 20, NOTE_H = 10;
-    private record View(int left, int w, int mx, int my, int top, int bottom, float delta) {
+    private record View(int left, int w, int mx, int my, int top, int bottom) {
         boolean over(int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h && my >= top && my < bottom; }
     }
     private View view;
@@ -602,7 +602,7 @@ public final class NeoplexScreen extends Screen {
                     if (input.visible) {
                         rounded(g, ix, y + 1, fw, 17, input.isFocused() ? CORAL : TAN_DARK);
                         rounded(g, ix + 1, y + 2, fw - 2, 15, WHITE);
-                        if (input.isFocused()) input.render(g, v.mx, v.my, v.delta);
+                        if (input.isFocused()) typing(g, input, ix + 5, y + 6, fw - 10);
                         else g.drawString(font, font.plainSubstrByWidth(input.getValue(), fw - 10), ix + 5, y + 6, INK, false);
                     }
                     drawButton(g, saveLabel, "\u0000input" + n, right - bw, y + 1, bw, 17, v.mx, v.my, v.top, v.bottom);
@@ -614,6 +614,20 @@ public final class NeoplexScreen extends Screen {
                 default -> y += 24;
             }
         }
+    }
+
+    /** The text box being typed in: the game draws its own with a shadow, which smudges ink on paper. */
+    private void typing(GuiGraphics g, net.minecraft.client.gui.components.EditBox b, int x, int y, int w) {
+        String t = b.getValue(), marked = b.getHighlighted();
+        int at = b.getCursorPosition(), from = 0;
+        while (font.width(t.substring(from, at)) > w - 2) from++;
+        if (!marked.isEmpty()) {
+            int m = at >= marked.length() && t.startsWith(marked, at - marked.length()) ? at - marked.length() : at;
+            int x0 = x + font.width(t.substring(from, Math.max(from, m))), x1 = x + font.width(t.substring(from, Math.max(from, m + marked.length())));
+            g.fill(x0 - 1, y - 2, Math.min(x + w, x1 + 1), y + 10, 0x60FF8559);
+        }
+        g.drawString(font, font.plainSubstrByWidth(t.substring(from), w), x, y, INK, false);
+        if (net.minecraft.Util.getMillis() / 500 % 2 == 0) g.fill(x + font.width(t.substring(from, at)), y - 1, x + font.width(t.substring(from, at)) + 1, y + 9, INK);
     }
 
     /** What's under the land map: a line of small notes, then the ways on from here as tiles side by side. */

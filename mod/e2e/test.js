@@ -882,6 +882,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(A, '/oclaims claim', /Bought|afford|not for sale/, 6000);
   m = await run(A, '/land name Alice Town', /now called|Stand in/);
   check('/land name names your land', m && /now called Alice Town/.test(m), m);
+  m = await run(A, '/land split here Harbor', /own land now|chunks/);
+  check('/land split gives a chunk its own name', m && /Harbor is its own land now, with 1 chunk/.test(m), m);
+  m = await run(A, '/land join here main', /part of|chunks/);
+  check('/land join puts it back', m && /part of Alice Town now/.test(m), m);
   const titles = [], bars = [];
   A.on('title', (t) => titles.push(typeof t === 'string' ? t : JSON.stringify(t)));
   A.on('actionBar', (t) => bars.push(t.toString()));

@@ -26,8 +26,8 @@ final class LandsMenu {
     static void links(List<Row> rows, ServerPlayer p, int owned, int picked) {
         var offers = Lands.offers(p.getUUID());
         String asks = offers.isEmpty() ? null : name(p, offers.get(0));
-        if (picked > 0) rows.add(Row.link("minecraft:shears", "Split Off", count(picked), GREY, MenuPayload.PAGE + SPLIT));
-        if (owned > 0 || asks != null) rows.add(Row.link("minecraft:name_tag", "Your Land", asks != null ? "From " + asks : "", CORAL, MenuPayload.PAGE + LANDS));
+        if (picked > 0) rows.add(Row.link("minecraft:shears", "Split Off", "", GREY, MenuPayload.PAGE + SPLIT));
+        else if (owned > 0 || asks != null) rows.add(Row.link("minecraft:name_tag", "Your Land", asks != null ? "From " + asks : "", CORAL, MenuPayload.PAGE + LANDS));
     }
 
     static List<Row> rows(ServerPlayer p, String page) {
@@ -54,9 +54,10 @@ final class LandsMenu {
             long fee = Lands.dailyFee(p.server, p.getUUID(), o.chunks());
             rows.add(Row.section("From " + who));
             rows.add(Row.row("minecraft:filled_map", Lands.called(p.server, o), count(o.chunks()), WHITE));
-            rows.add(Row.button("Decline", "land decline " + who));
             rows.add(Row.button("Take It", Row.confirm("Take " + who + "'s Land?", count(o.chunks()) + (o.chunks() == 1 ? " becomes" : " become") + " yours." + (fee > 0 ? " As a Drifter you pay " + Economies.fmt(fee) + " a day for it." : ""), "Take It", "land take " + who)));
+            rows.add(Row.button("Decline", "land decline " + who));
         }
+        if (lands.isEmpty() && rows.size() == 2) rows.add(Row.note("You don't own any land."));
         if (lands.isEmpty()) return rows;
         rows.add(Row.section(lands.size() == 1 ? "" : "Lands"));
         if (lands.size() == 1) name(rows, lands.get(0));
