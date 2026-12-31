@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Player-side display settings, in config/neoplexcore-client.toml on each player's game. */
 public final class ClientConfig {
     public enum Corner { TOP_RIGHT, TOP_LEFT, BOTTOM_RIGHT, BOTTOM_LEFT }
-    public enum Mode { FULL, COMPACT, HIDDEN }
+    public enum Mode { COMPACT, HIDDEN }
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.EnumValue<Corner> CORNER;
@@ -17,8 +17,8 @@ public final class ClientConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Neoplex status display").push("display");
         CORNER = b.comment("Corner of the screen it sits in").defineEnum("corner", Corner.TOP_RIGHT);
-        // A new name, so everyone starts on the compact strip (the old "mode" setting is ignored)
-        MODE = b.comment("COMPACT (one line), FULL (season, time, place and bank) or HIDDEN. The period key cycles these in game.").defineEnum("displayMode", Mode.COMPACT);
+        // Older games may have FULL saved here; the config turns what it doesn't know into COMPACT
+        MODE = b.comment("COMPACT or HIDDEN. The period key switches it in game.").defineEnum("displayMode", Mode.COMPACT);
         OFFSET_X = b.comment("Extra distance from the side, in GUI pixels (move it clear of other mods' displays)").defineInRange("offsetX", 4, 0, 400);
         OFFSET_Y = b.comment("Extra distance from the top or bottom, in GUI pixels").defineInRange("offsetY", 4, 0, 400);
         b.pop();
