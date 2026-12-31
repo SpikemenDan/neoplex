@@ -34,7 +34,9 @@
     "BucketOutskirtsMixin",
     "RecruitsCommandMixin",
     "BackpackOpenMixin",
-    "BackpackStaysOpenMixin"
+    "BackpackStaysOpenMixin",
+    "SweepTeammatesMixin",
+    "GunBurnTeammatesMixin"
   ],
   "client": [
     "RecruitsNobleScreenMixin",

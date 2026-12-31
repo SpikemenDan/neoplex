@@ -31,6 +31,18 @@ public final class Events {
 
     // ---- PvP: safe zones, grace period, combat tag ----
 
+    /** Asked at the very start of a hit, so a teammate's does nothing at all: no knockback, fire, fight timer or lost grace. */
+    @SubscribeEvent
+    public static void onInvulnerabilityCheck(net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent e) {
+        if (!e.isInvulnerable() && dev.neoplex.core.rules.FriendlyFire.blocks(e.getEntity(), e.getSource())) e.setInvulnerable(true);
+    }
+
+    /** Recruits and pets don't go after their owner's teammates, whose hits and theirs would do nothing. */
+    @SubscribeEvent
+    public static void onChangeTarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (dev.neoplex.core.rules.FriendlyFire.teammates(e.getEntity(), e.getNewAboutToBeSetTarget())) e.setCanceled(true);
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onIncomingDamage(LivingIncomingDamageEvent e) {
         long t = System.nanoTime();
