@@ -103,7 +103,7 @@ public final class MarketList {
         if (is(s, "c:gems", "c:dusts") && !path.startsWith("prismarine") || path.equals("sulfur") || path.equals("niter") || path.equals("rose_quartz")) return Type.ORES;
         if (path.endsWith("kelp")) return Type.DROPS;
         if (path.contains("frogl") || path.equals("glow_goop") || path.equals("seagrass") || path.equals("poppy") || path.endsWith("_shell")) return Type.DROPS;
-        return item instanceof BlockItem && !path.equals("string") || path.equals("clay_ball") || path.equals("flint") ? Type.BLOCKS : Type.DROPS;
+        return item instanceof BlockItem && !path.equals("string") || path.equals("clay_ball") || path.equals("flint") || path.equals("brick") || path.equals("nether_brick") ? Type.BLOCKS : Type.DROPS;
     }
 
     private static boolean is(ItemStack s, String... tags) {

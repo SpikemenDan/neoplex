@@ -234,6 +234,22 @@ public final class NeoplexCore {
             Config.RAW_GOODS.set(goods);
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
+        // Raw terrain/mod stones and approved processed blocks join; whole clay block leaves (clay_ball stays)
+        if (!d.extra.getBoolean("buildingBlocks2")) {
+            d.extra.putBoolean("buildingBlocks2", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            goods.remove("minecraft:clay");
+            for (String id : new String[] {"minecraft:mud", "minecraft:moss_block", "minecraft:grass_block", "minecraft:deepslate", "minecraft:stone", "minecraft:terracotta", "minecraft:dripstone_block", "minecraft:rooted_dirt", "minecraft:podzol", "minecraft:mycelium", "minecraft:packed_mud", "minecraft:mud_bricks", "minecraft:nether_brick", "minecraft:dark_prismarine", "minecraft:sea_lantern", "create:limestone", "create:scoria", "create:scorchia", "meadow:limestone"}) if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"minecraft:deepslate=0.1", "minecraft:dripstone_block=0.15", "minecraft:rooted_dirt=0.1", "minecraft:podzol=0.2", "minecraft:mycelium=0.3", "create:limestone=0.15", "create:scoria=0.15", "create:scorchia=0.15", "meadow:limestone=0.15"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         // The Treasurer does the Economist's work now
         if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {
