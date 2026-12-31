@@ -24,7 +24,7 @@ public abstract class RecruitsPaymentMixin {
     private static void neoplex$pay(Player player, int price, CallbackInfo ci) {
         long unit = dev.neoplex.core.compat.RecruitsCoins.unit();
         if (unit <= 0 || !(player instanceof ServerPlayer p)) return;
-        dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.RECRUITS, Economies.get().takeCarried(p, unit * price));
+        dev.neoplex.core.economy.Statement.recruits(p.server, p.getUUID(), Economies.get().takeCarried(p, unit * price));
         ci.cancel();
     }
 }

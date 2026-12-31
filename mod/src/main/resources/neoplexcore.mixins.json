@@ -24,6 +24,7 @@
     "NumismaticsShopOwnerAccess",
     "RecruitsPaymentMixin",
     "RecruitsHireMixin",
+    "RecruitsUpkeepMixin",
     "NumismaticsCardsOffMixin",
     "NumismaticsVendorCardMixin",
     "NumismaticsDepositorCardMixin",
