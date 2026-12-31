@@ -77,6 +77,9 @@ public final class StockMath {
         return f.format(v);
     }
 
+    /** "1,234 Plex" as "1,234.00 Plex", for the corner display. Only looks: money is whole. Anything else stays as it is. */
+    public static String cents(String amount) { return amount.replaceFirst("^([\\d,]*\\d)(?= ?$| \\D)", "$1.00"); }
+
     /** What a list shows beside an item: the price of one, or of a whole bundle, which is whole like all money and never looks free. */
     public static double shown(double price, int bundle) { return bundle <= 1 || price <= 0 ? price : Math.max(1, Math.round(price * bundle)); }
 

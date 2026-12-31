@@ -164,6 +164,14 @@ public final class NeoplexCore {
             for (String g : new String[] {"*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo"}) if (!farm.contains(g)) farm.add(g);
             Config.FARM_GOODS.set(farm);
         }
+        // So are these plants and farm animals' hides and feathers. They stay in rawGoods too, for the same reason.
+        if (!d.extra.getBoolean("dropsToFarm")) {
+            d.extra.putBoolean("dropsToFarm", true);
+            changed = true;
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String g : new String[] {"farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide"}) if (!farm.contains(g)) farm.add(g);
+            Config.FARM_GOODS.set(farm);
+        }
         // Every mob's drops trade, pufferfish too, and only cheese wheels count as food, not machine wheels
         if (!d.extra.getBoolean("mobDrops")) {
             d.extra.putBoolean("mobDrops", true);

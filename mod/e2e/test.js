@@ -324,10 +324,22 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
     m = await said(B, /Sold|full|closed|doesn't/);
     check("the government market sends wood to the farmer's market", m && /Try the farmer's market/.test(m), m);
-    cmd('give Bob minecraft:rabbit_hide 8'); await sleep(800); B.chatLog.length = 0;
-    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rabbit_hide'), 0, 1);
+    cmd('give Bob minecraft:string 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'string'), 0, 1);
     m = await said(B, /Sold|full|closed|doesn't/);
-    check('the government market buys rabbit hide, a mob drop', m && /Sold 8 Rabbit Hide for \d+/.test(m), m);
+    check('the government market buys string, a mob drop', m && /Sold 8 String for \d+/.test(m), m);
+    { // part stacks count together, and Sell All takes every whole bundle
+      const dirt = () => cw.slots.reduce((n, it, i) => n + (i >= 54 && it && it.name === 'dirt' ? it.count : 0), 0);
+      cmd('item replace entity Bob container.20 with minecraft:dirt 63'); cmd('item replace entity Bob container.21 with minecraft:dirt 14'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'dirt'), 0, 1);
+      m = await said(B, /Sold|full|closed|at a time/); await sleep(500);
+      check('63 and 14 of an item sell as 64', m && /Sold 64 Dirt for \d+/.test(m) && dirt() === 13, `${m} ${dirt()} left`);
+      cmd('item replace entity Bob container.20 with minecraft:dirt 64'); cmd('item replace entity Bob container.21 with minecraft:dirt 40'); cmd('item replace entity Bob container.22 with minecraft:dirt 40'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'dirt'), -1, 3);
+      m = await said(B, /Sold|full|closed|at a time/); await sleep(500);
+      check('Sell All takes every whole bundle at once', m && /Sold 128 Dirt for \d+/.test(m) && dirt() < 64, `${m} ${dirt()} left`);
+      cmd('clear Bob minecraft:dirt'); await sleep(300);
+    }
     cmd('item replace block 303 -61 301 container.20 with minecraft:oak_log 16'); await sleep(2500);
     check("wood left on the government market's shelf isn't sold there", !cw.slots.some((it, i) => i < 54 && it && it.name === 'oak_log'), '');
     cmd('item replace block 303 -61 301 container.20 with minecraft:air'); cmd('clear Bob minecraft:oak_log'); await sleep(500);
@@ -509,6 +521,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       m = await put('poisonous_potato', 8); check("poisonous potatoes don't", m && /only buys/.test(m), m);
       m = await put('golden_apple', 1); check('a golden apple sells for what goes into it', m && /Sold 1 Golden Apple for (9\d|1[0-3]\d)/.test(m), m);
       m = await put('enchanted_golden_apple', 1); check("an enchanted one has no recipe, so it isn't bought", m && /can't price/.test(m), m);
+      m = await put('leather', 8); check('leather trades with the farm goods', m && /Sold 8 Leather for \d+/.test(m), m);
       m = await put('iron_sword', 1); check("gear isn't bought", m && /only buys/.test(m), m);
       cmd('clear Bob minecraft:poisonous_potato'); cmd('clear Bob minecraft:enchanted_golden_apple'); cmd('clear Bob minecraft:iron_sword'); await sleep(300);
       cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;

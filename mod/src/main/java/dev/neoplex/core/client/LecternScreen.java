@@ -1,10 +1,12 @@
 package dev.neoplex.core.client;
 
 import dev.neoplex.core.NeoplexCore;
+import dev.neoplex.core.market.CounterMenu;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.LecternPayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import java.util.ArrayList;
@@ -39,7 +42,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
 
     private final ChestMenu menu;
     private CompoundTag data;
-    private int seen, heard, scroll, maxScroll;
+    private int heard, scroll, maxScroll;
     private String good = "";      // the picked thing to buy
     private int stack = -1;        // the picked stack to sell: its place in offers
     private ItemStack kind = ItemStack.EMPTY; // what was in it when it was picked, so a sold-out pick never becomes something else
@@ -56,21 +59,32 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     }
     private final List<Hit> hits = new ArrayList<>();
 
-    /** The server says what the next chest shows just before opening it: then this screen takes its place. */
+    /**
+     * The server says what the next chest shows just before opening it: then this screen takes its place. That counts for one
+     * opening, whichever comes next, because the game uses the numbers of its chests again.
+     */
     @SubscribeEvent
     public static void opening(ScreenEvent.Opening e) {
+        if (!(e.getNewScreen() instanceof AbstractContainerScreen<?> next) || next.getMenu().containerId == 0) return; // 0 is the player's own inventory
         LecternPayload p = ClientStatus.lectern;
-        if (p == null || !(e.getNewScreen() instanceof ContainerScreen s) || s.getMenu().containerId != p.containerId()) return;
+        ClientStatus.lectern = null;
+        if (p == null || !(next instanceof ContainerScreen s) || s.getMenu().containerId != p.containerId()) return;
+        if (s.getMenu().getRowCount() != (p.data().getString("kind").equals("bank") ? 3 : 6)) return; // not the bank's or market's chest
         var win = net.minecraft.client.Minecraft.getInstance().getWindow();
         if (win.getGuiScaledWidth() < W || win.getGuiScaledHeight() < H + 6 + TABS) return; // no room: the plain chest still works
         e.setNewScreen(new LecternScreen(s.getMenu(), s.getTitle(), p.data()));
     }
 
+    /** After dying, changing dimension or leaving, the numbers start over. */
+    @SubscribeEvent
+    public static void respawned(ClientPlayerNetworkEvent.Clone e) { ClientStatus.lectern = null; }
+    @SubscribeEvent
+    public static void left(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.lectern = null; }
+
     private LecternScreen(ChestMenu menu, Component title, CompoundTag data) {
         super(title);
         this.menu = menu;
         this.data = data;
-        this.seen = ClientStatus.lecternVersion;
     }
 
     @Override
@@ -88,8 +102,8 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     @Override
     public void tick() {
         LecternPayload p = ClientStatus.lectern;
-        if (seen != ClientStatus.lecternVersion && p != null && p.containerId() == menu.containerId) {
-            seen = ClientStatus.lecternVersion;
+        if (p != null && p.containerId() == menu.containerId) {
+            ClientStatus.lectern = null;
             if (p.data().getInt("page") != data.getInt("page")) scroll = 0;
             data = p.data();
             if (data.getInt("said") != heard) { heard = data.getInt("said"); say = data.getString("say"); saidAt = net.minecraft.Util.getMillis(); }
@@ -267,7 +281,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             g.renderItemDecorations(font, st, gx + 1, gy + 1, ""); // its wear
             if (st.getCount() > 1) count(g, String.valueOf(st.getCount()), gx + 1, gy + 1);
             if (!sells) { g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(gx + 1, gy + 1, gx + 17, gy + 17, 0xB8EFE5D6); g.pose().popPose(); }
-            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? last(o.getIntArray("n")) + " for " + plex(o.getLongArray("pay")[o.getLongArray("pay").length - 1]) : o.getString("why")));
+            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? units(o, 1) : o.getString("why")));
             int k = i;
             hits.add(new Hit(gx, gy, 18, 18, () -> { pick(first, k); if (sells && hasShiftDown()) press(first + k, 0, ClickType.QUICK_MOVE); }));
         }
@@ -279,9 +293,20 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         if (!offer.contains("pay")) { text(g, cut(offer.getString("why"), w), x, foot + 24, GREY); return; }
         int slot = first + stack;
         String why = !data.getBoolean("open") ? "The market is closed" : !data.getBoolean("buys") ? "This counter isn't buying" : "";
-        int[] n = offer.getIntArray("n");
-        amounts(g, x, foot + 20, w, "Sell ", n, offer.getLongArray("pay"), "You get ", why, why.isEmpty(), mx, my,
-                k -> press(slot, n[k], ClickType.CLONE)); // the server knows these amounts by their number
+        int one = offer.getIntArray("n")[0], bw = (w - 4) / 2;
+        for (int k = 0; k < 2; k++) {
+            int bx = x + k * (bw + 4), send = k == 0 ? one : CounterMenu.SELL_ALL;
+            wide(g, bx, foot + 20, bw, k == 0 ? "Sell " + one : "Sell All", why.isEmpty(), mx, my, () -> press(slot, send, ClickType.CLONE));
+            if (!in(mx, my, bx, foot + 20, bw, 18)) continue;
+            Component line = Component.literal(units(offer, k * 2));
+            tip = why.isEmpty() ? List.of(line) : List.of(line, Component.literal(why));
+        }
+    }
+
+    /** "64 Units for 6 Plex": one of an offer's amounts (a bundle, the stack, everything) and what it brings. */
+    private static String units(CompoundTag offer, int k) {
+        int n = offer.getIntArray("n")[k];
+        return num(n) + (n == 1 ? " Unit for " : " Units for ") + plex(offer.getLongArray("pay")[k]);
     }
 
     /** Left page of a bank: what you have, putting coins in, debt, and which money pays first. */
@@ -361,8 +386,6 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     }
 
     // ---- Small pieces ----
-
-    private static int last(int[] a) { return a.length == 0 ? 0 : a[a.length - 1]; }
 
     /** An item with how many trade at once on its corner, like a stack: the price beside it is for that many. */
     void bundle(GuiGraphics g, ItemStack st, int n, int x, int y) {
