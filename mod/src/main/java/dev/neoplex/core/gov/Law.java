@@ -56,10 +56,10 @@ public final class Law {
 
     private static String key(String perm) { return "neoplexcore:w_" + perm; }
 
-    /** perms is a comma list (move,search,seize,break or all). Returns the result message. */
+    /** perms is a list joined with + (move, search, seize, break or all). Returns the result message. */
     public static String issue(MinecraftServer server, String issuer, UUID target, String name, String perms, int hours, String reason) {
         java.util.List<String> list = new java.util.ArrayList<>();
-        for (String x : perms.toLowerCase(java.util.Locale.ROOT).split(",")) {
+        for (String x : perms.toLowerCase(java.util.Locale.ROOT).split("[,+]")) {
             x = x.trim();
             if (x.equals("all")) { list.clear(); list.addAll(PERMS); break; }
             if (!PERMS.contains(x)) return "Unknown warrant permission \"" + x + "\". Use move, search, seize, break or all.";
@@ -100,6 +100,20 @@ public final class Law {
     /** True when p is the Sheriff and holds an active warrant permission against the owner of pos. */
     public static boolean allowed(ServerPlayer p, UUID owner, String perm) {
         return owner != null && !owner.equals(p.getUUID()) && isSheriff(p) && left(p.getServer(), owner, perm) > 0;
+    }
+
+    /** A warrant that still holds: who it's on, what it allows and the longest time left, in minutes. */
+    public record Active(UUID target, java.util.List<String> perms, long minutes) {
+        public String left() { return fmtLeft(minutes); }
+    }
+
+    public static java.util.List<Active> active(MinecraftServer server) {
+        java.util.List<Active> out = new java.util.ArrayList<>();
+        PPData.get(server).warrants.forEach((id, w) -> {
+            java.util.List<String> on = PERMS.stream().filter(x -> left(server, id, x) > 0).toList();
+            if (!on.isEmpty()) out.add(new Active(id, on, on.stream().mapToLong(x -> left(server, id, x)).max().getAsLong()));
+        });
+        return out;
     }
 
     public static String list(MinecraftServer server) {

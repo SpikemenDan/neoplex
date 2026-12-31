@@ -239,6 +239,18 @@ public final class Policy {
         return "No unused economy warrant #" + id + ".";
     }
 
+    /** An economy warrant nobody has used yet. */
+    public record Open(int id, UUID to, String toName, String setting, String value, String by) {}
+
+    public static List<Open> open(MinecraftServer server) {
+        List<Open> out = new ArrayList<>();
+        for (Tag x : warrants(server)) {
+            CompoundTag t = (CompoundTag) x;
+            if (!t.getBoolean("used")) out.add(new Open(t.getInt("id"), t.getUUID("to"), t.getString("toName"), t.getString("setting"), t.getString("value"), t.getString("by")));
+        }
+        return out;
+    }
+
     /** Unused warrants, or all of them. */
     public static List<String> list(MinecraftServer server, boolean openOnly) {
         List<String> out = new ArrayList<>();

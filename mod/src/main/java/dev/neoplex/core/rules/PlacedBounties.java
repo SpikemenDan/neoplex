@@ -56,7 +56,7 @@ public final class PlacedBounties {
         PPData d = PPData.get(server);
         long day = System.currentTimeMillis() / 86_400_000L;
         if (d.extra.getLong("govBountyDay") != day) { d.extra.putLong("govBountyDay", day); d.extra.putLong("govBountyToday", 0); }
-        long left = Config.GOV_BOUNTY_DAILY_MAX.get() - d.extra.getLong("govBountyToday");
+        long left = governmentLeft(server);
         if (amount > left) return "The government can place only " + Economies.fmt(Math.max(0, left)) + " more in bounties today.";
         if (d.treasury < amount) return "The treasury doesn't have " + Economies.fmt(amount) + ".";
         d.treasury -= amount;
@@ -66,6 +66,13 @@ public final class PlacedBounties {
         dev.neoplex.core.market.Warehouse.log(server, "[bounty] " + official + " placed a government bounty of " + amount + " on " + target.getGameProfile().getName());
         announce(server, "The government put a " + Economies.fmt(amount) + " bounty on " + target.getGameProfile().getName() + " (placed by " + official + ").");
         return "Government bounty placed.";
+    }
+
+    /** What the government may still put on people today. */
+    public static long governmentLeft(MinecraftServer server) {
+        PPData d = PPData.get(server);
+        boolean today = d.extra.getLong("govBountyDay") == System.currentTimeMillis() / 86_400_000L;
+        return Math.max(0, Config.GOV_BOUNTY_DAILY_MAX.get() - (today ? d.extra.getLong("govBountyToday") : 0));
     }
 
     private static String check(MinecraftServer server, UUID placer, ServerPlayer target, long amount) {
@@ -163,6 +170,8 @@ public final class PlacedBounties {
         }
         return out;
     }
+
+    public static java.util.Map<String, Long> byGovernment(MinecraftServer server) { return by(server, GOV); }
 
     /** Lines for /bounty. */
     public static java.util.List<String> describe(MinecraftServer server) {

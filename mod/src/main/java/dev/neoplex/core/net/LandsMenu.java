@@ -1,6 +1,7 @@
 package dev.neoplex.core.net;
 
 import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.land.KeepLoaded;
 import dev.neoplex.core.land.Lands;
 import dev.neoplex.core.land.Lands.Land;
 import dev.neoplex.core.land.Lands.Offer;
@@ -18,21 +19,25 @@ import static dev.neoplex.core.net.MenuPayload.Row;
  * chunks picked on the map go, and "give:ID" (or "give:all") picks who gets a land.
  */
 final class LandsMenu {
-    private static final String LANDS = "lands", SPLIT = "split", GIVE = "give:";
+    private static final String LANDS = "lands", SPLIT = "split", GIVE = "give:", LOADED = "loaded";
 
-    static boolean owns(String page) { return page.equals(LANDS) || page.startsWith(LANDS + ":") || page.equals(SPLIT) || page.startsWith(GIVE); }
+    static boolean owns(String page) { return page.equals(LANDS) || page.startsWith(LANDS + ":") || page.equals(SPLIT) || page.equals(LOADED) || page.startsWith(GIVE); }
 
     /** The tiles under the map. */
     static void links(List<Row> rows, ServerPlayer p, int owned, int picked) {
         var offers = Lands.offers(p.getUUID());
         String asks = offers.isEmpty() ? null : name(p, offers.get(0));
-        if (picked > 0) rows.add(Row.link("minecraft:shears", "Split Off", "", GREY, MenuPayload.PAGE + SPLIT));
+        if (picked > 0) {
+            rows.add(Row.link("minecraft:shears", "Split Off", "", GREY, MenuPayload.PAGE + SPLIT));
+            rows.add(loadedLink(p));
+        }
         else if (owned > 0 || asks != null) rows.add(Row.link("minecraft:name_tag", "Your Land", asks != null ? "From " + asks : "", CORAL, MenuPayload.PAGE + LANDS));
     }
 
     static List<Row> rows(ServerPlayer p, String page) {
         List<Land> lands = Lands.of(p.server, p.getUUID());
         if (page.equals(SPLIT) && !Plots.PICKED.getOrDefault(p.getUUID(), List.of()).isEmpty()) return split(p, lands);
+        if (page.equals(LOADED)) return loaded(p);
         if (page.startsWith(GIVE)) {
             String base = page.split("\\?", 2)[0], what = base.substring(GIVE.length());
             Land one = land(lands, what);
@@ -62,7 +67,38 @@ final class LandsMenu {
         rows.add(Row.section(lands.size() == 1 ? "" : "Lands"));
         if (lands.size() == 1) name(rows, lands.get(0));
         else for (Land l : lands) rows.add(Row.link("minecraft:filled_map", l.name(), count(l.chunks()), GREY, MenuPayload.PAGE + LANDS + ":" + l.id()));
+        rows.add(Row.section(""));
+        rows.add(loadedLink(p));
+        rows.add(Row.row("minecraft:wheat", "Farm Tax Today", items(dev.neoplex.core.gov.FarmTax.takenToday(p.server, p.getUUID())), WHITE));
         away(rows, p, lands.size() == 1 ? "Give Away" : "Give Away All", lands.size() == 1 ? "Give Up" : "Give Up All", "All Your Land", Lands.ALL, lands.stream().mapToInt(Land::chunks).sum());
+        return rows;
+    }
+
+    private static String items(long n) { return n == 0 ? "None" : n + (n == 1 ? " Item" : " Items"); }
+
+    static Row loadedLink(ServerPlayer p) {
+        return Row.link("minecraft:redstone_torch", "Keep Loaded", KeepLoaded.of(p.server, p.getUUID()).size() + " of " + KeepLoaded.limit(p), GREY, MenuPayload.PAGE + LOADED);
+    }
+
+    /** Chunks that keep running with nobody near: the picked ones to add, and the ones there are. */
+    private static List<Row> loaded(ServerPlayer p) {
+        List<long[]> picked = Plots.owned(p, Plots.PICKED.getOrDefault(p.getUUID(), List.of()));
+        var now = KeepLoaded.of(p.server, p.getUUID());
+        String here = p.serverLevel().dimension().location().toString();
+        List<Row> rows = new ArrayList<>();
+        rows.add(picked.isEmpty() ? Row.back("Your Land", LANDS) : Row.back("Land", LandMenu.picks(p)));
+        rows.add(Row.section("Keep Loaded"));
+        rows.add(Row.note("Farms and machines in these chunks keep running with nobody near" + (KeepLoaded.whileAway(p) ? "." : ", while you're online.")));
+        rows.add(Row.row("minecraft:redstone_torch", "In Use", now.size() + " of " + KeepLoaded.limit(p), WHITE));
+        long add = picked.stream().filter(c -> now.stream().noneMatch(s -> s.x() == c[0] && s.z() == c[1] && s.dim().toString().equals(here))).count();
+        if (add > 0) rows.add(Row.button("Keep " + add + (add == 1 ? " Chunk" : " Chunks") + " Loaded", "land load menu"));
+        else if (picked.isEmpty()) rows.add(Row.note("To add chunks, pick them on the Land map first."));
+        if (!now.isEmpty()) rows.add(Row.section("Chunks"));
+        for (var s : now) {
+            String at = (s.x() * 16 + 8) + ", " + (s.z() * 16 + 8), dim = s.dim().toString();
+            rows.add(Row.row("minecraft:filled_map", at, dim.equals(here) ? "" : "In " + ShipMenu.dimension(dim), GREY));
+            rows.add(Row.button("Stop " + at, "land unload " + dim + " " + s.x() + "," + s.z()));
+        }
         return rows;
     }
 
