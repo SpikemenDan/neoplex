@@ -1163,6 +1163,7 @@ public final class NeoplexScreen extends Screen {
     void reply(Component message) {
         String text = message.getString();
         if (text.startsWith("\u258D")) text = text.substring(1).stripLeading(); // the chat marker has no glyph here
+        if (page.equals("teamchat") && text.startsWith("[")) return; // a team message, already in the list
         reply = Component.literal(text);
         replyAt = net.minecraft.Util.getMillis();
     }
