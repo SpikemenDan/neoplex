@@ -8,7 +8,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Below zero:** you can't buy land, place bounties, take money out or buy from the government market until it's back to 0. The farmer's market stays open, and what you sell is paid in coins.
 - **Insurance:** if your bank can't cover the day, you have 30 minutes of play to put it in before you become a Drifter.
 - **Money Log:** Status (J) shows what you earned, spent and lost, and how much went to debt.
-- **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars.
+- **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars. Your balance no longer shows .00.
 - **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.

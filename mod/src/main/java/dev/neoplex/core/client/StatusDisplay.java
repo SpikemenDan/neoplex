@@ -122,7 +122,7 @@ public final class StatusDisplay {
             bankTarget = value;
             bankChangedAt = now;
         }
-        return StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", shownBank(now)) + bankSuffix);
+        return String.format(java.util.Locale.ROOT, "%,d", shownBank(now)) + bankSuffix;
     }
 
     private static final java.util.regex.Pattern AMOUNT = java.util.regex.Pattern.compile("^([\\d,]{1,20})(.*)$");
@@ -172,7 +172,7 @@ public final class StatusDisplay {
         boolean overworld = mc.level.dimension() == Level.OVERWORLD; // seasons and the clock only mean something there
         String key = overworld ? seasonKey(season(mc.level)) : "none";
         if (s == null) bankTarget = Long.MIN_VALUE;
-        String money = s == null ? "" : bankText(s.bank(), s.debt(), now); // one number, "-47.00 Plex" in red below zero
+        String money = s == null ? "" : bankText(s.bank(), s.debt(), now); // one number, "-47 Plex" in red below zero
         int gl = s == null ? 0 : graceLeft(s, now);
         int color = 0xFF000000 | (seasonColors(key)[2] & 0xFFFFFF);
         if (ClientConfig.SIZE.get() == ClientConfig.Size.BIG) big(g, mc, s, left, top, overworld, key, color, money, gl, now);
@@ -279,7 +279,7 @@ public final class StatusDisplay {
         g.drawString(font, money, x + 9, y + 1, money.startsWith("-") ? ROGUE_INK : INK, true);
         if (bankDelta != 0 && now - bankChangedAt < 2500) {
             float a = (now - bankChangedAt) / 2500f;
-            String d = (bankDelta > 0 ? "+" : "-") + StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta)));
+            String d = (bankDelta > 0 ? "+" : "-") + String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta));
             g.drawString(font, d, left ? x + w4 + 6 : x - 5 - font.width(d), y + 1, alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - a * a), true);
         }
     }
