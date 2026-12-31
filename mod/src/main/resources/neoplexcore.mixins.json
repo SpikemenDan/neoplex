@@ -29,7 +29,9 @@
     "NumismaticsSalepointMenuMixin",
     "FireOutskirtsMixin",
     "FluidOutskirtsMixin",
-    "BucketOutskirtsMixin"
+    "BucketOutskirtsMixin",
+    "BackpackOpenMixin",
+    "BackpackStaysOpenMixin"
   ],
   "client": [
     "RecruitsNobleScreenMixin",
