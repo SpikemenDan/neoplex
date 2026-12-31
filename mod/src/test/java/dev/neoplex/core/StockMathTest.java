@@ -109,4 +109,12 @@ class StockMathTest {
             }
         }
     }
+
+    @Test
+    void centsAreOnlyAddedToWholeAmounts() {
+        assertEquals("1,234.00 Plex", StockMath.cents("1,234 Plex"));
+        assertEquals("0.00 Plex", StockMath.cents("0 Plex"));
+        assertEquals("1.00", StockMath.cents("1"));
+        for (String same : new String[] {"1.50 Plex", "1.234 Plex", "1 234 Plex", "Plex", ""}) assertEquals(same, StockMath.cents(same));
+    }
 }

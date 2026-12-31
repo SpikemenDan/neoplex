@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.neoplex.core.NeoplexCore;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.StatusPayload;
+import dev.neoplex.core.rules.StockMath;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -102,6 +103,7 @@ public final class StatusDisplay {
     private static long placeAt = 0, roguedAt = 0; // 0, not MIN_VALUE: now - MIN_VALUE overflows
     private static float safeMix = 1f; // 1 = green, 0 = red, eased between
     static final long NOTE_MS = 4000;
+    private static final int ROW = 11;
 
     private static final ItemStack CLOCK = new ItemStack(Items.CLOCK);
     private static ItemStack coin;
@@ -128,7 +130,7 @@ public final class StatusDisplay {
             if (bank.charAt(i) != ',') digits.append(bank.charAt(i));
             i++;
         }
-        if (digits.isEmpty() || digits.length() > 15) return bank;
+        if (digits.isEmpty() || digits.length() > 15) return StockMath.cents(bank);
         long value = Long.parseLong(digits.toString());
         bankSuffix = bank.substring(i);
         if (bankTarget == Long.MIN_VALUE) { bankTarget = value; bankShownFrom = value; }
@@ -138,7 +140,7 @@ public final class StatusDisplay {
             bankTarget = value;
             bankChangedAt = now;
         }
-        return String.format(java.util.Locale.ROOT, "%,d", shownBank(now)) + bankSuffix;
+        return StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", shownBank(now)) + bankSuffix);
     }
 
     static long shownBank(long now) {
@@ -207,87 +209,72 @@ public final class StatusDisplay {
         String key = overworld ? seasonKey(season) : "none";
         int[] sc = seasonColors(key);
         String bank = s == null ? "" : bankText(s.bank(), now);
+        String debt = s == null || s.debt().isEmpty() ? "" : "(-" + StockMath.cents(s.debt().split(" ")[0]) + ")"; // "(-47.00)" behind the balance
 
-        if (compact) { renderCompact(g, mc, font, s, bank, clock, overworld, sc, key); return; }
+        if (compact) { renderCompact(g, mc, font, s, bank, debt, clock, overworld, sc, key); return; }
 
-        String title = overworld ? (season.isEmpty() ? "Overworld" : season) : dimensionName(mc.level);
-        Component titleC = Component.literal(title.toUpperCase(java.util.Locale.ROOT)).withStyle(st -> st.withFont(NeoplexScreen.BUNGEE));
-        String day = overworld ? "Day " + (mc.level.getDayTime() / 24000L + 1) : "";
-        int dayW = Math.round(font.width(day) * 0.75f);
-
-        int w = 120;
-        w = Math.max(w, 30 + font.width(titleC) + (day.isEmpty() ? 0 : dayW + 8) + 8);
-        if (overworld) w = Math.max(w, 10 + Math.round(font.width(clock) * 1.5f) + 10);
-        if (s != null) {
-            w = Math.max(w, 22 + font.width(s.place() + " (00)") + 8);
-            w = Math.max(w, 22 + font.width(bank) + (s.debt().isEmpty() ? 0 : 6 + font.width("owes " + s.debt())) + 8);
-            if (note > 0) w = Math.max(w, 22 + Math.round(font.width(noteText) * 0.75f) + 8);
-        }
-        int noteH = Math.round(note * 9);
-        int h = 24;                                   // season line
-        if (overworld) h += 18;                       // the time
-        if (s != null) h += 6 + 14 + noteH + 14;      // a little space, place, note, bank
-        h += 6;
+        // The compact display's look with each thing on its own row: one text size, even rows, all flush with the screen edge
+        String day = overworld ? seasonDay(mc.level, true) : dimensionName(mc.level);
+        String place = s == null ? "" : s.place() + (graceLeft > 0 ? " (" + graceLeft + ")" : "");
+        int noteH = Math.round(note * ROW);
+        int h = ROW * ((overworld ? 2 : 1) + (s == null ? 0 : 2)) + noteH;
 
         int sw = g.guiWidth(), shh = g.guiHeight();
         int ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
         ClientConfig.Corner c = ClientConfig.CORNER.get();
         boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT;
-        int x = left ? ox : sw - w - ox;
         int y = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT) ? oy : shh - h - oy;
         if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc); // stay below the potion effect icons
 
-        card(g, x, y, w, h, sc);
-
-        // Season: a small rosette and the name in the season's own colour; the day as a quiet extra
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        g.blit(hud("rosette_" + key), x + 4, y + 3, 18, 18, 0, 0, 64, 64, 64, 64);
-        g.drawString(font, titleC, x + 25, y + 8, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
-        if (!day.isEmpty()) small(g, font, day, x + w - 7 - dayW, y + 9, SOFT_INK);
-
-        int ty = y + 24;
         if (overworld) {
-            g.pose().pushPose();
-            g.pose().translate(x + 8, ty, 0);
-            g.pose().scale(1.5f, 1.5f, 1f);
-            g.drawString(font, clock, 0, 0, INK, true);
-            g.pose().popPose();
-            ty += 18;
+            g.drawString(font, clock, left ? ox : sw - ox - font.width(clock), y + 1, INK, true);
+            y += ROW;
         }
-        if (s != null) {
-            ty += 6;
-            float slide = sincePlace < 300 ? 1f - ease(sincePlace / 300f) : 0f;
-            g.pose().pushPose();
-            if (slide > 0) g.pose().translate(slide * 24, 0, 0);
-            dot(g, x + 10, ty + 2, s, pulse(now - placeAt));
-            g.drawString(font, s.place() + (graceLeft > 0 ? " (" + graceLeft + ")" : ""), x + 22, ty, alpha(ink(s), 1f - slide), true);
-            g.pose().popPose();
-            ty += 14;
-            if (noteH > 0) {
-                g.enableScissor(x, ty - 4, x + w, ty - 2 + noteH);
-                small(g, font, noteText, x + 22, ty - 4 + (noteH - 8), alpha(graceLeft > 0 ? ROGUE_INK : SOFT_INK, note));
-                g.disableScissor();
-                ty += noteH;
-            }
-            coinMark(g, x + 10, ty + 1);
-            g.drawString(font, bank, x + 22, ty, INK, true);
-            if (!s.debt().isEmpty()) g.drawString(font, "owes " + s.debt(), x + 28 + font.width(bank), ty, ROGUE_INK, true);
-            if (bankDelta != 0 && now - bankChangedAt < 2500) {
-                float t = (now - bankChangedAt) / 2500f;
-                String d = (bankDelta > 0 ? "+" : "−") + String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta));
-                g.drawString(font, d, x + w - 8 - font.width(d), ty - Math.round(t * 6), alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - t * t), true);
-            }
+        int x = left ? ox : sw - ox - font.width(day) - (overworld ? 14 : 0);
+        if (overworld) {
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            g.blit(hud("rosette_" + key), x, y - 1, 11, 11, 0, 0, 64, 64, 64, 64);
+            x += 14;
+        }
+        g.drawString(font, day, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
+        y += ROW;
+        if (s == null) return;
+
+        // A new place slides in from the screen edge
+        float slide = sincePlace < 300 ? 1f - ease(sincePlace / 300f) : 0f;
+        x = left ? ox : sw - ox - 9 - font.width(place);
+        g.pose().pushPose();
+        g.pose().translate(left ? -slide * 24 : slide * 24, 0, 0);
+        dot(g, x + 1, y + 2, s);
+        g.drawString(font, place, x + 9, y + 1, alpha(ink(s), 1f - slide), true);
+        g.pose().popPose();
+        y += ROW;
+        if (noteH > 0) {
+            g.enableScissor(0, y, sw, y + noteH);
+            g.drawString(font, noteText, left ? ox + 9 : sw - ox - font.width(noteText), y + 1 + noteH - ROW, alpha(SOFT_INK, note), true);
+            g.disableScissor();
+            y += noteH;
+        }
+        int moneyW = font.width(debt.isEmpty() ? bank : bank + " " + debt);
+        x = left ? ox : sw - ox - 9 - moneyW;
+        coinMark(g, x + 1, y + 2);
+        g.drawString(font, bank, x + 9, y + 1, INK, true);
+        if (!debt.isEmpty()) g.drawString(font, debt, x + 9 + font.width(bank + " "), y + 1, ROGUE_INK, true);
+        if (bankDelta != 0 && now - bankChangedAt < 2500) { // what came in or went out, beside the balance
+            float t = (now - bankChangedAt) / 2500f;
+            String d = (bankDelta > 0 ? "+" : "−") + StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta)));
+            g.drawString(font, d, left ? x + 15 + moneyW : x - 5 - font.width(d), y + 1, alpha(bankDelta > 0 ? SAFE_INK : ROGUE_INK, 1f - t * t), true);
         }
     }
 
     /** Three quiet rows, right-aligned: season and day with the time, a zone dot with the zone, then the bank. */
-    static void renderCompact(GuiGraphics g, Minecraft mc, Font font, StatusPayload s, String bank, String clock, boolean overworld, int[] sc, String key) {
-        String line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
+    static void renderCompact(GuiGraphics g, Minecraft mc, Font font, StatusPayload s, String bank, String debt, String clock, boolean overworld, int[] sc, String key) {
+        String line1 = overworld ? seasonDay(mc.level, false) : dimensionName(mc.level);
         int gl = s == null ? 0 : graceLeft(s, net.minecraft.Util.getMillis());
         String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
         int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock));
         int w2 = s == null ? 0 : 9 + font.width(zone);
-        String money = s == null ? "" : bank + (s.debt().isEmpty() ? "" : "  owes " + s.debt());
+        String money = s == null ? "" : bank + (debt.isEmpty() ? "" : " " + debt);
         int w3 = s == null ? 0 : 9 + font.width(money);
         int w = Math.max(w1, Math.max(w2, w3));
         if (w <= 0) return;
@@ -310,20 +297,20 @@ public final class StatusDisplay {
         g.drawString(font, line1, x, y + 1, 0xFF000000 | (sc[2] & 0xFFFFFF), true);
         if (s == null) return;
         x = left ? ox : sw - ox - w2;
-        dot(g, x + 1, y + 13, s, 0f);
+        dot(g, x + 1, y + 13, s);
         g.drawString(font, zone, x + 9, y + 12, ink(s), true);
         x = left ? ox : sw - ox - w3;
         coinMark(g, x + 1, y + 24);
         g.drawString(font, bank, x + 9, y + 23, INK, true);
-        if (!s.debt().isEmpty()) g.drawString(font, "owes " + s.debt(), x + 9 + font.width(bank + "  "), y + 23, ROGUE_INK, true);
+        if (!debt.isEmpty()) g.drawString(font, debt, x + 9 + font.width(bank + " "), y + 23, ROGUE_INK, true);
     }
 
-    /** "Spring, Day 6": the season and the day within it, from Serene Seasons if it's there. */
-    static String seasonDay(ClientLevel level) {
+    /** "Spring, Day 6", or "Early Spring, Day 6" in full: the season and the day within it, from Serene Seasons if it's there. */
+    static String seasonDay(ClientLevel level, boolean full) {
         String sub = season(level);
         if (sub.endsWith(" · ")) sub = sub.substring(0, sub.length() - 3);
         if (sub.isEmpty()) return "Day " + (level.getDayTime() / 24000L + 1);
-        String name = sub.contains(" ") ? sub.substring(sub.lastIndexOf(' ') + 1) : sub;
+        String name = !full && sub.contains(" ") ? sub.substring(sub.lastIndexOf(' ') + 1) : sub;
         int day = seasonDayNumber(level);
         return day > 0 ? name + ", Day " + day : name;
     }
@@ -345,15 +332,13 @@ public final class StatusDisplay {
         }
     }
 
-        static void card(GuiGraphics g, int x, int y, int w, int h, int[] sc) {} // no box: text straight on the screen, like Sunlit Valley
-
     /** The server names open land near someone's Safe Zone "Outskirts": PvP is on, but strangers can't build there. */
     static boolean outskirts(StatusPayload s) { return !s.safe() && "Outskirts".equals(s.place()); }
 
     static int ink(StatusPayload s) { return s.safe() ? SAFE_INK : outskirts(s) ? OUTSKIRTS_INK : ROGUE_INK; }
 
     /** A small round dot: green in a Safe Zone, yellow in the Outskirts, red in the Rogue Lands. */
-    static void dot(GuiGraphics g, int x, int y, StatusPayload s, float pulse) {
+    static void dot(GuiGraphics g, int x, int y, StatusPayload s) {
         int main = s.safe() ? 0xFF3FAE62 : outskirts(s) ? 0xFFE0C020 : 0xFFD9453D;
         g.fill(x + 1, y, x + 4, y + 5, main);
         g.fill(x, y + 1, x + 5, y + 4, main);
@@ -366,14 +351,6 @@ public final class StatusDisplay {
         g.fill(x, y + 1, x + 5, y + 4, 0xFFD9A21C);
         g.fill(x + 1, y + 1, x + 4, y + 4, 0xFFF3C94B);
         g.fill(x + 1, y + 1, x + 2, y + 2, 0xFFFFF0A6);
-    }
-
-    static void small(GuiGraphics g, Font font, String text, int x, int y, int color) {
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().scale(0.75f, 0.75f, 1f);
-        g.drawString(font, text, 0, 0, color, true);
-        g.pose().popPose();
     }
 
     private static Boolean vSafe = null;
@@ -440,12 +417,6 @@ public final class StatusDisplay {
     }
 
     static float ease(float t) { t = Math.max(0f, Math.min(1f, t)); return 1 - (1 - t) * (1 - t) * (1 - t); }
-
-    /** A single soft beat of the shield when you walk into a new land. */
-    static float pulse(long since) {
-        if (since < 0 || since > 600) return 0f;
-        return (float) Math.sin(Math.PI * since / 600.0);
-    }
 
     /** Height the vanilla effect icons take in the top-right corner: beneficial row at the top, harmful row under it. */
     static int effectRows(Minecraft mc) {
