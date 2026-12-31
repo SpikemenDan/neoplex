@@ -21,6 +21,7 @@
     "RightClickHarvestAreaMixin",
     "HoeAreaMixin",
     "NumismaticsVendorMixin",
+    "NumismaticsShopOwnerAccess",
     "RecruitsPaymentMixin",
     "RecruitsHireMixin",
     "NumismaticsCardsOffMixin",

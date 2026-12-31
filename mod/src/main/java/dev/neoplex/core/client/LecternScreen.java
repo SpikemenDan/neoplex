@@ -177,7 +177,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         }
         int dw = edgeWidth("Done", false);
         edge(g, x + W - 16 - dw, ey, "Done", false, px, py, this::onClose);
-        if (!say.isEmpty() && net.minecraft.Util.getMillis() - saidAt < 6000) said(g, x, ey);
+        if (!say.isEmpty() && net.minecraft.Util.getMillis() - saidAt < 6000) said(g, x + 16 + (data.getInt("take") >= 0 ? edgeWidth("Take Book", true) + 6 : 0), x + W - 22 - dw, ey);
         if (asking) ask(g, mx, my);
         else if (tip != null) note(g, mx, my);
     }
@@ -488,17 +488,19 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         return w;
     }
 
-    /** What the last press did, on a paper note between the two tabs. */
-    private void said(GuiGraphics g, int x, int y) {
-        String s = cut(say, W - 190);
-        int w = font.width(s) + 16, nx = x + (W - w) / 2;
+    /** What the last press did, on a paper note between the two buttons, on two lines when it's long. */
+    private void said(GuiGraphics g, int from, int to, int y) {
+        List<FormattedCharSequence> lines = font.split(Component.literal(say), to - from - 16);
+        int tw = 0, n = Math.min(2, lines.size()), h = 6 + 11 * n;
+        for (int i = 0; i < n; i++) tw = Math.max(tw, font.width(lines.get(i)));
+        int w = tw + 16, nx = from + (to - from - w) / 2, ny = Math.min(y, height - h - 2);
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
-        NeoplexScreen.note(g, nx, y, w, 17, CORAL);
-        text(g, s, nx + 9, y + 4, INK);
+        NeoplexScreen.note(g, nx, ny, w, h, CORAL);
+        for (int i = 0; i < n; i++) g.drawString(font, lines.get(i), nx + 9, ny + 4 + i * 11, INK, false);
         g.pose().popPose();
-        if (!s.equals(say) && minecraft != null) { double mx = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth(), my = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
-            if (in((int) mx, (int) my, nx, y, w, 17)) tip = List.of(Component.literal(say)); }
+        if (lines.size() > n && minecraft != null) { double mx = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth(), my = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
+            if (in((int) mx, (int) my, nx, ny, w, h)) tip = List.of(Component.literal(say)); }
     }
 
     /** What the mouse is over, on a small paper note like the Neoplex menu's. */

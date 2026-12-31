@@ -106,7 +106,7 @@ public final class Statement {
         long debt = dev.neoplex.core.bank.BankService.takeSettled(id);
         PPData d = PPData.get(server);
         d.player(id).log.add(System.currentTimeMillis(), LocalDate.now().toEpochDay(), kind.id(), kind.plus() ? amount : -amount,
-                kind.plus() ? debt : 0, count, note, count > 0 && kind != Kind.LAND || kind.side == Side.MOVED || kind == Kind.SHOP_SALE);
+                kind.plus() ? debt : 0, count, note, count > 0 && kind != Kind.LAND || kind.side == Side.MOVED || kind == Kind.SHOP_SALE || kind == Kind.SHOP);
         d.setDirty();
     }
 
