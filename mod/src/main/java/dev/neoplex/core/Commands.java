@@ -415,7 +415,7 @@ public final class Commands {
         PPData d = PPData.get(server);
         PlayerRecord r = d.player(p.getUUID());
         long was = BankService.balance(server, p.getUUID());
-        r.debt = amount;
+        r.debt = amount == 0 ? 0 : amount + Math.max(0, was); // what's in the bank goes to it, which leaves the bank at -amount
         r.vanishDebt = Math.min(r.vanishDebt, amount);
         d.setDirty();
         BankService.settle(server, p.getUUID());

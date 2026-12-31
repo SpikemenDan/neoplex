@@ -48,7 +48,8 @@ final class StatusPages {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.half(MenuPayload.LOG));
         if (log.entries.isEmpty()) { rows.add(Row.note("Nothing yet.")); return rows; }
-        rows.add(Row.link("minecraft:writable_book", "Full Log", log.debtPaid > 0 ? Economies.fmt(log.debtPaid) + " Paid to Debt" : "", CORAL, MenuPayload.PAGE + MONEY));
+        rows.add(Row.link("minecraft:writable_book", "Full Log", "", GREY, MenuPayload.PAGE + MONEY));
+        rows.add(Row.row("minecraft:gold_nugget", "Paid to Debt", Economies.fmt(log.debtPaid), CORAL));
         for (int i = log.entries.size() - 1; i >= Math.max(0, log.entries.size() - LATEST); i--) rows.add(line(log.entries.get(i)));
         return rows;
     }

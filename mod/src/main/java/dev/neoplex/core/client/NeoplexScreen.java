@@ -265,7 +265,7 @@ public final class NeoplexScreen extends Screen {
         int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
         view = new View(left, w, mx, my, areaTop, areaBottom);
         List<Box> all2 = boxes(rows);
-        fitLog(all2, w, areaBottom - areaTop);
+        int beside = besideLog(all2), sideH = beside < 0 ? 0 : fitLog(all2, beside, w, areaBottom - areaTop);
         boxesShown = 0;
         for (var b : boxes) b.visible = false;
         for (int i = 0; i < all2.size(); i++) {
@@ -275,6 +275,15 @@ public final class NeoplexScreen extends Screen {
                 y += LandMap.render(g, font, left, y, w, mx, my, b.map.value(), b.map.label(), areaTop, areaBottom);
                 mapEnd = y;
                 y = tiles(g, b.rows, y);
+            } else if (i == beside) { // the small boxes on the left, the money log on the right
+                int hw = (w - GAP) / 2, sy = y;
+                draw(g, all2.get(all2.size() - 1), left + w - hw, hw, y, sideH);
+                for (; i < all2.size() - 1; i++) {
+                    int h = i == all2.size() - 2 ? y + sideH - sy : height(all2.get(i), hw);
+                    draw(g, all2.get(i), left, hw, sy, h);
+                    sy += h + GAP;
+                }
+                y += sideH + GAP;
             } else if (b.half && i + 1 < all2.size() && all2.get(i + 1).half) { // two small boxes share a line
                 Box b2 = all2.get(++i);
                 int hw = (w - GAP) / 2, h = Math.max(height(b, hw), height(b2, hw));
@@ -434,17 +443,24 @@ public final class NeoplexScreen extends Screen {
         return out;
     }
 
-    /** The newest money log lines on the Status page: as many as fit without scrolling, 3 at least under the link to all of them. */
-    private void fitLog(List<Box> all, int w, int room) {
-        if (tab != 0 || backRow != null) return;
-        Box log = null;
-        int half = (w - GAP) / 2;
-        for (int i = 0; i < all.size(); i++) {
-            Box a = all.get(i), b = a.half && i + 1 < all.size() && all.get(i + 1).half ? all.get(++i) : null;
-            if (a.title.equals(MenuPayload.LOG) && b != null) log = a;
-            else room -= GAP + (b == null ? height(a, w) : Math.max(height(a, half), height(b, half)));
+    /** Where the small boxes beside the Status page's money log start; -1 on every other page. */
+    private int besideLog(List<Box> all) {
+        int i = all.size() - 1;
+        if (tab != 0 || backRow != null || i < 1 || !all.get(i).half || !all.get(i).title.equals(MenuPayload.LOG)) return -1;
+        while (i > 0 && all.get(i - 1).half) i--;
+        return i < all.size() - 1 ? i : -1;
+    }
+
+    /** Keeps as many of the log's newest lines as fit without scrolling, 3 at least under the debt total and the link to all of them. The height both sides get. */
+    private int fitLog(List<Box> all, int from, int w, int room) {
+        int hw = (w - GAP) / 2, stack = -GAP;
+        Box log = all.get(all.size() - 1);
+        for (int i = 0; i < all.size() - 1; i++) {
+            if (i < from) room -= GAP + height(all.get(i), w);
+            else stack += GAP + height(all.get(i), hw);
         }
-        if (log != null) while (log.rows.size() > 4 && height(log, half) > room) log.rows.remove(log.rows.size() - 1);
+        while (log.rows.size() > 5 && height(log, hw) > Math.max(room, stack)) log.rows.remove(log.rows.size() - 1);
+        return Math.max(stack, height(log, hw));
     }
 
     private static final int SLOT = 18, STOCK_W = 62;

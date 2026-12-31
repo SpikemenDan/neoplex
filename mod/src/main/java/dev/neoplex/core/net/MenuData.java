@@ -47,8 +47,7 @@ public final class MenuData {
         st.add(Row.half("Money"));
         st.add(StatusPages.bank(p));
         st.add(Row.row("minecraft:bundle", "Carried", Economies.fmt(eco.carried(p)), WHITE));
-        st.add(Row.half("Insurance"));
-        st.add(Row.row("minecraft:totem_of_undying", settler ? "Per Play Day" : "Not Insured", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) : "", settler ? WHITE : GREY));
+        st.add(Row.row("minecraft:totem_of_undying", "Insurance", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " per Play Day" : "None", settler ? WHITE : GREY));
         if (r.insuranceDue > 0) st.add(Row.row("minecraft:clock", "Due in " + dev.neoplex.core.rules.ProtectionFee.minutesLeft(r) + " Min", Economies.fmt(r.insuranceDue), RED));
         List<Row> top = new ArrayList<>(), after = new ArrayList<>();
         if (r.pendingStatus != null) {
@@ -87,14 +86,14 @@ public final class MenuData {
             final String statusPage = page;
             st = safe(() -> StatusPages.rows(p, statusPage));
         } else {
-            st.addAll(StatusPages.latest(p));
-            st.add(Row.half("")); // beside the log
+            st.add(Row.half(""));
             st.add(TeamMenu.link(p));
             st.add(StatusPages.tradeLink(p));
             int unread = 0;
             for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
             if (!r.notices.isEmpty()) st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
                     dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
+            st.addAll(StatusPages.latest(p)); // last: the screen gives it the whole right side
         }
         tabs.add(new Tab("Status", st));
 
