@@ -5,7 +5,7 @@ import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.data.PlayerRecord;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Economy;
-import dev.neoplex.core.economy.NumismaticsEconomy;
+import dev.neoplex.core.economy.Statement;
 import dev.neoplex.core.market.CounterBook;
 import dev.neoplex.core.net.LecternPayload;
 import net.minecraft.ChatFormatting;
@@ -36,13 +36,13 @@ import java.util.List;
  * The /bank screen. A vanilla 3-row chest menu filled with display items, so it needs no client mod.
  * Clicks on the top 27 slots are buttons; nothing can be taken out of or put into them.
  *
- *  Row 1: balance, debt, credit left, interest           Row 2: deposit all coins, withdraw one of each coin
- *  Row 3: pay all debt, pay 64, close
+ *  Row 1: balance, how cards pay                          Row 2: deposit all coins, withdraw one of each coin
+ *  Row 3: take the book, which money pays bills first, close
  */
 public final class BankMenu extends ChestMenu {
-    private static final int BALANCE = 1, DEBT = 3, CREDIT = 5, INTEREST = 7;
+    private static final int BALANCE = 1, CREDIT = 5;
     private static final int DEPOSIT = 10, FIRST_COIN = 12; // coins in slots 12..17, smallest first
-    private static final int TAKE = 18, ORDER = 19, PAY_ALL = 21, PAY_64 = 23, CLOSE = 26;
+    private static final int TAKE = 18, ORDER = 19, CLOSE = 26;
 
     private final ServerPlayer player;
     private final SimpleContainer display;
@@ -90,13 +90,11 @@ public final class BankMenu extends ChestMenu {
         String needTerminal = "Stand within " + Config.TERMINAL_RANGE.get() + " blocks of a bank terminal";
         display.clearContent();
 
-        display.setItem(BALANCE, icon(Items.GOLD_INGOT, "Balance: " + Economies.fmt(eco.bank(player.getUUID())), ChatFormatting.GOLD,
+        long balance = BankService.balance(player.getServer(), player.getUUID());
+        display.setItem(BALANCE, icon(Items.GOLD_INGOT, "Balance: " + Economies.fmt(balance), balance < 0 ? ChatFormatting.RED : ChatFormatting.GOLD,
                 "Carried coins: " + Economies.fmt(eco.carried(player))));
-        display.setItem(DEBT, icon(Items.REDSTONE, "Debt: " + Economies.fmt(r.debt), r.debt > 0 ? ChatFormatting.RED : ChatFormatting.GREEN,
-                Config.AUTO_REPAY_FROM_BANK.get() ? "Money in your bank pays it off automatically" : "Pay it off below"));
         display.setItem(CREDIT, icon(Items.PAPER, "Cards spend what's in your bank", ChatFormatting.AQUA,
-                "No buying on credit: debt only comes from required bills"));
-        display.setItem(INTEREST, icon(Items.CLOCK, "No interest", ChatFormatting.YELLOW, "Debt never grows"));
+                "Only bills you can't pay take it below zero"));
 
         if (!coinIds.isEmpty()) {
             display.setItem(DEPOSIT, icon(Items.HOPPER, "Deposit all coins", ChatFormatting.GREEN,
@@ -110,11 +108,9 @@ public final class BankMenu extends ChestMenu {
                         near ? "Left-click: 1   Right-click: 8" : needTerminal));
             }
         }
-        display.setItem(PAY_ALL, icon(Items.EMERALD_BLOCK, "Pay all debt from bank", ChatFormatting.GREEN));
-        display.setItem(PAY_64, icon(Items.EMERALD, "Pay " + Economies.fmt(64) + " of debt from bank", ChatFormatting.GREEN));
         display.setItem(ORDER, icon(r.cashFirst ? Items.GOLD_NUGGET : Items.GOLD_BLOCK,
                 "Pay with: " + (r.cashFirst ? "cash first, then bank" : "bank first, then cash"), ChatFormatting.YELLOW,
-                "Used for fees, land, tax, fines and death penalties", "Click to switch"));
+                "Used for fines and death costs", "Click to switch"));
         boolean take = book != null && CounterBook.mayTake(player, book);
         if (take) display.setItem(TAKE, icon(Items.WRITTEN_BOOK, "Take the book", ChatFormatting.YELLOW, "The bank closes until you put", "it back on a lectern."));
         display.setItem(CLOSE, icon(Items.BARRIER, "Close", ChatFormatting.GRAY));
@@ -132,12 +128,9 @@ public final class BankMenu extends ChestMenu {
         t.putDouble("fee", ctx.fee());
         t.putLong("bank", eco.bank(player.getUUID()));
         t.putLong("cash", eco.carried(player));
-        t.putLong("debt", Math.max(0, r.debt));
-        t.putBoolean("auto", Config.AUTO_REPAY_FROM_BANK.get());
+        t.putLong("debt", r.debt); // how far below zero it is; games before 0.29 show it as debt
         t.putBoolean("cashFirst", r.cashFirst);
         t.putInt("order", ORDER);
-        t.putInt("payAll", PAY_ALL);
-        t.putInt("pay64", PAY_64);
         t.putInt("deposit", coinIds.isEmpty() ? -1 : DEPOSIT);
         t.putInt("take", take ? TAKE : -1);
         t.putString("say", said);
@@ -204,17 +197,15 @@ public final class BankMenu extends ChestMenu {
             refresh();
             return;
         }
-        if (slot == PAY_ALL || slot == PAY_64) {
-            long paid = BankService.repayFromBank(server, player.getUUID(), slot == PAY_ALL ? Long.MAX_VALUE : 64);
-            say(paid > 0 ? "Paid " + Economies.fmt(paid) + " of debt." : "Nothing paid: no debt, or no money in the bank.");
-        } else if (slot == DEPOSIT && !coinIds.isEmpty()) {
+        if (slot == DEPOSIT && !coinIds.isEmpty()) {
             if (ctx.drawer() != null) { say(AtmService.deposit(player, ctx)); refresh(); return; }
             long carried = eco.carried(player);
             long taken = eco.takeCarried(player, carried);
-            eco.depositBank(player.getUUID(), taken);
+            Statement.credit(server, player.getUUID(), Statement.Kind.DEPOSIT, taken);
             say(taken > 0 ? "Deposited " + Economies.fmt(taken) + "." : "You have no coins to deposit.");
         } else if (slot >= FIRST_COIN && slot < FIRST_COIN + coinIds.size()) {
-            if (Config.AUTO_REPAY_FROM_BANK.get()) BankService.repayFromBank(server, player.getUUID(), Long.MAX_VALUE); // debt first
+            String below = BankService.refuse(server, player.getUUID(), "take money out");
+            if (below != null) { say(below); refresh(); return; }
             String id = coinIds.get(slot - FIRST_COIN);
             if (ctx.drawer() != null) { say(AtmService.withdraw(player, ctx, id, rightClick ? 8 : 1)); refresh(); return; }
             int value = Economies.coins().get(id);
@@ -227,6 +218,7 @@ public final class BankMenu extends ChestMenu {
             else {
                 ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), coins);
                 dev.neoplex.core.economy.Purse.give(player, stack); // withdrawn coins go into the purse
+                Statement.add(server, player.getUUID(), Statement.Kind.WITHDRAWAL, (long) coins * value);
                 say("Withdrew " + coins + " x " + stack.getHoverName().getString() + ".");
             }
         } else {

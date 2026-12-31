@@ -3,7 +3,6 @@ package dev.neoplex.core;
 import dev.neoplex.core.bank.AtmService;
 import dev.neoplex.core.bank.BankMenu;
 
-import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.rules.BountyService;
 import dev.neoplex.core.rules.CombatTracker;
@@ -213,6 +212,7 @@ public final class Events {
         if (!dev.neoplex.core.economy.Purse.isCoin(st) || item.hasPickUpDelay()) return;
         if (item.getTarget() != null && !item.getTarget().equals(p.getUUID())) return;
         int n = st.getCount();
+        if (item.getOwner() != p) dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.FOUND, (long) n * dev.neoplex.core.economy.Economies.coins().get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString()));
         dev.neoplex.core.economy.Purse.add(p, st);
         p.take(item, n);
         item.discard();
@@ -223,6 +223,8 @@ public final class Events {
     /** A Drifter's purse drops where they died, so others can loot it. */
     static void dropPurse(ServerPlayer p) {
         if (PPData.get(p.getServer()).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED) return; // a Settler keeps what the death cost left
+        if (!p.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY))
+            dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.DROPPED, dev.neoplex.core.economy.Economies.get().carried(p));
         for (var st : dev.neoplex.core.economy.Purse.empty(p))
             if (!p.getInventory().add(st)) p.drop(st, true, false);
         dev.neoplex.core.economy.Purse.sync(p);
@@ -316,7 +318,6 @@ public final class Events {
         if (server.getTickCount() % 100 == 0) Perf.run("AtmDrawers", () -> AtmService.watchDrawers(server));
         if (server.getTickCount() % 100 == 20) dev.neoplex.core.quest.QuestMoney.applyPerPlayer(server);
         if (server.getTickCount() % 1200 == 0) {
-            Perf.run("BankService", () -> BankService.tick(server));
             Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
             Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
             Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));

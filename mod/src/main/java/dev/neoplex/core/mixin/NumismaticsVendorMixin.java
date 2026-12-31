@@ -34,6 +34,7 @@ public abstract class NumismaticsVendorMixin {
         if (simulate) return true;
         long taken = eco.takeCarried(p, total);
         if (taken < total) { Purse.addValue(p, taken); Purse.sync(p); return false; } // never half pays
+        dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.SHOP, taken);
         return true;
     }
 }

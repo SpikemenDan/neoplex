@@ -228,8 +228,9 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         long[] cost = picked.getLongArray("cost");
         int slot = picked.getInt("slot");
         boolean some = picked.getInt("left") < 0 || picked.getInt("left") >= picked.getInt("bundle"), afford = data.getLong("cash") >= cost[0];
-        String note = !some ? "Only " + stock(picked.getInt("left"), item(good)) + " left" : !afford ? "Not enough cash" : picked.getString("extra");
-        amounts(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, some && afford, mx, my,
+        String below = data.getString("below"); // why this counter won't sell to the player, or nothing
+        String note = !below.isEmpty() ? below : !some ? "Only " + stock(picked.getInt("left"), item(good)) + " left" : !afford ? "Not enough cash" : picked.getString("extra");
+        amounts(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, below.isEmpty() && some && afford, mx, my,
                 k -> press(slot, k == 1 && n.length > 2 ? 1 : 0, k > 0 && k == n.length - 1 ? ClickType.QUICK_MOVE : ClickType.PICKUP));
     }
 
@@ -309,36 +310,28 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         return num(n) + (n == 1 ? " Unit for " : " Units for ") + plex(offer.getLongArray("pay")[k]);
     }
 
-    /** Left page of a bank: what you have, putting coins in, debt, and which money pays first. */
+    /** Left page of a bank: what you have (or how far below zero it is), putting coins in, and which money pays first. */
     private void account(GuiGraphics g, int x, int y, int w, int mx, int my) {
         heading(g, "Your Account", x, y);
-        String money = num(data.getLong("bank"));
+        long balance = data.getLong("bank") - data.getLong("debt");
+        String money = num(balance);
         g.pose().pushPose();
         g.pose().translate(x, y + 18, 0);
         g.pose().scale(2, 2, 1);
-        g.drawString(MenuFont.at(2), money, 0, 0, INK, false);
+        g.drawString(MenuFont.at(2), money, 0, 0, balance < 0 ? RED : INK, false);
         g.pose().popPose();
         text(g, "Plex", x + font.width(money) * 2 + 4, y + 25, GREY);
-        long cash = data.getLong("cash"), debt = data.getLong("debt");
+        long cash = data.getLong("cash");
         int dep = data.getInt("deposit");
         if (dep >= 0) wide(g, x, y + 40, w, cash > 0 ? "Put In All Cash: " + num(cash) : "No Cash to Put In", cash > 0, mx, my, () -> press(dep, 0, ClickType.PICKUP));
         g.fill(x, y + 65, x + w, y + 66, NeoplexScreen.TAN);
-        text(g, "Debt", x, y + 73, GREY);
-        String d = debt == 0 ? "None" : plex(debt);
-        text(g, d, x + w - font.width(d), y + 73, debt == 0 ? GREEN : RED);
-        if (debt > 0) {
-            int half = (w - 4) / 2;
-            pill(g, x, y + 85, half, "Pay " + Math.min(64, debt), false, data.getLong("bank") > 0, mx, my, () -> press(data.getInt("pay64"), 0, ClickType.PICKUP));
-            pill(g, x + half + 4, y + 85, half, "Pay All", false, data.getLong("bank") > 0, mx, my, () -> press(data.getInt("payAll"), 0, ClickType.PICKUP));
-        }
-        g.fill(x, y + 107, x + w, y + 108, NeoplexScreen.TAN);
-        text(g, "Pay Bills With", x, y + 115, GREY);
+        text(g, "Pay Bills With", x, y + 73, GREY);
         int half = (w - 4) / 2;
         boolean cashFirst = data.getBoolean("cashFirst");
         Runnable flip = () -> press(data.getInt("order"), 0, ClickType.PICKUP);
-        pill(g, x, y + 127, half, "Bank First", !cashFirst, true, mx, my, cashFirst ? flip : () -> {});
-        pill(g, x + half + 4, y + 127, half, "Cash First", cashFirst, true, mx, my, cashFirst ? () -> {} : flip);
-        if (in(mx, my, x, y + 112, w, 32)) tip = List.of(Component.literal("Fees, land, tax, fines and death costs"));
+        pill(g, x, y + 85, half, "Bank First", !cashFirst, true, mx, my, cashFirst ? flip : () -> {});
+        pill(g, x + half + 4, y + 85, half, "Cash First", cashFirst, true, mx, my, cashFirst ? () -> {} : flip);
+        if (in(mx, my, x, y + 70, w, 32)) tip = List.of(Component.literal("Fines and death costs"));
     }
 
     /** Right page of a bank: every coin with its worth, one or eight at a time. */

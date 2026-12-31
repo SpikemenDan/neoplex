@@ -265,6 +265,7 @@ public final class NeoplexScreen extends Screen {
         int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
         view = new View(left, w, mx, my, areaTop, areaBottom);
         List<Box> all2 = boxes(rows);
+        fitLog(all2, w, areaBottom - areaTop);
         boxesShown = 0;
         for (var b : boxes) b.visible = false;
         for (int i = 0; i < all2.size(); i++) {
@@ -431,6 +432,19 @@ public final class NeoplexScreen extends Screen {
         }
         if (!b.empty()) out.add(b);
         return out;
+    }
+
+    /** The newest money log lines on the Status page: as many as fit without scrolling, 3 at least under the link to all of them. */
+    private void fitLog(List<Box> all, int w, int room) {
+        if (tab != 0 || backRow != null) return;
+        Box log = null;
+        int half = (w - GAP) / 2;
+        for (int i = 0; i < all.size(); i++) {
+            Box a = all.get(i), b = a.half && i + 1 < all.size() && all.get(i + 1).half ? all.get(++i) : null;
+            if (a.title.equals(MenuPayload.LOG) && b != null) log = a;
+            else room -= GAP + (b == null ? height(a, w) : Math.max(height(a, half), height(b, half)));
+        }
+        if (log != null) while (log.rows.size() > 4 && height(log, half) > room) log.rows.remove(log.rows.size() - 1);
     }
 
     private static final int SLOT = 18, STOCK_W = 62;
@@ -679,7 +693,7 @@ public final class NeoplexScreen extends Screen {
         g.drawString(MenuFont.at(1.5f), nm, 0, 0, INK, false);
         g.pose().popPose();
         if (!b.you.value().isEmpty()) stamp(g, b.you.value(), value(b.you.color()) == INK ? GREY : value(b.you.color()), x + w, cy, v.mx, v.my);
-        int ex = nx; // anything but the main button (Pay Debt) under the name
+        int ex = nx; // anything but the main button under the name
         for (MenuPayload.Row a : acts) {
             int bw = font.width(a.label()) + 20;
             drawButton(g, a.label(), a.command(), ex, cy + 5, bw, 16, v.mx, v.my, v.top, v.bottom);

@@ -28,7 +28,7 @@ public final class StatusService {
             return Component.literal("You can't change status during a fight.");
         }
         if (r.debtRevocation) {
-            return Component.literal("You're losing protection over debt. Pay it off to keep it.");
+            return Component.literal("You're about to lose your insurance because your bank is below zero. Bring it back to 0 to keep it.");
         }
         if (r.status == target && r.pendingStatus == null) {
             return Component.literal("You're already " + target.pretty() + ".");
@@ -39,7 +39,7 @@ public final class StatusService {
             r.pendingStatus = null;
             r.pendingFeePaid = 0;
             data.setDirty();
-            if (refund > 0) dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.REFUND, player.getUUID(), refund);
+            if (refund > 0) dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.REFUND, player.getUUID(), refund, dev.neoplex.core.economy.Statement.Kind.REFUND, "Insurance");
             return Component.literal("Switch cancelled. You stay " + stay.pretty() + "." + (refund > 0 ? " Your " + Economies.fmt(refund) + " joining fee is back in your bank." : ""));
         }
         long fee = target == Status.PROTECTED ? ProtectionFee.joinFee() : 0;
@@ -70,13 +70,14 @@ public final class StatusService {
                 r.pendingStatus = null;
                 data.setDirty();
                 ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-                dev.neoplex.core.Notify.bar(p, "Debt paid. You stay insured.");
+                dev.neoplex.core.Notify.bar(p, "Your bank is back up. You stay insured.");
                 continue;
             }
             if (r.pendingStatus == null || now < r.switchAtMillis) continue;
             // Never flip mid-fight; it lands as soon as the fight ends.
             if (CombatTracker.isTagged(e.getKey())) continue;
             r.status = r.pendingStatus;
+            ProtectionFee.onStatusChanged(r);
             if (r.status != Status.PROTECTED) r.freeDays = 0; // free insurance days end when someone stops being a Settler
             if (r.status == Status.PROTECTED) ProtectionFee.onBecameProtected(r);
             r.pendingStatus = null;
@@ -94,6 +95,7 @@ public final class StatusService {
         PPData data = PPData.get(server);
         PlayerRecord r = data.player(id);
         if (s == Status.PROTECTED && r.status != Status.PROTECTED) ProtectionFee.onBecameProtected(r);
+        if (r.status != s) ProtectionFee.onStatusChanged(r);
         r.status = s;
         if (s != Status.PROTECTED) r.freeDays = 0; // free insurance days end when someone stops being a Settler
         r.pendingStatus = null;
@@ -105,8 +107,8 @@ public final class StatusService {
     }
 
     /**
-     * Unpaid fines and taxes: a Protected player whose debt grew from one gets a countdown to becoming a Rogue.
-     * Paying the debt off (to debtRevokeThreshold or less) stops it.
+     * Unpaid fines: a Protected player whose bank went below zero from one gets a countdown to becoming a Rogue.
+     * Bringing it back up (to debtRevokeThreshold or less below) stops it.
      */
     public static void startDebtCountdown(MinecraftServer server, UUID id, String why) {
         if (!Config.FINES_REVOKE_PROTECTION.get()) return;
@@ -124,7 +126,7 @@ public final class StatusService {
         r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
         r.debtRevocation = true;
         data.setDirty();
-        if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ". Pay off your debt within " + hours + " hours or you become a Drifter."));
+        if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg("You couldn't pay " + why + ", so your bank is at " + Economies.fmt(dev.neoplex.core.bank.BankService.balance(server, id)) + ". Bring it back to 0 within " + hours + " hours or you become a Drifter."));
     }
 
     private StatusService() {}

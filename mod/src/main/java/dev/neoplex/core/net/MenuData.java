@@ -45,11 +45,11 @@ public final class MenuData {
         st.add(Row.heading("Status", "", WHITE));
         st.add(Row.heading(p.getGameProfile().getName(), settler ? "Settler" : "Drifter", settler ? GREEN : RED));
         st.add(Row.half("Money"));
-        st.add(Row.row(COIN, "Bank", Economies.fmt(eco.bank(p.getUUID())), WHITE));
+        st.add(StatusPages.bank(p));
         st.add(Row.row("minecraft:bundle", "Carried", Economies.fmt(eco.carried(p)), WHITE));
-        if (r.debt > 0) st.add(StatusPages.debtLink(r.debt));
         st.add(Row.half("Insurance"));
         st.add(Row.row("minecraft:totem_of_undying", settler ? "Per Play Day" : "Not Insured", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) : "", settler ? WHITE : GREY));
+        if (r.insuranceDue > 0) st.add(Row.row("minecraft:clock", "Due in " + dev.neoplex.core.rules.ProtectionFee.minutesLeft(r) + " Min", Economies.fmt(r.insuranceDue), RED));
         List<Row> top = new ArrayList<>(), after = new ArrayList<>();
         if (r.pendingStatus != null) {
             Duration left = Duration.ofMillis(Math.max(0, r.switchAtMillis - System.currentTimeMillis()));
@@ -58,13 +58,12 @@ public final class MenuData {
         } else {
             int hours = Config.SWITCH_DELAY_HOURS.get();
             long join = Config.PROTECTION_DAILY_FEE.get() * Config.PROTECTION_JOIN_DAYS.get();
-            long bank = eco.bank(p.getUUID());
+            long bank = dev.neoplex.core.bank.BankService.balance(server, p.getUUID());
             String when = hours > 0 ? " in " + hours + " hours" : " now";
             top.add(Row.action(settler ? "Switch to Drifter" : "Become a Settler",
                     settler ? Row.confirm("Become a Drifter?", "You stop being insured" + when + ". After that, dying drops what you carry, and your land starts costing " + Economies.fmt(LandRules.plundererFee(server)) + " a day per chunk. You can cancel until then.", "Become a Drifter", "pp status drifter")
                             : Row.confirm("Become a Settler?", "You pay " + Economies.fmt(join) + " now (bank " + Economies.fmt(bank) + " → " + Economies.fmt(bank - join) + "), then " + Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) + " for each day you play. Insurance starts" + when + ", and cancelling before then refunds the " + Economies.fmt(join) + ".", "Pay " + Economies.fmt(join), "pp status settler")));
         }
-        if (r.debt > 0) top.add(Row.action("Pay Debt", Row.confirm("Pay Your Debt?", Economies.fmt(r.debt) + " comes out of your bank (" + Economies.fmt(eco.bank(p.getUUID())) + " → " + Economies.fmt(Math.max(0, eco.bank(p.getUUID()) - r.debt)) + ").", "Pay " + Economies.fmt(r.debt), "pp debt pay " + r.debt)));
         st.addAll(2, top);
         st.addAll(after);
         if (open == 0 && page.equals("notices")) {
@@ -88,7 +87,8 @@ public final class MenuData {
             final String statusPage = page;
             st = safe(() -> StatusPages.rows(p, statusPage));
         } else {
-            st.add(Row.section(""));
+            st.addAll(StatusPages.latest(p));
+            st.add(Row.half("")); // beside the log
             st.add(TeamMenu.link(p));
             st.add(StatusPages.tradeLink(p));
             int unread = 0;
