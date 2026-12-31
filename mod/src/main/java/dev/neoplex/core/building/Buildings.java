@@ -4,6 +4,7 @@ import dev.neoplex.core.Theme;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
+import dev.neoplex.core.market.MarketList;
 import dev.neoplex.core.market.Shipping;
 import dev.neoplex.core.market.Warehouse;
 import net.minecraft.core.BlockPos;
@@ -459,26 +460,26 @@ public final class Buildings {
         return true;
     }
 
-    /** Items whose stock is below a quarter of normal: {id, stock, normal}, lowest first. */
-    public static List<Object[]> lowStock(MinecraftServer server, String kind, int max) {
-        List<Object[]> out = new ArrayList<>();
-        if (!kind.equals("market") && !kind.equals("farm") && !kind.equals("warehouse")) return out;
+    /** Something a market is running low on: what it is, how many it has and how many are normal. */
+    public record Low(MarketList.Entry item, long stock, long normal) {}
+
+    /** The markets a building keeps stock for: a shop its own, a warehouse both, the others none. */
+    public static List<String> markets(String kind) {
+        return switch (kind) { case "market" -> List.of(MarketList.GOV); case "farm" -> List.of(MarketList.FARM); case "warehouse" -> List.of(MarketList.GOV, MarketList.FARM); default -> List.of(); };
+    }
+
+    /** Everything a market ("gov" or "farm") buys that's below a quarter of its normal stock, what's missing the most units first. */
+    public static List<Low> lowStock(MinecraftServer server, String market) {
         Warehouse.refreshIfOlder(server, 200);
-        Set<String> ids = new TreeSet<>(Warehouse.allStock().keySet());
-        for (String id : dev.neoplex.core.Config.RAW_GOODS.get()) if (!id.startsWith("#")) ids.add(id);
-        for (String id : ids) {
-            var rl = net.minecraft.resources.ResourceLocation.tryParse(id); // lists can hold patterns such as *:*_log
-            if (rl == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(rl)) continue;
-            boolean farmItem = Warehouse.farmGood(id);
-            if (kind.equals("market") && (!Warehouse.rawGood(id) || farmItem)) continue;
-            if (kind.equals("farm") && !farmItem) continue;
-            if (!Warehouse.traded(id) || !Warehouse.bought(id)) continue;
-            double normal = Warehouse.target(id);
-            long stock = Warehouse.stock(id);
-            if (normal > 0 && stock < normal / 4) out.add(new Object[] {id, stock, Math.round(normal)});
+        List<Low> out = new ArrayList<>();
+        for (var e : MarketList.of(market)) {
+            if (Warehouse.importGood(e.id()) || !Warehouse.bought(e.id())) continue; // nobody can restock these by selling
+            double normal = Warehouse.target(e.id());
+            long stock = Warehouse.stock(e.id());
+            if (normal > 0 && stock < normal / 4) out.add(new Low(e, stock, Math.max(1, Math.round(normal))));
         }
-        out.sort(Comparator.comparingDouble(o -> (Long) o[1] / (double) (Long) o[2]));
-        return out.size() > max ? out.subList(0, max) : out;
+        out.sort(Comparator.comparingLong(l -> l.stock() - l.normal()));
+        return out;
     }
 
     // ---- Alerts to managers, once a minute ----

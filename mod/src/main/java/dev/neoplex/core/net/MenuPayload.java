@@ -24,7 +24,7 @@ public record MenuPayload(int open, String page, List<Tab> tabs) implements Cust
     public static final int BAR = 11, CHART = 12;
     /** SECTION's color when it's half a page wide. */
     public static final int HALF = 1;
-    /** A LINK whose icon starts with this is a market's goods, drawn as slots like the inside of a chest: "item=price;item=price;...". A price like "64 for 16 Plex" puts the 64 on the item, like a stack. Older games draw the link. */
+    /** A LINK whose icon starts with this is a market's goods, drawn as slots like the inside of a chest: "item=price;item=price;...". A price like "64 for 16 Plex" puts the 64 on the item, like a stack; "5/320" is a stock and its normal amount, written beside the item. Older games draw the link. */
     public static final String SLOTS = "slots:";
     /** A command starting with this opens another page of the same tab instead of running. */
     public static final String PAGE = "page:";
