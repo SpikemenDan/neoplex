@@ -68,7 +68,7 @@ public final class QuestTeams {
         Method leave = Class.forName("dev.ftb.mods.ftbteams.data.PartyTeam").getMethod("leave", UUID.class);
         for (UUID member : members) {
             leave.invoke(party, member);
-            Notify.notice(server, member, "Quest teams are gone. Your quest book kept your team's progress. To share land, make a team on the Your Team page of the Land tab.");
+            Notify.notice(server, member, "Quest teams are gone. Your quest book kept your team's progress. To share land, make a team on the Your Team page of the Status tab.");
         }
     }
 

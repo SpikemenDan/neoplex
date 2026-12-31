@@ -1985,10 +1985,6 @@
 				{
 					id: "5103EA5FC4E21C22"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "farmersdelight:netherite_knife"
-					}
 				}
 			]
 			x: 9.7959d
@@ -3167,10 +3163,6 @@
 				{
 					id: "3F10AACE25079C6A"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "farm_and_charm:scarecrow"
-					}
 				}
 			]
 			x: 24.1503d
@@ -4310,10 +4302,6 @@
 				{
 					id: "786BAF1E4834580A"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "candlelight:typewriter_gold"
-					}
 				}
 			]
 			x: 24.109d
@@ -5375,10 +5363,6 @@
 				{
 					id: "3A34B9991B90BC48"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:cake"
-					}
 				}
 			]
 			x: 9.8369d

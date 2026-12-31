@@ -154,6 +154,16 @@ public final class PlacedBounties {
         announce(server, (k != null ? k.getGameProfile().getName() : "Someone") + " claimed " + Economies.fmt(won) + " in bounties on " + victim.getGameProfile().getName() + ".");
     }
 
+    /** What this player has put on people and nobody has claimed yet: name to amount. */
+    public static java.util.Map<String, Long> by(MinecraftServer server, UUID placer) {
+        java.util.Map<String, Long> out = new java.util.TreeMap<>();
+        for (Tag t : list(PPData.get(server))) {
+            CompoundTag b = (CompoundTag) t;
+            if (b.getUUID("placer").equals(placer)) out.merge(b.getString("targetName"), b.getLong("amount"), Long::sum);
+        }
+        return out;
+    }
+
     /** Lines for /bounty. */
     public static java.util.List<String> describe(MinecraftServer server) {
         java.util.Map<String, Long> by = new java.util.TreeMap<>();

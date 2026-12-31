@@ -72,12 +72,14 @@ public final class NeoplexCore {
         Gate.stopped();
         // One game run can open several worlds: forget everything this one held in memory.
         dev.neoplex.core.land.LandNames.resetForNewWorld();
+        dev.neoplex.core.land.Lands.resetForNewWorld();
         dev.neoplex.core.rules.ZoneService.resetForNewWorld();
         Events.resetForNewWorld();
         dev.neoplex.core.hud.BalanceSidebar.resetForNewWorld();
         dev.neoplex.core.gov.Government.resetForNewWorld();
         dev.neoplex.core.bank.AtmService.resetForNewWorld();
         dev.neoplex.core.rules.CombatTracker.resetForNewWorld();
+        dev.neoplex.core.rules.HoeArea.resetForNewWorld();
         dev.neoplex.core.market.Warehouse.resetForNewWorld();
         dev.neoplex.core.market.MarketList.resetForNewWorld();
         dev.neoplex.core.gov.Law.resetForNewWorld();
@@ -161,6 +163,14 @@ public final class NeoplexCore {
             changed = true;
             var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
             for (String g : new String[] {"*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo"}) if (!farm.contains(g)) farm.add(g);
+            Config.FARM_GOODS.set(farm);
+        }
+        // So are these plants and farm animals' hides and feathers. They stay in rawGoods too, for the same reason.
+        if (!d.extra.getBoolean("dropsToFarm")) {
+            d.extra.putBoolean("dropsToFarm", true);
+            changed = true;
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String g : new String[] {"farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide"}) if (!farm.contains(g)) farm.add(g);
             Config.FARM_GOODS.set(farm);
         }
         // Every mob's drops trade, pufferfish too, and only cheese wheels count as food, not machine wheels

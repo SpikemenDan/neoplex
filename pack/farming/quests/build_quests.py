@@ -354,7 +354,7 @@ def main(out, art_out):
     group_ids = {g: uid("group", g) for g in GROUPS}
     for g, i in group_ids.items():
         lang[f"chapter_group.{i}.title"] = g
-    pages, ticks = itertools.count(), []
+    pages = itertools.count()
 
     def write(group, title, icon, quests, page):
         cid = uid("page", title)
@@ -362,12 +362,6 @@ def main(out, art_out):
         name = slug(title)
         for file, drawing in page.files.items():
             drawing.save(art_out / file)
-        # Without a picture of its own, a read-and-tick step shows a checkmark before it's done, and a second one after.
-        for q in quests:
-            for t in q["tasks"]:
-                if t["type"] == "checkmark":
-                    t["icon"] = q["icon"]
-                    ticks.extend((i, q["icon"]["id"]) for i in (t["id"], q["id"]))
         # Open the page at its top, not in the middle: the book centers on this invisible picture.
         # 3.5 below the top keeps the first title in view down to 270 GUI pixels (1080p at GUI scale 4).
         left, right = min(b[0] for b in page.boxes), max(b[0] + b[2] for b in page.boxes)
@@ -472,9 +466,6 @@ def main(out, art_out):
     if sets:
         raise ValueError(f"not on any page: {[*sets]}")
 
-    # FTB Quests draws these steps with two theme icons, so the theme gets the same pictures. See names/build.py.
-    (art_out / "theme.txt").write_text("".join(
-        f"[{i}]\ncheckmark_task_active: item:{item}\ncheckmark_task_inactive: item:{item}\n" for i, item in ticks), encoding="utf-8")
     (out / "chapter_groups.snbt").write_text(snbt({"chapter_groups": [{"id": i} for i in group_ids.values()]}) + "\n")
     (out / "data.snbt").write_text(snbt({
         "default_autoclaim_rewards": "disabled", "default_consume_items": False, "default_quest_disable_jei": False,

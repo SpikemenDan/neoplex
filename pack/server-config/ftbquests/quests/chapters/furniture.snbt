@@ -1902,10 +1902,6 @@
 				{
 					id: "34429FA1D7B43E7A"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "candlelight:painting"
-					}
 				}
 			]
 			x: 9.7959d
@@ -3055,10 +3051,6 @@
 				{
 					id: "3C8E047193AEB2B4"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "candlelight:candlelight_banner"
-					}
 				}
 			]
 			x: 24.1503d
@@ -4474,10 +4466,6 @@
 				{
 					id: "1C27710B1AA295DA"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "meadow:meadow_banner"
-					}
 				}
 			]
 			x: 24.1271d
@@ -5779,10 +5767,6 @@
 				{
 					id: "13CCCAD5A623E6E0"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "vinery:vinery_standard"
-					}
 				}
 			]
 			x: 9.8104d

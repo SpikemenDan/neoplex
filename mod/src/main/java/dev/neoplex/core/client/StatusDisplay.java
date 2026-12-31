@@ -31,7 +31,8 @@ import java.lang.reflect.Method;
  * world where Neoplex rules are on.
  */
 public final class StatusDisplay {
-    static final KeyMapping TOGGLE = new KeyMapping("Neoplex corner display on or off",
+    // Options save a key under this name, so it stays; the language file has the words players see
+    static final KeyMapping TOGGLE = new KeyMapping("Neoplex corner display (full, compact, hidden)",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_PERIOD, "Neoplex");
     // J and . are free in the full pack (N is Simple Voice Chat's and the guns mod's)
     static final KeyMapping MENU = new KeyMapping("Neoplex menu",

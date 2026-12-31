@@ -33,7 +33,7 @@ final class LandMap {
     private record Btn(int x0, int y0, int x1, int y1, Runnable run) {}
     private static final List<Btn> BUTTONS = new ArrayList<>();
     private static char hoverLand;
-    /** Which colour picker is open under the legend: 0 none, 1 your land, 2 your party. */
+    /** Which colour picker is open under the legend: 0 none, 1 your land, 2 your team. */
     private static int picker, myX, teamX;
     private static String pending;
     static final String[] COLOR_NAMES = {"Red", "Orange", "Yellow", "Lime", "Green", "Cyan", "Blue", "Purple", "Magenta", "Pink", "Brown", "Gray", "Light Gray", "Black"};
@@ -335,7 +335,7 @@ final class LandMap {
         }
 
         // legend: a three-line button in the map's top-right corner opens your colours (click a square to change it)
-        String[] lg = (legend + "|||").split("\\|", -1);
+        String[] lg = (legend + "||||").split("\\|", -1);
         int myRgb = hex(lg[0], 0xFF8559), teamRgb = hex(lg[1], -1);
         boolean canTeam = lg[3].equals("1");
         int mbx = vx + vw - 22, mby = vy + 5;
@@ -345,7 +345,7 @@ final class LandMap {
         for (int k = 0; k < 3; k++) g.fill(mbx + 4, mby + 4 + k * 3, mbx + 13, mby + 5 + k * 3, NeoplexScreen.INK);
         if (mby >= clipTop && mby + 15 <= clipBottom) BUTTONS.add(new Btn(mbx, mby, mbx + 17, mby + 15, () -> { legendOpen = !legendOpen; picker = 0; }));
         if (legendOpen) {
-            String team = "Your " + (lg[2].isEmpty() ? "Faction" : lg[2]);
+            String team = lg[4].isEmpty() ? "Your Team" : lg[4];
             int lw = Math.max(font.width("Your Land"), teamRgb >= 0 ? font.width(team) : 0) + 44, lh = teamRgb >= 0 ? 52 : 32;
             int lx = vx + vw - 5 - lw, ly = mby + 20;
             g.pose().pushPose();

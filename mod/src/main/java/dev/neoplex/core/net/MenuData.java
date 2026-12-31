@@ -10,8 +10,6 @@ import dev.neoplex.core.gov.Role;
 import dev.neoplex.core.land.LandRules;
 import dev.neoplex.core.market.Warehouse;
 import dev.neoplex.core.opac.Opac;
-import dev.neoplex.core.rules.BountyService;
-import dev.neoplex.core.rules.PlacedBounties;
 import dev.neoplex.core.rules.ZoneService;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,7 +47,7 @@ public final class MenuData {
         st.add(Row.half("Money"));
         st.add(Row.row(COIN, "Bank", Economies.fmt(eco.bank(p.getUUID())), WHITE));
         st.add(Row.row("minecraft:bundle", "Carried", Economies.fmt(eco.carried(p)), WHITE));
-        if (r.debt > 0) st.add(Row.row("minecraft:paper", "Debt", Economies.fmt(r.debt), RED));
+        if (r.debt > 0) st.add(StatusPages.debtLink(r.debt));
         st.add(Row.half("Insurance"));
         st.add(Row.row("minecraft:totem_of_undying", settler ? "Per Play Day" : "Not Insured", settler ? Economies.fmt(Config.PROTECTION_DAILY_FEE.get()) : "", settler ? WHITE : GREY));
         List<Row> top = new ArrayList<>(), after = new ArrayList<>();
@@ -83,11 +81,19 @@ public final class MenuData {
             }
             r.noticesSeen = System.currentTimeMillis();
             d.setDirty();
-        } else if (!r.notices.isEmpty()) {
+        } else if (open == 0 && TeamMenu.owns(page)) {
+            final String teamPage = page;
+            st = safe(() -> TeamMenu.rows(p, teamPage));
+        } else if (open == 0 && StatusPages.owns(page)) {
+            final String statusPage = page;
+            st = safe(() -> StatusPages.rows(p, statusPage));
+        } else {
+            st.add(Row.section(""));
+            st.add(TeamMenu.link(p));
+            st.add(StatusPages.tradeLink(p));
             int unread = 0;
             for (String s : r.notices) if (dev.neoplex.core.Notify.parseLong(dev.neoplex.core.Notify.split(s)[0]) > r.noticesSeen) unread++;
-            st.add(Row.section(""));
-            st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
+            if (!r.notices.isEmpty()) st.add(Row.link("minecraft:writable_book", "Notices", unread > 0 ? unread + " New" : String.valueOf(r.notices.size()), unread > 0 ? CORAL : GREY,
                     dev.neoplex.core.net.MenuPayload.PAGE + "notices"));
         }
         tabs.add(new Tab("Status", st));
@@ -97,21 +103,8 @@ public final class MenuData {
         tabs.add(new Tab("Land", all || open == 1 ? safe(() -> LandMenu.rows(p, r, landPage)) : List.of()));
 
         // Bounties
-        List<Row> b = new ArrayList<>();
-        List<String> placed = PlacedBounties.describe(server);
-        String today = BountyService.describe(server).getString();
-        b.add(Row.heading("Bounties", "", WHITE));
-        b.add(Row.section("Today's Bounty"));
-        b.add(Row.note(today));
-        b.add(Row.section("Placed by Players"));
-        if (placed.isEmpty()) b.add(Row.note("None right now."));
-        for (String line : placed) {
-            int i = line.indexOf(" on "), j = line.lastIndexOf(": ");
-            if (i > 0 && j > i) b.add(Row.row("minecraft:skeleton_skull", line.substring(i + 4, j), line.substring(j + 2), CORAL));
-            else b.add(Row.note(line));
-        }
-        b.add(Row.note("Place one with /bounty place <player> <amount>, paid from your bank."));
-        tabs.add(new Tab("Bounties", b));
+        final String bountyPage = open == 2 ? page : "";
+        tabs.add(new Tab("Bounties", safe(() -> BountyMenu.rows(p, bountyPage))));
 
         // Prices
         final String pricesPage = open == 3 ? page : "";

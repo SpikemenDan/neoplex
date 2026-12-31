@@ -1278,10 +1278,6 @@
 				{
 					id: "1B134E1EDD5EC8EB"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "naturalist:plush_bear"
-					}
 				}
 			]
 			x: 9.8629d
@@ -2536,10 +2532,6 @@
 				{
 					id: "3B5305059424D5F3"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:zombie_head"
-					}
 				}
 			]
 			x: 24.1754d
@@ -3993,10 +3985,6 @@
 				{
 					id: "3840DC6705187ECA"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "aquaculture:treasure_chest"
-					}
 				}
 			]
 			x: 10.1453d

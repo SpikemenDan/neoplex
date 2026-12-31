@@ -200,10 +200,6 @@
 				{
 					id: "397906413374E23B"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "ftbquests:book"
-					}
 				}
 			]
 		}
@@ -243,10 +239,6 @@
 				{
 					id: "3FFE3020C0A0A5E2"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:shield"
-					}
 				}
 			]
 		}
@@ -286,10 +278,6 @@
 				{
 					id: "3A28541368C90218"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:oak_fence_gate"
-					}
 				}
 			]
 		}
@@ -329,10 +317,6 @@
 				{
 					id: "38BCA77B587E55B2"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "numismatics:bank_terminal"
-					}
 				}
 			]
 		}
@@ -372,10 +356,6 @@
 				{
 					id: "1831D6B9B287AF1A"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "numismatics:cog"
-					}
 				}
 			]
 		}
@@ -415,10 +395,6 @@
 				{
 					id: "55691FD8168265C7"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:writable_book"
-					}
 				}
 			]
 		}
@@ -650,10 +626,6 @@
 				{
 					id: "75AEE9FD17719C28"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "farm_and_charm:corn"
-					}
 				}
 			]
 		}
@@ -690,10 +662,6 @@
 				{
 					id: "3746413EEC66C658"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:rabbit_stew"
-					}
 				}
 			]
 		}

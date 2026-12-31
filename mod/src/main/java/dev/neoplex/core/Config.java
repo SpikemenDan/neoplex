@@ -47,6 +47,10 @@ public final class Config {
     public static final ModConfigSpec.IntValue COMBAT_TAG_SECONDS;
     public static final ModConfigSpec.IntValue GRACE_SECONDS;
 
+    // Hoes
+    public static final java.util.Map<net.minecraft.world.item.Tiers, ModConfigSpec.IntValue> HOE_AREA = new java.util.EnumMap<>(net.minecraft.world.item.Tiers.class),
+            HOE_CROP_AREA = new java.util.EnumMap<>(net.minecraft.world.item.Tiers.class);
+
     // Land
     public static final ModConfigSpec.LongValue LAND_BASE_PRICE;
     public static final ModConfigSpec.IntValue OUTSKIRTS_SETTLER, OUTSKIRTS_GOVERNMENT;
@@ -217,6 +221,17 @@ public final class Config {
         GRACE_SECONDS = b.comment("No PvP damage for this long after leaving a safe zone").defineInRange("graceSeconds", 5, 0, 60);
         b.pop();
 
+        b.push("hoes");
+        for (var tier : net.minecraft.world.item.Tiers.values()) {
+            String name = tier.name().charAt(0) + tier.name().substring(1).toLowerCase(java.util.Locale.ROOT);
+            int size = switch (tier) { case NETHERITE -> 9; case DIAMOND -> 7; case IRON -> 5; default -> 3; };
+            HOE_AREA.put(tier, b.comment("How many blocks wide, deep and high a " + name.toLowerCase(java.util.Locale.ROOT) + " hoe clears natural leaves or wild plants around the one it breaks. 1 = just that one; even numbers count as one less")
+                    .defineInRange("hoeArea" + name, size, 1, 9));
+            HOE_CROP_AREA.put(tier, b.comment("How many blocks wide and deep a " + name.toLowerCase(java.util.Locale.ROOT) + " hoe picks ripe crops around the one right-clicked. 1 = just that one")
+                    .defineInRange("hoeCropArea" + name, size - 2, 1, 9));
+        }
+        b.pop();
+
         b.push("land");
         LAND_BASE_PRICE = b.comment("Base price of one chunk").defineInRange("basePrice", 32L, 0L, Long.MAX_VALUE);
         OUTSKIRTS_SETTLER = b.comment("Outskirts around a Settler's land, in chunks (0 = none). Strangers can't build, break or buy there, and blocks can't be blown up or burnt; PvP stays on").defineInRange("outskirtsSettler", 1, 0, 2);
@@ -292,11 +307,12 @@ public final class Config {
         FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
                 .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
         FARM_GOODS = b.comment("The farmer's market buys and sells every food and drink (anything with a food component) and every crop",
-                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component; wood is farmed like a crop).",
+                        "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component; wood, water plants and farm animals' hides are farmed too).",
                         "'*' matches anything and a leading '-' takes items back out.")
                 .defineListAllowEmpty("farmGoods", List.of("minecraft:cake", "*:*cake", "*:*_pie", "*:*cheese_wheel*", "minecraft:sugar_cane",
                         "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
                         "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo",
+                        "farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-solonion:*", "-supplementaries:lumisene_bottle",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",

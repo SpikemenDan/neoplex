@@ -33,6 +33,8 @@ import java.util.Map;
  */
 public final class CounterMenu extends ChestMenu {
     private static final int HELP = 0, TAKE = 2, STATUS = 4, CLOSE = 8;
+    /** The drawn screen's Sell All: sent in place of an amount, which a click can only carry up to 127. */
+    public static final int SELL_ALL = -1;
     private static final int FIRST = 9, PER_PAGE = 36, PREV = 45, SELL_INFO = 49, NEXT = 53;
 
     private final ServerPlayer player;
@@ -124,8 +126,8 @@ public final class CounterMenu extends ChestMenu {
                         "Prices follow supply and demand.",
                         "Check a price first with /price.")
                 : icon(new ItemStack(Items.HOPPER), "Sell: shift-click a stack in your inventory", ChatFormatting.GOLD,
-                        "Raw materials only (ores, wood, drops).",
-                        "Food goes to the farmer's market.",
+                        "Raw materials only (ores, stone, mob drops).",
+                        "Food and farm goods go to the farmer's market.",
                         "Check a price first with /price."));
         if (page + 1 < pages) display.setItem(NEXT, icon(new ItemStack(Items.ARROW), "Next page", ChatFormatting.GRAY));
         seen = mine();
@@ -212,15 +214,13 @@ public final class CounterMenu extends ChestMenu {
         if (t != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new LecternPayload.Info(t));
     }
 
-    /** The amounts this stack can sell in: a bundle, a few, and all its whole bundles. Half stacks elsewhere fill up a first bundle. */
+    /** The amounts this item can sell in: one bundle, this stack, and all the player carries, in whole bundles. Part stacks count together. Empty when that's less than a bundle. */
     private int[] sales(ItemStack st) {
         String id = PriceBook.id(st);
-        int bundle = MarketList.bundle(id), whole = st.getCount() / bundle * bundle;
-        if (whole == 0 && carried(st) >= bundle) whole = bundle;
-        List<Integer> out = new ArrayList<>();
-        for (int n : MarketList.amounts(id)) if (n < whole) out.add(n);
-        if (whole > 0) out.add(whole);
-        return out.stream().mapToInt(Integer::intValue).toArray();
+        int bundle = MarketList.bundle(id), all = carried(st) / bundle * bundle;
+        if (all == 0) return new int[0];
+        all = Warehouse.worthSelling(id, all);
+        return new int[] {bundle, Math.min(all, Math.max(bundle, st.getCount() / bundle * bundle)), all};
     }
 
     /** How many of exactly this item the player carries. */
@@ -293,8 +293,11 @@ public final class CounterMenu extends ChestMenu {
             if (type == ClickType.QUICK_MOVE) {
                 if (!stack.isEmpty()) {
                     int[] ns = sales(stack);
-                    sell(c, slot, ns.length == 0 ? stack.getCount() : ns[ns.length - 1]); // too few: the sale says how many it takes
+                    sell(c, slot, ns.length == 0 ? stack.getCount() : ns[1]); // too few: the sale says how many it takes
                 }
+            } else if (type == ClickType.CLONE && button == SELL_ALL && !stack.isEmpty()) {
+                int[] ns = sales(stack);
+                if (ns.length > 0) sell(c, slot, ns[2]);
             } else if (type == ClickType.CLONE && java.util.Arrays.stream(sales(stack)).anyMatch(n -> n == button)) {
                 sell(c, slot, button); // the drawn screen's Sell buttons send the amount; a real middle click is button 2, never one of them
             } else if (type != ClickType.PICKUP_ALL && type != ClickType.QUICK_CRAFT) {

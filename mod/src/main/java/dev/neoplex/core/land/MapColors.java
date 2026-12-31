@@ -38,12 +38,14 @@ public final class MapColors {
         return Component.literal("Pick one of: " + String.join(", ", NAMES) + ".");
     }
 
-    /** The party (Faction or Gang) colour: picked by its leader or a party admin, else one from its id. */
-    public static int teamRgb(MinecraftServer server, UUID partyId) {
+    /** The team's colour: picked by its leader, an admin or a moderator, else one from its id. */
+    public static int teamIndex(MinecraftServer server, UUID partyId) {
         var t = PPData.get(server).extra.getCompound("teamColors");
         String k = partyId.toString();
-        return RGB[t.contains(k) ? Math.floorMod(t.getInt(k), RGB.length) : Math.floorMod(partyId.hashCode(), 11)];
+        return t.contains(k) ? Math.floorMod(t.getInt(k), RGB.length) : Math.floorMod(partyId.hashCode(), 11);
     }
+
+    public static int teamRgb(MinecraftServer server, UUID partyId) { return RGB[teamIndex(server, partyId)]; }
 
     /** The colour others see for this player's land when they hover it: their party's, else their own. */
     public static int shownRgb(MinecraftServer server, UUID owner) {
@@ -61,17 +63,10 @@ public final class MapColors {
         return rank.equals("ADMIN") || rank.equals("MODERATOR");
     }
 
-    /** "Faction" for Settlers, "Gang" for Drifters. */
-    public static String teamWord(MinecraftServer server, UUID id) {
-        var r = PPData.get(server).player(id);
-        return r.status == dev.neoplex.core.data.Status.PLUNDERER ? "Gang" : "Faction";
-    }
-
     public static Component setTeam(ServerPlayer p, String name) {
         var party = dev.neoplex.core.opac.Opac.api(p.server).getPartyManager().getPartyByMember(p.getUUID());
-        String word = teamWord(p.server, p.getUUID()).toLowerCase(Locale.ROOT);
-        if (party == null) return Component.literal("You aren't in a " + word + ". Make a team on the Your Team page of the Land tab.");
-        if (!canEditTeam(p)) return Component.literal("Only your " + word + "'s leader can change its color.");
+        if (party == null) return Component.literal("You aren't on a team. Make one on the Your Team page of the Status tab.");
+        if (!canEditTeam(p)) return Component.literal("Only your team's leader, admins and moderators can change its color.");
         String want = name.trim().replace('_', ' ');
         for (int i = 0; i < NAMES.length; i++) {
             if (!NAMES[i].equalsIgnoreCase(want)) continue;
@@ -80,7 +75,7 @@ public final class MapColors {
             t.putInt(party.getId().toString(), i);
             d.extra.put("teamColors", t);
             d.setDirty();
-            return Component.literal("Your " + word + "'s land now shows in " + NAMES[i].toLowerCase(Locale.ROOT) + " on the map.");
+            return Component.literal("Your team's land now shows in " + NAMES[i].toLowerCase(Locale.ROOT) + " on the map.");
         }
         return Component.literal("Pick one of: " + String.join(", ", NAMES) + ".");
     }

@@ -1184,10 +1184,6 @@
 				{
 					id: "5A0A7109B2A62D33"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:creeper_head"
-					}
 				}
 			]
 			x: 9.8629d
@@ -1523,10 +1519,6 @@
 				{
 					id: "74EDF1A61005D063"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "minecraft:skeleton_skull"
-					}
 				}
 			]
 			x: 24.0749d
