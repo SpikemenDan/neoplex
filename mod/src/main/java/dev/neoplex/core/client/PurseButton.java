@@ -81,8 +81,13 @@ public final class PurseButton {
             g.pose().scale(0.75f, 0.75f, 1);
             g.renderItem(new ItemStack(item), 0, 0);
             g.pose().popPose();
-            String label = n > 999 ? (n / 1000) + "k" : "x" + n;
-            g.drawString(font, label, x + 13, y + 3, n > 0 ? NeoplexScreen.INK : NeoplexScreen.DIM, false);
+            String label = n > 999 ? (n / 1000) + "k" : "" + n;
+            float fit = Math.min(1, (CELL - 14f) / font.width(label)); // a long count shrinks instead of touching the next coin
+            g.pose().pushPose();
+            g.pose().translate(x + 13, y + 3 + 4 * (1 - fit), 0);
+            g.pose().scale(fit, fit, 1);
+            g.drawString(font, label, 0, 0, n > 0 ? NeoplexScreen.INK : NeoplexScreen.DIM, false);
+            g.pose().popPose();
             if (in(mx, my, x, y, CELL - 2, 13)) {
                 String name = new ItemStack(item).getHoverName().getString();
                 tip = n + " " + name + (n == 1 ? "" : "s") + ", worth " + String.format("%,d Plex", n * NumismaticsEconomy.COINS.get(ids.get(i)))
