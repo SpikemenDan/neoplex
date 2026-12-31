@@ -208,6 +208,17 @@ public final class NeoplexCore {
                 try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
             }
         }
+        // Its slices don't trade anymore, and at the cheapest recipe's cost a cake, sold one at a time, never brought a whole Plex
+        if (!d.extra.getBoolean("wholeCake")) {
+            d.extra.putBoolean("wholeCake", true);
+            changed = true;
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            if (vals.stream().noneMatch(v -> v.startsWith("minecraft:cake="))) {
+                vals.add("minecraft:cake=2");
+                Config.BASE_VALUES.set(vals);
+                try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+            }
+        }
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

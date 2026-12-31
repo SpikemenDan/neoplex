@@ -96,7 +96,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_CUTS, FARM_IMPORTS, CROP_VALUES;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS, PLAIN_COMPONENTS, PLAIN_DATA_KEYS;
     public static final ModConfigSpec.IntValue VINTAGE_DAYS, VINTAGE_EFFECT_MINUTES, VINTAGE_EFFECT_MAX_MINUTES;
@@ -311,6 +311,18 @@ public final class Config {
                         "farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-solonion:*", "-supplementaries:lumisene_bottle",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
+        FARM_CUTS = b.comment("Slices and cuts of a food the farmer's market trades whole, raw or cooked: neither market trades these. They keep",
+                        "their value, so dishes made with them cost the same. Cuts whose whole version isn't traded stay out of this list.",
+                        "'*' matches anything and a leading '-' takes items back out.")
+                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "bakery:*_cake_slice", "bakery:apple_pie_slice", "ubesdelight:ube_cake_slice",
+                        "meadow:cheesecake_slice", "meadow:cheese_slice", "meadow:*_cheese_slice", "moredelight:bread_slice",
+                        "farmersdelight:bacon", "farmersdelight:cooked_bacon", "farm_and_charm:bacon", "farmersdelight:minced_beef", "farmersdelight:beef_patty",
+                        "farm_and_charm:minced_beef", "farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts", "farm_and_charm:chicken_parts", "brewery:half_chicken",
+                        "farmersdelight:mutton_chops", "farmersdelight:cooked_mutton_chops", "farm_and_charm:lamb_ham", "farm_and_charm:cooked_lamb_ham",
+                        "mynethersdelight:hoglin_sausage", "mynethersdelight:roasted_sausage", "mynethersdelight:minced_strider",
+                        "ends_delight:shulker_meat_slice", "ends_delight:roasted_shulker_meat_slice", "oceansdelight:fugu_slice", "oceansdelight:cut_tentacles",
+                        "farmersdelight:cabbage_leaf", "moredelight:diced_potatoes", "ubesdelight:garlic_chop", "ubesdelight:ginger_chop",
+                        "minersdelight:vegan_patty", "ends_delight:chorus_fruit_grain"), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
                 .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
@@ -419,7 +431,7 @@ public final class Config {
                         "numismatics:crown=512", "numismatics:sun=4096",
                         // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)
                         "meadow:wooden_*milk_bucket=0.75", "meadow:wooden_water_bucket=0.25",
-                        "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
+                        "minecraft:cake=2", "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
                         "bakery:*_cake_slice=0.75", "bakery:chocolate_gateau_slice=0.9", "bakery:apple_pie_slice=0.75", "bakery:bundt_cake_slice=0.75",
                         "bakery:chocolate_tart_slice=0.75", "bakery:glowberry_pie_slice=0.75", "bakery:linzer_tart_slice=0.75", "bakery:pudding_slice=0.5",
                         "bakery:*_cupcake=0.8", "bakery:*_glazed_cookie=0.4", "bakery:jam_roll=1.5", "bakery:cornet=0.3"), () -> "", o -> o instanceof String s && s.contains("="));

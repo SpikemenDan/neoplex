@@ -10,6 +10,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Money Log:** Status (J) shows what you earned, spent and lost, and how much went to debt.
 - **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
+- **Farmer's market:** it trades whole foods now, not slices or cuts of them. Sell the cake, not its slices. Melon slices still sell.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
 - **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
 

@@ -530,7 +530,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       B.chatLog.length = 0;
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rotten_flesh'), 0, 1);
       m = await said(B, /Sold|doesn't|can't/);
-      check("it doesn't buy rotten flesh", m && /only buys crops, wood, food and drinks/.test(m), m);
+      check("it doesn't buy rotten flesh", m && /only buys farm goods, wood, whole foods and drinks/.test(m), m);
       const seeds = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'wheat_seeds');
       B.chatLog.length = 0;
       if (seeds >= 0) await B.clickWindow(seeds, 1, 0);
