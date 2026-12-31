@@ -11,6 +11,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars.
 - **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
+- **Treasurer:** the Economist and Treasurer are one role now. The Treasurer also makes the price and setting changes a justice approves.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
 - **Nether portals:** the frame can be obsidian, crying obsidian or any mix of both.
 - **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
