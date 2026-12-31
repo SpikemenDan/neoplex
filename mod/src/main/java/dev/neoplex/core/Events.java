@@ -31,10 +31,10 @@ public final class Events {
 
     // ---- PvP: safe zones, grace period, combat tag ----
 
-    /** Asked at the very start of a hit, so a teammate's does nothing at all: no knockback, fire, fight timer or lost grace. */
+    /** Asked at the very start of a hit, so one that's blocked here does nothing at all: a teammate's (no knockback, fire, fight timer or lost grace) or a cannon's in a Safe Zone. */
     @SubscribeEvent
     public static void onInvulnerabilityCheck(net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent e) {
-        if (!e.isInvulnerable() && dev.neoplex.core.rules.FriendlyFire.blocks(e.getEntity(), e.getSource())) e.setInvulnerable(true);
+        if (!e.isInvulnerable() && (dev.neoplex.core.rules.FriendlyFire.blocks(e.getEntity(), e.getSource()) || ZoneService.blocksCannonShot(e.getEntity(), e.getSource()))) e.setInvulnerable(true);
     }
 
     /** Recruits and pets don't go after their owner's teammates, whose hits and theirs would do nothing. */

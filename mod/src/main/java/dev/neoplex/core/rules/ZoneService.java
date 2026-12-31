@@ -101,6 +101,22 @@ public final class ZoneService {
         return onOwnLand(victim, victimOwner) || onOwnLand(attacker, attackerOwner); // home land always protects
     }
 
+    /** Big Cannons shots: what the shell, its blast and its fragments do. */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> CANNON_SHOTS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("neoplexcore", "cannon_shots"));
+
+    /**
+     * Is this a player, or a recruit or pet of one, that a cannon shot may not hurt: in a Safe Zone, or in their grace
+     * period? Big Cannons never says who fired, so a fight that started outside makes no difference here.
+     */
+    public static boolean safeFromCannons(net.minecraft.world.entity.Entity e) {
+        return dev.neoplex.core.Gate.on && !e.level().isClientSide() && Owners.of(e) != null && (inSafeZone(e) || (e instanceof ServerPlayer p && inGrace(p)));
+    }
+
+    public static boolean blocksCannonShot(net.minecraft.world.entity.Entity victim, net.minecraft.world.damagesource.DamageSource source) {
+        return source.is(CANNON_SHOTS) && safeFromCannons(victim);
+    }
+
     /** Called every 10 ticks per player to spot zone changes. */
     public static void tick(ServerPlayer p) {
         boolean safe = inSafeZone(p);
