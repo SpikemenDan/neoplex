@@ -336,6 +336,7 @@ public final class NeoplexScreen extends Screen {
             hits.add(new Hit(bx, top - 12, cx, top + 4, () -> run(a.command())));
             cx = bx - 4;
         }
+        if (data.tabs().get(tab).title().equals("Status") && backRow == null) cx = cornerPicker(g, cx, top - 12, mx, my);
         if (!tight) title(g, left, top - 13, cx - left - 8);
         // the folder's bottom edge: Back on the left, the page's main button on the right
         int ey = fy + fh - 10, edgeEnd = fx + 18;
@@ -354,6 +355,39 @@ public final class NeoplexScreen extends Screen {
         if (tip != null && asking == null) tooltip(g, tip, mx, my);
         g.pose().popPose();
         if (asking != null) drawConfirm(g, mx0, my0);
+    }
+
+    /** The corner display's size and place: two sizes, and a small screen with four corners to click. Only on your own game. Where the title line's free part ends now. */
+    private int cornerPicker(GuiGraphics g, int right, int y, int mx, int my) {
+        int w = 30, h = 16, x = right - w;
+        rounded(g, x, y, w, h, TAN_DARK);
+        rounded(g, x + 1, y + 1, w - 2, h - 2, WHITE);
+        ClientConfig.Corner now = ClientConfig.CORNER.get();
+        for (ClientConfig.Corner c : ClientConfig.Corner.values()) {
+            boolean l = c.name().endsWith("LEFT"), t = c.name().startsWith("TOP");
+            int hx = l ? x : x + w / 2, hy = t ? y : y + h / 2, cx = l ? x + 2 : x + w - 12, cy = t ? y + 2 : y + h - 7;
+            boolean over = mx >= hx && mx < hx + w / 2 && my >= hy && my < hy + h / 2;
+            g.fill(cx, cy, cx + 10, cy + 5, c == now && StatusDisplay.shown() ? CORAL : over ? TAN_DARK : TAN);
+            if (over) tip = List.of(MenuPayload.tc(c.name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ')));
+            hits.add(new Hit(hx, hy, hx + w / 2 - 1, hy + h / 2 - 1, () -> showDisplay(ClientConfig.CORNER, c)));
+        }
+        x -= 2;
+        for (ClientConfig.Size size : new ClientConfig.Size[] {ClientConfig.Size.BIG, ClientConfig.Size.COMPACT}) {
+            String label = MenuPayload.tc(size.name().toLowerCase(java.util.Locale.ROOT));
+            int bw = font.width(label) + 14, bx = x - 4 - bw;
+            pill(g, bx, y, bw, h, label, size == ClientConfig.SIZE.get() && StatusDisplay.shown(), mx >= bx && mx < bx + bw && my >= y && my < y + h);
+            hits.add(new Hit(bx, y, bx + bw - 1, y + h - 1, () -> showDisplay(ClientConfig.SIZE, size)));
+            x = bx;
+        }
+        int tw = Math.round(font.width("Corner Display") * 0.75f);
+        smallText(g, "Corner Display", x - 6 - tw, y + 5, GREY);
+        return x - 6 - tw;
+    }
+
+    private static <T extends Enum<T>> void showDisplay(net.neoforged.neoforge.common.ModConfigSpec.EnumValue<T> setting, T value) {
+        setting.set(value);
+        ClientConfig.MODE.set(ClientConfig.Mode.COMPACT); // also brings it back if it was hidden
+        ClientConfig.SPEC.save();
     }
 
     /** What the title line says: the page's name, and a few small words after it. */
