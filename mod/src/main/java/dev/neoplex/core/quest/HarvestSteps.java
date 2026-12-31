@@ -19,13 +19,13 @@ import java.util.UUID;
 final class HarvestSteps {
     private static Map<Item, List<ItemTask>> steps = Map.of();
 
-    /** Reads the counting steps from the book and returns the items they ask for. */
+    /** Reads the counting steps from the book and returns the items they ask for, or null if the book isn't loaded yet. */
     static Set<Item> read() {
         ServerQuestFile book = ServerQuestFile.INSTANCE;
+        if (book == null) return null;
         Map<Item, List<ItemTask>> found = new HashMap<>();
-        if (book != null)
-            for (ItemTask t : book.collect(ItemTask.class))
-                if (t.hasTag(QuestHarvest.TAG)) found.computeIfAbsent(t.getItemStack().getItem(), k -> new ArrayList<>()).add(t);
+        for (ItemTask t : book.collect(ItemTask.class))
+            if (t.hasTag(QuestHarvest.TAG)) found.computeIfAbsent(t.getItemStack().getItem(), k -> new ArrayList<>()).add(t);
         steps = found;
         return found.keySet();
     }

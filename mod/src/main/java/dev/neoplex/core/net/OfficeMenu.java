@@ -47,8 +47,12 @@ final class OfficeMenu {
         Role role = Government.roleOf(p.server, p.getUUID());
         PPData d = PPData.get(p.server);
         if (can(p, Perm.HIRE)) {
-            long owed = d.employees.entrySet().stream().filter(e -> e.getValue().equals(role.name())).mapToLong(e -> owed(p, e.getKey())).sum();
-            mine.add(Row.link("minecraft:player_head", "Employees", owed > 0 ? Economies.fmt(owed) + " to Pay" : String.valueOf(d.employees.size()), owed > 0 ? CORAL : GREY, MenuPayload.PAGE + STAFF));
+            long owed = 0, myCount = 0, total = d.employees.size();
+            for (var e : d.employees.entrySet()) {
+                if (e.getValue().equals(role.name())) { myCount++; owed += owed(p, e.getKey()); }
+            }
+            String count = myCount == total ? String.valueOf(myCount) : myCount + " Yours · " + total + " Total";
+            mine.add(Row.link("minecraft:player_head", "Employees", owed > 0 ? Economies.fmt(owed) + " to Pay" : count, owed > 0 ? CORAL : GREY, MenuPayload.PAGE + STAFF));
         }
         if (can(p, Perm.TREASURY)) mine.add(Row.link("minecraft:gold_ingot", "Treasury", Economies.fmt(Treasury.balance(p.server)), WHITE, MenuPayload.PAGE + TREASURY));
         if (can(p, Perm.LAND_WARRANTS)) {
@@ -111,6 +115,7 @@ final class OfficeMenu {
                 PlayerRecord r = d.player(id);
                 long owed = owed(p, id);
                 rows.add(Row.row("minecraft:player_head", r.lastName, r.owedHours == 0 ? "" : hours(r.owedHours) + " · " + Economies.fmt(owed), WHITE));
+                // /gov fire allows any hiring role to dismiss any employee; Government.payroll restricts paying to the hiring role
                 rows.add(Row.button("Fire " + r.lastName, Row.confirm("Fire " + r.lastName + "?", r.owedHours == 0 ? "They stop working for the government." : "They stop working for the government, and "
                         + hours(r.owedHours).toLowerCase() + " of work " + (r.owedHours == 1 ? "stays" : "stay") + " unpaid.", "Fire", "gov fire " + id)));
                 if (mine && owed > 0) rows.add(Row.button("Pay " + r.lastName, Row.confirm("Pay " + r.lastName + " " + Economies.fmt(owed) + "?", "It comes from the treasury, for " + hours(r.owedHours).toLowerCase() + " of work.",

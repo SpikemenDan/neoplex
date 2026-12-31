@@ -60,12 +60,13 @@ public final class QuestHarvest {
 
     /** Items some quest counts. Empty until the book is read, and without FTB Quests. */
     private static Set<Item> wanted = Set.of();
+    private static boolean bookRead;
     private static final Map<UUID, Map<Item, Integer>> GATHERED = new HashMap<>();
 
     /** The player whose click is being handled right now. */
     private static ServerPlayer acting;
-    /** Loot the dying mob's own table made, and how much, so nothing it had picked up counts. */
-    private static final Map<ItemEntity, ItemStack> LOOT = new IdentityHashMap<>();
+    /** Loot each dying mob's own table made, and how much, so nothing it had picked up counts and re-entrant deaths don't clobber each other. */
+    private static final Map<LivingEntity, Map<ItemEntity, ItemStack>> LOOT = new IdentityHashMap<>();
 
     /** A stalk a player cut: what stood on it (or hung from it) falls over the next ticks and is theirs too. */
     private record Cut(ServerLevel level, BlockPos pos, long time, UUID who) {}
@@ -196,21 +197,25 @@ public final class QuestHarvest {
         if (drops == null || !counting(mob.level())) { roll.run(); return; }
         int before = drops.size();
         roll.run();
-        LOOT.clear();
+        Map<ItemEntity, ItemStack> mine = new IdentityHashMap<>();
         int i = 0;
-        for (ItemEntity e : drops) if (i++ >= before) LOOT.put(e, e.getItem().copy());
+        for (ItemEntity e : drops) if (i++ >= before) mine.put(e, e.getItem().copy());
+        if (!mine.isEmpty()) LOOT.put(mob, mine);
+        else LOOT.remove(mob);
     }
 
     /** A mob died: for the player who killed it, or the owner of the land a mob farm stands on. If its drops were already taken away, they count as they fell. */
     public static void killed(LivingEntity mob, Entity by, Collection<ItemEntity> drops, boolean taken) {
+        Map<ItemEntity, ItemStack> mine = LOOT.remove(mob);
         if (!counting(mob.level())) return;
         ServerLevel level = (ServerLevel) mob.level();
         UUID who = real(by);
         if (who == null) who = real(mob.getKillCredit());
         if (who == null) who = owner(level, mob.blockPosition());
-        for (ItemEntity e : drops)
-            if (LOOT.containsKey(e) || mob instanceof WitherBoss && e.getItem().is(Items.NETHER_STAR)) add(who, taken && LOOT.containsKey(e) ? LOOT.get(e) : e.getItem());
-        LOOT.clear();
+        for (ItemEntity e : drops) {
+            boolean own = mine != null && mine.containsKey(e);
+            if (own || mob instanceof WitherBoss && e.getItem().is(Items.NETHER_STAR)) add(who, taken && own ? mine.get(e) : e.getItem());
+        }
     }
 
     /** A fishing catch. A fish that was let go before counted the first time. */
@@ -256,7 +261,10 @@ public final class QuestHarvest {
     /** Once a second: writes what was gathered into the quest books, also for players who are away. */
     public static void tick(MinecraftServer server) {
         if (!installed()) return;
-        if (wanted.isEmpty() || server.getTickCount() % 200 == 0) wanted = HarvestSteps.read(); // the book can be reloaded
+        if (!bookRead || server.getTickCount() % 200 == 0) {
+            Set<Item> read = HarvestSteps.read(); // the book can be reloaded
+            if (read != null) { wanted = read; bookRead = true; }
+        }
         for (Iterator<Map.Entry<UUID, Map<Item, Integer>>> it = GATHERED.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
             it.remove();
@@ -266,6 +274,7 @@ public final class QuestHarvest {
 
     public static void resetForNewWorld() {
         wanted = Set.of();
+        bookRead = false;
         GATHERED.clear();
         LOOT.clear();
         CUTS.clear();

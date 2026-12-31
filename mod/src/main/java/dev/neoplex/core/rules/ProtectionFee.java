@@ -92,11 +92,20 @@ public final class ProtectionFee {
                     + " now. Put in " + Economies.fmt(fee - at) + " before your next day, or you become a Drifter."));
             return;
         }
-        if (p != null && r.insuranceWait == 0) {
-            p.sendSystemMessage(Theme.msg("Your insurance of " + Economies.fmt(due) + " is due and your bank is at " + Economies.fmt(BankService.balance(server, id))
-                    + ". Put in " + Economies.fmt(due - BankService.balance(server, id)) + " in the next " + Config.PROTECTION_CHANCE_MINUTES.get() + " minutes, or you become a Drifter."));
+        int grace = Config.PROTECTION_CHANCE_MINUTES.get();
+        if (p == null) {
+            if (grace > 0) return; // keep the play-time grace window until they return
+        } else {
+            if (r.insuranceWait == 0 && grace > 0) {
+                p.sendSystemMessage(Theme.msg("Your insurance of " + Economies.fmt(due) + " is due and your bank is at " + Economies.fmt(BankService.balance(server, id))
+                        + ". Put in " + Economies.fmt(due - BankService.balance(server, id)) + " in the next " + grace + " minutes, or you become a Drifter."));
+            }
+            if (r.insuranceWait < grace) {
+                r.insuranceWait++;
+                PPData.get(server).setDirty();
+                return;
+            }
         }
-        if (p != null && r.insuranceWait++ < Config.PROTECTION_CHANCE_MINUTES.get()) return;
         StatusService.forceSet(server, id, Status.PLUNDERER);
         Warehouse.log(server, "[status] " + r.lastName + " couldn't pay the insurance and became a Drifter");
         if (p != null) p.sendSystemMessage(Theme.msg("Your bank couldn't cover your insurance of " + Economies.fmt(due) + ", so you are now a Drifter."));
