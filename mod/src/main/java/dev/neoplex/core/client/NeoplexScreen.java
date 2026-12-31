@@ -1023,7 +1023,7 @@ public final class NeoplexScreen extends Screen {
     private void submitInput(int n) {
         String text = boxes.get(n).getValue().trim();
         if (boxCommands.get(n).startsWith(MenuPayload.PAGE)) searched = text;
-        else if (text.isEmpty() || text.matches("0+")) return;
+        else if (text.isEmpty() || amounts.contains(boxes.get(n)) && text.matches("0+")) return; // no Plex at all; a setting can be 0
         boxes.get(n).setFocused(false);
         run(boxCommands.get(n).replace("{}", text));
     }
