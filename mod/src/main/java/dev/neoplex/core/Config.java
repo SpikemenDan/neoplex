@@ -96,7 +96,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_CUTS, FARM_SLICED, FARM_IMPORTS, CROP_VALUES;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS, PLAIN_COMPONENTS, PLAIN_DATA_KEYS;
     public static final ModConfigSpec.IntValue VINTAGE_DAYS, VINTAGE_EFFECT_MINUTES, VINTAGE_EFFECT_MAX_MINUTES;
@@ -309,8 +309,23 @@ public final class Config {
                         "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
                         "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo",
                         "farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide",
+                        "bakery:chocolate_gateau", "bakery:chocolate_tart", "bakery:linzer_tart", "bakery:glowberry_tart", "bakery:pudding", "meadow:cheese_tart", "mynethersdelight:bread_loaf",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-solonion:*", "-supplementaries:lumisene_bottle",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
+        FARM_CUTS = b.comment("Each food trades in one form, the one that stacks. These are slices and cuts, raw or cooked, of foods that trade whole:",
+                        "neither market trades them. They keep their value, so dishes made with them cost the same.",
+                        "'*' matches anything and a leading '-' takes items back out.")
+                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "-farmersdelight:cake_slice", "bakery:*_slice", "meadow:*_slice",
+                        "moredelight:bread_slice", "mynethersdelight:slices_of_bread",
+                        "farmersdelight:bacon", "farmersdelight:cooked_bacon", "farm_and_charm:bacon", "farmersdelight:minced_beef", "farmersdelight:beef_patty",
+                        "farm_and_charm:minced_beef", "farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts", "farm_and_charm:chicken_parts", "brewery:half_chicken",
+                        "farmersdelight:mutton_chops", "farmersdelight:cooked_mutton_chops", "farm_and_charm:lamb_ham", "farm_and_charm:cooked_lamb_ham",
+                        "mynethersdelight:hoglin_sausage", "mynethersdelight:roasted_sausage", "mynethersdelight:minced_strider",
+                        "ends_delight:shulker_meat_slice", "ends_delight:roasted_shulker_meat_slice", "oceansdelight:fugu_slice", "oceansdelight:cut_tentacles",
+                        "farmersdelight:cabbage_leaf", "moredelight:diced_potatoes", "ubesdelight:garlic_chop", "ubesdelight:ginger_chop",
+                        "minersdelight:vegan_patty", "ends_delight:chorus_fruit_grain"), () -> "", o -> o instanceof String);
+        FARM_SLICED = b.comment("Whole foods that don't stack, so their slices trade instead of them")
+                .defineListAllowEmpty("farmSliced", List.of("minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
                 .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);

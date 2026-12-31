@@ -62,7 +62,7 @@ public final class BaseValues {
                 }
                 double extra = r instanceof AbstractCookingRecipe ? 0.125 : 0; // fuel: an eighth of a coal
                 if (type != null) extra += typeCosts.getOrDefault(type.toString(), 0.0);
-                double cooking = Warehouse.farmGood(PriceBook.id(out)) ? Config.COOKING_MARKUP.get() : 0; // dishes pay for the cooking
+                double cooking = Warehouse.farmed(PriceBook.id(out)) ? Config.COOKING_MARKUP.get() : 0; // dishes pay for the cooking
                 recipes.add(new ValueSolver.Recipe(h.id().toString(), PriceBook.id(out), out.getCount(), slots, extra, cooking));
             } catch (Throwable t) {
                 skipped++;

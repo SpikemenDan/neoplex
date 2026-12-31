@@ -216,6 +216,15 @@ public final class NeoplexCore {
             changed = true;
             if (Config.VINTAGE_DAYS.get() == 12) Config.VINTAGE_DAYS.set(6);
         }
+        // Each food trades in one form, the one that stacks: these whole ones join, in place of their slices
+        if (!d.extra.getBoolean("wholeTarts")) {
+            d.extra.putBoolean("wholeTarts", true);
+            changed = true;
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String g : new String[] {"bakery:chocolate_gateau", "bakery:chocolate_tart", "bakery:linzer_tart", "bakery:glowberry_tart", "bakery:pudding", "meadow:cheese_tart", "mynethersdelight:bread_loaf"}) if (!farm.contains(g)) farm.add(g);
+            Config.FARM_GOODS.set(farm);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         // The Treasurer does the Economist's work now
         if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {

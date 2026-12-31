@@ -11,6 +11,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars. Your balance no longer shows .00.
 - **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
+- **Farmer's market:** each food sells in one form, the one that stacks. Most sell whole, not as slices or cuts, and tarts, pudding and bread loaves join them. Cake, ube cake and leche flan sell as slices.
 - **Treasurer:** the Economist and Treasurer are one role now. The Treasurer also makes the price and setting changes a justice approves.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
 - **Gathering quests:** crops, flowers, saplings, fish and mob drops count what you harvest, catch and kill, and what farms on your land make, instead of what you're holding. Finished quests stay finished.
