@@ -173,7 +173,7 @@ public final class Policy {
     // ---- Proposals ----
 
     // ---- Economy warrants (user 2026-12-23): voting happens outside the game; a justice's document lets the
-    // Economist change one setting once. Everything is logged for the court. ----
+    // Treasurer change one setting once. Everything is logged for the court. ----
 
     private static ListTag warrants(MinecraftServer server) {
         PPData d = PPData.get(server);

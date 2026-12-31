@@ -127,7 +127,7 @@ public final class MenuData {
     static String roleIcon(Role role) {
         String n = role.pretty.toLowerCase(java.util.Locale.ROOT);
         if (n.contains("president")) return "minecraft:golden_helmet";
-        if (n.contains("economist")) return "minecraft:emerald";
+        if (n.contains("economist")) return "minecraft:emerald"; // only an admin's own role can have this name
         if (n.contains("treasurer")) return "minecraft:gold_ingot";
         if (n.contains("infrastructure")) return "minecraft:iron_pickaxe";
         if (n.contains("sheriff")) return "minecraft:iron_sword";
