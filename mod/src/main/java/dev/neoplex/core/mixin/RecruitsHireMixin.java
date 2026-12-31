@@ -38,6 +38,6 @@ public abstract class RecruitsHireMixin {
     @Inject(method = "handleRecruiting", at = @At("RETURN"), require = 0)
     private static void neoplex$log(Player player, RecruitsGroup group, AbstractRecruitEntity recruit, boolean message, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() || !(player instanceof ServerPlayer p) || p.isCreative()) return;
-        dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.RECRUITS, dev.neoplex.core.compat.RecruitsCoins.unit() * recruit.getCost());
+        dev.neoplex.core.economy.Statement.recruits(p.server, p.getUUID(), dev.neoplex.core.compat.RecruitsCoins.unit() * recruit.getCost());
     }
 }

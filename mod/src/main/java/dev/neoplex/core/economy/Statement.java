@@ -106,7 +106,7 @@ public final class Statement {
         long debt = dev.neoplex.core.bank.BankService.takeSettled(id);
         PPData d = PPData.get(server);
         d.player(id).log.add(System.currentTimeMillis(), LocalDate.now().toEpochDay(), kind.id(), kind.plus() ? amount : -amount,
-                kind.plus() ? debt : 0, count, note, count > 0 && kind != Kind.LAND || kind.side == Side.MOVED || kind == Kind.SHOP_SALE || kind == Kind.SHOP);
+                kind.plus() ? debt : 0, count, note, count > 0 && kind != Kind.LAND || kind.side == Side.MOVED || kind == Kind.SHOP_SALE || kind == Kind.SHOP || kind == Kind.RECRUITS);
         d.setDirty();
     }
 
@@ -118,6 +118,13 @@ public final class Statement {
         dev.neoplex.core.bank.BankService.takeSettled(id);
         Economies.get().depositBank(id, amount);
         add(server, id, kind, amount, count, note);
+    }
+
+    /** Coins that Villager Recruits took: a line for whoever paid (nobody, if the recruit's owner is unknown), and out of the economy. */
+    public static void recruits(MinecraftServer server, UUID payer, long amount) {
+        if (amount <= 0) return;
+        Treasury.receive(server, Treasury.RECRUITS, amount);
+        if (payer != null) add(server, payer, Kind.RECRUITS, amount);
     }
 
     private Statement() {}
