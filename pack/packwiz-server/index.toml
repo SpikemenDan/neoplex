@@ -62,11 +62,11 @@ hash = "508f11396e5b09b9115fdbc3b48008bb85198deef22b34594b8863ec88cdd021"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/creatures_and_drops.snbt"
-hash = "c810c064a01a915372a6f6e29695d9f8fa17226bad54aae230899d22d80cdf92"
+hash = "3dcb1826175f22b8144a041075381d1a4e026948af130ee860219f01df502637"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/crops_and_fish.snbt"
-hash = "9d03adea4e88b9d28480dd48a3cba9be58d5e879190f86dd1eb5304c01b870af"
+hash = "8965546fb4b2d6ad9435b046709f3b6c779a22431e05e8e1b4ebeefa471601dd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/drinks.snbt"
@@ -138,7 +138,7 @@ hash = "18ad6b2ec81c230658e66870806519f157214d475f567077231d69098950cc39"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "cb7c63aa6a9baf877eabd0301503507bc2af54071e79178a2d8e561522433b02"
+hash = "342c321e724029e812a60abf54242d3868057a03ab1f462bc480c2266b363637"
 
 [[files]]
 file = "config/ftbteams-server.snbt"
@@ -628,7 +628,7 @@ metafile = true
 
 [[files]]
 file = "mods/neoplex-core-0.29.0.jar"
-hash = "57eced63191c6db76074f6f3433634404060c47170ec861f83a45566a810cdd7"
+hash = "6ffaee87af1c19ab0be6550d28f230aa9597a0b1004cb4ccc7728edba140eae5"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"

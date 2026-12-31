@@ -8,12 +8,14 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Below zero:** you can't buy land, place bounties, take money out or buy from the government market until it's back to 0. The farmer's market stays open, and what you sell is paid in coins.
 - **Insurance:** if your bank can't cover the day, you have 30 minutes of play to put it in before you become a Drifter.
 - **Money Log:** Status (J) shows what you earned, spent and lost, and how much went to debt.
-- **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars.
+- **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars. Your balance no longer shows .00.
 - **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
+- **Treasurer:** the Economist and Treasurer are one role now. The Treasurer also makes the price and setting changes a justice approves.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
-- **Nether portals:** the frame can be obsidian, crying obsidian or any mix of both.
-- **Vintages:** wine and cheese gain one every 2 hours the server runs, instead of 4. Hover over a bottle or cheese to see its Vintage and the time to the next one, and open its page on Prices or in the market book for what each Vintage sells for. What you already have counts at the new pace too, so its Vintage about doubles.
+- **Gathering quests:** crops, flowers, saplings, fish and mob drops count what you harvest, catch and kill, and what farms on your land make, instead of what you're holding. Finished quests stay finished.
+- **Nether portals:** the frame can be obsidian, crying obsidian or any mix of both, in any closed shape, like a heart or a circle.
+- **Vintages:** wine and cheese gain one every 2 hours the server runs, instead of 4. Hover over one for its Vintage and the time to the next, and open its page on Prices for what each Vintage sells for. The Vintage of what you already have about doubles.
 - **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
 
 ## 0.1.58 (December 31, 2026)

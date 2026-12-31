@@ -110,7 +110,7 @@ public final class Config {
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
     public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
-    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER;
+    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER, QUEST_HARVESTS;
     public static final ModConfigSpec.LongValue QUEST_MAX_REWARD;
     public static final ModConfigSpec.BooleanValue SHIP_BOUNTY_PLEX;
     public static final ModConfigSpec.IntValue SHIP_BOUNTY_NOTICE_PRICE, SHIP_BOUNTIES_PER_DAY;
@@ -377,10 +377,10 @@ public final class Config {
                         "minecraft:rabbit_hide", "minecraft:rabbit_foot", "minecraft:magma_cream", "minecraft:breeze_rod", "minecraft:turtle_scute", "minecraft:armadillo_scute", "minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight", "minecraft:snowball", "minecraft:seagrass", "minecraft:poppy", "naturalist:antler", "naturalist:fur", "naturalist:hide", "naturalist:tooth", "naturalist:snail_shell", "naturalist:scorpion_poison_gland", "naturalist:fat", "naturalist:glow_goop", "naturalist:azure_froglass", "naturalist:crimson_froglass", "naturalist:verdant_froglass", "mynethersdelight:strider_rock", "aquaculture:arrau_turtle", "aquaculture:box_turtle", "aquaculture:starshell_turtle"), () -> "", o -> o instanceof String);
         ITEM_TARGETS = b.comment("Per-item targets, as item_id=price/supply. The target price is what the item costs at normal stock; the target",
                         "supply is how much stock is normal (bigger = the price moves more slowly). 'auto' keeps the worked-out value.",
-                        "The economist changes these by vote (targetPrice and targetSupply).")
+                        "The treasurer changes these by vote (targetPrice and targetSupply).")
                 .defineListAllowEmpty("itemTargets", List.of("minecraft:gunpowder=auto/20000"), () -> "",
                         o -> o instanceof String s && dev.neoplex.core.rules.ItemTargets.valid(s));
-        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
+        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The treasurer changes this by vote.")
                 .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
         STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
         STOCK_HOLD_MINUTES = b.comment("What players sell to a market can't be bought until this many real minutes have passed, so staff can move it to Storage first. 0 = on sale at once")
@@ -466,6 +466,7 @@ public final class Config {
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
         QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no FTB quest teams (parties) can be made, and any that exist are closed, with their quest progress copied to every member. Land teams are separate and unaffected").define("questsPerPlayer", true);
+        QUEST_HARVESTS = b.comment("Quest steps tagged neoplex_gather count what a player harvests, catches or kills, and what machines gather on their land. If false, holding the items finishes them").define("questsCountHarvests", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
         b.pop();
 
@@ -507,7 +508,7 @@ public final class Config {
         ROLE_SEATS = b.comment("Seats per role: \"ROLE=n\" (roles not listed have 1)").defineListAllowEmpty("roleSeats", List.of("JUSTICE=3"), () -> "", o -> o instanceof String);
         HIRING_ROLES = b.comment("Roles that can hire government employees").defineListAllowEmpty("hiringRoles", List.of("PRESIDENT", "MINISTER", "TREASURER", "SHERIFF"), () -> "", o -> o instanceof String);
         ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=amount\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
-                List.of("PRESIDENT=96", "ECONOMIST=72", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
+                List.of("PRESIDENT=96", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
         b.pop();
 
         b.push("economy_v2");
