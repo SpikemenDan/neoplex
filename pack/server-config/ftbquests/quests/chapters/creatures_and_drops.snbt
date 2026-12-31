@@ -1314,6 +1314,9 @@
 						id: "minecraft:bone"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1352,6 +1355,9 @@
 						id: "minecraft:string"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1390,6 +1396,9 @@
 						id: "minecraft:gunpowder"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1428,6 +1437,9 @@
 						id: "minecraft:leather"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1466,6 +1478,9 @@
 						id: "minecraft:ink_sac"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1504,6 +1519,9 @@
 						id: "minecraft:glow_ink_sac"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1542,6 +1560,9 @@
 						id: "minecraft:honeycomb"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_1"
@@ -1580,6 +1601,9 @@
 						id: "minecraft:rotten_flesh"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1618,6 +1642,9 @@
 						id: "minecraft:spider_eye"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1656,6 +1683,9 @@
 						id: "minecraft:ender_pearl"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1694,6 +1724,9 @@
 						id: "minecraft:slime_ball"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1732,6 +1765,9 @@
 						id: "minecraft:phantom_membrane"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1770,6 +1806,9 @@
 						id: "minecraft:rabbit_foot"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1808,6 +1847,9 @@
 						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1846,6 +1888,9 @@
 						id: "minecraft:feather"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1884,6 +1929,9 @@
 						id: "minecraft:turtle_scute"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1922,6 +1970,9 @@
 						id: "minecraft:armadillo_scute"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1960,6 +2011,9 @@
 						id: "naturalist:fur"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -1998,6 +2052,9 @@
 						id: "naturalist:tooth"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -2036,6 +2093,9 @@
 						id: "naturalist:hide"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -2074,6 +2134,9 @@
 						id: "naturalist:antler"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -2112,6 +2175,9 @@
 						id: "mynethersdelight:hoglin_hide"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -2150,6 +2216,9 @@
 						id: "ends_delight:dragon_tooth"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_2"
@@ -2188,6 +2257,9 @@
 						id: "minecraft:blaze_rod"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_3"
@@ -2226,6 +2298,9 @@
 						id: "minecraft:magma_cream"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_3"
@@ -2264,6 +2339,9 @@
 						id: "minecraft:ghast_tear"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_3"
@@ -2302,6 +2380,9 @@
 						id: "minecraft:prismarine_shard"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_3"
@@ -2340,6 +2421,9 @@
 						id: "minecraft:prismarine_crystals"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_3"
@@ -2378,6 +2462,9 @@
 						id: "minecraft:breeze_rod"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_3"
@@ -2415,6 +2502,9 @@
 						id: "minecraft:shulker_shell"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_4"
@@ -2452,6 +2542,9 @@
 						id: "minecraft:nether_star"
 					}
 					type: "item"
+					tags: [
+						"neoplex_gather"
+					]
 				}
 			]
 			shape: "neoplex_slot_5"

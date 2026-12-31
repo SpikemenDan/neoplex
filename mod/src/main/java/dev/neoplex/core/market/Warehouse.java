@@ -253,22 +253,23 @@ public final class Warehouse {
         return GOODS.computeIfAbsent(id, k -> ValueSolver.listed(list, k));
     }
 
-    private static List<? extends String> farmFrom, cutsFrom, importsFrom;
-    private static final Map<String, Boolean> FARM = new HashMap<>(), CUTS = new HashMap<>(), IMPORTS = new HashMap<>();
+    private static List<? extends String> farmFrom, cutsFrom, slicedFrom, importsFrom;
+    private static final Map<String, Boolean> FARM = new HashMap<>(), IMPORTS = new HashMap<>();
+    private static final Map<String, String> FORMS = new HashMap<>();
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> CROPS =
             net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("c:crops"));
 
-    /** Whether the farmer's market deals in this item: food and drink, crops, and the farmGoods list (minus its '-' entries), but whole foods only. */
-    public static boolean farmGood(String id) { return !cut(id) && farmed(id); }
+    /** Whether the farmer's market deals in this item: food and drink, crops, and the farmGoods list (minus its '-' entries), each food in one form. */
+    public static boolean farmGood(String id) { return otherForm(id).isEmpty() && farmed(id); }
 
-    /** A slice or cut of a food that trades whole (farmCuts). */
-    public static boolean cut(String id) {
-        List<? extends String> list = Config.FARM_CUTS.get();
-        if (list != cutsFrom) { CUTS.clear(); cutsFrom = list; }
-        return CUTS.computeIfAbsent(id, k -> ValueSolver.listed(list, k));
+    /** How a food sells instead of like this: "Whole" for a slice or cut (farmCuts), "as Slices" for a whole food that doesn't stack (farmSliced), else empty. */
+    public static String otherForm(String id) {
+        List<? extends String> cuts = Config.FARM_CUTS.get(), sliced = Config.FARM_SLICED.get();
+        if (cuts != cutsFrom || sliced != slicedFrom) { FORMS.clear(); cutsFrom = cuts; slicedFrom = sliced; }
+        return FORMS.computeIfAbsent(id, k -> ValueSolver.listed(cuts, k) ? "Whole" : ValueSolver.listed(sliced, k) ? "as Slices" : "");
     }
 
-    /** Farm goods with their slices and cuts, which are priced the same way. */
+    /** Farm goods in every form, which are all priced the same way. */
     static boolean farmed(String id) {
         List<? extends String> list = Config.FARM_GOODS.get();
         if (list != farmFrom) { FARM.clear(); farmFrom = list; }
@@ -426,7 +427,8 @@ public final class Warehouse {
         String name = stack.getHoverName().getString();
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
-        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys farm goods, wood, whole foods and drinks, so it doesn't buy " + name + "."
+        if (farm && !otherForm(id).isEmpty()) return Component.literal(name + " sells " + otherForm(id).toLowerCase(java.util.Locale.ROOT) + ".");
+        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys farm goods, wood, food and drinks, so it doesn't buy " + name + "."
                 : "The government market only trades raw materials, so it doesn't buy " + name + "." + (farmGood(id) ? " Try the farmer's market." : " Sell it to players."));
         if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
         if (farm && dish(id) && !BaseValues.derived(id)) return Component.literal("The farmer's market can't price " + name + " from a recipe, so it doesn't buy it.");
@@ -480,6 +482,7 @@ public final class Warehouse {
         String id = PriceBook.id(stack);
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return "Sold here, not bought";
+        if (farm && !otherForm(id).isEmpty()) return "Sold " + otherForm(id);
         if (!dealsIn(counter, id)) return MarketList.market(id) == null ? "Not Sold" : farm ? "Sold in Government Market" : "Sold in Farmer's Market";
         if (!tradable(stack)) return "Plain, undamaged items only";
         if (farm && dish(id) && !BaseValues.derived(id)) return "Not Sold"; // no recipe, no price

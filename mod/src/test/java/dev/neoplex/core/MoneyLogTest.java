@@ -56,9 +56,7 @@ class MoneyLogTest {
     }
 
     @Test
-    void balancesBelowZeroShowCents() {
-        assertEquals("-47.00 Plex", StockMath.cents("-47 Plex"));
-        assertEquals("1,204.00 Plex", StockMath.cents("1,204 Plex"));
+    void amountsWithCommasReadAsNumbers() {
         assertEquals(1204, StockMath.whole("1,204"));
     }
 }

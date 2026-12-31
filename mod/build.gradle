@@ -27,6 +27,20 @@ repositories {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    exclusiveContent {
+        // FTB mods are only on CurseForge. The group is the file's folder there.
+        forRepository {
+            ivy {
+                url = 'https://mediafilez.forgecdn.net/files'
+                patternLayout {
+                    artifact '[organisation]/[module]-[revision].[ext]'
+                    m2compatible = true
+                }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroupByRegex '[0-9]+\\.[0-9]+' }
+    }
 }
 
 dependencies {
@@ -39,6 +53,9 @@ dependencies {
     compileOnly 'maven.modrinth:jei:Eynzc0hl'                       // 19.76.1.484, only to keep its item list off those screens (optional)
     compileOnly 'maven.modrinth:xaeros-minimap:irjR7dHk'             // neoforge-1.21.1-26.6.0, for the one-line land name under its map (optional)
     compileOnly 'maven.modrinth:sophisticated-backpacks:vhkbiwCN'   // 3.26.27, so only a team can open the backpack a player wears (optional)
+    compileOnly '9298.629:ftb-quests-neoforge:2101.1.37'             // for quests that count harvests (optional)
+    compileOnly '8724.782:ftb-teams-neoforge:2101.1.11'
+    compileOnly '9008.89:ftb-library-neoforge:2101.1.37'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

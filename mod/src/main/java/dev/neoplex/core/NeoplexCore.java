@@ -39,6 +39,7 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> { if (Gate.on) dev.neoplex.core.quest.QuestHarvest.tick(e.getServer()); }); // before the last save
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.land.TeamChat::onCommand);
         // With the rules turned off, a purse can't be used: its coins go back into the inventory (or at the player's feet)
@@ -85,6 +86,7 @@ public final class NeoplexCore {
         dev.neoplex.core.bank.AtmService.resetForNewWorld();
         dev.neoplex.core.rules.CombatTracker.resetForNewWorld();
         dev.neoplex.core.rules.HoeArea.resetForNewWorld();
+        dev.neoplex.core.quest.QuestHarvest.resetForNewWorld();
         dev.neoplex.core.market.Warehouse.resetForNewWorld();
         dev.neoplex.core.market.MarketList.resetForNewWorld();
         dev.neoplex.core.gov.Law.resetForNewWorld();
@@ -208,17 +210,17 @@ public final class NeoplexCore {
                 try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
             }
         }
-        // Its slices don't trade anymore, and at the cheapest recipe's cost a cake, sold one at a time, never brought a whole Plex
-        if (!d.extra.getBoolean("wholeCake")) {
-            d.extra.putBoolean("wholeCake", true);
+        // Each food trades in one form, the one that stacks: these whole ones join, in place of their slices
+        if (!d.extra.getBoolean("wholeTarts")) {
+            d.extra.putBoolean("wholeTarts", true);
             changed = true;
-            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
-            if (vals.stream().noneMatch(v -> v.startsWith("minecraft:cake="))) {
-                vals.add("minecraft:cake=2");
-                Config.BASE_VALUES.set(vals);
-                try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
-            }
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String g : new String[] {"bakery:chocolate_gateau", "bakery:chocolate_tart", "bakery:linzer_tart", "bakery:glowberry_tart", "bakery:pudding", "meadow:cheese_tart", "mynethersdelight:bread_loaf"}) if (!farm.contains(g)) farm.add(g);
+            Config.FARM_GOODS.set(farm);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
+        // The Treasurer does the Economist's work now
+        if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

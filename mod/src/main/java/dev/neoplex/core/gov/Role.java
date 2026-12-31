@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Government roles. Six are built in; admins can add custom roles with /ppadmin role create. Elections happen outside
+ * Government roles. Five are built in; admins can add custom roles with /ppadmin role create. Elections happen outside
  * the game and an admin assigns the winners. What a role may do is its set of {@link Perm}s. Built-in roles keep their
  * fixed powers (the President's emergency override and money printing are never grantable); seats, pay and terms of
  * built-in roles come from the config, a custom role carries its own.
@@ -44,8 +44,8 @@ public final class Role {
 
     public static final Role PRESIDENT = builtIn("PRESIDENT", "President", 1, "Leads the government, breaks tie votes, holds the emergency override",
             Perm.TREASURY, Perm.LAND_WARRANTS, Perm.WAREHOUSE, Perm.BANK);
-    public static final Role ECONOMIST = builtIn("ECONOMIST", "Economist", 1, "Changes rates and prices with /handle, using an economy warrant from a justice", Perm.TREASURY, Perm.PROPOSE);
-    public static final Role TREASURER = builtIn("TREASURER", "Treasurer", 1, "Runs the treasury and the government bank", Perm.TREASURY, Perm.BANK);
+    public static final Role TREASURER = builtIn("TREASURER", "Treasurer", 1, "Runs the treasury and the government bank, and changes prices and settings with a justice's approval",
+            Perm.TREASURY, Perm.BANK, Perm.PROPOSE);
     public static final Role MINISTER = builtIn("MINISTER", "Infrastructure Minister", 1, "Runs the warehouse, counters, trains and roads; hires employees",
             Perm.LAND_WARRANTS, Perm.WAREHOUSE, Perm.BANK);
     public static final Role SHERIFF = builtIn("SHERIFF", "Sheriff", 1, "Starts bounties and carries out court warrants", Perm.ENFORCE);
@@ -55,7 +55,7 @@ public final class Role {
     private static final Map<String, Role> CUSTOM = new LinkedHashMap<>();
 
     static {
-        for (Role r : List.of(PRESIDENT, ECONOMIST, TREASURER, MINISTER, SHERIFF, JUSTICE)) BUILT_IN.put(r.key, r);
+        for (Role r : List.of(PRESIDENT, TREASURER, MINISTER, SHERIFF, JUSTICE)) BUILT_IN.put(r.key, r);
     }
 
     private final String key;

@@ -139,7 +139,7 @@ public final class MarketCommands {
             return 1;
         }
         if (!Warehouse.traded(id)) {
-            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the government only trades raw materials, crops and whole foods, so players set this price. Base value "
+            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(id + ": the government only trades raw materials, crops and food, so players set this price. Base value "
                     + PriceBook.fmtUnit(BaseValues.of(id)) + "."));
             return 1;
         }

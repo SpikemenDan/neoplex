@@ -167,7 +167,7 @@ final class PricesMenu {
         out.add(Row.row(COIN, "Its Value", worth(DeathService.unitValue(id)) + (s.getMaxStackSize() > 1 ? " Each" : ""), WHITE));
         String dying = percent <= 0 ? "Dying with it costs nothing."
                 : "If you die as a Settler, you pay " + PenaltyMath.shortNumber(percent) + "% of its value.";
-        out.add(Row.note((coin ? "This is money. " : "Neither market buys this. ") + dying));
+        out.add(Row.note((coin ? "This is money. " : dev.neoplex.core.market.Warehouse.otherForm(id).isEmpty() ? "Neither market buys this. " : "Sold " + dev.neoplex.core.market.Warehouse.otherForm(id) + ". ") + dying));
         if (percent > 0 && DeathService.countsContents(s)) out.add(Row.note("What's inside it counts too."));
     }
 

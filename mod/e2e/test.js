@@ -394,7 +394,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     B.chatLog.length = 0;
     await B.clickWindow(iron, 0, 1);
     m = await said(B, /Sold|isn't buying/);
-    check('items the economist stopped are refused', m && /isn't buying/.test(m), m);
+    check('items the treasurer stopped are refused', m && /isn't buying/.test(m), m);
     B.closeWindow(cw); await sleep(500);
   }
   cmd('ppadmin market allow minecraft:iron_ingot');
@@ -514,8 +514,8 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       check("the farmer's market buys cooked food at its stock price", m && /Sold 8 Bread for \d+/.test(m), m);
       check('what is left over after a bundle stays with the player', loaves() === 3, loaves());
       const put = async (item, n) => { cmd(`give Bob minecraft:${item} ${n}`); await sleep(800); B.chatLog.length = 0;
-        await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === item), 0, 1); return said(B, /Sold|at a time|doesn't|can't|full|only buys/); };
-      m = await put('cake', 1); check("food that doesn't stack sells one at a time", m && /Sold 1 Cake for \d+/.test(m), m);
+        await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === item), 0, 1); return said(B, /Sold|sells|doesn't|can't|full|only buys/); };
+      m = await put('cake', 1); check("a whole cake sells as slices", m && /Cake sells as slices/.test(m), m);
       m = await put('pufferfish', 8); check('pufferfish trades', m && /Sold 8 Pufferfish for \d+/.test(m), m);
       m = await put('poisonous_potato', 8); check("poisonous potatoes don't", m && /only buys/.test(m), m);
       m = await put('golden_apple', 1); check('a golden apple sells for what goes into it', m && /Sold 1 Golden Apple for (9\d|1[0-3]\d)/.test(m), m);
@@ -530,7 +530,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       B.chatLog.length = 0;
       await B.clickWindow(fw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rotten_flesh'), 0, 1);
       m = await said(B, /Sold|doesn't|can't/);
-      check("it doesn't buy rotten flesh", m && /only buys farm goods, wood, whole foods and drinks/.test(m), m);
+      check("it doesn't buy rotten flesh", m && /only buys farm goods, wood, food and drinks/.test(m), m);
       const seeds = fw.slots.findIndex((it, i) => i < 54 && it && it.name === 'wheat_seeds');
       B.chatLog.length = 0;
       if (seeds >= 0) await B.clickWindow(seeds, 1, 0);
@@ -674,14 +674,14 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   // Government: roles, /handle votes, employees, price index
   cmd('ppadmin setstatus Bob plunderer'); await sleep(300);
   let g0 = log.length;
-  cmd('ppadmin role set economist Bob'); await sleep(800);
-  check('Drifters can hold a role too', log.slice(g0).some(l => /Bob is now Economist|Bob.*Economist/.test(l)) && !log.slice(g0).some(l => /isn't Protected|isn't a Settler/.test(l)), log.slice(g0).join(' | '));
+  cmd('ppadmin role set treasurer Bob'); await sleep(800);
+  check('Drifters can hold a role too', log.slice(g0).some(l => /Bob is now Treasurer|Bob.*Treasurer/.test(l)) && !log.slice(g0).some(l => /isn't Protected|isn't a Settler/.test(l)), log.slice(g0).join(' | '));
   cmd('ppadmin role clear Bob'); await sleep(300);
   A.chatLog.length = 0;
-  cmd('ppadmin role set economist Alice');
-  check('admin assigns an election winner', !!(await said(A, /Government · Alice is now Economist/)), A.chatLog.join(' | '));
+  cmd('ppadmin role set treasurer Alice');
+  check('admin assigns an election winner', !!(await said(A, /Government · Alice is now Treasurer/)), A.chatLog.join(' | '));
   m = await run(A, '/gov', /Government:/);
-  check('/gov shows the roster', m && /Economist: Alice/.test(m) && /President: vacant/.test(m), m);
+  check('/gov shows the roster', m && /Treasurer: Alice/.test(m) && /President: vacant/.test(m), m);
   m = await runConsole('handle issue Alice bountyEnabled false');
   check('the daily bounty is permanent and no warrant can change it', /permanent rule/.test(m), m);
   { const c0 = log.length; cmd('gov bounty pause 2'); await sleep(500); cmd('gov bounty pause 100'); await sleep(500); cmd('gov bounty resume'); await sleep(500);
@@ -694,7 +694,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('only the named player can use an economy warrant', m && /isn't yours/.test(m), m);
   B.chatLog.length = 0;
   m = await run(A, '/handle use 1', /Done|warrant/);
-  check('the Economist uses the warrant to change the setting', m && /placedBountyMin is now 20/.test(m) && !!(await said(B, /used economy warrant #1: placedBountyMin is now 20 \(was 16\)/)), m + ' | ' + B.chatLog.join(' | '));
+  check('the Treasurer uses the warrant to change the setting', m && /placedBountyMin is now 20/.test(m) && !!(await said(B, /used economy warrant #1: placedBountyMin is now 20 \(was 16\)/)), m + ' | ' + B.chatLog.join(' | '));
   m = await run(A, '/handle use 1', /already|warrant/);
   check('an economy warrant works only once', m && /already used/.test(m), m);
   m = await run(A, '/handle list', /warrants/);
@@ -727,7 +727,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   check('crafted items have no targets', /doesn't trade minecraft:iron_block/.test(m), m);
   cmd('handle issue Alice targetPrice minecraft:gunpowder 3'); await sleep(300);
   m = await run(A, '/handle use 3', /Done|isn't|already|No economy/);
-  check('the economist sets a target price for one item with a warrant', m && /Done/.test(m), m);
+  check('the treasurer sets a target price for one item with a warrant', m && /Done/.test(m), m);
   cmd('clear Alice'); cmd('give Alice minecraft:gunpowder 1'); await sleep(500);
   A.setQuickBarSlot(A.inventory.items().find(i => i.name === 'gunpowder').slot - 36);
   m = await run(A, '/price', /gunpowder:/);
@@ -1087,7 +1087,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
 
   { // Who can use government land: set by the officials who can buy it, never for its buildings and storage
     const C = await mkBot('Carol'); await sleep(1500);
-    cmd('ppadmin role set economist Alice'); cmd('ppadmin role set minister Bob'); cmd('tp Bob 1400 -60 1400'); await sleep(2500);
+    cmd('ppadmin role set treasurer Alice'); cmd('ppadmin role set minister Bob'); cmd('tp Bob 1400 -60 1400'); await sleep(2500);
     cmd('execute as Bob run gov land buy'); await sleep(800); cmd('tp Bob 1450 -60 1450'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800);
     for (const at of ['1449 -60 1448', '1401 -60 1398']) cmd(`setblock ${at} minecraft:chest`);
     cmd('ppadmin warehouse add 1401 -60 1398'); await sleep(500);

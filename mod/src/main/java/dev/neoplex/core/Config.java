@@ -96,7 +96,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_CUTS, FARM_IMPORTS, CROP_VALUES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_CUTS, FARM_SLICED, FARM_IMPORTS, CROP_VALUES;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS, PLAIN_COMPONENTS, PLAIN_DATA_KEYS;
     public static final ModConfigSpec.IntValue VINTAGE_DAYS, VINTAGE_EFFECT_MINUTES, VINTAGE_EFFECT_MAX_MINUTES;
@@ -110,7 +110,7 @@ public final class Config {
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
     public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
-    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER;
+    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER, QUEST_HARVESTS;
     public static final ModConfigSpec.LongValue QUEST_MAX_REWARD;
     public static final ModConfigSpec.BooleanValue SHIP_BOUNTY_PLEX;
     public static final ModConfigSpec.IntValue SHIP_BOUNTY_NOTICE_PRICE, SHIP_BOUNTIES_PER_DAY;
@@ -309,13 +309,14 @@ public final class Config {
                         "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
                         "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo",
                         "farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide",
+                        "bakery:chocolate_gateau", "bakery:chocolate_tart", "bakery:linzer_tart", "bakery:glowberry_tart", "bakery:pudding", "meadow:cheese_tart", "mynethersdelight:bread_loaf",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-solonion:*", "-supplementaries:lumisene_bottle",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
-        FARM_CUTS = b.comment("Slices and cuts of a food the farmer's market trades whole, raw or cooked: neither market trades these. They keep",
-                        "their value, so dishes made with them cost the same. Cuts whose whole version isn't traded stay out of this list.",
+        FARM_CUTS = b.comment("Each food trades in one form, the one that stacks. These are slices and cuts, raw or cooked, of foods that trade whole:",
+                        "neither market trades them. They keep their value, so dishes made with them cost the same.",
                         "'*' matches anything and a leading '-' takes items back out.")
-                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "bakery:*_cake_slice", "bakery:apple_pie_slice", "ubesdelight:ube_cake_slice",
-                        "meadow:cheesecake_slice", "meadow:cheese_slice", "meadow:*_cheese_slice", "moredelight:bread_slice",
+                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "-farmersdelight:cake_slice", "bakery:*_slice", "meadow:*_slice",
+                        "moredelight:bread_slice", "mynethersdelight:slices_of_bread",
                         "farmersdelight:bacon", "farmersdelight:cooked_bacon", "farm_and_charm:bacon", "farmersdelight:minced_beef", "farmersdelight:beef_patty",
                         "farm_and_charm:minced_beef", "farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts", "farm_and_charm:chicken_parts", "brewery:half_chicken",
                         "farmersdelight:mutton_chops", "farmersdelight:cooked_mutton_chops", "farm_and_charm:lamb_ham", "farm_and_charm:cooked_lamb_ham",
@@ -323,6 +324,8 @@ public final class Config {
                         "ends_delight:shulker_meat_slice", "ends_delight:roasted_shulker_meat_slice", "oceansdelight:fugu_slice", "oceansdelight:cut_tentacles",
                         "farmersdelight:cabbage_leaf", "moredelight:diced_potatoes", "ubesdelight:garlic_chop", "ubesdelight:ginger_chop",
                         "minersdelight:vegan_patty", "ends_delight:chorus_fruit_grain"), () -> "", o -> o instanceof String);
+        FARM_SLICED = b.comment("Whole foods that don't stack, so their slices trade instead of them")
+                .defineListAllowEmpty("farmSliced", List.of("minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
                 .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
@@ -389,10 +392,10 @@ public final class Config {
                         "minecraft:rabbit_hide", "minecraft:rabbit_foot", "minecraft:magma_cream", "minecraft:breeze_rod", "minecraft:turtle_scute", "minecraft:armadillo_scute", "minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight", "minecraft:snowball", "minecraft:seagrass", "minecraft:poppy", "naturalist:antler", "naturalist:fur", "naturalist:hide", "naturalist:tooth", "naturalist:snail_shell", "naturalist:scorpion_poison_gland", "naturalist:fat", "naturalist:glow_goop", "naturalist:azure_froglass", "naturalist:crimson_froglass", "naturalist:verdant_froglass", "mynethersdelight:strider_rock", "aquaculture:arrau_turtle", "aquaculture:box_turtle", "aquaculture:starshell_turtle"), () -> "", o -> o instanceof String);
         ITEM_TARGETS = b.comment("Per-item targets, as item_id=price/supply. The target price is what the item costs at normal stock; the target",
                         "supply is how much stock is normal (bigger = the price moves more slowly). 'auto' keeps the worked-out value.",
-                        "The economist changes these by vote (targetPrice and targetSupply).")
+                        "The treasurer changes these by vote (targetPrice and targetSupply).")
                 .defineListAllowEmpty("itemTargets", List.of("minecraft:gunpowder=auto/20000"), () -> "",
                         o -> o instanceof String s && dev.neoplex.core.rules.ItemTargets.valid(s));
-        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
+        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The treasurer changes this by vote.")
                 .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
         STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
         STOCK_HOLD_MINUTES = b.comment("What players sell to a market can't be bought until this many real minutes have passed, so staff can move it to Storage first. 0 = on sale at once")
@@ -431,7 +434,7 @@ public final class Config {
                         "numismatics:crown=512", "numismatics:sun=4096",
                         // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)
                         "meadow:wooden_*milk_bucket=0.75", "meadow:wooden_water_bucket=0.25",
-                        "minecraft:cake=2", "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
+                        "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
                         "bakery:*_cake_slice=0.75", "bakery:chocolate_gateau_slice=0.9", "bakery:apple_pie_slice=0.75", "bakery:bundt_cake_slice=0.75",
                         "bakery:chocolate_tart_slice=0.75", "bakery:glowberry_pie_slice=0.75", "bakery:linzer_tart_slice=0.75", "bakery:pudding_slice=0.5",
                         "bakery:*_cupcake=0.8", "bakery:*_glazed_cookie=0.4", "bakery:jam_roll=1.5", "bakery:cornet=0.3"), () -> "", o -> o instanceof String s && s.contains("="));
@@ -478,6 +481,7 @@ public final class Config {
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
         QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no FTB quest teams (parties) can be made, and any that exist are closed, with their quest progress copied to every member. Land teams are separate and unaffected").define("questsPerPlayer", true);
+        QUEST_HARVESTS = b.comment("Quest steps tagged neoplex_gather count what a player harvests, catches or kills, and what machines gather on their land. If false, holding the items finishes them").define("questsCountHarvests", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
         b.pop();
 
@@ -519,7 +523,7 @@ public final class Config {
         ROLE_SEATS = b.comment("Seats per role: \"ROLE=n\" (roles not listed have 1)").defineListAllowEmpty("roleSeats", List.of("JUSTICE=3"), () -> "", o -> o instanceof String);
         HIRING_ROLES = b.comment("Roles that can hire government employees").defineListAllowEmpty("hiringRoles", List.of("PRESIDENT", "MINISTER", "TREASURER", "SHERIFF"), () -> "", o -> o instanceof String);
         ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=amount\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
-                List.of("PRESIDENT=96", "ECONOMIST=72", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
+                List.of("PRESIDENT=96", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
         b.pop();
 
         b.push("economy_v2");
