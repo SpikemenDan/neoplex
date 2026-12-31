@@ -10,6 +10,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Your Team:** it's on the Status tab now, with a name and a color you can change. Click a member to change their rank, and choose if your team can see where you are.
 - **Less typing:** trading, bounties, debt and your land have pages in the Neoplex menu (J). On Status, ask someone to trade or pay part of a debt. On Bounties, place one or cancel your own. On Land, name your land, split it, give it to someone or give it up. The commands still work.
 - **Backpacks:** only your team can open the backpack you're wearing.
+- **Hoes:** breaking a natural leaf, wild grass, a vine or seagrass with a hoe clears the same kind around it, and right-clicking a ripe crop picks and replants the ripe ones around it. Iron, diamond and netherite hoes reach further. Leaves you placed stay, and sneaking does just one.
 - **Quests:** a step you mark as done yourself is a gray check that turns green.
 - **Corner display:** only the compact view is left, and the period key or F1 hides it. Your balance shows .00, with debt behind it in red.
 - **Fixed:** a chest never opens as the market anymore, and removing someone from your team works.
