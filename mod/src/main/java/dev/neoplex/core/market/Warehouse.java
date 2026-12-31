@@ -456,7 +456,7 @@ public final class Warehouse {
         if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
         long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it
-        long credited = Treasury.payOutCash(server, Treasury.GOV_PURCHASE, player, pay); // paid in coins, into the purse
+        long credited = Treasury.payOutCash(server, Treasury.GOV_PURCHASE, player, pay, k, name); // paid in coins, into the purse
         afterTrade(server, id, k, full);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " sold " + k + " " + name + " for " + Economies.fmt(pay));
@@ -518,7 +518,7 @@ public final class Warehouse {
         long cost = importPrice(id, n);
         while (n > 0 && cost > worth) { n -= bundle; cost = importPrice(id, n); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
-        Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS);
+        Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS, dev.neoplex.core.economy.Statement.Kind.BUY, n, item.getDescription().getString());
         ItemStack got = new ItemStack(item, n);
         String name = got.getHoverName().getString();
         if (!player.getInventory().add(got)) player.drop(got, false);
@@ -526,8 +526,14 @@ public final class Warehouse {
         return Component.literal("Bought " + n + " " + name + " from " + Config.MAINLAND_NAME.get() + " for " + Economies.fmt(cost) + ".");
     }
 
+    /** The farmer's market stays open to a player whose bank is below zero, so they can always eat. */
+    public static boolean closedTo(ServerPlayer player, PPData.Counter counter) {
+        return !"farm".equals(counter.kind) && dev.neoplex.core.bank.BankService.below(player.getServer(), player.getUUID());
+    }
+
     public static Component buy(ServerPlayer player, PPData.Counter counter, String id, int n) {
         MinecraftServer server = player.getServer();
+        if (closedTo(player, counter)) return Component.literal(dev.neoplex.core.bank.BankService.refuse(server, player.getUUID(), "buy here"));
         refresh(server);
         IItemHandler h = stockOf(server, counter);
         if (h == null) return Component.literal("This counter has no Stock chest.");
@@ -554,7 +560,7 @@ public final class Warehouse {
         if (taken <= 0) return Component.literal("The Stock chest couldn't hand that over.");
         for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -taken);
         if (taken < n) cost = buyQuote(id, taken, food);
-        Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE);
+        Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE, dev.neoplex.core.economy.Statement.Kind.BUY, taken, sample.getHoverName().getString());
         for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
         afterTrade(server, id, -taken, cost);
         PriceHistory.bought(server, id, taken);

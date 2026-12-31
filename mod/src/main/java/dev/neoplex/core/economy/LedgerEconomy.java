@@ -36,6 +36,7 @@ public final class LedgerEconomy implements Economy {
         PPData d = PPData.get(server);
         d.player(player).ledgerBalance += Math.max(0, amount);
         d.setDirty();
+        dev.neoplex.core.bank.BankService.settle(server, player);
     }
 
     @Override

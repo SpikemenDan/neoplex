@@ -55,6 +55,7 @@ public final class NeoplexCore {
     /** One-time setup for a world where the rules are on (see {@link Gate}). */
     static void setUp(net.minecraft.server.MinecraftServer server) {
         Economies.init(server);
+        dev.neoplex.core.bank.BankService.start(server);
         dev.neoplex.core.market.BaseValues.compute(server);
         dev.neoplex.core.economy.Treasury.init(server);
         dev.neoplex.core.bank.AtmService.removeRecipes(server);
@@ -77,6 +78,8 @@ public final class NeoplexCore {
         dev.neoplex.core.land.TeamChat.resetForNewWorld();
         dev.neoplex.core.rules.ZoneService.resetForNewWorld();
         Events.resetForNewWorld();
+        Economies.resetForNewWorld();
+        dev.neoplex.core.bank.BankService.resetForNewWorld();
         dev.neoplex.core.hud.BalanceSidebar.resetForNewWorld();
         dev.neoplex.core.gov.Government.resetForNewWorld();
         dev.neoplex.core.bank.AtmService.resetForNewWorld();

@@ -83,17 +83,13 @@ public final class StatusDisplay {
     private static long bankChangedAt;
     private static String bankSuffix = "";
 
-    /** The bank text as it should look right now, counting toward the latest balance. */
-    static String bankText(String bank, long now) {
-        int i = 0;
-        StringBuilder digits = new StringBuilder();
-        while (i < bank.length() && (Character.isDigit(bank.charAt(i)) || bank.charAt(i) == ',')) {
-            if (bank.charAt(i) != ',') digits.append(bank.charAt(i));
-            i++;
-        }
-        if (digits.isEmpty() || digits.length() > 15) return StockMath.cents(bank);
-        long value = Long.parseLong(digits.toString());
-        bankSuffix = bank.substring(i);
+    /** The bank text as it should look right now, counting toward the latest balance: what's in it, less what is owed. */
+    static String bankText(String bank, String debt, long now) {
+        java.util.regex.Matcher in = AMOUNT.matcher(bank), owed = AMOUNT.matcher(debt);
+        if (!in.find()) return bank;
+        boolean below = owed.find();
+        long value = StockMath.whole(in.group(1)) - (below ? StockMath.whole(owed.group(1)) : 0);
+        bankSuffix = below ? owed.group(2) : in.group(2);
         if (bankTarget == Long.MIN_VALUE) { bankTarget = value; bankShownFrom = value; }
         else if (value != bankTarget) {
             bankShownFrom = shownBank(now);
@@ -102,6 +98,8 @@ public final class StatusDisplay {
         }
         return StockMath.cents(String.format(java.util.Locale.ROOT, "%,d", shownBank(now)) + bankSuffix);
     }
+
+    private static final java.util.regex.Pattern AMOUNT = java.util.regex.Pattern.compile("^([\\d,]{1,20})(.*)$");
 
     static long shownBank(long now) {
         double t = Math.min(1.0, (now - bankChangedAt) / 600.0);
@@ -148,15 +146,13 @@ public final class StatusDisplay {
         String key = overworld ? seasonKey(season(mc.level)) : "none";
         int[] sc = seasonColors(key);
         if (s == null) bankTarget = Long.MIN_VALUE;
-        String bank = s == null ? "" : bankText(s.bank(), now);
-        String debt = s == null || s.debt().isEmpty() ? "" : "(-" + StockMath.cents(s.debt().split(" ")[0]) + ")"; // "(-47.00)" behind the balance
+        String money = s == null ? "" : bankText(s.bank(), s.debt(), now); // one number, "-47.00 Plex" in red below zero
 
         String line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
         int gl = s == null ? 0 : graceLeft(s, now);
         String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
         int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock));
         int w2 = s == null ? 0 : 9 + font.width(zone);
-        String money = s == null ? "" : bank + (debt.isEmpty() ? "" : " " + debt);
         int w3 = s == null ? 0 : 9 + font.width(money);
         int w = Math.max(w1, Math.max(w2, w3));
         if (w <= 0) return;
@@ -183,8 +179,7 @@ public final class StatusDisplay {
         g.drawString(font, zone, x + 9, y + 12, ink(s), true);
         x = left ? ox : sw - ox - w3;
         coinMark(g, x + 1, y + 24);
-        g.drawString(font, bank, x + 9, y + 23, INK, true);
-        if (!debt.isEmpty()) g.drawString(font, debt, x + 9 + font.width(bank + " "), y + 23, ROGUE_INK, true);
+        g.drawString(font, money, x + 9, y + 23, money.startsWith("-") ? ROGUE_INK : INK, true);
     }
 
     /** "Spring, Day 6": the season and the day within it, from Serene Seasons if it's there. */

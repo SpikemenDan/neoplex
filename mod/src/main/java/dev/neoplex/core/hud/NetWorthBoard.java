@@ -1,7 +1,6 @@
 package dev.neoplex.core.hud;
 
 import dev.neoplex.core.data.PPData;
-import dev.neoplex.core.economy.Economies;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.scores.Objective;
@@ -25,8 +24,8 @@ public final class NetWorthBoard {
         for (var e : PPData.get(server).players.entrySet()) {
             String name = e.getValue().lastName;
             if (name == null || name.isEmpty()) continue;
-            long bank = Economies.get().bank(e.getKey());
-            sb.getOrCreatePlayerScore(ScoreHolder.forNameOnly(name), o).set((int) Math.min(Integer.MAX_VALUE, bank));
+            long bank = dev.neoplex.core.bank.BankService.balance(server, e.getKey());
+            sb.getOrCreatePlayerScore(ScoreHolder.forNameOnly(name), o).set((int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, bank)));
         }
     }
 

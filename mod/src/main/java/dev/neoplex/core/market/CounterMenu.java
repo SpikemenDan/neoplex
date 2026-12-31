@@ -148,6 +148,7 @@ public final class CounterMenu extends ChestMenu {
         t.putInt("full", pct);
         t.putLong("treasury", Treasury.balance(player.getServer()));
         t.putLong("cash", cash);
+        if (Warehouse.closedTo(player, c)) t.putString("below", "Your bank is below zero");
         t.putInt("page", page);
         t.putInt("pages", pages);
         t.putInt("take", take ? TAKE : -1);

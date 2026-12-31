@@ -7,6 +7,7 @@ import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.neoplex.core.bank.BankMenu;
+import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.data.PlayerRecord;
 import dev.neoplex.core.data.Status;
@@ -36,7 +37,7 @@ import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 /**
- * Player commands: /pp, /pp status, /pp debt pay, /bank, /trade, /price, /economy, /chart, /land price, /bounty.
+ * Player commands: /pp, /pp status, /bank, /trade, /price, /economy, /chart, /land price, /bounty.
  * Admin commands (permission level 2, so LuckPerms can grant them): /ppadmin ...
  * Text is plain English (Component.literal) because clients don't have this mod's language files.
  */
@@ -82,9 +83,7 @@ public final class Commands {
                         .then(literal("rogue").executes(c -> requestStatus(c, Status.PLUNDERER)))
                         .then(literal("plunderer").executes(c -> requestStatus(c, Status.PLUNDERER)))
                         .then(literal("settler").executes(c -> requestStatus(c, Status.PROTECTED)))
-                        .then(literal("drifter").executes(c -> requestStatus(c, Status.PLUNDERER))))
-                .then(literal("debt").then(literal("pay")
-                        .then(argument("amount", LongArgumentType.longArg(1)).executes(Commands::payDebt)))));
+                        .then(literal("drifter").executes(c -> requestStatus(c, Status.PLUNDERER)))));
 
 
         d.register(literal("purse")
@@ -338,9 +337,8 @@ public final class Commands {
             sb.append(" (becoming ").append(r.pendingStatus.pretty()).append(" in ")
               .append(left.toHours()).append("h ").append(left.toMinutesPart()).append("m)");
         }
-        sb.append("\nBank: ").append(Economies.fmt(eco.bank(p.getUUID())))
-          .append("  Carried: ").append(Economies.fmt(eco.carried(p)))
-          .append("  Debt: ").append(Economies.fmt(r.debt));
+        sb.append("\nBank: ").append(Economies.fmt(BankService.balance(server, p.getUUID())))
+          .append("  Carried: ").append(Economies.fmt(eco.carried(p)));
         sb.append("\nZone: ").append(ZoneService.inSafeZone(p) ? "safe" : "Rogue Lands");
         src.sendSystemMessage(dev.neoplex.core.Theme.msg(sb.toString()));
         return 1;
@@ -349,27 +347,6 @@ public final class Commands {
     private static int requestStatus(CommandContext<CommandSourceStack> c, Status s) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         c.getSource().sendSystemMessage(StatusService.request(c.getSource().getServer(), p, s));
-        return 1;
-    }
-
-    private static int payDebt(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
-        var server = c.getSource().getServer();
-        PPData d = PPData.get(server);
-        PlayerRecord r = d.player(p.getUUID());
-        long amount = Math.min(LongArgumentType.getLong(c, "amount"), r.debt);
-        if (amount <= 0) {
-            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("You have no debt."));
-            return 0;
-        }
-        if (!Payments.tryCharge(server, p, amount, dev.neoplex.core.economy.Treasury.DEBT_REPAID)) {
-            c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("You don't have " + Economies.fmt(amount) + "."));
-            return 0;
-        }
-        r.debt -= amount;
-        dev.neoplex.core.economy.Treasury.vanishRepaid(server, r, amount);
-        d.setDirty();
-        c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg("Paid " + Economies.fmt(amount) + ". Debt left: " + Economies.fmt(r.debt) + "."));
         return 1;
     }
 
@@ -431,18 +408,26 @@ public final class Commands {
         return 1;
     }
 
+    /** /ppadmin debt: sets how far below zero a bank is. 0 brings it up to 0; anything else also takes what's in it. */
     private static int setDebt(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         long amount = LongArgumentType.getLong(c, "amount");
-        PPData d = PPData.get(c.getSource().getServer());
-        d.player(p.getUUID()).debt = amount;
-        d.player(p.getUUID()).vanishDebt = Math.min(d.player(p.getUUID()).vanishDebt, amount);
+        var server = c.getSource().getServer();
+        PPData d = PPData.get(server);
+        PlayerRecord r = d.player(p.getUUID());
+        long was = BankService.balance(server, p.getUUID());
+        r.debt = amount == 0 ? 0 : amount + Math.max(0, was); // what's in the bank goes to it, which leaves the bank at -amount
+        r.vanishDebt = Math.min(r.vanishDebt, amount);
         d.setDirty();
-        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg(p.getGameProfile().getName() + "'s debt set to " + Economies.fmt(amount) + "."), true);
+        BankService.settle(server, p.getUUID());
+        BankService.takeSettled(p.getUUID());
+        long now = BankService.balance(server, p.getUUID());
+        dev.neoplex.core.economy.Statement.add(server, p.getUUID(), now > was ? dev.neoplex.core.economy.Statement.Kind.ADMIN_ADDED : dev.neoplex.core.economy.Statement.Kind.ADMIN_TOOK, Math.abs(now - was));
+        c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg(p.getGameProfile().getName() + "'s bank is at " + Economies.fmt(now) + "."), true);
         return 1;
     }
 
-    /** Government payment from the treasury: pays debt first if configured, the rest into the bank. */
+    /** Government payment from the treasury into a bank. */
     private static int adminPay(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         long amount = LongArgumentType.getLong(c, "amount");

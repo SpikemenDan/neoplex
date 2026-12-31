@@ -96,7 +96,7 @@ public final class EconomyMenu extends ChestMenu {
         display.setItem(TREASURY, icon(new ItemStack(Items.EMERALD_BLOCK), "Treasury: " + Economies.fmt(money[0]), ChatFormatting.GOLD,
                 "In banks: " + Economies.fmt(money[1]),
                 "Coins in circulation: " + Economies.fmt(money[2]),
-                "Debt owed: " + Economies.fmt(money[3]),
+                "Owed by banks below zero: " + Economies.fmt(money[3]),
                 "Warehouse: " + (Warehouse.isOpen() ? pct + "% full" : "closed"),
                 "Click for the treasury chart"));
 
