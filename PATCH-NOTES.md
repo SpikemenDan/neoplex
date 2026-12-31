@@ -8,6 +8,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Farmer's market:** rice, kelp, seagrass, poppies, leather, feathers and rabbit hide sell there now, for the same prices.
 - **Low Stock:** a market building's page lists everything that's low, by market and category, with what's missing the most first.
 - **Your Team:** it's on the Status tab now, with a name and a color you can change. Click a member to change their rank, and choose if your team can see where you are.
+- **Less typing:** trading, bounties, debt and your land have pages in the Neoplex menu (J). On Status, ask someone to trade or pay part of a debt. On Bounties, place one or cancel your own. On Land, name your land, split it, give it to someone or give it up. The commands still work.
 - **Backpacks:** only your team can open the backpack you're wearing.
 - **Corner display:** only the compact view is left, and the period key or F1 hides it. Your balance shows .00, with debt behind it in red.
 - **Fixed:** a chest never opens as the market anymore, and removing someone from your team works.
