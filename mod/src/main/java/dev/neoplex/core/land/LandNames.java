@@ -69,15 +69,13 @@ public final class LandNames {
         return ownerName(server, claim.getPlayerId()) + "'s land";
     }
 
-    /** "Name" or "Name of Party" (a party with allies is shown as a nation). */
+    /** "Name" or "Name, Team" (a team with allies is shown as a nation). */
     public static String owner(MinecraftServer server, UUID id) {
         if (isServerClaim(server, id)) return "the government";
         String who = ownerName(server, id);
         var party = Opac.api(server).getPartyManager().getPartyByMember(id);
         if (party == null) return who;
-        String pn = party.getEffectiveName();
-        if (pn == null || pn.isBlank()) return who;
-        return who + (party.getAllyCount() > 0 ? ", nation of " : ", ") + pn;
+        return who + (party.getAllyCount() > 0 ? ", nation of " : ", ") + Teams.name(party);
     }
 
     public static String ownerName(MinecraftServer server, UUID id) {

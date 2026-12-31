@@ -14,6 +14,7 @@ public final class QuietLines {
 
     /** Someone tried to break, place, use or open something on land that isn't theirs. */
     public static void landBlocked(ServerPlayer p) {
+        if (HoeArea.working()) return;
         long now = System.currentTimeMillis();
         Long last = LAST.get(p.getUUID());
         if (last != null && now - last < GAP_MS) return;

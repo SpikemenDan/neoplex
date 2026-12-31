@@ -1217,10 +1217,6 @@
 				{
 					id: "740C3FFC83369F31"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "vinery:straw_hat"
-					}
 				}
 			]
 			x: 9.8629d
@@ -2126,10 +2122,6 @@
 				{
 					id: "56F6E5A197DD9FC4"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "brewery:brewfest_hat"
-					}
 				}
 			]
 			x: 24.1251d
@@ -2528,10 +2520,6 @@
 				{
 					id: "5F5449F91B797321"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "herbalbrews:top_hat"
-					}
 				}
 			]
 			x: 24.0545d

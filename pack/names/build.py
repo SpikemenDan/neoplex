@@ -4,7 +4,7 @@
     python3 -I build.py <output jar>
 
 Wine "years" are called Vintages. quests/ holds the quest book's pictures, drawn by ../farming/quests/build_quests.py,
-ftb_quests_theme.txt its colors and arrows, and quests/theme.txt the pictures of its read-and-tick steps.
+ftb_quests_theme.txt its colors and arrows.
 """
 import base64
 import json
@@ -12,8 +12,9 @@ import sys
 import zipfile
 from pathlib import Path
 
-VERSION = "1.2.3"
+VERSION = "1.2.4"
 NAMES = {
+    "ftbquests": {"ftbquests.task.ftbquests.checkmark": "Mark as Done"},
     "vinery": {
         "tooltip.vinery.age": "Vintage %s",
         "tooltip.vinery.next_upgrade": "Days until fully aged: %s",
@@ -33,14 +34,14 @@ modId = "neoplexnames"
 version = "{VERSION}"
 displayName = "Neoplex Names"
 description = "Names for things from other mods, and the look of the quest book."
-
+''' + "".join(f'''
 [[dependencies.neoplexnames]]
-modId = "vinery"
+modId = "{mod}"
 type = "optional"
 versionRange = "*"
 ordering = "AFTER"
 side = "BOTH"
-'''
+''' for mod in NAMES)
 
 
 def main(output):
@@ -53,7 +54,7 @@ def main(output):
             for language in LANGUAGES:
                 add(f"assets/{mod}/lang/{language}.json", json.dumps(names, indent=2) + "\n")
         here = Path(__file__).parent
-        add("assets/ftbquests/ftb_quests_theme.txt", (here / "ftb_quests_theme.txt").read_text() + "\n" + (here / "quests" / "theme.txt").read_text())
+        add("assets/ftbquests/ftb_quests_theme.txt", (here / "ftb_quests_theme.txt").read_text())
         for picture in sorted((here / "quests").glob("*.png")):
             add(f"assets/neoplexnames/textures/quests/{picture.name}", picture.read_bytes())
         for shape in sorted((here / "quests" / "shapes").iterdir()):

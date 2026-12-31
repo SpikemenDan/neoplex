@@ -390,6 +390,15 @@ public final class Warehouse {
         return StockMath.payout(StockMath.sellValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n));
     }
 
+    /** The most of n, in whole bundles, where every bundle still brings 1 Plex or more. At least one bundle. */
+    public static int worthSelling(String id, int n) {
+        int bundle = MarketList.bundle(id);
+        double base = targetPrice(id), target = target(id), mult = Config.EMPTY_PRICE_MULTIPLIER.get();
+        long stock = stock(id);
+        while (n > bundle && StockMath.payout(StockMath.sellValue(base, target, mult, stock + n - bundle, bundle)) < 1) n -= bundle;
+        return n;
+    }
+
     public static long buyQuote(String id, long n, boolean food) {
         double exact = StockMath.buyValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n);
         if (Vintage.ages(id)) exact *= 1 + Vintage.buySurcharge(); // aged goods: more than the biggest age bonus
@@ -407,7 +416,7 @@ public final class Warehouse {
         String name = stack.getHoverName().getString();
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
-        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys crops, wood, food and drinks, so it doesn't buy " + name + "."
+        if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys farm goods, wood, food and drinks, so it doesn't buy " + name + "."
                 : "The government market only trades raw materials, so it doesn't buy " + name + "." + (farmGood(id) ? " Try the farmer's market." : " Sell it to players."));
         if (!tradable(stack)) return Component.literal("The government only buys plain, stackable, undamaged items.");
         if (farm && dish(id) && !BaseValues.derived(id)) return Component.literal("The farmer's market can't price " + name + " from a recipe, so it doesn't buy it.");
@@ -429,7 +438,13 @@ public final class Warehouse {
         long treasury = Treasury.balance(server);
         int vintage = farm ? Vintage.of(stack, player.level()) : 0;
         double bonus = Vintage.bonus(vintage);
-        while (k > 0 && sellQuote(id, k) + Vintage.bonusPay(sellQuote(id, k), bonus) > treasury) k -= bundle;
+        int most = k / bundle;
+        for (int few = 0; few < most; ) { // the most bundles it can pay for
+            int mid = (few + most + 1) / 2;
+            long cost = sellQuote(id, (long) mid * bundle);
+            if (cost + Vintage.bonusPay(cost, bonus) > treasury) most = mid - 1; else few = mid;
+        }
+        k = most * bundle;
         if (k <= 0) return Component.literal("The treasury can't pay for this right now.");
 
         long full = sellQuote(id, k);
@@ -455,9 +470,10 @@ public final class Warehouse {
         String id = PriceBook.id(stack);
         boolean farm = "farm".equals(counter.kind);
         if (farm && importGood(id)) return "Sold here, not bought";
-        if (!dealsIn(counter, id)) return farm ? "Not a crop, wood, food or drink" : farmGood(id) ? "Farmer's market only" : "Not a raw material";
+        if (!dealsIn(counter, id)) return MarketList.market(id) == null ? "Not Sold" : farm ? "Sold in Government Market" : "Sold in Farmer's Market";
         if (!tradable(stack)) return "Plain, undamaged items only";
-        if (farm && dish(id) && !BaseValues.derived(id) || !bought(id)) return "Not bought right now";
+        if (farm && dish(id) && !BaseValues.derived(id)) return "Not Sold"; // no recipe, no price
+        if (!bought(id)) return "Not bought right now";
         return null;
     }
 

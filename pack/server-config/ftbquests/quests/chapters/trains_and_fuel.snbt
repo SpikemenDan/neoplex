@@ -574,10 +574,6 @@
 				{
 					id: "3220BA471971B0AB"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "farmersdelight:roast_chicken_block"
-					}
 				}
 			]
 		}

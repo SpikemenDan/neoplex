@@ -1775,10 +1775,6 @@
 				{
 					id: "59C200D79B609333"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "mynethersdelight:golden_trophy"
-					}
 				}
 			]
 			x: 9.8183d
@@ -3068,10 +3064,6 @@
 				{
 					id: "7067EE0DD13E4180"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "ends_delight:non_hatchable_dragon_egg"
-					}
 				}
 			]
 			x: 24.1754d

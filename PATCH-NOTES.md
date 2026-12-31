@@ -2,6 +2,20 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.58 (December 31, 2026)
+
+- **Selling:** every item in the market book has two buttons, one bundle and Sell All. Part stacks count together.
+- **Farmer's market:** rice, kelp, seagrass, poppies, leather, feathers and rabbit hide sell there now, for the same prices.
+- **Low Stock:** a market building's page lists everything that's low, by market and category, with what's missing the most first.
+- **Your Team:** it's on the Status tab now, with a name and a color you can change. Click a member to change their rank, and choose if your team can see where you are.
+- **Less typing:** trading, bounties, debt and your land have pages in the Neoplex menu (J). On Status, ask someone to trade or pay part of a debt. On Bounties, place one or cancel your own. On Land, name your land, split it, give it to someone or give it up. The commands still work.
+- **Backpacks:** only your team can open the backpack you're wearing.
+- **Hoes:** breaking a natural leaf, wild grass, a vine or seagrass with a hoe clears the same kind around it. From iron up, right-clicking a ripe crop picks and replants the ripe ones around it too. Better hoes reach further, leaves you placed stay, and sneaking does just one.
+- **Quests:** a step you mark as done yourself is a gray check that turns green.
+- **Corner display:** only the compact view is left, and the period key or F1 hides it. Your balance shows .00, with debt behind it in red.
+- **Purse:** its card is centered above the inventory.
+- **Fixed:** a chest never opens as the market anymore, and removing someone from your team works.
+
 ## 0.1.57 (December 30, 2026)
 
 - **Market lists:** in the market book and on the Prices tab, an item shows how many trade at once, like a stack: bread has a 64 on it, and the price next to it is for all 64. Each category runs from the highest price to the lowest.

@@ -96,9 +96,21 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     m = await run(A, '/land team invite Bob', /Invited Bob/);
     check('the leader can invite', !!m, m);
     check("an invite alone doesn't open the land", !(await digs(11, 9)));
-    m = await run(B, '/land team join Alice', /joined Alice's team/);
+    m = await run(B, '/land team join Alice', /joined Alice's Team/);
     check('the invited player can join', !!m, m);
     check("team members can dig on each other's land", await digs(12));
+    m = await run(B, '/land team name Bobs', /Only your team's leader/);
+    check("members can't name the team", !!m, m);
+    m = await run(A, '/land team name The G0vernment', /mistaken for the government/);
+    check("a team can't be called the government", !!m, m);
+    m = await run(A, '/land team name Harbor Crew', /called Harbor Crew/);
+    check('the leader can name the team', !!m, m);
+    m = await run(A, '/land team admin Bob', /Bob is an admin/);
+    check('the leader can make someone an admin', !!m, m);
+    m = await run(A, '/land team leader Bob', /Bob leads your team/);
+    check('the leader can hand the team over', !!m, m);
+    m = await run(B, '/land team leader Alice', /Alice leads your team/);
+    check('and get it back', !!m, m);
     m = await run(B, '/land team remove Alice', /can't remove/);
     check("members can't remove the leader", !!m, m);
     m = await run(A, '/land team remove Bob', /Removed Bob/);
@@ -312,10 +324,22 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'oak_log'), 0, 1);
     m = await said(B, /Sold|full|closed|doesn't/);
     check("the government market sends wood to the farmer's market", m && /Try the farmer's market/.test(m), m);
-    cmd('give Bob minecraft:rabbit_hide 8'); await sleep(800); B.chatLog.length = 0;
-    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'rabbit_hide'), 0, 1);
+    cmd('give Bob minecraft:string 8'); await sleep(800); B.chatLog.length = 0;
+    await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'string'), 0, 1);
     m = await said(B, /Sold|full|closed|doesn't/);
-    check('the government market buys rabbit hide, a mob drop', m && /Sold 8 Rabbit Hide for \d+/.test(m), m);
+    check('the government market buys string, a mob drop', m && /Sold 8 String for \d+/.test(m), m);
+    { // part stacks count together, and Sell All takes every whole bundle
+      const dirt = () => cw.slots.reduce((n, it, i) => n + (i >= 54 && it && it.name === 'dirt' ? it.count : 0), 0);
+      cmd('item replace entity Bob container.20 with minecraft:dirt 63'); cmd('item replace entity Bob container.21 with minecraft:dirt 14'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'dirt'), 0, 1);
+      m = await said(B, /Sold|full|closed|at a time/); await sleep(500);
+      check('63 and 14 of an item sell as 64', m && /Sold 64 Dirt for \d+/.test(m) && dirt() === 13, `${m} ${dirt()} left`);
+      cmd('item replace entity Bob container.20 with minecraft:dirt 64'); cmd('item replace entity Bob container.21 with minecraft:dirt 40'); cmd('item replace entity Bob container.22 with minecraft:dirt 40'); await sleep(800); B.chatLog.length = 0;
+      await B.clickWindow(cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'dirt'), -1, 3);
+      m = await said(B, /Sold|full|closed|at a time/); await sleep(500);
+      check('Sell All takes every whole bundle at once', m && /Sold 128 Dirt for \d+/.test(m) && dirt() < 64, `${m} ${dirt()} left`);
+      cmd('clear Bob minecraft:dirt'); await sleep(300);
+    }
     cmd('item replace block 303 -61 301 container.20 with minecraft:oak_log 16'); await sleep(2500);
     check("wood left on the government market's shelf isn't sold there", !cw.slots.some((it, i) => i < 54 && it && it.name === 'oak_log'), '');
     cmd('item replace block 303 -61 301 container.20 with minecraft:air'); cmd('clear Bob minecraft:oak_log'); await sleep(500);
@@ -497,6 +521,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
       m = await put('poisonous_potato', 8); check("poisonous potatoes don't", m && /only buys/.test(m), m);
       m = await put('golden_apple', 1); check('a golden apple sells for what goes into it', m && /Sold 1 Golden Apple for (9\d|1[0-3]\d)/.test(m), m);
       m = await put('enchanted_golden_apple', 1); check("an enchanted one has no recipe, so it isn't bought", m && /can't price/.test(m), m);
+      m = await put('leather', 8); check('leather trades with the farm goods', m && /Sold 8 Leather for \d+/.test(m), m);
       m = await put('iron_sword', 1); check("gear isn't bought", m && /only buys/.test(m), m);
       cmd('clear Bob minecraft:poisonous_potato'); cmd('clear Bob minecraft:enchanted_golden_apple'); cmd('clear Bob minecraft:iron_sword'); await sleep(300);
       cmd('give Bob minecraft:oak_log 8'); await sleep(800); B.chatLog.length = 0;
@@ -857,6 +882,10 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   m = await run(A, '/oclaims claim', /Bought|afford|not for sale/, 6000);
   m = await run(A, '/land name Alice Town', /now called|Stand in/);
   check('/land name names your land', m && /now called Alice Town/.test(m), m);
+  m = await run(A, '/land split here Harbor', /own land now|chunks/);
+  check('/land split gives a chunk its own name', m && /Harbor is its own land now, with 1 chunk/.test(m), m);
+  m = await run(A, '/land join here main', /part of|chunks/);
+  check('/land join puts it back', m && /part of Alice Town now/.test(m), m);
   const titles = [], bars = [];
   A.on('title', (t) => titles.push(typeof t === 'string' ? t : JSON.stringify(t)));
   A.on('actionBar', (t) => bars.push(t.toString()));

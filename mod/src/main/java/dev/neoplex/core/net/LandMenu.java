@@ -37,8 +37,8 @@ final class LandMenu {
         if (page.equals("build")) return build(p);
         List<Row> land = new ArrayList<>();
         if (page.equals("outskirts")) return outskirts(p);
-        if (page.equals(TeamMenu.PAGE)) return TeamMenu.rows(p);
         if (AccessMenu.owns(page)) return AccessMenu.rows(p, page);
+        if (LandsMenu.owns(page)) return LandsMenu.rows(p, page);
         int owned = Opac.ownedChunks(server, me);
         land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
 
@@ -75,11 +75,15 @@ final class LandMenu {
                 var c = claims.get(dim, ox + x, oz + z);
                 UUID o = c == null ? null : c.getPlayerId();
                 if (o == null) { cells.append('r'); continue; }
-                String key = o + "#" + c.getSubConfigIndex();
-                Character ch = landChar.get(key);
+                String claimed = o + "#" + c.getSubConfigIndex();
+                Character ch = landChar.get(claimed);
+                int part = ch != null ? 0 : dev.neoplex.core.land.Lands.index(server, o, c.getSubConfigIndex());
+                String key = o + "#" + part;
+                if (ch == null && (ch = landChar.get(key)) != null) landChar.put(claimed, ch); // one land under two numbers
                 if (ch == null) {
                     ch = (char) (0x100 + landChar.size());
                     landChar.put(key, ch);
+                    landChar.put(claimed, ch);
                     boolean gov = PlayerConfig.SERVER_CLAIM_UUID.equals(o);
                     boolean mate = !o.equals(me) && !gov && myParty != null && myParty.getMemberInfo(o) != null;
                     char kind = o.equals(me) ? 'm' : gov ? 'g' : mate ? 't' : 'o';
@@ -87,19 +91,20 @@ final class LandMenu {
                             : mate ? dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()) : dev.neoplex.core.land.MapColors.shownRgb(server, o);
                     String who = o.equals(me) ? "You" : gov ? "The Government" : LandNames.owner(server, o);
                     table.append('\n').append(ch).append('\t').append(kind).append('\t').append(Integer.toHexString(rgb)).append('\t')
-                            .append(clean(LandNames.name(server, c))).append('\t').append(clean(who)).append('\t').append(chunks(claims, o, dim, c.getSubConfigIndex()));
+                            .append(clean(LandNames.name(server, c))).append('\t').append(clean(who)).append('\t').append(chunks(server, claims, o, dim, part));
                 }
                 cells.append(ch);
             }
         }
         cells.append(table);
         cells.append(outskirtsLayer(p, level, claims, ox, oz));
-        // legend: your colour | your party's colour (empty if none) | "Faction" or "Gang" | 1 if you may change the party's colour
+        // legend: your colour | your team's colour (empty if none) | what games before 0.28 call it | 1 if you may change its colour | its name
         String legend = Integer.toHexString(dev.neoplex.core.land.MapColors.rgb(server, me)) + "|"
                 + (myParty == null ? "" : Integer.toHexString(dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()))) + "|"
-                + dev.neoplex.core.land.MapColors.teamWord(server, me) + "|" + (dev.neoplex.core.land.MapColors.canEditTeam(p) ? "1" : "0");
+                + "Team|" + (dev.neoplex.core.land.MapColors.canEditTeam(p) ? "1" : "0") + "|" + (myParty == null ? "" : dev.neoplex.core.land.Teams.name(myParty));
         land.add(Row.map(cells.toString(), legend));
         long bank = eco.bank(me);
+        int mine = 0;
 
         if (!picked.isEmpty()) {
             Plots.PICKED.put(me, picked);
@@ -124,6 +129,7 @@ final class LandMenu {
                     else land.add(Row.button("Buy " + n + " · " + Economies.fmt(q.total()), Row.confirm("Buy " + n + "?", body, "Buy for " + Economies.fmt(q.total()), "land buy menu")));
                 } else land.add(Row.note(q.total() > 0 ? n + " Would Cost " + Economies.fmt(q.total()) + ". " + q.error() : q.error()));
             }
+            mine = toGive.size();
             if (!toGive.isEmpty()) {
                 long refund = Plots.refundFor(server, dim.toString(), toGive);
                 String n = toGive.size() + (toGive.size() == 1 ? " Chunk" : " Chunks");
@@ -148,7 +154,7 @@ final class LandMenu {
         }
 
         land.add(Row.button("Show Borders", MenuPayload.CLIENT_BORDERS)); // label and switch handled on the player's own game
-        land.add(TeamMenu.link(p));
+        LandsMenu.links(land, p, owned, mine);
         AccessMenu.links(land, p, owned > 0);
         if (owned > 0 || dev.neoplex.core.land.Outskirts.speaksFor(p, true) != null)
             land.add(Row.link("minecraft:fern", "Outskirts", "Who Can Buy", GREY, MenuPayload.PAGE + "outskirts"));
@@ -191,7 +197,7 @@ final class LandMenu {
         rows.add(Row.back("Land", ""));
         rows.add(Row.section("Outskirts"));
         int os = dev.neoplex.core.Config.OUTSKIRTS_SETTLER.get(), og = dev.neoplex.core.Config.OUTSKIRTS_GOVERNMENT.get();
-        rows.add(Row.note("The first " + (os == 1 ? "chunk" : os + " chunks") + " around a Settler's land, and " + og + " around the government's. Only the owner and their party can build or buy there. PvP is on, and chests aren't locked."));
+        rows.add(Row.note("The first " + (os == 1 ? "chunk" : os + " chunks") + " around a Settler's land, and " + og + " around the government's. Only the owner and their team can build or buy there. PvP is on, and chests aren't locked."));
         boolean mine = p.getUUID() != null && dev.neoplex.core.data.PPData.get(server).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED;
         if (mine) {
             rows.add(Row.section("Who Can Buy in Yours"));
@@ -238,12 +244,12 @@ final class LandMenu {
     private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }
 
     /** How many chunks one land (an owner's named sub-claim) has in this dimension. */
-    private static int chunks(xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, UUID owner, net.minecraft.resources.ResourceLocation dim, int sub) {
+    private static int chunks(net.minecraft.server.MinecraftServer server, xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, UUID owner, net.minecraft.resources.ResourceLocation dim, int sub) {
         var info = claims.getPlayerInfo(owner);
         if (info == null) return 0;
         int[] n = {0};
         info.getStream().filter(e -> e.getKey().equals(dim)).forEach(e -> e.getValue().getStream().forEach(list -> {
-            if (list.getClaimState().getSubConfigIndex() == sub) n[0] += (int) list.getStream().count();
+            if (dev.neoplex.core.land.Lands.index(server, owner, list.getClaimState().getSubConfigIndex()) == sub) n[0] += (int) list.getStream().count();
         }));
         return n[0];
     }

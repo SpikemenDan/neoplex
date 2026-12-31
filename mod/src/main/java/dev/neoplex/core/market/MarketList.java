@@ -94,6 +94,7 @@ public final class MarketList {
             if (path.equals("honeycomb") || path.equals("egg")) return Type.CROPS;
             if (path.contains("golden_") || path.contains("chocolate") || path.contains("honeyed")) return Type.MEALS;
             if (is(s, "c:crops", "c:foods/fruit", "c:foods/vegetable", "c:foods/berry")) return Type.CROPS;
+            if (Warehouse.rawGood(id) && !s.has(DataComponents.FOOD)) return Type.CROPS; // rice, kelp, leather, feathers
             return s.getUseAnimation() == UseAnim.DRINK || is(s, "c:drinks") ? Type.DRINKS : Type.MEALS;
         }
         if (id.equals("numismatics:bank_terminal")) return Type.OTHER;

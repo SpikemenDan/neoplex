@@ -3,6 +3,7 @@ package dev.neoplex.core.client;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.MenuPayload;
 import dev.neoplex.core.net.MenuRequestPayload;
+import dev.neoplex.core.rules.StockMath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
@@ -44,7 +45,14 @@ public final class NeoplexScreen extends Screen {
     /** The page's text boxes, in order, and what each one's button runs. */
     private final List<net.minecraft.client.gui.components.EditBox> boxes = new ArrayList<>();
     private final List<String> boxCommands = new ArrayList<>();
+    private final java.util.Set<net.minecraft.client.gui.components.EditBox> amounts = new java.util.HashSet<>();
     private int boxesShown;
+    /** A search box loads its page again once typing stops: what was typed last, and for how many ticks nothing changed. */
+    private String lastTyped = "", searched = "";
+    private int still;
+    /** Enter held down answers one thing, and a click that lands just as a question opens or closes answers nothing. */
+    private boolean enterHeld;
+    private long quietUntil;
     /** A question waiting for Confirm or Cancel: title, body, button label, command. Null when none. */
     private String[] asking;
     private int seenVersion = -1;
@@ -77,7 +85,7 @@ public final class NeoplexScreen extends Screen {
     @Override
     protected void init() {
         font = MenuFont.at(1); // Minecraft's letters with smooth edges, made for the current GUI scale
-        boxes.clear(); boxCommands.clear();
+        boxes.clear(); boxCommands.clear(); amounts.clear();
         seenVersion = -1; // puts the values back in the text boxes
     }
 
@@ -112,23 +120,51 @@ public final class NeoplexScreen extends Screen {
             page = data.page();
             int k = 0;
             for (MenuPayload.Row r : data.tabs().isEmpty() ? List.<MenuPayload.Row>of() : data.tabs().get(tab).rows())
-                if (r.kind() == MenuPayload.INPUT) { var b = box(k++); if (!b.isFocused()) b.setValue(r.value()); }
+                if (r.kind() == MenuPayload.INPUT) {
+                    var b = box(k++);
+                    boolean amount = r.color() == MenuPayload.AMOUNT;
+                    b.setFilter(amount ? s -> s.matches("\\d{0,12}") : s -> true);
+                    if (amount) amounts.add(b); else amounts.remove(b);
+                    if (r.command().startsWith(MenuPayload.PAGE)) searched = r.value();
+                    if (!b.isFocused()) b.setValue(r.value());
+                }
         }
         if (refreshIn > 0 && --refreshIn == 0) request(tab, page);
+        search();
         if (onLand() && mapShown && LandMap.due()) { page = LandMap.page(); request(tab, page); }
         if (ClientStatus.current == null) onClose(); // left the server, or the rules went off
     }
 
+    private void search() {
+        var b = typing();
+        if (b == null || !boxCommands.get(boxes.indexOf(b)).startsWith(MenuPayload.PAGE)) return;
+        String now = b.getValue().trim();
+        if (!now.equals(lastTyped)) { lastTyped = now; still = 0; }
+        else if (++still == 8 && !now.equals(searched)) { searched = now; run(boxCommands.get(boxes.indexOf(b)).replace("{}", now)); }
+    }
+
+    private static boolean isEnter(int key) { return key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER; }
+
+    @Override
+    public boolean keyReleased(int key, int scan, int mods) {
+        if (isEnter(key)) enterHeld = false;
+        return super.keyReleased(key, scan, mods);
+    }
+
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (isEnter(key)) {
+            if (enterHeld) return true;
+            enterHeld = true;
+        }
         if (asking != null) {
             if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) { asking = null; return true; }
-            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) { String c = asking[3]; asking = null; send(c); return true; }
+            if (isEnter(key)) { String c = asking[3]; asking = null; send(c); return true; }
             return true;
         }
         var input = typing();
         if (input != null) {
-            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) { submitInput(boxes.indexOf(input)); return true; }
+            if (isEnter(key)) { submitInput(boxes.indexOf(input)); return true; }
             if (key != org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) return input.keyPressed(key, scan, mods);
             input.setFocused(false);
             return true;
@@ -217,9 +253,9 @@ public final class NeoplexScreen extends Screen {
                 titledRows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
         }
         List<MenuPayload.Row> rows = new ArrayList<>(titledRows);
-        if (data.tabs().get(tab).title().equals("Bounties")) {
+        if (data.tabs().get(tab).title().equals("Bounties") && page.isEmpty()) {
             sortBounties(rows);
-            showSort = rows.stream().filter(x -> x.kind() == MenuPayload.ROW).count() > 1;
+            showSort = rows.stream().filter(x -> x.kind() == MenuPayload.ROW && x.icon().equals("minecraft:skeleton_skull")).count() > 1;
         }
         takeSpots(rows, tight);
         takeTitle(rows, data.tabs().get(tab).title());
@@ -227,7 +263,7 @@ public final class NeoplexScreen extends Screen {
         // the rest goes in boxes, one for each section
         g.enableScissor(left - 4, areaTop - 2, left + w + 4, areaBottom);
         int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
-        view = new View(left, w, mx, my, areaTop, areaBottom, delta);
+        view = new View(left, w, mx, my, areaTop, areaBottom);
         List<Box> all2 = boxes(rows);
         boxesShown = 0;
         for (var b : boxes) b.visible = false;
@@ -346,7 +382,7 @@ public final class NeoplexScreen extends Screen {
     // ---- Boxes: every section of a page is a box with its name on top, so each group stands apart from the next ----
 
     static final int GAP = 7, PAD = 9, HEAD = 17, ROW_H = 20, NOTE_H = 10;
-    private record View(int left, int w, int mx, int my, int top, int bottom, float delta) {
+    private record View(int left, int w, int mx, int my, int top, int bottom) {
         boolean over(int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h && my >= top && my < bottom; }
     }
     private View view;
@@ -358,6 +394,7 @@ public final class NeoplexScreen extends Screen {
         MenuPayload.Row map, you, action; // the land map; your name and photo; the button beside the title
         final List<MenuPayload.Row> rows = new ArrayList<>();
         List<String[]> slots; // a market's goods, laid out like the inside of a chest: item, price
+        int cell = SLOT; // how wide a slot is: wider when its stock is written beside it
         String open = ""; // the page a slot opens, its item's id after it
         boolean empty() { return title.isEmpty() && rows.isEmpty() && map == null && you == null && slots == null; }
     }
@@ -385,7 +422,8 @@ public final class NeoplexScreen extends Screen {
                 b.title = r.label();
                 b.slots = slotCache.computeIfAbsent(r.icon(), k -> java.util.Arrays.stream(k.substring(MenuPayload.SLOTS.length()).split(";")).map(x -> x.split("=", 2)).filter(x -> x.length == 2).toList());
                 b.open = r.command().replaceFirst("^" + MenuPayload.PAGE + "t:(\\w+):.*", MenuPayload.PAGE + "i:$1:");
-                b.half = b.slots.size() <= perLine((view.w - GAP) / 2);
+                if (!b.slots.isEmpty() && stockOf(b.slots.get(0)[1]) != null) b.cell = STOCK_W;
+                b.half = b.slots.size() <= perLine((view.w - GAP) / 2, b.cell);
                 out.add(b);
                 b = new Box();
             } else if (r.kind() == MenuPayload.BUTTON && b.action == null && !b.title.isEmpty() && verb(r.label(), b.title) != null) b.action = r;
@@ -395,9 +433,17 @@ public final class NeoplexScreen extends Screen {
         return out;
     }
 
-    private static final int SLOT = 18;
+    private static final int SLOT = 18, STOCK_W = 62;
     private final Map<String, List<String[]>> slotCache = new java.util.HashMap<>();
-    private static int perLine(int w) { return Math.max(1, (w - 2 * PAD) / SLOT); }
+    /** "5/320" on a slot: what's in stock and what's normal. Null for a price. */
+    private static long[] stockOf(String s) {
+        int i = s.indexOf('/');
+        if (i < 1 || i == s.length() - 1 || i != s.lastIndexOf('/') || s.length() > 37 || !s.chars().allMatch(c -> c == '/' || c >= '0' && c <= '9')) return null;
+        return new long[] {Long.parseLong(s.substring(0, i)), Long.parseLong(s.substring(i + 1))};
+    }
+    private static int perLine(int w, int cell) { return Math.max(1, (w - 2 * PAD) / cell); }
+    /** "850", "6,554", "16k". */
+    private static String brief(long n) { return n < 10_000 ? String.format(java.util.Locale.ROOT, "%,d", n) : Math.round(n / 1000.0) + "k"; }
 
     /** "Mark" for "Mark Intake" beside Intake, "Remove" for "Remove Leo" beside Leo; null when the button is about something else. */
     private static String verb(String button, String name) {
@@ -412,7 +458,7 @@ public final class NeoplexScreen extends Screen {
     /** How tall a box is. Kept in step with {@link #draw}. */
     private int height(Box b, int w) {
         if (b.you != null) return 58;
-        if (b.slots != null) return HEAD + 10 + (b.slots.size() + perLine(w) - 1) / perLine(w) * SLOT;
+        if (b.slots != null) return HEAD + 10 + (b.slots.size() + perLine(w, b.cell) - 1) / perLine(w, b.cell) * SLOT;
         int iw = w - 2 * PAD, y = b.title.isEmpty() ? 4 : HEAD + 5;
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
@@ -461,8 +507,8 @@ public final class NeoplexScreen extends Screen {
             } else if (!b.info.isEmpty()) g.drawString(font, b.info, right - font.width(b.info), y0 + 5, value(b.infoColor), false);
             y = y0 + HEAD + 5;
         }
-        if (b.slots != null) for (int i = 0, n = perLine(w); i < (b.slots.size() + n - 1) / n * n; i++) { // full lines, like a chest's, empty slots at the end
-            int sx = left + (iw - n * SLOT) / 2 + i % n * SLOT, sy = y + i / n * SLOT;
+        if (b.slots != null) for (int i = 0, n = perLine(w, b.cell); i < (b.cell == SLOT ? (b.slots.size() + n - 1) / n * n : b.slots.size()); i++) { // full lines, like a chest's, empty slots at the end
+            int sx = left + (iw - n * b.cell) / 2 + i % n * b.cell, sy = y + i / n * SLOT;
             if (sy > v.bottom || sy + SLOT < v.top) continue;
             g.fill(sx, sy, sx + SLOT, sy + SLOT, TAN);
             g.fill(sx + 1, sy + 1, sx + SLOT, sy + SLOT, WHITE);
@@ -470,16 +516,19 @@ public final class NeoplexScreen extends Screen {
             if (i >= b.slots.size()) continue;
             String[] s = b.slots.get(i);
             ItemStack it = icon(s[0]);
+            long[] low = stockOf(s[1]);
             g.renderItem(it, sx + 1, sy + 1);
-            if (v.over(sx, sy, SLOT, SLOT)) {
+            if (v.over(sx, sy, b.cell, SLOT)) {
                 g.pose().pushPose(); g.pose().translate(0, 0, 200);
                 g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
                 g.pose().popPose();
-                tip = List.of(it.getHoverName().getString(), s[1]);
+                tip = low == null ? List.of(it.getHoverName().getString(), s[1])
+                        : List.of(it.getHoverName().getString(), "In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()), "Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
             }
             int of = s[1].indexOf(" for "); // "64 for 16 Plex": 64 trade at once, shown like a stack's count
             if (of > 0) LecternScreen.count(g, s[1].substring(0, of), sx + 1, sy + 1);
-            hit(sx, sy, SLOT, SLOT, b.open + s[0]);
+            else if (low != null) smallText(g, brief(low[0]) + "/" + brief(low[1]), sx + SLOT + 2, sy + 6, value(low[0] == 0 ? 0xFF6B5E : 0xFF8559));
+            hit(sx, sy, b.cell, SLOT, b.open + s[0]);
         }
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
@@ -547,13 +596,13 @@ public final class NeoplexScreen extends Screen {
                     boxCommands.set(n, r.command());
                     g.drawString(font, r.label(), left, y + 6, GREY, false);
                     String saveLabel = r.icon().isEmpty() ? "Save" : r.icon(); // an input row's icon field names its button
-                    int bw = font.width(saveLabel) + 20, fw = Math.min(180, iw - font.width(r.label()) - bw - 16), ix = right - bw - 6 - fw;
+                    int bw = font.width(saveLabel) + 20, fw = Math.min(r.color() == MenuPayload.AMOUNT ? 80 : 180, iw - font.width(r.label()) - bw - 16), ix = right - bw - 6 - fw;
                     input.setX(ix + 5); input.setY(y + 6); input.setWidth(fw - 10);
                     input.visible = y >= v.top && y + ROW_H <= v.bottom;
                     if (input.visible) {
                         rounded(g, ix, y + 1, fw, 17, input.isFocused() ? CORAL : TAN_DARK);
                         rounded(g, ix + 1, y + 2, fw - 2, 15, WHITE);
-                        if (input.isFocused()) input.render(g, v.mx, v.my, v.delta);
+                        if (input.isFocused()) typing(g, input, ix + 5, y + 6, fw - 10);
                         else g.drawString(font, font.plainSubstrByWidth(input.getValue(), fw - 10), ix + 5, y + 6, INK, false);
                     }
                     drawButton(g, saveLabel, "\u0000input" + n, right - bw, y + 1, bw, 17, v.mx, v.my, v.top, v.bottom);
@@ -565,6 +614,20 @@ public final class NeoplexScreen extends Screen {
                 default -> y += 24;
             }
         }
+    }
+
+    /** The text box being typed in: the game draws its own with a shadow, which smudges ink on paper. */
+    private void typing(GuiGraphics g, net.minecraft.client.gui.components.EditBox b, int x, int y, int w) {
+        String t = b.getValue(), marked = b.getHighlighted();
+        int at = b.getCursorPosition(), from = 0;
+        while (font.width(t.substring(from, at)) > w - 2) from++;
+        if (!marked.isEmpty()) {
+            int m = at >= marked.length() && t.startsWith(marked, at - marked.length()) ? at - marked.length() : at;
+            int x0 = x + font.width(t.substring(from, Math.max(from, m))), x1 = x + font.width(t.substring(from, Math.max(from, m + marked.length())));
+            g.fill(x0 - 1, y - 2, Math.min(x + w, x1 + 1), y + 10, 0x60FF8559);
+        }
+        g.drawString(font, font.plainSubstrByWidth(t.substring(from), w), x, y, INK, false);
+        if (net.minecraft.Util.getMillis() / 500 % 2 == 0) g.fill(x + font.width(t.substring(from, at)), y - 1, x + font.width(t.substring(from, at)) + 1, y + 9, INK);
     }
 
     /** What's under the land map: a line of small notes, then the ways on from here as tiles side by side. */
@@ -950,13 +1013,17 @@ public final class NeoplexScreen extends Screen {
         plainButton(g, noX, by, noW, 18, noHover, "Cancel");
         g.pose().popPose();
         String cmd = asking[3];
-        hits.add(new Hit(okX, by, okX + okW, by + 18, () -> { asking = null; send(cmd); }));
-        hits.add(new Hit(noX, by, noX + noW, by + 18, () -> asking = null));
+        hits.add(new Hit(okX, by, okX + okW, by + 18, () -> { asking = null; settle(); send(cmd); }));
+        hits.add(new Hit(noX, by, noX + noW, by + 18, () -> { asking = null; settle(); }));
     }
+
+    /** The second click of a double click does nothing. */
+    private void settle() { quietUntil = net.minecraft.Util.getMillis() + 250; }
 
     private void submitInput(int n) {
         String text = boxes.get(n).getValue().trim();
-        if (text.isEmpty()) return;
+        if (boxCommands.get(n).startsWith(MenuPayload.PAGE)) searched = text;
+        else if (text.isEmpty() || amounts.contains(boxes.get(n)) && text.matches("0+")) return; // no Plex at all; a setting can be 0
         boxes.get(n).setFocused(false);
         run(boxCommands.get(n).replace("{}", text));
     }
@@ -1109,7 +1176,7 @@ public final class NeoplexScreen extends Screen {
         }
         if (command.startsWith(MenuPayload.CONFIRM)) {
             String[] parts = command.substring(MenuPayload.CONFIRM.length()).split("\\|", 4);
-            if (parts.length == 4) { asking = parts; return; }
+            if (parts.length == 4) { asking = parts; settle(); return; }
         }
         send(command);
     }
@@ -1118,19 +1185,22 @@ public final class NeoplexScreen extends Screen {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
         if (command.startsWith("gov building ") && (command.contains(" mark ") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
-        if (command.startsWith("land buy") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
+        if (command.startsWith("land buy") || command.startsWith("land split picked") || command.startsWith("land join picked") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
         if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
         refreshIn = 6; // ask for fresh numbers once the command has run
     }
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (net.minecraft.Util.getMillis() < quietUntil) return true;
         if (asking == null) {
             boolean typed = false;
             for (var b : boxes) {
                 boolean in = b.visible && mx >= b.getX() - 4 && mx <= b.getX() + b.getWidth() + 4 && my >= b.getY() - 4 && my <= b.getY() + 13;
+                boolean already = b.isFocused();
                 b.setFocused(in);
                 if (in) { b.mouseClicked(mx, my, button); typed = true; }
+                if (in && !already && amounts.contains(b)) { b.moveCursorToEnd(false); b.setHighlightPos(0); } // typing replaces the amount that's there
             }
             if (typed) return true;
         }

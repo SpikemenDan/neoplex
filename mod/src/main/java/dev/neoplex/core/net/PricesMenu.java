@@ -63,9 +63,14 @@ final class PricesMenu {
 
     private static void top(List<Row> out, String m) {
         out.add(Row.heading("Prices", "", WHITE));
+        choices(out, m, "");
+    }
+
+    /** The two markets on the heading's line; {@code at} comes before "gov" or "farm" in the page each opens. */
+    static void choices(List<Row> out, String m, String at) {
         // buttons on the heading's line are laid out from the right, so the second one named shows first
-        out.add(Row.action(FARM.equals(m) ? "\u2022 Farmer's Market" : "Farmer's Market", MenuPayload.PAGE + FARM));
-        out.add(Row.action(GOV.equals(m) ? "\u2022 Government Market" : "Government Market", MenuPayload.PAGE + GOV));
+        out.add(Row.action(FARM.equals(m) ? "\u2022 Farmer's Market" : "Farmer's Market", MenuPayload.PAGE + at + FARM));
+        out.add(Row.action(GOV.equals(m) ? "\u2022 Government Market" : "Government Market", MenuPayload.PAGE + at + GOV));
     }
 
     /** The most rows a page can hold: games drop anything after 200. */
@@ -194,22 +199,28 @@ final class PricesMenu {
     }
 
     private static List<Row> item(ServerPlayer p, String m, String id) {
-        var server = p.getServer();
         List<Row> out = new ArrayList<>();
         top(out, m);
         out.add(Row.back("Prices", m));
+        about(out, p, m, id);
+        return out;
+    }
+
+    /** One item's prices, stock and last week. */
+    static void about(List<Row> out, ServerPlayer p, String m, String id) {
+        var server = p.getServer();
         var it = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id));
-        if (it == null || it == Items.AIR) { out.add(Row.note("That item doesn't exist.")); return out; }
+        if (it == null || it == Items.AIR) { out.add(Row.note("That item doesn't exist.")); return; }
         ItemStack s = new ItemStack(it);
         out.add(Row.section(s.getHoverName().getString()));
         String where = market(id);
-        if (where == null) { untraded(out, s, id); return out; }
+        if (where == null) { untraded(out, s, id); return; }
         if (!where.equals(m)) out.add(Row.note("This is sold at the " + marketName(where) + "."));
         int bundle = MarketList.bundle(id); // how many trade at once
         if (Warehouse.importGood(id)) {
             out.add(Row.row(COIN, "The Market Sells", bundled(bundle, Warehouse.importPrice(id, bundle)), WHITE));
             out.add(Row.note("The market never buys this."));
-            return out;
+            return;
         }
         boolean food = s.has(DataComponents.FOOD);
         long stock = Warehouse.stock(id), normal = Math.max(1, Math.round(Warehouse.target(id)));
@@ -222,7 +233,6 @@ final class PricesMenu {
         out.add(Row.bar(stock, normal));
         double ch = PriceHistory.change24h(server, id);
         if (!Double.isNaN(ch)) out.add(Row.row("minecraft:clock", "Last 24 Hours", String.format(Locale.ROOT, "%s%.0f%%", ch >= 0 ? "+" : "", ch), WHITE));
-        return out;
     }
 
     /** The price every second hour of the last 7 days (84 points), empty before the first one known; today's alone when none is. */

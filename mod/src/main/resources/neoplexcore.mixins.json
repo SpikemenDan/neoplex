@@ -18,6 +18,8 @@
     "AmbushBountyMixin",
     "ProtectionMessageMixin",
     "RightClickHarvestTaxMixin",
+    "RightClickHarvestAreaMixin",
+    "HoeAreaMixin",
     "NumismaticsVendorMixin",
     "RecruitsPaymentMixin",
     "RecruitsHireMixin",
@@ -29,7 +31,10 @@
     "NumismaticsSalepointMenuMixin",
     "FireOutskirtsMixin",
     "FluidOutskirtsMixin",
-    "BucketOutskirtsMixin"
+    "BucketOutskirtsMixin",
+    "RecruitsCommandMixin",
+    "BackpackOpenMixin",
+    "BackpackStaysOpenMixin"
   ],
   "client": [
     "RecruitsNobleScreenMixin",

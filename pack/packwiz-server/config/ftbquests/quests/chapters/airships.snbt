@@ -516,10 +516,6 @@
 				{
 					id: "712D4B86E0A69523"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "create:cardboard_package_12x12"
-					}
 				}
 			]
 		}
@@ -561,10 +557,6 @@
 				{
 					id: "31DA42BAA9B5BA0C"
 					type: "checkmark"
-					icon: {
-						count: 1
-						id: "createbigcannons:cannon_mount"
-					}
 				}
 			]
 		}
