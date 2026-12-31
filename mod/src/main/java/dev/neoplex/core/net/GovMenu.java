@@ -5,11 +5,15 @@ import dev.neoplex.core.building.StorageMarker;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
+import dev.neoplex.core.market.MarketList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static dev.neoplex.core.net.MenuData.*;
@@ -114,9 +118,9 @@ final class GovMenu {
         if (sees) {
             int n = Buildings.storage(server, id).size();
             rows.add(Row.link("minecraft:chest", "Storage", n + (n == 1 ? " Container" : " Containers"), GREY, here + "storage"));
-            if (!kind.equals("bank") && !kind.equals("dock")) {
-                int low = Buildings.lowStock(server, kind, LOW).size();
-                rows.add(Row.link("minecraft:wheat", "Low Stock", low == 0 ? "None" : low == LOW ? LOW + " or More" : low + (low == 1 ? " Item" : " Items"), low == 0 ? GREY : CORAL, here + "stock"));
+            if (!Buildings.markets(kind).isEmpty()) {
+                int low = Buildings.markets(kind).stream().mapToInt(m -> Buildings.lowStock(server, m).size()).sum();
+                rows.add(Row.link("minecraft:wheat", "Low Stock", low == 0 ? "None" : low + (low == 1 ? " Item" : " Items"), low == 0 ? GREY : CORAL, here + "stock"));
             }
             rows.add(Row.link("minecraft:clock", "Activity", "", GREY, here + "activity"));
         }
@@ -127,9 +131,6 @@ final class GovMenu {
         if (runs) rows.add(Row.link("minecraft:name_tag", "Settings", "", GREY, here + "settings"));
         return rows;
     }
-
-    /** How many low items the Low Stock page lists. */
-    private static final int LOW = 12;
 
     private static boolean sees(ServerPlayer p, String id) {
         return Buildings.canRun(p.getServer(), p.getUUID(), id) || Government.can(p.getServer(), p.getUUID(), Role.Perm.COURT);
@@ -149,19 +150,9 @@ final class GovMenu {
         String name = Buildings.name(b), kind = Buildings.kind(b);
         boolean runs = Buildings.canRun(server, p.getUUID(), id);
         if (what.equals("settings") ? !runs : !sees(p, id)) { rows.add(Row.note("Only its staff can see this.")); return rows; }
+        if (what.equals("stock") || what.startsWith("stock/")) return lowStock(p, id, name, kind, what.split("/", 3));
         switch (what) {
             case "storage" -> storage(rows, p, id, kind, runs);
-            case "stock" -> {
-                rows.add(Row.heading("Low Stock", "", GREY));
-                var low = Buildings.lowStock(server, kind, LOW);
-                if (low.isEmpty()) rows.add(Row.note("Nothing is running low."));
-                for (Object[] l : low) {
-                    String item = (String) l[0];
-                    var it = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(item));
-                    long stock = (Long) l[1], normal = (Long) l[2];
-                    rows.add(Row.row(item, it.getDescription().getString(), stock + " of a normal " + String.format(java.util.Locale.ROOT, "%,d", normal), stock == 0 ? RED : CORAL));
-                }
-            }
             case "activity" -> {
                 rows.add(Row.heading("Activity", "", GREY));
                 var log = Buildings.logLines(b);
@@ -178,6 +169,35 @@ final class GovMenu {
                     rows.add(Row.button("Remove Building", Row.confirm("Remove " + name + "?", "Its book stops working and its storage unlinks. Nothing inside is touched, and the land stays the government's.", "Remove It", "gov building " + id + " remove")));
             }
             default -> rows.add(Row.note("That page doesn't exist."));
+        }
+        return rows;
+    }
+
+    /**
+     * What each market is short of, by type like the Prices tab, what's missing the most first; picking an item shows its stock and prices.
+     * Pages: "stock" (the building's own market), "stock/&lt;market&gt;", "stock/&lt;market&gt;/&lt;item id&gt;".
+     */
+    private static List<Row> lowStock(ServerPlayer p, String id, String name, String kind, String[] at) {
+        String here = "b:" + id + "/stock/", m = PricesMenu.FARM.equals(at.length > 1 ? at[1] : kind) ? PricesMenu.FARM : PricesMenu.GOV;
+        List<Row> rows = new ArrayList<>();
+        if (at.length > 2) {
+            rows.add(Row.back("Low Stock", here + m));
+            PricesMenu.about(rows, p, m, at[2]);
+            return rows;
+        }
+        rows.add(Row.back(name, "b:" + id));
+        rows.add(Row.heading("Low Stock", "", GREY));
+        PricesMenu.choices(rows, m, here);
+        Map<MarketList.Type, List<Buildings.Low>> types = new LinkedHashMap<>();
+        for (var l : Buildings.lowStock(p.getServer(), m)) types.computeIfAbsent(l.item().type(), t -> new ArrayList<>()).add(l);
+        if (types.isEmpty()) rows.add(Row.note("Nothing is running low."));
+        var order = new ArrayList<>(types.keySet()); // the type that's missing the most in all is on top
+        order.sort(Comparator.comparingLong(t -> types.get(t).stream().mapToLong(l -> l.stock() - l.normal()).sum()));
+        for (var t : order) {
+            var ls = types.get(t);
+            StringBuilder b = new StringBuilder(MenuPayload.SLOTS);
+            for (var l : ls) b.append(l.item().id()).append('=').append(l.stock()).append('/').append(l.normal()).append(';');
+            rows.add(Row.link(b.toString(), t.title, String.valueOf(ls.size()), CORAL, MenuPayload.PAGE + here + m + "/"));
         }
         return rows;
     }

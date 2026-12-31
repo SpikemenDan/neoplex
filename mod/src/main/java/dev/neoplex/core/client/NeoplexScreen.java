@@ -3,6 +3,7 @@ package dev.neoplex.core.client;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.MenuPayload;
 import dev.neoplex.core.net.MenuRequestPayload;
+import dev.neoplex.core.rules.StockMath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
@@ -358,6 +359,7 @@ public final class NeoplexScreen extends Screen {
         MenuPayload.Row map, you, action; // the land map; your name and photo; the button beside the title
         final List<MenuPayload.Row> rows = new ArrayList<>();
         List<String[]> slots; // a market's goods, laid out like the inside of a chest: item, price
+        int cell = SLOT; // how wide a slot is: wider when its stock is written beside it
         String open = ""; // the page a slot opens, its item's id after it
         boolean empty() { return title.isEmpty() && rows.isEmpty() && map == null && you == null && slots == null; }
     }
@@ -385,7 +387,8 @@ public final class NeoplexScreen extends Screen {
                 b.title = r.label();
                 b.slots = slotCache.computeIfAbsent(r.icon(), k -> java.util.Arrays.stream(k.substring(MenuPayload.SLOTS.length()).split(";")).map(x -> x.split("=", 2)).filter(x -> x.length == 2).toList());
                 b.open = r.command().replaceFirst("^" + MenuPayload.PAGE + "t:(\\w+):.*", MenuPayload.PAGE + "i:$1:");
-                b.half = b.slots.size() <= perLine((view.w - GAP) / 2);
+                if (!b.slots.isEmpty() && stockOf(b.slots.get(0)[1]) != null) b.cell = STOCK_W;
+                b.half = b.slots.size() <= perLine((view.w - GAP) / 2, b.cell);
                 out.add(b);
                 b = new Box();
             } else if (r.kind() == MenuPayload.BUTTON && b.action == null && !b.title.isEmpty() && verb(r.label(), b.title) != null) b.action = r;
@@ -395,9 +398,17 @@ public final class NeoplexScreen extends Screen {
         return out;
     }
 
-    private static final int SLOT = 18;
+    private static final int SLOT = 18, STOCK_W = 62;
     private final Map<String, List<String[]>> slotCache = new java.util.HashMap<>();
-    private static int perLine(int w) { return Math.max(1, (w - 2 * PAD) / SLOT); }
+    /** "5/320" on a slot: what's in stock and what's normal. Null for a price. */
+    private static long[] stockOf(String s) {
+        int i = s.indexOf('/');
+        if (i < 1 || i == s.length() - 1 || i != s.lastIndexOf('/') || s.length() > 37 || !s.chars().allMatch(c -> c == '/' || c >= '0' && c <= '9')) return null;
+        return new long[] {Long.parseLong(s.substring(0, i)), Long.parseLong(s.substring(i + 1))};
+    }
+    private static int perLine(int w, int cell) { return Math.max(1, (w - 2 * PAD) / cell); }
+    /** "850", "6,554", "16k". */
+    private static String brief(long n) { return n < 10_000 ? String.format(java.util.Locale.ROOT, "%,d", n) : Math.round(n / 1000.0) + "k"; }
 
     /** "Mark" for "Mark Intake" beside Intake, "Remove" for "Remove Leo" beside Leo; null when the button is about something else. */
     private static String verb(String button, String name) {
@@ -412,7 +423,7 @@ public final class NeoplexScreen extends Screen {
     /** How tall a box is. Kept in step with {@link #draw}. */
     private int height(Box b, int w) {
         if (b.you != null) return 58;
-        if (b.slots != null) return HEAD + 10 + (b.slots.size() + perLine(w) - 1) / perLine(w) * SLOT;
+        if (b.slots != null) return HEAD + 10 + (b.slots.size() + perLine(w, b.cell) - 1) / perLine(w, b.cell) * SLOT;
         int iw = w - 2 * PAD, y = b.title.isEmpty() ? 4 : HEAD + 5;
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
@@ -461,8 +472,8 @@ public final class NeoplexScreen extends Screen {
             } else if (!b.info.isEmpty()) g.drawString(font, b.info, right - font.width(b.info), y0 + 5, value(b.infoColor), false);
             y = y0 + HEAD + 5;
         }
-        if (b.slots != null) for (int i = 0, n = perLine(w); i < (b.slots.size() + n - 1) / n * n; i++) { // full lines, like a chest's, empty slots at the end
-            int sx = left + (iw - n * SLOT) / 2 + i % n * SLOT, sy = y + i / n * SLOT;
+        if (b.slots != null) for (int i = 0, n = perLine(w, b.cell); i < (b.cell == SLOT ? (b.slots.size() + n - 1) / n * n : b.slots.size()); i++) { // full lines, like a chest's, empty slots at the end
+            int sx = left + (iw - n * b.cell) / 2 + i % n * b.cell, sy = y + i / n * SLOT;
             if (sy > v.bottom || sy + SLOT < v.top) continue;
             g.fill(sx, sy, sx + SLOT, sy + SLOT, TAN);
             g.fill(sx + 1, sy + 1, sx + SLOT, sy + SLOT, WHITE);
@@ -470,16 +481,19 @@ public final class NeoplexScreen extends Screen {
             if (i >= b.slots.size()) continue;
             String[] s = b.slots.get(i);
             ItemStack it = icon(s[0]);
+            long[] low = stockOf(s[1]);
             g.renderItem(it, sx + 1, sy + 1);
-            if (v.over(sx, sy, SLOT, SLOT)) {
+            if (v.over(sx, sy, b.cell, SLOT)) {
                 g.pose().pushPose(); g.pose().translate(0, 0, 200);
                 g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
                 g.pose().popPose();
-                tip = List.of(it.getHoverName().getString(), s[1]);
+                tip = low == null ? List.of(it.getHoverName().getString(), s[1])
+                        : List.of(it.getHoverName().getString(), "In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()), "Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
             }
             int of = s[1].indexOf(" for "); // "64 for 16 Plex": 64 trade at once, shown like a stack's count
             if (of > 0) LecternScreen.count(g, s[1].substring(0, of), sx + 1, sy + 1);
-            hit(sx, sy, SLOT, SLOT, b.open + s[0]);
+            else if (low != null) smallText(g, brief(low[0]) + "/" + brief(low[1]), sx + SLOT + 2, sy + 6, value(low[0] == 0 ? 0xFF6B5E : 0xFF8559));
+            hit(sx, sy, b.cell, SLOT, b.open + s[0]);
         }
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
