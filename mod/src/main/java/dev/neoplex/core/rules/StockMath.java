@@ -77,9 +77,6 @@ public final class StockMath {
         return f.format(v);
     }
 
-    /** "1,234 Plex" as "1,234.00 Plex", for the corner display. Only looks: money is whole. Anything else stays as it is. */
-    public static String cents(String amount) { return amount.replaceFirst("^(-?[\\d,]*\\d)(?= ?$| \\D)", "$1.00"); }
-
     /** "1,047" as a number. */
     public static long whole(String digits) { try { return Long.parseLong(digits.replace(",", "")); } catch (NumberFormatException e) { return 0; } }
 

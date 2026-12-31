@@ -178,6 +178,7 @@ public final class Events {
         if (e.isCanceled()) return;
         dev.neoplex.core.market.Vintage.broken(e.getLevel(), e.getPos(), e.getDrops());
         dev.neoplex.core.gov.FarmTax.crops(e.getLevel(), e.getPos(), e.getState(), e.getDrops());
+        dev.neoplex.core.quest.QuestHarvest.broken(e.getLevel(), e.getPos(), e.getState(), e.getBreaker(), e.getDrops());
     }
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
@@ -190,6 +191,18 @@ public final class Events {
         if (e.isCanceled() || e.getEntity() instanceof net.minecraft.world.entity.player.Player) return;
         if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel lvl)) return;
         dev.neoplex.core.gov.FarmTax.mobDrops(lvl, e.getEntity().blockPosition(), e.getDrops());
+    }
+
+    /** After the farm tax. A Create deployer takes the drops of what it kills for itself, which cancels them here. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onMobDropsCounted(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        if (e.isCanceled() && !(e.getSource().getEntity() instanceof net.neoforged.neoforge.common.util.FakePlayer)) return;
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.player.Player)) dev.neoplex.core.quest.QuestHarvest.killed(e.getEntity(), e.getSource().getEntity(), e.getDrops(), e.isCanceled());
+    }
+
+    @SubscribeEvent
+    public static void onFished(net.neoforged.neoforge.event.entity.player.ItemFishedEvent e) {
+        dev.neoplex.core.quest.QuestHarvest.caught(e.getEntity(), e.getDrops());
     }
 
     // ---- Login / logout ----
@@ -327,6 +340,7 @@ public final class Events {
         Perf.run("StatusService", () -> StatusService.applyDue(server));
         Perf.run("BountyService", () -> BountyService.tick(server));
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
+        Perf.run("QuestHarvest", () -> dev.neoplex.core.quest.QuestHarvest.tick(server));
         Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
         Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
         if (server.getTickCount() % 100 == 0) Perf.run("AtmDrawers", () -> AtmService.watchDrawers(server));

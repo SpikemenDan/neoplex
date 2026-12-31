@@ -16,7 +16,7 @@ import art
 from food_collections import COLLECTIONS
 from milestones import GOALS, ICONS, MILESTONES
 from more_collections import MORE_COLLECTIONS
-from pages import BULK, DECOR, GROUPS, ICONS as QUEST_ICONS, ONE_TREE, PATH_PAGES, SET_PAGES
+from pages import BULK, DECOR, GATHERED, GROUPS, ICONS as QUEST_ICONS, ONE_TREE, PATH_PAGES, SET_PAGES
 from paths import BRIEF, MOVED, PATHS
 
 COLUMNS = 6  # items in a row
@@ -305,8 +305,13 @@ def item_set(title, icon, text, mod, items, trophy):
         n = level[item]
         count, plex = (1, PLEX[n]) if item in SINGLE else bulk.get(n, (1, PLEX[n]))
         key = f"{title}/{short}"
-        goals.append((key, task(key, item, count), n, plex, dict(zip(("about", "text"), ABOUT[title, item]))))
-    if any(goal[1].get("count", 1) > 1 for goal in goals):
+        step = task(key, item, count)
+        if title in GATHERED:
+            step["tags"] = ["neoplex_gather"]
+        goals.append((key, step, n, plex, dict(zip(("about", "text"), ABOUT[title, item]))))
+    if title in GATHERED:
+        text += " What you gather adds up, and so does what your farms make."
+    elif any(goal[1].get("count", 1) > 1 for goal in goals):
         text += " Bring the amount shown. You keep the items."
     return text + " The trophy is yours when the set is done.", trophy, goals
 
