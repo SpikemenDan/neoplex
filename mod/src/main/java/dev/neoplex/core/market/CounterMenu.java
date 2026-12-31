@@ -347,7 +347,8 @@ public final class CounterMenu extends ChestMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return p.isAlive() && counter() != null && counterName.equals(CounterBook.at(level, lectern)); // closes when the book is taken
+        return p.isAlive() && p.level() == level && p.blockPosition().distSqr(lectern) <= 64.0
+                && counter() != null && counterName.equals(CounterBook.at(level, lectern)); // closes when the book is taken or player walks away
     }
 
     @Override

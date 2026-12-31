@@ -92,7 +92,11 @@ public final class Events {
         if (AtmService.isAtm(state)) {
             e.setCanceled(true);
             e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-            var a = AtmService.atm(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()));
+            var a = AtmService.atm(level, e.getPos());
+            if (a == null) {
+                p.displayClientMessage(Component.literal("This ATM isn't set up. Place it again to claim it, or ask an admin to register it on government land."), true);
+                return;
+            }
             if (p.isShiftKeyDown() && a.owner != null && a.owner.equals(p.getUUID())) AtmService.cycleFee(p, a, level, e.getPos());
             else BankMenu.open(p, AtmService.context(level, e.getPos()));
             return;
@@ -104,7 +108,8 @@ public final class Events {
             return;
         }
         if (AtmService.atmAbove(level, e.getPos()) != null) { // a cash drawer
-            var a = AtmService.atm(p.getServer(), AtmService.atmAbove(level, e.getPos()));
+            var a = AtmService.atm(level, e.getPos().above());
+            if (a == null) return;
             if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()) {
                 if (a.owner == null || dev.neoplex.core.opac.Opac.isSafeZone(level, e.getPos())) {
                     e.setCanceled(true);
@@ -402,8 +407,10 @@ public final class Events {
         boolean atm = AtmService.isAtm(e.getState());
         String atmKey = atm ? dev.neoplex.core.market.Warehouse.key(level, pos) : AtmService.atmAbove(level, pos);
         if (atmKey == null) return;
-        var a = AtmService.atm(p.getServer(), atmKey);
         var atmPos = atm ? pos : pos.above();
+        var a = AtmService.savedAtm(p.getServer(), atmKey);
+        if (a == null) a = AtmService.onGovernmentLand(level, atmPos) ? new PPData.Atm(null, 0) : null;
+        if (a == null) return; // unconfigured non-government terminal/drawer: no robbery or government lock
         if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()
                 && (a.owner == null || dev.neoplex.core.opac.Opac.isSafeZone(level, pos))) {
             e.setCanceled(true); // government ATMs and anything on claimed land can't be robbed

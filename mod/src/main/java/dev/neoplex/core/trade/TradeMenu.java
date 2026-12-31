@@ -207,7 +207,11 @@ public final class TradeMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return !session.isDone() && p.isAlive();
+        if (session.isDone() || !p.isAlive()) return false;
+        ServerPlayer other = session.players[1 - side];
+        if (!other.isAlive() || p.level() != other.level()) return false;
+        double max = dev.neoplex.core.Config.TRADE_MAX_DISTANCE.get();
+        return max <= 0 || p.distanceToSqr(other) <= max * max;
     }
 
     @Override

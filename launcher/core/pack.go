@@ -105,18 +105,28 @@ func resolve(base, rel string) (string, error) {
 	return b.String(), nil
 }
 
-// FetchPack reads the pack. cacheDir keeps metadata files by hash, so an
-// unchanged pack costs two small requests.
+// FetchPack reads the player pack (skipping side = "server" entries). cacheDir
+// keeps metadata files by hash, so an unchanged pack costs two small requests.
 func FetchPack(ctx context.Context, packURL, cacheDir string) (*Pack, error) {
-	p, err := fetchPack(ctx, packURL, cacheDir, "")
+	return fetchPackWithSide(ctx, packURL, cacheDir, false)
+}
+
+// FetchServerPack reads the server pack, keeping side = "server" entries so
+// server-only mods (like auth plugins) are never silently skipped.
+func FetchServerPack(ctx context.Context, packURL, cacheDir string) (*Pack, error) {
+	return fetchPackWithSide(ctx, packURL, cacheDir, true)
+}
+
+func fetchPackWithSide(ctx context.Context, packURL, cacheDir string, includeServer bool) (*Pack, error) {
+	p, err := fetchPack(ctx, packURL, cacheDir, "", includeServer)
 	if err != nil && strings.Contains(err.Error(), "doesn't match") {
 		// Right after a pack update the web cache can mix old and new files.
-		p, err = fetchPack(ctx, packURL, cacheDir, fmt.Sprintf("?t=%d", time.Now().Unix()))
+		p, err = fetchPack(ctx, packURL, cacheDir, fmt.Sprintf("?t=%d", time.Now().Unix()), includeServer)
 	}
 	return p, err
 }
 
-func fetchPack(ctx context.Context, packURL, cacheDir, bust string) (*Pack, error) {
+func fetchPack(ctx context.Context, packURL, cacheDir, bust string, includeServer bool) (*Pack, error) {
 	raw, err := fetchBytes(ctx, packURL+bust)
 	if err != nil {
 		return nil, err
@@ -132,7 +142,7 @@ func fetchPack(ctx context.Context, packURL, cacheDir, bust string) (*Pack, erro
 
 	get := func(ctx context.Context, rel, format, want string) ([]byte, error) {
 		cached := ""
-		if versionRE.MatchString(want) {
+		if isHexHash(want) {
 			cached = filepath.Join(cacheDir, strings.ToLower(want))
 			if b, err := os.ReadFile(cached); err == nil {
 				if sum, err := hashBytes(format, b); err == nil && strings.EqualFold(sum, want) {
@@ -204,7 +214,7 @@ func fetchPack(ctx context.Context, packURL, cacheDir, bust string) (*Pack, erro
 		if err := toml.Unmarshal(b, &m); err != nil {
 			return fmt.Errorf("%s: %w", f.File, err)
 		}
-		if m.Side == "server" {
+		if m.Side == "server" && !includeServer {
 			return nil
 		}
 		if m.Download.URL == "" {
@@ -236,6 +246,9 @@ func fetchPack(ctx context.Context, packURL, cacheDir, bust string) (*Pack, erro
 		}
 		if _, err := newHash(f.Format); err != nil {
 			return nil, fmt.Errorf("%s: %w", f.Path, err)
+		}
+		if !isHexHash(f.Sum) {
+			return nil, fmt.Errorf("%s has an invalid hash", f.Path)
 		}
 		key := strings.ToLower(f.Path)
 		if seen[key] {
@@ -375,6 +388,9 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 	}
 	var lastShow atomic.Int64
 	err := parallel(ctx, 6, fetch, func(ctx context.Context, f PackFile) error {
+		if !isHexHash(f.Sum) {
+			return fmt.Errorf("%s: invalid hash", path.Base(f.Path))
+		}
 		tmp := filepath.Join(tmpDir, strings.ToLower(f.Sum))
 		if sum, err := hashFile(f.Format, tmp); err != nil || !strings.EqualFold(sum, f.Sum) {
 			err := download(ctx, f.URL, tmp, f.Format, f.Sum, func(n int64) {

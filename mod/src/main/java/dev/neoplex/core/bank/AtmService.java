@@ -67,15 +67,37 @@ public final class AtmService {
         return Config.ATM_BLOCKS.get().contains(id.toString());
     }
 
-    /** The record for an ATM, creating a government one for terminals placed before ATMs existed. */
-    public static PPData.Atm atm(MinecraftServer server, String key) {
+    /** Returns the saved record for an ATM, or null if it has no saved owner yet. */
+    public static PPData.Atm savedAtm(MinecraftServer server, String key) {
+        return PPData.get(server).atms.get(key);
+    }
+
+    /** True only when this block is inside a government-owned claim. */
+    public static boolean onGovernmentLand(ServerLevel level, BlockPos pos) {
+        return dev.neoplex.core.land.Outskirts.GOVERNMENT.equals(Opac.owner(level, pos));
+    }
+
+    /**
+     * The record for an ATM. Missing records only auto-register as government ATMs when standing on
+     * government-claimed land; otherwise returns null so a moved or unconfigured terminal can never mint money.
+     */
+    public static PPData.Atm atm(ServerLevel level, BlockPos pos) {
+        MinecraftServer server = level.getServer();
+        String key = Warehouse.key(level, pos);
         PPData d = PPData.get(server);
-        return d.atms.computeIfAbsent(key, k -> { d.setDirty(); return new PPData.Atm(null, 0); });
+        PPData.Atm existing = d.atms.get(key);
+        if (existing != null) return existing;
+        if (!onGovernmentLand(level, pos)) return null;
+        PPData.Atm gov = new PPData.Atm(null, 0);
+        d.atms.put(key, gov);
+        d.setDirty();
+        return gov;
     }
 
     public static Context context(ServerLevel level, BlockPos pos) {
         MinecraftServer server = level.getServer();
-        PPData.Atm a = atm(server, Warehouse.key(level, pos));
+        PPData.Atm a = atm(level, pos);
+        if (a == null) return null;
         String owner = a.owner == null ? "Government" : PPData.get(server).player(a.owner).lastName;
         boolean safe = Opac.isSafeZone(level, pos);
         double fee = Math.min(a.fee, feeCap(level, pos));
@@ -337,7 +359,8 @@ public final class AtmService {
     public static void robbery(ServerPlayer robber, ServerLevel level, BlockPos atmPos, long value, long taken) {
         MinecraftServer server = robber.getServer();
         PPData d = PPData.get(server);
-        PPData.Atm a = atm(server, Warehouse.key(level, atmPos));
+        PPData.Atm a = atm(level, atmPos);
+        if (a == null) return;
         String where = atmPos.getX() + " " + atmPos.getY() + " " + atmPos.getZ();
         String name = robber.getGameProfile().getName();
         if (value >= 0) {

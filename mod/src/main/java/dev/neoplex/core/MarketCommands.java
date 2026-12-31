@@ -89,11 +89,19 @@ public final class MarketCommands {
                         c.getSource().sendFailure(dev.neoplex.core.Theme.msg("Look at an ATM (bank terminal)."));
                         return 0;
                     }
-                    var a = dev.neoplex.core.bank.AtmService.atm(c.getSource().getServer(), Warehouse.key(p.level(), bh.getBlockPos()));
+                    var hitPos = bh.getBlockPos();
+                    if (!c.getSource().hasPermission(2) && !dev.neoplex.core.bank.AtmService.onGovernmentLand(p.serverLevel(), hitPos)) {
+                        c.getSource().sendFailure(dev.neoplex.core.Theme.msg("Only ATMs on government land can be made government ATMs."));
+                        return 0;
+                    }
+                    var server = c.getSource().getServer();
+                    var key = Warehouse.key(p.level(), hitPos);
+                    var a = dev.neoplex.core.bank.AtmService.savedAtm(server, key);
+                    if (a == null) { a = new PPData.Atm(null, 0); PPData.get(server).atms.put(key, a); }
                     a.owner = null;
                     a.fee = 0;
-                    PPData.get(c.getSource().getServer()).setDirty();
-                    Warehouse.log(c.getSource().getServer(), "[bank] " + p.getGameProfile().getName() + " made ATM " + Warehouse.key(p.level(), bh.getBlockPos()) + " a government ATM");
+                    PPData.get(server).setDirty();
+                    Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " made ATM " + key + " a government ATM");
                     c.getSource().sendSuccess(() -> dev.neoplex.core.Theme.msg("That ATM now belongs to the government: free to use, backed by the treasury."), true);
                     return 1;
                 }));
@@ -160,6 +168,10 @@ public final class MarketCommands {
         MinecraftServer server = c.getSource().getServer();
         PPData d = PPData.get(server);
         if (add) {
+            if (!c.getSource().hasPermission(2) && !dev.neoplex.core.bank.AtmService.onGovernmentLand(level, pos)) {
+                c.getSource().sendFailure(dev.neoplex.core.Theme.msg("Warehouse storage must be on government land."));
+                return 0;
+            }
             if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
                 c.getSource().sendFailure(dev.neoplex.core.Theme.msg("That block has no item storage. Use a Create Item Vault."));
                 return 0;
@@ -211,6 +223,10 @@ public final class MarketCommands {
         PPData.Counter counter = d.counters.get(name);
         {
             if (counter == null) { c.getSource().sendFailure(dev.neoplex.core.Theme.msg("No counter called " + name + ". Make its book first with counter book " + name + ".")); return 0; }
+            if (!c.getSource().hasPermission(2) && !dev.neoplex.core.bank.AtmService.onGovernmentLand(level, pos)) {
+                c.getSource().sendFailure(dev.neoplex.core.Theme.msg("Government counter and bank storage must be on government land."));
+                return 0;
+            }
             if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null) {
                 c.getSource().sendFailure(dev.neoplex.core.Theme.msg("That block has no item storage (use a chest, barrel or vault)."));
                 return 0;

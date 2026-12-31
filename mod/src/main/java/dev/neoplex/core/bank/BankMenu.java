@@ -239,7 +239,18 @@ public final class BankMenu extends ChestMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return p.isAlive() && (book == null || book.equals(CounterBook.at(level, lectern))); // closes when the book is taken
+        if (!p.isAlive() || p.level() != level) return false;
+        if (book != null) {
+            return book.equals(CounterBook.at(level, lectern)) && p.blockPosition().distSqr(lectern) <= 64.0;
+        }
+        if (ctx.drawer() != null) {
+            var atmPos = dev.neoplex.core.market.Warehouse.pos(ctx.drawer()).above();
+            var atmLevel = dev.neoplex.core.market.Warehouse.level(level.getServer(), ctx.drawer());
+            return atmLevel == level && p.blockPosition().distSqr(atmPos) <= 64.0
+                    && AtmService.isAtm(level.getBlockState(atmPos))
+                    && AtmService.savedAtm(level.getServer(), dev.neoplex.core.market.Warehouse.key(level, atmPos)) != null;
+        }
+        return true;
     }
 
     @Override

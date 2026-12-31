@@ -150,7 +150,9 @@ func (s *Server) SetPackBranch(branch string) error {
 // InstalledVersion is the pack version on disk, "" before the first install.
 func (s *Server) InstalledVersion() string { return loadState(s.statePath()).Version }
 
-func (s *Server) FetchPack(ctx context.Context) (*Pack, error) { return s.app.FetchPack(ctx) }
+func (s *Server) FetchPack(ctx context.Context) (*Pack, error) {
+	return FetchServerPack(ctx, s.app.PackURL, s.app.cacheDir())
+}
 
 // checkServerPack refuses a pack that would touch anything the server or its
 // players own: the world, server.properties, the EULA, or the settings that
@@ -192,7 +194,12 @@ func (s *Server) Prepare(ctx context.Context, verify bool, report func(Progress)
 		return "", errAlreadyRunning(s.port())
 	}
 	report(Progress{Step: "Checking for updates"})
-	pack, err := a.checkPack(ctx, !verify && s.InstalledVersion() != "" && s.neoForge() != "")
+	packCtx, packCancel := ctx, func() {}
+	if !verify && s.InstalledVersion() != "" && s.neoForge() != "" {
+		packCtx, packCancel = context.WithTimeout(ctx, checkFor)
+	}
+	pack, err := s.FetchPack(packCtx)
+	packCancel()
 	if err == nil {
 		err = checkServerPack(pack)
 	}
@@ -320,6 +327,40 @@ func (s *Server) AcceptEULA() error {
 		[]byte("# Accepted by the host in the "+ServerTitle()+" app. "+EULAURL+"\neula=true\n"))
 }
 
+// offlineMode reports whether server.properties explicitly sets online-mode=false.
+func (s *Server) offlineMode() bool {
+	b, _ := os.ReadFile(s.propertiesPath())
+	for _, l := range strings.Split(string(b), "\n") {
+		if k, v, ok := strings.Cut(strings.TrimSpace(l), "="); ok && strings.TrimSpace(k) == "online-mode" {
+			return strings.EqualFold(strings.TrimSpace(v), "false")
+		}
+	}
+	return false
+}
+
+// hasMixAuth reports whether a MixAuth JAR is installed in the server's mods folder.
+func (s *Server) hasMixAuth() bool {
+	entries, err := os.ReadDir(filepath.Join(s.Dir(), "mods"))
+	if err != nil {
+		return false
+	}
+	for _, e := range entries {
+		name := strings.ToLower(e.Name())
+		if !e.IsDir() && strings.HasPrefix(name, "mixauth") && strings.HasSuffix(name, ".jar") {
+			return true
+		}
+	}
+	return false
+}
+
+// checkAuthSafety refuses to launch an offline-mode server without MixAuth.
+func (s *Server) checkAuthSafety() error {
+	if s.offlineMode() && !s.hasMixAuth() {
+		return &UserError{Msg: "MixAuth is missing from mods/, so starting with online-mode=false would allow anyone to impersonate whitelisted players. Press Repair or turn online-mode=true in server.properties."}
+	}
+	return nil
+}
+
 // Run starts the server. Prepare has to come first.
 func (s *Server) Run(ctx context.Context) error {
 	version := s.neoForge()
@@ -328,6 +369,9 @@ func (s *Server) Run(ctx context.Context) error {
 	}
 	if !s.EULAAccepted() {
 		return &UserError{Msg: "Minecraft's EULA has to be accepted first."}
+	}
+	if err := s.checkAuthSafety(); err != nil {
+		return err
 	}
 	java, err := s.app.findJava(ctx, func(Progress) {})
 	if err != nil {

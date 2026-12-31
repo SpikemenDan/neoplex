@@ -441,3 +441,27 @@ func TestNewerThan(t *testing.T) {
 		}
 	}
 }
+
+func TestHexHashAndRedirectGuard(t *testing.T) {
+	good := strings.Repeat("a1", 20)
+	if !isHexHash(good) {
+		t.Fatalf("expected valid hex hash")
+	}
+	for _, bad := range []string{"", "../evil", "a1/b2", "not-hex!", "abc123"} {
+		if isHexHash(bad) {
+			t.Errorf("expected invalid hash %q", bad)
+		}
+	}
+	allowHTTP = false
+	req, _ := http.NewRequest("GET", "http://example.com/file.jar", nil)
+	if err := client.CheckRedirect(req, make([]*http.Request, 1)); err == nil {
+		t.Fatal("CheckRedirect must refuse non-HTTPS redirect when !allowHTTP")
+	}
+	reqHTTPS, _ := http.NewRequest("GET", "https://example.com/file.jar", nil)
+	if err := client.CheckRedirect(reqHTTPS, make([]*http.Request, 10)); err == nil {
+		t.Fatal("CheckRedirect must cap redirects at 10")
+	}
+	if err := client.CheckRedirect(reqHTTPS, make([]*http.Request, 1)); err != nil {
+		t.Fatalf("CheckRedirect rejected valid HTTPS redirect: %v", err)
+	}
+}
