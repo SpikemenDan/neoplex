@@ -23,6 +23,7 @@
     "RightClickHarvestTaxMixin",
     "RightClickHarvestAreaMixin",
     "HoeAreaMixin",
+    "CryingPortalFrameMixin",
     "NumismaticsVendorMixin",
     "NumismaticsShopOwnerAccess",
     "RecruitsPaymentMixin",
