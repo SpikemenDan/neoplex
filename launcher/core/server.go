@@ -49,7 +49,7 @@ func NewServer() (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	a := &App{DataDir: filepath.Join(cfg, serverFolder), PackURL: DefaultServerPackURL, ownJava: true}
+	a := &App{DataDir: filepath.Join(cfg, ServerFolderName()), PackURL: DefaultServerPackURLForChannel(), ownJava: true}
 	if v := os.Getenv("NEOPLEX_SERVER_PACK_URL"); v != "" {
 		a.PackURL = v
 		allowHTTP = strings.HasPrefix(v, "http://127.0.0.1:") // a pack on this PC, for testing
@@ -81,7 +81,7 @@ func SuggestServerMemory(totalMB int) int {
 
 func (s *Server) Log(format string, v ...any) { s.app.Log(format, v...) }
 func (s *Server) LogPath() string             { return s.app.LogPath() }
-func (s *Server) statePath() string           { return filepath.Join(s.Dir(), serverState) }
+func (s *Server) statePath() string           { return filepath.Join(s.Dir(), serverStateFileName()) }
 
 func (s *Server) SaveSettings() error {
 	b, _ := json.MarshalIndent(s.Settings, "", "  ")
@@ -100,18 +100,18 @@ func (s *Server) Dir() string {
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return filepath.Join(s.app.DataDir, serverFolder)
+		return filepath.Join(s.app.DataDir, ServerFolderName())
 	}
-	return longPath(filepath.Join(home, serverFolder))
+	return longPath(filepath.Join(home, ServerFolderName()))
 }
 
 // SetDir checks a folder and saves it. A folder with other files in it gets a
 // new folder inside, unless exact is set.
 func (s *Server) SetDir(dir string, exact bool) error {
 	dir = filepath.Clean(dir)
-	err := checkDir(dir, serverState)
+	err := checkDir(dir, serverStateFileName())
 	if err != nil && !exact {
-		dir, err = suggestDir(dir, serverFolder, serverState)
+		dir, err = suggestDir(dir, ServerFolderName(), serverStateFileName())
 	}
 	if err != nil {
 		return err
@@ -156,7 +156,7 @@ func (s *Server) Prepare(ctx context.Context, verify bool, report func(Progress)
 			a.Log("failed: %v", err)
 		}
 	}()
-	if err := checkDir(dir, serverState); err != nil {
+	if err := checkDir(dir, serverStateFileName()); err != nil {
 		return "", err
 	}
 	// Two servers on one folder would damage the world, and Windows can't
@@ -237,7 +237,11 @@ func (s *Server) firstProperties() error {
 	// MixAuth checks who players are, so Minecraft's own check is off.
 	// The whitelist then decides who gets in, so it's on from the first start.
 	// Without allow-flight, riding an airship counts as cheating.
-	return writeFileAtomic(p, []byte(`motd=Neoplex Season 2
+	motd := "Neoplex Season 2"
+	if IsBeta() {
+		motd = "Neoplex Beta"
+	}
+	return writeFileAtomic(p, []byte(`motd=`+motd+`
 online-mode=false
 white-list=true
 allow-flight=true
@@ -286,7 +290,7 @@ func (s *Server) EULAAccepted() bool {
 // AcceptEULA is only called when the host presses the button that says so.
 func (s *Server) AcceptEULA() error {
 	return writeFileAtomic(filepath.Join(s.Dir(), "eula.txt"),
-		[]byte("# Accepted by the host in the Neoplex Server app. "+EULAURL+"\neula=true\n"))
+		[]byte("# Accepted by the host in the "+ServerTitle()+" app. "+EULAURL+"\neula=true\n"))
 }
 
 // Run starts the server. Prepare has to come first.

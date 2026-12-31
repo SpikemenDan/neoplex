@@ -57,7 +57,7 @@ func packURL() string {
 	if v := os.Getenv("NEOPLEX_PACK_URL"); v != "" {
 		return v
 	}
-	return DefaultPackURL
+	return DefaultPackURLForChannel()
 }
 
 func New(icon string) (*App, error) {
@@ -65,7 +65,7 @@ func New(icon string) (*App, error) {
 	if err != nil {
 		return nil, err
 	}
-	a := &App{DataDir: filepath.Join(cfg, "Neoplex"), MinecraftDir: minecraftDir(cfg), PackURL: packURL(),
+	a := &App{DataDir: filepath.Join(cfg, FolderName()), MinecraftDir: minecraftDir(cfg), PackURL: packURL(),
 		Icon: icon, launcherRunning: launcherRunning}
 	if err := os.MkdirAll(a.DataDir, 0o755); err != nil {
 		return nil, err
@@ -81,7 +81,9 @@ func New(icon string) (*App, error) {
 	if a.Settings.MemoryMB < 2048 || a.Settings.MemoryMB > 32768 {
 		a.Settings.MemoryMB = SuggestMemory(totalMemoryMB())
 	}
-	a.adoptOldInstall()
+	if !IsBeta() {
+		a.adoptOldInstall()
+	}
 	return a, nil
 }
 
@@ -100,7 +102,7 @@ func (a *App) adoptOldInstall() {
 
 func (a *App) LogPath() string      { return filepath.Join(a.DataDir, "launcher.log") }
 func (a *App) settingsPath() string { return filepath.Join(a.DataDir, "settings.json") }
-func (a *App) statePath() string    { return filepath.Join(a.GameDir(), stateName) }
+func (a *App) statePath() string    { return filepath.Join(a.GameDir(), stateFileName()) }
 func (a *App) markerPath() string   { return filepath.Join(a.DataDir, "neoforge.json") }
 func (a *App) cacheDir() string     { return filepath.Join(a.DataDir, "cache") }
 
@@ -209,7 +211,7 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 }
 
 func (a *App) spec(neo string) profileSpec {
-	return profileSpec{Name: profileName, VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
+	return profileSpec{Name: ProfileName(), VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
 }
 
 // installedNeoForge is the version our last install left in .minecraft, "" if
@@ -251,6 +253,9 @@ func newerThan(a, b string) bool {
 
 // NewerLauncher returns the latest released version if it isn't this one.
 func NewerLauncher(ctx context.Context, current string) string {
+	if IsBeta() {
+		return latestBetaVersion(ctx, releasesAPIURL, TagPrefix(), current)
+	}
 	c := *client
 	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	req, err := http.NewRequestWithContext(ctx, "HEAD", ReleasesURL, nil)
@@ -263,7 +268,7 @@ func NewerLauncher(ctx context.Context, current string) string {
 		return ""
 	}
 	res.Body.Close()
-	_, v, ok := strings.Cut(res.Header.Get("Location"), "/tag/"+tagPrefix)
+	_, v, ok := strings.Cut(res.Header.Get("Location"), "/tag/"+TagPrefix())
 	if !ok || !versionRE.MatchString(v) || !newerThan(v, current) {
 		return ""
 	}

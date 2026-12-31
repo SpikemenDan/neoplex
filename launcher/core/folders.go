@@ -19,7 +19,7 @@ func (a *App) GameDir() string {
 	if a.Settings.GameDir != "" {
 		return a.Settings.GameDir
 	}
-	return filepath.Join(a.MinecraftDir, folderName)
+	return filepath.Join(a.MinecraftDir, FolderName())
 }
 
 // SuggestGameDir turns a folder the player picked into one that is safe to
@@ -30,10 +30,10 @@ func (a *App) SuggestGameDir(picked string) (string, error) {
 		picked = a.MinecraftDir
 	}
 	if samePath(picked, a.MinecraftDir) {
-		dir := filepath.Join(picked, folderName)
+		dir := filepath.Join(picked, FolderName())
 		return dir, CheckGameDir(dir)
 	}
-	return suggestDir(picked, folderName, stateName)
+	return suggestDir(picked, FolderName(), stateFileName())
 }
 
 func suggestDir(picked, name, state string) (string, error) {
@@ -45,7 +45,7 @@ func suggestDir(picked, name, state string) (string, error) {
 }
 
 // CheckGameDir accepts a missing folder, an empty one, or one we set up.
-func CheckGameDir(dir string) error { return checkDir(dir, stateName) }
+func CheckGameDir(dir string) error { return checkDir(dir, stateFileName()) }
 
 func checkDir(dir, state string) error {
 	if !filepath.IsAbs(dir) {

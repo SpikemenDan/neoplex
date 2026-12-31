@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a bug in the mod, pack, launcher, or website
+title: "[Bug] Short description"
+labels: ["bug", "status:ready"]
+body:
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel
+      options:
+        - Beta (Neoplex Beta)
+        - Release (Neoplex)
+        - Server / Host App
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Pack & launcher version
+      placeholder: "e.g. Pack 0.1.59, Launcher Beta 1.4.0"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened & how to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines / screenshots
+      description: Attach from launcher Log button, server logs/, or crash-reports/.

@@ -93,12 +93,16 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 	case "linux":
 		help = "Runs without this window, even before you sign in."
 	}
+	subtitle := "NeoForge " + v.minecraft + " Server Host"
+	if core.IsBeta() {
+		subtitle = "NeoForge " + v.minecraft + " Beta Server Host"
+	}
 	return look.Window{
 		Picture: func(gtx layout.Context) layout.Dimensions {
 			if u.console {
 				return u.showConsole(gtx, v)
 			}
-			return u.Picture(gtx, "NeoForge "+v.minecraft+" Server Host", nil)
+			return u.Picture(gtx, subtitle, nil)
 		},
 		Status:  func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) },
 		Main:    u.MainButton(s.click, s.label, s.quiet),
@@ -160,7 +164,7 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		h.open(v.err.URL)
 	}
 	if u.update.Clicked(gtx) {
-		h.open(core.ReleasesURL)
+		h.open(core.ReleasesPageURL())
 	}
 	if u.folder.Clicked(gtx) {
 		_ = os.MkdirAll(h.core.Dir(), 0o755)

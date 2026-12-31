@@ -10,8 +10,7 @@ import (
 )
 
 const (
-	runKey  = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runName = "Neoplex Server"
+	runKey = `Software\Microsoft\Windows\CurrentVersion\Run`
 )
 
 // AutoStart reports whether the app opens and starts the server when the
@@ -22,7 +21,7 @@ func AutoStart() bool {
 		return false
 	}
 	defer k.Close()
-	_, _, err = k.GetStringValue(runName)
+	_, _, err = k.GetStringValue(ServerRunName())
 	return err == nil
 }
 
@@ -35,7 +34,7 @@ func SetAutoStart(on bool) error {
 	}
 	defer k.Close()
 	if !on {
-		if err := k.DeleteValue(runName); err != nil && err != registry.ErrNotExist {
+		if err := k.DeleteValue(ServerRunName()); err != nil && err != registry.ErrNotExist {
 			return err
 		}
 		return nil
@@ -44,7 +43,7 @@ func SetAutoStart(on bool) error {
 	if err != nil {
 		return err
 	}
-	return k.SetStringValue(runName, `"`+self+`" `+StartArg)
+	return k.SetStringValue(ServerRunName(), `"`+self+`" `+StartArg)
 }
 
 func ownGroup(*exec.Cmd) {}

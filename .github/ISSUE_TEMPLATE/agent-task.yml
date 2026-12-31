@@ -1,0 +1,70 @@
+name: Agent Task
+description: Scoped task optimized for multi-agent execution and visibility
+title: "[Area] Short imperative task title"
+labels: ["status:ready", "agent-ready"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area (ownership lane)
+      description: Helps parallel agents avoid editing the same files.
+      options:
+        - area:mod
+        - area:launcher
+        - area:pack
+        - area:site
+        - area:ci
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - priority:high
+        - priority:medium
+        - priority:low
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target branch
+      options:
+        - beta
+        - main
+        - claude/combined-update-0158-rvhq5h
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & owned files
+      description: Exact files/packages this task owns.
+      placeholder: |
+        - `mod/src/main/java/...`
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Goal
+      validations:
+        required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] Behavior fixed / implemented
+        - [ ] Tests or checks pass
+        - [ ] Docs / PATCH-NOTES updated if player-facing
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification steps
+      placeholder: |
+        - `./gradlew build --no-daemon`
+        - `go vet ./... && go test ./...`

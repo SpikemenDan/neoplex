@@ -81,12 +81,12 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	c.Log("Neoplex Launcher %s", version)
+	c.Log("%s %s", core.PlayerTitle(), version)
 	go core.CleanUpUpdate()
 	c.TidyProfiles()
 	l := &launcher{core: c, win: new(app.Window)}
 	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
-	fixed := look.NewFixed(l.win, "Neoplex Launcher", look.PlayerIcon)
+	fixed := look.NewFixed(l.win, core.PlayerTitle(), look.PlayerIcon)
 	go l.checkOnline()
 	go func() {
 		if err := l.run(fixed); err != nil {

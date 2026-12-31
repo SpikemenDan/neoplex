@@ -91,12 +91,25 @@ Every start updates the server first: NeoForge, the mods from their original sit
 | The server, unless the host chose another folder | `%USERPROFILE%\Neoplex Server` | `~/Neoplex Server` | `~/Neoplex Server` |
 | The app's own settings, log and Java | `%APPDATA%\Neoplex Server` | `~/Library/Application Support/Neoplex Server` | `~/.config/Neoplex Server` |
 
+## Beta Launcher and Profile
+
+Testers can run the **Neoplex Launcher Beta** (and hosts can run **Neoplex Server Beta**) side by side with the regular release apps without touching regular players' files or profiles:
+
+| What | Release | Beta |
+|---|---|---|
+| Pack branch | `main` | `beta` |
+| Player profile in Minecraft Launcher | `Neoplex` (`neoplex`) | `Neoplex Beta` (`neoplex-beta`) |
+| Game folder | `.minecraft/Neoplex` | `.minecraft/Neoplex Beta` |
+| Launcher data folder | `Neoplex` | `Neoplex Beta` |
+| Server folder / data folder | `Neoplex Server` | `Neoplex Server Beta` |
+| GitHub release tag | `launcher-v*` (`latest`) | `launcher-beta-v*` (pre-release) |
+
 ## For Developers
 
-- Build: `./build-windows.sh` works on any system with Go. `./build-mac.sh` needs a Mac with Xcode's tools. The apps land in `dist/`. `./build-linux.sh` builds the host's app for Linux. Add `server` to the others to build the host's app, which is in `server/`. Both share `look/` (what's on screen) and `core/` (the work).
+- Build: `./build-windows.sh` works on any system with Go. `./build-mac.sh` needs a Mac with Xcode's tools. The apps land in `dist/`. `./build-linux.sh` builds the host's app for Linux. Add `server` to the others to build the host's app, which is in `server/`. Add `beta` (or `server beta` / `server-beta`) to build the beta channel apps (`Neoplex-Launcher-Beta.*`, `Neoplex-Server-Beta.*`). Both share `look/` (what's on screen) and `core/` (the work).
 - Test: `go test ./...`. `NEOPLEX_LIVE=1 go test ./core -run Live -v` installs the real pack into a temporary folder. With `NEOPLEX_SERVER_PACK_URL` set to a server pack, `-run ServerLive` installs, starts, updates and repairs the real server and checks that its world and settings stayed the same.
 - Try an unpublished pack: set `NEOPLEX_PACK_URL` to another branch's `pack.toml` before starting the app.
-- Release: raise `VERSION` and merge to `main`. The Launcher workflow tests it on Windows and Mac and publishes a GitHub release with both apps. They share one version number. The app updates itself the next time a player opens it (`core/selfupdate.go`), and shows a "New launcher" link if it can't. The download links above never change. Keep other releases in this repo marked as "not latest", or they break.
+- Release: raise `VERSION` and merge to `main` (publishes `launcher-v*` as `latest`). Pushing to `beta` publishes the beta apps under `launcher-beta-v*` as a pre-release (`--latest=false`) so regular download links and auto-updates are never affected. Both share one version number. The app updates itself the next time a player opens it (`core/selfupdate.go`), and shows a "New launcher" link if it can't. Keep other releases in this repo marked as "not latest", or they break.
 - The lines shown while installing are a list at the top of `whimsy.go`. The fireworks stay off if the player turned them off in Windows or macOS.
 - Icon: `python3 assets/icon.py`.
 

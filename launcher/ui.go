@@ -83,9 +83,13 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 	v := u.snapshot()
 	u.whimsy.tick(gtx, v.phase)
 	s := u.screen(gtx, v)
+	subtitle := "NeoForge " + u.minecraft() + " Server"
+	if core.IsBeta() {
+		subtitle = "NeoForge " + u.minecraft() + " Beta"
+	}
 	w := look.Window{
 		Picture: func(gtx layout.Context) layout.Dimensions {
-			return u.Picture(gtx, "NeoForge "+u.minecraft()+" Server", u.whimsy.overlay)
+			return u.Picture(gtx, subtitle, u.whimsy.overlay)
 		},
 		Status: func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) },
 		Main:   u.MainButton(s.click, s.label, s.quiet),
@@ -133,7 +137,7 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		u.l.open(v.err.URL)
 	}
 	if u.update.Clicked(gtx) {
-		u.l.open(core.ReleasesURL)
+		u.l.open(core.ReleasesPageURL())
 	}
 	for _, k := range u.links {
 		if k.click.Clicked(gtx) {

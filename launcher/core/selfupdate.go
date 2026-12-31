@@ -20,7 +20,7 @@ func updateFile() string {
 	if updateSuffix == "" {
 		return ""
 	}
-	return "Neoplex-" + Product + updateSuffix
+	return "Neoplex-" + Product + FileSuffix() + updateSuffix
 }
 
 // relaunchArgs keeps what this copy was started with, for the new one.
@@ -52,7 +52,7 @@ func (a *App) UpdateSelf(ctx context.Context, v string) error {
 	if file == "" {
 		return errCantUpdate
 	}
-	sums, err := fetchBytes(ctx, releaseFiles+v+"/SHA256SUMS.txt")
+	sums, err := fetchBytes(ctx, releaseFilesBase()+v+"/SHA256SUMS.txt")
 	if err != nil {
 		return err
 	}
@@ -61,7 +61,7 @@ func (a *App) UpdateSelf(ctx context.Context, v string) error {
 		return fmt.Errorf("no checksum for %s in version %s", file, v)
 	}
 	return replaceSelf(self, func(dest string) error {
-		return download(ctx, releaseFiles+v+"/"+file, dest, "sha256", want, nil)
+		return download(ctx, releaseFilesBase()+v+"/"+file, dest, "sha256", want, nil)
 	})
 }
 

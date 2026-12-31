@@ -77,7 +77,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	c.Log("Neoplex Server %s", version)
+	c.Log("%s %s", core.ServerTitle(), version)
 	go core.CleanUpUpdate()
 	h := &host{core: c, win: new(app.Window)}
 	c.Changed = h.serverChanged
@@ -92,7 +92,7 @@ func main() {
 			c.Log("start with the PC: %v", err)
 		}
 	}
-	fixed := look.NewFixed(h.win, "Neoplex Server", look.HostIcon)
+	fixed := look.NewFixed(h.win, core.ServerTitle(), look.HostIcon)
 	go h.opened()
 	go h.watchSetup()
 	go func() {
@@ -200,7 +200,7 @@ func (h *host) opened() {
 // release can't make the app restart forever.
 func (h *host) updateSelf(v string) {
 	if !slices.Contains(os.Args[1:], core.UpdatedArg) {
-		if ctx, ok := h.begin("Updating Neoplex Server"); ok {
+		if ctx, ok := h.begin("Updating " + core.ServerTitle()); ok {
 			ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
 			defer cancel()
 			h.core.Log("updating from %s to %s", version, v)
@@ -225,7 +225,7 @@ func (h *host) stopServer() {
 func (h *host) begin(step string) (ctx context.Context, ok bool) {
 	if !h.core.Own(h.stopServer) {
 		if !h.core.Follow() || h.core.Status().Phase == core.Stopped {
-			h.fail(&core.UserError{Msg: "Neoplex Server is already open in another window or terminal. Use that one, or close it first."})
+			h.fail(&core.UserError{Msg: core.ServerTitle() + " is already open in another window or terminal. Use that one, or close it first."})
 		}
 		return nil, false
 	}

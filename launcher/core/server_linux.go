@@ -23,8 +23,6 @@ import (
 // ServiceArg runs the server in the background, without a window.
 const ServiceArg = "--service"
 
-const unitName = "neoplex-server.service"
-
 // owner is the right to change and run the server. Only one copy of the app
 // has it at a time.
 type owner struct {
@@ -108,8 +106,8 @@ func (s *Server) RunInBackground() error {
 		return err
 	}
 	s.Disown()
-	_ = systemctl("reset-failed", unitName)
-	if err := systemctl("restart", unitName); err != nil {
+	_ = systemctl("reset-failed", ServerUnitName())
+	if err := systemctl("restart", ServerUnitName()); err != nil {
 		return &UserError{Msg: "The server couldn't be started in the background.", Err: err}
 	}
 	for range 40 {
@@ -135,11 +133,11 @@ func systemctl(args ...string) error {
 
 func unitPath() string {
 	cfg, _ := os.UserConfigDir()
-	return filepath.Join(cfg, "systemd", "user", unitName)
+	return filepath.Join(cfg, "systemd", "user", ServerUnitName())
 }
 
 func linuxAutoStart() bool {
-	_, err := os.Lstat(filepath.Join(filepath.Dir(unitPath()), "default.target.wants", unitName))
+	_, err := os.Lstat(filepath.Join(filepath.Dir(unitPath()), "default.target.wants", ServerUnitName()))
 	return err == nil
 }
 
@@ -151,7 +149,7 @@ func linuxSetAutoStart(on bool) error {
 		if !linuxAutoStart() {
 			return nil
 		}
-		return systemctl("disable", unitName) // a running server stays on
+		return systemctl("disable", ServerUnitName()) // a running server stays on
 	}
 	self, err := selfPath()
 	if err != nil {
@@ -179,7 +177,7 @@ func linuxSetAutoStart(on bool) error {
 				Err: fmt.Errorf("%w: %s", err, strings.TrimSpace(string(out)))}
 		}
 	}
-	return systemctl("enable", unitName)
+	return systemctl("enable", ServerUnitName())
 }
 
 // unitText describes the service. Only the app gets the signal to stop; it
@@ -187,7 +185,7 @@ func linuxSetAutoStart(on bool) error {
 func unitText(self string) string {
 	quoted := `"` + strings.NewReplacer(`\`, `\\`, `"`, `\"`, `%`, `%%`, `$`, `$$`).Replace(self) + `"`
 	return `[Unit]
-Description=Neoplex Server
+Description=` + ServerTitle() + `
 StartLimitIntervalSec=1800
 StartLimitBurst=4
 
@@ -215,7 +213,7 @@ func replaceLinux(self string, fetch func(dest string) error) error {
 	if err := fetch(archive); err != nil {
 		return err
 	}
-	if err := untarOne(archive, "neoplex-server", fresh); err != nil {
+	if err := untarOne(archive, ServerBinName(), fresh); err != nil {
 		return fmt.Errorf("unpacking: %w", err)
 	}
 	if out, err := exec.Command(fresh, "--version").CombinedOutput(); err != nil {
@@ -282,17 +280,14 @@ func AddToMenu() {
 	if !filepath.IsAbs(data) {
 		data = filepath.Join(home, ".local", "share")
 	}
-	icon := filepath.Join(data, "icons", "neoplex-server.png")
+	icon := filepath.Join(data, "icons", ServerBinName()+".png")
 	exec := `"` + strings.NewReplacer(`\`, `\\\\`, `"`, `\\"`, "`", "\\\\`", `$`, `\\$`, `%`, `%%`).Replace(self) + `"`
-	entry := "[Desktop Entry]\nType=Application\nName=Neoplex Server\nComment=Install, update and run the Neoplex server\nExec=" +
-		exec + "\nIcon=" + icon + "\nTerminal=false\nCategories=Game;\nStartupWMClass=" + menuID + "\n"
-	for p, b := range map[string][]byte{icon: menuIcon, filepath.Join(data, "applications", menuID+".desktop"): []byte(entry)} {
+	entry := "[Desktop Entry]\nType=Application\nName=" + ServerTitle() + "\nComment=Install, update and run the Neoplex server\nExec=" +
+		exec + "\nIcon=" + icon + "\nTerminal=false\nCategories=Game;\nStartupWMClass=" + ServerMenuID() + "\n"
+	for p, b := range map[string][]byte{icon: menuIcon, filepath.Join(data, "applications", ServerMenuID()+".desktop"): []byte(entry)} {
 		if old, _ := os.ReadFile(p); string(old) == string(b) || os.MkdirAll(filepath.Dir(p), 0o755) != nil {
 			continue
 		}
 		_ = writeFileAtomic(p, b)
 	}
 }
-
-// menuID is also the window's class (see build-linux.sh).
-const menuID = "dev.neoplex.server"
