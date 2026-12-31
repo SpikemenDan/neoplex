@@ -332,6 +332,7 @@ public final class NeoplexScreen extends Screen {
             hits.add(new Hit(bx, top - 12, cx, top + 4, () -> run(a.command())));
             cx = bx - 4;
         }
+        if (data.tabs().get(tab).title().equals("Status") && backRow == null) cx = cornerPicker(g, cx, top - 12, mx, my);
         if (!tight) title(g, left, top - 13, cx - left - 8);
         // the folder's bottom edge: Back on the left, the page's main button on the right
         int ey = fy + fh - 10, edgeEnd = fx + 18;
@@ -350,6 +351,29 @@ public final class NeoplexScreen extends Screen {
         if (tip != null && asking == null) tooltip(g, tip, mx, my);
         g.pose().popPose();
         if (asking != null) drawConfirm(g, mx0, my0);
+    }
+
+    /** A small screen with four corners: click one and the corner display goes there. Only on your own game. Where the title line's free part ends now. */
+    private int cornerPicker(GuiGraphics g, int right, int y, int mx, int my) {
+        int w = 30, h = 16, x = right - w;
+        rounded(g, x, y, w, h, TAN_DARK);
+        rounded(g, x + 1, y + 1, w - 2, h - 2, WHITE);
+        ClientConfig.Corner now = ClientConfig.CORNER.get();
+        for (ClientConfig.Corner c : ClientConfig.Corner.values()) {
+            boolean l = c.name().endsWith("LEFT"), t = c.name().startsWith("TOP");
+            int hx = l ? x : x + w / 2, hy = t ? y : y + h / 2, cx = l ? x + 2 : x + w - 12, cy = t ? y + 2 : y + h - 7;
+            boolean over = mx >= hx && mx < hx + w / 2 && my >= hy && my < hy + h / 2;
+            g.fill(cx, cy, cx + 10, cy + 5, c == now && StatusDisplay.shown() ? CORAL : over ? TAN_DARK : TAN);
+            if (over) tip = List.of(MenuPayload.tc(c.name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ')));
+            hits.add(new Hit(hx, hy, hx + w / 2 - 1, hy + h / 2 - 1, () -> {
+                ClientConfig.CORNER.set(c);
+                ClientConfig.MODE.set(ClientConfig.Mode.COMPACT); // also brings it back if it was hidden
+                ClientConfig.SPEC.save();
+            }));
+        }
+        int tw = Math.round(font.width("Corner Display") * 0.75f);
+        smallText(g, "Corner Display", x - 6 - tw, y + 5, GREY);
+        return x - 6 - tw;
     }
 
     /** What the title line says: the page's name, and a few small words after it. */

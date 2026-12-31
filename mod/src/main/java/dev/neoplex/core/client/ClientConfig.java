@@ -16,7 +16,7 @@ public final class ClientConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Neoplex status display").push("display");
-        CORNER = b.comment("Corner of the screen it sits in").defineEnum("corner", Corner.TOP_RIGHT);
+        CORNER = b.comment("Corner of the screen it sits in. The picker on the Status page of the Neoplex menu (J) sets it in game.").defineEnum("corner", Corner.TOP_RIGHT);
         // Older games may have FULL saved here; the config turns what it doesn't know into COMPACT
         MODE = b.comment("COMPACT or HIDDEN. The period key switches it in game.").defineEnum("displayMode", Mode.COMPACT);
         OFFSET_X = b.comment("Extra distance from the side, in GUI pixels (move it clear of other mods' displays)").defineInRange("offsetX", 4, 0, 400);

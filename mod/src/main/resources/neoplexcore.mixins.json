@@ -41,7 +41,8 @@
     "RecruitsNobleScreenMixin",
     "XaeroClaimLineMixin",
     "XaeroInfoLineMixin",
-    "XaeroOutskirtsLineMixin"
+    "XaeroOutskirtsLineMixin",
+    "XaeroMapBoxMixin"
   ],
   "injectors": {
     "defaultRequire": 1

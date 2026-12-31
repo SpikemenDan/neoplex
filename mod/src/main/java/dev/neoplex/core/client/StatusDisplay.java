@@ -5,25 +5,32 @@ import dev.neoplex.core.NeoplexCore;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.StatusPayload;
 import dev.neoplex.core.rules.StockMath;
+import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The status display: where you are, your bank balance, and the season and time, in a corner of the
@@ -43,7 +50,7 @@ public final class StatusDisplay {
         @SubscribeEvent
         public static void layers(RegisterGuiLayersEvent e) {
             e.registerAbove(VanillaGuiLayers.SCOREBOARD_SIDEBAR, ResourceLocation.fromNamespaceAndPath(NeoplexCore.MOD_ID, "status"),
-                    (g, delta) -> render(g));
+                    (g, delta) -> { chatLift = 0; render(g); bossBars = null; });
         }
 
         @SubscribeEvent
@@ -72,6 +79,18 @@ public final class StatusDisplay {
         @SubscribeEvent
         public static void chat(net.neoforged.neoforge.client.event.ClientChatReceivedEvent.System e) {
             if (!e.isOverlay() && Minecraft.getInstance().screen instanceof NeoplexScreen s) s.reply(e.getMessage());
+        }
+
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void bossBar(CustomizeGuiOverlayEvent.BossEventProgress e) {
+            int mid = e.getGuiGraphics().guiWidth() / 2, half = Math.max(91, Minecraft.getInstance().font.width(e.getBossEvent().getName()) / 2);
+            HudSpot.Box b = bossBars;
+            bossBars = new HudSpot.Box(b == null ? mid - half : Math.min(b.x0(), mid - half), 0, b == null ? mid + half : Math.max(b.x1(), mid + half), e.getY() + 5);
+        }
+
+        @SubscribeEvent
+        public static void chatPlace(CustomizeGuiOverlayEvent.Chat e) { // the game divides the move by the chat's own scale
+            if (chatLift > 0) e.setPosY(e.getPosY() - (int) Math.round(chatLift * Minecraft.getInstance().gui.getChat().getScale()));
         }
 
         @SubscribeEvent
@@ -137,6 +156,7 @@ public final class StatusDisplay {
     static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (!shown() || mc.level == null || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
+        List<HudSpot.Box> others = taken(mc, g.guiWidth(), g.guiHeight());
         long now = net.minecraft.Util.getMillis();
         StatusPayload s = ClientStatus.current;
         flash(g, now);
@@ -161,8 +181,12 @@ public final class StatusDisplay {
         int ox = ClientConfig.OFFSET_X.get(), oy = ClientConfig.OFFSET_Y.get();
         ClientConfig.Corner c = ClientConfig.CORNER.get();
         boolean left = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.BOTTOM_LEFT;
-        int y = (c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT) ? oy : shh - h - oy;
-        if (c == ClientConfig.Corner.TOP_RIGHT) y += effectRows(mc);
+        boolean top = c == ClientConfig.Corner.TOP_LEFT || c == ClientConfig.Corner.TOP_RIGHT;
+        if (!top && mc.screen instanceof ChatScreen) return; // the line you type on runs along the bottom
+        int[] move = HudSpot.place(sw, shh, left, top, ox, oy, s == null ? new int[] {w1} : new int[] {w1, w2, w3}, 11, others);
+        ox += move[0];
+        int y = top ? oy + move[1] : shh - h - oy - move[1];
+        if (!top && (left ? ox : sw - ox - w) < mc.gui.getChat().getWidth() + 12) chatLift = Math.max(0, shh - 40 - (y - 2)); // chat sits on top of it
         // each row lines up with the screen edge on its side
         int x = left ? ox : sw - ox - w1;
         // time first, then the season's icon and "Summer, Day 9"
@@ -275,15 +299,54 @@ public final class StatusDisplay {
         return b.toString().trim();
     }
 
-    /** Height the vanilla effect icons take in the top-right corner: beneficial row at the top, harmful row under it. */
-    static int effectRows(Minecraft mc) {
-        boolean good = false, bad = false;
-        for (var e : mc.player.getActiveEffects()) {
-            if (!e.showIcon()) continue;
-            if (e.getEffect().value().isBeneficial()) good = true; else bad = true;
-        }
-        return bad ? 52 : good ? 26 : 0;
+    private static HudSpot.Box bossBars; // drawn just before the display each frame
+    private static int chatLift;
+
+    /** What else is on the screen near the corners, in GUI pixels. */
+    private static List<HudSpot.Box> taken(Minecraft mc, int sw, int sh) {
+        List<HudSpot.Box> t = new ArrayList<>();
+        if (MapBox.now() != null) t.add(MapBox.now());
+        if (bossBars != null) t.add(bossBars);
+        int good = 0, bad = 0; // effect icons: beneficial ones on top, harmful ones under them
+        for (var e : mc.player.getActiveEffects()) if (e.showIcon()) { if (e.getEffect().value().isBeneficial()) good++; else bad++; }
+        if (good > 0) t.add(new HudSpot.Box(sw - 25 * good, 0, sw, 26));
+        if (bad > 0) t.add(new HudSpot.Box(sw - 25 * bad, 26, sw, 52));
+        // the hotbar with the hearts and food over it, the line of text above those, and what's beside the hotbar
+        int mid = sw / 2, bars = mc.gameMode != null && mc.gameMode.canHurtPlayer() ? Math.max(mc.gui.leftHeight, mc.gui.rightHeight) : 22;
+        t.add(new HudSpot.Box(mid - 91, sh - Math.max(76, bars + 17), mid + 91, sh));
+        boolean rightHanded = mc.player.getMainArm() == HumanoidArm.RIGHT;
+        if (!mc.player.getOffhandItem().isEmpty()) t.add(rightHanded ? new HudSpot.Box(mid - 120, sh - 23, mid - 91, sh) : new HudSpot.Box(mid + 91, sh - 23, mid + 120, sh));
+        if (mc.options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR) t.add(rightHanded ? new HudSpot.Box(mid + 91, sh - 20, mid + 115, sh) : new HudSpot.Box(mid - 115, sh - 20, mid - 91, sh));
+        HudSpot.Box mic = voiceIcon(sw, sh);
+        if (mic != null) t.add(mic);
+        return t;
     }
+
+    private static Object voiceConfig;
+    private static Method voiceGet;
+    private static boolean voiceLooked;
+
+    /** Simple Voice Chat's microphone, which comes and goes while you talk: its spot stays free all the time. Read by reflection so it isn't required. */
+    private static HudSpot.Box voiceIcon(int sw, int sh) {
+        try {
+            if (!voiceLooked) {
+                voiceLooked = true;
+                voiceConfig = Class.forName("de.maxhenkel.voicechat.VoicechatClient").getField("CLIENT_CONFIG").get(null);
+                voiceGet = Class.forName("de.maxhenkel.voicechat.configbuilder.entry.ConfigEntry").getMethod("get");
+            }
+            if (voiceConfig == null || !(Boolean) voice("showHudIcons") || (Boolean) voice("hideIcons")) return null;
+            int x = (Integer) voice("hudIconPosX"), y = (Integer) voice("hudIconPosY");
+            float size = 16 * ((Number) voice("hudIconScale")).floatValue();
+            if (x < 0) x += sw;
+            if (y < 0) y += sh;
+            return new HudSpot.Box(x, y, x + size, y + size);
+        } catch (Throwable t) {
+            voiceConfig = null;
+            return null;
+        }
+    }
+
+    private static Object voice(String name) throws ReflectiveOperationException { return voiceGet.invoke(voiceConfig.getClass().getField(name).get(voiceConfig)); }
 
     /** 0 ticks is 6:00 AM in Minecraft. */
     static String time(Level level) {
