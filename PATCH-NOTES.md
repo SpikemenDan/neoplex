@@ -2,7 +2,7 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
-## 0.1.58 (December 30, 2026)
+## 0.1.58 (December 31, 2026)
 
 - **Selling:** every item in the market book has two buttons, one bundle and Sell All. Part stacks count together.
 - **Farmer's market:** rice, kelp, seagrass, poppies, leather, feathers and rabbit hide sell there now, for the same prices.
