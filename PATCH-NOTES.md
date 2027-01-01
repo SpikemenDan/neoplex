@@ -18,6 +18,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Nether portals:** the frame can be obsidian, crying obsidian or any mix of both, in any closed shape, like a heart or a circle.
 - **Vintages:** wine and cheese gain one every 2 hours the server runs, instead of 4. Hover over one for its Vintage and the time to the next, and open its page on Prices for what each Vintage sells for. The Vintage of what you already have about doubles.
 - **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
+- **Safe Zones:** cannons can't hurt players, recruits or pets in Safe Zones, and lava shells can't light fires there or in the Outskirts.
 
 ## 0.1.58 (December 31, 2026)
 
