@@ -749,8 +749,14 @@ public final class Warehouse {
         slotsTotal = 0;
         lastRefresh = -1;
         open = false;
+        goodsFrom = null;
+        farmFrom = null;
+        cutsFrom = null;
+        slicedFrom = null;
+        importsFrom = null;
         GOODS.clear();
         FARM.clear();
         IMPORTS.clear();
+        FORMS.clear();
     }
 }

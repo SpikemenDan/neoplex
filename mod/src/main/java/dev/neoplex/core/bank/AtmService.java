@@ -128,7 +128,7 @@ public final class AtmService {
 
     public static long feeOn(Context c, long amount) {
         if (c.fee() <= 0 || amount <= 0) return 0;
-        return Math.max(Config.ATM_FEE_MIN.get(), Math.round(amount * c.fee()));
+        return Math.min(amount, Math.max(Config.ATM_FEE_MIN.get(), Math.round(amount * c.fee())));
     }
 
     static IItemHandler drawer(MinecraftServer server, String key) {
@@ -233,7 +233,10 @@ public final class AtmService {
         fee = feeOn(c, moved);
         tax = c.government() ? 0 : Math.round(fee * c.taxShare());
         ownerPays(server, c, p.getUUID(), moved - fee);
-        if (tax > 0) { Economies.get().withdrawBank(c.owner(), tax); Treasury.receive(server, Treasury.FEES, tax); }
+        if (tax > 0) {
+            long paidTax = Economies.get().withdrawBank(c.owner(), tax);
+            if (paidTax > 0) Treasury.receive(server, Treasury.FEES, paidTax);
+        }
         Statement.add(server, p.getUUID(), Statement.Kind.BANK_FEE, fee);
         if (!c.government()) { // the coins are in the owner's drawer now
             Statement.add(server, c.owner(), Statement.Kind.ATM_OUT, moved);

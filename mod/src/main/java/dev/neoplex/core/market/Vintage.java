@@ -352,7 +352,7 @@ public final class Vintage {
     private static DataComponentType<?> wineYear;
     private static volatile boolean wineLooked;
     private static Class<?> wineYears;
-    private static final Map<String, Boolean> DRINK = new HashMap<>();
+    private static final Map<String, Boolean> DRINK = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static DataComponentType<?> wineYear() {
         if (!wineLooked) {
@@ -398,6 +398,7 @@ public final class Vintage {
     public static void resetForNewWorld() {
         PENDING.clear();
         effectsFrom = null;
+        effects = Map.of();
         cheeseFrom = null;
         cheeseEffectsKey = null;
         cheeseItems = java.util.Set.of();
