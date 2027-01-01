@@ -210,6 +210,7 @@ func TestNextPageURLOriginAndBetaOptions(t *testing.T) {
 	for _, bad := range []string{
 		`<https://evil.example/branches?page=2>; rel="next"`,
 		`<http://api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`,
+		`<https://user:pass@api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`,
 		`<javascript:alert(1)>; rel="next"`,
 	} {
 		if got := nextPageURL(bad, base); got != "" {

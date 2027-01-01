@@ -177,7 +177,7 @@ func nextPageURL(linkHeader, baseURL string) string {
 		}
 		raw := part[start+1 : end]
 		u, err := url.Parse(raw)
-		if err != nil || (u.Scheme != "http" && u.Scheme != "https") {
+		if err != nil || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
 			continue
 		}
 		if u.Scheme != base.Scheme || !strings.EqualFold(u.Host, base.Host) {

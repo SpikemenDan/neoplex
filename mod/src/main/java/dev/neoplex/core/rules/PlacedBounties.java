@@ -147,6 +147,7 @@ public final class PlacedBounties {
         PPData d = PPData.get(server);
         ListTag l = list(d);
         long won = 0;
+        boolean changed = false;
         for (int i = l.size() - 1; i >= 0; i--) {
             CompoundTag b = l.getCompound(i);
             if (!b.getUUID("target").equals(victim.getUUID())) continue;
@@ -154,14 +155,16 @@ public final class PlacedBounties {
             if (killer.equals(placer) || Opac.sameParty(server, killer, placer) || Opac.sameParty(server, killer, victim.getUUID())) continue;
             long n = b.getLong("amount");
             addHeld(d, -n);
+            Treasury.flow(server, Treasury.BOUNTY_HELD, -n);
             long put = dev.neoplex.core.economy.Statement.credit(server, killer, dev.neoplex.core.economy.Statement.Kind.BOUNTY, n);
             if (put < n) d.treasury += n - put;
             Treasury.flow(server, Treasury.BOUNTY, put);
             won += put;
             l.remove(i);
+            changed = true;
         }
+        if (changed) d.setDirty();
         if (won == 0) return;
-        d.setDirty();
         ServerPlayer k = server.getPlayerList().getPlayer(killer);
         announce(server, (k != null ? k.getGameProfile().getName() : "Someone") + " claimed " + Economies.fmt(won) + " in bounties on " + victim.getGameProfile().getName() + ".");
     }
