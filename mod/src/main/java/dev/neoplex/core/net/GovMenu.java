@@ -299,26 +299,17 @@ final class GovMenu {
         List<Row> b = new ArrayList<>();
         b.add(Row.back("Government", ""));
         b.add(Row.heading("New Building", "", WHITE));
-        int picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).size();
-        b.add(Row.note("Click two opposite corners on government land to mark the exact 3D plot, so multiple buildings can share a chunk or floor."));
+        b.add(Row.note("Right-click two opposite corners on government land to set the exact 3D plot, so multiple buildings can share a chunk or floor."));
         String[][] kinds = {
                 {"market", "Buys and sells raw materials"},
                 {"farm", "Crops, food and drinks"},
                 {"bank", "Deposits, withdrawals and receipts"},
                 {"warehouse", "Vaults that hold market stock"},
                 {"dock", "Where shipments leave for the Mainland"}};
-        b.add(Row.section("Mark Corners (2 Clicks)"));
+        b.add(Row.section("Buildings"));
         for (String[] k : kinds) {
             if (!Government.can(server, p.getUUID(), Buildings.perm(k[0]))) continue;
             b.add(Row.link(icon(k[0]), Buildings.pretty(k[0]), k[1], GREY, "gov building newbox " + k[0]));
-        }
-        b.add(Row.section(picked > 0 ? "Or Use Picked Chunks (" + picked + ")" : "Or Use This Chunk"));
-        for (String[] k : kinds) {
-            if (!Government.can(server, p.getUUID(), Buildings.perm(k[0]))) continue;
-            String pretty = Buildings.pretty(k[0]);
-            b.add(Row.link(icon(k[0]), pretty + " (Chunk Plot)", k[1], GREY, Row.confirm("Make This Plot a " + pretty + "?",
-                    (picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked become" : "The government chunk you're standing on becomes") + " a " + pretty + ". You can name it and link storage next.",
-                    "Make It a " + pretty, "gov building new " + k[0])));
         }
         return b;
     }

@@ -162,9 +162,6 @@ public final class GovCommands {
     /** /gov building: government buildings, mostly used from the Neoplex menu. Each action checks its own power. */
     static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> buildingNode() {
         return literal("building")
-                .then(literal("new").then(argument("kind", StringArgumentType.word())
-                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.KINDS, b))
-                        .executes(c -> say(c, dev.neoplex.core.building.Buildings.create(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "kind"))))))
                 .then(literal("newbox").then(argument("kind", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.KINDS, b))
                         .executes(c -> {
@@ -187,14 +184,6 @@ public final class GovCommands {
                         }))
                         .then(literal("name").then(argument("name", StringArgumentType.greedyString())
                                 .executes(c -> say(c, dev.neoplex.core.building.Buildings.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "name"))))))
-                        .then(literal("link").executes(c -> {
-                            var p = c.getSource().getPlayerOrException();
-                            String id = StringArgumentType.getString(c, "id");
-                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can link storage.");
-                            var hit = p.pick(6, 0, false);
-                            if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return say(c, "Look at a chest, barrel or vault inside the plot.");
-                            return say(c, dev.neoplex.core.building.Buildings.link(p.getServer(), p.getGameProfile().getName(), p.getUUID(), id, p.serverLevel(), bh.getBlockPos()));
-                        }))
                         .then(literal("mark").then(argument("job", StringArgumentType.word())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.StorageMarker.JOBS, b))
                                 .executes(c -> {
@@ -227,7 +216,6 @@ public final class GovCommands {
                         }))
                         .then(literal("manager").then(argument("player", StringArgumentType.word())
                                 .executes(c -> say(c, dev.neoplex.core.building.Buildings.setManager(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "player"))))))
-                        .then(literal("extend").executes(c -> say(c, dev.neoplex.core.building.Buildings.extend(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id")))))
                         .then(literal("remove").executes(c -> say(c, dev.neoplex.core.building.Buildings.remove(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"))))));
     }
 

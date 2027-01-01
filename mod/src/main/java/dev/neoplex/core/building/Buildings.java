@@ -28,7 +28,7 @@ import java.util.*;
  */
 public final class Buildings {
     public static final String[] KINDS = {"market", "farm", "bank", "warehouse", "dock"};
-    static final int MAX_CHUNKS = 64, MAX_BOX_SIDE = 128, MAX_BOX_BLOCKS = 131_072, LOG_SIZE = 40;
+    static final int MAX_BOX_SIDE = 128, MAX_BOX_BLOCKS = 131_072, LOG_SIZE = 40;
 
     public static String pretty(String kind) {
         return switch (kind) { case "market" -> "Market"; case "farm" -> "Farmer's Market"; case "bank" -> "Bank"; case "warehouse" -> "Warehouse"; case "dock" -> "Dock"; default -> kind; };
@@ -191,45 +191,6 @@ public final class Buildings {
 
     // ---- Actions (each returns the message for the player) ----
 
-    public static String create(ServerPlayer p, String kind) {
-        MinecraftServer server = p.getServer();
-        if (!Arrays.asList(KINDS).contains(kind)) return "There's no building type called " + kind + ".";
-        if (!Government.can(server, p.getUUID(), perm(kind))) return "Setting up a " + pretty(kind) + " needs the " + perm(kind).id + " power.";
-        ServerLevel level = p.serverLevel();
-        var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
-        var dim = level.dimension().location();
-        ChunkPos start = p.chunkPosition();
-        if (dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).isEmpty() && !isGov(claims, dim, start.x, start.z))
-            return "Stand on government land, or pick government chunks on the Land map first.";
-        // The chunks picked on the Land map, or else just the one you stand in
-        Set<Long> taken = taken(server, dim.toString());
-        Set<Long> plot = new LinkedHashSet<>();
-        List<long[]> picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of());
-        if (picked.isEmpty()) plot.add(start.toLong());
-        else for (long[] c : picked) plot.add(ChunkPos.asLong((int) c[0], (int) c[1]));
-        String why = checkPlot(claims, dim, plot, taken, null);
-        if (why != null) return why;
-        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
-        String base = kind, id = base;
-        CompoundTag all = all(server);
-        for (int n = 2; all.contains(id) || PPData.get(server).counters.containsKey(id); n++) id = base + n;
-        CompoundTag b = new CompoundTag();
-        b.putString("kind", kind);
-        b.putString("name", pretty(kind) + (id.equals(base) ? "" : " " + id.substring(base.length())));
-        b.putString("dim", dim.toString());
-        b.putLongArray("chunks", new ArrayList<>(plot));
-        b.putLong("created", System.currentTimeMillis());
-        all.put(id, b);
-        if (kind.equals("market") || kind.equals("farm") || kind.equals("bank")) {
-            PPData.Counter c = PPData.get(server).counters.get(id);
-            if (c == null) { c = new PPData.Counter("", null, null); c.kind = kind; PPData.get(server).counters.put(id, c); }
-        }
-        dirty(server);
-        log(server, id, p.getGameProfile().getName() + " made this plot a " + pretty(kind));
-        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
-        return "This plot (" + plot.size() + (plot.size() == 1 ? " chunk" : " chunks") + ") is now a " + pretty(kind) + ". Next, mark its storage: open its page in the Neoplex menu (J) and press Mark Storage.";
-    }
-
     /** Null if this 3D box can be a building plot (or resized plot): within bounds, on government land, and not overlapping another building. */
     static String checkBox(MinecraftServer server, ServerLevel level, int[] bx, String ignoreId) {
         if (bx[3] - bx[0] + 1 > MAX_BOX_SIDE || bx[4] - bx[1] + 1 > MAX_BOX_SIDE || bx[5] - bx[2] + 1 > MAX_BOX_SIDE)
@@ -334,56 +295,6 @@ public final class Buildings {
         return taken;
     }
 
-    /** Null if these chunks can be a building (or join one): government land, free, joined together, and joined to {@code joinTo} if given. */
-    static String checkPlot(xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, net.minecraft.resources.ResourceLocation dim, Set<Long> plot, Set<Long> taken, Set<Long> joinTo) {
-        if (plot.size() > MAX_CHUNKS) return "A building can have up to " + MAX_CHUNKS + " chunks.";
-        for (long k : plot) {
-            if (!isGov(claims, dim, ChunkPos.getX(k), ChunkPos.getZ(k))) return "Every chunk has to be government land.";
-            if (taken.contains(k)) return "One of those chunks is already part of a building.";
-        }
-        Set<Long> all = new HashSet<>(plot);
-        if (joinTo != null) all.addAll(joinTo);
-        long first = joinTo != null && !joinTo.isEmpty() ? joinTo.iterator().next() : plot.iterator().next();
-        Set<Long> seen = new HashSet<>(List.of(first));
-        Deque<Long> q = new ArrayDeque<>(List.of(first));
-        while (!q.isEmpty()) {
-            long k = q.poll();
-            int x = ChunkPos.getX(k), z = ChunkPos.getZ(k);
-            for (long n : new long[] {ChunkPos.asLong(x + 1, z), ChunkPos.asLong(x - 1, z), ChunkPos.asLong(x, z + 1), ChunkPos.asLong(x, z - 1)})
-                if (all.contains(n) && seen.add(n)) q.add(n);
-        }
-        if (seen.size() < all.size()) return joinTo == null ? "The chunks have to be joined together." : "The chunks have to touch the building.";
-        return null;
-    }
-
-    /** Adds the chunks picked on the Land map to a building. */
-    public static String extend(ServerPlayer p, String id) {
-        MinecraftServer server = p.getServer();
-        CompoundTag b = get(server, id);
-        if (b == null) return "No such building.";
-        if (!Government.can(server, p.getUUID(), perm(kind(b)))) return "Changing a building's land needs the " + perm(kind(b)).id + " power.";
-        if (hasBox(b)) return "This building uses corner bounds. Use Resize Plot on its Settings page instead.";
-        List<long[]> picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of());
-        if (picked.isEmpty()) return "Pick the chunks to add on the Land map first.";
-        if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString())) return "That building is in another dimension.";
-        Set<Long> plot = new LinkedHashSet<>();
-        for (long[] c : picked) plot.add(ChunkPos.asLong((int) c[0], (int) c[1]));
-        Set<Long> mine = new LinkedHashSet<>(chunks(b));
-        plot.removeAll(mine);
-        if (plot.isEmpty()) return "Those chunks are already part of " + name(b) + ".";
-        if (mine.size() + plot.size() > MAX_CHUNKS) return "A building can have up to " + MAX_CHUNKS + " chunks.";
-        var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
-        String why = checkPlot(claims, p.serverLevel().dimension().location(), plot, taken(server, b.getString("dim")), mine);
-        if (why != null) return why;
-        mine.addAll(plot);
-        b.putLongArray("chunks", new ArrayList<>(mine));
-        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
-        dirty(server);
-        dev.neoplex.core.land.Plots.PICKED.remove(p.getUUID());
-        log(server, id, p.getGameProfile().getName() + " added " + plot.size() + (plot.size() == 1 ? " chunk" : " chunks"));
-        return name(b) + " now has " + mine.size() + " chunks.";
-    }
-
     static boolean isGov(xaero.pac.common.server.claims.api.IServerClaimsManagerAPI claims, net.minecraft.resources.ResourceLocation dim, int x, int z) {
         var c = claims.get(dim, x, z);
         return c != null && PlayerConfig.SERVER_CLAIM_UUID.equals(c.getPlayerId());
@@ -419,52 +330,6 @@ public final class Buildings {
         if (!kind(b).equals("bank")) return true;
         PPData.Counter c = PPData.get(server).counters.get(id);
         return c == null || c.intake == null || c.intake.isEmpty();
-    }
-
-    /** Links the storage block at pos (inside the plot) to the building, in the role the building still needs. */
-    public static String link(MinecraftServer server, String who, UUID whoId, String id, ServerLevel level, BlockPos pos) {
-        CompoundTag b = get(server, id);
-        if (b == null) return "No such building.";
-        if (!id.equals(at(server, level, pos))) return "That block isn't inside " + name(b) + "'s plot.";
-        if (!isStorage(level, pos)) return "That block isn't storage. Use a chest, barrel or vault.";
-        String key = Warehouse.key(level, pos);
-        PPData d = PPData.get(server);
-        String what;
-        switch (kind(b)) {
-            case "market", "farm" -> {
-                PPData.Counter c = d.counters.get(id);
-                if (Warehouse.contains(c.intake, key) || Warehouse.contains(c.shelf, key) || d.vaults.contains(key)) return "That's already linked.";
-                if (c.intake == null || c.intake.isEmpty()) { c.intake = key; what = "Stock Chest"; }
-                else { d.vaults.add(key); what = "warehouse storage"; }
-                Warehouse.forceLoad(server, key, true);
-            }
-            case "bank" -> {
-                PPData.Counter c = d.counters.get(id);
-                if (key.equals(c.intake)) return "That's already the vault.";
-                // The vault holds the bank's coins: only an official with the bank power picks it, never a manager
-                if (!Government.can(server, whoId, perm("bank"))) return "Only an official with the bank power can choose the vault.";
-                if (c.intake != null && !c.intake.isEmpty()) Warehouse.forceLoad(server, c.intake, false);
-                c.intake = key; what = "Vault";
-                Warehouse.forceLoad(server, key, true);
-            }
-            case "warehouse" -> {
-                if (d.vaults.contains(key)) return "That's already linked.";
-                d.vaults.add(key); what = "warehouse storage";
-                Warehouse.forceLoad(server, key, true);
-            }
-            case "dock" -> {
-                UUID owner = manager(b) != null ? manager(b) : whoId;
-                String ownerName = d.player(owner).lastName;
-                String r = Shipping.addDock(server, owner, ownerName == null ? who : ownerName, level, pos, who);
-                if (r.startsWith("That block")) return r;
-                what = "dock for " + (ownerName == null ? who : ownerName);
-            }
-            default -> { return "Unknown building."; }
-        }
-        d.setDirty();
-        Warehouse.refresh(server);
-        log(server, id, who + " linked the " + what + " at " + pos.toShortString());
-        return "Linked as " + name(b) + "'s " + what + ".";
     }
 
     public static String setManager(ServerPlayer p, String id, String playerName) {

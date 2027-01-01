@@ -34,7 +34,6 @@ final class LandMenu {
         var level = p.serverLevel();
         var eco = Economies.get();
         UUID me = p.getUUID();
-        if (page.equals("build")) return build(p);
         List<Row> land = new ArrayList<>();
         if (page.equals("outskirts")) return outskirts(p);
         if (AccessMenu.owns(page)) return AccessMenu.rows(p, page);
@@ -144,12 +143,10 @@ final class LandMenu {
                 var cl = claims.get(dim, (int) c[0], (int) c[1]);
                 if (cl != null && xaero.pac.common.server.player.config.PlayerConfig.SERVER_CLAIM_UUID.equals(cl.getPlayerId())) toGov.add(c);
             }
-            boolean builds = false;
-            for (String k : dev.neoplex.core.building.Buildings.KINDS) builds |= dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k));
-            if (!toGov.isEmpty() && toGov.size() == picked.size() && builds) {
-                land.add(Row.button("Make a Building", MenuPayload.PAGE + "build"));
+            if (!toGov.isEmpty() && toGov.size() == picked.size()) {
+                land.add(Row.note("That's government land. To place a building, use Government → New Building."));
             } else if (toBuy.isEmpty() && toGive.isEmpty())
-                land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
+                land.add(Row.note("Those chunks belong to someone else."));
             if ((toBuy.size() == picked.size() || toGov.size() == picked.size()) && dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.gov.Role.Perm.LAND_WARRANTS))
                 land.add(Row.link(toGov.isEmpty() ? "minecraft:golden_helmet" : "minecraft:filled_map", toGov.isEmpty() ? "For the Government" : "Give Up", "", GREY, MenuPayload.PAGE + OfficeMenu.LAND));
         } else {
@@ -223,23 +220,6 @@ final class LandMenu {
             rows.add(Row.row(gov ? "minecraft:bell" : "minecraft:player_head", name, "", WHITE));
             rows.add(Row.button("Remove " + name, deny + (gov ? "government" : name)));
         }
-    }
-
-    /** What the picked government chunks can become: a new building, or part of one that's there. */
-    private static List<Row> build(ServerPlayer p) {
-        var server = p.getServer();
-        List<Row> rows = GovMenu.newBuilding(p);
-        rows.set(0, Row.back("Land", picks(p)));
-        boolean first = true;
-        for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
-            var b = dev.neoplex.core.building.Buildings.get(server, id);
-            String kind = dev.neoplex.core.building.Buildings.kind(b);
-            if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString()) || !dev.neoplex.core.gov.Government.can(server, p.getUUID(), dev.neoplex.core.building.Buildings.perm(kind))) continue;
-            if (first) rows.add(Row.section("Or Add to One"));
-            first = false;
-            rows.add(Row.link(GovMenu.icon(kind), dev.neoplex.core.building.Buildings.name(b), "", GREY, "gov building " + id + " extend"));
-        }
-        return rows;
     }
 
     /** The map with the same chunks still picked. */
