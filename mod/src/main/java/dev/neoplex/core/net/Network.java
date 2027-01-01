@@ -6,6 +6,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class Network {
     private static final java.util.Map<java.util.UUID, Long> LAST_MENU = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<java.util.UUID, Long> LAST_LECTERN = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void register(RegisterPayloadHandlersEvent e) {
         // Version "1" channels never change, so any Core version can join any server (see LegacyPayloads)
@@ -27,7 +28,7 @@ public final class Network {
         reg.playToClient(LecternPayload.TYPE, LecternPayload.CODEC, (payload, ctx) -> ClientStatus.lectern = payload);
         reg.playToClient(LecternPayload.Info.TYPE, LecternPayload.Info.CODEC, (payload, ctx) -> dev.neoplex.core.net.ClientStatus.marketInfo.add(payload.data()));
         reg.playToServer(LecternPayload.Ask.TYPE, LecternPayload.Ask.CODEC, (payload, ctx) -> {
-            if (ctx.player() instanceof ServerPlayer p && allowed(p) && p.containerMenu instanceof dev.neoplex.core.market.CounterMenu m) m.ask(payload.what()); // only from an open counter
+            if (ctx.player() instanceof ServerPlayer p && allowed(p, LAST_LECTERN, 50) && p.containerMenu instanceof dev.neoplex.core.market.CounterMenu m) m.ask(payload.what()); // only from an open counter
         });
         reg.playToServer(PursePayload.Take.TYPE, PursePayload.Take.CODEC, (payload, ctx) -> {
             if (!(ctx.player() instanceof ServerPlayer p) || !allowed(p)) return;
@@ -43,11 +44,15 @@ public final class Network {
 
     /** A held key or a spammed button can't flood the server. */
     private static boolean allowed(ServerPlayer p) {
+        return allowed(p, LAST_MENU, 150);
+    }
+
+    private static boolean allowed(ServerPlayer p, java.util.Map<java.util.UUID, Long> lastMap, long gapMs) {
         if (!dev.neoplex.core.Gate.on) return false;
         long now = System.currentTimeMillis();
-        Long last = LAST_MENU.get(p.getUUID());
-        if (last != null && now - last < 150) return false;
-        LAST_MENU.put(p.getUUID(), now);
+        Long last = lastMap.get(p.getUUID());
+        if (last != null && now - last < gapMs) return false;
+        lastMap.put(p.getUUID(), now);
         return true;
     }
 

@@ -1,6 +1,7 @@
 package core
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -309,13 +310,13 @@ func comparePre(a, b string) int {
 		}
 		if ai, aerr := strconv.Atoi(ap[i]); aerr == nil {
 			if bi, berr := strconv.Atoi(bp[i]); berr == nil {
-				return ai - bi
+				return cmp.Compare(ai, bi)
 			}
 		}
 		aprefix, anum, aok := splitTrailingNum(ap[i])
 		bprefix, bnum, bok := splitTrailingNum(bp[i])
 		if aok && bok && aprefix == bprefix {
-			return anum - bnum
+			return cmp.Compare(anum, bnum)
 		}
 		return strings.Compare(ap[i], bp[i])
 	}

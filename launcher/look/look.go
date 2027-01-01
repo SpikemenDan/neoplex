@@ -295,14 +295,14 @@ func (l *Look) Dropdown(label, value string, options []string, st *DropdownState
 			st.Open = !st.Open
 		}
 		if st.Open {
+			dismissed := false
 			for {
 				ev, ok := gtx.Event(key.Filter{Name: key.NameEscape})
 				if !ok {
 					break
 				}
 				if ke, ok := ev.(key.Event); ok && ke.State == key.Press {
-					st.Open = false
-					break
+					dismissed = true
 				}
 			}
 			for {
@@ -311,20 +311,20 @@ func (l *Look) Dropdown(label, value string, options []string, st *DropdownState
 					break
 				}
 				if pe, ok := ev.(pointer.Event); ok && pe.Kind == pointer.Press {
-					st.Open = false
-					break
+					dismissed = true
 				}
 			}
-		}
-		if st.Open {
 			for i := range options {
 				if st.items[i].Clicked(gtx) {
 					st.Open = false
-					if onPick != nil {
+					if !dismissed && onPick != nil {
 						onPick(options[i])
 					}
-					break
+					dismissed = true
 				}
+			}
+			if dismissed {
+				st.Open = false
 			}
 		}
 		shown := value
@@ -371,7 +371,7 @@ func (l *Look) Dropdown(label, value string, options []string, st *DropdownState
 					visible := min(len(options), 7)
 					popupH := visible * rowH
 					popRec := op.Record(gtx.Ops)
-					scrim := clip.Rect{Min: image.Pt(-2000, -2000), Max: image.Pt(2000, 2000)}.Push(gtx.Ops)
+					scrim := clip.Rect{Min: image.Pt(-10000, -10000), Max: image.Pt(10000, 10000)}.Push(gtx.Ops)
 					event.Op(gtx.Ops, &st.dismiss)
 					scrim.Pop()
 					off := op.Offset(image.Pt(0, -popupH-gtx.Dp(4))).Push(gtx.Ops)

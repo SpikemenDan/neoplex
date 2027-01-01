@@ -165,16 +165,18 @@ public final class AtmService {
     /** Player's account pays the owner (withdrawal). */
     private static void playerPays(MinecraftServer server, Context c, UUID player, long amount, long fee) {
         Economy eco = Economies.get();
-        eco.withdrawBank(player, amount + fee);
-        Statement.add(server, player, Statement.Kind.WITHDRAWAL, amount);
-        Statement.add(server, player, Statement.Kind.BANK_FEE, fee);
+        long taken = eco.withdrawBank(player, amount + fee);
+        long actualAmount = Math.min(amount, taken);
+        long actualFee = Math.max(0, taken - actualAmount);
+        Statement.add(server, player, Statement.Kind.WITHDRAWAL, actualAmount);
+        Statement.add(server, player, Statement.Kind.BANK_FEE, actualFee);
         if (c.government()) {
-            if (fee > 0) Treasury.receive(server, Treasury.FEES, fee); // the government bank charges no fee today
+            if (actualFee > 0) Treasury.receive(server, Treasury.FEES, actualFee); // the government bank charges no fee today
         } else {
-            long tax = Math.round(fee * c.taxShare());
-            long put1 = Statement.credit(server, c.owner(), Statement.Kind.ATM_IN, amount);
-            long put2 = Statement.credit(server, c.owner(), Statement.Kind.ATM_FEES, fee - tax);
-            long overflow = (amount - put1) + (fee - tax - put2);
+            long tax = Math.round(actualFee * c.taxShare());
+            long put1 = Statement.credit(server, c.owner(), Statement.Kind.ATM_IN, actualAmount);
+            long put2 = Statement.credit(server, c.owner(), Statement.Kind.ATM_FEES, actualFee - tax);
+            long overflow = (actualAmount - put1) + (actualFee - tax - put2);
             if (overflow > 0) Treasury.receive(server, Treasury.FEES, overflow);
             if (tax > 0) Treasury.receive(server, Treasury.FEES, tax);
         }
@@ -246,7 +248,10 @@ public final class AtmService {
         long excess = ownerPays(server, c, p.getUUID(), moved - fee);
         if (excess > 0) {
             if (c.government()) dev.neoplex.core.economy.Purse.addValue(p, excess);
-            else Treasury.receive(server, Treasury.FEES, excess); // never mint free purse coins from a private ATM
+            else {
+                long paidExcess = Economies.get().withdrawBank(c.owner(), excess);
+                if (paidExcess > 0) Treasury.receive(server, Treasury.FEES, paidExcess); // never mint free money
+            }
         }
         if (tax > 0) {
             long paidTax = Economies.get().withdrawBank(c.owner(), tax);

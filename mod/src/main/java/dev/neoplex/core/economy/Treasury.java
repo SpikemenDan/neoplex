@@ -221,7 +221,7 @@ public final class Treasury {
 
     /** Adds to today's total for a ledger category. */
     public static void flow(MinecraftServer server, String category, long amount) {
-        if (amount <= 0) return;
+        if (amount == 0) return;
         PPData d = PPData.get(server);
         d.flows.computeIfAbsent(category, k -> new Series()).add(System.currentTimeMillis() / 86_400_000L, amount);
         d.setDirty();
