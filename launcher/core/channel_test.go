@@ -179,7 +179,7 @@ func TestFetchBranchesPagination(t *testing.T) {
 	}
 }
 
-func TestNewerThan(t *testing.T) {
+func TestNewerThanPreRelease(t *testing.T) {
 	cases := []struct {
 		a, b string
 		want bool
