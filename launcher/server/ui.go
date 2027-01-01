@@ -358,7 +358,7 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 					layout.Rigid(layout.Spacer{Width: 20}.Layout),
 					layout.Rigid(u.Dropdown("Branch", name, branches, &u.branchDD, func(picked string) {
 						if picked != v.branch {
-							h.setBranch(picked)
+							u.h.setBranch(picked)
 						}
 					})),
 				)
