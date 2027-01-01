@@ -39,7 +39,7 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, FoodTrades::onInteract);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> { if (Gate.on) migrate(e.getServer()); });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> { if (Gate.on) dev.neoplex.core.quest.QuestHarvest.tick(e.getServer()); }); // before the last save
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.land.TeamChat::onCommand);
@@ -102,11 +102,23 @@ public final class NeoplexCore {
         dev.neoplex.core.trade.TradeManager.resetForNewWorld();
         dev.neoplex.core.market.Vintage.resetForNewWorld();
         dev.neoplex.core.gov.Role.resetForNewWorld();
+        dev.neoplex.core.building.BuildingEvents.resetForNewWorld();
+        dev.neoplex.core.building.Buildings.resetForNewWorld();
+        dev.neoplex.core.building.StorageMarker.resetForNewWorld();
+        dev.neoplex.core.land.Outskirts.forget();
+        dev.neoplex.core.land.OutskirtsEvents.resetForNewWorld();
+        dev.neoplex.core.net.OutskirtsNamePayload.resetForNewWorld();
+        dev.neoplex.core.net.Network.resetForNewWorld();
+        dev.neoplex.core.land.Plots.PICKED.clear();
+        dev.neoplex.core.rules.QuietLines.resetForNewWorld();
+        dev.neoplex.core.market.BaseValues.resetForNewWorld();
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbquests")) dev.neoplex.core.quest.HarvestSteps.resetForNewWorld();
         Perf.reset();
     }
 
     /** One-time changes to a world's existing settings, each run once and remembered in the world's data. */
     static void migrate(net.minecraft.server.MinecraftServer server) {
+        if (!Gate.on) return;
         var d = dev.neoplex.core.data.PPData.get(server);
         boolean changed = false;
         // Emeralds leave the government market (villagers and loot hand them out freely)

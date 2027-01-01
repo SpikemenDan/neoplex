@@ -23,6 +23,7 @@ import java.util.Set;
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class VintageTooltip {
     private static final Set<String> VINERY = Set.of("tooltip.vinery.age", "tooltip.vinery.next_upgrade", "hud.vinery.wine.fully_aged");
+    private static final java.util.regex.Pattern VINTAGE_LINE = java.util.regex.Pattern.compile("Vintage \\d+");
 
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent e) {
@@ -36,7 +37,7 @@ public final class VintageTooltip {
             if (i > 1 && lines.get(i - 1).getString().isEmpty()) lines.remove(--i); // the gap above it
         }
         if (!Vintage.aging(stack)) return;
-        if (Vintage.made(stack) != Vintage.NONE) for (int i = 1; i < lines.size(); i++) if (lines.get(i).getString().matches("Vintage \\d+")) { lines.remove(i); break; }
+        if (Vintage.made(stack) != Vintage.NONE) for (int i = 1; i < lines.size(); i++) if (VINTAGE_LINE.matcher(lines.get(i).getString()).matches()) { lines.remove(i); break; }
         int now = Vintage.of(stack, level), top = Vintage.top();
         String left = StockMath.span(Vintage.minutesLeft(stack, level));
         lines.add(1, Component.literal(now == 0 ? "Fresh" : "Vintage " + now).withStyle(ChatFormatting.GOLD));

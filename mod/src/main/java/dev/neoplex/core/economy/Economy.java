@@ -17,7 +17,8 @@ public interface Economy {
     /** Takes up to {@code amount} from the bank and returns how much was actually taken. */
     long withdrawBank(UUID player, long amount);
 
-    void depositBank(UUID player, long amount);
+    /** Deposits up to {@code amount} into the bank and returns how much was actually deposited. */
+    long depositBank(UUID player, long amount);
 
     /** Value of coins the player carries: the purse plus coins in the inventory. */
     long carried(ServerPlayer player);

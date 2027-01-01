@@ -458,6 +458,8 @@ public final class StorageMarker {
 
     public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); PLOT_MARKING.remove(id); PLOT_SHOWING.remove(id); }
 
+    public static void resetForNewWorld() { MARKING.clear(); SHOWING.clear(); PLOT_MARKING.clear(); PLOT_SHOWING.clear(); }
+
     private StorageMarker() {}
 
     /** The bank's coin vault is set and its block is still there. */

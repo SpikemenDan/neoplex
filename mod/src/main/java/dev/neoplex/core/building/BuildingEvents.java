@@ -43,5 +43,7 @@ public final class BuildingEvents {
         }
     }
 
+    public static void resetForNewWorld() { OPENED.clear(); }
+
     private BuildingEvents() {}
 }

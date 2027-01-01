@@ -297,6 +297,18 @@ public final class Buildings {
         int[] bx = normalizeBox(a.getX(), a.getY(), a.getZ(), c.getX(), c.getY(), c.getZ());
         String why = checkBox(server, p.serverLevel(), bx, id);
         if (why != null) return why;
+        for (String[] s : storage(server, id)) {
+            BlockPos q = Warehouse.pos(s[1]);
+            if (!BuildingBox.contains(bx, q.getX(), q.getY(), q.getZ()))
+                return "Can't shrink past linked " + s[0] + " at " + q.toShortString() + ". Remove or move it first.";
+        }
+        ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+        for (int i = 0; i < areas.size(); i++) {
+            CompoundTag a = areas.getCompound(i);
+            BlockPos lo = BlockPos.of(a.getLong("lo")), hi = BlockPos.of(a.getLong("hi"));
+            if (!BuildingBox.contains(bx, lo.getX(), lo.getY(), lo.getZ()) || !BuildingBox.contains(bx, hi.getX(), hi.getY(), hi.getZ()))
+                return "Can't shrink past marked storage Area " + (i + 1) + ". Remove it first.";
+        }
         b.putIntArray("box", bx);
         b.remove("chunks");
         dirty(server);
@@ -431,6 +443,7 @@ public final class Buildings {
                 if (key.equals(c.intake)) return "That's already the vault.";
                 // The vault holds the bank's coins: only an official with the bank power picks it, never a manager
                 if (!Government.can(server, whoId, perm("bank"))) return "Only an official with the bank power can choose the vault.";
+                if (c.intake != null && !c.intake.isEmpty()) Warehouse.forceLoad(server, c.intake, false);
                 c.intake = key; what = "Vault";
                 Warehouse.forceLoad(server, key, true);
             }
@@ -673,6 +686,8 @@ public final class Buildings {
         }
         log(server, id, "Alert: " + alert);
     }
+
+    public static void resetForNewWorld() { ALERTS.clear(); tick = 0; }
 
     private Buildings() {}
 }

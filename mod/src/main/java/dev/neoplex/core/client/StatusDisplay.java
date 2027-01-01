@@ -96,7 +96,16 @@ public final class StatusDisplay {
         }
 
         @SubscribeEvent
-        public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { ClientStatus.current = null; ClientStatus.outskirts = ""; }
+        public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) {
+            ClientStatus.current = null;
+            ClientStatus.outskirts = "";
+            ClientStatus.purse = null;
+            ClientStatus.menu = null;
+            ClientStatus.marketInfo.clear();
+            SafeShimmer.reset();
+            TerrainMap.reset();
+            LandMap.reset();
+        }
     }
 
     // Bank animation: the shown number eases toward the real one.
@@ -413,24 +422,32 @@ public final class StatusDisplay {
     private static Object voiceConfig;
     private static Method voiceGet;
     private static boolean voiceLooked;
+    private static HudSpot.Box voiceCache;
+    private static long voiceAt = Long.MIN_VALUE;
+    private static int voiceSw = -1, voiceSh = -1;
 
     /** Simple Voice Chat's microphone, which comes and goes while you talk: its spot stays free all the time. Read by reflection so it isn't required. */
     private static HudSpot.Box voiceIcon(int sw, int sh) {
+        long now = net.minecraft.Util.getMillis();
+        if (sw == voiceSw && sh == voiceSh && now - voiceAt < 1000 && now >= voiceAt) return voiceCache;
+        voiceAt = now;
+        voiceSw = sw;
+        voiceSh = sh;
         try {
             if (!voiceLooked) {
                 voiceLooked = true;
                 voiceConfig = Class.forName("de.maxhenkel.voicechat.VoicechatClient").getField("CLIENT_CONFIG").get(null);
                 voiceGet = Class.forName("de.maxhenkel.voicechat.configbuilder.entry.ConfigEntry").getMethod("get");
             }
-            if (voiceConfig == null || !(Boolean) voice("showHudIcons") || (Boolean) voice("hideIcons")) return null;
+            if (voiceConfig == null || !(Boolean) voice("showHudIcons") || (Boolean) voice("hideIcons")) return voiceCache = null;
             int x = (Integer) voice("hudIconPosX"), y = (Integer) voice("hudIconPosY");
             float size = 16 * ((Number) voice("hudIconScale")).floatValue();
             if (x < 0) x += sw;
             if (y < 0) y += sh;
-            return new HudSpot.Box(x, y, x + size, y + size);
+            return voiceCache = new HudSpot.Box(x, y, x + size, y + size);
         } catch (Throwable t) {
             voiceConfig = null;
-            return null;
+            return voiceCache = null;
         }
     }
 

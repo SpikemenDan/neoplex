@@ -161,6 +161,15 @@ public final class GovLand {
             var pos = Warehouse.pos(k);
             if (Math.abs((pos.getX() >> 4) - cx) <= 1 && Math.abs((pos.getZ() >> 4) - cz) <= 1) return true;
         }
+        String dimExact = level.dimension().location().toString();
+        long chunkLong = ChunkPos.asLong(cx, cz);
+        for (String bid : dev.neoplex.core.building.Buildings.ids(server)) {
+            CompoundTag b = dev.neoplex.core.building.Buildings.get(server, bid);
+            if (b == null || !dimExact.equals(b.getString("dim"))) continue;
+            int[] bx = dev.neoplex.core.building.Buildings.box(b);
+            if (bx != null ? dev.neoplex.core.building.BuildingBox.overlapsChunk(bx, cx, cz) : dev.neoplex.core.building.Buildings.chunks(b).contains(chunkLong))
+                return true;
+        }
         return false;
     }
 

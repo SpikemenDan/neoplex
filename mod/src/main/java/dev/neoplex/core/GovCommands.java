@@ -178,8 +178,11 @@ public final class GovCommands {
                             return err == null ? 1 : say(c, err);
                         }))
                         .then(literal("showplot").executes(c -> {
-                            dev.neoplex.core.building.StorageMarker.showPlot(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
-                            c.getSource().getPlayerOrException().displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the building plot for 30 seconds"), true);
+                            var p = c.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(c, "id");
+                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can view the plot.");
+                            dev.neoplex.core.building.StorageMarker.showPlot(p, id);
+                            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the building plot for 30 seconds"), true);
                             return 1;
                         }))
                         .then(literal("name").then(argument("name", StringArgumentType.greedyString())
@@ -200,8 +203,11 @@ public final class GovCommands {
                                 })))
                         .then(literal("stopmark").executes(c -> { dev.neoplex.core.building.StorageMarker.cancel(c.getSource().getPlayerOrException()); return 1; }))
                         .then(literal("areas").executes(c -> {
-                            dev.neoplex.core.building.StorageMarker.show(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
-                            c.getSource().getPlayerOrException().displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the storage areas for 30 seconds"), true);
+                            var p = c.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(c, "id");
+                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can view storage areas.");
+                            dev.neoplex.core.building.StorageMarker.show(p, id);
+                            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the storage areas for 30 seconds"), true);
                             return 1;
                         }))
                         .then(literal("unmark").then(argument("area", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))

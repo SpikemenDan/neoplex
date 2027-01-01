@@ -110,14 +110,15 @@ public final class Statement {
         d.setDirty();
     }
 
-    /** Puts money in a bank and writes it down, with how much of it brought the bank back up toward 0. */
-    public static void credit(MinecraftServer server, UUID id, Kind kind, long amount) { credit(server, id, kind, amount, 0, ""); }
+    /** Puts money in a bank and writes it down, with how much of it brought the bank back up toward 0. Returns actual deposited amount. */
+    public static long credit(MinecraftServer server, UUID id, Kind kind, long amount) { return credit(server, id, kind, amount, 0, ""); }
 
-    public static void credit(MinecraftServer server, UUID id, Kind kind, long amount, int count, String note) {
-        if (amount <= 0) return;
+    public static long credit(MinecraftServer server, UUID id, Kind kind, long amount, int count, String note) {
+        if (amount <= 0) return 0;
         dev.neoplex.core.bank.BankService.takeSettled(id);
-        Economies.get().depositBank(id, amount);
-        add(server, id, kind, amount, count, note);
+        long put = Economies.get().depositBank(id, amount);
+        if (put > 0) add(server, id, kind, put, count, note);
+        return put;
     }
 
     /** Coins that Villager Recruits took: a line for whoever paid (nobody, if the recruit's owner is unknown), and out of the economy. */

@@ -99,18 +99,26 @@ public final class TradeSession {
             }
         }
         done = true;
-        for (int i = 0; i < 2; i++) {
-            if (!dev.neoplex.core.economy.Purse.enabled()) { 
-                long moved = eco.withdrawBank(players[i].getUUID(), money[i]);
-                Statement.add(players[i].getServer(), players[i].getUUID(), Statement.Kind.TRADE_OUT, moved, 0, players[1 - i].getGameProfile().getName());
-                Statement.credit(players[i].getServer(), players[1 - i].getUUID(), Statement.Kind.TRADE_IN, moved, 0, players[i].getGameProfile().getName());
-                continue;
+        if (!dev.neoplex.core.economy.Purse.enabled()) {
+            long[] moved = new long[2];
+            for (int i = 0; i < 2; i++) moved[i] = eco.withdrawBank(players[i].getUUID(), money[i]);
+            for (int i = 0; i < 2; i++) {
+                long put = Statement.credit(players[i].getServer(), players[1 - i].getUUID(), Statement.Kind.TRADE_IN, moved[i], 0, players[i].getGameProfile().getName());
+                if (put < moved[i]) {
+                    long back = eco.depositBank(players[i].getUUID(), moved[i] - put);
+                    if (back < moved[i] - put) dev.neoplex.core.economy.Purse.addValue(players[i], moved[i] - put - back);
+                }
+                Statement.add(players[i].getServer(), players[i].getUUID(), Statement.Kind.TRADE_OUT, put, 0, players[1 - i].getGameProfile().getName());
             }
-            long taken = eco.takeCarried(players[i], money[i]);
-            dev.neoplex.core.economy.Purse.addValue(players[1 - i], taken);
-            dev.neoplex.core.economy.Purse.sync(players[1 - i]);
-            Statement.add(players[i].getServer(), players[i].getUUID(), Statement.Kind.TRADE_OUT, taken, 0, players[1 - i].getGameProfile().getName());
-            Statement.add(players[i].getServer(), players[1 - i].getUUID(), Statement.Kind.TRADE_IN, taken, 0, players[i].getGameProfile().getName());
+        } else {
+            long[] taken = new long[2];
+            for (int i = 0; i < 2; i++) taken[i] = eco.takeCarried(players[i], money[i]);
+            for (int i = 0; i < 2; i++) {
+                dev.neoplex.core.economy.Purse.addValue(players[1 - i], taken[i]);
+                dev.neoplex.core.economy.Purse.sync(players[1 - i]);
+                Statement.add(players[i].getServer(), players[i].getUUID(), Statement.Kind.TRADE_OUT, taken[i], 0, players[1 - i].getGameProfile().getName());
+                Statement.add(players[i].getServer(), players[1 - i].getUUID(), Statement.Kind.TRADE_IN, taken[i], 0, players[i].getGameProfile().getName());
+            }
         }
         boolean gift = isGift();
         String tag = gift ? "[gift]" : "[trade]";

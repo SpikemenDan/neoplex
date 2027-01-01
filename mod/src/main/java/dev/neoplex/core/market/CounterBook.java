@@ -164,7 +164,12 @@ public final class CounterBook {
 
     private static void refreshLectern(MinecraftServer server, String name, LecternBlockEntity lectern) {
         ItemStack book = lectern.getBook().copy();
-        write(server, name, book);
+        try {
+            write(server, name, book);
+        } catch (Throwable t) {
+            dev.neoplex.core.NeoplexCore.LOGGER.warn("Couldn't refresh counter book '{}' on lectern", name, t);
+            return;
+        }
         // Only touch the lectern when the pages changed, so unchanged books send no block updates.
         if (java.util.Objects.equals(book.get(DataComponents.WRITTEN_BOOK_CONTENT), lectern.getBook().get(DataComponents.WRITTEN_BOOK_CONTENT))) return;
         lectern.setBook(book);
@@ -242,7 +247,7 @@ public final class CounterBook {
 
     public static boolean isBank(MinecraftServer server, String name) {
         PPData.Counter c = PPData.get(server).counters.get(name);
-        return c != null && c.kind.equals("bank");
+        return c != null && "bank".equals(c.kind);
     }
 
     /** Rewrites a certified book's pages soon after it's placed on a lectern. */

@@ -154,11 +154,12 @@ public final class AtmService {
         return c.government() ? Long.MAX_VALUE : Economies.get().bank(c.owner());
     }
 
-    /** Owner's account pays the player (deposit). */
-    private static void ownerPays(MinecraftServer server, Context c, UUID player, long amount) {
-        if (amount <= 0) return;
-        if (!c.government()) Economies.get().withdrawBank(c.owner(), amount); // at the government's, coins became bank money
-        Statement.credit(server, player, Statement.Kind.DEPOSIT, amount);
+    /** Owner's account pays the player (deposit). Returns any excess that didn't fit in the player's bank. */
+    private static long ownerPays(MinecraftServer server, Context c, UUID player, long amount) {
+        if (amount <= 0) return 0;
+        long put = Statement.credit(server, player, Statement.Kind.DEPOSIT, amount);
+        if (!c.government() && put > 0) Economies.get().withdrawBank(c.owner(), put); // at the government's, coins became bank money
+        return amount - put;
     }
 
     /** Player's account pays the owner (withdrawal). */
@@ -232,7 +233,8 @@ public final class AtmService {
         PPData.get(server).setDirty();
         fee = feeOn(c, moved);
         tax = c.government() ? 0 : Math.round(fee * c.taxShare());
-        ownerPays(server, c, p.getUUID(), moved - fee);
+        long excess = ownerPays(server, c, p.getUUID(), moved - fee);
+        if (excess > 0) dev.neoplex.core.economy.Purse.addValue(p, excess);
         if (tax > 0) {
             long paidTax = Economies.get().withdrawBank(c.owner(), tax);
             if (paidTax > 0) Treasury.receive(server, Treasury.FEES, paidTax);
@@ -244,7 +246,8 @@ public final class AtmService {
         }
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " deposited " + moved + " at " + c.drawer() + " fee " + fee);
         noteDrawer(server, c.drawer());
-        return "Deposited " + Economies.fmt(moved) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")." : ".");
+        return "Deposited " + Economies.fmt(moved - excess) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")" : "")
+                + (excess > 0 ? " (" + Economies.fmt(excess) + " returned: bank is full)." : ".");
     }
 
     /** How many of a coin fit in the drawer (simulate) or went in, in stacks. */

@@ -107,5 +107,7 @@ public final class OutskirtsEvents {
 
     public static void forget(UUID id) { LAST.remove(id); }
 
+    public static void resetForNewWorld() { LAST.clear(); }
+
     private OutskirtsEvents() {}
 }

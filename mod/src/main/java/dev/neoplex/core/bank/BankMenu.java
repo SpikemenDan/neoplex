@@ -201,8 +201,15 @@ public final class BankMenu extends ChestMenu {
             if (ctx.drawer() != null) { say(AtmService.deposit(player, ctx)); refresh(); return; }
             long carried = eco.carried(player);
             long taken = eco.takeCarried(player, carried);
-            Statement.credit(server, player.getUUID(), Statement.Kind.DEPOSIT, taken);
-            say(taken > 0 ? "Deposited " + Economies.fmt(taken) + "." : "You have no coins to deposit.");
+            long put = Statement.credit(server, player.getUUID(), Statement.Kind.DEPOSIT, taken);
+            long excess = taken - put;
+            if (excess > 0) {
+                dev.neoplex.core.economy.Purse.addValue(player, excess);
+                dev.neoplex.core.economy.Purse.sync(player);
+            }
+            say(put > 0
+                    ? "Deposited " + Economies.fmt(put) + (excess > 0 ? " (" + Economies.fmt(excess) + " returned: bank is full)." : ".")
+                    : excess > 0 ? "Your bank is full." : "You have no coins to deposit.");
         } else if (slot >= FIRST_COIN && slot < FIRST_COIN + coinIds.size()) {
             if (BankService.owed(server, player.getUUID()) > 0) { say("Your bank is below zero"); refresh(); return; }
             String id = coinIds.get(slot - FIRST_COIN);
@@ -212,7 +219,13 @@ public final class BankMenu extends ChestMenu {
             long taken = eco.withdrawBank(player.getUUID(), (long) value * count);
             int coins = (int) (taken / value);
             long change = taken - (long) coins * value;
-            if (change > 0) eco.depositBank(player.getUUID(), change);
+            if (change > 0) {
+                long putBack = eco.depositBank(player.getUUID(), change);
+                if (putBack < change) {
+                    dev.neoplex.core.economy.Purse.addValue(player, change - putBack);
+                    dev.neoplex.core.economy.Purse.sync(player);
+                }
+            }
             if (coins == 0) { say("Not enough money in the bank for that coin."); }
             else {
                 ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), coins);

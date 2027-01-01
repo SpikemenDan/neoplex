@@ -352,19 +352,20 @@ public final class Events {
         Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
         if (server.getTickCount() % 100 == 0) Perf.run("AtmDrawers", () -> AtmService.watchDrawers(server));
         if (server.getTickCount() % 100 == 20) dev.neoplex.core.quest.QuestMoney.applyPerPlayer(server);
-        if (server.getTickCount() % 1200 == 0) {
-            Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
-            Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
-            Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
-            Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
-            Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
-            Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
-            Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
-            Perf.run("Buildings", () -> dev.neoplex.core.building.Buildings.tick(server));
-            Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
-            Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
-            Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
-            Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
+        switch (server.getTickCount() % 1200) {
+            case 0 -> Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
+            case 100 -> Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
+            case 200 -> Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
+            case 300 -> Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
+            case 400 -> Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
+            case 500 -> Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
+            case 600 -> Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
+            case 700 -> Perf.run("Buildings", () -> dev.neoplex.core.building.Buildings.tick(server));
+            case 800 -> Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
+            case 900 -> Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
+            case 1000 -> Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
+            case 1100 -> Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
+            default -> {}
         }
     }
 

@@ -199,19 +199,38 @@ final class TerrainMap {
         } catch (IOException ignored) {}
     }
 
+    static void reset() {
+        save();
+        loadedFor = null;
+        SEEN.clear();
+        if (texture != null) { texture.close(); texture = null; }
+        texOx = Integer.MIN_VALUE;
+        builtVersion = -1;
+        version++;
+    }
+
     static void save() {
         if (!changed || loadedFor == null) return;
         changed = false;
         Path f = file(loadedFor);
-        try {
-            Files.createDirectories(f.getParent());
-            Path tmp = f.resolveSibling(f.getFileName() + ".tmp");
-            try (DataOutputStream out = new DataOutputStream(new GZIPOutputStream(Files.newOutputStream(tmp)))) {
-                out.writeInt(SEEN.size());
-                for (var e : SEEN.entrySet()) { out.writeLong(e.getKey()); out.write(e.getValue()); }
-            }
-            Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-        } catch (IOException ignored) {}
+        Map<Long, byte[]> snapshot = new HashMap<>(SEEN);
+        Thread t = new Thread(() -> {
+            try {
+                Files.createDirectories(f.getParent());
+                Path tmp = f.resolveSibling(f.getFileName() + ".tmp");
+                try (DataOutputStream out = new DataOutputStream(new GZIPOutputStream(Files.newOutputStream(tmp)))) {
+                    out.writeInt(snapshot.size());
+                    for (var e : snapshot.entrySet()) { out.writeLong(e.getKey()); out.write(e.getValue()); }
+                }
+                try {
+                    Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+                } catch (java.nio.file.AtomicMoveNotSupportedException e) {
+                    Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+            } catch (IOException ignored) {}
+        }, "Neoplex-TerrainMap-Save");
+        t.setDaemon(true);
+        t.start();
     }
 
     private TerrainMap() {}

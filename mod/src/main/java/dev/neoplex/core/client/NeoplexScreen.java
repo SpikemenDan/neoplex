@@ -393,6 +393,12 @@ public final class NeoplexScreen extends Screen {
     /** What the title line says: the page's name, and a few small words after it. */
     private String pageTitle = "", pageInfo = "";
     static NeoplexScreen current;
+
+    @Override
+    public void removed() {
+        if (current == this) current = null;
+        super.removed();
+    }
     /** Every page has the same spots: Back at the folder's bottom left, the main button at its bottom right, choices on the title's line. */
     private MenuPayload.Row edgeAction, backRow;
     private final List<MenuPayload.Row> choices = new ArrayList<>();
