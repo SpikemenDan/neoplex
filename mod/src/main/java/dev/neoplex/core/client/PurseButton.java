@@ -2,6 +2,7 @@ package dev.neoplex.core.client;
 
 import dev.neoplex.core.NeoplexCore;
 import dev.neoplex.core.economy.NumismaticsEconomy;
+import dev.neoplex.core.economy.PurseMath;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.PursePayload;
 import dev.neoplex.core.rules.PlexSign;
@@ -23,15 +24,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A small pouch next to the recipe book in the inventory. Clicking it shows a little card with the purse's total and
- * every coin from biggest to smallest. Clicking or dragging coins onto the pouch or card puts them in (right-click for
- * one), shift-clicking coins in your inventory puts them in while open, clicking the card with an empty hand adds all
- * loose coins, and shift-clicking a coin on the card takes a stack out.
+ * A small pouch next to the recipe book in the inventory. Clicking it opens a mini-inventory centered above the
+ * inventory with one 18×18 square per coin (highest first, no 64 cap). Clicking or dragging coins onto the pouch or
+ * panel puts them in (right-click for one), shift-clicking coins in your inventory puts them in while open, clicking
+ * the panel header with an empty hand adds all loose coins, and clicking a coin slot takes coins out (left/shift =
+ * stack of 64, right = 1).
  */
 @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
 public final class PurseButton {
     static boolean open, pressedOnPurse;
-    static final int SIZE = 12, CELL = 28, CARD_H = 34;
+    static final int SIZE = 12, SLOT = 18, GAP = 6, CARD_H = 38, SLOTS_Y = 15;
 
     private static boolean available() {
         var conn = Minecraft.getInstance().getConnection();
@@ -41,9 +43,15 @@ public final class PurseButton {
     private static int[] button(InventoryScreen s) { return new int[] {s.getGuiLeft() + 128, s.getGuiTop() + 64}; }
 
     private static int[] card(InventoryScreen s) {
-        List<String> ids = new ArrayList<>(NumismaticsEconomy.COINS.keySet());
-        int w = 8 + ids.size() * CELL;
-        return new int[] {s.getGuiLeft() + (176 - w) / 2, s.getGuiTop() - CARD_H - 4, w, CARD_H};
+        int n = NumismaticsEconomy.COINS.size();
+        int rowW = n * SLOT + Math.max(0, n - 1) * GAP;
+        int w = Math.max(176, rowW + 16);
+        return new int[] {s.getGuiLeft() + (176 - w) / 2, s.getGuiTop() - CARD_H - 6, w, CARD_H};
+    }
+
+    private static int slotX(int[] c, int count, int index) {
+        int rowW = count * SLOT + Math.max(0, count - 1) * GAP;
+        return c[0] + (c[2] - rowW) / 2 + index * (SLOT + GAP);
     }
 
     @SubscribeEvent
@@ -70,30 +78,39 @@ public final class PurseButton {
         List<String> ids = new ArrayList<>(NumismaticsEconomy.COINS.keySet());
         long total = 0;
         for (int i = 0; i < ids.size() && i < counts.size(); i++) total += counts.get(i) * NumismaticsEconomy.COINS.get(ids.get(i));
-        g.drawString(font, "Purse", c[0] + 5, c[1] + 4, NeoplexScreen.GREY, false);
+        g.drawString(font, "Purse", c[0] + 6, c[1] + 4, NeoplexScreen.GREY, false);
         String t = PlexSign.balance(String.format("%,d Plex", total));
-        g.drawString(font, t, c[0] + c[2] - 5 - font.width(t), c[1] + 4, NeoplexScreen.INK, false);
+        g.drawString(font, t, c[0] + c[2] - 6 - font.width(t), c[1] + 4, NeoplexScreen.INK, false);
         String tip = null;
+        int sy = c[1] + SLOTS_Y;
         for (int i = 0; i < ids.size(); i++) {
-            int x = c[0] + 4 + i * CELL, y = c[1] + 15;
+            int sx = slotX(c, ids.size(), i);
             long n = i < counts.size() ? counts.get(i) : 0;
             var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(ids.get(i)));
-            g.pose().pushPose();
-            g.pose().translate(x, y, 0);
-            g.pose().scale(0.75f, 0.75f, 1);
-            g.renderItem(new ItemStack(item), 0, 0);
-            g.pose().popPose();
-            String label = n > 999 ? (n / 1000) + "k" : "" + n;
-            float fit = Math.min(1, (CELL - 14f) / font.width(label)); // a long count shrinks instead of touching the next coin
-            g.pose().pushPose();
-            g.pose().translate(x + 13, y + 3 + 4 * (1 - fit), 0);
-            g.pose().scale(fit, fit, 1);
-            g.drawString(font, label, 0, 0, n > 0 ? NeoplexScreen.INK : NeoplexScreen.DIM, false);
-            g.pose().popPose();
-            if (in(mx, my, x, y, CELL - 2, 13)) {
+            boolean over = in(mx, my, sx, sy, SLOT, SLOT);
+            NeoplexScreen.slot(g, sx, sy);
+            g.renderItem(new ItemStack(item), sx + 1, sy + 1);
+            if (n <= 0 || over) {
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 200);
+                if (n <= 0) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x888B8B8B);
+                if (over) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x55FFFFFF);
+                g.pose().popPose();
+            }
+            if (n > 0) {
+                String label = PurseMath.formatCount(n);
+                float fit = Math.min(1f, 16f / Math.max(1, font.width(label)));
+                g.pose().pushPose();
+                g.pose().translate(sx + 17 - font.width(label) * fit, sy + 17 - font.lineHeight * fit + 1, 250);
+                g.pose().scale(fit, fit, 1);
+                g.drawString(font, label, 0, 0, 0xFFFFFFFF, true);
+                g.pose().popPose();
+            }
+            if (over) {
                 String name = new ItemStack(item).getHoverName().getString();
-                tip = n + " " + name + (n == 1 ? "" : "s") + ", worth " + PlexSign.in(String.format("%,d Plex", n * NumismaticsEconomy.COINS.get(ids.get(i))))
-                        + ". Drop coins here, click to add all, or shift-click coins in your inventory" + (n > 0 ? ". Shift-click here to take a stack out." : ".");
+                long worth = n * NumismaticsEconomy.COINS.get(ids.get(i));
+                tip = String.format("%,d %s%s (%s)", n, name, n == 1 ? "" : "s", PlexSign.in(String.format("%,d Plex", worth)))
+                        + (n > 0 ? ". Left-click: take 64 · Right-click: take 1." : ". Drop coins here or click header to add all.");
             }
         }
         g.pose().popPose();
@@ -112,6 +129,16 @@ public final class PurseButton {
         return in(mx, my, c[0] - 4, c[1] - 4, c[2] + 8, c[3] + 8);
     }
 
+    private static int slotAt(int[] c, double mx, double my) {
+        int count = NumismaticsEconomy.COINS.size();
+        int sy = c[1] + SLOTS_Y;
+        for (int i = 0; i < count; i++) {
+            int sx = slotX(c, count, i);
+            if (in(mx, my, sx, sy, SLOT, SLOT)) return i;
+        }
+        return -1;
+    }
+
     @SubscribeEvent
     public static void click(ScreenEvent.MouseButtonPressed.Pre e) {
         if (!(e.getScreen() instanceof InventoryScreen s) || !available()) return;
@@ -127,16 +154,15 @@ public final class PurseButton {
             return;
         }
         pressedOnPurse = false;
-        if (btn != 0) return;
         int[] b = button(s);
-        if (in(mx, my, b[0], b[1], SIZE, SIZE)) {
+        if (btn == 0 && in(mx, my, b[0], b[1], SIZE, SIZE)) {
             open = !open;
             Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.4f, 0.6f));
             e.setCanceled(true);
             return;
         }
         if (!open) return;
-        if (Screen.hasShiftDown() && held.isEmpty()) {
+        if (btn == 0 && Screen.hasShiftDown() && held.isEmpty()) {
             var slot = s.getSlotUnderMouse();
             var player = Minecraft.getInstance().player;
             if (slot != null && player != null && slot.container == player.getInventory() && isCoin(slot.getItem())) {
@@ -148,9 +174,12 @@ public final class PurseButton {
         int[] c = card(s);
         if (!in(mx, my, c[0] - 4, c[1] - 4, c[2] + 8, c[3] + 8)) return;
         e.setCanceled(true); // clicks on the card never reach the slots underneath
-        if (!Screen.hasShiftDown()) { PacketDistributor.sendToServer(new PursePayload.Take(-2, 0)); return; }
-        int i = (int) ((mx - c[0] - 4) / CELL);
-        if (my >= c[1] + 15 && i >= 0 && i < NumismaticsEconomy.COINS.size()) PacketDistributor.sendToServer(new PursePayload.Take(i, 64));
+        int i = slotAt(c, mx, my);
+        if (i >= 0) {
+            PacketDistributor.sendToServer(new PursePayload.Take(i, btn == 1 ? 1 : 64));
+        } else if (btn == 0) {
+            PacketDistributor.sendToServer(new PursePayload.Take(-2, 0));
+        }
     }
 
     @SubscribeEvent

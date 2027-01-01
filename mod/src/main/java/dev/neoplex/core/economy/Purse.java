@@ -42,30 +42,44 @@ public final class Purse {
         return v;
     }
 
-    /** How many of each coin, highest first, with zeros. */
+    /** How many of each coin, highest first, with zeros (consolidated top-down). */
     public static long[] counts(ServerPlayer p) {
         Map<String, Integer> coins = Economies.coins();
+        Map<String, Long> normalized = PurseMath.consolidate(value(p), coins);
         long[] out = new long[coins.size()];
         int i = 0;
-        for (String id : coins.keySet()) out[i++] = rec(p).purse.getOrDefault(id, 0L);
+        for (String id : coins.keySet()) out[i++] = normalized.getOrDefault(id, 0L);
         return out;
+    }
+
+    /** Rebuilds the saved purse map into the fewest coins from highest denomination downward (no 64 cap). */
+    public static void normalize(ServerPlayer p) {
+        PlayerRecord r = rec(p);
+        Map<String, Integer> coins = Economies.coins();
+        long total = value(p);
+        Map<String, Long> next = PurseMath.consolidate(total, coins);
+        if (r.purse.equals(next)) return;
+        r.purse.clear();
+        r.purse.putAll(next);
+        PPData.get(p.getServer()).setDirty();
     }
 
     public static void add(ServerPlayer p, ItemStack coin) {
         if (!isCoin(coin)) return;
         String id = BuiltInRegistries.ITEM.getKey(coin.getItem()).toString();
         rec(p).purse.merge(id, (long) coin.getCount(), Long::sum);
+        normalize(p);
         PPData.get(p.getServer()).setDirty();
     }
 
-    /** Puts an amount in the purse as the fewest coins. */
+    /** Puts an amount in the purse, filling from the highest coin downward (no 64 cap). */
     public static void addValue(ServerPlayer p, long amount) {
         if (amount <= 0) return;
         PlayerRecord r = rec(p);
-        for (var c : Economies.coins().entrySet()) {
-            long n = amount / c.getValue();
-            if (n > 0) { r.purse.merge(c.getKey(), n, Long::sum); amount -= n * c.getValue(); }
-        }
+        long nextTotal = value(p) + amount;
+        Map<String, Long> next = PurseMath.consolidate(nextTotal, Economies.coins());
+        r.purse.clear();
+        r.purse.putAll(next);
         PPData.get(p.getServer()).setDirty();
     }
 
@@ -132,6 +146,7 @@ public final class Purse {
 
     /** Moves up to one stack of a coin into the inventory, for a chest or handing it over. Returns how many moved. */
     public static int takeOut(ServerPlayer p, String coinId, int n) {
+        normalize(p);
         PlayerRecord r = rec(p);
         long have = r.purse.getOrDefault(coinId, 0L);
         Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(coinId));
@@ -149,6 +164,7 @@ public final class Purse {
 
     /** Puts as many purse coins as fit into the inventory, biggest first (shops and bank terminals read coins there). */
     public static void spill(ServerPlayer p) {
+        normalize(p);
         PlayerRecord r = rec(p);
         for (String id : Economies.coins().keySet()) {
             long have = r.purse.getOrDefault(id, 0L);
