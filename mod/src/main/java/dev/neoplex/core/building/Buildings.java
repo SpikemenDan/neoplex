@@ -628,10 +628,7 @@ public final class Buildings {
 
     // ---- Alerts to managers, once a minute ----
 
-    private static int tick;
-
     public static void tick(MinecraftServer server) {
-        if (++tick % 1200 != 0) return;
         CompoundTag all = all(server);
         for (String id : all.getAllKeys()) {
             CompoundTag b = all.getCompound(id);

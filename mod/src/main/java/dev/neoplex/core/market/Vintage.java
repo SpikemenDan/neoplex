@@ -35,6 +35,31 @@ public final class Vintage {
 
     // ---- Which items age ----
 
+    private static List<? extends String> cheeseFrom;
+    private static List<? extends String> cheeseEffectsKey;
+    private static java.util.Set<net.minecraft.world.item.Item> cheeseItems = java.util.Set.of();
+
+    private static java.util.Set<net.minecraft.world.item.Item> cheeseItems() {
+        List<? extends String> c = Config.VINTAGE_CHEESE.get();
+        List<? extends String> ef = Config.VINTAGE_CHEESE_EFFECTS.get();
+        if (c != cheeseFrom || ef != cheeseEffectsKey) {
+            java.util.Set<net.minecraft.world.item.Item> s = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+            for (String id : c) addItem(s, id);
+            for (String id : cheeseEffects().keySet()) addItem(s, id);
+            cheeseItems = s;
+            cheeseFrom = c;
+            cheeseEffectsKey = ef;
+        }
+        return cheeseItems;
+    }
+
+    private static void addItem(java.util.Set<net.minecraft.world.item.Item> out, String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        if (rl != null && BuiltInRegistries.ITEM.containsKey(rl)) out.add(BuiltInRegistries.ITEM.get(rl));
+    }
+
+    public static boolean cheese(ItemStack s) { return !s.isEmpty() && cheeseItems().contains(s.getItem()); }
+
     public static boolean cheese(String id) { return Config.VINTAGE_CHEESE.get().contains(id) || cheeseEffects().containsKey(id); }
 
     /** A wine whose age counts (it carries Vinery's year and isn't on the no-bonus list). */
@@ -151,7 +176,7 @@ public final class Vintage {
 
     /** Stamps unstamped cheese with this Vintage period and brings its "Vintage N" line up to date. */
     public static void touch(ItemStack s, Level level) {
-        if (s.isEmpty() || !cheese(PriceBook.id(s))) return;
+        if (s.isEmpty() || !cheese(s)) return;
         CompoundTag t = tag(s);
         if (t != null && !t.contains(KEY)) return; // someone else's data: leave it alone
         long made = t == null ? stampDay(level) : t.getLong(KEY);
@@ -373,6 +398,9 @@ public final class Vintage {
     public static void resetForNewWorld() {
         PENDING.clear();
         effectsFrom = null;
+        cheeseFrom = null;
+        cheeseEffectsKey = null;
+        cheeseItems = java.util.Set.of();
         DRINK.clear();
     }
 }

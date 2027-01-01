@@ -322,7 +322,7 @@ public final class Events {
     public static void onCrafted(net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent e) {
         if (e.getEntity().level().isClientSide()) return;
         net.minecraft.world.item.ItemStack out = e.getCrafting();
-        if (!dev.neoplex.core.market.Vintage.cheese(dev.neoplex.core.market.PriceBook.id(out))) return;
+        if (!dev.neoplex.core.market.Vintage.cheese(out)) return;
         long made = dev.neoplex.core.market.Vintage.NONE;
         for (int i = 0; i < e.getInventory().getContainerSize() && made == dev.neoplex.core.market.Vintage.NONE; i++) made = dev.neoplex.core.market.Vintage.made(e.getInventory().getItem(i));
         if (made != dev.neoplex.core.market.Vintage.NONE) {
