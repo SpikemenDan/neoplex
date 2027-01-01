@@ -160,7 +160,7 @@ final class MarketItems {
         s.bundle(g, st, n, x, y - 3);
         s.text(g, s.cut(st.getHoverName().getString(), w - (item != null && item.contains("about") ? 36 : 22)), x + 21, y + 1, NeoplexScreen.INK);
         if (item == null) return;
-        String each = n > 1 ? n + " for " : "", price = each + money(item.getFloat("price") * n, n) + " Plex";
+        String each = n > 1 ? n + " for " : "", price = dev.neoplex.core.rules.PlexSign.in(each + money(item.getFloat("price") * n, n) + " Plex");
         int gy = y + 20;
         if (item.getBoolean("imported")) { label(g, x, gy, w, "Price", price); label(g, x, gy + 14, w, "Supply", "Never Runs Out"); return; }
         int[] vintages = item.getIntArray("vintages");
@@ -171,7 +171,7 @@ final class MarketItems {
             gy += 25;
         }
         int ph = (y + h - gy - 10) / 3 - 14; // three plots, each under its own line of text
-        plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, v -> each + money(v * n, n) + " Plex", mx, my);
+        plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, v -> dev.neoplex.core.rules.PlexSign.in(each + money(v * n, n) + " Plex"), mx, my);
         gy += ph + 14;
         plot(g, x, gy, w, ph, "Supply", LecternScreen.stock(item.getLong("stock"), st), item.getList("supply", Tag.TAG_FLOAT), 0xFF4FA56C, v -> LecternScreen.stock((long) v, st) + " in Stock", mx, my);
         gy += ph + 14;

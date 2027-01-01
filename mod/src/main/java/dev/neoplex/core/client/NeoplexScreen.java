@@ -573,7 +573,10 @@ public final class NeoplexScreen extends Screen {
                 String label = verb(b.action.label(), b.title);
                 int bw = font.width(label) + 16;
                 drawButton(g, label, b.action.command(), x + w - 3 - bw, y0 + 2, bw, 14, v.mx, v.my, v.top, v.bottom);
-            } else if (!b.info.isEmpty()) g.drawString(font, b.info, right - font.width(b.info), y0 + 5, value(b.infoColor), false);
+            } else if (!b.info.isEmpty()) {
+                String info = dev.neoplex.core.rules.PlexSign.in(b.info);
+                g.drawString(font, info, right - font.width(info), y0 + 5, value(b.infoColor), false);
+            }
             y = y0 + HEAD + 5;
         }
         if (b.slots != null) for (int i = 0, n = perLine(w, b.cell); i < (b.cell == SLOT ? (b.slots.size() + n - 1) / n * n : b.slots.size()); i++) { // full lines, like a chest's, empty slots at the end
@@ -591,7 +594,7 @@ public final class NeoplexScreen extends Screen {
                 g.pose().pushPose(); g.pose().translate(0, 0, 200);
                 g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
                 g.pose().popPose();
-                tip = low == null ? List.of(it.getHoverName().getString(), s[1])
+                tip = low == null ? List.of(it.getHoverName().getString(), dev.neoplex.core.rules.PlexSign.in(s[1]))
                         : List.of(it.getHoverName().getString(), "In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()), "Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
             }
             int of = s[1].indexOf(" for "); // "64 for 16 Plex": 64 trade at once, shown like a stack's count
@@ -622,7 +625,8 @@ public final class NeoplexScreen extends Screen {
                         end -= 6;
                     }
                     g.drawString(font, r.label(), lx, y + 6, GREY, false);
-                    String t = fit(r.value(), end - lx - font.width(r.label()) - 10);
+                    String rv = r.label().equals("Bank") || r.label().equals("Purse") ? dev.neoplex.core.rules.PlexSign.balance(r.value()) : dev.neoplex.core.rules.PlexSign.in(r.value());
+                    String t = fit(rv, end - lx - font.width(r.label()) - 10);
                     g.drawString(font, t, end - font.width(t), y + 6, value(r.color()), false);
                     y += ROW_H;
                 }
@@ -635,7 +639,7 @@ public final class NeoplexScreen extends Screen {
                     if (!ic.isEmpty()) { g.renderItem(ic, left, y + 1); lx += 22; }
                     g.drawString(font, r.label(), lx, y + 6, hover ? CORAL_TEXT : INK, false);
                     g.drawString(font, "\u203a", right - font.width("\u203a"), y + 6, hover ? CORAL_TEXT : DIM, false);
-                    String t = fit(r.value(), right - 10 - lx - font.width(r.label()) - 10);
+                    String t = fit(dev.neoplex.core.rules.PlexSign.in(r.value()), right - 10 - lx - font.width(r.label()) - 10);
                     g.drawString(font, t, right - 10 - font.width(t), y + 6, value(r.color()), false);
                     hit(x + 3, y, w - 6, ROW_H, r.command());
                     y += ROW_H;
@@ -874,7 +878,7 @@ public final class NeoplexScreen extends Screen {
                 if (!Double.isNaN(v[k])) {
                     g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
                     int hours = (v.length - 1 - k) * 168 / v.length;
-                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k], times) + (r.color() < 0 ? "" : " Plex"), hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                    tip = List.of(dev.neoplex.core.rules.PlexSign.in((times > 1 ? times + " for " : "") + unit(v[k], times) + (r.color() < 0 ? "" : " Plex")), hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
                 }
             }
         }
@@ -1100,7 +1104,7 @@ public final class NeoplexScreen extends Screen {
         g.pose().translate(0, 0, 400);
         g.fill(0, 0, width, height, 0x99000000);
         int bw = Math.min(300, width - 40);
-        var body = new ArrayList<>(font.split(Component.literal(asking[1]), bw - 24));
+        var body = new ArrayList<>(font.split(Component.literal(dev.neoplex.core.rules.PlexSign.in(asking[1])), bw - 24));
         int maxLines = Math.max(1, (height - 20 - 34 - 44) / 11); // always fits on screen
         while (body.size() > maxLines) body.remove(body.size() - 1);
         int bh = 34 + body.size() * 11 + 14 + 18 + 12;
@@ -1225,15 +1229,16 @@ public final class NeoplexScreen extends Screen {
 
     /** A small paper note by the mouse: first line in ink, the rest grey. */
     void tooltip(GuiGraphics g, List<String> lines, int mx, int my) {
+        List<String> shown = lines.stream().map(dev.neoplex.core.rules.PlexSign::in).toList();
         int tw = 0;
-        for (String l : lines) tw = Math.max(tw, font.width(l));
-        int th = lines.size() * 10 + 6, tx = mx + 12, ty = my - 4;
+        for (String l : shown) tw = Math.max(tw, font.width(l));
+        int th = shown.size() * 10 + 6, tx = mx + 12, ty = my - 4;
         if (tx + tw + 10 > width) tx = mx - tw - 18;
         if (ty + th + 4 > height) ty = height - th - 4;
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         note(g, tx - 2, ty - 3, tw + 14, th + 6, tipColor == 0 ? CORAL : tipColor);
-        for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), tx + 7, ty + 3 + i * 10, i == 0 ? INK : GREY, false);
+        for (int i = 0; i < shown.size(); i++) g.drawString(font, shown.get(i), tx + 7, ty + 3 + i * 10, i == 0 ? INK : GREY, false);
         g.pose().popPose();
     }
 

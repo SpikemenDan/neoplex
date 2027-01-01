@@ -1,0 +1,5 @@
+{
+  "providers": [
+    {"type": "bitmap", "file": "neoplexcore:font/plex.png", "ascent": 7, "height": 7, "chars": ["\uE9B1"]}
+  ]
+}

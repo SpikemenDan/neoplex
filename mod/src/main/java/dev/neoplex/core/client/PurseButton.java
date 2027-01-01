@@ -4,6 +4,7 @@ import dev.neoplex.core.NeoplexCore;
 import dev.neoplex.core.economy.NumismaticsEconomy;
 import dev.neoplex.core.net.ClientStatus;
 import dev.neoplex.core.net.PursePayload;
+import dev.neoplex.core.rules.PlexSign;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -70,7 +71,7 @@ public final class PurseButton {
         long total = 0;
         for (int i = 0; i < ids.size() && i < counts.size(); i++) total += counts.get(i) * NumismaticsEconomy.COINS.get(ids.get(i));
         g.drawString(font, "Purse", c[0] + 5, c[1] + 4, NeoplexScreen.GREY, false);
-        String t = String.format("%,d Plex", total);
+        String t = PlexSign.balance(String.format("%,d Plex", total));
         g.drawString(font, t, c[0] + c[2] - 5 - font.width(t), c[1] + 4, NeoplexScreen.INK, false);
         String tip = null;
         for (int i = 0; i < ids.size(); i++) {
@@ -91,7 +92,7 @@ public final class PurseButton {
             g.pose().popPose();
             if (in(mx, my, x, y, CELL - 2, 13)) {
                 String name = new ItemStack(item).getHoverName().getString();
-                tip = n + " " + name + (n == 1 ? "" : "s") + ", worth " + String.format("%,d Plex", n * NumismaticsEconomy.COINS.get(ids.get(i)))
+                tip = n + " " + name + (n == 1 ? "" : "s") + ", worth " + PlexSign.in(String.format("%,d Plex", n * NumismaticsEconomy.COINS.get(ids.get(i))))
                         + ". Drop coins here, click to add all, or shift-click coins in your inventory" + (n > 0 ? ". Shift-click here to take a stack out." : ".");
             }
         }

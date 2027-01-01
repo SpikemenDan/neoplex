@@ -55,9 +55,12 @@
     "BackpackOpenMixin",
     "BackpackStaysOpenMixin",
     "SweepTeammatesMixin",
-    "GunBurnTeammatesMixin"
+    "GunBurnTeammatesMixin",
+    "AnvilPriceMixin"
   ],
   "client": [
+    "AnvilScreenMixin",
+    "BackpackAnvilTabMixin",
     "RecruitsNobleScreenMixin",
     "XaeroClaimLineMixin",
     "XaeroInfoLineMixin",

@@ -316,7 +316,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     private void account(GuiGraphics g, int x, int y, int w, int mx, int my) {
         heading(g, "Your Account", x, y);
         long balance = data.getLong("bank") - data.getLong("debt");
-        String money = num(balance);
+        String money = (balance < 0 ? "-" : "") + dev.neoplex.core.rules.PlexSign.SIGN + num(Math.abs(balance));
         g.pose().pushPose();
         g.pose().translate(x, y + 18, 0);
         g.pose().scale(2, 2, 1);
@@ -530,7 +530,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         g.pose().popPose();
     }
     static String unit(double v) { return dev.neoplex.core.rules.StockMath.each(v); }
-    private static String plex(long n) { return num(n) + " Plex"; }
+    private static String plex(long n) { return dev.neoplex.core.rules.PlexSign.of(n); }
     static boolean in(int mx, int my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
 
     private final java.util.Map<String, ItemStack> icons = new java.util.HashMap<>();

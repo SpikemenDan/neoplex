@@ -3,6 +3,7 @@ package dev.neoplex.core.client;
 import dev.neoplex.core.Config;
 import dev.neoplex.core.NeoplexCore;
 import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.rules.PlexSign;
 import dev.neoplex.core.economy.NumismaticsEconomy;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,7 +37,7 @@ public final class CoinValues {
 
     private static String money(long amount) {
         // The currency's name is a server setting, so it isn't known outside a world.
-        return Config.SPEC.isLoaded() ? Economies.fmt(amount) : String.format("%,d Plex", amount);
+        return PlexSign.in(Config.SPEC.isLoaded() ? Economies.fmt(amount) : String.format("%,d Plex", amount));
     }
 
     /** Swaps Numismatics' "Value: 2 Bevels (16¤)" for the value in Plex, and adds the whole stack's. */

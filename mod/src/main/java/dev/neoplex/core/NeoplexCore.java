@@ -27,6 +27,7 @@ public final class NeoplexCore {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, dev.neoplex.core.client.ClientConfig.SPEC);
         modBus.addListener(dev.neoplex.core.net.Network::register);
+        modBus.addListener(NeoplexCore::onModifyComponents);
         NeoForge.EVENT_BUS.register(Commands.class);
         NeoForge.EVENT_BUS.register(dev.neoplex.core.land.OutskirtsEvents.class);
         NeoForge.EVENT_BUS.register(dev.neoplex.core.building.StorageMarker.class);
@@ -67,6 +68,14 @@ public final class NeoplexCore {
             claimListenerAdded = true;
         }
         LOGGER.info("Neoplex Core loaded");
+    }
+
+    /** Whole cakes and leche flan stack to 64 so every food trades whole on the farmer's market. */
+    private static void onModifyComponents(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent e) {
+        for (String id : new String[] {"minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"}) {
+            var opt = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(id));
+            opt.ifPresent(item -> e.modify(item, b -> b.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 64)));
+        }
     }
 
     private static void onServerStopped(ServerStoppedEvent e) {
@@ -246,6 +255,25 @@ public final class NeoplexCore {
             for (String kv : new String[] {"minecraft:deepslate=0.1", "minecraft:dripstone_block=0.15", "minecraft:rooted_dirt=0.1", "minecraft:podzol=0.2", "minecraft:mycelium=0.3", "create:limestone=0.15", "create:scoria=0.15", "create:scorchia=0.15", "meadow:limestone=0.15"}) {
                 String key = kv.substring(0, kv.indexOf('=') + 1);
                 if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Whole cakes and leche flan stack to 64 now so every food sells whole; tarts and pudding sell for 3 Plex each
+        if (!d.extra.getBoolean("wholeFoods64")) {
+            d.extra.putBoolean("wholeFoods64", true);
+            changed = true;
+            var sliced = new java.util.ArrayList<String>(Config.FARM_SLICED.get());
+            sliced.removeAll(java.util.List.of("minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"));
+            Config.FARM_SLICED.set(sliced);
+            var cuts = new java.util.ArrayList<String>(Config.FARM_CUTS.get());
+            cuts.remove("-farmersdelight:cake_slice");
+            Config.FARM_CUTS.set(cuts);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"bakery:chocolate_tart=3", "bakery:linzer_tart=3", "bakery:glowberry_tart=3", "bakery:pudding=3"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                vals.removeIf(v -> v.startsWith(key));
+                vals.add(kv);
             }
             Config.BASE_VALUES.set(vals);
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }

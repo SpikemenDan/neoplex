@@ -315,7 +315,7 @@ public final class Config {
         FARM_CUTS = b.comment("Each food trades in one form, the one that stacks. These are slices and cuts, raw or cooked, of foods that trade whole:",
                         "neither market trades them. They keep their value, so dishes made with them cost the same.",
                         "'*' matches anything and a leading '-' takes items back out.")
-                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "-farmersdelight:cake_slice", "bakery:*_slice", "meadow:*_slice",
+                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "bakery:*_slice", "meadow:*_slice",
                         "moredelight:bread_slice", "mynethersdelight:slices_of_bread",
                         "farmersdelight:bacon", "farmersdelight:cooked_bacon", "farm_and_charm:bacon", "farmersdelight:minced_beef", "farmersdelight:beef_patty",
                         "farm_and_charm:minced_beef", "farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts", "farm_and_charm:chicken_parts", "brewery:half_chicken",
@@ -325,7 +325,7 @@ public final class Config {
                         "farmersdelight:cabbage_leaf", "moredelight:diced_potatoes", "ubesdelight:garlic_chop", "ubesdelight:ginger_chop",
                         "minersdelight:vegan_patty", "ends_delight:chorus_fruit_grain"), () -> "", o -> o instanceof String);
         FARM_SLICED = b.comment("Whole foods that don't stack, so their slices trade instead of them")
-                .defineListAllowEmpty("farmSliced", List.of("minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"), () -> "", o -> o instanceof String);
+                .defineListAllowEmpty("farmSliced", List.of(), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
                 .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
@@ -437,6 +437,7 @@ public final class Config {
                         // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)
                         "meadow:wooden_*milk_bucket=0.75", "meadow:wooden_water_bucket=0.25",
                         "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
+                        "bakery:chocolate_tart=3", "bakery:linzer_tart=3", "bakery:glowberry_tart=3", "bakery:pudding=3",
                         "bakery:*_cake_slice=0.75", "bakery:chocolate_gateau_slice=0.9", "bakery:apple_pie_slice=0.75", "bakery:bundt_cake_slice=0.75",
                         "bakery:chocolate_tart_slice=0.75", "bakery:glowberry_pie_slice=0.75", "bakery:linzer_tart_slice=0.75", "bakery:pudding_slice=0.5",
                         "bakery:*_cupcake=0.8", "bakery:*_glazed_cookie=0.4", "bakery:jam_roll=1.5", "bakery:cornet=0.3"), () -> "", o -> o instanceof String s && s.contains("="));
