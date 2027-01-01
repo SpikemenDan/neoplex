@@ -36,9 +36,9 @@ If your task must touch a second lane (for example, rebuilding `neoplex-core-*.j
 ## Issue & PR Workflow
 
 1. **Confirm developer name:** If not already stated, ask the user which developer name (`<name>`) to work under (`dev/<name>/<issue>-<slug>`).
-2. **Pick a task:** Look for open issues labeled `status:ready` + `agent-ready` (no conflicting `status:in-progress` issue in the same `area:*` lane).
-3. **Claim it:** Swap `status:ready` → `status:in-progress` and post a short comment with your `dev/<name>/<issue>-<slug>` branch name and intended files.
-4. **Share a schema first:** Before building or editing code/configs (especially market lists, prices, migrations, UI layouts, or launcher channels), present a clear schema table (add/remove/keep, values, exclusions, owned files) and wait for owner confirmation.
+2. **Draft a schema first:** Before creating branches or editing code/configs (for any new request, feature, market/price change, migration, UI layout, or launcher change), present a clear schema table (add/remove/keep, values, exclusions, owned files, and acceptance criteria) and wait for owner confirmation.
+3. **Turn the schema into GitHub issue(s):** Once confirmed, create (or update) scoped GitHub issue(s) containing the approved schema, primary `area:*` label, target branch, and acceptance criteria — check there is no conflicting `status:in-progress` issue in the same `area:*` lane. Skip creation only when working an already-filed `status:ready` + `agent-ready` issue whose schema is already agreed.
+4. **Claim the issue(s):** Swap `status:ready` → `status:in-progress` and post a short comment with your `dev/<name>/<issue>-<slug>` branch name and intended files before editing.
 5. **Work & verify:**
    - **Mod (`mod/`):** `./gradlew build --no-daemon` (compiles + runs JUnit tests). Run `mod/e2e/test.js` when changing gameplay/economy rules.
    - **Launcher (`launcher/`):** `go vet ./... && go test ./...`. Build scripts support `beta` (`./build-windows.sh beta`, `./build-windows.sh server beta`, `./build-mac.sh beta`, `./build-linux.sh beta`).
