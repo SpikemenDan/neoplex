@@ -182,7 +182,7 @@ public final class StatusDisplay {
         boolean overworld = mc.level.dimension() == Level.OVERWORLD; // seasons and the clock only mean something there
         String key = overworld ? seasonKey(season(mc.level)) : "none";
         if (s == null) bankTarget = Long.MIN_VALUE;
-        String money = s == null ? "" : PlexSign.balance(bankText(s.bank(), s.debt(), now)); // one number, "-<sign>47 Plex" in red below zero
+        String money = s == null ? "" : PlexSign.balance(bankText(s.bank(), s.debt(), now)); // one number, "-47<sign>" in red below zero
         int gl = s == null ? 0 : graceLeft(s, now);
         int color = 0xFF000000 | (seasonColors(key)[2] & 0xFFFFFF);
         if (ClientConfig.SIZE.get() == ClientConfig.Size.BIG) big(g, mc, s, left, top, overworld, key, color, money, gl, now);
