@@ -48,8 +48,15 @@ type Option struct {
 // macOS stops at 4.1.
 var notOnMac = []string{"voxy"}
 
+// notInBeta lists optional mod IDs hidden and skipped in beta builds.
+// IDs match parseOption (lowercased label before the colon).
+var notInBeta = []string{"voxy", "sound physics"}
+
 func available(o Option) bool {
-	return runtime.GOOS != "darwin" || !slices.Contains(notOnMac, o.ID)
+	if runtime.GOOS == "darwin" && slices.Contains(notOnMac, o.ID) {
+		return false
+	}
+	return !IsBeta() || !slices.Contains(notInBeta, o.ID)
 }
 
 type packToml struct {

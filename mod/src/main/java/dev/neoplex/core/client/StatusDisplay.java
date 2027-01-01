@@ -101,6 +101,7 @@ public final class StatusDisplay {
             ClientStatus.outskirts = "";
             ClientStatus.purse = null;
             ClientStatus.menu = null;
+            ClientStatus.lectern = null;
             ClientStatus.marketInfo.clear();
             SafeShimmer.reset();
             TerrainMap.reset();

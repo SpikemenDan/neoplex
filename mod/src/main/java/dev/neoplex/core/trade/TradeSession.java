@@ -99,6 +99,7 @@ public final class TradeSession {
             }
         }
         done = true;
+        long totalCash = 0;
         if (!dev.neoplex.core.economy.Purse.enabled()) {
             long[] moved = new long[2];
             for (int i = 0; i < 2; i++) moved[i] = eco.withdrawBank(players[i].getUUID(), money[i]);
@@ -106,8 +107,12 @@ public final class TradeSession {
                 long put = Statement.credit(players[i].getServer(), players[1 - i].getUUID(), Statement.Kind.TRADE_IN, moved[i], 0, players[i].getGameProfile().getName());
                 if (put < moved[i]) {
                     long back = eco.depositBank(players[i].getUUID(), moved[i] - put);
-                    if (back < moved[i] - put) dev.neoplex.core.economy.Purse.addValue(players[i], moved[i] - put - back);
+                    if (back < moved[i] - put) {
+                        dev.neoplex.core.economy.Purse.addValue(players[i], moved[i] - put - back);
+                        dev.neoplex.core.economy.Purse.sync(players[i]);
+                    }
                 }
+                totalCash += put;
                 Statement.add(players[i].getServer(), players[i].getUUID(), Statement.Kind.TRADE_OUT, put, 0, players[1 - i].getGameProfile().getName());
             }
         } else {
@@ -116,6 +121,7 @@ public final class TradeSession {
             for (int i = 0; i < 2; i++) {
                 dev.neoplex.core.economy.Purse.addValue(players[1 - i], taken[i]);
                 dev.neoplex.core.economy.Purse.sync(players[1 - i]);
+                totalCash += taken[i];
                 Statement.add(players[i].getServer(), players[i].getUUID(), Statement.Kind.TRADE_OUT, taken[i], 0, players[1 - i].getGameProfile().getName());
                 Statement.add(players[i].getServer(), players[1 - i].getUUID(), Statement.Kind.TRADE_IN, taken[i], 0, players[i].getGameProfile().getName());
             }
@@ -124,14 +130,14 @@ public final class TradeSession {
         String tag = gift ? "[gift]" : "[trade]";
         List<ItemStack> from0 = drain(offers[0]), from1 = drain(offers[1]);
         // Learn and log before handing items over: Inventory.add empties the stacks it merges.
-        dev.neoplex.core.market.PriceHistory.addVolume(players[0].getServer(), money[0] + money[1]);
+        dev.neoplex.core.market.PriceHistory.addVolume(players[0].getServer(), totalCash);
         NeoplexCore.LOGGER.info(tag + " {} gave {} + {} | {} gave {} + {}",
                 players[0].getGameProfile().getName(), describe(from0), money[0],
                 players[1].getGameProfile().getName(), describe(from1), money[1]);
         // Every trade is court evidence.
         dev.neoplex.core.market.Warehouse.log(players[0].getServer(), tag + " " + players[0].getGameProfile().getName() + " gave "
                 + describe(from0) + " + " + money[0] + " | " + players[1].getGameProfile().getName() + " gave " + describe(from1) + " + " + money[1]);
-        dev.neoplex.core.economy.Treasury.flow(players[0].getServer(), dev.neoplex.core.economy.Treasury.TRADE, money[0] + money[1]);
+        dev.neoplex.core.economy.Treasury.flow(players[0].getServer(), dev.neoplex.core.economy.Treasury.TRADE, totalCash);
         giveAll(players[1], from0);
         giveAll(players[0], from1);
         for (ServerPlayer p : players) dev.neoplex.core.Notify.bar(p, gift ? "Gift sent." : "Trade complete.");

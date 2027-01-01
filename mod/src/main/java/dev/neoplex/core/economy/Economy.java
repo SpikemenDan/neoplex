@@ -20,6 +20,9 @@ public interface Economy {
     /** Deposits up to {@code amount} into the bank and returns how much was actually deposited. */
     long depositBank(UUID player, long amount);
 
+    /** Remaining room in the player's bank account before hitting the implementation's cap. */
+    default long bankRoom(UUID player) { return Long.MAX_VALUE; }
+
     /** Value of coins the player carries: the purse plus coins in the inventory. */
     long carried(ServerPlayer player);
 

@@ -103,9 +103,9 @@ Testers can run the **Neoplex Launcher Beta** (and hosts can run **Neoplex Serve
 | Launcher data folder | `Neoplex` | `Neoplex Beta` |
 | Server folder / data folder | `Neoplex Server` | `Neoplex Server Beta` |
 | GitHub release tag | `launcher-v*` (`latest`) | `launcher-beta-v*` (pre-release) |
-| Branch selector | Hidden | `Branch` stepper (`<` / `>`) beside `Memory` |
+| Branch selector | Hidden | `Branch` dropdown beside `Memory` |
 
-In the beta apps, devs can cycle between `beta` and any active branch (`dev/...`, `agent/...`, etc.) directly beside `Memory` without editing environment variables or downloading separate launchers. The selected branch is saved in `Neoplex Beta/settings.json` (or `Neoplex Server Beta/settings.json`) and still respects `NEOPLEX_PACK_URL` / `NEOPLEX_SERVER_PACK_URL` overrides.
+In the beta apps, devs can pick between `beta` and any active branch (`dev/...`, `agent/...`, etc.) from the dropdown beside `Memory` without editing environment variables or downloading separate launchers. The selected branch is saved in `Neoplex Beta/settings.json` (or `Neoplex Server Beta/settings.json`) and still respects `NEOPLEX_PACK_URL` / `NEOPLEX_SERVER_PACK_URL` overrides.
 
 ## For Developers
 

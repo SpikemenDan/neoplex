@@ -209,12 +209,18 @@ final class TerrainMap {
         version++;
     }
 
+    private static final java.util.concurrent.ExecutorService SAVE_IO = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "Neoplex-TerrainMap-Save");
+        t.setDaemon(true);
+        return t;
+    });
+
     static void save() {
         if (!changed || loadedFor == null) return;
         changed = false;
         Path f = file(loadedFor);
         Map<Long, byte[]> snapshot = new HashMap<>(SEEN);
-        Thread t = new Thread(() -> {
+        SAVE_IO.execute(() -> {
             try {
                 Files.createDirectories(f.getParent());
                 Path tmp = f.resolveSibling(f.getFileName() + ".tmp");
@@ -228,9 +234,7 @@ final class TerrainMap {
                     Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
                 }
             } catch (IOException ignored) {}
-        }, "Neoplex-TerrainMap-Save");
-        t.setDaemon(true);
-        t.start();
+        });
     }
 
     private TerrainMap() {}

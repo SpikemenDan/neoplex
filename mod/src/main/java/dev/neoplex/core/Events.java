@@ -115,7 +115,9 @@ public final class Events {
                     e.setCanceled(true);
                     p.displayClientMessage(Component.literal("That's the ATM's cash drawer."), true);
                 } else if (ROBBED.getOrDefault(p.getUUID() + "|" + e.getPos(), 0L) < System.currentTimeMillis()) {
-                    ROBBED.put(p.getUUID() + "|" + e.getPos(), System.currentTimeMillis() + 60_000L);
+                    long now = System.currentTimeMillis();
+                    ROBBED.values().removeIf(until -> until < now);
+                    ROBBED.put(p.getUUID() + "|" + e.getPos(), now + 60_000L);
                     AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), true);
                 } else {
                     AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), false); // re-open within a minute: no second alarm
@@ -290,6 +292,7 @@ public final class Events {
         dev.neoplex.core.net.OutskirtsNamePayload.forget(p.getUUID());
         dev.neoplex.core.building.StorageMarker.forget(p.getUUID());
         dev.neoplex.core.rules.HoeArea.forget(p.getUUID());
+        dev.neoplex.core.rules.QuietLines.forget(p.getUUID());
     }
 
     // ---- Ticks ----

@@ -309,6 +309,12 @@ public final class Buildings {
             if (!BuildingBox.contains(bx, lo.getX(), lo.getY(), lo.getZ()) || !BuildingBox.contains(bx, hi.getX(), hi.getY(), hi.getZ()))
                 return "Can't shrink past marked storage Area " + (i + 1) + ". Remove it first.";
         }
+        PPData.Counter ct = PPData.get(server).counters.get(id);
+        if (ct != null && ct.pos != null && !ct.pos.isEmpty()) {
+            BlockPos lp = Warehouse.pos(ct.pos);
+            if (!BuildingBox.contains(bx, lp.getX(), lp.getY(), lp.getZ()))
+                return "Can't shrink past the counter lectern at " + lp.toShortString() + ". Move it first.";
+        }
         b.putIntArray("box", bx);
         b.remove("chunks");
         dirty(server);
