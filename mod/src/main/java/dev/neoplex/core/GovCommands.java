@@ -165,8 +165,23 @@ public final class GovCommands {
                 .then(literal("new").then(argument("kind", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.KINDS, b))
                         .executes(c -> say(c, dev.neoplex.core.building.Buildings.create(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "kind"))))))
+                .then(literal("newbox").then(argument("kind", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.KINDS, b))
+                        .executes(c -> {
+                            String err = dev.neoplex.core.building.StorageMarker.startNewPlot(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "kind"));
+                            return err == null ? 1 : say(c, err);
+                        })))
                 .then(argument("id", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.ids(c.getSource().getServer()), b))
+                        .then(literal("resize").executes(c -> {
+                            String err = dev.neoplex.core.building.StorageMarker.startResizePlot(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
+                            return err == null ? 1 : say(c, err);
+                        }))
+                        .then(literal("showplot").executes(c -> {
+                            dev.neoplex.core.building.StorageMarker.showPlot(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
+                            c.getSource().getPlayerOrException().displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the building plot for 30 seconds"), true);
+                            return 1;
+                        }))
                         .then(literal("name").then(argument("name", StringArgumentType.greedyString())
                                 .executes(c -> say(c, dev.neoplex.core.building.Buildings.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "name"))))))
                         .then(literal("link").executes(c -> {

@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.bus.api.EventPriority;
@@ -41,11 +42,14 @@ public final class StorageMarker {
     static final String[] LABELS = {"Stock", "Storage", "Coin Vault", "Dock"};
     static final int[] COLORS = {0x4FA3FF, 0x7ED67E, 0xFFD700, 0x40E0D0};
     static final long MARK_MS = 120_000, SHOW_MS = 30_000;
-    static final int MAX_BLOCKS = 65_536;
+    static final int MAX_BLOCKS = 65_536, PLOT_COLOR = 0xFF8559;
 
     private record Pending(String id, String job, BlockPos first, long until) {}
+    private record PlotMark(String kindOrId, boolean resize, BlockPos first, long until) {}
     private static final Map<UUID, Pending> MARKING = new ConcurrentHashMap<>();
     private static final Map<UUID, Object[]> SHOWING = new ConcurrentHashMap<>(); // {building id, until}
+    private static final Map<UUID, PlotMark> PLOT_MARKING = new ConcurrentHashMap<>();
+    private static final Map<UUID, Object[]> PLOT_SHOWING = new ConcurrentHashMap<>(); // {building id, until}
 
     /** Stock is kept under its old names, "intake" and "shelf", so shops set up before need no new marks and an older version still reads them. */
     private static String job(String saved) { return saved.equals("intake") || saved.equals("shelf") ? "stock" : saved; }
@@ -81,26 +85,82 @@ public final class StorageMarker {
         if (!Buildings.canRun(server, p.getUUID(), id)) return "Only its manager or an official can mark storage.";
         if (!jobs(Buildings.kind(b)).contains(job(job))) return "A " + Buildings.pretty(Buildings.kind(b)) + " has no " + label(job) + ".";
         if (job.equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return "Only an official with the bank power can mark the coin vault.";
+        PLOT_MARKING.remove(p.getUUID());
         MARKING.put(p.getUUID(), new Pending(id, job.equals("stock") ? "intake" : job, null, System.currentTimeMillis() + MARK_MS));
         SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
         bar(p, "Marking " + label(job) + ": click the first corner inside " + Buildings.name(b));
         return null;
     }
 
-    public static void cancel(ServerPlayer p) {
-        if (MARKING.remove(p.getUUID()) != null) bar(p, "Marking stopped");
+    /** Starts 2-click corner selection for a new building plot. */
+    public static String startNewPlot(ServerPlayer p, String kind) {
+        MinecraftServer server = p.getServer();
+        if (!java.util.Arrays.asList(Buildings.KINDS).contains(kind)) return "There's no building type called " + kind + ".";
+        if (!Government.can(server, p.getUUID(), Buildings.perm(kind))) return "Setting up a " + Buildings.pretty(kind) + " needs the " + Buildings.perm(kind).id + " power.";
+        MARKING.remove(p.getUUID());
+        PLOT_MARKING.put(p.getUUID(), new PlotMark(kind, false, null, System.currentTimeMillis() + MARK_MS));
+        bar(p, "New " + Buildings.pretty(kind) + ": click the first corner on government land");
+        return null;
     }
 
-    public static boolean marking(UUID id) { return MARKING.containsKey(id); }
+    /** Starts 2-click corner selection to resize an existing building plot. */
+    public static String startResizePlot(ServerPlayer p, String id) {
+        MinecraftServer server = p.getServer();
+        CompoundTag b = Buildings.get(server, id);
+        if (b == null) return "No such building.";
+        if (!Government.can(server, p.getUUID(), Buildings.perm(Buildings.kind(b)))) return "Changing a building's plot needs the " + Buildings.perm(Buildings.kind(b)).id + " power.";
+        if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString())) return "That building is in another dimension.";
+        MARKING.remove(p.getUUID());
+        PLOT_MARKING.put(p.getUUID(), new PlotMark(id, true, null, System.currentTimeMillis() + MARK_MS));
+        PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
+        bar(p, "Resizing " + Buildings.name(b) + ": click the first corner on government land");
+        return null;
+    }
+
+    public static void cancel(ServerPlayer p) {
+        boolean had = MARKING.remove(p.getUUID()) != null;
+        had |= PLOT_MARKING.remove(p.getUUID()) != null;
+        if (had) bar(p, "Marking stopped");
+    }
+
+    public static boolean marking(UUID id) { return MARKING.containsKey(id) || PLOT_MARKING.containsKey(id); }
 
     /** Outlines of this building's areas for half a minute. */
     public static void show(ServerPlayer p, String id) {
         SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + SHOW_MS});
     }
 
+    /** Outlines this building's plot bounds for half a minute. */
+    public static void showPlot(ServerPlayer p, String id) {
+        if (Buildings.get(p.getServer(), id) != null) PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + SHOW_MS});
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClick(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND) return;
+        PlotMark pm = PLOT_MARKING.get(p.getUUID());
+        if (pm != null) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            MinecraftServer server = p.getServer();
+            if (System.currentTimeMillis() > pm.until()) { PLOT_MARKING.remove(p.getUUID()); bar(p, "Plot marking timed out. Start again from the Government menu"); return; }
+            BlockPos pos = e.getPos().immutable();
+            var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
+            if (!Buildings.isGov(claims, p.serverLevel().dimension().location(), pos.getX() >> 4, pos.getZ() >> 4)) {
+                bar(p, "Click a block on government land");
+                return;
+            }
+            if (pm.first() == null) {
+                PLOT_MARKING.put(p.getUUID(), new PlotMark(pm.kindOrId(), pm.resize(), pos, pm.until()));
+                bar(p, "First corner set (" + pos.toShortString() + "). Click the opposite corner");
+                return;
+            }
+            PLOT_MARKING.remove(p.getUUID());
+            String msg = pm.resize() ? Buildings.resizeBox(p, pm.kindOrId(), pm.first(), pos) : Buildings.createBox(p, pm.kindOrId(), pm.first(), pos);
+            if (pm.resize()) showPlot(p, pm.kindOrId());
+            bar(p, msg);
+            return;
+        }
         Pending m = MARKING.get(p.getUUID());
         if (m == null) return;
         e.setCanceled(true); // the click marks a corner instead of opening the chest
@@ -333,6 +393,33 @@ public final class StorageMarker {
             Pending m = MARKING.get(e.getKey());
             if (m != null && m.first() != null) outline(p, m.first(), m.first(), color(m.job()));
         }
+        for (var e : PLOT_SHOWING.entrySet()) {
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            Object[] v = e.getValue();
+            if (p == null || now > (Long) v[1]) { PLOT_SHOWING.remove(e.getKey()); continue; }
+            CompoundTag b = Buildings.get(server, (String) v[0]);
+            if (b == null) { PLOT_SHOWING.remove(e.getKey()); continue; }
+            int[] bx = Buildings.box(b);
+            if (bx != null) outline(p, new BlockPos(bx[0], bx[1], bx[2]), new BlockPos(bx[3], bx[4], bx[5]), PLOT_COLOR);
+            else {
+                int py = p.blockPosition().getY(), drawn = 0;
+                for (long ck : Buildings.chunks(b)) {
+                    if (drawn >= 16) break;
+                    int x0 = ChunkPos.getX(ck) << 4, z0 = ChunkPos.getZ(ck) << 4;
+                    BlockPos lo = new BlockPos(x0, py - 1, z0), hi = new BlockPos(x0 + 15, py + 3, z0 + 15);
+                    if (p.blockPosition().distSqr(lo) <= 96 * 96 || p.blockPosition().distSqr(hi) <= 96 * 96) {
+                        outline(p, lo, hi, PLOT_COLOR);
+                        drawn++;
+                    }
+                }
+            }
+        }
+        for (var e : PLOT_MARKING.entrySet()) {
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            PlotMark pm = e.getValue();
+            if (p == null || now > pm.until()) { PLOT_MARKING.remove(e.getKey()); continue; }
+            if (pm.first() != null) outline(p, pm.first(), pm.first(), PLOT_COLOR);
+        }
     }
 
     private static void outline(ServerPlayer p, BlockPos lo, BlockPos hi, int rgb) {
@@ -358,7 +445,7 @@ public final class StorageMarker {
         p.displayClientMessage(Component.literal(text), true);
     }
 
-    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); }
+    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); PLOT_MARKING.remove(id); PLOT_SHOWING.remove(id); }
 
     private StorageMarker() {}
 

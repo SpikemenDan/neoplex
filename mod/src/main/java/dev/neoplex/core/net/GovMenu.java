@@ -61,6 +61,19 @@ final class GovMenu {
 
         OfficeMenu.links(g, p);
 
+        if (Government.can(server, p.getUUID(), Role.Perm.WAREHOUSE)) {
+            List<Map.Entry<String, PPData.Counter>> unlinked = d.counters.entrySet().stream()
+                    .filter(e -> Buildings.get(server, e.getKey()) == null).toList();
+            if (!unlinked.isEmpty()) {
+                g.add(Row.section("Unlinked Counters"));
+                for (var e : unlinked) {
+                    String cid = e.getKey();
+                    g.add(Row.row("minecraft:lectern", cid, Buildings.pretty(e.getValue().kind), GREY));
+                    g.add(Row.button("Remove " + cid, Row.confirm("Remove Counter " + cid + "?", "This counter isn't attached to a building. Removing it unlinks it from the market list.", "Remove", "gov counter remove " + cid)));
+                }
+            }
+        }
+
         g.add(Row.section("Donate"));
         g.add(Row.input("Plex to Give", "", "Donate", Row.confirm("Donate {} Plex?", "It goes into the treasury and can't be taken back.", "Donate", "gov donate {}")));
         return g;
@@ -193,6 +206,12 @@ final class GovMenu {
             case "settings" -> {
                 rows.add(Row.heading("Settings", "", GREY));
                 rows.add(Row.input("Name", name, "gov building " + id + " name {}"));
+                rows.add(Row.section("Plot"));
+                int[] bx = Buildings.box(b);
+                rows.add(Row.row("minecraft:grass_block", "Bounds", bx != null ? Buildings.boxSize(bx) + " Box" : Buildings.chunks(b).size() + (Buildings.chunks(b).size() == 1 ? " Chunk" : " Chunks"), WHITE));
+                rows.add(Row.button("Show Plot", "gov building " + id + " showplot"));
+                if (Government.can(server, p.getUUID(), Buildings.perm(kind)))
+                    rows.add(Row.button("Resize Plot (2 Clicks)", "gov building " + id + " resize"));
                 rows.add(Row.section(""));
                 if (kind.equals("market") || kind.equals("farm") || kind.equals("bank")) rows.add(Row.button("Replace the Counter Book", makeBook(id, name)));
                 if (kind.equals("bank") && Government.can(server, p.getUUID(), Role.Perm.BANK))
@@ -240,7 +259,8 @@ final class GovMenu {
         rows.add(Row.heading("Storage", "", GREY));
         boolean bankPower = Government.can(server, p.getUUID(), Buildings.perm("bank"));
         var areas = StorageMarker.areas(server, id);
-        if (runs && !areas.isEmpty()) rows.add(Row.action("Show Areas", "gov building " + id + " areas"));
+        if (runs) rows.add(Row.action("Show Plot", "gov building " + id + " showplot"));
+        if (runs && !areas.isEmpty()) rows.add(Row.button("Show Areas", "gov building " + id + " areas"));
         for (String job : StorageMarker.jobs(kind)) {
             String label = StorageMarker.label(job);
             boolean marks = runs && (!job.equals("vault") || bankPower);
@@ -280,18 +300,23 @@ final class GovMenu {
         b.add(Row.back("Government", ""));
         b.add(Row.heading("New Building", "", WHITE));
         int picked = dev.neoplex.core.land.Plots.PICKED.getOrDefault(p.getUUID(), List.of()).size();
-        b.add(Row.note(picked > 0 ? "On the " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked."
-                : "On the government chunk you're standing on. For more, pick chunks on the Land map first."));
+        b.add(Row.note("Click two opposite corners on government land to mark the exact 3D plot, so multiple buildings can share a chunk or floor."));
         String[][] kinds = {
                 {"market", "Buys and sells raw materials"},
                 {"farm", "Crops, food and drinks"},
                 {"bank", "Deposits, withdrawals and receipts"},
                 {"warehouse", "Vaults that hold market stock"},
                 {"dock", "Where shipments leave for the Mainland"}};
+        b.add(Row.section("Mark Corners (2 Clicks)"));
+        for (String[] k : kinds) {
+            if (!Government.can(server, p.getUUID(), Buildings.perm(k[0]))) continue;
+            b.add(Row.link(icon(k[0]), Buildings.pretty(k[0]), k[1], GREY, "gov building newbox " + k[0]));
+        }
+        b.add(Row.section(picked > 0 ? "Or Use Picked Chunks (" + picked + ")" : "Or Use This Chunk"));
         for (String[] k : kinds) {
             if (!Government.can(server, p.getUUID(), Buildings.perm(k[0]))) continue;
             String pretty = Buildings.pretty(k[0]);
-            b.add(Row.link(icon(k[0]), pretty, k[1], GREY, Row.confirm("Make This Plot a " + pretty + "?",
+            b.add(Row.link(icon(k[0]), pretty + " (Chunk Plot)", k[1], GREY, Row.confirm("Make This Plot a " + pretty + "?",
                     (picked > 0 ? "The " + picked + (picked == 1 ? " chunk" : " chunks") + " you picked become" : "The government chunk you're standing on becomes") + " a " + pretty + ". You can name it and link storage next.",
                     "Make It a " + pretty, "gov building new " + k[0])));
         }
