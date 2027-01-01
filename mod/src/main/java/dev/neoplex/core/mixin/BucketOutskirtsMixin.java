@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Strangers can't scoop up or pour out water and lava in someone's Outskirts. */
-@Mixin(value = BucketItem.class, remap = false)
+@Mixin(BucketItem.class)
 public abstract class BucketOutskirtsMixin {
     @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;mayInteract(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z"))
     private boolean neoplex$scoop(Level level, Player player, BlockPos pos, Operation<Boolean> original) {

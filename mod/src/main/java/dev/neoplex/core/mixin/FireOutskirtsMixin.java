@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Fire never burns blocks away in the Outskirts. */
-@Mixin(value = FireBlock.class, remap = false)
+@Mixin(FireBlock.class)
 public abstract class FireOutskirtsMixin {
     @Inject(method = "checkBurnOut", at = @At("HEAD"), cancellable = true)
     private void neoplex$outskirts(Level level, BlockPos pos, int chance, RandomSource random, int age, Direction face, CallbackInfo ci) {

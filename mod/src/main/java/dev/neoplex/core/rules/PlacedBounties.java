@@ -120,7 +120,10 @@ public final class PlacedBounties {
         addHeld(d, -n);
         UUID placer = b.getUUID("placer");
         if (placer.equals(GOV)) d.treasury += n;
-        else dev.neoplex.core.economy.Statement.credit(server, placer, dev.neoplex.core.economy.Statement.Kind.REFUND, n, 0, "Bounty on " + b.getString("targetName"));
+        else {
+            long put = dev.neoplex.core.economy.Statement.credit(server, placer, dev.neoplex.core.economy.Statement.Kind.REFUND, n, 0, "Bounty on " + b.getString("targetName"));
+            if (put < n) d.treasury += n - put; // never silently destroy overflow at bank cap
+        }
         Treasury.flow(server, Treasury.BOUNTY_HELD, -n);
     }
 
@@ -151,9 +154,10 @@ public final class PlacedBounties {
             if (killer.equals(placer) || Opac.sameParty(server, killer, placer) || Opac.sameParty(server, killer, victim.getUUID())) continue;
             long n = b.getLong("amount");
             addHeld(d, -n);
-            dev.neoplex.core.economy.Statement.credit(server, killer, dev.neoplex.core.economy.Statement.Kind.BOUNTY, n);
-            Treasury.flow(server, Treasury.BOUNTY, n);
-            won += n;
+            long put = dev.neoplex.core.economy.Statement.credit(server, killer, dev.neoplex.core.economy.Statement.Kind.BOUNTY, n);
+            if (put < n) d.treasury += n - put;
+            Treasury.flow(server, Treasury.BOUNTY, put);
+            won += put;
             l.remove(i);
         }
         if (won == 0) return;

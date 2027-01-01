@@ -82,6 +82,11 @@ public final class NumismaticsEconomy implements Economy {
         return put;
     }
 
+    @Override
+    public long bankRoom(UUID player) {
+        return Math.max(0, Integer.MAX_VALUE - (long) account(player).getBalance());
+    }
+
     private static int valueOf(ItemStack stack) {
         if (stack.isEmpty()) return 0;
         Integer v = COINS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
