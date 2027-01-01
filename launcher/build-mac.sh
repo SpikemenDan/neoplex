@@ -25,6 +25,7 @@ if [ "$CHANNEL" = beta ]; then
   EXEC="Neoplex${NAME}Beta"
   ID="$ID.beta"
   OUT="Neoplex-$NAME-Beta-Mac.zip"
+  ICON="$ICON-beta"
 fi
 APP="dist/$APP_NAME.app"
 export CGO_ENABLED=1 MACOSX_DEPLOYMENT_TARGET=12.0

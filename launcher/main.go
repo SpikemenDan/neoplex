@@ -25,6 +25,9 @@ var version = "dev"
 //go:embed assets/icon128.png
 var profileIcon []byte
 
+//go:embed assets/icon128-beta.png
+var betaProfileIcon []byte
+
 type phase int
 
 const (
@@ -79,7 +82,14 @@ func main() {
 	if !core.SingleInstance() {
 		return
 	}
-	c, err := core.New("data:image/png;base64," + base64.StdEncoding.EncodeToString(profileIcon))
+	iconData := profileIcon
+	winIcon := look.PlayerIcon
+	if core.IsBeta() {
+		look.UseBetaTheme()
+		iconData = betaProfileIcon
+		winIcon = look.BetaPlayerIcon
+	}
+	c, err := core.New("data:image/png;base64," + base64.StdEncoding.EncodeToString(iconData))
 	if err != nil {
 		panic(err)
 	}
@@ -92,7 +102,7 @@ func main() {
 		l.m.branch = c.PackBranch()
 		l.m.branches = []string{l.m.branch}
 	}
-	fixed := look.NewFixed(l.win, core.PlayerTitle(), look.PlayerIcon)
+	fixed := look.NewFixed(l.win, core.PlayerTitle(), winIcon)
 	go l.checkOnline()
 	go func() {
 		if err := l.run(fixed); err != nil {

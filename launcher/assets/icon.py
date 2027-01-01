@@ -18,3 +18,9 @@ for im, name, n in ((player, "icon", 512), (player, "icon128", 128), (host, "ser
     im.resize((n, n), Image.LANCZOS).save(f"{HERE}/{name}.png")
 for im, name in ((player, "player64"), (host, "host64")):  # in the title bar
     im.resize((64, 64), Image.LANCZOS).save(f"{HERE}/../look/assets/{name}.png")
+
+beta_player, beta_host = draw((47, 111, 235), "white"), draw((27, 36, 48), (90, 146, 255))
+for im, name, n in ((beta_player, "icon-beta", 512), (beta_player, "icon128-beta", 128), (beta_host, "server-beta", 512)):
+    im.resize((n, n), Image.LANCZOS).save(f"{HERE}/{name}.png")
+for im, name in ((beta_player, "player64-beta"), (beta_host, "host64-beta")):
+    im.resize((64, 64), Image.LANCZOS).save(f"{HERE}/../look/assets/{name}.png")

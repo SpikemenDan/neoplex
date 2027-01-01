@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"runtime"
-	"slices"
 	"strings"
 	"time"
 
@@ -37,9 +36,9 @@ type ui struct {
 	force, stopClose, stay                            widget.Clickable
 	action, update, repair, folder, log               widget.Clickable
 	toggle                                            widget.Clickable // the console
-	dir, less, more        widget.Clickable
-	prevBranch, nextBranch widget.Clickable
-	auto                   look.Check
+	dir, less, more widget.Clickable
+	branchDD        look.DropdownState
+	auto            look.Check
 
 	console bool
 	list    widget.List
@@ -193,23 +192,6 @@ func (u *ui) handle(gtx layout.Context, v view) {
 	}
 	if u.more.Clicked(gtx) && free && *mem < core.MaxServerMB {
 		*mem += 1024
-	}
-	if core.IsBeta() && free && len(v.branches) > 1 {
-		step := 0
-		if u.prevBranch.Clicked(gtx) {
-			step = -1
-		} else if u.nextBranch.Clicked(gtx) {
-			step = 1
-		}
-		if step != 0 {
-			i := slices.Index(v.branches, v.branch)
-			if i < 0 {
-				i = 0
-			}
-			next := (i + step + len(v.branches)) % len(v.branches)
-			h.setBranch(v.branches[next])
-			return
-		}
 	}
 	if *mem != old {
 		if err := h.core.SaveSettings(); err != nil {
@@ -367,13 +349,18 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 				if name == "" {
 					name = core.PackBranch()
 				}
-				if len(name) > 20 {
-					name = name[:19] + "…"
+				branches := v.branches
+				if len(branches) == 0 {
+					branches = []string{name}
 				}
 				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 					layout.Rigid(mem),
 					layout.Rigid(layout.Spacer{Width: 20}.Layout),
-					layout.Rigid(u.Stepper("Branch", " "+name+" ", &u.prevBranch, &u.nextBranch)),
+					layout.Rigid(u.Dropdown("Branch", name, branches, &u.branchDD, func(picked string) {
+						if picked != v.branch {
+							h.setBranch(picked)
+						}
+					})),
 				)
 			}))
 	}

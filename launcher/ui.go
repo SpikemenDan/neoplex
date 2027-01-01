@@ -30,9 +30,9 @@ type ui struct {
 	action     widget.Clickable
 	update     widget.Clickable
 	repair     widget.Clickable
-	less, more             widget.Clickable
-	prevBranch, nextBranch widget.Clickable
-	optional               map[string]*look.Check
+	less, more widget.Clickable
+	branchDD   look.DropdownState
+	optional   map[string]*look.Check
 	gameDir    widget.Clickable
 	mcDir      widget.Clickable
 	openMC     widget.Clickable
@@ -98,7 +98,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		Main:   u.MainButton(s.click, s.label, s.quiet),
 		Footer: func(gtx layout.Context) layout.Dimensions { return u.footer(gtx, v) },
 	}
-	if !s.wide && len(v.options) > 0 {
+	if !s.wide && !core.IsBeta() && len(v.options) > 0 {
 		w.Options = u.mods(v)
 	}
 	return w.Layout(gtx)
@@ -154,23 +154,6 @@ func (u *ui) handle(gtx layout.Context, v view) {
 	}
 	if u.more.Clicked(gtx) && !busy && s.MemoryMB < 16384 {
 		s.MemoryMB += 1024
-	}
-	if core.IsBeta() && !busy && len(v.branches) > 1 {
-		step := 0
-		if u.prevBranch.Clicked(gtx) {
-			step = -1
-		} else if u.nextBranch.Clicked(gtx) {
-			step = 1
-		}
-		if step != 0 {
-			i := slices.Index(v.branches, v.branch)
-			if i < 0 {
-				i = 0
-			}
-			next := (i + step + len(v.branches)) % len(v.branches)
-			u.l.setBranch(v.branches[next])
-			return
-		}
 	}
 	for id, w := range u.optional {
 		if !w.Click.Clicked(gtx) || busy {
@@ -305,13 +288,18 @@ func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	if name == "" {
 		name = core.PackBranch()
 	}
-	if len(name) > 20 {
-		name = name[:19] + "…"
+	branches := v.branches
+	if len(branches) == 0 {
+		branches = []string{name}
 	}
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 		layout.Rigid(mem),
 		layout.Rigid(layout.Spacer{Width: 20}.Layout),
-		layout.Rigid(u.Stepper("Branch", " "+name+" ", &u.prevBranch, &u.nextBranch)),
+		layout.Rigid(u.Dropdown("Branch", name, branches, &u.branchDD, func(picked string) {
+			if picked != v.branch {
+				u.l.setBranch(picked)
+			}
+		})),
 	)
 }
 

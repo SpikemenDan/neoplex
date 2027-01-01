@@ -98,7 +98,12 @@ func main() {
 			c.Log("start with the PC: %v", err)
 		}
 	}
-	fixed := look.NewFixed(h.win, core.ServerTitle(), look.HostIcon)
+	winIcon := look.HostIcon
+	if core.IsBeta() {
+		look.UseBetaTheme()
+		winIcon = look.BetaHostIcon
+	}
+	fixed := look.NewFixed(h.win, core.ServerTitle(), winIcon)
 	go h.opened()
 	go h.watchSetup()
 	go func() {

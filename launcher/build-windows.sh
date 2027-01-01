@@ -21,6 +21,7 @@ OUT="Neoplex-$NAME"
 if [ "$CHANNEL" = beta ]; then
   PRODUCT="Neoplex $NAME Beta"
   OUT="Neoplex-$NAME-Beta"
+  ICON="$ICON-beta"
 fi
 go run github.com/tc-hib/go-winres@v0.3.3 simply --arch amd64 --icon assets/$ICON.png --manifest gui --out $SRC/rsrc \
   --product-name "$PRODUCT" --file-description "$PRODUCT" --original-filename "$OUT.exe" \

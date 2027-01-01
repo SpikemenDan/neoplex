@@ -26,6 +26,10 @@ var (
 	PlayerIcon []byte
 	//go:embed assets/host64.png
 	HostIcon []byte
+	//go:embed assets/player64-beta.png
+	BetaPlayerIcon []byte
+	//go:embed assets/host64-beta.png
+	BetaHostIcon []byte
 )
 
 // titleBar is the strip on top of the window where the app draws it itself.

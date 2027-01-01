@@ -31,6 +31,22 @@ var (
 		"..##..",
 		"..##..",
 	}
+	downCaretIcon = []string{
+		"......",
+		"######",
+		".####.",
+		"..##..",
+		"......",
+		"......",
+	}
+	upCaretIcon = []string{
+		"......",
+		"..##..",
+		".####.",
+		"######",
+		"......",
+		"......",
+	}
 )
 
 // blocks draws an icon centered in a square of the given size. Squares are

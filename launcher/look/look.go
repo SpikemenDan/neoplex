@@ -47,6 +47,13 @@ var (
 	Red       = RGB(0xB3261E)
 )
 
+// UseBetaTheme switches the shared accent palette to Cobalt Blue for the beta launcher and server.
+// Call before New().
+func UseBetaTheme() {
+	Coral = RGB(0x2F6FEB)
+	CoralText = RGB(0x1E4EB0)
+}
+
 // Mono is for commands and logs, because Bungee has no small letters.
 const Mono = font.Typeface("Exo 2")
 
@@ -260,6 +267,128 @@ func (l *Look) Stepper(label, value string, less, more *widget.Clickable) layout
 				call := m.Stop()
 				paint.FillShape(gtx.Ops, Line, clip.Rect{Max: d.Size}.Op())
 				call.Add(gtx.Ops)
+				return d
+			}),
+		)
+	}
+}
+
+// DropdownState holds click and scroll state for a drop-up selector.
+type DropdownState struct {
+	Open   bool
+	Toggle widget.Clickable
+	List   widget.List
+	items  []widget.Clickable
+}
+
+// Dropdown renders a labeled selector button that opens a scrollable drop-up menu above it.
+func (l *Look) Dropdown(label, value string, options []string, st *DropdownState, onPick func(string)) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		if len(st.items) != len(options) {
+			st.items = make([]widget.Clickable, len(options))
+		}
+		st.List.Axis = layout.Vertical
+		if st.Toggle.Clicked(gtx) {
+			st.Open = !st.Open
+		}
+		if st.Open {
+			for i := range options {
+				if st.items[i].Clicked(gtx) {
+					st.Open = false
+					if onPick != nil {
+						onPick(options[i])
+					}
+					break
+				}
+			}
+		}
+		shown := value
+		if len(shown) > 22 {
+			shown = shown[:21] + "…"
+		}
+		caret := downCaretIcon
+		if st.Open {
+			caret = upCaretIcon
+		}
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			layout.Rigid(l.Text(14, Ink, label)),
+			layout.Rigid(layout.Spacer{Width: 14}.Layout),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				m := op.Record(gtx.Ops)
+				d := FocusRing(gtx, &st.Toggle, func(gtx layout.Context) layout.Dimensions {
+					return st.Toggle.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+						semantic.Button.Add(gtx.Ops)
+						semantic.DescriptionOp(label + " dropdown").Add(gtx.Ops)
+						d := layout.Inset{Left: 12, Right: 10, Top: 7, Bottom: 7}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+							return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+								layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+									gtx.Constraints.Min.X = gtx.Dp(110)
+									t := material.Label(l.Theme, 13, shown)
+									t.Color = Ink
+									return t.Layout(gtx)
+								}),
+								layout.Rigid(layout.Spacer{Width: 10}.Layout),
+								layout.Rigid(blocks(caret, 9, Ink)),
+							)
+						})
+						defer clip.Rect{Max: d.Size}.Push(gtx.Ops).Pop()
+						pointer.CursorPointer.Add(gtx.Ops)
+						return d
+					})
+				})
+				call := m.Stop()
+				paint.FillShape(gtx.Ops, Line, clip.Rect{Max: d.Size}.Op())
+				call.Add(gtx.Ops)
+
+				if st.Open && len(options) > 0 {
+					popupW := max(d.Size.X, gtx.Dp(210))
+					rowH := gtx.Dp(30)
+					visible := min(len(options), 7)
+					popupH := visible * rowH
+					popRec := op.Record(gtx.Ops)
+					off := op.Offset(image.Pt(0, -popupH-gtx.Dp(4))).Push(gtx.Ops)
+					pgtx := gtx
+					pgtx.Constraints = layout.Exact(image.Pt(popupW, popupH))
+					// Subtle outer border + white menu background
+					paint.FillShape(pgtx.Ops, RGB(0xD6D2CC), clip.Rect{Max: image.Pt(popupW, popupH)}.Op())
+					inner := op.Offset(image.Pt(1, 1)).Push(pgtx.Ops)
+					igtx := pgtx
+					igtx.Constraints = layout.Exact(image.Pt(popupW-2, popupH-2))
+					paint.FillShape(igtx.Ops, White, clip.Rect{Max: igtx.Constraints.Max}.Op())
+					material.List(l.Theme, &st.List).Layout(igtx, len(options), func(gtx layout.Context, i int) layout.Dimensions {
+						opt := options[i]
+						active := opt == value
+						bg := White
+						fg := Ink
+						if active {
+							bg = Coral
+							fg = White
+						} else if st.items[i].Hovered() {
+							bg = Line
+						}
+						return st.items[i].Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+							size := image.Pt(gtx.Constraints.Max.X, rowH)
+							paint.FillShape(gtx.Ops, bg, clip.Rect{Max: size}.Op())
+							layout.Inset{Left: 10, Right: 10}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+								gtx.Constraints.Min = image.Pt(0, rowH)
+								return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+									layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+										t := material.Label(l.Theme, 12, opt)
+										t.Color = fg
+										t.MaxLines = 1
+										return t.Layout(gtx)
+									}),
+								)
+							})
+							defer clip.Rect{Max: size}.Push(gtx.Ops).Pop()
+							pointer.CursorPointer.Add(gtx.Ops)
+							return layout.Dimensions{Size: size}
+						})
+					})
+					inner.Pop()
+					off.Pop()
+					op.Defer(gtx.Ops, popRec.Stop())
+				}
 				return d
 			}),
 		)
