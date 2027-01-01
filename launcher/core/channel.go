@@ -159,34 +159,56 @@ func FetchBranches(ctx context.Context) []string {
 	return fetchBranches(ctx, branchesAPIURL)
 }
 
-func fetchBranches(ctx context.Context, apiURL string) []string {
-	out := []string{betaPackBranch}
-	req, err := http.NewRequestWithContext(ctx, "GET", apiURL, nil)
-	if err != nil {
-		return out
-	}
-	req.Header.Set("User-Agent", userAgent)
-	req.Header.Set("Accept", "application/vnd.github+json")
-	res, err := client.Do(req)
-	if err != nil {
-		return out
-	}
-	defer res.Body.Close()
-	if res.StatusCode != http.StatusOK {
-		return out
-	}
-	var branches []struct {
-		Name string `json:"name"`
-	}
-	if err := json.NewDecoder(res.Body).Decode(&branches); err != nil {
-		return out
-	}
-	var rest []string
-	for _, b := range branches {
-		if b.Name == betaPackBranch || b.Name == "gh-pages" || !ValidBranch(b.Name) || slices.Contains(rest, b.Name) {
+func nextPageURL(linkHeader string) string {
+	for _, part := range strings.Split(linkHeader, ",") {
+		part = strings.TrimSpace(part)
+		if !strings.Contains(part, `rel="next"`) {
 			continue
 		}
-		rest = append(rest, b.Name)
+		start := strings.IndexByte(part, '<')
+		end := strings.IndexByte(part, '>')
+		if start >= 0 && end > start+1 {
+			return part[start+1 : end]
+		}
+	}
+	return ""
+}
+
+func fetchBranches(ctx context.Context, apiURL string) []string {
+	out := []string{betaPackBranch}
+	var rest []string
+	nextURL := apiURL
+	for page := 0; nextURL != "" && page < 10; page++ {
+		req, err := http.NewRequestWithContext(ctx, "GET", nextURL, nil)
+		if err != nil {
+			break
+		}
+		req.Header.Set("User-Agent", userAgent)
+		req.Header.Set("Accept", "application/vnd.github+json")
+		res, err := client.Do(req)
+		if err != nil {
+			break
+		}
+		if res.StatusCode != http.StatusOK {
+			res.Body.Close()
+			break
+		}
+		var branches []struct {
+			Name string `json:"name"`
+		}
+		err = json.NewDecoder(res.Body).Decode(&branches)
+		link := res.Header.Get("Link")
+		res.Body.Close()
+		if err != nil {
+			break
+		}
+		for _, b := range branches {
+			if b.Name == betaPackBranch || b.Name == "gh-pages" || !ValidBranch(b.Name) || slices.Contains(rest, b.Name) {
+				continue
+			}
+			rest = append(rest, b.Name)
+		}
+		nextURL = nextPageURL(link)
 	}
 	slices.Sort(rest)
 	return append(out, rest...)

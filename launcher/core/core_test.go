@@ -403,7 +403,7 @@ func TestPlayerFilesAreNeverOverwritten(t *testing.T) {
 	own := filepath.Join(dir, "mods", "a.jar")
 	os.MkdirAll(filepath.Dir(own), 0o755)
 	os.WriteFile(own, []byte("player's"), 0o644)
-	if _, err := Sync(context.Background(), p, nil, dir, filepath.Join(dir, stateName), filepath.Join(mc, "tmp"), false, quiet); err != nil {
+	if _, err := Sync(context.Background(), p, nil, dir, filepath.Join(dir, stateFileName()), filepath.Join(mc, "tmp"), false, quiet); err != nil {
 		t.Fatal(err)
 	}
 	for path, want := range map[string]string{own: "ours", own + ".old1": "player's", mine: "mine"} {

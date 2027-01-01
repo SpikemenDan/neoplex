@@ -11,7 +11,13 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Corner display:** the big one is back, tidied up. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars. Your balance no longer shows .00.
 - **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
 - **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
-- **Farmer's market:** each food sells in one form, the one that stacks. Most sell whole, not as slices or cuts, and tarts, pudding and bread loaves join them. Cake, ube cake and leche flan sell as slices.
+- **Farmer's market:** each food sells in one form, the one that stacks. Most sell whole, not as slices or cuts, and tarts, pudding and bread loaves join them. Cake, ube cake and leche flan now stack to 64 and sell whole too, and chocolate, linzer and glowberry tarts and pudding are worth 3 Plex each.
+- **Government market:** granite, diorite, andesite, brick, bricks, mud, moss, grass blocks, deepslate, stone, terracotta, dripstone, rooted dirt, podzol, mycelium, packed mud, mud bricks, nether brick, dark prismarine, sea lanterns and Create/Meadow stone variants now trade. Whole clay blocks left (clay balls stay).
+- **Anvils:** prices no longer ramp up with prior uses and "Too Expensive" is gone on both vanilla and backpack anvils. Repairs cost 2 levels per material, merging two worn items costs 2, renaming costs 2, and enchanting scales with enchantment rarity and level.
+- **Plex symbol:** balances show the custom even-legs Plex symbol alongside "Plex" (corner display, Status, bank balance, purse), while price lists and compact rows show the symbol alone. Logs and Discord stay plain "Plex".
+- **Counter books:** re-making or replacing a counter book on an existing building is now hardened against crashes (32-character title cap, null/stale guards, minimal fallback if page filling fails).
+- **Government buildings:** buildings can now be marked by two 3D corners (`Mark Corners`) instead of reserving whole chunks, so multiple buildings can share a chunk or floor.
+- **Purse & J-menu:** click/drag coins onto the purse pouch/card or shift-click inventory coins in; remaining admin tools and unlinked counters are now in the J menu (`Admin → Tools`, `Government`).
 - **Treasurer:** the Economist and Treasurer are one role now. The Treasurer also makes the price and setting changes a justice approves.
 - **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
 - **Gathering quests:** crops, flowers, saplings, fish and mob drops count what you harvest, catch and kill, and what farms on your land make, instead of what you're holding. Finished quests stay finished.

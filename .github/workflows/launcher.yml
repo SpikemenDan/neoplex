@@ -198,6 +198,18 @@ jobs:
           $open | Stop-Process
           if ($now -ne $latest) { throw "Still version $now, not $latest" }
           if ($open.Count -ne 1) { throw "$($open.Count) copies are open after the update" }
+      - name: Smoke test the beta launcher
+        shell: pwsh
+        run: |
+          $betaLog = "$env:APPDATA/Neoplex Beta/launcher.log"
+          if (Test-Path $betaLog) { Remove-Item $betaLog }
+          Start-Process dist/Neoplex-Launcher-Beta.exe
+          Start-Sleep 8
+          $betaProc = Get-Process Neoplex-Launcher-Beta -ErrorAction Ignore
+          if (-not $betaProc) { throw "Neoplex-Launcher-Beta.exe closed by itself" }
+          $betaProc | Stop-Process
+          if (-not (Test-Path $betaLog)) { throw "Beta launcher wrote no log at $betaLog" }
+          Get-Content $betaLog
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -260,6 +272,17 @@ jobs:
           [ "$now" = "$latest" ] || { echo "Still version $now, not $latest"; exit 1; }
           codesign --verify --strict "$app"
           [ "$(pgrep -f "$app" | wc -l)" -eq 1 ] || { echo "Not exactly one copy is open"; exit 1; }
+      - name: Smoke test the beta launcher on Mac
+        run: |
+          mkdir /tmp/beta && ditto -x -k dist/Neoplex-Launcher-Beta-Mac.zip /tmp/beta
+          bapp="/tmp/beta/Neoplex Launcher Beta.app"
+          codesign --verify --strict --verbose=2 "$bapp"
+          open "$bapp"
+          sleep 8
+          cat "$HOME/Library/Application Support/Neoplex Beta/launcher.log"
+          pgrep -f "Neoplex Launcher Beta.app" || { echo "Beta app closed by itself"; exit 1; }
+          pkill -f "Neoplex Launcher Beta.app"
+          rm -rf /tmp/beta
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -342,6 +365,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -yq gcc pkg-config libwayland-dev libx11-dev libx11-xcb-dev libxkbcommon-x11-dev libxcursor-dev libxfixes-dev libegl-dev libgles-dev libvulkan-dev
       - run: ./build-linux.sh && ./build-linux.sh beta
+      - run: tar -tzf dist/Neoplex-Server-Beta-Linux.tar.gz | grep -q "neoplex-server-beta"
       - run: go vet ./core ./server/... && go test ./core
       - uses: actions/upload-artifact@v7
         with:

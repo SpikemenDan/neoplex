@@ -265,17 +265,38 @@ func errNoLauncher() error {
 		Label: "Get Minecraft Launcher", URL: DownloadURL}
 }
 
-// newerThan compares versions such as 1.10.0 and 1.9.2.
+// newerThan compares semantic versions such as 1.10.0 and 1.9.2, and treats
+// pre-release suffixes (for example 1.5.2-rc1) as older than the final release.
 func newerThan(a, b string) bool {
-	parts := func(v string) []int {
-		var n []int
-		for _, p := range strings.Split(v, ".") {
-			i, _ := strconv.Atoi(p)
-			n = append(n, i)
+	parse := func(v string) (nums []int, pre string, ok bool) {
+		core, suffix, _ := strings.Cut(v, "-")
+		if core == "" {
+			return nil, "", false
 		}
-		return n
+		for _, p := range strings.Split(core, ".") {
+			i, err := strconv.Atoi(p)
+			if err != nil || i < 0 {
+				return nil, "", false
+			}
+			nums = append(nums, i)
+		}
+		return nums, suffix, true
 	}
-	return slices.Compare(parts(a), parts(b)) > 0
+	an, ap, aok := parse(a)
+	bn, bp, bok := parse(b)
+	if !aok || !bok {
+		return false
+	}
+	if c := slices.Compare(an, bn); c != 0 {
+		return c > 0
+	}
+	if ap == "" && bp != "" {
+		return true
+	}
+	if ap != "" && bp == "" {
+		return false
+	}
+	return ap > bp
 }
 
 // NewerLauncher returns the latest released version if it isn't this one.

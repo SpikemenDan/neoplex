@@ -153,3 +153,47 @@ func TestBranchHelpersAndFetch(t *testing.T) {
 		t.Fatalf("fallback: got %v, want [beta]", fb)
 	}
 }
+
+func TestFetchBranchesPagination(t *testing.T) {
+	var pageSrv *httptest.Server
+	pageSrv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Query().Get("page") == "2" {
+			_, _ = w.Write([]byte(`[{"name": "dev/sonic/204-ui"}]`))
+			return
+		}
+		w.Header().Set("Link", `<`+pageSrv.URL+`?page=2>; rel="next"`)
+		_, _ = w.Write([]byte(`[{"name": "beta"}, {"name": "main"}]`))
+	}))
+	defer pageSrv.Close()
+
+	got := fetchBranches(context.Background(), pageSrv.URL)
+	want := []string{"beta", "dev/sonic/204-ui", "main"}
+	if len(got) != len(want) {
+		t.Fatalf("paginated fetchBranches: got %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("paginated fetchBranches[%d]: got %v, want %v", i, got, want)
+		}
+	}
+}
+
+func TestNewerThan(t *testing.T) {
+	cases := []struct {
+		a, b string
+		want bool
+	}{
+		{"1.10.0", "1.9.2", true},
+		{"1.5.1", "1.5.1", false},
+		{"1.5.2", "1.5.2-rc1", true},
+		{"1.5.2-rc1", "1.5.2", false},
+		{"1.5.2-rc2", "1.5.2-rc1", true},
+		{"bad", "1.0.0", false},
+	}
+	for _, tc := range cases {
+		if got := newerThan(tc.a, tc.b); got != tc.want {
+			t.Errorf("newerThan(%q, %q) = %v, want %v", tc.a, tc.b, got, tc.want)
+		}
+	}
+}

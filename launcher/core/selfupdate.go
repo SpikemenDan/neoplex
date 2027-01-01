@@ -9,8 +9,6 @@ import (
 	"strings"
 )
 
-const releaseFiles = "https://github.com/SpikemenDan/neoplex/releases/download/" + tagPrefix
-
 // Product is which of our two apps this is: "Launcher" for players or
 // "Server" for the host. Each main sets it before anything else.
 var Product = "Launcher"
