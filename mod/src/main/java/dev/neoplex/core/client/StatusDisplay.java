@@ -47,7 +47,7 @@ public final class StatusDisplay {
     static final KeyMapping MENU = new KeyMapping("Neoplex menu",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "Neoplex");
 
-    @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
     public static final class ModEvents {
         @SubscribeEvent
         public static void layers(RegisterGuiLayersEvent e) {

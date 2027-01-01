@@ -239,7 +239,7 @@ public final class RecruitsLook {
         public static void after(ScreenEvent.Render.Post e) { on = PanelStyle.on = false; }
     }
 
-    @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = NeoplexCore.MOD_ID, value = Dist.CLIENT)
     public static final class ModEvents {
         @SubscribeEvent
         public static void packs(AddPackFindersEvent e) {
