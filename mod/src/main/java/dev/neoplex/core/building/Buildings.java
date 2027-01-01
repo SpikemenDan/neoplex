@@ -84,33 +84,32 @@ public final class Buildings {
     public static boolean hasBox(CompoundTag b) { return box(b) != null; }
 
     public static int[] normalizeBox(int x0, int y0, int z0, int x1, int y1, int z1) {
-        return new int[] {Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1), Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)};
+        return BuildingBox.normalize(x0, y0, z0, x1, y1, z1);
     }
 
     public static boolean boxContains(int[] box, int x, int y, int z) {
-        return x >= box[0] && x <= box[3] && y >= box[1] && y <= box[4] && z >= box[2] && z <= box[5];
+        return BuildingBox.contains(box, x, y, z);
     }
 
     public static boolean boxesOverlap(int[] a, int[] b) {
-        return a[0] <= b[3] && a[3] >= b[0] && a[1] <= b[4] && a[4] >= b[1] && a[2] <= b[5] && a[5] >= b[2];
+        return BuildingBox.overlaps(a, b);
     }
 
     public static boolean boxOverlapsChunk(int[] box, int cx, int cz) {
-        int x0 = cx << 4, z0 = cz << 4;
-        return box[0] <= x0 + 15 && box[3] >= x0 && box[2] <= z0 + 15 && box[5] >= z0;
+        return BuildingBox.overlapsChunk(box, cx, cz);
     }
 
     public static long boxVolume(int[] box) {
-        return (long) (box[3] - box[0] + 1) * (box[4] - box[1] + 1) * (box[5] - box[2] + 1);
+        return BuildingBox.volume(box);
     }
 
     public static String boxSize(int[] box) {
-        return (box[3] - box[0] + 1) + "×" + (box[4] - box[1] + 1) + "×" + (box[5] - box[2] + 1);
+        return BuildingBox.size(box);
     }
 
     /** Inclusive chunk bounds {cx0, cz0, cx1, cz1} touched by a box. */
     public static int[] boxChunksBounds(int[] box) {
-        return new int[] {box[0] >> 4, box[2] >> 4, box[3] >> 4, box[5] >> 4};
+        return BuildingBox.chunksBounds(box);
     }
 
     /** The building whose plot holds this block, or null. Corner-based boxes are checked before legacy chunk plots. */
