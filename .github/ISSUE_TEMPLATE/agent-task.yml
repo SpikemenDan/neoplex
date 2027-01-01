@@ -51,6 +51,15 @@ body:
       validations:
         required: true
   - type: textarea
+    id: schema
+    attributes:
+      label: Approved schema
+      description: Paste the confirmed schema table (add/remove/keep, values, exclusions, owned files) so all agents stay aligned.
+      placeholder: |
+        | Area | Change | Details |
+        |---|---|---|
+        | ... | ... | ... |
+  - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
