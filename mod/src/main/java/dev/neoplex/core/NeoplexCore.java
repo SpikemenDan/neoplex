@@ -112,7 +112,6 @@ public final class NeoplexCore {
         dev.neoplex.core.land.Plots.PICKED.clear();
         dev.neoplex.core.rules.QuietLines.resetForNewWorld();
         dev.neoplex.core.market.BaseValues.resetForNewWorld();
-        if (net.neoforged.fml.ModList.get().isLoaded("ftbquests")) dev.neoplex.core.quest.HarvestSteps.resetForNewWorld();
         Perf.reset();
     }
 

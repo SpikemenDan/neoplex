@@ -279,6 +279,7 @@ public final class QuestHarvest {
         LOOT.clear();
         CUTS.clear();
         acting = null;
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbquests")) HarvestSteps.resetForNewWorld();
     }
 
     private QuestHarvest() {}

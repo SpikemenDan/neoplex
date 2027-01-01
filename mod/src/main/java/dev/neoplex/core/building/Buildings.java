@@ -304,8 +304,8 @@ public final class Buildings {
         }
         ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
         for (int i = 0; i < areas.size(); i++) {
-            CompoundTag a = areas.getCompound(i);
-            BlockPos lo = BlockPos.of(a.getLong("lo")), hi = BlockPos.of(a.getLong("hi"));
+            CompoundTag area = areas.getCompound(i);
+            BlockPos lo = BlockPos.of(area.getLong("lo")), hi = BlockPos.of(area.getLong("hi"));
             if (!BuildingBox.contains(bx, lo.getX(), lo.getY(), lo.getZ()) || !BuildingBox.contains(bx, hi.getX(), hi.getY(), hi.getZ()))
                 return "Can't shrink past marked storage Area " + (i + 1) + ". Remove it first.";
         }
@@ -687,7 +687,7 @@ public final class Buildings {
         log(server, id, "Alert: " + alert);
     }
 
-    public static void resetForNewWorld() { ALERTS.clear(); tick = 0; }
+    public static void resetForNewWorld() { ALERTS.clear(); }
 
     private Buildings() {}
 }
