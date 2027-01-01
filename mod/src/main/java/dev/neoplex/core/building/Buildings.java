@@ -130,6 +130,20 @@ public final class Buildings {
         return null;
     }
 
+    /** Whether any government building plot (3D box or legacy chunk) touches this chunk. */
+    public static boolean overlapsChunk(MinecraftServer server, String dim, int cx, int cz) {
+        long c = ChunkPos.asLong(cx, cz);
+        CompoundTag all = all(server);
+        for (String id : all.getAllKeys()) {
+            CompoundTag b = all.getCompound(id);
+            if (!b.getString("dim").equals(dim)) continue;
+            int[] bx = box(b);
+            if (bx != null) { if (boxOverlapsChunk(bx, cx, cz)) return true; }
+            else if (chunks(b).contains(c)) return true;
+        }
+        return false;
+    }
+
     static boolean inPlot(CompoundTag b, String storageKey) {
         if (storageKey == null || storageKey.isEmpty()) return false;
         String[] p = storageKey.split("\\|");
@@ -637,11 +651,16 @@ public final class Buildings {
             Set<String> old = new HashSet<>();
             for (Tag t : before) old.add(t.getAsString());
             ListTag next = new ListTag();
+            Set<String> nextSet = new HashSet<>();
             for (String a : now) {
                 next.add(StringTag.valueOf(a));
+                nextSet.add(a);
                 if (!old.contains(a)) notify(server, id, b, a);
             }
-            b.put("alerted", next);
+            if (!old.equals(nextSet)) {
+                b.put("alerted", next);
+                dirty(server);
+            }
         }
     }
 

@@ -222,7 +222,9 @@ public final class BorderPath {
             int a1 = Math.round(near[b]), a2 = Math.round(near[b + 1]);
             if (a1 < 1 && a2 < 1) continue;
             float x1 = (float) (l.x[b] - camX), z1 = (float) (l.z[b] - camZ), x2 = (float) (l.x[b + 1] - camX), z2 = (float) (l.z[b + 1] - camZ);
-            float y = (float) (l.y[b] + LIFT - camY), len = (float) Math.hypot(x2 - x1, z2 - z1), dx = (x2 - x1) / len, dz = (z2 - z1) / len, w = THICK / 2;
+            float y = (float) (l.y[b] + LIFT - camY), len = (float) Math.hypot(x2 - x1, z2 - z1);
+            if (len < 1e-4f) continue;
+            float dx = (x2 - x1) / len, dz = (z2 - z1) / len, w = THICK / 2;
             quad(to, x1, z1, x2, z2, y, y + THICK, a1, a2);
             to.vertex(x1 + dz * w, y, z1 - dx * w, a1); // the same line lying on the ground
             to.vertex(x2 + dz * w, y, z2 - dx * w, a2);

@@ -272,7 +272,9 @@ public final class Events {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
-        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        PPData d = PPData.get(p.getServer());
+        d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        d.setDirty();
         dev.neoplex.core.gov.Government.forget(p.getUUID());
         if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
             p.getServer().getPlayerList().broadcastSystemMessage(

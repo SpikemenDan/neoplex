@@ -9,6 +9,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -45,7 +46,7 @@ public final class StorageMarker {
     static final int MAX_BLOCKS = 65_536, PLOT_COLOR = 0xFF8559;
 
     private record Pending(String id, String job, BlockPos first, long until) {}
-    private record PlotMark(String kindOrId, boolean resize, BlockPos first, long until) {}
+    private record PlotMark(String kindOrId, boolean resize, BlockPos first, ResourceLocation dim, long until) {}
     private static final Map<UUID, Pending> MARKING = new ConcurrentHashMap<>();
     private static final Map<UUID, Object[]> SHOWING = new ConcurrentHashMap<>(); // {building id, until}
     private static final Map<UUID, PlotMark> PLOT_MARKING = new ConcurrentHashMap<>();
@@ -98,7 +99,7 @@ public final class StorageMarker {
         if (!java.util.Arrays.asList(Buildings.KINDS).contains(kind)) return "There's no building type called " + kind + ".";
         if (!Government.can(server, p.getUUID(), Buildings.perm(kind))) return "Setting up a " + Buildings.pretty(kind) + " needs the " + Buildings.perm(kind).id + " power.";
         MARKING.remove(p.getUUID());
-        PLOT_MARKING.put(p.getUUID(), new PlotMark(kind, false, null, System.currentTimeMillis() + MARK_MS));
+        PLOT_MARKING.put(p.getUUID(), new PlotMark(kind, false, null, null, System.currentTimeMillis() + MARK_MS));
         bar(p, "New " + Buildings.pretty(kind) + ": click the first corner on government land");
         return null;
     }
@@ -111,7 +112,7 @@ public final class StorageMarker {
         if (!Government.can(server, p.getUUID(), Buildings.perm(Buildings.kind(b)))) return "Changing a building's plot needs the " + Buildings.perm(Buildings.kind(b)).id + " power.";
         if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString())) return "That building is in another dimension.";
         MARKING.remove(p.getUUID());
-        PLOT_MARKING.put(p.getUUID(), new PlotMark(id, true, null, System.currentTimeMillis() + MARK_MS));
+        PLOT_MARKING.put(p.getUUID(), new PlotMark(id, true, null, p.serverLevel().dimension().location(), System.currentTimeMillis() + MARK_MS));
         PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
         bar(p, "Resizing " + Buildings.name(b) + ": click the first corner on government land");
         return null;
@@ -145,14 +146,24 @@ public final class StorageMarker {
             MinecraftServer server = p.getServer();
             if (System.currentTimeMillis() > pm.until()) { PLOT_MARKING.remove(p.getUUID()); bar(p, "Plot marking timed out. Start again from the Government menu"); return; }
             BlockPos pos = e.getPos().immutable();
+            ResourceLocation clickDim = p.serverLevel().dimension().location();
             var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
-            if (!Buildings.isGov(claims, p.serverLevel().dimension().location(), pos.getX() >> 4, pos.getZ() >> 4)) {
+            if (!Buildings.isGov(claims, clickDim, pos.getX() >> 4, pos.getZ() >> 4)) {
                 bar(p, "Click a block on government land");
                 return;
             }
             if (pm.first() == null) {
-                PLOT_MARKING.put(p.getUUID(), new PlotMark(pm.kindOrId(), pm.resize(), pos, pm.until()));
+                if (pm.dim() != null && !pm.dim().equals(clickDim)) {
+                    bar(p, "Click the first corner in the same dimension as the building");
+                    return;
+                }
+                PLOT_MARKING.put(p.getUUID(), new PlotMark(pm.kindOrId(), pm.resize(), pos, clickDim, pm.until()));
                 bar(p, "First corner set (" + pos.toShortString() + "). Click the opposite corner");
+                return;
+            }
+            if (pm.dim() != null && !pm.dim().equals(clickDim)) {
+                PLOT_MARKING.remove(p.getUUID());
+                bar(p, "Both corners must be in the same dimension. Plot marking cancelled");
                 return;
             }
             PLOT_MARKING.remove(p.getUUID());
