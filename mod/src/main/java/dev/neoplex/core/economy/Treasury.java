@@ -85,8 +85,17 @@ public final class Treasury {
     /** The government buys from a player and pays in coins, into their purse, also while their bank is below zero. Returns what it paid, which is less if the treasury ran short. */
     public static long payOutCash(MinecraftServer server, String category, net.minecraft.server.level.ServerPlayer player, long amount, int count, String note) {
         long paid = spare(server, category, amount);
-        if (!Purse.enabled()) Statement.credit(server, player.getUUID(), Statement.income(category), paid, count, note);
-        else if (paid > 0) {
+        if (!Purse.enabled()) {
+            long put = Statement.credit(server, player.getUUID(), Statement.income(category), paid, count, note);
+            if (put < paid) {
+                long back = paid - put;
+                PPData d = PPData.get(server);
+                d.treasury += back;
+                flow(server, category, -back);
+                d.setDirty();
+            }
+            return put;
+        } else if (paid > 0) {
             Purse.addValue(player, paid);
             Purse.sync(player);
             Statement.add(server, player.getUUID(), Statement.income(category), paid, count, note);
@@ -94,11 +103,18 @@ public final class Treasury {
         return paid;
     }
 
-    /** The government pays into a player's bank, from the treasury only. Returns what it paid, which is less if the treasury ran short. */
+    /** The government pays into a player's bank, from the treasury only. Returns what it paid, which is less if the treasury ran short or the bank was full. */
     public static long payOut(MinecraftServer server, String category, UUID player, long amount) {
         long paid = spare(server, category, amount);
-        Statement.credit(server, player, Statement.income(category), paid);
-        return paid;
+        long put = Statement.credit(server, player, Statement.income(category), paid);
+        if (put < paid) {
+            long back = paid - put;
+            PPData d = PPData.get(server);
+            d.treasury += back;
+            flow(server, category, -back);
+            d.setDirty();
+        }
+        return put;
     }
 
     /** Takes up to this much out of the treasury to pay someone. */
@@ -157,10 +173,11 @@ public final class Treasury {
 
     public static void create(MinecraftServer server, String category, UUID player, long amount, Statement.Kind kind, String note) {
         if (amount <= 0) return;
+        long put = Statement.credit(server, player, kind, amount, 0, note);
+        if (put <= 0) return;
         PPData d = PPData.get(server);
-        d.issued += amount;
-        Statement.credit(server, player, kind, amount, 0, note);
-        flow(server, category, amount);
+        d.issued += put;
+        flow(server, category, put);
         d.setDirty();
     }
 
@@ -204,7 +221,7 @@ public final class Treasury {
 
     /** Adds to today's total for a ledger category. */
     public static void flow(MinecraftServer server, String category, long amount) {
-        if (amount <= 0) return;
+        if (amount == 0) return;
         PPData d = PPData.get(server);
         d.flows.computeIfAbsent(category, k -> new Series()).add(System.currentTimeMillis() / 86_400_000L, amount);
         d.setDirty();

@@ -36,6 +36,7 @@ public final class BuildingEvents {
             if (last != null && now - last < 60_000) return;
             server.execute(() -> { // after the click: land protection may have kept it closed
                 if (p.containerMenu == p.inventoryMenu) return;
+                OPENED.values().removeIf(at -> now - at >= 60_000);
                 OPENED.put(k, now);
                 Buildings.log(server, id, p.getGameProfile().getName() + " opened the " + s[0]);
             });

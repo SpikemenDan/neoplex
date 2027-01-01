@@ -219,6 +219,7 @@ public final class LandAccess {
     public static boolean noOpening(IPlayerConfigAPI claim, IPlayerConfigOptionSpecAPI<String> option, ResourceLocation dim, BlockPos pos) {
         if (claim == null || !isGov(claim.getPlayerId())) return false;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) return false;
         String who = claim.getEffective(option);
         if (who.equals("N") || who.equals("P") || !options(server, What.CHESTS).contains(option)) return false;
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));

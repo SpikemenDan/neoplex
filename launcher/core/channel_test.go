@@ -189,11 +189,47 @@ func TestNewerThanPreRelease(t *testing.T) {
 		{"1.5.2", "1.5.2-rc1", true},
 		{"1.5.2-rc1", "1.5.2", false},
 		{"1.5.2-rc2", "1.5.2-rc1", true},
+		{"1.5.2-rc10", "1.5.2-rc2", true},
+		{"1.5.2-rc2", "1.5.2-rc10", false},
+		{"1.5.2-beta.10", "1.5.2-beta.2", true},
 		{"bad", "1.0.0", false},
 	}
 	for _, tc := range cases {
 		if got := newerThan(tc.a, tc.b); got != tc.want {
 			t.Errorf("newerThan(%q, %q) = %v, want %v", tc.a, tc.b, got, tc.want)
 		}
+	}
+}
+
+func TestNextPageURLOriginAndBetaOptions(t *testing.T) {
+	base := "https://api.github.com/repos/SpikemenDan/neoplex/branches?per_page=100"
+	good := `<https://api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`
+	if got := nextPageURL(good, base); got != "https://api.github.com/repos/SpikemenDan/neoplex/branches?page=2" {
+		t.Fatalf("expected valid same-origin Link, got %q", got)
+	}
+	for _, bad := range []string{
+		`<https://evil.example/branches?page=2>; rel="next"`,
+		`<http://api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`,
+		`<https://user:pass@api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`,
+		`<javascript:alert(1)>; rel="next"`,
+	} {
+		if got := nextPageURL(bad, base); got != "" {
+			t.Errorf("expected empty URL for %q, got %q", bad, got)
+		}
+	}
+
+	setChannel(t, "beta")
+	if available(Option{ID: "voxy"}) {
+		t.Error("expected voxy hidden in beta")
+	}
+	if available(Option{ID: "sound physics"}) {
+		t.Error("expected sound physics hidden in beta")
+	}
+	if !available(Option{ID: "custom shaders"}) {
+		t.Error("expected unrelated optional mod allowed in beta")
+	}
+	setChannel(t, "release")
+	if !available(Option{ID: "sound physics"}) {
+		t.Error("expected sound physics allowed in release")
 	}
 }

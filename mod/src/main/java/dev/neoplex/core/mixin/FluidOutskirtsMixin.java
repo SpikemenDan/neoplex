@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Lava and water poured outside can't flow into someone's Outskirts. */
-@Mixin(value = FlowingFluid.class, remap = false)
+@Mixin(FlowingFluid.class)
 public abstract class FluidOutskirtsMixin {
     @Inject(method = "canSpreadTo", at = @At("HEAD"), cancellable = true)
     private void neoplex$outskirts(BlockGetter level, BlockPos from, BlockState fromState, Direction dir, BlockPos to, BlockState toState,

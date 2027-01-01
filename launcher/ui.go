@@ -98,7 +98,7 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 		Main:   u.MainButton(s.click, s.label, s.quiet),
 		Footer: func(gtx layout.Context) layout.Dimensions { return u.footer(gtx, v) },
 	}
-	if !s.wide && !core.IsBeta() && len(v.options) > 0 {
+	if !s.wide && len(v.options) > 0 {
 		w.Options = u.mods(v)
 	}
 	return w.Layout(gtx)

@@ -14,8 +14,8 @@ This repository uses GitHub Issues, PRs, and labels to coordinate parallel agent
 Rules:
 - **Ask for the developer name first:** Before creating a branch, claiming an issue, or editing files, **every AI agent must ask the user which developer name (`<name>`) to work under** (if not already provided in the conversation). Use lowercase `dev/<name>/<issue>-<slug>` for the branch — never guess a name or silently default to `agent/`.
 - **Branch off `beta`** for upcoming pack work, or off `main` for live hotfixes.
-- **Avoid permanent personal integration branches** (like long-lived per-person branches); they drift on binary `neoplex-core-*.jar` files and `index.toml` hashes. Test any task branch directly in `Neoplex Launcher Beta` using its `Branch` stepper (or `NEOPLEX_PACK_URL`).
-- **Delete merged/superseded branches** once merged into `beta` or `main` (check open PRs like `#113` before deleting an unmerged branch).
+- **Avoid permanent personal integration branches** (like long-lived per-person branches); they drift on binary `neoplex-core-*.jar` files and `index.toml` hashes. Test any task branch directly in `Neoplex Launcher Beta` using its `Branch` dropdown (or `NEOPLEX_PACK_URL`).
+- **Delete merged/superseded branches** once merged into `beta` or `main` (check open PRs before deleting an unmerged branch).
 - **Never merge an older feature branch's rebuilt `pack/packwiz*/mods/neoplex-core-*.jar` over a newer integration branch.** If two branches modify `mod/`, merge source first and rebuild the JAR **once** on the integration branch, then update `index.toml` and `pack.toml` hashes.
 - Do not open duplicate/parallel draft PRs for already-merged work. Mark replaced PRs with `status:superseded` and close them (or link them to the replacement PR).
 

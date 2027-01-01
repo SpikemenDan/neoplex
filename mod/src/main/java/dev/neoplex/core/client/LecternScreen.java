@@ -316,7 +316,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
     private void account(GuiGraphics g, int x, int y, int w, int mx, int my) {
         heading(g, "Your Account", x, y);
         long balance = data.getLong("bank") - data.getLong("debt");
-        String money = (balance < 0 ? "-" : "") + dev.neoplex.core.rules.PlexSign.SIGN + num(Math.abs(balance));
+        String money = (balance < 0 ? "-" : "") + num(Math.abs(balance)) + dev.neoplex.core.rules.PlexSign.SIGN;
         g.pose().pushPose();
         g.pose().translate(x, y + 18, 0);
         g.pose().scale(2, 2, 1);

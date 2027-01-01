@@ -14,6 +14,8 @@ import (
 	"gioui.org/f32"
 	"gioui.org/font"
 	"gioui.org/font/opentype"
+	"gioui.org/io/event"
+	"gioui.org/io/key"
 	"gioui.org/io/pointer"
 	"gioui.org/io/semantic"
 	"gioui.org/layout"
@@ -275,10 +277,11 @@ func (l *Look) Stepper(label, value string, less, more *widget.Clickable) layout
 
 // DropdownState holds click and scroll state for a drop-up selector.
 type DropdownState struct {
-	Open   bool
-	Toggle widget.Clickable
-	List   widget.List
-	items  []widget.Clickable
+	Open    bool
+	Toggle  widget.Clickable
+	List    widget.List
+	items   []widget.Clickable
+	dismiss byte
 }
 
 // Dropdown renders a labeled selector button that opens a scrollable drop-up menu above it.
@@ -292,19 +295,41 @@ func (l *Look) Dropdown(label, value string, options []string, st *DropdownState
 			st.Open = !st.Open
 		}
 		if st.Open {
+			dismissed := false
+			for {
+				ev, ok := gtx.Event(key.Filter{Name: key.NameEscape})
+				if !ok {
+					break
+				}
+				if ke, ok := ev.(key.Event); ok && ke.State == key.Press {
+					dismissed = true
+				}
+			}
+			for {
+				ev, ok := gtx.Event(pointer.Filter{Target: &st.dismiss, Kinds: pointer.Press})
+				if !ok {
+					break
+				}
+				if pe, ok := ev.(pointer.Event); ok && pe.Kind == pointer.Press {
+					dismissed = true
+				}
+			}
 			for i := range options {
 				if st.items[i].Clicked(gtx) {
 					st.Open = false
-					if onPick != nil {
+					if !dismissed && onPick != nil {
 						onPick(options[i])
 					}
-					break
+					dismissed = true
 				}
+			}
+			if dismissed {
+				st.Open = false
 			}
 		}
 		shown := value
-		if len(shown) > 22 {
-			shown = shown[:21] + "…"
+		if r := []rune(shown); len(r) > 22 {
+			shown = string(r[:21]) + "…"
 		}
 		caret := downCaretIcon
 		if st.Open {
@@ -346,6 +371,9 @@ func (l *Look) Dropdown(label, value string, options []string, st *DropdownState
 					visible := min(len(options), 7)
 					popupH := visible * rowH
 					popRec := op.Record(gtx.Ops)
+					scrim := clip.Rect{Min: image.Pt(-10000, -10000), Max: image.Pt(10000, 10000)}.Push(gtx.Ops)
+					event.Op(gtx.Ops, &st.dismiss)
+					scrim.Pop()
 					off := op.Offset(image.Pt(0, -popupH-gtx.Dp(4))).Push(gtx.Ops)
 					pgtx := gtx
 					pgtx.Constraints = layout.Exact(image.Pt(popupW, popupH))

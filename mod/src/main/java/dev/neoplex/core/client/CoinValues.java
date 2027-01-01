@@ -35,9 +35,13 @@ public final class CoinValues {
         return each == 0 ? null : money((long) each * stack.getCount());
     }
 
-    private static String money(long amount) {
+    private static String raw(long amount) {
         // The currency's name is a server setting, so it isn't known outside a world.
-        return PlexSign.in(Config.SPEC.isLoaded() ? Economies.fmt(amount) : String.format("%,d Plex", amount));
+        return Config.SPEC.isLoaded() ? Economies.fmt(amount) : String.format("%,d Plex", amount);
+    }
+
+    private static String money(long amount) {
+        return PlexSign.in(raw(amount));
     }
 
     /** Swaps Numismatics' "Value: 2 Bevels (16¤)" for the value in Plex, and adds the whole stack's. */
@@ -49,6 +53,6 @@ public final class CoinValues {
         lines.removeIf(l -> l.getContents() instanceof TranslatableContents t && t.getKey().startsWith("item.numismatics.coin.tooltip.value"));
         int count = e.getItemStack().getCount(), at = Math.min(1, lines.size());
         if (count > 1) lines.add(at, Component.literal(money((long) each * count) + " for All " + count).withStyle(ChatFormatting.GRAY));
-        lines.add(at, Component.literal("Worth " + money(each) + (count > 1 ? " Each" : "")).withStyle(s -> s.withColor(0xFF8559)));
+        lines.add(at, Component.literal("Worth " + PlexSign.labeled(raw(each)) + (count > 1 ? " Each" : "")).withStyle(s -> s.withColor(0xFF8559)));
     }
 }

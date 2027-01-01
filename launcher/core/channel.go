@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"regexp"
 	"slices"
 	"strings"
@@ -159,7 +160,11 @@ func FetchBranches(ctx context.Context) []string {
 	return fetchBranches(ctx, branchesAPIURL)
 }
 
-func nextPageURL(linkHeader string) string {
+func nextPageURL(linkHeader, baseURL string) string {
+	base, err := url.Parse(baseURL)
+	if err != nil || base.Scheme == "" || base.Host == "" {
+		return ""
+	}
 	for _, part := range strings.Split(linkHeader, ",") {
 		part = strings.TrimSpace(part)
 		if !strings.Contains(part, `rel="next"`) {
@@ -167,9 +172,18 @@ func nextPageURL(linkHeader string) string {
 		}
 		start := strings.IndexByte(part, '<')
 		end := strings.IndexByte(part, '>')
-		if start >= 0 && end > start+1 {
-			return part[start+1 : end]
+		if start < 0 || end <= start+1 {
+			continue
 		}
+		raw := part[start+1 : end]
+		u, err := url.Parse(raw)
+		if err != nil || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
+			continue
+		}
+		if u.Scheme != base.Scheme || !strings.EqualFold(u.Host, base.Host) {
+			continue
+		}
+		return u.String()
 	}
 	return ""
 }
@@ -208,7 +222,7 @@ func fetchBranches(ctx context.Context, apiURL string) []string {
 			}
 			rest = append(rest, b.Name)
 		}
-		nextURL = nextPageURL(link)
+		nextURL = nextPageURL(link, apiURL)
 	}
 	slices.Sort(rest)
 	return append(out, rest...)

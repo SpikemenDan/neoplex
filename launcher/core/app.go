@@ -1,6 +1,7 @@
 package core
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -296,7 +297,45 @@ func newerThan(a, b string) bool {
 	if ap != "" && bp == "" {
 		return false
 	}
-	return ap > bp
+	return comparePre(ap, bp) > 0
+}
+
+// comparePre compares pre-release identifiers segment by segment, comparing
+// numeric suffixes numerically (so rc10 > rc2 and beta.10 > beta.2).
+func comparePre(a, b string) int {
+	ap, bp := strings.Split(a, "."), strings.Split(b, ".")
+	for i := 0; i < len(ap) && i < len(bp); i++ {
+		if ap[i] == bp[i] {
+			continue
+		}
+		if ai, aerr := strconv.Atoi(ap[i]); aerr == nil {
+			if bi, berr := strconv.Atoi(bp[i]); berr == nil {
+				return cmp.Compare(ai, bi)
+			}
+		}
+		aprefix, anum, aok := splitTrailingNum(ap[i])
+		bprefix, bnum, bok := splitTrailingNum(bp[i])
+		if aok && bok && aprefix == bprefix {
+			return cmp.Compare(anum, bnum)
+		}
+		return strings.Compare(ap[i], bp[i])
+	}
+	return len(ap) - len(bp)
+}
+
+func splitTrailingNum(s string) (prefix string, num int, ok bool) {
+	i := len(s)
+	for i > 0 && s[i-1] >= '0' && s[i-1] <= '9' {
+		i--
+	}
+	if i == 0 || i == len(s) {
+		return s, 0, false
+	}
+	n, err := strconv.Atoi(s[i:])
+	if err != nil {
+		return s, 0, false
+	}
+	return s[:i], n, true
 }
 
 // NewerLauncher returns the latest released version if it isn't this one.
