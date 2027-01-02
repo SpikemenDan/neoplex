@@ -59,7 +59,11 @@ public final class TradeSession {
     void changed() {
         if (accepted[0] || accepted[1]) {
             accepted[0] = accepted[1] = false;
-            for (ServerPlayer p : players) p.displayClientMessage(Component.literal("The offer changed. Check it and accept again."), true);
+            String msg = "Offer changed — check and accept again.";
+            for (int i = 0; i < 2; i++) {
+                players[i].displayClientMessage(Component.literal(msg), true);
+                if (menus[i] != null) menus[i].say(msg);
+            }
         }
         refreshAll();
     }
@@ -72,12 +76,16 @@ public final class TradeSession {
         long want = Math.max(0, money[side] + delta);
         long bank = dev.neoplex.core.economy.Purse.enabled() ? Economies.get().carried(players[side]) : Economies.get().bank(players[side].getUUID()); // trades are paid in cash
         if (want > bank) {
-            players[side].displayClientMessage(Component.literal("You only have " + Economies.fmt(bank) + (dev.neoplex.core.economy.Purse.enabled() ? " in cash." : " in the bank.")), true);
+            String msg = "You only have " + Economies.fmt(bank) + (dev.neoplex.core.economy.Purse.enabled() ? " in cash." : " in the bank.");
+            players[side].displayClientMessage(Component.literal(msg), true);
+            if (menus[side] != null) menus[side].say(msg);
             want = bank;
         }
         if (want != money[side]) {
             money[side] = want;
             changed();
+        } else if (menus[side] != null) {
+            menus[side].refresh();
         }
     }
 
