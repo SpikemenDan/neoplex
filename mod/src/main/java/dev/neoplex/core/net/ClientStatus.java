@@ -15,6 +15,8 @@ public final class ClientStatus {
     public static final java.util.Queue<net.minecraft.nbt.CompoundTag> marketInfo = new java.util.concurrent.ConcurrentLinkedQueue<>();
     /** Active building-plot / storage-area selections rendered in Government Blue (see SelectionRenderer). */
     public static volatile SelectionPayload selection = SelectionPayload.EMPTY;
+    /** True while active corner-selection marking is on (so left-click cancels selection instead of breaking blocks). */
+    public static volatile boolean selectionMarking;
 
     static void menu(MenuPayload m) {
         menu = m;

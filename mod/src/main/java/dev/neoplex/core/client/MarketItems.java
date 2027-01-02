@@ -196,8 +196,9 @@ final class MarketItems {
         int[] vintages = item.getIntArray("vintages");
         if (vintages.length > 0) { // what each Vintage sells for; the plots under it get a little lower
             if (NeoplexScreen.what(g, x + w - 12, y - 1, mx, my)) s.tip(item.getString("about").split("\n"));
+            NeoplexScreen.smallText(g, "Vintage", x, gy + 1, NeoplexScreen.GREY);
             NeoplexScreen.smallText(g, "Pays", x, gy + 10, NeoplexScreen.GREY);
-            NeoplexScreen.vintages(g, vintages, item.getLongArray("pays"), x + 22, gy - 3, w - 22);
+            NeoplexScreen.vintages(g, vintages, item.getLongArray("pays"), x + 31, gy - 3, w - 31);
             gy += 25;
         }
         int ph = (y + h - gy - 10) / 3 - 14; // three plots, each under its own line of text

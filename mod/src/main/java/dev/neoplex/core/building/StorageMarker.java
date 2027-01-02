@@ -52,6 +52,7 @@ public final class StorageMarker {
     private static final Map<UUID, PlotMark> PLOT_MARKING = new ConcurrentHashMap<>();
     private static final Map<UUID, Object[]> PLOT_SHOWING = new ConcurrentHashMap<>(); // {building id, until}
     private static final Set<UUID> CLIENT_ACTIVE = ConcurrentHashMap.newKeySet();
+    private static final Set<UUID> CLIENT_MARKING = ConcurrentHashMap.newKeySet();
 
     /** Stock is kept under its old names, "intake" and "shelf", so shops set up before need no new marks and an older version still reads them. */
     private static String job(String saved) { return saved.equals("intake") || saved.equals("shelf") ? "stock" : saved; }
@@ -92,7 +93,7 @@ public final class StorageMarker {
         MARKING.put(p.getUUID(), new Pending(id, job.equals("stock") ? "intake" : job, null, System.currentTimeMillis() + MARK_MS));
         SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
         syncClient(p);
-        bar(p, "Marking " + label(job) + ": right-click the first corner inside " + Buildings.name(b));
+        bar(p, "Marking " + label(job) + ": right-click the first corner inside " + Buildings.name(b) + " (left-click to cancel)");
         return null;
     }
 
@@ -106,7 +107,7 @@ public final class StorageMarker {
         PLOT_SHOWING.remove(p.getUUID());
         PLOT_MARKING.put(p.getUUID(), new PlotMark(kind, false, null, null, System.currentTimeMillis() + MARK_MS));
         syncClient(p);
-        bar(p, "New " + Buildings.pretty(kind) + ": right-click the first corner on government land");
+        bar(p, "New " + Buildings.pretty(kind) + ": right-click the first corner on government land (left-click to cancel)");
         return null;
     }
 
@@ -122,7 +123,7 @@ public final class StorageMarker {
         PLOT_MARKING.put(p.getUUID(), new PlotMark(id, true, null, p.serverLevel().dimension().location(), System.currentTimeMillis() + MARK_MS));
         PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
         syncClient(p);
-        bar(p, "Resizing " + Buildings.name(b) + ": right-click the first corner on government land");
+        bar(p, "Resizing " + Buildings.name(b) + ": right-click the first corner on government land (left-click to cancel)");
         return null;
     }
 
@@ -152,6 +153,13 @@ public final class StorageMarker {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onLeftClick(PlayerInteractEvent.LeftClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !marking(p.getUUID())) return;
+        e.setCanceled(true);
+        cancel(p);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClick(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND) return;
         PlotMark pm = PLOT_MARKING.get(p.getUUID());
@@ -174,7 +182,7 @@ public final class StorageMarker {
                 }
                 PLOT_MARKING.put(p.getUUID(), new PlotMark(pm.kindOrId(), pm.resize(), pos, clickDim, pm.until()));
                 syncClient(p);
-                bar(p, "First corner set (" + pos.toShortString() + "). Right-click the opposite corner");
+                bar(p, "First corner set (" + pos.toShortString() + "). Right-click the opposite corner (left-click to cancel)");
                 return;
             }
             if (pm.dim() != null && !pm.dim().equals(clickDim)) {
@@ -203,7 +211,7 @@ public final class StorageMarker {
         if (m.first() == null) {
             MARKING.put(p.getUUID(), new Pending(m.id(), m.job(), pos, m.until()));
             syncClient(p);
-            bar(p, "First corner set. Right-click the opposite corner, or the same block again for one chest");
+            bar(p, "First corner set. Right-click the opposite corner, or the same block again for one chest (left-click to cancel)");
             return;
         }
         MARKING.remove(p.getUUID());
@@ -467,18 +475,34 @@ public final class StorageMarker {
             seen.add(p.getUUID());
         }
         for (UUID uid : new ArrayList<>(CLIENT_ACTIVE)) seen.add(uid);
+        for (UUID uid : new ArrayList<>(CLIENT_MARKING)) seen.add(uid);
         for (UUID uid : seen) {
             ServerPlayer p = server.getPlayerList().getPlayer(uid);
-            if (p == null) { CLIENT_ACTIVE.remove(uid); continue; }
+            if (p == null) { CLIENT_ACTIVE.remove(uid); CLIENT_MARKING.remove(uid); continue; }
             syncClient(p);
         }
     }
 
     private static void syncClient(ServerPlayer p) {
-        if (!p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.TYPE)) return;
         UUID uid = p.getUUID();
-        MinecraftServer server = p.getServer();
         long now = System.currentTimeMillis();
+        boolean activeMark = false;
+        PlotMark curPm = PLOT_MARKING.get(uid);
+        if (curPm != null && now <= curPm.until()) activeMark = true;
+        else {
+            Pending curM = MARKING.get(uid);
+            if (curM != null && now <= curM.until()) activeMark = true;
+        }
+        if (p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.State.TYPE)) {
+            if (activeMark) {
+                if (CLIENT_MARKING.add(uid))
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new dev.neoplex.core.net.SelectionPayload.State(true));
+            } else if (CLIENT_MARKING.remove(uid)) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new dev.neoplex.core.net.SelectionPayload.State(false));
+            }
+        }
+        if (!p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.TYPE)) return;
+        MinecraftServer server = p.getServer();
         String dim = "";
         List<dev.neoplex.core.net.SelectionPayload.Box> boxes = new ArrayList<>();
         Object[] sh = SHOWING.get(uid);
@@ -569,9 +593,9 @@ public final class StorageMarker {
         p.displayClientMessage(Component.literal(text), true);
     }
 
-    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); PLOT_MARKING.remove(id); PLOT_SHOWING.remove(id); CLIENT_ACTIVE.remove(id); }
+    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); PLOT_MARKING.remove(id); PLOT_SHOWING.remove(id); CLIENT_ACTIVE.remove(id); CLIENT_MARKING.remove(id); }
 
-    public static void resetForNewWorld() { MARKING.clear(); SHOWING.clear(); PLOT_MARKING.clear(); PLOT_SHOWING.clear(); CLIENT_ACTIVE.clear(); }
+    public static void resetForNewWorld() { MARKING.clear(); SHOWING.clear(); PLOT_MARKING.clear(); PLOT_SHOWING.clear(); CLIENT_ACTIVE.clear(); CLIENT_MARKING.clear(); }
 
     private StorageMarker() {}
 

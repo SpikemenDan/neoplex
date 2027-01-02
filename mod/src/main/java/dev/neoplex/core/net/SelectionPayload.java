@@ -55,4 +55,25 @@ public record SelectionPayload(String dim, List<Box> boxes, boolean hasPreview, 
 
     @Override
     public Type<? extends CustomPacketPayload> type() { return TYPE; }
+
+    /** Server -> client flag telling the client whether active corner-selection marking is on (distinct from passive Show Plot/Areas). */
+    public record State(boolean marking) implements CustomPacketPayload {
+        public static final Type<State> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "selection_state"));
+        public static final StreamCodec<FriendlyByteBuf, State> CODEC = StreamCodec.of(
+                (buf, s) -> buf.writeBoolean(s.marking),
+                buf -> new State(buf.readBoolean()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client -> server cancel request when left-clicking air while actively marking a building plot or storage area. */
+    public record Cancel() implements CustomPacketPayload {
+        public static final Cancel INSTANCE = new Cancel();
+        public static final Type<Cancel> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "selection_cancel"));
+        public static final StreamCodec<FriendlyByteBuf, Cancel> CODEC = StreamCodec.unit(INSTANCE);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
 }

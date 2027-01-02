@@ -834,11 +834,16 @@ public final class NeoplexScreen extends Screen {
     /** What each Vintage sells for: a line of small boxes, the Vintage over its price. From the last one on, the price stays. */
     static void vintages(GuiGraphics g, int[] v, long[] pays, int left, int y, int w) {
         int n = Math.min(v.length, pays.length);
+        if (n <= 0) return;
+        int minBw = (w + 2) / n - 2;
+        String widest = "Vintage " + v[n - 1] + (n > 1 ? "+" : "");
+        boolean fullWord = Math.round(MenuFont.at(1).width(widest) * 0.75f) <= minBw - 2;
         for (int k = 0; k < n; k++) {
             int x = left + k * (w + 2) / n, bw = left + (k + 1) * (w + 2) / n - 2 - x;
             g.fill(x, y, x + bw, y + 23, TAN);
             g.fill(x + 1, y + 1, x + bw - 1, y + 22, 0xFFF3EADB);
-            middle(g, v[k] == 0 ? "Fresh" : v[k] + (k == n - 1 ? "+" : ""), x, y + 3, bw, GREY);
+            String label = v[k] == 0 ? "Fresh" : (fullWord ? "Vintage " : "") + v[k] + (k == n - 1 ? "+" : "");
+            middle(g, label, x, y + 3, bw, GREY);
             middle(g, String.format(java.util.Locale.ROOT, "%,d", pays[k]), x, y + 12, bw, INK);
         }
     }
