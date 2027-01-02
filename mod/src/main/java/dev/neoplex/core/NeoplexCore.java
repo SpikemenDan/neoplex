@@ -407,6 +407,12 @@ public final class NeoplexCore {
             }
             if (stoppedChanged) Config.NOT_BOUGHT.set(stopped);
         }
+        // Restore 60-minute market hold so newly sold items aren't shown or bought for 60 real minutes
+        if (!d.extra.getBoolean("stockHoldRestore60")) {
+            d.extra.putBoolean("stockHoldRestore60", true);
+            changed = true;
+            if (Config.STOCK_HOLD_MINUTES.get() == 0) Config.STOCK_HOLD_MINUTES.set(60);
+        }
         // Higher max Vintage market bonus: 200% (3x base price at Vintage 20), with 210% buy surcharge
         if (!d.extra.getBoolean("vintageMaxMarket20")) {
             d.extra.putBoolean("vintageMaxMarket20", true);
