@@ -95,17 +95,19 @@ class StockMathTest {
 
     @Test
     void agingBoughtGoodsAndSellingOneByOneNeverPays() {
-        for (double base : new double[]{0.4, 1.0, 1.1, 2.625, 7.3, 40}) {
-            double t = StockMath.target(base, 4096 * 0.05, 1, 16384);
-            for (long stock : new long[]{0, (long) t, (long) (3 * t), (long) (20 * t), 5000}) {
-                long cost = StockMath.charge(StockMath.buyValue(base, t, 2, stock, 64) * 1.6);
-                long s = stock - Math.min(stock, 64), got = 0;
-                for (int i = 0; i < 64; i++) {
-                    long p = StockMath.payout(StockMath.sellValue(base, t, 2, s, 1));
-                    got += p + StockMath.agedBonus(p, 0.5);
-                    s++;
+        for (double[] pair : new double[][]{{1.6, 0.5}, {3.1, 2.0}}) {
+            for (double base : new double[]{0.4, 1.0, 1.1, 2.625, 7.3, 40}) {
+                double t = StockMath.target(base, 4096 * 0.05, 1, 16384);
+                for (long stock : new long[]{0, (long) t, (long) (3 * t), (long) (20 * t), 5000}) {
+                    long cost = StockMath.charge(StockMath.buyValue(base, t, 2, stock, 64) * pair[0]);
+                    long s = stock - Math.min(stock, 64), got = 0;
+                    for (int i = 0; i < 64; i++) {
+                        long p = StockMath.payout(StockMath.sellValue(base, t, 2, s, 1));
+                        got += p + StockMath.agedBonus(p, pair[1]);
+                        s++;
+                    }
+                    if (stock >= 64) assertTrue(got <= cost, "bonus " + pair[1] + " base " + base + " stock " + stock + ": paid " + cost + ", got " + got);
                 }
-                if (stock >= 64) assertTrue(got <= cost, "base " + base + " stock " + stock + ": paid " + cost + ", got " + got);
             }
         }
     }
@@ -113,6 +115,8 @@ class StockMathTest {
     @Test
     void vintagesAreListedUpToWhereTheBonusStops() {
         assertArrayEquals(new int[] {0, 1, 2, 3, 4, 5}, StockMath.vintages(0.10, 0.50, 8));
+        assertArrayEquals(new int[] {0, 4, 8, 12, 16, 20}, StockMath.vintages(0.10, 2.00, 6));
+        assertEquals(20, StockMath.topVintage(0.10, 2.00));
         assertArrayEquals(new int[] {0, 1, 2, 3}, StockMath.vintages(0.10, 0.30, 8));
         assertArrayEquals(new int[] {0, 1, 2, 3, 4}, StockMath.vintages(0.15, 0.50, 8)); // the fourth reaches the most
         assertArrayEquals(new int[] {0, 1}, StockMath.vintages(10, 0.5, 8));

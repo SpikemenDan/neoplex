@@ -347,6 +347,7 @@ public final class Events {
         Perf.run("HoeArea", () -> dev.neoplex.core.rules.HoeArea.tick(server));
         if (server.getTickCount() % 10 == 0) Perf.run("StorageMarker", () -> dev.neoplex.core.building.StorageMarker.tick(server));
         if (server.getTickCount() % 20 != 0) return;
+        Perf.run("ServerUpdate", () -> dev.neoplex.core.server.ServerUpdate.tick(server));
         Perf.run("StatusService", () -> StatusService.applyDue(server));
         Perf.run("BountyService", () -> BountyService.tick(server));
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));

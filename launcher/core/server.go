@@ -25,6 +25,10 @@ const (
 	// StartArg starts the server as soon as the app opens.
 	StartArg = "--start"
 
+	// UpdateRestartMarker is written in the server folder by the in-game /update
+	// command right before halting cleanly so Neoplex Server updates and restarts it.
+	UpdateRestartMarker = ".neoplex-update-restart"
+
 	MinServerMB, MaxServerMB = 4096, 16384 // more than 16 GB only makes Java's pauses longer
 )
 
@@ -125,6 +129,12 @@ func (s *Server) InstalledVersion() string { return loadState(s.statePath()).Ver
 
 // InstalledIndexHash is the index.toml hash last synced to disk, "" if unknown.
 func (s *Server) InstalledIndexHash() string { return loadState(s.statePath()).IndexHash }
+
+// ConsumeUpdateRestart reports whether the in-game /update command left a restart
+// marker in the server folder, and atomically removes it so a failed update never loops.
+func (s *Server) ConsumeUpdateRestart() bool {
+	return os.Remove(filepath.Join(s.Dir(), UpdateRestartMarker)) == nil
+}
 
 func (s *Server) FetchPack(ctx context.Context) (*Pack, error) {
 	return FetchServerPack(ctx, s.app.PackURL, s.app.cacheDir())
@@ -356,6 +366,7 @@ func (s *Server) Run(ctx context.Context) error {
 	if portInUse(s.port()) {
 		return errAlreadyRunning(s.port())
 	}
+	_ = os.Remove(filepath.Join(s.Dir(), UpdateRestartMarker))
 	mem := strconv.Itoa(s.Settings.MemoryMB)
 	return s.Process.start(java, s.Dir(), s.port(), "-Xms"+mem+"M", "-Xmx"+mem+"M",
 		"-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "@"+argsFile(version), "nogui")

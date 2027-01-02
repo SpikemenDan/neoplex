@@ -121,37 +121,46 @@ func service(s *core.Server, version string, args []string) error {
 		s.Log("nothing to run: open %s and finish the setup first", core.ServerTitle())
 		return nil
 	}
-	step := ""
-	note, err := s.Prepare(ctx, false, func(p core.Progress) {
-		if w, _, _ := strings.Cut(p.Step, ":"); w != step {
-			step = w
-			s.Say(p.Step)
+	go func() { <-ctx.Done(); s.Stop() }()
+	for {
+		step := ""
+		note, err := s.Prepare(ctx, false, func(p core.Progress) {
+			if w, _, _ := strings.Cut(p.Step, ":"); w != step {
+				step = w
+				s.Say(p.Step)
+			}
+		})
+		if err == nil {
+			if note != "" {
+				s.Say(note)
+			}
+			err = ctx.Err()
 		}
-	})
-	if err == nil {
-		if note != "" {
-			s.Say(note)
+		if err == nil {
+			err = s.Run(ctx)
 		}
-		err = ctx.Err()
-	}
-	if err == nil {
-		err = s.Run(ctx)
-	}
-	if err != nil {
-		if ctx.Err() == nil {
-			s.Say(describe(err))
-			s.Hold(false)
-			return err
+		if err != nil {
+			if ctx.Err() == nil {
+				s.Say(describe(err))
+				s.Hold(false)
+				return err
+			}
+			s.Leave()
+			return nil
 		}
-		s.Leave()
+		s.Wait()
+		st := s.Status()
+		if ctx.Err() == nil && !st.Crashed && !st.StopAsked && s.ConsumeUpdateRestart() {
+			s.Log("update restart requested by in-game /update")
+			s.Say("Restarting to install a Neoplex update...")
+			s.Hold(true)
+			continue
+		}
+		if st.Crashed {
+			return errors.New("the server stopped by itself")
+		}
 		return nil
 	}
-	go func() { <-ctx.Done(); s.Stop() }()
-	s.Wait()
-	if s.Status().Crashed {
-		return errors.New("the server stopped by itself")
-	}
-	return nil
 }
 
 type term struct {
@@ -325,7 +334,29 @@ func (t *term) console(background bool) error {
 			t.Stop()
 		case <-stopped:
 			t.print()
-			if t.Status().Crashed {
+			st := t.Status()
+			if !background && ctx.Err() == nil && !st.Crashed && !st.StopAsked && t.ConsumeUpdateRestart() {
+				fmt.Println("Restarting to install a Neoplex update...")
+				note, err := t.Prepare(ctx, false, progress())
+				fmt.Println()
+				if ctx.Err() != nil {
+					fmt.Println("Stopped. Finished downloads are kept.")
+					return nil
+				}
+				if err != nil {
+					return err
+				}
+				if note != "" {
+					fmt.Println(note)
+				}
+				if err := t.Run(ctx); err != nil {
+					return err
+				}
+				stopped = make(chan struct{})
+				go func() { t.Wait(); close(stopped) }()
+				continue
+			}
+			if st.Crashed {
 				return &core.UserError{Msg: "The server stopped by itself. The lines above usually say why."}
 			}
 			fmt.Println("The server is off.")
