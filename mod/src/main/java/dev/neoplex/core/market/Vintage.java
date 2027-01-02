@@ -144,7 +144,7 @@ public final class Vintage {
     /** The Vintages an item's prices are listed for, or none when its age pays nothing or the farmer's market isn't buying it. */
     public static int[] listed(String id) {
         if (!ages(id) || !MarketList.FARM.equals(MarketList.market(id)) || !Warehouse.bought(id) || Warehouse.sellQuote(id, MarketList.bundle(id)) < 1) return new int[0];
-        return dev.neoplex.core.rules.StockMath.vintages(Config.VINTAGE_BONUS.get(), Config.VINTAGE_MAX_BONUS.get(), 8);
+        return dev.neoplex.core.rules.StockMath.vintages(Config.VINTAGE_BONUS.get(), Config.VINTAGE_MAX_BONUS.get(), 6);
     }
 
     /** What a farmer's market pays now for one bundle at each of these Vintages, the same sums as a sale. */

@@ -85,6 +85,14 @@ public final class Commands {
                         .then(literal("settler").executes(c -> requestStatus(c, Status.PROTECTED)))
                         .then(literal("drifter").executes(c -> requestStatus(c, Status.PLUNDERER)))));
 
+        d.register(literal("update").requires(s -> s.hasPermission(2))
+                .executes(c -> dev.neoplex.core.server.ServerUpdate.start(c.getSource(), dev.neoplex.core.rules.UpdateCountdown.DEFAULT_SECONDS))
+                .then(literal("now").executes(c -> dev.neoplex.core.server.ServerUpdate.start(c.getSource(), 0)))
+                .then(literal("cancel").executes(c -> dev.neoplex.core.server.ServerUpdate.cancel(c.getSource())))
+                .then(literal("status").executes(c -> dev.neoplex.core.server.ServerUpdate.status(c.getSource())))
+                .then(argument("seconds", IntegerArgumentType.integer(0, dev.neoplex.core.rules.UpdateCountdown.MAX_SECONDS))
+                        .executes(c -> dev.neoplex.core.server.ServerUpdate.start(c.getSource(), IntegerArgumentType.getInteger(c, "seconds")))));
+
 
         d.register(literal("purse")
                 .executes(c -> { showPurse(c.getSource().getPlayerOrException()); return 1; })

@@ -343,9 +343,9 @@ public final class Config {
                 .defineInRange("vintageDays", 6, 1, 100000);
         VINTAGE_BONUS = b.comment("The farmer's market pays this much more per Vintage, as a share of the current price (that sale only)")
                 .defineInRange("vintageBonus", 0.10, 0.0, 10.0);
-        VINTAGE_MAX_BONUS = b.comment("The most the age bonus can add").defineInRange("vintageMaxBonus", 0.50, 0.0, 1.0);
+        VINTAGE_MAX_BONUS = b.comment("The most the age bonus can add (2.0 = +200%, 3x base price at Vintage 20)").defineInRange("vintageMaxBonus", 2.00, 0.0, 10.0);
         VINTAGE_BUY_SURCHARGE = b.comment("Extra charged when the market sells wine or cheese (it comes out fresh). Always kept above",
-                        "vintageMaxBonus, so buying, aging and reselling never pays.").defineInRange("vintageBuySurcharge", 0.60, 0.0, 100.0);
+                        "vintageMaxBonus, so buying, aging and reselling never pays.").defineInRange("vintageBuySurcharge", 2.10, 0.0, 100.0);
         VINTAGE_CHEESE = b.comment("Cheese that ages: stamped with the Vintage it was made in, shown as a \"Vintage N\" line")
                 .defineListAllowEmpty("vintageCheese", List.of("meadow:cheese_wheel", "meadow:sheep_cheese_wheel", "meadow:buffalo_cheese_wheel",
                         "meadow:grain_cheese_wheel", "meadow:goat_cheese_wheel", "meadow:amethyst_cheese_wheel", "meadow:warped_cheese_wheel"),

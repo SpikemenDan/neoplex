@@ -259,6 +259,27 @@ func TestFailedToStart(t *testing.T) {
 	}
 }
 
+func TestConsumeUpdateRestart(t *testing.T) {
+	dir := t.TempDir()
+	s := &Server{Settings: ServerSettings{Dir: dir}, app: &App{DataDir: dir}}
+	if s.ConsumeUpdateRestart() {
+		t.Fatal("expected false when marker is absent")
+	}
+	marker := filepath.Join(dir, UpdateRestartMarker)
+	if err := os.WriteFile(marker, []byte("requestedBy=SpikemenDan\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if !s.ConsumeUpdateRestart() {
+		t.Fatal("expected true when marker exists")
+	}
+	if _, err := os.Stat(marker); !os.IsNotExist(err) {
+		t.Fatalf("marker should be removed after consuming, err=%v", err)
+	}
+	if s.ConsumeUpdateRestart() {
+		t.Fatal("expected false on second consume")
+	}
+}
+
 func TestPortInUse(t *testing.T) {
 	l, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {

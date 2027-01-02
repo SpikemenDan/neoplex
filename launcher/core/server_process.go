@@ -32,6 +32,7 @@ type ServerStatus struct {
 	Online, Max int       // players
 	Since       time.Time // when this phase began
 	Crashed     bool      // it stopped without being asked to
+	StopAsked   bool      // the host explicitly pressed Stop / closed the app
 }
 
 const keepLines = 400
@@ -197,10 +198,11 @@ func (p *Process) read(cmd *exec.Cmd, out io.Reader, done chan struct{}) {
 	err := cmd.Wait()
 	p.mu.Lock()
 	// /stop typed in the game also ends it without an error.
+	stopAsked := p.status.StopAsked || p.status.Phase == Stopping
 	crashed := p.status.Phase != Stopping && (err != nil || !ran || failed)
 	p.log("server: exited: %v", err)
 	p.set(Stopped)
-	p.status.Crashed, p.status.Online = crashed, 0
+	p.status.Crashed, p.status.StopAsked, p.status.Online = crashed, stopAsked, 0
 	p.mu.Unlock()
 	close(done)
 	p.notify()
@@ -260,6 +262,7 @@ func (p *Process) Stop() {
 	if p.remote != nil {
 		_ = p.remote.ask(request{Stop: true})
 	} else if !p.held && (p.status.Phase == Starting || p.status.Phase == Running) {
+		p.status.StopAsked = true
 		p.set(Stopping)
 		_, _ = io.WriteString(p.stdin, "stop\n")
 	}

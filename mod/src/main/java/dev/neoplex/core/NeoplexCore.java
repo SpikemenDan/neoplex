@@ -121,6 +121,7 @@ public final class NeoplexCore {
         dev.neoplex.core.land.Plots.PICKED.clear();
         dev.neoplex.core.rules.QuietLines.resetForNewWorld();
         dev.neoplex.core.market.BaseValues.resetForNewWorld();
+        dev.neoplex.core.server.ServerUpdate.resetForNewWorld();
         Perf.reset();
     }
 
@@ -403,6 +404,13 @@ public final class NeoplexCore {
                 }
             }
             if (stoppedChanged) Config.NOT_BOUGHT.set(stopped);
+        }
+        // Higher max Vintage market bonus: 200% (3x base price at Vintage 20), with 210% buy surcharge
+        if (!d.extra.getBoolean("vintageMaxMarket20")) {
+            d.extra.putBoolean("vintageMaxMarket20", true);
+            changed = true;
+            if (Math.abs(Config.VINTAGE_MAX_BONUS.get() - 0.50) < 1e-9) Config.VINTAGE_MAX_BONUS.set(2.00);
+            if (Math.abs(Config.VINTAGE_BUY_SURCHARGE.get() - 0.60) < 1e-9) Config.VINTAGE_BUY_SURCHARGE.set(2.10);
         }
         // The Treasurer does the Economist's work now
         if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
