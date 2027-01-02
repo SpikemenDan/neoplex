@@ -598,9 +598,14 @@ public final class Warehouse {
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.IMPORTS, dev.neoplex.core.economy.Statement.Kind.BUY, n, item.getDescription().getString());
         ItemStack got = new ItemStack(item, n);
         String name = got.getHoverName().getString();
-        if (!player.getInventory().add(got)) player.drop(got, false);
+        int queued = 0;
+        if (!player.getInventory().add(got) && !got.isEmpty()) {
+            queued = got.getCount();
+            CloudPickup.store(server, player.getUUID(), got);
+        }
         log(server, player.getGameProfile().getName() + " bought " + n + " " + id + " (Mainland import) for " + cost);
-        return Component.literal("Bought " + n + " " + name + " from " + Config.MAINLAND_NAME.get() + " for " + Economies.fmt(cost) + ".");
+        return Component.literal("Bought " + n + " " + name + " from " + Config.MAINLAND_NAME.get() + " for " + Economies.fmt(cost)
+                + (queued > 0 ? " (" + queued + " sent to Ready for Pickup)." : "."));
     }
 
     /** The farmer's market stays open to a player whose bank is below zero, so they can always eat. */
@@ -625,6 +630,32 @@ public final class Warehouse {
         while (n > 0 && cost > worth) { n -= bundle; cost = buyQuote(id, n, food); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
 
+        // If a Create Stock Ticker or Stock Link is within 2 blocks of the lectern, try dispatching a Cardboard Package first.
+        if (Config.MARKET_CREATE_LOGISTICS.get() && counter.pos != null && !counter.pos.isEmpty()) {
+            ServerLevel lvl = level(server, counter.pos);
+            BlockPos lecternPos = pos(counter.pos);
+            java.util.UUID netId = lvl == null ? null : dev.neoplex.core.compat.CreateMarketBridge.findNearbyStockNetwork(lvl, lecternPos);
+            if (netId != null) {
+                int netStock = dev.neoplex.core.compat.CreateMarketBridge.networkStockCount(netId, sample);
+                if (netStock >= bundle) {
+                    int orderQty = Math.min(n, netStock) / bundle * bundle;
+                    if (orderQty > 0 && dev.neoplex.core.compat.CreateMarketBridge.requestPackage(netId, sample, orderQty, player.getGameProfile().getName())) {
+                        long orderCost = buyQuote(id, orderQty, food);
+                        Payments.chargeWithDebt(server, player.getUUID(), player, orderCost, Treasury.GOV_SALE,
+                                dev.neoplex.core.economy.Statement.Kind.BUY, orderQty, sample.getHoverName().getString());
+                        for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -orderQty);
+                        afterTrade(server, pool(id), -orderQty, orderCost);
+                        PriceHistory.bought(server, pool(id), orderQty);
+                        log(server, player.getGameProfile().getName() + " ordered " + orderQty + " " + id + " via Create logistics for " + orderCost);
+                        dev.neoplex.core.building.Buildings.counterLog(server, counter,
+                                player.getGameProfile().getName() + " ordered " + orderQty + " " + sample.getHoverName().getString() + " (Create package) for " + Economies.fmt(orderCost));
+                        return Component.literal("Ordered " + orderQty + " " + sample.getHoverName().getString()
+                                + " for " + Economies.fmt(orderCost) + " via Create logistics (addressed to " + player.getGameProfile().getName() + ").");
+                    }
+                }
+            }
+        }
+
         int taken = 0;
         List<ItemStack> got = new ArrayList<>();
         for (int i = 0; i < h.getSlots() && taken < n; i++) {
@@ -638,13 +669,21 @@ public final class Warehouse {
         for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -taken);
         if (taken < n) cost = buyQuote(id, taken, food);
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE, dev.neoplex.core.economy.Statement.Kind.BUY, taken, sample.getHoverName().getString());
-        for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
+        int queued = 0;
+        for (ItemStack g : got) {
+            Vintage.fresh(g, player.level());
+            if (!player.getInventory().add(g) && !g.isEmpty()) {
+                queued += g.getCount();
+                CloudPickup.store(server, player.getUUID(), g);
+            }
+        }
         afterTrade(server, pool(id), -taken, cost);
         PriceHistory.bought(server, pool(id), taken);
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost));
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
-                + (Vintage.ages(id) ? " (includes the aged-goods surcharge; it comes out fresh)" : food ? " (includes the food surcharge)" : "") + ".");
+                + (Vintage.ages(id) ? " (includes the aged-goods surcharge; it comes out fresh)" : food ? " (includes the food surcharge)" : "")
+                + (queued > 0 ? " (" + queued + " sent to Ready for Pickup)." : "."));
     }
 
     /** Takes up to n of an item out of the vaults, then the counters' Stock. Returns what was taken (not merged). */
