@@ -4,6 +4,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 
 ## 0.1.60 (Beta)
 
+- **Instant market stock:** Goods players sell to the Government Market or Farmer's Market now go on sale immediately by default (`stockHoldMinutes` defaults to `0`, server-side; servers can still configure a hold window if desired).
 - **In-game `/update` command:** Server admins can run `/update` (default 60s countdown, or `/update <seconds>`, `/update now`, `/update cancel`, `/update status`) to warn online players, cleanly save and stop the server, and have `Neoplex Server` automatically download the latest pack update and restart.
 - **Higher max Vintage values:** Wine and cheese market age bonuses now keep growing up to **Vintage 20 (+200% / 3× base price)** at 10% per Vintage (40 hours of server uptime; market buy surcharge is 210% so buy-and-hold arbitrage stays impossible), while potion effect caps remain at Vintage 5 (20 minutes).
 

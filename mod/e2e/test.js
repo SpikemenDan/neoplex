@@ -351,21 +351,33 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
   B.setQuickBarSlot(B.inventory.items().find(i => i.name === 'iron_ingot').slot - 36);
   m = await run(B, '/price', /iron_ingot/);
   check('/price shows the stock-based price', m && /iron_ingot: 7\.92 each/.test(m) && /stock 10 of a normal 1024/.test(m), m);
-  // What players sold waits an hour; what staff put in is for sale at once
+  // By default (stockHoldMinutes 0) player-sold goods are on sale at once; setting a hold waits until it expires
   cw = await openCounter(B);
   if (cw) {
     const listed = () => cw.slots.filter((it, i) => i < 54 && it && it.name === 'iron_ingot').map(it => it.count);
-    check('goods a player just sold are not for sale yet', listed().length === 0, listed().join());
+    check('goods a player just sold are for sale at once by default', listed().join() === '10', listed().join());
+    B.closeWindow(cw); await sleep(300);
+  }
+  cmd('ppadmin config set stockHoldMinutes 60'); await sleep(400);
+  cw = await openCounter(B);
+  if (cw) {
+    const listed = () => cw.slots.filter((it, i) => i < 54 && it && it.name === 'iron_ingot').map(it => it.count);
+    const iron = cw.slots.findIndex((it, i) => i >= 54 && it && it.name === 'iron_ingot');
+    B.chatLog.length = 0;
+    await B.clickWindow(iron, 0, 1);
+    await said(B, /Sold|full|closed|at a time/); await sleep(600);
+    B.closeWindow(cw); await sleep(300);
+    cw = await openCounter(B);
+    check('goods sold while a hold is active are not for sale yet', listed().join() === '10', listed().join());
     B.closeWindow(cw); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 6'); await sleep(800);
     cw = await openCounter(B) || cw;
-    check('goods staff put in are for sale at once, and only those', listed().join() === '6', listed().join());
+    check('goods staff put in are for sale at once during a hold', listed().join() === '16', listed().join());
     B.closeWindow(cw);
   }
   cmd('ppadmin config set stockHoldMinutes 0'); cmd('item replace block 303 -61 301 container.0 with minecraft:air'); await sleep(5500);
   cw = await openCounter(B);
-  if (cw) { check('when the hold is over, sold goods are for sale from the same chest', cw.slots[9] && cw.slots[9].name === 'iron_ingot' && cw.slots[9].count === 10, cw.slots[9] && cw.slots[9].count); B.closeWindow(cw); await sleep(300); }
-  cmd('ppadmin config set stockHoldMinutes 60');
-  cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 10');
+  if (cw) { check('when the hold is over, sold goods are for sale from the same chest', cw.slots[9] && cw.slots[9].name === 'iron_ingot' && cw.slots[9].count === 11, cw.slots[9] && cw.slots[9].count); B.closeWindow(cw); await sleep(300); }
+  cmd('item replace block 302 -61 301 container.0 with minecraft:air'); cmd('item replace block 303 -61 301 container.0 with minecraft:iron_ingot 11');
   cmd('item replace block 303 -61 301 container.1 with minecraft:coal 4'); cmd('item replace block 303 -61 301 container.2 with minecraft:oak_planks 4'); await sleep(800);
   cw = await openCounter(B);
   if (cw) {

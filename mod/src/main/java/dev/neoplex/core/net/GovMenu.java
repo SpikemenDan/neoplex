@@ -275,7 +275,11 @@ final class GovMenu {
             }
             var counter = job.equals("stock") ? PPData.get(server).counters.get(id) : null;
             int held = counter == null ? 0 : dev.neoplex.core.market.Warehouse.held(server, counter).values().stream().mapToInt(Integer::intValue).sum();
-            if (held > 0) rows.add(Row.row("minecraft:clock", "On Hold for up to an Hour", held + (held == 1 ? " Item" : " Items"), GREY));
+            if (held > 0) {
+                int mins = dev.neoplex.core.Config.STOCK_HOLD_MINUTES.get();
+                String holdLabel = mins == 60 ? "On Hold for up to an Hour" : mins > 0 ? "On Hold (up to " + mins + " min)" : "On Hold";
+                rows.add(Row.row("minecraft:clock", holdLabel, held + (held == 1 ? " Item" : " Items"), GREY));
+            }
             for (String at : StorageMarker.loose(server, id, job)) rows.add(Row.row("", "Container", at, WHITE));
             if (rows.size() == before) rows.add(Row.note(switch (job) {
                 case "stock" -> "What players sell goes here, and what they can buy.";
