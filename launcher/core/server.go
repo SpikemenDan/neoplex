@@ -30,9 +30,8 @@ const (
 
 // ServerSettings are the host's choices.
 type ServerSettings struct {
-	Dir        string `json:"dir,omitempty"`        // "" until the host confirms one
-	MemoryMB   int    `json:"memoryMB"`
-	PackBranch string `json:"packBranch,omitempty"` // beta channel only; "" uses default branch
+	Dir      string `json:"dir,omitempty"` // "" until the host confirms one
+	MemoryMB int    `json:"memoryMB"`
 }
 
 // Server installs, updates and runs the Neoplex server. Nothing outside
@@ -66,9 +65,6 @@ func NewServer() (*Server, error) {
 	}
 	if m := s.Settings.MemoryMB; m < MinServerMB || m > MaxServerMB {
 		s.Settings.MemoryMB = SuggestServerMemory(totalMemoryMB())
-	}
-	if IsBeta() && os.Getenv("NEOPLEX_SERVER_PACK_URL") == "" {
-		a.PackURL = ServerPackURLForBranch(s.PackBranch())
 	}
 	return s, nil
 }
@@ -124,31 +120,11 @@ func (s *Server) SetDir(dir string, exact bool) error {
 	return s.SaveSettings()
 }
 
-// PackBranch returns the active server pack branch.
-func (s *Server) PackBranch() string {
-	if IsBeta() && ValidBranch(s.Settings.PackBranch) {
-		return s.Settings.PackBranch
-	}
-	return PackBranch()
-}
-
-// SetPackBranch switches the beta server app's pack branch and persists it.
-func (s *Server) SetPackBranch(branch string) error {
-	if !IsBeta() {
-		return nil
-	}
-	if !ValidBranch(branch) {
-		branch = PackBranch()
-	}
-	s.Settings.PackBranch = branch
-	if os.Getenv("NEOPLEX_SERVER_PACK_URL") == "" {
-		s.app.PackURL = ServerPackURLForBranch(branch)
-	}
-	return s.SaveSettings()
-}
-
 // InstalledVersion is the pack version on disk, "" before the first install.
 func (s *Server) InstalledVersion() string { return loadState(s.statePath()).Version }
+
+// InstalledIndexHash is the index.toml hash last synced to disk, "" if unknown.
+func (s *Server) InstalledIndexHash() string { return loadState(s.statePath()).IndexHash }
 
 func (s *Server) FetchPack(ctx context.Context) (*Pack, error) {
 	return FetchServerPack(ctx, s.app.PackURL, s.app.cacheDir())

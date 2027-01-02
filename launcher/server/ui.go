@@ -37,7 +37,6 @@ type ui struct {
 	action, update, repair, folder, log               widget.Clickable
 	toggle                                            widget.Clickable // the console
 	dir, less, more widget.Clickable
-	branchDD        look.DropdownState
 	auto            look.Check
 
 	console bool
@@ -56,26 +55,25 @@ func newUI(h *host) *ui {
 
 // view is a copy of the model, so drawing never waits for the workers.
 type view struct {
-	phase                                            phase
-	progress                                         core.Progress
-	err                                              *core.UserError
-	note, installed, latest, minecraft, newer, setup string
-	branch                                           string
-	branches                                         []string
-	accepted, autoStart, picking, closing            bool
-	server                                           core.ServerStatus
+	phase                                                                      phase
+	progress                                                                   core.Progress
+	err                                                                        *core.UserError
+	note, installed, installedHash, latest, latestHash, minecraft, newer, setup string
+	accepted, autoStart, picking, closing                                      bool
+	server                                                                     core.ServerStatus
 }
 
-func (v view) on() bool   { return v.server.Phase != core.Stopped }
-func (v view) busy() bool { return v.phase == working || v.picking || v.on() }
+func (v view) on() bool        { return v.server.Phase != core.Stopped }
+func (v view) busy() bool      { return v.phase == working || v.picking || v.on() }
+func (v view) hasUpdate() bool { return core.HasPackUpdate(v.installed, v.installedHash, v.latest, v.latestHash) }
 
 func (u *ui) snapshot() view {
 	st := u.h.core.Status()
 	m := &u.h.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.minecraft, m.newer, m.setup,
-		m.branch, m.branches, m.accepted, m.autoStart, m.picking, m.closing, st}
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.installedHash, m.latest, m.latestHash, m.minecraft, m.newer, m.setup,
+		m.accepted, m.autoStart, m.picking, m.closing, st}
 }
 
 func (u *ui) layout(gtx layout.Context) layout.Dimensions {
@@ -250,6 +248,8 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		}
 		if v.latest != "" && v.latest != v.installed {
 			s.body += " Version " + v.latest + " is out. Stop and start to update."
+		} else if v.hasUpdate() {
+			s.body += " A pack update is out. Stop and start to update."
 		}
 		if v.setup != "" {
 			s.body += " Press Stop before you turn this PC off. It can wait for the server to save if you run a command once in a terminal."
@@ -292,7 +292,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		console()
 	case v.note != "":
 		s.title = v.note
-	case v.latest != "" && v.latest != v.installed:
+	case v.hasUpdate():
 		s.click, s.label = &u.renew, "Update"
 	}
 	if v.on() || v.phase == working {
@@ -340,29 +340,7 @@ func (u *ui) status(gtx layout.Context, v view, s screen) layout.Dimensions {
 			kids = append(kids, look.Gap(8))
 		}
 		kids = append(kids, layout.Rigid(u.Path(&u.dir, u.h.core.Dir(), "Change the server folder")), look.Gap(10),
-			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-				mem := u.Stepper("Memory", fmt.Sprintf("%d GB", u.h.core.Settings.MemoryMB/1024), &u.less, &u.more)
-				if !core.IsBeta() {
-					return mem(gtx)
-				}
-				name := v.branch
-				if name == "" {
-					name = core.PackBranch()
-				}
-				branches := v.branches
-				if len(branches) == 0 {
-					branches = []string{name}
-				}
-				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-					layout.Rigid(mem),
-					layout.Rigid(layout.Spacer{Width: 20}.Layout),
-					layout.Rigid(u.Dropdown("Branch", name, branches, &u.branchDD, func(picked string) {
-						if picked != v.branch {
-							u.h.setBranch(picked)
-						}
-					})),
-				)
-			}))
+			layout.Rigid(u.Stepper("Memory", fmt.Sprintf("%d GB", u.h.core.Settings.MemoryMB/1024), &u.less, &u.more)))
 	}
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
 }
@@ -444,7 +422,7 @@ func (u *ui) footer(gtx layout.Context, v view, s screen) layout.Dimensions {
 		add(&u.update, "New app "+v.newer, look.CoralText)
 	}
 	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-		return u.Version(gtx, v.installed, v.latest)
+		return u.Version(gtx, v.installed, v.latest, v.hasUpdate())
 	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }

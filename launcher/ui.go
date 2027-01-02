@@ -31,7 +31,6 @@ type ui struct {
 	update     widget.Clickable
 	repair     widget.Clickable
 	less, more widget.Clickable
-	branchDD   look.DropdownState
 	optional   map[string]*look.Check
 	gameDir    widget.Clickable
 	mcDir      widget.Clickable
@@ -49,14 +48,16 @@ func newUI(l *launcher) *ui {
 }
 
 type view struct {
-	phase                          phase
-	progress                       core.Progress
-	err                            *core.UserError
-	note, installed, latest, newer string
-	branch                         string
-	branches                       []string
-	options                        []core.Option
-	picking                        bool
+	phase                                                    phase
+	progress                                                 core.Progress
+	err                                                      *core.UserError
+	note, installed, installedHash, latest, latestHash, newer string
+	options                                                  []core.Option
+	picking                                                  bool
+}
+
+func (v view) hasUpdate() bool {
+	return core.HasPackUpdate(v.installed, v.installedHash, v.latest, v.latestHash)
 }
 
 // minecraft is the game version, which the pack names once it's been read.
@@ -70,7 +71,7 @@ func (u *ui) snapshot() view {
 	m := &u.l.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.newer, m.branch, m.branches, m.options, m.picking}
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.installedHash, m.latest, m.latestHash, m.newer, m.options, m.picking}
 }
 
 // layout reads the clicks, then draws the window.
@@ -196,7 +197,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		switch {
 		case v.installed == "":
 			s.label, s.click = "Install", &u.renew
-		case v.latest != "" && v.latest != v.installed:
+		case v.hasUpdate():
 			s.label = "Update"
 			s.click = &u.renew
 		}
@@ -213,7 +214,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		s.title, s.wide = v.err.Msg, true
 		if v.err.Err != nil {
 			s.tone, s.label = look.Red, "Retry"
-			if v.installed == "" || v.latest != "" && v.latest != v.installed {
+			if v.installed == "" || v.hasUpdate() {
 				s.click = &u.renew
 			}
 			s.body = look.Short(v.err.Err.Error())
@@ -280,27 +281,7 @@ func (u *ui) memory(gtx layout.Context, v view) layout.Dimensions {
 	if v.picking {
 		gtx = gtx.Disabled()
 	}
-	mem := u.Stepper("Memory", fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024), &u.less, &u.more)
-	if !core.IsBeta() {
-		return mem(gtx)
-	}
-	name := v.branch
-	if name == "" {
-		name = core.PackBranch()
-	}
-	branches := v.branches
-	if len(branches) == 0 {
-		branches = []string{name}
-	}
-	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-		layout.Rigid(mem),
-		layout.Rigid(layout.Spacer{Width: 20}.Layout),
-		layout.Rigid(u.Dropdown("Branch", name, branches, &u.branchDD, func(picked string) {
-			if picked != v.branch {
-				u.l.setBranch(picked)
-			}
-		})),
-	)
+	return u.Stepper("Memory", fmt.Sprintf("%d GB", u.l.core.Settings.MemoryMB/1024), &u.less, &u.more)(gtx)
 }
 
 // mods is a row of checkboxes for the optional mods.
@@ -343,7 +324,7 @@ func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 		add(&u.update, "New launcher "+v.newer, look.CoralText)
 	}
 	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-		return u.Version(gtx, v.installed, v.latest)
+		return u.Version(gtx, v.installed, v.latest, v.hasUpdate())
 	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }
