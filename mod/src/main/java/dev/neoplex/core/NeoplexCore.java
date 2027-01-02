@@ -372,6 +372,38 @@ public final class NeoplexCore {
             }
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
+        // Canonicalize any pre-existing itemTargets and notBought entries for pooled group members
+        if (!d.extra.getBoolean("marketAuditGroups2")) {
+            d.extra.putBoolean("marketAuditGroups2", true);
+            changed = true;
+            var targets = new java.util.ArrayList<String>(Config.ITEM_TARGETS.get());
+            boolean targetsChanged = false;
+            for (String entry : new java.util.ArrayList<>(targets)) {
+                int eq = entry.indexOf('=');
+                if (eq <= 0) continue;
+                String id = entry.substring(0, eq).trim();
+                String pool = dev.neoplex.core.market.Warehouse.pool(id);
+                if (!pool.equals(id)) {
+                    targets.remove(entry);
+                    String prefix = pool + "=";
+                    if (targets.stream().noneMatch(t -> t.startsWith(prefix))) targets.add(pool + entry.substring(eq));
+                    targetsChanged = true;
+                }
+            }
+            if (targetsChanged) Config.ITEM_TARGETS.set(targets);
+
+            var stopped = new java.util.ArrayList<String>(Config.NOT_BOUGHT.get());
+            boolean stoppedChanged = false;
+            for (String id : new java.util.ArrayList<>(stopped)) {
+                String pool = dev.neoplex.core.market.Warehouse.pool(id);
+                if (!pool.equals(id)) {
+                    stopped.remove(id);
+                    if (!stopped.contains(pool)) stopped.add(pool);
+                    stoppedChanged = true;
+                }
+            }
+            if (stoppedChanged) Config.NOT_BOUGHT.set(stopped);
+        }
         // The Treasurer does the Economist's work now
         if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {

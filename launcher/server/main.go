@@ -293,6 +293,9 @@ func (h *host) start(j job) {
 				}
 			default:
 				m.phase, m.note = idle, note
+				if note == "" {
+					m.latest, m.latestHash = m.installed, m.installedHash
+				}
 			}
 		})
 	}()

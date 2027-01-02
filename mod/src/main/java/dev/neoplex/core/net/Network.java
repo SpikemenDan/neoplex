@@ -72,7 +72,7 @@ public final class Network {
         else if (p.connection.hasChannel(LegacyPayloads.Status.TYPE)) PacketDistributor.sendToPlayer(p, LegacyPayloads.Status.of(s));
     }
 
-    public static void resetForNewWorld() { LAST_MENU.clear(); }
+    public static void resetForNewWorld() { LAST_MENU.clear(); LAST_LECTERN.clear(); }
 
     private Network() {}
 }

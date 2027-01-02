@@ -21,6 +21,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -39,14 +40,30 @@ public final class SelectionRenderer {
 
     private static final float PAD = 0.004f;
     private static final float BEAM_HALF = 0.018f;
+    /** Held until the attack key is released so continueAttack() on the same tick can't break the block in Creative/Survival. */
+    private static boolean suppressLeftClick;
 
-    /** Prevents Creative block-break flicker on the client while left-clicking a block to cancel active selection. */
+    public static void reset() { suppressLeftClick = false; }
+
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post e) {
+        if (!suppressLeftClick) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !mc.options.keyAttack.isDown()) suppressLeftClick = false;
+    }
+
+    /** Prevents Creative block-break flicker (including same-tick continueAttack) while left-clicking to cancel active selection. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock e) {
-        if (!e.getLevel().isClientSide() || !ClientStatus.selectionMarking) return;
-        e.setCanceled(true);
-        ClientStatus.selectionMarking = false;
-        PacketDistributor.sendToServer(SelectionPayload.Cancel.INSTANCE);
+        if (!e.getLevel().isClientSide()) return;
+        if (ClientStatus.selectionMarking) {
+            e.setCanceled(true);
+            ClientStatus.selectionMarking = false;
+            suppressLeftClick = true;
+            PacketDistributor.sendToServer(SelectionPayload.Cancel.INSTANCE);
+        } else if (suppressLeftClick) {
+            e.setCanceled(true);
+        }
     }
 
     /** Lets left-clicking air also cancel active building-plot or storage-area corner selection. */
@@ -54,6 +71,7 @@ public final class SelectionRenderer {
     public static void onLeftClickEmpty(PlayerInteractEvent.LeftClickEmpty e) {
         if (!e.getLevel().isClientSide() || !ClientStatus.selectionMarking) return;
         ClientStatus.selectionMarking = false;
+        suppressLeftClick = true;
         PacketDistributor.sendToServer(SelectionPayload.Cancel.INSTANCE);
     }
 
