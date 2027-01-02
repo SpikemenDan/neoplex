@@ -14,9 +14,8 @@ import java.util.UUID;
 
 /**
  * Buyer-only "cloud" pickup queue for Market Lectern orders.
- * If a Pickup Chest is full, a player's inventory is full, or they walked away while Create
- * delivered their package, the items wait safely here until the buyer clicks "Ready for Pickup".
- * Note: {@link #store} is reserved for upcoming Create logistics delivery integration.
+ * If a buyer's inventory is full (or a delivery can't fit), overflow items wait safely here
+ * until the buyer clicks "Ready for Pickup" at any market lectern.
  */
 public final class CloudPickup {
     private static final String KEY = "cloudPickups";

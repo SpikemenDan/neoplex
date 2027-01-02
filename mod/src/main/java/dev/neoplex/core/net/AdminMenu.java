@@ -44,7 +44,7 @@ final class AdminMenu {
     static final String[][] GROUPS = {
             {"Death and Insurance", "minecraft:totem_of_undying", "deathCashPercent", "deathCarriedPercent", "deathCountsContainers", "protectionDailyFee", "protectionJoinDays"},
             {"Land", "minecraft:grass_block", "basePrice", "percentPerOwnedChunk", "donationRefund", "plundererDailyFeePerChunk", "govLandPrice", "outskirtsSettler", "outskirtsGovernment"},
-            {"Trade and Bounties", "minecraft:oak_boat", "mainlandPriceShare", "haulPayMin", "haulPayMax", "killReward", "contractsEnabled", "shippingAcceptPackages"},
+            {"Trade and Bounties", "minecraft:oak_boat", "mainlandPriceShare", "haulPayMin", "haulPayMax", "killReward", "contractsEnabled", "shippingAcceptPackages", "marketCreateLogistics"},
             {"Mobs and Safe Zones", "minecraft:zombie_head", "safeZoneHostileMobs", "surfaceBalance", "deepCaveY", "deepSharePercent"},
             {"Quests", "minecraft:writable_book", "questMoney", "questsPerPlayer"}};
 
