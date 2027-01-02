@@ -430,10 +430,12 @@ public final class NeoplexCore {
         } catch (Throwable t) {
             LOGGER.warn("Couldn't apply Safe Zone hostile mob rule: {}", t.toString());
         }
-        // Patch 1.6 Create pricing rebalance: fix 1-Plex Create intermediates & soften infinite farmable targets
+        // Patch 1.6 Create pricing rebalance: fill missing Create intermediates (preserve admin overrides) & soften infinite farmable targets
+        boolean recomputeValues = false;
         if (!d.extra.getBoolean("createPricing16")) {
             d.extra.putBoolean("createPricing16", true);
             changed = true;
+            recomputeValues = true;
             var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
             for (String kv : new String[] {
                     "create:brass_ingot=6", "create:rose_quartz=4", "create:electron_tube=8",
@@ -442,8 +444,7 @@ public final class NeoplexCore {
                     "createdieselgenerators:diesel_bucket=16", "createdieselgenerators:biodiesel_bucket=14",
                     "createdieselgenerators:gasoline_bucket=18", "aeronautics:levitite=16"}) {
                 String key = kv.substring(0, kv.indexOf('=') + 1);
-                vals.removeIf(v -> v.startsWith(key));
-                vals.add(kv);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
             }
             Config.BASE_VALUES.set(vals);
             var targets = new java.util.ArrayList<String>(Config.ITEM_TARGETS.get());
@@ -454,12 +455,12 @@ public final class NeoplexCore {
                 if (targets.stream().noneMatch(t -> t.startsWith(key))) targets.add(kv);
             }
             Config.ITEM_TARGETS.set(targets);
-            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't recompute base values: {}", e.toString()); }
         }
         // Farmer's market price overhaul: higher base values, cooking markup, deeper dish stock, lower food surcharge
         if (!d.extra.getBoolean("farmMarketOverhaul1")) {
             d.extra.putBoolean("farmMarketOverhaul1", true);
             changed = true;
+            recomputeValues = true;
             if (Math.abs(Config.COOKING_MARKUP.get() - 0.0) < 1e-9) Config.COOKING_MARKUP.set(0.2);
             if (Math.abs(Config.DISH_STOCK_SHARE.get() - 0.05) < 1e-9) Config.DISH_STOCK_SHARE.set(0.10);
             if (Math.abs(Config.FOOD_SURCHARGE.get() - 0.2) < 1e-9) Config.FOOD_SURCHARGE.set(0.1);
@@ -517,6 +518,8 @@ public final class NeoplexCore {
             Config.BASE_VALUES.set(vals);
             dev.neoplex.core.market.Warehouse.clearFilterCaches();
             dev.neoplex.core.market.MarketList.resetForNewWorld();
+        }
+        if (recomputeValues) {
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
         // The Treasurer does the Economist's work now

@@ -23,6 +23,11 @@ public final class PlayerArg {
             if (online != null) return online.getGameProfile();
             var r = PPData.get(server).players.get(id);
             if (r != null && r.lastName != null && !r.lastName.isEmpty()) return new GameProfile(id, r.lastName);
+            var cache = server.getProfileCache();
+            if (cache != null) {
+                var opt = cache.get(id);
+                if (opt.isPresent()) return opt.get();
+            }
         }
         return GameProfileArgument.getGameProfiles(c, "player").iterator().next();
     }

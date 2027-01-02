@@ -74,10 +74,6 @@ final class LandsMenu {
 
     private static String items(long n) { return n == 0 ? "None" : n + (n == 1 ? " Item" : " Items"); }
 
-    static Row loadedLink(ServerPlayer p) {
-        return Row.link("minecraft:redstone_torch", "Keep Loaded", KeepLoaded.of(p.server, p.getUUID()).size() + " of " + KeepLoaded.limit(p), GREY, MenuPayload.PAGE + LOADED);
-    }
-
     /** Chunks that keep running with nobody near: the picked ones to add, and the ones there are. */
     private static List<Row> loaded(ServerPlayer p) {
         List<long[]> picked = Plots.owned(p, Plots.PICKED.getOrDefault(p.getUUID(), List.of()));

@@ -81,7 +81,7 @@ final class AccessMenu {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back(gov ? "Government Land" : "Land Access", base));
         rows.add(Row.section(title));
-        if (title.startsWith("Friends")) rows.add(Row.note("Your team and its allies are always included here automatically."));
+        if (!gov && title.startsWith("Friends")) rows.add(Row.note("Your team and its allies are always included here automatically."));
         for (Listed l : players) rows.add(Row.link("minecraft:player_head", l.name(), remove, GREY, command + " remove " + l.name()));
         rows.add(Row.action(add, MenuPayload.PAGE + addPage));
         return rows;

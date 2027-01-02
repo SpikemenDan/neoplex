@@ -26,6 +26,7 @@ public final class MobSpawnBalance {
     private static int cachedDeepCount;
     private static int cachedUpperCount;
     private static int cachedSurfacePlayers;
+    private static int cachedDeepPlayers;
 
     @SubscribeEvent
     public static void onPositionCheck(MobSpawnEvent.PositionCheck e) {
@@ -45,25 +46,34 @@ public final class MobSpawnBalance {
         }
         if (cachedSurfacePlayers <= 0) return;
 
-        int maxDeep = Math.max(1, (int) Math.floor(cachedSurfacePlayers * VANILLA_MONSTER_CAP * (Config.MOB_DEEP_SHARE_PERCENT.get() / 100.0)));
+        int maxDeep = deepCap();
         if (cachedDeepCount >= maxDeep) {
             e.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
         }
     }
 
+    private static int deepCap() {
+        int fromSurface = (int) Math.floor(cachedSurfacePlayers * VANILLA_MONSTER_CAP * (Config.MOB_DEEP_SHARE_PERCENT.get() / 100.0));
+        return Math.max(1, cachedDeepPlayers * VANILLA_MONSTER_CAP + fromSurface);
+    }
+
     private static void recount(ServerLevel overworld, int deepY) {
-        int deep = 0, upper = 0, surfacePlayers = 0;
+        int deep = 0, upper = 0, surfacePlayers = 0, deepPlayers = 0;
         for (ServerPlayer p : overworld.players()) {
-            if (!p.isSpectator() && p.getY() >= deepY) surfacePlayers++;
+            if (p.isSpectator()) continue;
+            if (p.getY() >= deepY) surfacePlayers++;
+            else deepPlayers++;
         }
         for (var entity : overworld.getAllEntities()) {
             if (entity.getType().getCategory() != MobCategory.MONSTER || !entity.isAlive()) continue;
+            if (entity instanceof net.minecraft.world.entity.Mob m && m.isPersistenceRequired()) continue;
             if (entity.getY() < deepY) deep++;
             else upper++;
         }
         cachedDeepCount = deep;
         cachedUpperCount = upper;
         cachedSurfacePlayers = surfacePlayers;
+        cachedDeepPlayers = deepPlayers;
     }
 
     public static String report(MinecraftServer server) {
@@ -71,11 +81,10 @@ public final class MobSpawnBalance {
         int deepY = Config.MOB_DEEP_Y.get();
         recount(ow, deepY);
         lastCountTick = server.getTickCount();
-        int maxDeep = cachedSurfacePlayers <= 0 ? 0
-                : Math.max(1, (int) Math.floor(cachedSurfacePlayers * VANILLA_MONSTER_CAP * (Config.MOB_DEEP_SHARE_PERCENT.get() / 100.0)));
+        int maxDeep = cachedSurfacePlayers <= 0 ? 0 : deepCap();
         return String.format(Locale.ROOT,
-                "Overworld hostile mobs: %d upper (Y >= %d), %d deep (Y < %d). Surface players: %d (deep cap: %d). Safe Zone mobs: %s. Balance: %s.",
-                cachedUpperCount, deepY, cachedDeepCount, deepY, cachedSurfacePlayers, maxDeep,
+                "Overworld hostile mobs: %d upper (Y >= %d), %d deep (Y < %d). Surface players: %d, deep players: %d (deep cap: %d). Safe Zone mobs: %s. Balance: %s.",
+                cachedUpperCount, deepY, cachedDeepCount, deepY, cachedSurfacePlayers, cachedDeepPlayers, maxDeep,
                 Config.SAFE_ZONE_HOSTILE_MOBS.get() ? "ON" : "OFF",
                 Config.MOB_SURFACE_BALANCE.get() ? "ON" : "OFF");
     }
@@ -85,6 +94,7 @@ public final class MobSpawnBalance {
         cachedDeepCount = 0;
         cachedUpperCount = 0;
         cachedSurfacePlayers = 0;
+        cachedDeepPlayers = 0;
     }
 
     private MobSpawnBalance() {}

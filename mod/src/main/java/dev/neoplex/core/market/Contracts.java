@@ -111,6 +111,15 @@ public final class Contracts {
         return out;
     }
 
+    /** True when at least one active contract still needs items. */
+    public static boolean hasRemaining(MinecraftServer server) {
+        if (!Config.CONTRACTS_ENABLED.get()) return false;
+        for (Order o : active(server)) {
+            if (!o.complete()) return true;
+        }
+        return false;
+    }
+
     /**
      * Tries to consume matching contract items from a stack. Returns {consumedCount, totalValue}.
      */
