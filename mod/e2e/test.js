@@ -1091,7 +1091,7 @@ const bankOf = async (bot) => +(((await run(bot, '/pp', /Bank:/)) || '').match(/
     cmd('execute as Bob run gov land buy'); await sleep(800); cmd('tp Bob 1450 -60 1450'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800);
     for (const at of ['1449 -60 1448', '1401 -60 1398']) cmd(`setblock ${at} minecraft:chest`);
     cmd('ppadmin warehouse add 1401 -60 1398'); await sleep(500);
-    cmd('tp Bob 1512 -60 1512'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800); cmd('setblock 1511 -60 1510 minecraft:chest'); cmd('execute as Bob run gov building new market'); await sleep(800);
+    cmd('tp Bob 1512 -60 1512'); await sleep(2500); cmd('execute as Bob run gov land buy'); await sleep(800); cmd('setblock 1511 -60 1510 minecraft:chest'); cmd('setblock 1510 -61 1509 minecraft:stone'); cmd('setblock 1513 -60 1513 minecraft:stone'); cmd('execute as Bob run gov building newbox market'); await sleep(400); await B.activateBlock(B.blockAt(new VV(1510, -61, 1509))).catch(() => {}); await sleep(300); await B.activateBlock(B.blockAt(new VV(1513, -60, 1513))).catch(() => {}); await sleep(800);
     const at = async (P, x) => { cmd(`tp ${P.username} ${x} -60 ${x}`); await sleep(1500); };
     const gov = async (P, c, re) => (await run(P, '/land government ' + c, re)) || P.chatLog.join(' | ') + ' (none)';
     const only = /Only officials who can buy government land/;

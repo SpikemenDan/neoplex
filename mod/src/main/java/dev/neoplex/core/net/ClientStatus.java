@@ -13,6 +13,8 @@ public final class ClientStatus {
     public static volatile LecternPayload lectern;
     /** Answers for the All Items tab, picked up by the open screen. */
     public static final java.util.Queue<net.minecraft.nbt.CompoundTag> marketInfo = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    /** Active building-plot / storage-area selections rendered in Government Blue (see SelectionRenderer). */
+    public static volatile SelectionPayload selection = SelectionPayload.EMPTY;
 
     static void menu(MenuPayload m) {
         menu = m;

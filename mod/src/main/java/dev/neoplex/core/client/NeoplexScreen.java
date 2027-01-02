@@ -1305,10 +1305,9 @@ public final class NeoplexScreen extends Screen {
     private void send(String command) {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
-        if (command.startsWith("gov building ") && (command.contains(" mark ") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
-        if (command.startsWith("land buy") || command.startsWith("land split picked") || command.startsWith("land join picked") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
+        if (command.startsWith("gov building ") && (command.startsWith("gov building newbox ") || command.contains(" mark ") || command.endsWith(" resize") || command.endsWith(" showplot") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
+        if (command.startsWith("land buy") || command.startsWith("land split picked") || command.startsWith("land join picked") || command.startsWith("land sell")) { LandMap.clearPicked(); page = LandMap.page(); }
         if (command.startsWith("gov land ")) { LandMap.clearPicked(); if (tab == 1) page = LandMap.page(); }
-        if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
         refreshIn = 6; // ask for fresh numbers once the command has run
     }
 

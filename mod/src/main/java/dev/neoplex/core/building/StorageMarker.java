@@ -43,7 +43,7 @@ public final class StorageMarker {
     static final String[] LABELS = {"Stock", "Storage", "Coin Vault", "Dock"};
     static final int[] COLORS = {0x4FA3FF, 0x7ED67E, 0xFFD700, 0x40E0D0};
     static final long MARK_MS = 120_000, SHOW_MS = 30_000;
-    static final int MAX_BLOCKS = 65_536, PLOT_COLOR = 0xFF8559;
+    static final int MAX_BLOCKS = 65_536, PLOT_COLOR = 0x5FA8E8;
 
     private record Pending(String id, String job, BlockPos first, long until) {}
     private record PlotMark(String kindOrId, boolean resize, BlockPos first, ResourceLocation dim, long until) {}
@@ -51,6 +51,7 @@ public final class StorageMarker {
     private static final Map<UUID, Object[]> SHOWING = new ConcurrentHashMap<>(); // {building id, until}
     private static final Map<UUID, PlotMark> PLOT_MARKING = new ConcurrentHashMap<>();
     private static final Map<UUID, Object[]> PLOT_SHOWING = new ConcurrentHashMap<>(); // {building id, until}
+    private static final Set<UUID> CLIENT_ACTIVE = ConcurrentHashMap.newKeySet();
 
     /** Stock is kept under its old names, "intake" and "shelf", so shops set up before need no new marks and an older version still reads them. */
     private static String job(String saved) { return saved.equals("intake") || saved.equals("shelf") ? "stock" : saved; }
@@ -87,9 +88,11 @@ public final class StorageMarker {
         if (!jobs(Buildings.kind(b)).contains(job(job))) return "A " + Buildings.pretty(Buildings.kind(b)) + " has no " + label(job) + ".";
         if (job.equals("vault") && !Government.can(server, p.getUUID(), Buildings.perm("bank"))) return "Only an official with the bank power can mark the coin vault.";
         PLOT_MARKING.remove(p.getUUID());
+        PLOT_SHOWING.remove(p.getUUID());
         MARKING.put(p.getUUID(), new Pending(id, job.equals("stock") ? "intake" : job, null, System.currentTimeMillis() + MARK_MS));
         SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
-        bar(p, "Marking " + label(job) + ": click the first corner inside " + Buildings.name(b));
+        syncClient(p);
+        bar(p, "Marking " + label(job) + ": right-click the first corner inside " + Buildings.name(b));
         return null;
     }
 
@@ -99,8 +102,11 @@ public final class StorageMarker {
         if (!java.util.Arrays.asList(Buildings.KINDS).contains(kind)) return "There's no building type called " + kind + ".";
         if (!Government.can(server, p.getUUID(), Buildings.perm(kind))) return "Setting up a " + Buildings.pretty(kind) + " needs the " + Buildings.perm(kind).id + " power.";
         MARKING.remove(p.getUUID());
+        SHOWING.remove(p.getUUID());
+        PLOT_SHOWING.remove(p.getUUID());
         PLOT_MARKING.put(p.getUUID(), new PlotMark(kind, false, null, null, System.currentTimeMillis() + MARK_MS));
-        bar(p, "New " + Buildings.pretty(kind) + ": click the first corner on government land");
+        syncClient(p);
+        bar(p, "New " + Buildings.pretty(kind) + ": right-click the first corner on government land");
         return null;
     }
 
@@ -112,15 +118,20 @@ public final class StorageMarker {
         if (!Government.can(server, p.getUUID(), Buildings.perm(Buildings.kind(b)))) return "Changing a building's plot needs the " + Buildings.perm(Buildings.kind(b)).id + " power.";
         if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString())) return "That building is in another dimension.";
         MARKING.remove(p.getUUID());
+        SHOWING.remove(p.getUUID());
         PLOT_MARKING.put(p.getUUID(), new PlotMark(id, true, null, p.serverLevel().dimension().location(), System.currentTimeMillis() + MARK_MS));
         PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + MARK_MS});
-        bar(p, "Resizing " + Buildings.name(b) + ": click the first corner on government land");
+        syncClient(p);
+        bar(p, "Resizing " + Buildings.name(b) + ": right-click the first corner on government land");
         return null;
     }
 
     public static void cancel(ServerPlayer p) {
         boolean had = MARKING.remove(p.getUUID()) != null;
         had |= PLOT_MARKING.remove(p.getUUID()) != null;
+        SHOWING.remove(p.getUUID());
+        PLOT_SHOWING.remove(p.getUUID());
+        syncClient(p);
         if (had) bar(p, "Marking stopped");
     }
 
@@ -129,11 +140,15 @@ public final class StorageMarker {
     /** Outlines of this building's areas for half a minute. */
     public static void show(ServerPlayer p, String id) {
         SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + SHOW_MS});
+        syncClient(p);
     }
 
     /** Outlines this building's plot bounds for half a minute. */
     public static void showPlot(ServerPlayer p, String id) {
-        if (Buildings.get(p.getServer(), id) != null) PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + SHOW_MS});
+        if (Buildings.get(p.getServer(), id) != null) {
+            PLOT_SHOWING.put(p.getUUID(), new Object[] {id, System.currentTimeMillis() + SHOW_MS});
+            syncClient(p);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -144,31 +159,34 @@ public final class StorageMarker {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             MinecraftServer server = p.getServer();
-            if (System.currentTimeMillis() > pm.until()) { PLOT_MARKING.remove(p.getUUID()); bar(p, "Plot marking timed out. Start again from the Government menu"); return; }
+            if (System.currentTimeMillis() > pm.until()) { PLOT_MARKING.remove(p.getUUID()); syncClient(p); bar(p, "Plot marking timed out. Start again from the Government menu"); return; }
             BlockPos pos = e.getPos().immutable();
             ResourceLocation clickDim = p.serverLevel().dimension().location();
             var claims = dev.neoplex.core.opac.Opac.api(server).getServerClaimsManager();
             if (!Buildings.isGov(claims, clickDim, pos.getX() >> 4, pos.getZ() >> 4)) {
-                bar(p, "Click a block on government land");
+                bar(p, "Right-click a block on government land");
                 return;
             }
             if (pm.first() == null) {
                 if (pm.dim() != null && !pm.dim().equals(clickDim)) {
-                    bar(p, "Click the first corner in the same dimension as the building");
+                    bar(p, "Right-click the first corner in the same dimension as the building");
                     return;
                 }
                 PLOT_MARKING.put(p.getUUID(), new PlotMark(pm.kindOrId(), pm.resize(), pos, clickDim, pm.until()));
-                bar(p, "First corner set (" + pos.toShortString() + "). Click the opposite corner");
+                syncClient(p);
+                bar(p, "First corner set (" + pos.toShortString() + "). Right-click the opposite corner");
                 return;
             }
             if (pm.dim() != null && !pm.dim().equals(clickDim)) {
                 PLOT_MARKING.remove(p.getUUID());
+                syncClient(p);
                 bar(p, "Both corners must be in the same dimension. Plot marking cancelled");
                 return;
             }
             PLOT_MARKING.remove(p.getUUID());
             String msg = pm.resize() ? Buildings.resizeBox(p, pm.kindOrId(), pm.first(), pos) : Buildings.createBox(p, pm.kindOrId(), pm.first(), pos);
             if (pm.resize()) showPlot(p, pm.kindOrId());
+            else syncClient(p);
             bar(p, msg);
             return;
         }
@@ -177,14 +195,15 @@ public final class StorageMarker {
         e.setCanceled(true); // the click marks a corner instead of opening the chest
         e.setCancellationResult(InteractionResult.SUCCESS);
         MinecraftServer server = p.getServer();
-        if (System.currentTimeMillis() > m.until()) { MARKING.remove(p.getUUID()); bar(p, "Marking timed out. Start again from the building's page"); return; }
+        if (System.currentTimeMillis() > m.until()) { MARKING.remove(p.getUUID()); syncClient(p); bar(p, "Marking timed out. Start again from the building's page"); return; }
         CompoundTag b = Buildings.get(server, m.id());
-        if (b == null) { MARKING.remove(p.getUUID()); return; }
+        if (b == null) { MARKING.remove(p.getUUID()); syncClient(p); return; }
         BlockPos pos = e.getPos().immutable();
         if (!m.id().equals(Buildings.at(server, p.serverLevel(), pos))) { bar(p, "That's outside " + Buildings.name(b) + "'s plot"); return; }
         if (m.first() == null) {
             MARKING.put(p.getUUID(), new Pending(m.id(), m.job(), pos, m.until()));
-            bar(p, "First corner set. Click the opposite corner, or the same block again for one chest");
+            syncClient(p);
+            bar(p, "First corner set. Right-click the opposite corner, or the same block again for one chest");
             return;
         }
         MARKING.remove(p.getUUID());
@@ -387,40 +406,47 @@ public final class StorageMarker {
         return "Removed the " + label(a.getString("job")) + " area. " + n + (n == 1 ? " container" : " containers") + " unlinked; nothing inside was touched.";
     }
 
-    /** Twice a second: outlines for players marking or looking at areas. */
+    /** Twice a second: sync Create-style selections to clients (or fall back to dust particles for older clients). */
     public static void tick(MinecraftServer server) {
         long now = System.currentTimeMillis();
+        Set<UUID> seen = new HashSet<>();
         for (var e : SHOWING.entrySet()) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             Object[] v = e.getValue();
-            if (p == null || now > (Long) v[1]) { SHOWING.remove(e.getKey()); continue; }
-            CompoundTag b = Buildings.get(server, (String) v[0]);
-            if (b == null) { SHOWING.remove(e.getKey()); continue; }
-            ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
-            for (int i = 0; i < areas.size(); i++) {
-                CompoundTag a = areas.getCompound(i);
-                outline(p, BlockPos.of(a.getLong("lo")), BlockPos.of(a.getLong("hi")), color(a.getString("job")));
+            if (p == null || now > (Long) v[1]) { SHOWING.remove(e.getKey()); if (p != null) seen.add(p.getUUID()); continue; }
+            seen.add(p.getUUID());
+            if (!p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.TYPE)) {
+                CompoundTag b = Buildings.get(server, (String) v[0]);
+                if (b == null) { SHOWING.remove(e.getKey()); continue; }
+                ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+                for (int i = 0; i < areas.size(); i++) {
+                    CompoundTag a = areas.getCompound(i);
+                    outline(p, BlockPos.of(a.getLong("lo")), BlockPos.of(a.getLong("hi")), PLOT_COLOR);
+                }
+                Pending m = MARKING.get(e.getKey());
+                if (m != null && m.first() != null) outline(p, m.first(), m.first(), PLOT_COLOR);
             }
-            Pending m = MARKING.get(e.getKey());
-            if (m != null && m.first() != null) outline(p, m.first(), m.first(), color(m.job()));
         }
         for (var e : PLOT_SHOWING.entrySet()) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             Object[] v = e.getValue();
-            if (p == null || now > (Long) v[1]) { PLOT_SHOWING.remove(e.getKey()); continue; }
-            CompoundTag b = Buildings.get(server, (String) v[0]);
-            if (b == null) { PLOT_SHOWING.remove(e.getKey()); continue; }
-            int[] bx = Buildings.box(b);
-            if (bx != null) outline(p, new BlockPos(bx[0], bx[1], bx[2]), new BlockPos(bx[3], bx[4], bx[5]), PLOT_COLOR);
-            else {
-                int py = p.blockPosition().getY(), drawn = 0;
-                for (long ck : Buildings.chunks(b)) {
-                    if (drawn >= 16) break;
-                    int x0 = ChunkPos.getX(ck) << 4, z0 = ChunkPos.getZ(ck) << 4;
-                    BlockPos lo = new BlockPos(x0, py - 1, z0), hi = new BlockPos(x0 + 15, py + 3, z0 + 15);
-                    if (p.blockPosition().distSqr(lo) <= 96 * 96 || p.blockPosition().distSqr(hi) <= 96 * 96) {
-                        outline(p, lo, hi, PLOT_COLOR);
-                        drawn++;
+            if (p == null || now > (Long) v[1]) { PLOT_SHOWING.remove(e.getKey()); if (p != null) seen.add(p.getUUID()); continue; }
+            seen.add(p.getUUID());
+            if (!p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.TYPE)) {
+                CompoundTag b = Buildings.get(server, (String) v[0]);
+                if (b == null) { PLOT_SHOWING.remove(e.getKey()); continue; }
+                int[] bx = Buildings.box(b);
+                if (bx != null) outline(p, new BlockPos(bx[0], bx[1], bx[2]), new BlockPos(bx[3], bx[4], bx[5]), PLOT_COLOR);
+                else {
+                    int py = p.blockPosition().getY(), drawn = 0;
+                    for (long ck : Buildings.chunks(b)) {
+                        if (drawn >= 16) break;
+                        int x0 = ChunkPos.getX(ck) << 4, z0 = ChunkPos.getZ(ck) << 4;
+                        BlockPos lo = new BlockPos(x0, py - 1, z0), hi = new BlockPos(x0 + 15, py + 3, z0 + 15);
+                        if (p.blockPosition().distSqr(lo) <= 96 * 96 || p.blockPosition().distSqr(hi) <= 96 * 96) {
+                            outline(p, lo, hi, PLOT_COLOR);
+                            drawn++;
+                        }
                     }
                 }
             }
@@ -428,8 +454,95 @@ public final class StorageMarker {
         for (var e : PLOT_MARKING.entrySet()) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             PlotMark pm = e.getValue();
-            if (p == null || now > pm.until()) { PLOT_MARKING.remove(e.getKey()); continue; }
-            if (pm.first() != null) outline(p, pm.first(), pm.first(), PLOT_COLOR);
+            if (p == null || now > pm.until()) { PLOT_MARKING.remove(e.getKey()); if (p != null) seen.add(p.getUUID()); continue; }
+            seen.add(p.getUUID());
+            if (!p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.TYPE) && pm.first() != null) {
+                outline(p, pm.first(), pm.first(), PLOT_COLOR);
+            }
+        }
+        for (var e : MARKING.entrySet()) {
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            Pending m = e.getValue();
+            if (p == null || now > m.until()) { MARKING.remove(e.getKey()); if (p != null) seen.add(p.getUUID()); continue; }
+            seen.add(p.getUUID());
+        }
+        for (UUID uid : new ArrayList<>(CLIENT_ACTIVE)) seen.add(uid);
+        for (UUID uid : seen) {
+            ServerPlayer p = server.getPlayerList().getPlayer(uid);
+            if (p == null) { CLIENT_ACTIVE.remove(uid); continue; }
+            syncClient(p);
+        }
+    }
+
+    private static void syncClient(ServerPlayer p) {
+        if (!p.connection.hasChannel(dev.neoplex.core.net.SelectionPayload.TYPE)) return;
+        UUID uid = p.getUUID();
+        MinecraftServer server = p.getServer();
+        long now = System.currentTimeMillis();
+        String dim = "";
+        List<dev.neoplex.core.net.SelectionPayload.Box> boxes = new ArrayList<>();
+        Object[] sh = SHOWING.get(uid);
+        if (sh != null && now <= (Long) sh[1]) {
+            CompoundTag b = Buildings.get(server, (String) sh[0]);
+            if (b != null) {
+                dim = b.getString("dim");
+                ListTag areas = b.getList("areas", Tag.TAG_COMPOUND);
+                for (int i = 0; i < areas.size() && boxes.size() < dev.neoplex.core.net.SelectionPayload.MAX_BOXES; i++) {
+                    CompoundTag a = areas.getCompound(i);
+                    boxes.add(new dev.neoplex.core.net.SelectionPayload.Box(BlockPos.of(a.getLong("lo")), BlockPos.of(a.getLong("hi"))));
+                }
+            }
+        }
+        Object[] ps = PLOT_SHOWING.get(uid);
+        if (ps != null && now <= (Long) ps[1]) {
+            CompoundTag b = Buildings.get(server, (String) ps[0]);
+            if (b != null) {
+                String bdim = b.getString("dim");
+                if (dim.isEmpty() || dim.equals(bdim)) {
+                    dim = bdim;
+                    int[] bx = Buildings.box(b);
+                    if (bx != null && boxes.size() < dev.neoplex.core.net.SelectionPayload.MAX_BOXES) {
+                        boxes.add(new dev.neoplex.core.net.SelectionPayload.Box(new BlockPos(bx[0], bx[1], bx[2]), new BlockPos(bx[3], bx[4], bx[5])));
+                    } else {
+                        int py = p.blockPosition().getY(), drawn = 0;
+                        for (long ck : Buildings.chunks(b)) {
+                            if (drawn >= 16 || boxes.size() >= dev.neoplex.core.net.SelectionPayload.MAX_BOXES) break;
+                            int x0 = ChunkPos.getX(ck) << 4, z0 = ChunkPos.getZ(ck) << 4;
+                            BlockPos lo = new BlockPos(x0, py - 1, z0), hi = new BlockPos(x0 + 15, py + 3, z0 + 15);
+                            if (p.blockPosition().distSqr(lo) <= 96 * 96 || p.blockPosition().distSqr(hi) <= 96 * 96) {
+                                boxes.add(new dev.neoplex.core.net.SelectionPayload.Box(lo, hi));
+                                drawn++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        boolean hasPreview = false;
+        BlockPos previewFirst = BlockPos.ZERO;
+        PlotMark pm = PLOT_MARKING.get(uid);
+        if (pm != null && now <= pm.until() && pm.first() != null && pm.dim() != null) {
+            dim = pm.dim().toString();
+            hasPreview = true;
+            previewFirst = pm.first();
+        } else {
+            Pending m = MARKING.get(uid);
+            if (m != null && now <= m.until() && m.first() != null) {
+                CompoundTag b = Buildings.get(server, m.id());
+                if (b != null) {
+                    dim = b.getString("dim");
+                    hasPreview = true;
+                    previewFirst = m.first();
+                }
+            }
+        }
+        if (boxes.isEmpty() && !hasPreview) {
+            if (CLIENT_ACTIVE.remove(uid)) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, dev.neoplex.core.net.SelectionPayload.EMPTY);
+            }
+        } else {
+            CLIENT_ACTIVE.add(uid);
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new dev.neoplex.core.net.SelectionPayload(dim, boxes, hasPreview, previewFirst));
         }
     }
 
@@ -456,9 +569,9 @@ public final class StorageMarker {
         p.displayClientMessage(Component.literal(text), true);
     }
 
-    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); PLOT_MARKING.remove(id); PLOT_SHOWING.remove(id); }
+    public static void forget(UUID id) { MARKING.remove(id); SHOWING.remove(id); PLOT_MARKING.remove(id); PLOT_SHOWING.remove(id); CLIENT_ACTIVE.remove(id); }
 
-    public static void resetForNewWorld() { MARKING.clear(); SHOWING.clear(); PLOT_MARKING.clear(); PLOT_SHOWING.clear(); }
+    public static void resetForNewWorld() { MARKING.clear(); SHOWING.clear(); PLOT_MARKING.clear(); PLOT_SHOWING.clear(); CLIENT_ACTIVE.clear(); }
 
     private StorageMarker() {}
 

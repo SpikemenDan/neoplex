@@ -103,6 +103,7 @@ public final class StatusDisplay {
             ClientStatus.menu = null;
             ClientStatus.lectern = null;
             ClientStatus.marketInfo.clear();
+            ClientStatus.selection = dev.neoplex.core.net.SelectionPayload.EMPTY;
             SafeShimmer.reset();
             TerrainMap.reset();
             LandMap.reset();
