@@ -37,17 +37,27 @@ public final class BountyService {
         }
         ServerPlayer target = server.getPlayerList().getPlayer(d.bountyTarget);
         if (target == null) {
-            long started = d.extra.getLong("bountyStartedAt");
+            long now = System.currentTimeMillis();
+            if (!d.extra.contains("bountyOfflineSince")) {
+                d.extra.putLong("bountyOfflineSince", now);
+                d.setDirty();
+            }
+            long offlineSince = d.extra.getLong("bountyOfflineSince");
             int rerollHours = Config.BOUNTY_REROLL_HOURS.get();
-            if (rerollHours > 0 && started > 0 && System.currentTimeMillis() - started >= rerollHours * 3_600_000L) {
+            if (rerollHours > 0 && offlineSince > 0 && now - offlineSince >= rerollHours * 3_600_000L) {
                 UUID skipped = d.bountyTarget;
                 d.bountyTarget = null;
                 d.extra.remove("bountyStartedAt");
+                d.extra.remove("bountyOfflineSince");
                 d.setDirty();
                 broadcast(server, d.player(skipped).lastName + " didn't log in within " + rerollHours + " hours — rerolling the daily bounty.");
                 start(server, null);
             }
             return;
+        }
+        if (d.extra.contains("bountyOfflineSince")) {
+            d.extra.remove("bountyOfflineSince");
+            d.setDirty();
         }
         if (target.isSpectator()) return; // paused while waiting to log in (offline-mode login screen)
         if (ZoneService.inSafeZone(target)) return; // only time spent in a Rogue Zone counts
@@ -59,6 +69,7 @@ public final class BountyService {
             broadcast(server, target.getGameProfile().getName() + " survived the bounty and earns " + Economies.fmt(reward) + ".");
             d.bountyTarget = null;
             d.extra.remove("bountyStartedAt");
+            d.extra.remove("bountyOfflineSince");
         }
     }
 
@@ -114,7 +125,11 @@ public final class BountyService {
         }
         d.bountyTarget = targetId;
         d.bountyTicksLeft = Config.BOUNTY_SURVIVE_MINUTES.get() * 1200;
-        d.extra.putLong("bountyStartedAt", System.currentTimeMillis());
+        long now = System.currentTimeMillis();
+        d.extra.putLong("bountyStartedAt", now);
+        ServerPlayer onlineTarget = server.getPlayerList().getPlayer(targetId);
+        if (onlineTarget == null) d.extra.putLong("bountyOfflineSince", now);
+        else d.extra.remove("bountyOfflineSince");
         long day = LocalDate.now().toEpochDay();
         if (d.extra.getLong("bountyDay") != day) { d.extra.putLong("bountyDay", day); d.extra.putInt("bountiesToday", 0); }
         d.extra.putInt("bountiesToday", d.extra.getInt("bountiesToday") + 1);
@@ -137,6 +152,8 @@ public final class BountyService {
         String name = k != null ? k.getGameProfile().getName() : "Someone";
         broadcast(server, name + " claimed the bounty on " + victim.getGameProfile().getName() + " for " + Economies.fmt(reward) + ".");
         d.bountyTarget = null;
+        d.extra.remove("bountyStartedAt");
+        d.extra.remove("bountyOfflineSince");
         d.setDirty();
     }
 
@@ -152,6 +169,8 @@ public final class BountyService {
     public static void clear(MinecraftServer server) {
         PPData d = PPData.get(server);
         d.bountyTarget = null;
+        d.extra.remove("bountyStartedAt");
+        d.extra.remove("bountyOfflineSince");
         d.setDirty();
     }
 

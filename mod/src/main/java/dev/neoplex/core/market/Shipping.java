@@ -266,12 +266,13 @@ public final class Shipping {
         return b.toString();
     }
 
-    /** Once a minute: ships goods on today's shipment that were unloaded into a dock. */
+    /** Once a minute: ships goods on today's shipment and active Industrial Contracts unloaded into a dock. */
     public static void processDocks(MinecraftServer server) {
         CompoundTag docks = sub(server, "docks");
         if (docks.isEmpty()) return;
         CompoundTag manifest = sub(server, "manifest");
-        if (manifest.isEmpty()) return;
+        boolean hasContracts = Contracts.hasRemaining(server);
+        if (manifest.isEmpty() && !hasContracts) return;
         CompoundTag ports = sub(server, "ports");
         for (String key : new ArrayList<>(docks.getAllKeys())) {
             CompoundTag dock = docks.getCompound(key);
@@ -291,45 +292,87 @@ public final class Shipping {
                 if (Config.SHIPPING_ACCEPT_PACKAGES.get() && dev.neoplex.core.compat.CreateMarketBridge.isPackage(st)) {
                     IItemHandler inner = dev.neoplex.core.compat.CreateMarketBridge.packageContents(st);
                     if (inner != null) {
+                        // Plan changes against the snapshot first so a failed write-back can NEVER duplicate payouts/receipts.
+                        record Take(int slot, String rawId, String poolId, String name, int count, boolean contract) {}
+                        List<Take> planned = new ArrayList<>();
+                        java.util.Map<String, Long> wantLeft = new java.util.HashMap<>();
                         boolean anyLeft = false;
+                        // Track remaining contract quantities locally while planning
+                        java.util.Map<String, Long> contractLeft = new java.util.HashMap<>();
+                        if (hasContracts) {
+                            for (Contracts.Order o : Contracts.active(server)) {
+                                if (o.remaining() > 0) contractLeft.merge(o.itemId(), o.remaining(), Long::sum);
+                            }
+                        }
                         for (int j = 0; j < inner.getSlots(); j++) {
                             ItemStack in = inner.getStackInSlot(j);
                             if (in.isEmpty()) continue;
                             String inId = BuiltInRegistries.ITEM.getKey(in.getItem()).toString();
-                            // Try Industrial Contracts first for crafted Create goods
-                            long[] contractHit = Contracts.consume(server, inId, in.getCount());
-                            if (contractHit[0] > 0) {
-                                int taken = (int) contractHit[0];
-                                inner.extractItem(j, taken, false);
-                                value += contractHit[1];
-                                items += taken;
-                                lines.add(taken + " " + in.getHoverName().getString() + " (Contract)");
-                                in = inner.getStackInSlot(j);
+                            int avail = in.getCount();
+                            if (hasContracts) {
+                                long cRem = contractLeft.getOrDefault(inId, 0L);
+                                if (cRem > 0) {
+                                    int take = (int) Math.min(cRem, avail);
+                                    planned.add(new Take(j, inId, "", in.getHoverName().getString(), take, true));
+                                    contractLeft.put(inId, cRem - take);
+                                    avail -= take;
+                                }
                             }
-                            if (!in.isEmpty() && Warehouse.tradable(in)) {
+                            if (avail > 0 && Warehouse.tradable(in)) {
                                 String poolId = Warehouse.pool(inId);
-                                long want = manifest.getLong(poolId);
-                                if (want > 0) {
-                                    String name = in.getHoverName().getString();
-                                    int n = inner.extractItem(j, (int) Math.min(want, in.getCount()), false).getCount();
-                                    if (n > 0) {
-                                        manifest.putLong(poolId, want - n);
-                                        value += mainlandValue(poolId, n, Math.max(Warehouse.stock(poolId), PPData.get(server).expectedStock.getOrDefault(poolId, 0L)));
-                                        items += n;
-                                        Warehouse.stockMoved(server, poolId, -n);
-                                        lines.add(n + " " + name);
+                                long mRem = wantLeft.computeIfAbsent(poolId, manifest::getLong);
+                                if (mRem > 0) {
+                                    int take = (int) Math.min(mRem, avail);
+                                    planned.add(new Take(j, inId, poolId, in.getHoverName().getString(), take, false));
+                                    wantLeft.put(poolId, mRem - take);
+                                    avail -= take;
+                                }
+                            }
+                            if (avail > 0) anyLeft = true;
+                        }
+                        if (!planned.isEmpty()) {
+                            boolean updated = false;
+                            if (!anyLeft) {
+                                // Package is completely emptied by this shipment: remove exactly 1 package.
+                                updated = !h.extractItem(i, 1, false).isEmpty();
+                            } else if (st.getCount() == 1 && h instanceof net.neoforged.neoforge.items.IItemHandlerModifiable modH) {
+                                // Apply extractions to a copy and write the updated contents back into the package component.
+                                ItemStack copy = st.copy();
+                                for (Take t : planned) inner.extractItem(t.slot, t.count, false);
+                                if (dev.neoplex.core.compat.CreateMarketBridge.setPackageContents(copy, inner)) {
+                                    modH.setStackInSlot(i, copy);
+                                    updated = true;
+                                }
+                            }
+                            if (updated) {
+                                for (Take t : planned) {
+                                    if (t.contract) {
+                                        long[] hit = Contracts.consume(server, t.rawId, t.count);
+                                        if (hit[0] > 0) {
+                                            value += hit[1];
+                                            items += hit[0];
+                                            lines.add(hit[0] + " " + t.name + " (Contract)");
+                                        }
+                                    } else {
+                                        long want = manifest.getLong(t.poolId);
+                                        int n = (int) Math.min(want, t.count);
+                                        if (n > 0) {
+                                            manifest.putLong(t.poolId, want - n);
+                                            value += mainlandValue(t.poolId, n, Math.max(Warehouse.stock(t.poolId), PPData.get(server).expectedStock.getOrDefault(t.poolId, 0L)));
+                                            items += n;
+                                            Warehouse.stockMoved(server, t.poolId, -n);
+                                            lines.add(n + " " + t.name);
+                                        }
                                     }
                                 }
                             }
-                            if (!inner.getStackInSlot(j).isEmpty()) anyLeft = true;
                         }
-                        if (!anyLeft) h.extractItem(i, st.getCount(), false); // package emptied by shipping
                     }
                     continue;
                 }
                 String rawId = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
                 // Loose Industrial Contract items (crafted Create goods)
-                if (Config.CONTRACTS_ENABLED.get()) {
+                if (hasContracts) {
                     long[] contractHit = Contracts.consume(server, rawId, st.getCount());
                     if (contractHit[0] > 0) {
                         int taken = (int) contractHit[0];
@@ -342,7 +385,7 @@ public final class Shipping {
                         if (st.isEmpty()) continue;
                     }
                 }
-                if (!Warehouse.tradable(st)) continue;
+                if (manifest.isEmpty() || !Warehouse.tradable(st)) continue;
                 String id = Warehouse.pool(rawId);
                 long want = manifest.getLong(id);
                 if (want <= 0) continue;

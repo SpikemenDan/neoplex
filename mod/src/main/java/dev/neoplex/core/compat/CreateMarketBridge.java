@@ -25,7 +25,7 @@ public final class CreateMarketBridge {
     private static Class<?> packageItemClass;
     private static Method isPackageMethod;
     private static Method getContentsMethod;
-    private static Method setContentsMethod;
+    private static Object packageContentsComponent;
     private static Class<?> packagerLinkBeClass;
     private static Class<?> logisticsManagerClass;
     private static Class<?> packageOrderClass;
@@ -46,12 +46,42 @@ public final class CreateMarketBridge {
             packageItemClass = Class.forName("com.simibubi.create.content.logistics.box.PackageItem");
             isPackageMethod = packageItemClass.getMethod("isPackage", ItemStack.class);
             getContentsMethod = packageItemClass.getMethod("getContents", ItemStack.class);
+            try {
+                Class<?> allComponents = Class.forName("com.simibubi.create.AllDataComponents");
+                Object holder = allComponents.getField("PACKAGE_CONTENTS").get(null);
+                if (holder instanceof net.minecraft.core.component.DataComponentType<?>) {
+                    packageContentsComponent = holder;
+                } else if (holder instanceof java.util.function.Supplier<?> sup) {
+                    packageContentsComponent = sup.get();
+                }
+            } catch (Throwable ignored) {}
             packagerLinkBeClass = Class.forName("com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlockEntity");
             logisticsManagerClass = Class.forName("com.simibubi.create.content.logistics.packagerLink.LogisticsManager");
             packageOrderClass = Class.forName("com.simibubi.create.content.logistics.stockTicker.PackageOrder");
             bigItemStackClass = Class.forName("com.simibubi.create.content.logistics.BigItemStack");
         } catch (Throwable t) {
             NeoplexCore.LOGGER.warn("Create 6.0 logistics reflection partial/unavailable: {}", t.toString());
+        }
+    }
+
+    /**
+     * Writes updated contents back into a Create Cardboard Package stack.
+     * Returns true only when the component was successfully updated.
+     */
+    @SuppressWarnings("unchecked")
+    public static boolean setPackageContents(ItemStack stack, IItemHandler contents) {
+        if (!loaded() || stack.isEmpty() || contents == null || packageContentsComponent == null) return false;
+        try {
+            List<ItemStack> items = new ArrayList<>(contents.getSlots());
+            for (int i = 0; i < contents.getSlots(); i++) {
+                items.add(contents.getStackInSlot(i).copy());
+            }
+            var type = (net.minecraft.core.component.DataComponentType<net.minecraft.world.item.component.ItemContainerContents>) packageContentsComponent;
+            stack.set(type, net.minecraft.world.item.component.ItemContainerContents.fromItems(items));
+            return true;
+        } catch (Throwable t) {
+            NeoplexCore.LOGGER.warn("Failed to write updated Create package contents: {}", t.toString());
+            return false;
         }
     }
 

@@ -152,7 +152,7 @@ public final class TradeScreen extends Screen implements MenuAccess<ChestMenu> {
         if (slot < 0 || minecraft.getConnection() == null) return;
         minecraft.getConnection().send(new ServerboundContainerClickPacket(
                 menu.containerId, menu.getStateId(), slot, button, ClickType.PICKUP,
-                ItemStack.EMPTY, new Int2ObjectOpenHashMap<>()));
+                menu.getCarried().copy(), new Int2ObjectOpenHashMap<>()));
         clickSound();
     }
 
