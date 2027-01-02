@@ -593,20 +593,31 @@ public final class NeoplexScreen extends Screen {
             g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, SLOT_FILL);
             if (i >= b.slots.size()) continue;
             String[] s = b.slots.get(i);
-            ItemStack it = icon(s[0]);
+            var sk = dev.neoplex.core.rules.MarketGroups.decodeSlotKey(s[0]);
+            int idx = dev.neoplex.core.rules.MarketGroups.cycleIndex(net.minecraft.Util.getMillis(), sk.members().size());
+            String shownId = sk.members().isEmpty() ? s[0] : sk.members().get(idx);
+            ItemStack it = icon(shownId);
             long[] low = stockOf(s[1]);
             g.renderItem(it, sx + 1, sy + 1);
             if (v.over(sx, sy, b.cell, SLOT)) {
                 g.pose().pushPose(); g.pose().translate(0, 0, 200);
                 g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
                 g.pose().popPose();
-                tip = low == null ? List.of(it.getHoverName().getString(), dev.neoplex.core.rules.PlexSign.in(s[1]))
-                        : List.of(it.getHoverName().getString(), "In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()), "Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
+                String title = sk.isGroup() ? sk.groupName() : it.getHoverName().getString();
+                List<String> lines = new ArrayList<>();
+                lines.add(title);
+                if (low == null) lines.add(dev.neoplex.core.rules.PlexSign.in(s[1]));
+                else {
+                    lines.add("In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()));
+                    lines.add("Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
+                }
+                if (sk.isGroup()) lines.add("Variant (" + (idx + 1) + "/" + sk.members().size() + "): " + it.getHoverName().getString());
+                tip = lines;
             }
             int of = s[1].indexOf(" for "); // "64 for 16 Plex": 64 trade at once, shown like a stack's count
             if (of > 0) LecternScreen.count(g, s[1].substring(0, of), sx + 1, sy + 1);
             else if (low != null) smallText(g, brief(low[0]) + "/" + brief(low[1]), sx + SLOT + 2, sy + 6, value(low[0] == 0 ? 0xFF6B5E : 0xFF8559));
-            hit(sx, sy, b.cell, SLOT, b.open + s[0]);
+            hit(sx, sy, b.cell, SLOT, b.open + sk.canonical());
         }
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);

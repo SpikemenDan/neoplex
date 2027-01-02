@@ -98,7 +98,7 @@ final class PricesMenu {
     /** A type's items and what each costs, for as many as trade at once, for the menu to draw as slots. */
     private static String slots(List<MarketList.Entry> es) {
         StringBuilder b = new StringBuilder(MenuPayload.SLOTS);
-        for (var e : es) b.append(e.id()).append('=').append(price(e.id())).append(';');
+        for (var e : es) b.append(dev.neoplex.core.rules.MarketGroups.encodeSlotKey(e.id(), e.group(), e.members())).append('=').append(price(e.id())).append(';');
         return b.toString();
     }
 
@@ -111,7 +111,7 @@ final class PricesMenu {
             if (!e.type().name().equals(type)) continue;
             if (out.size() == 4) out.add(Row.section(e.type().title));
             if (out.size() == MOST) { out.add(Row.note("Search for the rest.")); break; }
-            out.add(entry(e.id(), name(e.id()), m, m));
+            out.add(entry(e.id(), e.isGroup() ? e.group() : name(e.id()), m, m));
         }
         return out;
     }
@@ -194,9 +194,14 @@ final class PricesMenu {
         if (q.length() >= 2)
             for (String at : new String[] {GOV, FARM})
                 for (var e : MarketList.of(at)) {
-                    String name = name(e.id());
-                    if (name.toLowerCase(Locale.ROOT).contains(q) || e.id().substring(e.id().indexOf(':') + 1).replace('_', ' ').contains(q))
-                        (m.equals(at) ? mine : other).add(entry(e.id(), name, m, at));
+                    boolean match = e.isGroup() && e.group().toLowerCase(Locale.ROOT).contains(q);
+                    if (!match) for (String mid : e.members()) {
+                        if (name(mid).toLowerCase(Locale.ROOT).contains(q) || mid.substring(mid.indexOf(':') + 1).replace('_', ' ').contains(q)) {
+                            match = true;
+                            break;
+                        }
+                    }
+                    if (match) (m.equals(at) ? mine : other).add(entry(e.id(), e.isGroup() ? e.group() : name(e.id()), m, at));
                 }
         out.add(Row.section(q.length() < 2 ? "Type at Least Two Letters" : mine.isEmpty() && other.isEmpty() ? "Neither Market Trades That" : "Results"));
         out.addAll(mine.subList(0, Math.min(40, mine.size())));
@@ -215,31 +220,38 @@ final class PricesMenu {
     /** One item's prices, stock and last week. */
     static void about(List<Row> out, ServerPlayer p, String m, String id) {
         var server = p.getServer();
-        var it = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(id));
+        String pool = Warehouse.pool(id);
+        var it = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(pool));
         if (it == null || it == Items.AIR) { out.add(Row.note("That item doesn't exist.")); return; }
         ItemStack s = new ItemStack(it);
-        out.add(Row.section(s.getHoverName().getString()));
-        String where = market(id);
+        var grp = Warehouse.groupOf(pool);
+        out.add(Row.section(grp != null ? grp.name() : s.getHoverName().getString()));
+        if (grp != null) {
+            List<String> names = new ArrayList<>();
+            for (String mid : grp.members()) names.add(name(mid));
+            out.add(Row.note("Includes: " + String.join(", ", names) + " (shared stock and price; pick any in-stock variant when buying)."));
+        }
+        String where = market(pool);
         if (where == null) { untraded(out, s, id); return; }
         if (!where.equals(m)) out.add(Row.note("This is sold at the " + marketName(where) + "."));
-        int bundle = MarketList.bundle(id); // how many trade at once
-        if (Warehouse.importGood(id)) {
-            out.add(Row.row(COIN, "The Market Sells", bundled(bundle, Warehouse.importPrice(id, bundle)), WHITE));
+        int bundle = MarketList.bundle(pool); // how many trade at once
+        if (Warehouse.importGood(pool)) {
+            out.add(Row.row(COIN, "The Market Sells", bundled(bundle, Warehouse.importPrice(pool, bundle)), WHITE));
             out.add(Row.note("The market never buys this."));
             return;
         }
         boolean food = s.has(DataComponents.FOOD);
-        long stock = Warehouse.stock(id), normal = Math.max(1, Math.round(Warehouse.target(id)));
-        out.add(Row.chart(week(PPData.get(server).hourly.get(id), one(id)), bundle)); // first, so it shows without scrolling
-        long pays = Warehouse.bought(id) ? Warehouse.sellQuote(id, bundle) : 0;
+        long stock = Warehouse.stock(pool), normal = Math.max(1, Math.round(Warehouse.target(pool)));
+        out.add(Row.chart(week(PPData.get(server).hourly.get(pool), one(pool)), bundle)); // first, so it shows without scrolling
+        long pays = Warehouse.bought(pool) ? Warehouse.sellQuote(pool, bundle) : 0;
         out.add(Row.row(COIN, "The Market Pays", pays > 0 ? bundled(bundle, pays) : "Not Buying Right Now", pays > 0 ? GREEN : GREY));
-        out.add(Row.row(COIN, "The Market Sells", stock >= bundle ? bundled(bundle, Warehouse.buyQuote(id, bundle, food)) : "None in Stock", stock >= bundle ? WHITE : GREY));
-        int[] vintages = Vintage.listed(id);
-        if (vintages.length > 0) out.add(Row.vintages(Vintage.about(), vintages, Vintage.pays(id, vintages)));
+        out.add(Row.row(COIN, "The Market Sells", stock >= bundle ? bundled(bundle, Warehouse.buyQuote(pool, bundle, food)) : "None in Stock", stock >= bundle ? WHITE : GREY));
+        int[] vintages = Vintage.listed(pool);
+        if (vintages.length > 0) out.add(Row.vintages(Vintage.about(), vintages, Vintage.pays(pool, vintages)));
         out.add(Row.row("minecraft:chest", "In Stock", StockMath.amount(stock, s.getMaxStackSize()), WHITE));
         out.add(Row.row("minecraft:chest", "Normal Stock", StockMath.amount(normal, s.getMaxStackSize()), WHITE));
         out.add(Row.bar(stock, normal));
-        double ch = PriceHistory.change24h(server, id);
+        double ch = PriceHistory.change24h(server, pool);
         if (!Double.isNaN(ch)) out.add(Row.row("minecraft:clock", "Last 24 Hours", String.format(Locale.ROOT, "%s%.0f%%", ch >= 0 ? "+" : "", ch), WHITE));
     }
 

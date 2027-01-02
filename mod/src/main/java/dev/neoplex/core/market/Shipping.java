@@ -287,7 +287,7 @@ public final class Shipping {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (st.isEmpty() || !Warehouse.tradable(st)) continue;
-                String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+                String id = Warehouse.pool(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
                 long want = manifest.getLong(id);
                 if (want <= 0) continue;
                 String name = st.getHoverName().getString();

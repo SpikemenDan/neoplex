@@ -206,7 +206,7 @@ public final class Warehouse {
                 ItemStack st = h.getStackInSlot(i);
                 if (st.isEmpty()) continue;
                 used++;
-                if (tradable(st)) s.merge(PriceBook.id(st), (long) st.getCount(), Long::sum);
+                if (tradable(st)) s.merge(pool(PriceBook.id(st)), (long) st.getCount(), Long::sum);
             }
         }
         for (PPData.Counter c : d.counters.values()) {
@@ -218,7 +218,7 @@ public final class Warehouse {
                 anyStock |= market;
                 for (int i = 0; i < h.getSlots(); i++) {
                     ItemStack st = h.getStackInSlot(i);
-                    if (!st.isEmpty() && tradable(st)) s.merge(PriceBook.id(st), (long) st.getCount(), Long::sum);
+                    if (!st.isEmpty() && tradable(st)) s.merge(pool(PriceBook.id(st)), (long) st.getCount(), Long::sum);
                 }
             }
         }
@@ -239,14 +239,50 @@ public final class Warehouse {
         if (lastRefresh < 0 || server.getTickCount() - lastRefresh >= Config.STOCK_REFRESH_SECONDS.get() * 20L) refresh(server);
     }
 
-    public static long stock(String id) { return stock.getOrDefault(id, 0L); }
+    public static long stock(String id) { return stock.getOrDefault(pool(id), 0L); }
     public static Map<String, Long> allStock() { return stock; }
     public static boolean isOpen() { return open; }
     public static int slotsUsed() { return slotsUsed; }
     public static int slotsTotal() { return slotsTotal; }
 
-    private static List<? extends String> goodsFrom;
+    private static List<? extends String> goodsFrom, groupsFrom;
     private static final Map<String, Boolean> GOODS = new HashMap<>();
+    private static dev.neoplex.core.rules.MarketGroups.Table groupsTable = dev.neoplex.core.rules.MarketGroups.Table.EMPTY;
+
+    /** Clears cached item/group filter results (called after datapack reload or config migration). */
+    public static void clearFilterCaches() {
+        goodsFrom = null;
+        farmFrom = null;
+        cutsFrom = null;
+        slicedFrom = null;
+        importsFrom = null;
+        groupsFrom = null;
+        GOODS.clear();
+        FARM.clear();
+        IMPORTS.clear();
+        FORMS.clear();
+        groupsTable = dev.neoplex.core.rules.MarketGroups.Table.EMPTY;
+    }
+
+    /** Active pooled market groups (filtered to installed, non-replaced, traded items with 2+ members). */
+    public static dev.neoplex.core.rules.MarketGroups.Table groups() {
+        List<? extends String> list = Config.MARKET_GROUPS.get();
+        if (list != groupsFrom) {
+            groupsTable = dev.neoplex.core.rules.MarketGroups.parse(list).filter(id -> {
+                ResourceLocation rl = ResourceLocation.tryParse(id);
+                return rl != null && BuiltInRegistries.ITEM.containsKey(rl) && !ReplacedItems.excluded(id) && traded(id);
+            });
+            groupsFrom = list;
+        }
+        return groupsTable;
+    }
+
+    /** Canonical pool key for stock, pricing, history and shipping; returns {@code id} when ungrouped. */
+    public static String pool(String id) { return groups().canonical(id); }
+
+    public static dev.neoplex.core.rules.MarketGroups.Group groupOf(String id) { return groups().groupOf(id); }
+    public static String groupName(String id) { return groups().nameOf(id); }
+    public static List<String> groupMembers(String id) { return groups().membersOf(id); }
 
     /** Whether the government market deals in this item at all (config rawGoods). Everything else is left to players. */
     public static boolean rawGood(String id) {
@@ -255,7 +291,7 @@ public final class Warehouse {
             GOODS.clear();
             goodsFrom = list;
         }
-        return GOODS.computeIfAbsent(id, k -> ValueSolver.listed(list, k));
+        return GOODS.computeIfAbsent(id, k -> !ReplacedItems.excluded(k) && ValueSolver.listed(list, k));
     }
 
     private static List<? extends String> farmFrom, cutsFrom, slicedFrom, importsFrom;
@@ -280,7 +316,7 @@ public final class Warehouse {
         if (list != farmFrom) { FARM.clear(); farmFrom = list; }
         return FARM.computeIfAbsent(id, k -> {
             boolean excluded = list.stream().anyMatch(p -> p.startsWith("-") && ValueSolver.glob(p.substring(1), k));
-            if (excluded || importGood(k)) return false;
+            if (ReplacedItems.excluded(k) || excluded || importGood(k)) return false;
             if (ValueSolver.listed(list, k)) return true;
             net.minecraft.world.item.Item item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(k));
             if (item == null || item == net.minecraft.world.item.Items.AIR) return false;
@@ -293,7 +329,7 @@ public final class Warehouse {
     public static boolean importGood(String id) {
         List<? extends String> list = Config.FARM_IMPORTS.get();
         if (list != importsFrom) { IMPORTS.clear(); importsFrom = list; }
-        return IMPORTS.computeIfAbsent(id, k -> ValueSolver.listed(list, k) && BuiltInRegistries.ITEM.containsKey(ResourceLocation.tryParse(k)));
+        return IMPORTS.computeIfAbsent(id, k -> !ReplacedItems.excluded(k) && ValueSolver.listed(list, k) && BuiltInRegistries.ITEM.containsKey(ResourceLocation.tryParse(k)));
     }
 
     /** Every import the farmer's market offers, sorted. */
@@ -371,13 +407,16 @@ public final class Warehouse {
     }
 
     public static boolean bought(String id) {
-        return !Config.NOT_BOUGHT.get().contains(id);
+        List<? extends String> list = Config.NOT_BOUGHT.get();
+        String k = pool(id);
+        return !list.contains(id) && !list.contains(k);
     }
 
     /** What one unit costs at normal stock: set by vote for this item, else its base value. */
     public static double targetPrice(String id) {
-        Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).price();
-        return (v != null ? v : BaseValues.of(id)) * level();
+        String k = pool(id);
+        Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), k).price();
+        return (v != null ? v : BaseValues.of(k)) * level();
     }
 
     /** The price level (one multiplier on every market price) and normal-stock factor, set once a day. */
@@ -391,32 +430,37 @@ public final class Warehouse {
 
     /** The stock that counts as normal: set by vote for this item, else worked out from its target price. */
     public static double target(String id) {
-        Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), id).supply();
-        double value = Config.TARGET_STOCK_VALUE.get() * (dish(id) ? Config.DISH_STOCK_SHARE.get() : 1.0); // a dish's normal stock is smaller
-        double base = v != null ? v : StockMath.target(targetPrice(id) / level(), value, Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
+        String k = pool(id);
+        Double v = ItemTargets.get(Config.ITEM_TARGETS.get(), k).supply();
+        double value = Config.TARGET_STOCK_VALUE.get() * (dish(k) ? Config.DISH_STOCK_SHARE.get() : 1.0); // a dish's normal stock is smaller
+        double base = v != null ? v : StockMath.target(targetPrice(k) / level(), value, Config.TARGET_STOCK_MIN.get(), Config.TARGET_STOCK_MAX.get());
         return base * stockFactor();
     }
 
     /** The government price of one unit right now (the only price the mod shows). */
     public static double price(String id) {
-        return StockMath.price(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id));
+        String k = pool(id);
+        return StockMath.price(targetPrice(k), target(k), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(k));
     }
 
     public static long sellQuote(String id, long n) {
-        return StockMath.payout(StockMath.sellValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n));
+        String k = pool(id);
+        return StockMath.payout(StockMath.sellValue(targetPrice(k), target(k), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(k), n));
     }
 
     /** The most of n, in whole bundles, where every bundle still brings 1 Plex or more. At least one bundle. */
     public static int worthSelling(String id, int n) {
-        int bundle = MarketList.bundle(id);
-        double base = targetPrice(id), target = target(id), mult = Config.EMPTY_PRICE_MULTIPLIER.get();
-        long stock = stock(id);
+        String k = pool(id);
+        int bundle = MarketList.bundle(k);
+        double base = targetPrice(k), target = target(k), mult = Config.EMPTY_PRICE_MULTIPLIER.get();
+        long stock = stock(k);
         while (n > bundle && StockMath.payout(StockMath.sellValue(base, target, mult, stock + n - bundle, bundle)) < 1) n -= bundle;
         return n;
     }
 
     public static long buyQuote(String id, long n, boolean food) {
-        double exact = StockMath.buyValue(targetPrice(id), target(id), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(id), n);
+        String k = pool(id);
+        double exact = StockMath.buyValue(targetPrice(k), target(k), Config.EMPTY_PRICE_MULTIPLIER.get(), stock(k), n);
         if (Vintage.ages(id)) exact *= 1 + Vintage.buySurcharge(); // aged goods: more than the biggest age bonus
         else if (food) exact *= 1 + Config.FOOD_SURCHARGE.get();
         return StockMath.charge(exact);
@@ -474,7 +518,7 @@ public final class Warehouse {
         stack.shrink(k);
         long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it
         long credited = Treasury.payOutCash(server, Treasury.GOV_PURCHASE, player, pay, k, name); // paid in coins, into the purse
-        afterTrade(server, id, k, full);
+        afterTrade(server, pool(id), k, full);
         log(server, player.getGameProfile().getName() + " sold " + k + " " + id + " for " + pay);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " sold " + k + " " + name + " for " + Economies.fmt(pay));
         String msg = "Sold " + k + " " + name + Vintage.saleNote(vintage) + " for " + Economies.fmt(pay) + ".";
@@ -580,8 +624,8 @@ public final class Warehouse {
         if (taken < n) cost = buyQuote(id, taken, food);
         Payments.chargeWithDebt(server, player.getUUID(), player, cost, Treasury.GOV_SALE, dev.neoplex.core.economy.Statement.Kind.BUY, taken, sample.getHoverName().getString());
         for (ItemStack g : got) { Vintage.fresh(g, player.level()); if (!player.getInventory().add(g)) player.drop(g, false); }
-        afterTrade(server, id, -taken, cost);
-        PriceHistory.bought(server, id, taken);
+        afterTrade(server, pool(id), -taken, cost);
+        PriceHistory.bought(server, pool(id), taken);
         log(server, player.getGameProfile().getName() + " bought " + taken + " " + id + " for " + cost);
         dev.neoplex.core.building.Buildings.counterLog(server, counter, player.getGameProfile().getName() + " bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost));
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
@@ -601,12 +645,13 @@ public final class Warehouse {
         List<ItemStack> out = new ArrayList<>();
         Set<IItemHandler> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long left = n;
+        String targetPool = pool(id);
         for (String k : keys) {
             IItemHandler h = handler(server, k);
             if (h == null || !seen.add(h)) continue;
             for (int i = 0; i < h.getSlots() && left > 0; i++) {
                 ItemStack st = h.getStackInSlot(i);
-                if (st.isEmpty() || !tradable(st) || !PriceBook.id(st).equals(id)) continue;
+                if (st.isEmpty() || !tradable(st) || !pool(PriceBook.id(st)).equals(targetPool)) continue;
                 ItemStack ex = h.extractItem(i, (int) Math.min(left, st.getMaxStackSize()), false);
                 if (ex.isEmpty()) continue;
                 left -= ex.getCount();
@@ -634,11 +679,12 @@ public final class Warehouse {
 
     /** Records stock leaving or entering by something other than a trade (shipping), so the theft audit stays right. */
     public static void stockMoved(MinecraftServer server, String id, long change) {
+        String k = pool(id);
         PPData d = PPData.get(server);
-        d.expectedStock.merge(id, change, Long::sum);
+        d.expectedStock.merge(k, change, Long::sum);
         d.setDirty();
         refresh(server);
-        PriceHistory.note(server, id);
+        PriceHistory.note(server, k);
     }
 
     private static void afterTrade(MinecraftServer server, String id, long change, long money) {
@@ -749,14 +795,6 @@ public final class Warehouse {
         slotsTotal = 0;
         lastRefresh = -1;
         open = false;
-        goodsFrom = null;
-        farmFrom = null;
-        cutsFrom = null;
-        slicedFrom = null;
-        importsFrom = null;
-        GOODS.clear();
-        FARM.clear();
-        IMPORTS.clear();
-        FORMS.clear();
+        clearFilterCaches();
     }
 }

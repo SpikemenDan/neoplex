@@ -123,7 +123,7 @@ final class RulesMenu {
         List<Row> rows = new ArrayList<>(List.of(Row.back("Settings", NEW), Row.section("Which Item")));
         List<PickList.Entry<Line>> all = new ArrayList<>();
         for (String m : new String[] {MarketList.GOV, MarketList.FARM})
-            for (var e : MarketList.of(m)) if (Warehouse.traded(e.id())) { String n = name(e.id()); all.add(new PickList.Entry<>(new Line(e.id(), n, "", GOOD + e.id()), n, false)); }
+            for (var e : MarketList.of(m)) if (Warehouse.traded(e.id())) { String n = e.isGroup() ? e.group() : name(e.id()); all.add(new PickList.Entry<>(new Line(e.id(), n, "", GOOD + e.id()), n, false)); }
         list(rows, page, "Item", all);
         return rows;
     }
@@ -146,19 +146,21 @@ final class RulesMenu {
 
     private static List<Row> good(String id) {
         if (!Warehouse.traded(id)) return goods(GOODS);
-        List<Row> rows = new ArrayList<>(List.of(Row.back("Items", GOODS), Row.section(name(id))));
+        String pool = Warehouse.pool(id);
+        String gName = Warehouse.groupName(pool);
+        List<Row> rows = new ArrayList<>(List.of(Row.back("Items", GOODS), Row.section(gName != null ? gName : name(pool))));
         String to = MenuPayload.PAGE + TO;
         rows.add(Row.section("Normal Price"));
-        rows.add(Row.row(id, "Now", ItemTargets.text(Warehouse.targetPrice(id)), WHITE));
-        rows.add(Row.input("Change It to", "", "Next", to + Policy.TARGET_PRICE + " " + id + " {}"));
-        rows.add(Row.button("Work It Out Automatically", to + Policy.TARGET_PRICE + " " + id + " auto"));
+        rows.add(Row.row(pool, "Now", ItemTargets.text(Warehouse.targetPrice(pool)), WHITE));
+        rows.add(Row.input("Change It to", "", "Next", to + Policy.TARGET_PRICE + " " + pool + " {}"));
+        rows.add(Row.button("Work It Out Automatically", to + Policy.TARGET_PRICE + " " + pool + " auto"));
         rows.add(Row.section("Normal Stock"));
-        rows.add(Row.row("minecraft:chest", "Now", ItemTargets.text(Math.rint(Warehouse.target(id))), WHITE));
-        rows.add(Row.input("Change It to", "", "Next", to + Policy.TARGET_SUPPLY + " " + id + " {}"));
-        rows.add(Row.button("Work It Out Automatically", to + Policy.TARGET_SUPPLY + " " + id + " auto"));
+        rows.add(Row.row("minecraft:chest", "Now", ItemTargets.text(Math.rint(Warehouse.target(pool))), WHITE));
+        rows.add(Row.input("Change It to", "", "Next", to + Policy.TARGET_SUPPLY + " " + pool + " {}"));
+        rows.add(Row.button("Work It Out Automatically", to + Policy.TARGET_SUPPLY + " " + pool + " auto"));
         rows.add(Row.section("The Market"));
-        boolean buys = Warehouse.bought(id);
-        rows.add(Row.button(buys ? "Stop Buying It" : "Start Buying It Again", to + (buys ? Policy.STOP : Policy.RESUME) + " " + id));
+        boolean buys = Warehouse.bought(pool);
+        rows.add(Row.button(buys ? "Stop Buying It" : "Start Buying It Again", to + (buys ? Policy.STOP : Policy.RESUME) + " " + pool));
         return rows;
     }
 
