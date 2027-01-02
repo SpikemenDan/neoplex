@@ -301,7 +301,7 @@ public final class Config {
         TARGET_STOCK_MIN = b.comment("Smallest target stock for any item").defineInRange("targetStockMin", 1.0, 1.0, 1e9);
         TARGET_STOCK_MAX = b.comment("Largest target stock for any item").defineInRange("targetStockMax", 16384.0, 1.0, 1e9);
         FOOD_SURCHARGE = b.comment("Extra charged when the government sells food, as a share of the price (goes to the treasury)")
-                .defineInRange("foodSurcharge", 0.2, 0.0, 10.0);
+                .defineInRange("foodSurcharge", 0.1, 0.0, 10.0);
         FARM_GOODS = b.comment("The farmer's market buys and sells every food and drink (anything with a food component) and every crop",
                         "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component; wood, water plants and farm animals' hides are farmed too).",
                         "'*' matches anything and a leading '-' takes items back out.")
@@ -332,13 +332,13 @@ public final class Config {
                 .defineListAllowEmpty("farmSliced", List.of(), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
-                .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
+                .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=4.0"), () -> "", o -> o instanceof String);
         PLAIN_COMPONENTS = b.comment("Item data the markets ignore, so these items still trade as plain goods (Vinery stamps every wine's year)")
                 .defineListAllowEmpty("plainComponents", List.of("vinery:wine_year"), () -> "", o -> o instanceof String);
         PLAIN_DATA_KEYS = b.comment("Custom data keys the markets ignore (Brewery stamps a beer's quality)")
                 .defineListAllowEmpty("plainDataKeys", List.of("brewery.beer_quality"), () -> "", o -> o instanceof String);
         DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
-                        "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
+                        "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.10, 0.001, 1.0);
         VINTAGE_DAYS = b.comment("Minecraft days per Vintage, for wine and cheese (6 = 2 hours of the server running). Vinery's wine follows this too")
                 .defineInRange("vintageDays", 6, 1, 100000);
         VINTAGE_BONUS = b.comment("The farmer's market pays this much more per Vintage, as a share of the current price (that sale only)")
@@ -426,12 +426,12 @@ public final class Config {
                 .defineInRange("stockHoldMinutes", 0, 0, 10080);
         AUDIT_TOLERANCE = b.comment("Stock gaps up to this many items (e.g. items in transit on belts) aren't flagged by the audit")
                 .defineInRange("auditTolerance", 64, 0, 1_000_000);
-        BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
+        BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=1).",
                         "Every other item's base value is worked out from its recipes. Base values set each item's target stock and price scale.")
                 .defineListAllowEmpty("baseValues", List.of(
-                        "*:*_log=0.5", "*:*_stem=0.5", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "cgs:guano=0.5", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "minecraft:rabbit_hide=0.75", "minecraft:rabbit_foot=4", "minecraft:magma_cream=0.8", "minecraft:breeze_rod=8", "minecraft:turtle_scute=4", "minecraft:armadillo_scute=4", "minecraft:ochre_froglight=2", "minecraft:pearlescent_froglight=2", "minecraft:verdant_froglight=2", "minecraft:seagrass=0.05", "minecraft:poppy=0.05", "minecraft:pufferfish=1", "meadow:raw_buffalo_meat=1", "naturalist:antler=2", "naturalist:fur=1.5", "naturalist:hide=3", "naturalist:tooth=1", "naturalist:snail_shell=1", "naturalist:scorpion_poison_gland=2", "naturalist:fat=1", "naturalist:glow_goop=0.12", "naturalist:azure_froglass=0.5", "naturalist:crimson_froglass=0.5", "naturalist:verdant_froglass=0.5", "mynethersdelight:strider_rock=1", "aquaculture:arrau_turtle=2", "aquaculture:box_turtle=1", "aquaculture:worm=0.25", "aquaculture:jellyfish=3", "aquaculture:goldfish=4",
-                        "aquaculture:bluegill=1", "aquaculture:atlantic_cod=2.5", "aquaculture:catfish=2.5", "aquaculture:gar=2.5", "aquaculture:bayad=2.5", "aquaculture:tambaqui=2.5", "aquaculture:red_grouper=2.5", "aquaculture:brown_shrooma=3", "aquaculture:red_shrooma=3", "aquaculture:tuna=6", "aquaculture:pacific_halibut=6", "aquaculture:atlantic_halibut=6", "aquaculture:arapaima=6", "aquaculture:capitaine=6", "aquaculture:muskellunge=6",
-                        "farmersdelight:ham=5", "minersdelight:squid=3", "minersdelight:glow_squid=8", "minersdelight:tentacles=0.25", "minersdelight:silverfish_eggs=0.25", "ends_delight:shulker_meat=1", "ends_delight:raw_ender_mite_meat=0.5", "ends_delight:enderman_gristle=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "mynethersdelight:powdery_block=0.5", "minecraft:mangrove_roots=0.2", "*:*_sapling=0.1", "minecraft:mangrove_propagule=0.1", "*:*_seeds=0.05", "*:*_seed=0.05", "*:*_seeds_*=0.05", "farm_and_charm:kernels=0.05", "*:*_leaves=0.05",
+                        "*:*_log=1", "*:*_stem=1", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "cgs:guano=0.5", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "minecraft:rabbit_hide=1.5", "minecraft:rabbit_foot=4", "minecraft:magma_cream=0.8", "minecraft:breeze_rod=8", "minecraft:turtle_scute=4", "minecraft:armadillo_scute=4", "minecraft:ochre_froglight=2", "minecraft:pearlescent_froglight=2", "minecraft:verdant_froglight=2", "minecraft:seagrass=0.25", "minecraft:poppy=0.25", "minecraft:pufferfish=2", "meadow:raw_buffalo_meat=2", "naturalist:antler=2", "naturalist:fur=1.5", "naturalist:hide=3", "naturalist:tooth=1", "naturalist:snail_shell=1", "naturalist:scorpion_poison_gland=2", "naturalist:fat=1", "naturalist:glow_goop=0.12", "naturalist:azure_froglass=0.5", "naturalist:crimson_froglass=0.5", "naturalist:verdant_froglass=0.5", "mynethersdelight:strider_rock=1", "aquaculture:arrau_turtle=2", "aquaculture:box_turtle=1", "aquaculture:worm=0.5", "aquaculture:jellyfish=5", "aquaculture:goldfish=6",
+                        "aquaculture:bluegill=2", "aquaculture:atlantic_cod=4", "aquaculture:catfish=4", "aquaculture:gar=4", "aquaculture:bayad=4", "aquaculture:tambaqui=4", "aquaculture:red_grouper=4", "aquaculture:brown_shrooma=5", "aquaculture:red_shrooma=5", "aquaculture:tuna=10", "aquaculture:pacific_halibut=10", "aquaculture:atlantic_halibut=10", "aquaculture:arapaima=10", "aquaculture:capitaine=10", "aquaculture:muskellunge=10",
+                        "farmersdelight:ham=8", "minersdelight:squid=5", "minersdelight:glow_squid=12", "minersdelight:tentacles=0.5", "minersdelight:silverfish_eggs=0.5", "ends_delight:shulker_meat=2", "ends_delight:raw_ender_mite_meat=1", "ends_delight:enderman_gristle=1", "*:stripped_*=1", "minecraft:bamboo=0.25", "mynethersdelight:powdery_block=1", "minecraft:mangrove_roots=0.4", "*:*_sapling=0.1", "minecraft:mangrove_propagule=0.1", "*:*_seeds=0.05", "*:*_seed=0.05", "*:*_seeds_*=0.05", "farm_and_charm:kernels=0.05", "*:*_leaves=0.05",
                         "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
                         "minecraft:sand=0.1", "minecraft:red_sand=0.1", "minecraft:gravel=0.1", "minecraft:clay_ball=0.25", "minecraft:flint=0.2",
                         "minecraft:netherrack=0.05", "minecraft:end_stone=0.2", "minecraft:blackstone=0.1", "minecraft:basalt=0.1",
@@ -448,40 +448,40 @@ public final class Config {
                         "minecraft:quartz=1.5", "minecraft:amethyst_shard=1", "minecraft:ancient_debris=256", "minecraft:glowstone_dust=1", "meadow:alpine_salt=0.5", "minecraft:echo_shard=16",
                         "minecraft:string=0.5", "minecraft:bone=0.5", "minecraft:gunpowder=2", "minecraft:rotten_flesh=0.1",
                         "minecraft:spider_eye=1", "minecraft:ender_pearl=8", "minecraft:blaze_rod=8", "minecraft:slime_ball=2",
-                        "minecraft:leather=1.5", "minecraft:feather=0.25", "minecraft:ink_sac=0.5", "minecraft:glow_ink_sac=2",
+                        "minecraft:leather=3", "minecraft:feather=0.5", "minecraft:ink_sac=0.5", "minecraft:glow_ink_sac=2",
                         "minecraft:ghast_tear=16", "minecraft:phantom_membrane=6", "minecraft:shulker_shell=64", "minecraft:nether_star=2048",
                         "minecraft:dragon_breath=4", "ends_delight:dragon_tooth=4", "minecraft:wither_rose=4", "minecraft:heavy_core=256",
                         "minecraft:dragon_egg=8192", "minecraft:elytra=1024", "minecraft:trident=256", "minecraft:totem_of_undying=256",
                         "minecraft:heart_of_the_sea=128", "minecraft:nautilus_shell=16", "minecraft:prismarine_shard=1",
-                        "minecraft:prismarine_crystals=1.5", "minecraft:egg=0.25", "naturalist:duck_egg=0.25", "minecraft:honeycomb=1", "minecraft:white_wool=1",
-                        "minecraft:wheat=0.5", "minecraft:wheat_seeds=0.05", "minecraft:carrot=0.5", "minecraft:potato=0.5",
-                        "minecraft:beetroot=0.5", "minecraft:sugar_cane=0.25", "minecraft:pumpkin=1", "minecraft:melon=1", "minecraft:melon_slice=0.15",
-                        "minecraft:brown_mushroom=0.5", "minecraft:red_mushroom=0.5", "minecraft:crimson_fungus=0.5", "minecraft:warped_fungus=0.5",
-                        "farmersdelight:rice_panicle=0.5", "farmersdelight:straw=0.15", "supplementaries:flax=0.5", "minecraft:vine=0.1", "minecraft:glow_lichen=0.15", "minecraft:sea_pickle=0.25",
-                        "minecraft:apple=0.5", "minecraft:cocoa_beans=0.5", "minecraft:sweet_berries=0.25", "minecraft:cactus=0.25",
-                        "minecraft:kelp=0.1", "minecraft:nether_wart=0.5", "minecraft:chorus_fruit=0.5", "minecraft:beef=1",
-                        "minecraft:porkchop=1", "minecraft:chicken=1", "minecraft:mutton=1", "minecraft:rabbit=1", "minecraft:cod=1",
-                        "minecraft:salmon=1", "minecraft:milk_bucket=12", "minecraft:water_bucket=11", "minecraft:lava_bucket=12",
+                        "minecraft:prismarine_crystals=1.5", "minecraft:egg=0.5", "naturalist:duck_egg=0.5", "minecraft:honeycomb=2", "minecraft:white_wool=2",
+                        "minecraft:wheat=1", "minecraft:wheat_seeds=0.05", "minecraft:carrot=1", "minecraft:potato=1",
+                        "minecraft:beetroot=1", "minecraft:sugar_cane=0.5", "minecraft:pumpkin=2", "minecraft:melon=2", "minecraft:melon_slice=0.3",
+                        "minecraft:brown_mushroom=1", "minecraft:red_mushroom=1", "minecraft:crimson_fungus=1", "minecraft:warped_fungus=1",
+                        "farmersdelight:rice_panicle=1", "farmersdelight:straw=0.3", "supplementaries:flax=1", "minecraft:vine=0.25", "minecraft:glow_lichen=0.3", "minecraft:sea_pickle=0.5",
+                        "minecraft:apple=1", "minecraft:cocoa_beans=1", "minecraft:sweet_berries=0.5", "minecraft:cactus=0.25",
+                        "minecraft:kelp=0.25", "minecraft:nether_wart=1", "minecraft:chorus_fruit=1", "minecraft:beef=2",
+                        "minecraft:porkchop=2", "minecraft:chicken=2", "minecraft:mutton=2", "minecraft:rabbit=2", "minecraft:cod=2",
+                        "minecraft:salmon=2", "minecraft:milk_bucket=12", "minecraft:water_bucket=11", "minecraft:lava_bucket=12",
                         "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32",
                         "numismatics:spur=1", "numismatics:bevel=8", "numismatics:sprocket=16", "numismatics:cog=64",
                         "numismatics:crown=512", "numismatics:sun=4096",
                         // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)
-                        "meadow:wooden_*milk_bucket=0.75", "meadow:wooden_water_bucket=0.25",
-                        "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
-                        "bakery:chocolate_tart=3", "bakery:linzer_tart=3", "bakery:glowberry_tart=3", "bakery:pudding=3",
-                        "bakery:*_cake_slice=0.75", "bakery:chocolate_gateau_slice=0.9", "bakery:apple_pie_slice=0.75", "bakery:bundt_cake_slice=0.75",
-                        "bakery:chocolate_tart_slice=0.75", "bakery:glowberry_pie_slice=0.75", "bakery:linzer_tart_slice=0.75", "bakery:pudding_slice=0.5",
-                        "bakery:*_cupcake=0.8", "bakery:*_glazed_cookie=0.4", "bakery:jam_roll=1.5", "bakery:cornet=0.3"), () -> "", o -> o instanceof String s && s.contains("="));
+                        "meadow:wooden_*milk_bucket=1.5", "meadow:wooden_water_bucket=0.5",
+                        "bakery:chocolate_cake=6", "bakery:chocolate_gateau=7", "bakery:strawberry_cake=6", "bakery:sweetberry_cake=6",
+                        "bakery:chocolate_tart=6", "bakery:linzer_tart=6", "bakery:glowberry_tart=6", "bakery:pudding=6",
+                        "bakery:*_cake_slice=1.5", "bakery:chocolate_gateau_slice=1.8", "bakery:apple_pie_slice=1.5", "bakery:bundt_cake_slice=1.5",
+                        "bakery:chocolate_tart_slice=1.5", "bakery:glowberry_pie_slice=1.5", "bakery:linzer_tart_slice=1.5", "bakery:pudding_slice=1",
+                        "bakery:*_cupcake=1.6", "bakery:*_glazed_cookie=0.8", "bakery:jam_roll=3", "bakery:cornet=0.6"), () -> "", o -> o instanceof String s && s.contains("="));
         IGNORED_RECIPE_TYPES = b.comment("Recipe types left out when working out base values, because their output is random or",
                         "their ingredient list doesn't show the whole cost (washing, crushing, sequenced assembly, molds, fermenting)")
                 .defineListAllowEmpty("ignoredRecipeTypes", List.of("create:splashing", "create:crushing", "create:milling", "create:haunting",
                         "create:sequenced_assembly", "createdieselgenerators:compression_molding",
                         "createdieselgenerators:basin_fermenting", "createdieselgenerators:hammering"), () -> "", o -> o instanceof String);
-        COOKING_MARKUP = b.comment("A dish is worth its ingredients plus craftMarkup plus this share, for the cooking").defineInRange("cookingMarkup", 0.0, 0.0, 10.0);
+        COOKING_MARKUP = b.comment("A dish is worth its ingredients plus craftMarkup plus this share, for the cooking").defineInRange("cookingMarkup", 0.2, 0.0, 10.0);
         CROP_VALUES = b.comment("Starting base values for whole item tags, used for crops and raw foods that baseValues doesn't list:",
                         "\"tag=value\". Modded crops get a value this way, so dishes made from them can be priced from their recipes.")
-                .defineListAllowEmpty("tagBaseValues", List.of("c:crops=0.5", "c:mushrooms=0.5", "c:foods/vegetable=0.5", "c:foods/fruit=0.5",
-                        "c:foods/berry=0.25", "c:foods/raw_meat=1", "c:foods/raw_fish=1", "c:foods/raw_meats=1", "c:foods/raw_fishes=1"),
+                .defineListAllowEmpty("tagBaseValues", List.of("c:crops=1", "c:mushrooms=1", "c:foods/vegetable=1", "c:foods/fruit=1",
+                        "c:foods/berry=0.5", "c:foods/raw_meat=2", "c:foods/raw_fish=2", "c:foods/raw_meats=2", "c:foods/raw_fishes=2"),
                         () -> "", o -> o instanceof String);
         CRAFT_MARKUP = b.comment("A crafted item is worth its ingredients plus this share, for the work").defineInRange("craftMarkup", 0.05, 0.0, 10.0);
         RARITY_VALUES = b.comment("Base value of items with no listed value and no recipe, by rarity: common, uncommon, rare, epic")
