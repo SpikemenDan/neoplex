@@ -31,6 +31,7 @@ The newest update is at the top. The launcher installs each one by itself the ne
 - **Vintages:** wine and cheese gain one every 2 hours the server runs, instead of 4. Hover over one for its Vintage and the time to the next, and open its page on Prices for clearly labeled `Vintage 1, 2, 3...` prices. The Vintage of what you already have about doubles.
 - **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
 - **Safe Zones:** cannons can't hurt players, recruits or pets in Safe Zones, and lava shells can't light fires there or in the Outskirts.
+- **Server stability:** fixed an infinite-recursion crash in AMBUSH airship crew navigation (`PathNavigation.moveTo`).
 
 ## 0.1.58 (December 31, 2026)
 
