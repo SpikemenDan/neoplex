@@ -23,9 +23,22 @@ import (
 // Pack is a packwiz pack, fully read and checked against its hashes.
 type Pack struct {
 	Name, Version       string
+	IndexHash           string
 	Minecraft, NeoForge string
 	Files               []PackFile
 	Options             []Option
+}
+
+// HasPackUpdate reports whether an installed pack differs from the latest pack
+// online, either by version string or by index.toml hash.
+func HasPackUpdate(installedVersion, installedHash, latestVersion, latestHash string) bool {
+	if installedVersion == "" {
+		return false
+	}
+	if latestVersion != "" && latestVersion != installedVersion {
+		return true
+	}
+	return latestHash != "" && !strings.EqualFold(latestHash, installedHash)
 }
 
 // PackFile is one file the pack wants in the game folder.
@@ -142,7 +155,7 @@ func fetchPack(ctx context.Context, packURL, cacheDir, bust string, includeServe
 	if err := toml.Unmarshal(raw, &pt); err != nil {
 		return nil, fmt.Errorf("pack.toml: %w", err)
 	}
-	p := &Pack{Name: pt.Name, Version: pt.Version, Minecraft: pt.Versions["minecraft"], NeoForge: pt.Versions["neoforge"]}
+	p := &Pack{Name: pt.Name, Version: pt.Version, IndexHash: strings.ToLower(pt.Index.Hash), Minecraft: pt.Versions["minecraft"], NeoForge: pt.Versions["neoforge"]}
 	if !versionRE.MatchString(p.Minecraft) || !versionRE.MatchString(p.NeoForge) {
 		return nil, fmt.Errorf("pack.toml has no usable minecraft and neoforge versions")
 	}
@@ -296,8 +309,9 @@ func parseOption(desc string) Option {
 // state remembers which files the launcher put in the game folder, so it only
 // ever deletes its own files.
 type state struct {
-	Version string               `json:"version"`
-	Files   map[string]stateFile `json:"files"`
+	Version   string               `json:"version"`
+	IndexHash string               `json:"indexHash,omitempty"`
+	Files     map[string]stateFile `json:"files"`
 }
 
 type stateFile struct {
@@ -467,6 +481,7 @@ func Sync(ctx context.Context, p *Pack, optional []string, gameDir, statePath, t
 		delete(st.Files, rel)
 	}
 	st.Version = p.Version
+	st.IndexHash = p.IndexHash
 	if err := st.save(statePath); err != nil {
 		return res, err
 	}

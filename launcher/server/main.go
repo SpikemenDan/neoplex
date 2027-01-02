@@ -36,14 +36,14 @@ type model struct {
 	phase     phase
 	progress  core.Progress
 	err       *core.UserError
-	note      string
-	installed string
-	latest    string // pack version online, "" while unknown
-	minecraft string   // the game version
-	newer     string   // newer version of this app, if any
-	branch    string   // active pack branch (beta channel only)
-	branches  []string // selectable pack branches (beta channel only)
-	accepted  bool     // the EULA
+	note          string
+	installed     string
+	installedHash string
+	latest        string // pack version online, "" while unknown
+	latestHash    string // pack index.toml hash online, "" while unknown
+	minecraft     string // the game version
+	newer         string // newer version of this app, if any
+	accepted      bool   // the EULA
 	autoStart bool
 	picking   bool // the folder window is open
 	picked    string
@@ -88,10 +88,6 @@ func main() {
 	}
 	go core.AddToMenu()
 	h.m.minecraft = "1.21.1"
-	if core.IsBeta() {
-		h.m.branch = c.PackBranch()
-		h.m.branches = []string{h.m.branch}
-	}
 	h.refresh(&h.m)
 	if h.m.autoStart {
 		if err := core.SetAutoStart(true); err != nil { // in case the app was moved
@@ -149,7 +145,7 @@ func (h *host) run(fixed *look.Fixed) error {
 
 // refresh reads what's on disk.
 func (h *host) refresh(m *model) {
-	m.installed, m.accepted, m.autoStart = h.core.InstalledVersion(), h.core.EULAAccepted(), core.AutoStart()
+	m.installed, m.installedHash, m.accepted, m.autoStart = h.core.InstalledVersion(), h.core.InstalledIndexHash(), h.core.EULAAccepted(), core.AutoStart()
 }
 
 // watchSetup notices when the host has run the command that the window shows.
@@ -193,50 +189,16 @@ func (h *host) opened() {
 	if slices.Contains(os.Args[1:], core.StartArg) && h.core.InstalledVersion() != "" {
 		h.start(run)
 	}
-	if core.IsBeta() {
-		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-		branches := core.FetchBranches(ctx)
-		cancel()
-		if cur := h.core.PackBranch(); !slices.Contains(branches, cur) {
-			branches = append(branches, cur)
-		}
-		h.update(func(m *model) { m.branches = branches })
-	}
 	for {
 		ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 		if p, err := h.core.FetchPack(ctx); err == nil {
-			h.update(func(m *model) { m.latest, m.minecraft = p.Version, p.Minecraft })
+			h.update(func(m *model) { m.latest, m.latestHash, m.minecraft = p.Version, p.IndexHash, p.Minecraft })
 		} else {
 			h.core.Log("update check: %v", err)
 		}
 		cancel()
 		time.Sleep(30 * time.Minute)
 	}
-}
-
-func (h *host) setBranch(branch string) {
-	if !core.IsBeta() {
-		return
-	}
-	if err := h.core.SetPackBranch(branch); err != nil {
-		h.core.Log("branch: %v", err)
-		return
-	}
-	chosen := h.core.PackBranch()
-	h.update(func(m *model) { m.branch, m.latest, m.note = chosen, "", "" })
-	go func() {
-		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-		defer cancel()
-		if p, err := h.core.FetchPack(ctx); err == nil {
-			h.update(func(m *model) {
-				if m.branch == chosen {
-					m.latest, m.minecraft = p.Version, p.Minecraft
-				}
-			})
-		} else {
-			h.core.Log("branch check (%s): %v", chosen, err)
-		}
-	}()
 }
 
 // updateSelf replaces this app with version v and closes it. If that can't be
@@ -323,11 +285,11 @@ func (h *host) start(j job) {
 			case err != nil:
 				m.phase, m.err = failed, asUserError(err)
 			case j == repair:
-				m.phase, m.note, m.latest = idle, "Everything checked. The server is ready.", m.installed
+				m.phase, m.note, m.latest, m.latestHash = idle, "Everything checked. The server is ready.", m.installed, m.installedHash
 			case j == renew:
 				m.phase, m.note = idle, note
 				if note == "" { // it was checked just now
-					m.latest = m.installed
+					m.latest, m.latestHash = m.installed, m.installedHash
 				}
 			default:
 				m.phase, m.note = idle, note

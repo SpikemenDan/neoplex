@@ -35,7 +35,6 @@ type Settings struct {
 
 	GameDir      string `json:"gameDir,omitempty"`      // "" until the player confirms one
 	MinecraftDir string `json:"minecraftDir,omitempty"` // "" for the usual place
-	PackBranch   string `json:"packBranch,omitempty"`   // beta channel only; "" uses default branch
 
 	KeysFixed bool `json:"keysFixed,omitempty"` // how 1.3.1 to 1.3.3 said that the first 3 are done
 	KeysDone  int  `json:"keysDone,omitempty"`  // how many of keyFixes are done
@@ -83,9 +82,6 @@ func New(icon string) (*App, error) {
 	if a.Settings.MemoryMB < 2048 || a.Settings.MemoryMB > 32768 {
 		a.Settings.MemoryMB = SuggestMemory(totalMemoryMB())
 	}
-	if IsBeta() && os.Getenv("NEOPLEX_PACK_URL") == "" {
-		a.PackURL = PackURLForBranch(a.PackBranch())
-	}
 	if !IsBeta() {
 		a.adoptOldInstall()
 	}
@@ -129,31 +125,11 @@ func (a *App) Log(format string, v ...any) {
 	}
 }
 
-// PackBranch returns the active pack branch for this launcher.
-func (a *App) PackBranch() string {
-	if IsBeta() && ValidBranch(a.Settings.PackBranch) {
-		return a.Settings.PackBranch
-	}
-	return PackBranch()
-}
-
-// SetPackBranch switches the beta launcher's pack branch and persists it.
-func (a *App) SetPackBranch(branch string) error {
-	if !IsBeta() {
-		return nil
-	}
-	if !ValidBranch(branch) {
-		branch = PackBranch()
-	}
-	a.Settings.PackBranch = branch
-	if os.Getenv("NEOPLEX_PACK_URL") == "" {
-		a.PackURL = PackURLForBranch(branch)
-	}
-	return a.SaveSettings()
-}
-
 // InstalledVersion is the pack version on disk, "" before the first install.
 func (a *App) InstalledVersion() string { return loadState(a.statePath()).Version }
+
+// InstalledIndexHash is the index.toml hash last synced to disk, "" if unknown.
+func (a *App) InstalledIndexHash() string { return loadState(a.statePath()).IndexHash }
 
 // FetchPack reads the current pack.
 func (a *App) FetchPack(ctx context.Context) (*Pack, error) {

@@ -99,86 +99,6 @@ func TestLatestBetaVersion(t *testing.T) {
 	}
 }
 
-func TestBranchHelpersAndFetch(t *testing.T) {
-	for _, good := range []string{"beta", "main", "dev/spikygummy/201-fix", "agent/202-loot-map", "release-1.0_a"} {
-		if !ValidBranch(good) {
-			t.Errorf("expected valid branch %q", good)
-		}
-	}
-	for _, bad := range []string{"", "../main", "a//b", "trailing/", "has space", "bad?query"} {
-		if ValidBranch(bad) {
-			t.Errorf("expected invalid branch %q", bad)
-		}
-	}
-
-	setChannel(t, "beta")
-	if got := PackURLForBranch("dev/spikygummy/201-fix"); got != "https://raw.githubusercontent.com/SpikemenDan/neoplex/dev/spikygummy/201-fix/pack/packwiz/pack.toml" {
-		t.Fatalf("PackURLForBranch: %q", got)
-	}
-	if got := ServerPackURLForBranch("../bad"); got != "https://raw.githubusercontent.com/SpikemenDan/neoplex/beta/pack/packwiz-server/pack.toml" {
-		t.Fatalf("ServerPackURLForBranch fallback: %q", got)
-	}
-
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`[
-			{"name": "main"},
-			{"name": "gh-pages"},
-			{"name": "beta"},
-			{"name": "dev/spikygummy/201-fix"},
-			{"name": "agent/205-docs"},
-			{"name": "bad branch"},
-			{"name": "agent/205-docs"}
-		]`))
-	}))
-	defer srv.Close()
-
-	got := fetchBranches(context.Background(), srv.URL)
-	want := []string{"beta", "agent/205-docs", "dev/spikygummy/201-fix", "main"}
-	if len(got) != len(want) {
-		t.Fatalf("fetchBranches len: got %v, want %v", got, want)
-	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("fetchBranches[%d]: got %v, want %v", i, got, want)
-		}
-	}
-
-	// Offline/error fallback always keeps beta.
-	errSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusInternalServerError)
-	}))
-	defer errSrv.Close()
-	if fb := fetchBranches(context.Background(), errSrv.URL); len(fb) != 1 || fb[0] != "beta" {
-		t.Fatalf("fallback: got %v, want [beta]", fb)
-	}
-}
-
-func TestFetchBranchesPagination(t *testing.T) {
-	var pageSrv *httptest.Server
-	pageSrv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		if r.URL.Query().Get("page") == "2" {
-			_, _ = w.Write([]byte(`[{"name": "dev/sonic/204-ui"}]`))
-			return
-		}
-		w.Header().Set("Link", `<`+pageSrv.URL+`?page=2>; rel="next"`)
-		_, _ = w.Write([]byte(`[{"name": "beta"}, {"name": "main"}]`))
-	}))
-	defer pageSrv.Close()
-
-	got := fetchBranches(context.Background(), pageSrv.URL)
-	want := []string{"beta", "dev/sonic/204-ui", "main"}
-	if len(got) != len(want) {
-		t.Fatalf("paginated fetchBranches: got %v, want %v", got, want)
-	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("paginated fetchBranches[%d]: got %v, want %v", i, got, want)
-		}
-	}
-}
-
 func TestNewerThanPreRelease(t *testing.T) {
 	cases := []struct {
 		a, b string
@@ -201,23 +121,7 @@ func TestNewerThanPreRelease(t *testing.T) {
 	}
 }
 
-func TestNextPageURLOriginAndBetaOptions(t *testing.T) {
-	base := "https://api.github.com/repos/SpikemenDan/neoplex/branches?per_page=100"
-	good := `<https://api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`
-	if got := nextPageURL(good, base); got != "https://api.github.com/repos/SpikemenDan/neoplex/branches?page=2" {
-		t.Fatalf("expected valid same-origin Link, got %q", got)
-	}
-	for _, bad := range []string{
-		`<https://evil.example/branches?page=2>; rel="next"`,
-		`<http://api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`,
-		`<https://user:pass@api.github.com/repos/SpikemenDan/neoplex/branches?page=2>; rel="next"`,
-		`<javascript:alert(1)>; rel="next"`,
-	} {
-		if got := nextPageURL(bad, base); got != "" {
-			t.Errorf("expected empty URL for %q, got %q", bad, got)
-		}
-	}
-
+func TestBetaOptions(t *testing.T) {
 	setChannel(t, "beta")
 	if available(Option{ID: "voxy"}) {
 		t.Error("expected voxy hidden in beta")
