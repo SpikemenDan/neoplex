@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.63 (January 2, 2027)
+
+- **Buy page reads directly from Create Storage:** Market and Farmer's Market buildings linked to a Create **Stock Ticker** or **Stock Link** now list items on the **Buy** page directly from `LogisticsManager.getSummaryOfNetwork(...)`, so everything in **Storage** shows up for sale immediately even when the **Stock** intake chest is completely empty. Selling continues to go into **Stock**, and buying strictly orders packages from **Storage**.
+
 ## 0.1.62 (January 2, 2027)
 
 - **Strict Create Storage mode for all market buildings:** Any Market or Farmer's Market building/counter with a Create **Stock Ticker** or **Stock Link** within 2 blocks of the lectern or its marked Stock containers now fulfills buys **only** from **Storage** via Cardboard Packages on that network frequency — never pulling from the **Stock** intake chest. If Storage doesn't have enough or can't send the package, the purchase is refused with an error and nothing is charged. No custom tags needed, so items players sell stay clean and stack normally.

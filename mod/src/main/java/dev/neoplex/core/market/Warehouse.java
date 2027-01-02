@@ -565,6 +565,25 @@ public final class Warehouse {
     /** What's on a counter's shelf: item id -> {count, a sample stack}. */
     public static Map<String, ItemStack> shelf(MinecraftServer server, PPData.Counter counter) {
         Map<String, ItemStack> out = new LinkedHashMap<>();
+        // When linked to a Create Stock Ticker/Link network, list Storage directly so the Buy page stays populated
+        // even when the Stock intake chest is completely empty.
+        if (Config.MARKET_CREATE_LOGISTICS.get()) {
+            java.util.UUID netId = findCreateNetwork(server, counter);
+            if (netId != null) {
+                List<ItemStack> netStacks = dev.neoplex.core.compat.CreateMarketBridge.networkSummaryStacks(netId);
+                if (netStacks != null) {
+                    for (ItemStack st : netStacks) {
+                        if (st.isEmpty() || !tradable(st)) continue;
+                        String id = PriceBook.id(st);
+                        if (!dealsIn(counter, id)) continue;
+                        ItemStack acc = out.get(id);
+                        if (acc == null) out.put(id, st.copy());
+                        else acc.grow(st.getCount());
+                    }
+                    return out;
+                }
+            }
+        }
         IItemHandler h = stockOf(server, counter);
         if (h == null) return out;
         for (int i = 0; i < h.getSlots(); i++) {
@@ -617,10 +636,11 @@ public final class Warehouse {
         MinecraftServer server = player.getServer();
         if (closedTo(player, counter)) return Component.literal(dev.neoplex.core.bank.BankService.refuse(server, player.getUUID(), "buy here"));
         refresh(server);
+        java.util.UUID createNet = Config.MARKET_CREATE_LOGISTICS.get() ? findCreateNetwork(server, counter) : null;
         IItemHandler h = stockOf(server, counter);
-        if (h == null) return Component.literal("This counter has no Stock chest.");
+        if (createNet == null && h == null) return Component.literal("This counter has no Stock chest.");
         ItemStack sample = shelf(server, counter).get(id);
-        if (sample == null) return Component.literal("That's sold out here.");
+        if (sample == null) return Component.literal(createNet != null ? "Storage doesn't have that right now." : "That's sold out here.");
         int bundle = MarketList.bundle(id);
         n = Math.min(n, sample.getCount()) / bundle * bundle;
         if (n <= 0) return Component.literal(sample.getHoverName().getString() + " sells " + bundle + " at a time, and only " + sample.getCount() + " are left.");
@@ -632,29 +652,26 @@ public final class Warehouse {
 
         // Strict Create logistics mode for any building/counter linked to a Stock Ticker or Stock Link:
         // buys ALWAYS request a package from Storage on that frequency and NEVER pull from the Stock chest.
-        if (Config.MARKET_CREATE_LOGISTICS.get()) {
-            java.util.UUID netId = findCreateNetwork(server, counter);
-            if (netId != null) {
-                int netStock = dev.neoplex.core.compat.CreateMarketBridge.networkStockCount(netId, sample);
-                if (netStock < bundle) {
-                    return Component.literal("Storage doesn't have enough " + sample.getHoverName().getString() + " right now. Nothing was charged.");
-                }
-                int orderQty = Math.min(n, netStock) / bundle * bundle;
-                if (orderQty <= 0 || !dev.neoplex.core.compat.CreateMarketBridge.requestPackage(netId, sample, orderQty, player.getGameProfile().getName())) {
-                    return Component.literal("Storage couldn't send that package right now. Nothing was charged.");
-                }
-                long orderCost = buyQuote(id, orderQty, food);
-                Payments.chargeWithDebt(server, player.getUUID(), player, orderCost, Treasury.GOV_SALE,
-                        dev.neoplex.core.economy.Statement.Kind.BUY, orderQty, sample.getHoverName().getString());
-                for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -orderQty);
-                afterTrade(server, pool(id), -orderQty, orderCost);
-                PriceHistory.bought(server, pool(id), orderQty);
-                log(server, player.getGameProfile().getName() + " ordered " + orderQty + " " + id + " from Storage (Create package) for " + orderCost);
-                dev.neoplex.core.building.Buildings.counterLog(server, counter,
-                        player.getGameProfile().getName() + " ordered " + orderQty + " " + sample.getHoverName().getString() + " (Create package) for " + Economies.fmt(orderCost));
-                return Component.literal("Ordered " + orderQty + " " + sample.getHoverName().getString()
-                        + " for " + Economies.fmt(orderCost) + " from Storage (addressed to " + player.getGameProfile().getName() + ").");
+        if (createNet != null) {
+            int netStock = dev.neoplex.core.compat.CreateMarketBridge.networkStockCount(createNet, sample);
+            if (netStock < bundle) {
+                return Component.literal("Storage doesn't have enough " + sample.getHoverName().getString() + " right now. Nothing was charged.");
             }
+            int orderQty = Math.min(n, netStock) / bundle * bundle;
+            if (orderQty <= 0 || !dev.neoplex.core.compat.CreateMarketBridge.requestPackage(createNet, sample, orderQty, player.getGameProfile().getName())) {
+                return Component.literal("Storage couldn't send that package right now. Nothing was charged.");
+            }
+            long orderCost = buyQuote(id, orderQty, food);
+            Payments.chargeWithDebt(server, player.getUUID(), player, orderCost, Treasury.GOV_SALE,
+                    dev.neoplex.core.economy.Statement.Kind.BUY, orderQty, sample.getHoverName().getString());
+            for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -orderQty);
+            afterTrade(server, pool(id), -orderQty, orderCost);
+            PriceHistory.bought(server, pool(id), orderQty);
+            log(server, player.getGameProfile().getName() + " ordered " + orderQty + " " + id + " from Storage (Create package) for " + orderCost);
+            dev.neoplex.core.building.Buildings.counterLog(server, counter,
+                    player.getGameProfile().getName() + " ordered " + orderQty + " " + sample.getHoverName().getString() + " (Create package) for " + Economies.fmt(orderCost));
+            return Component.literal("Ordered " + orderQty + " " + sample.getHoverName().getString()
+                    + " for " + Economies.fmt(orderCost) + " from Storage (addressed to " + player.getGameProfile().getName() + ").");
         }
 
         int taken = 0;
