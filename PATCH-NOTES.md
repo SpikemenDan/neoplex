@@ -2,6 +2,12 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.61 (January 2, 2027)
+
+- **Create Stock Ticker / Stock Link market logistics:** Market lecterns now auto-link to a Create **Stock Ticker** or **Stock Link** within 2 blocks (`marketCreateLogistics`, default `true` in `J → Admin → Trade and Bounties`) to fulfill buys as **Cardboard Packages** addressed to the buyer, falling back cleanly to the counter's Stock chest when unavailable.
+- **Ready for Pickup overflow:** When a buyer's inventory is full at a market lectern (regular buys or Mainland imports), overflow items now queue safely in **Ready for Pickup** instead of dropping on the floor.
+- **Create vaults & silos in Open Chests:** Added `create:item_vault` and `create_connected:item_silo` to OPAC's `Mod_Storage` permission group across all pack configs.
+
 ## 0.1.60 (January 2, 2027)
 
 - **Patch 1.6 foundations (Create Economy, Land Access, Bounties & Mobs):**
