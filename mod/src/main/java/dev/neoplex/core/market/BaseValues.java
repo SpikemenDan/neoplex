@@ -26,6 +26,8 @@ import java.util.Map;
 public final class BaseValues {
     private static volatile Map<String, Double> values = Map.of();
     private static volatile Map<String, String> sources = Map.of();
+
+    public static void resetForNewWorld() { values = Map.of(); sources = Map.of(); }
     private static final net.minecraft.tags.TagKey<Item> GOLDEN = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("c:foods/golden"));
 
     public static void compute(MinecraftServer server) {
@@ -62,7 +64,7 @@ public final class BaseValues {
                 }
                 double extra = r instanceof AbstractCookingRecipe ? 0.125 : 0; // fuel: an eighth of a coal
                 if (type != null) extra += typeCosts.getOrDefault(type.toString(), 0.0);
-                double cooking = Warehouse.farmGood(PriceBook.id(out)) ? Config.COOKING_MARKUP.get() : 0; // dishes pay for the cooking
+                double cooking = Warehouse.farmed(PriceBook.id(out)) ? Config.COOKING_MARKUP.get() : 0; // dishes pay for the cooking
                 recipes.add(new ValueSolver.Recipe(h.id().toString(), PriceBook.id(out), out.getCount(), slots, extra, cooking));
             } catch (Throwable t) {
                 skipped++;

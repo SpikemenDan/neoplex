@@ -2,6 +2,12 @@ package dev.neoplex.core.net;
 
 import dev.neoplex.core.Config;
 import dev.neoplex.core.ConfigCommands;
+import dev.neoplex.core.bank.BankService;
+import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.gov.Government;
+import dev.neoplex.core.gov.Role;
+import dev.neoplex.core.land.LandRules;
+import dev.neoplex.core.rules.StatusService;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -16,8 +22,8 @@ final class AdminMenu {
     /** setting, friendly name, unit, icon, what it does */
     static final String[][] COMMON = {
             {"deathCountsContainers", "Count What's Inside Bags", "", "minecraft:shulker_box", "Whether the death cost also counts what's inside backpacks, shulker boxes, sacks and bundles. Off, they count only as the empty item."},
-            {"deathCashPercent", "Death Cost: Cash", "% of their cash", "numismatics:cog", "What a Settler pays when they die, as a share of the coins they carry: the purse, loose coins and coins in bags. The bank pays first, and the rest becomes debt."},
-            {"deathCarriedPercent", "Death Cost: Items", "% of their items", "minecraft:bone", "What a Settler pays when they die, as a share of the items they carry. The bank pays first, and the rest becomes debt."},
+            {"deathCashPercent", "Death Cost: Cash", "% of their cash", "numismatics:cog", "What a Settler pays when they die, as a share of the coins they carry: the purse, loose coins and coins in bags. The bank pays, even below zero."},
+            {"deathCarriedPercent", "Death Cost: Items", "% of their items", "minecraft:bone", "What a Settler pays when they die, as a share of the items they carry. The bank pays, even below zero."},
             {"protectionDailyFee", "Insurance per Day", " Plex", "minecraft:totem_of_undying", "What insurance costs a Settler for each day they play."},
             {"protectionJoinDays", "Insurance Join Fee", " days of fees", "minecraft:totem_of_undying", "Becoming a Settler costs this many days of insurance up front."},
             {"basePrice", "Land Base Price", " Plex", "minecraft:grass_block", "What a player's first chunk costs."},
@@ -43,14 +49,98 @@ final class AdminMenu {
 
     static List<Row> rows(ServerPlayer p, String page) {
         if (page.equals("all")) return all();
+        if (page.equals("tools")) return tools(p);
+        if (PlayerPicker.owns(page, "tools:player") || page.startsWith("tools:player:")) return toolsPlayer(p, page);
+        if (page.startsWith("tools:role:")) return toolsRole(p, page);
+        if (page.equals(ShipMenu.PORTS)) return ShipMenu.ports(p);
         for (String[] g : GROUPS) if (page.equals("group:" + g[0])) return group(g);
         if (page.startsWith("set:")) return setting(page.substring(4));
         List<Row> a = new ArrayList<>();
         a.add(Row.heading("Admin", "", GREY));
         for (String[] g : GROUPS) a.add(Row.link(g[1], g[0], "", GREY, MenuPayload.PAGE + "group:" + g[0]));
         a.add(Row.section(""));
+        a.add(Row.link("minecraft:iron_pickaxe", "Tools", "Actions & Players", GREY, MenuPayload.PAGE + "tools"));
+        a.add(Row.link("minecraft:oak_boat", "Trade Ports", String.valueOf(dev.neoplex.core.market.Shipping.ports(p.server).size()), GREY, MenuPayload.PAGE + ShipMenu.PORTS));
         a.add(Row.link("minecraft:compass", "All Settings", String.valueOf(ConfigCommands.all().size()), GREY, MenuPayload.PAGE + "all"));
         a.add(Row.note("Changes work right away for everyone."));
+        return a;
+    }
+
+    static List<Row> tools(ServerPlayer p) {
+        List<Row> a = new ArrayList<>();
+        a.add(Row.back("Admin", ""));
+        a.add(Row.heading("Tools", "", WHITE));
+        a.add(Row.section("Players"));
+        a.add(Row.link("minecraft:player_head", "Player Tools", "Status, Debt, Pay, Warrants, Roles", GREY, MenuPayload.PAGE + "tools:player"));
+        a.add(Row.section("Economy & World"));
+        a.add(Row.button("Recompute Base Values", Row.confirm("Recompute Base Values?", "Recalculates every item's base value from config and recipes.", "Recompute", "ppadmin values recompute")));
+        a.add(Row.button("Bill Drifter Land Fees", Row.confirm("Bill Drifter Land Fees?", "Charges daily Drifter land fees right now.", "Bill Now", "ppadmin landfee bill")));
+        a.add(Row.button("Run Economy Day", Row.confirm("Run Economy Day?", "Processes a daily economy tick right now.", "Run", "ppadmin econday")));
+        a.add(Row.button("Recompute Price Index", "ppadmin index"));
+        a.add(Row.section("Bounties"));
+        a.add(Row.button("Start Random Bounty", Row.confirm("Start a Random Daily Bounty?", "Picks an online player at random and announces it.", "Start", "ppadmin bounty start")));
+        a.add(Row.button("Clear Daily Bounty", Row.confirm("Clear the Daily Bounty?", "Ends the active daily bounty without paying a reward.", "Clear", "ppadmin bounty clear")));
+        a.add(Row.section("Diagnostics"));
+        a.add(Row.button("Nearest Mob Owner", "ppadmin owner"));
+        a.add(Row.button("Show Performance Stats", "ppadmin perf"));
+        a.add(Row.button("Reset Performance Stats", Row.confirm("Reset Performance Stats?", "Clears accumulated Neoplex Core timing samples.", "Reset", "ppadmin perf reset")));
+        return a;
+    }
+
+    static List<Row> toolsPlayer(ServerPlayer p, String page) {
+        String prefix = "tools:player:";
+        var who = page.startsWith(prefix) ? PlayerPicker.get(p.server, page.substring(prefix.length())) : null;
+        if (who == null || !who.online()) {
+            List<Row> a = new ArrayList<>();
+            a.add(Row.back("Tools", "tools"));
+            a.add(Row.section("Player Tools"));
+            a.addAll(PlayerPicker.rows(p, page.startsWith(prefix) ? "tools:player" : page, false,
+                    k -> new PlayerPicker.Choice(StatusService.status(p.server, k.id()).pretty(), GREY, MenuPayload.PAGE + prefix + k.id())));
+            return a;
+        }
+        String name = who.name();
+        var status = StatusService.status(p.server, who.id());
+        long bank = BankService.balance(p.server, who.id());
+        Role role = Government.roleOf(p.server, who.id());
+        List<Row> a = new ArrayList<>();
+        a.add(Row.back("Players", "tools:player"));
+        a.add(Row.heading(name, status.pretty(), WHITE));
+        a.add(Row.section("Status"));
+        a.add(Row.button("Set Settler", Row.confirm("Make " + name + " a Settler?", "Changes their status immediately.", "Set Settler", "ppadmin setstatus " + name + " settler")));
+        a.add(Row.button("Set Drifter", Row.confirm("Make " + name + " a Drifter?", "Changes their status immediately.", "Set Drifter", "ppadmin setstatus " + name + " drifter")));
+        a.add(Row.section("Bank & Debt"));
+        a.add(Row.row(COIN, "Bank", Economies.fmt(bank), bank < 0 ? RED : WHITE));
+        a.add(Row.amount("Set Debt", 0, "Set", Row.confirm("Set " + name + "'s Debt to {} Plex?", "Sets how far below zero their bank is.", "Set Debt", "ppadmin debt " + name + " {}")));
+        a.add(Row.button("Clear Debt", Row.confirm("Clear " + name + "'s Debt?", "Brings their bank up to 0 Plex.", "Clear Debt", "ppadmin debt " + name + " 0")));
+        a.add(Row.amount("Pay from Treasury", 0, "Pay", Row.confirm("Pay " + name + " {} Plex?", "Paid from the treasury into their bank.", "Pay", "ppadmin pay " + name + " {}")));
+        a.add(Row.section("Bounty"));
+        a.add(Row.button("Start Bounty on " + name, Row.confirm("Start a Daily Bounty on " + name + "?", "Announces the bounty to everyone online.", "Start Bounty", "ppadmin bounty start " + name)));
+        a.add(Row.section("Land Warrants"));
+        if (Config.PLUNDERER_LAND_NEEDS_WARRANT.get())
+            a.add(Row.amount("Drifter Land Chunks", Math.max(0, LandRules.warrantChunksLeft(p.server, who.id(), LandRules.LAND_WARRANT)), "Set", "ppadmin warrant " + name + " land {}"));
+        for (String dim : Config.WARRANT_DIMENSIONS.get()) {
+            String label = switch (dim) { case "minecraft:the_nether" -> "Nether Chunks"; case "minecraft:the_end" -> "End Chunks"; default -> dim.substring(dim.indexOf(':') + 1).replace('_', ' '); };
+            a.add(Row.amount(label, Math.max(0, LandRules.warrantChunksLeft(p.server, who.id(), dim)), "Set", "ppadmin warrant " + name + " " + dim + " {}"));
+        }
+        a.add(Row.section("Government Role"));
+        a.add(Row.link("minecraft:golden_helmet", "Role", role == null ? "None" : role.pretty, role == null ? GREY : WHITE, MenuPayload.PAGE + "tools:role:" + who.id()));
+        return a;
+    }
+
+    static List<Row> toolsRole(ServerPlayer p, String page) {
+        var who = PlayerPicker.get(p.server, page.substring("tools:role:".length()));
+        if (who == null) return toolsPlayer(p, "tools:player");
+        String name = who.name();
+        Role cur = Government.roleOf(p.server, who.id());
+        List<Row> a = new ArrayList<>();
+        a.add(Row.back(name, "tools:player:" + who.id()));
+        a.add(Row.heading("Role for " + name, cur == null ? "None" : cur.pretty, WHITE));
+        for (Role r : Role.values()) {
+            boolean now = r == cur;
+            a.add(Row.link("minecraft:golden_helmet", r.pretty, now ? "Current" : "", now ? GREEN : GREY,
+                    now ? "" : Row.confirm("Make " + name + " " + r.pretty + "?", "Assigns the " + r.pretty + " role immediately.", "Assign", "ppadmin role set " + r.name().toLowerCase() + " " + name)));
+        }
+        if (cur != null) a.add(Row.button("Remove Role", Row.confirm("Remove " + name + "'s Role?", "They will no longer hold " + cur.pretty + ".", "Remove", "ppadmin role clear " + name)));
         return a;
     }
 
@@ -89,8 +179,7 @@ final class AdminMenu {
         Object cur = cv.get();
         a.add(Row.heading(name, pretty(cur, unit), CORAL));
         ModConfigSpec.ValueSpec spec = (ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath());
-        if (about == null && spec != null && spec.getComment() != null)
-            about = spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+        if (about == null) about = comment(spec);
         if (about != null && !about.isEmpty()) a.add(Row.note(about));
         if (spec != null && spec.getDefault() != null) a.add(Row.row("minecraft:compass", "Default", pretty(spec.getDefault(), unit), GREY));
         if (spec != null && spec.getRange() != null) a.add(Row.row("minecraft:compass", "Allowed", spec.getRange().toString().replace("Range: ", "").replace(" ~ ", " to "), GREY));
@@ -112,6 +201,19 @@ final class AdminMenu {
                     "From " + (cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur)) + " to {}. This changes it for everyone, right away.", "Change It", "ppadmin config set " + key + " {}")));
         }
         return a;
+    }
+
+    private static String comment(ModConfigSpec.ValueSpec spec) {
+        return spec == null || spec.getComment() == null ? null : spec.getComment().replace('\n', ' ').replaceAll("\\s*(Default|Range|Allowed Values):.*$", "").trim();
+    }
+
+    /** A setting as people know it: its name, icon and what it does. Settings nobody changes often go by their key. */
+    @SuppressWarnings("unchecked")
+    static String[] about(String key) {
+        for (String[] c : COMMON) if (c[0].equalsIgnoreCase(key)) return new String[] {c[1], c[3], c[4]};
+        var cv = ConfigCommands.all().get(key);
+        String text = cv == null ? null : comment((ModConfigSpec.ValueSpec) Config.SPEC.getSpec().get((List<String>) cv.getPath()));
+        return new String[] {key, "minecraft:compass", text == null ? "" : text};
     }
 
     static String pretty(Object v, String unit) {

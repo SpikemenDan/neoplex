@@ -36,12 +36,14 @@ type model struct {
 	phase     phase
 	progress  core.Progress
 	err       *core.UserError
-	note      string
-	installed string
-	latest    string // pack version online, "" while unknown
-	minecraft string // the game version
-	newer     string // newer version of this app, if any
-	accepted  bool   // the EULA
+	note          string
+	installed     string
+	installedHash string
+	latest        string // pack version online, "" while unknown
+	latestHash    string // pack index.toml hash online, "" while unknown
+	minecraft     string // the game version
+	newer         string // newer version of this app, if any
+	accepted      bool   // the EULA
 	autoStart bool
 	picking   bool // the folder window is open
 	picked    string
@@ -77,7 +79,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	c.Log("Neoplex Server %s", version)
+	c.Log("%s %s", core.ServerTitle(), version)
 	go core.CleanUpUpdate()
 	h := &host{core: c, win: new(app.Window)}
 	c.Changed = h.serverChanged
@@ -92,7 +94,12 @@ func main() {
 			c.Log("start with the PC: %v", err)
 		}
 	}
-	fixed := look.NewFixed(h.win, "Neoplex Server", look.HostIcon)
+	winIcon := look.HostIcon
+	if core.IsBeta() {
+		look.UseBetaTheme()
+		winIcon = look.BetaHostIcon
+	}
+	fixed := look.NewFixed(h.win, core.ServerTitle(), winIcon)
 	go h.opened()
 	go h.watchSetup()
 	go func() {
@@ -138,7 +145,7 @@ func (h *host) run(fixed *look.Fixed) error {
 
 // refresh reads what's on disk.
 func (h *host) refresh(m *model) {
-	m.installed, m.accepted, m.autoStart = h.core.InstalledVersion(), h.core.EULAAccepted(), core.AutoStart()
+	m.installed, m.installedHash, m.accepted, m.autoStart = h.core.InstalledVersion(), h.core.InstalledIndexHash(), h.core.EULAAccepted(), core.AutoStart()
 }
 
 // watchSetup notices when the host has run the command that the window shows.
@@ -185,7 +192,7 @@ func (h *host) opened() {
 	for {
 		ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 		if p, err := h.core.FetchPack(ctx); err == nil {
-			h.update(func(m *model) { m.latest, m.minecraft = p.Version, p.Minecraft })
+			h.update(func(m *model) { m.latest, m.latestHash, m.minecraft = p.Version, p.IndexHash, p.Minecraft })
 		} else {
 			h.core.Log("update check: %v", err)
 		}
@@ -200,7 +207,7 @@ func (h *host) opened() {
 // release can't make the app restart forever.
 func (h *host) updateSelf(v string) {
 	if !slices.Contains(os.Args[1:], core.UpdatedArg) {
-		if ctx, ok := h.begin("Updating Neoplex Server"); ok {
+		if ctx, ok := h.begin("Updating " + core.ServerTitle()); ok {
 			ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
 			defer cancel()
 			h.core.Log("updating from %s to %s", version, v)
@@ -225,7 +232,7 @@ func (h *host) stopServer() {
 func (h *host) begin(step string) (ctx context.Context, ok bool) {
 	if !h.core.Own(h.stopServer) {
 		if !h.core.Follow() || h.core.Status().Phase == core.Stopped {
-			h.fail(&core.UserError{Msg: "Neoplex Server is already open in another window or terminal. Use that one, or close it first."})
+			h.fail(&core.UserError{Msg: core.ServerTitle() + " is already open in another window or terminal. Use that one, or close it first."})
 		}
 		return nil, false
 	}
@@ -278,14 +285,17 @@ func (h *host) start(j job) {
 			case err != nil:
 				m.phase, m.err = failed, asUserError(err)
 			case j == repair:
-				m.phase, m.note, m.latest = idle, "Everything checked. The server is ready.", m.installed
+				m.phase, m.note, m.latest, m.latestHash = idle, "Everything checked. The server is ready.", m.installed, m.installedHash
 			case j == renew:
 				m.phase, m.note = idle, note
 				if note == "" { // it was checked just now
-					m.latest = m.installed
+					m.latest, m.latestHash = m.installed, m.installedHash
 				}
 			default:
 				m.phase, m.note = idle, note
+				if note == "" {
+					m.latest, m.latestHash = m.installed, m.installedHash
+				}
 			}
 		})
 	}()

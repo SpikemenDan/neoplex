@@ -24,5 +24,7 @@ public final class QuietLines {
 
     public static void forget(UUID id) { LAST.remove(id); }
 
+    public static void resetForNewWorld() { LAST.clear(); }
+
     private QuietLines() {}
 }

@@ -40,7 +40,7 @@ func main() {
 
 // openWindow becomes the window. It only returns if that's not possible.
 func openWindow(args []string) error {
-	b, err := window.ReadFile("window/neoplex-server-window")
+	b, err := window.ReadFile("window/" + core.ServerBinName() + "-window")
 	if err != nil {
 		return errors.New("this copy was built without one")
 	}
@@ -55,7 +55,7 @@ func openWindow(args []string) error {
 	if err != nil {
 		return err
 	}
-	dir := filepath.Join(cache, "neoplex-server")
+	dir := filepath.Join(cache, core.ServerBinName())
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}

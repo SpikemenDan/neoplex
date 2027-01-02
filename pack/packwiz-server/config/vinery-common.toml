@@ -2,12 +2,12 @@
 	#The trophy banner is only for show, so it does not decide fights
 	bannerGiveEffect = false
 
-#Each wine "year" is called a Vintage in game (pack/names) and takes 12 Minecraft days: 4 hours of the server running,
-#under 3 in a dark cellar. A fresh bottle lasts 90 seconds, Vintage 5 lasts 20 minutes at level II.
+#Each wine "year" is called a Vintage in game (pack/names) and takes 6 Minecraft days: 2 hours of the server running,
+#under 1.5 in a dark cellar. A fresh bottle lasts 90 seconds, Vintage 5 lasts 20 minutes at level II.
 #Effects that decide fights (strength, resistance, armor, extra hearts) are swapped for useful ones.
 #Players need this same file, or their tooltips show the wrong effect: pack/packwiz/config/vinery-common.toml.
 [Wine]
-	daysPerYear = 12
+	daysPerYear = 6
 	yearsPerEffectLevel = 5
 	maxLevel = 1
 	durationPerYear = 4440

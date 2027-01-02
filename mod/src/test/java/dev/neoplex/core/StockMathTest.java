@@ -111,10 +111,22 @@ class StockMathTest {
     }
 
     @Test
-    void centsAreOnlyAddedToWholeAmounts() {
-        assertEquals("1,234.00 Plex", StockMath.cents("1,234 Plex"));
-        assertEquals("0.00 Plex", StockMath.cents("0 Plex"));
-        assertEquals("1.00", StockMath.cents("1"));
-        for (String same : new String[] {"1.50 Plex", "1.234 Plex", "1 234 Plex", "Plex", ""}) assertEquals(same, StockMath.cents(same));
+    void vintagesAreListedUpToWhereTheBonusStops() {
+        assertArrayEquals(new int[] {0, 1, 2, 3, 4, 5}, StockMath.vintages(0.10, 0.50, 8));
+        assertArrayEquals(new int[] {0, 1, 2, 3}, StockMath.vintages(0.10, 0.30, 8));
+        assertArrayEquals(new int[] {0, 1, 2, 3, 4}, StockMath.vintages(0.15, 0.50, 8)); // the fourth reaches the most
+        assertArrayEquals(new int[] {0, 1}, StockMath.vintages(10, 0.5, 8));
+        assertArrayEquals(new int[] {0, 14, 29, 43, 57, 71, 86, 100}, StockMath.vintages(0.01, 1, 8)); // too many to list: spread out
+        assertEquals(0, StockMath.vintages(0, 0.5, 8).length);
+        assertEquals(0, StockMath.vintages(0.1, 0, 8).length);
+    }
+
+    @Test
+    void timeLeftReadsInHoursAndMinutes() {
+        assertEquals("1 Minute", StockMath.span(1));
+        assertEquals("50 Minutes", StockMath.span(50));
+        assertEquals("1 Hour", StockMath.span(60));
+        assertEquals("1 Hour 40 Minutes", StockMath.span(100));
+        assertEquals("2 Hours", StockMath.span(120));
     }
 }

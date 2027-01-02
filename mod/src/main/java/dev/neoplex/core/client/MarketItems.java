@@ -26,7 +26,7 @@ final class MarketItems {
     private int scroll, maxScroll;
     private boolean asked;
 
-    private record Line(String heading, String id, float price, int count) {} // a type (and how many it holds) or an item (and how many trade at once)
+    private record Line(String heading, String id, String group, List<String> members, float price, int count) {} // a type (and how many it holds) or an item/group (and how many trade at once)
     private List<Line> lines = List.of();
     private String made = "";
     private final java.util.Set<String> open = new java.util.HashSet<>(); // the drop-downs that are open; a search opens every one with a match
@@ -94,12 +94,29 @@ final class MarketItems {
         for (int i = 0; i < items.size(); i++) {
             CompoundTag t = items.getCompound(i);
             String id = t.getString("id");
-            if (!q.isEmpty() && !s.item(id).getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) continue;
+            String grp = t.contains("g") ? t.getString("g") : null;
+            List<String> members = readMembers(t, id);
+            if (!q.isEmpty() && !matches(q, grp, members)) continue;
             if (t.getByte("t") != last) { last = t.getByte("t"); head = out.size(); count = 0; out.add(null); }
-            out.set(head, new Line(types.getString(last), null, 0, ++count));
-            if (!q.isEmpty() || open.contains(types.getString(last))) out.add(new Line(null, id, t.getFloat("p"), Math.max(1, t.getByte("n"))));
+            out.set(head, new Line(types.getString(last), null, null, List.of(), 0, ++count));
+            if (!q.isEmpty() || open.contains(types.getString(last))) out.add(new Line(null, id, grp, members, t.getFloat("p"), Math.max(1, t.getByte("n"))));
         }
         return out;
+    }
+
+    private static List<String> readMembers(CompoundTag t, String fallback) {
+        if (!t.contains("m", Tag.TAG_LIST)) return List.of(fallback);
+        ListTag ml = t.getList("m", Tag.TAG_STRING);
+        if (ml.isEmpty()) return List.of(fallback);
+        List<String> out = new ArrayList<>(ml.size());
+        for (int i = 0; i < ml.size(); i++) out.add(ml.getString(i));
+        return out;
+    }
+
+    private boolean matches(String q, String grp, List<String> members) {
+        if (grp != null && grp.toLowerCase(Locale.ROOT).contains(q)) return true;
+        for (String mid : members) if (s.item(mid).getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) return true;
+        return false;
     }
 
     /** Left page: which market, the search box, and the list. */
@@ -138,11 +155,14 @@ final class MarketItems {
                 } else {
                     boolean on = l.id.equals(picked);
                     if (on || hover) NeoplexScreen.rounded(g, x - 3, ly, w - 2, ROW, on ? 0xFFFFD9C9 : 0xFFFBEDE2);
-                    ItemStack st = s.item(l.id);
+                    int idx = dev.neoplex.core.rules.MarketGroups.cycleIndex(net.minecraft.Util.getMillis(), l.members.size());
+                    ItemStack st = s.item(l.members.get(idx));
+                    String label = l.group != null ? l.group : st.getHoverName().getString();
                     s.bundle(g, st, l.count, x, ly);
                     String p = money(l.price * l.count, l.count);
                     s.text(g, p, x + w - 10 - s.font().width(p), ly + 4, NeoplexScreen.INK);
-                    s.text(g, s.cut(st.getHoverName().getString(), w - 38 - s.font().width(p)), x + 21, ly + 4, on ? NeoplexScreen.CORAL_TEXT : NeoplexScreen.INK);
+                    s.text(g, s.cut(label, w - 38 - s.font().width(p)), x + 21, ly + 4, on ? NeoplexScreen.CORAL_TEXT : NeoplexScreen.INK);
+                    if (hover && l.members.size() > 1) s.tip(label, "Variant (" + (idx + 1) + "/" + l.members.size() + "): " + st.getHoverName().getString());
                     s.hit(x - 3, y0, w - 3, hh, () -> { unfocus(); if (!l.id.equals(picked)) pick(l.id); });
                 }
             }
@@ -155,16 +175,34 @@ final class MarketItems {
     /** Right page: the picked item, its price now, and price, supply and demand over the last 7 days. */
     void right(GuiGraphics g, int x, int y, int w, int h, int mx, int my) {
         if (picked.isEmpty()) return;
-        ItemStack st = s.item(picked);
+        List<String> members = item != null ? readMembers(item, picked) : List.of(picked);
+        int idx = dev.neoplex.core.rules.MarketGroups.cycleIndex(net.minecraft.Util.getMillis(), members.size());
+        ItemStack st = s.item(members.get(idx));
+        String title = item != null && item.contains("g") ? item.getString("g") : st.getHoverName().getString();
         int n = item == null ? 1 : Math.max(1, item.getInt("bundle"));
         s.bundle(g, st, n, x, y - 3);
-        s.text(g, s.cut(st.getHoverName().getString(), w - 22), x + 21, y + 1, NeoplexScreen.INK);
+        s.text(g, s.cut(title, w - (item != null && item.contains("about") ? 36 : 22)), x + 21, y + 1, NeoplexScreen.INK);
+        if (members.size() > 1 && LecternScreen.in(mx, my, x, y - 3, w - 16, 18)) {
+            List<String> lines = new ArrayList<>();
+            lines.add(title + " (" + members.size() + " variants)");
+            lines.add("Showing: " + st.getHoverName().getString());
+            lines.add("Pick any in-stock variant when buying.");
+            s.tip(lines.toArray(String[]::new));
+        }
         if (item == null) return;
-        String each = n > 1 ? n + " for " : "", price = each + money(item.getFloat("price") * n, n) + " Plex";
+        String each = n > 1 ? n + " for " : "", price = dev.neoplex.core.rules.PlexSign.in(each + money(item.getFloat("price") * n, n) + " Plex");
         int gy = y + 20;
         if (item.getBoolean("imported")) { label(g, x, gy, w, "Price", price); label(g, x, gy + 14, w, "Supply", "Never Runs Out"); return; }
-        int ph = (h - 20 - 10) / 3 - 14; // three plots, each under its own line of text
-        plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, v -> each + money(v * n, n) + " Plex", mx, my);
+        int[] vintages = item.getIntArray("vintages");
+        if (vintages.length > 0) { // what each Vintage sells for; the plots under it get a little lower
+            if (NeoplexScreen.what(g, x + w - 12, y - 1, mx, my)) s.tip(item.getString("about").split("\n"));
+            NeoplexScreen.smallText(g, "Vintage", x, gy + 1, NeoplexScreen.GREY);
+            NeoplexScreen.smallText(g, "Pays", x, gy + 10, NeoplexScreen.GREY);
+            NeoplexScreen.vintages(g, vintages, item.getLongArray("pays"), x + 31, gy - 3, w - 31);
+            gy += 25;
+        }
+        int ph = (y + h - gy - 10) / 3 - 14; // three plots, each under its own line of text
+        plot(g, x, gy, w, ph, "Price", price, item.getList("prices", Tag.TAG_FLOAT), NeoplexScreen.CORAL, v -> dev.neoplex.core.rules.PlexSign.in(each + money(v * n, n) + " Plex"), mx, my);
         gy += ph + 14;
         plot(g, x, gy, w, ph, "Supply", LecternScreen.stock(item.getLong("stock"), st), item.getList("supply", Tag.TAG_FLOAT), 0xFF4FA56C, v -> LecternScreen.stock((long) v, st) + " in Stock", mx, my);
         gy += ph + 14;

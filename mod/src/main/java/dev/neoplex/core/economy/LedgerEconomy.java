@@ -32,10 +32,14 @@ public final class LedgerEconomy implements Economy {
     }
 
     @Override
-    public void depositBank(UUID player, long amount) {
+    public long depositBank(UUID player, long amount) {
+        long put = Math.max(0, amount);
+        if (put == 0) return 0;
         PPData d = PPData.get(server);
-        d.player(player).ledgerBalance += Math.max(0, amount);
+        d.player(player).ledgerBalance += put;
         d.setDirty();
+        dev.neoplex.core.bank.BankService.settle(server, player);
+        return put;
     }
 
     @Override

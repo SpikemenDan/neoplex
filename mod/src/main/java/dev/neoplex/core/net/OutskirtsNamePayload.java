@@ -32,4 +32,6 @@ public record OutskirtsNamePayload(String name) implements CustomPacketPayload {
     }
 
     public static void forget(UUID id) { LAST.remove(id); }
+
+    public static void resetForNewWorld() { LAST.clear(); }
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "L L",
+    "L L",
+    "SLS"
+  ],
+  "result": {
+    "id": "supplementaries:quiver",
+    "count": 1
+  }
+}

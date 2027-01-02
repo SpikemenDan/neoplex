@@ -31,6 +31,9 @@ public final class NumismaticsEconomy implements Economy {
         COINS.put("numismatics:spur", 1);
     }
 
+    /** True while this mod makes a deposit, so the money log only adds a line of its own for the ones Numismatics makes. */
+    public static boolean OURS;
+
     @Override public String name() { return "numismatics"; }
 
     private static BankAccount account(UUID player) {
@@ -66,11 +69,22 @@ public final class NumismaticsEconomy implements Economy {
     }
 
     @Override
-    public void depositBank(UUID player, long amount) {
-        if (amount <= 0) return;
+    public long depositBank(UUID player, long amount) {
+        if (amount <= 0) return 0;
         BankAccount acc = account(player);
-        acc.deposit((int) Math.min(amount, Integer.MAX_VALUE - (long) acc.getBalance()));
+        long room = Math.max(0, Integer.MAX_VALUE - (long) acc.getBalance());
+        long put = Math.min(amount, room);
+        if (put <= 0) return 0;
+        OURS = true;
+        try { acc.deposit((int) put); }
+        finally { OURS = false; }
         acc.markDirty();
+        return put;
+    }
+
+    @Override
+    public long bankRoom(UUID player) {
+        return Math.max(0, Integer.MAX_VALUE - (long) account(player).getBalance());
     }
 
     private static int valueOf(ItemStack stack) {
@@ -113,6 +127,7 @@ public final class NumismaticsEconomy implements Economy {
         }
         // Pass 2: still owing but only bigger coins left: take the smallest coin that covers it, change to the purse.
         if (owed > 0) {
+            boolean changedPurse = false;
             String[] ascending = COINS.keySet().toArray(new String[0]);
             for (int c = ascending.length - 1; c >= 0 && owed > 0; c--) {
                 Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(ascending[c]));
@@ -124,9 +139,10 @@ public final class NumismaticsEconomy implements Economy {
                     long change = value - Math.min(value, owed);
                     taken += value - change;
                     owed -= value - change;
-                    Purse.addValue(player, change); // change goes in the purse
+                    if (change > 0) { Purse.addValue(player, change); changedPurse = true; } // change goes in the purse
                 }
             }
+            if (changedPurse) Purse.sync(player);
         }
         inv.setChanged();
         return taken;

@@ -43,5 +43,10 @@ public final class Economies {
         return String.format("%,d %s", amount, Math.abs(amount) == 1 ? Config.CURRENCY_SINGULAR.get() : Config.CURRENCY_NAME.get());
     }
 
+    /** True from the moment the rules have started in this world until it closes. */
+    public static boolean ready() { return current != null; }
+
+    public static void resetForNewWorld() { current = null; }
+
     private Economies() {}
 }

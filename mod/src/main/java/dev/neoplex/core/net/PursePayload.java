@@ -26,7 +26,14 @@ public record PursePayload(List<Long> counts) implements CustomPacketPayload {
         PacketDistributor.sendToPlayer(p, new PursePayload(l));
     }
 
-    /** The client asks to take coins out: coin index (highest first) and how many; coin -2 puts the inventory's coins in, count 0 just sends the purse. */
+    /**
+     * The client asks to move coins:
+     * coin >= 0: withdraw up to count of that coin index (highest first).
+     * coin == -1: sync only.
+     * coin == -2: sweep all loose inventory coins in.
+     * coin == -3: deposit coins held on the cursor (count <= 0 for all, else up to count).
+     * coin == -4: deposit coins from player inventory menu slot index = count.
+     */
     public record Take(int coin, int count) implements CustomPacketPayload {
         public static final Type<Take> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("neoplexcore", "purse_take"));
         public static final StreamCodec<ByteBuf, Take> CODEC = StreamCodec.composite(

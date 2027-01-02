@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: [launcher/**, pack/packwiz-server/**, .github/workflows/launcher.yml]
   push:
-    branches: [main]
+    branches: [main, beta]
     paths: [launcher/**, .github/workflows/launcher.yml]
   workflow_dispatch:
 
@@ -27,7 +27,7 @@ jobs:
           go-version-file: launcher/go.mod
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
-      - run: ./build-windows.sh && ./build-windows.sh server
+      - run: ./build-windows.sh && ./build-windows.sh server && ./build-windows.sh beta && ./build-windows.sh server beta
       - name: Minimize, drag and close both windows by their title bars
         shell: pwsh
         run: |
@@ -198,6 +198,18 @@ jobs:
           $open | Stop-Process
           if ($now -ne $latest) { throw "Still version $now, not $latest" }
           if ($open.Count -ne 1) { throw "$($open.Count) copies are open after the update" }
+      - name: Smoke test the beta launcher
+        shell: pwsh
+        run: |
+          $betaLog = "$env:APPDATA/Neoplex Beta/launcher.log"
+          if (Test-Path $betaLog) { Remove-Item $betaLog }
+          Start-Process dist/Neoplex-Launcher-Beta.exe
+          Start-Sleep 8
+          $betaProc = Get-Process Neoplex-Launcher-Beta -ErrorAction Ignore
+          if (-not $betaProc) { throw "Neoplex-Launcher-Beta.exe closed by itself" }
+          $betaProc | Stop-Process
+          if (-not (Test-Path $betaLog)) { throw "Beta launcher wrote no log at $betaLog" }
+          Get-Content $betaLog
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -218,7 +230,7 @@ jobs:
           go-version-file: launcher/go.mod
           cache-dependency-path: launcher/go.sum
       - run: go vet ./... && go test ./...
-      - run: ./build-mac.sh && ./build-mac.sh server
+      - run: ./build-mac.sh && ./build-mac.sh server && ./build-mac.sh beta && ./build-mac.sh server beta
       - name: Unzip like a player would, and open it
         run: |
           mkdir /tmp/player && ditto -x -k dist/Neoplex-Launcher-Mac.zip /tmp/player
@@ -260,6 +272,17 @@ jobs:
           [ "$now" = "$latest" ] || { echo "Still version $now, not $latest"; exit 1; }
           codesign --verify --strict "$app"
           [ "$(pgrep -f "$app" | wc -l)" -eq 1 ] || { echo "Not exactly one copy is open"; exit 1; }
+      - name: Smoke test the beta launcher on Mac
+        run: |
+          mkdir /tmp/beta && ditto -x -k dist/Neoplex-Launcher-Beta-Mac.zip /tmp/beta
+          bapp="/tmp/beta/Neoplex Launcher Beta.app"
+          codesign --verify --strict --verbose=2 "$bapp"
+          open "$bapp"
+          sleep 8
+          cat "$HOME/Library/Application Support/Neoplex Beta/launcher.log"
+          pgrep -f "Neoplex Launcher Beta.app" || { echo "Beta app closed by itself"; exit 1; }
+          pkill -f "Neoplex Launcher Beta.app"
+          rm -rf /tmp/beta
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -287,6 +310,7 @@ jobs:
       - run: go test ./core -run "^TestLive" -v
         env:
           NEOPLEX_LIVE: "1"
+          NEOPLEX_PACK_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/pack/packwiz/pack.toml
 
   server:
     name: Install and run the real server (${{ matrix.os }})
@@ -340,7 +364,8 @@ jobs:
       - run: |
           sudo apt-get update -q
           sudo apt-get install -yq gcc pkg-config libwayland-dev libx11-dev libx11-xcb-dev libxkbcommon-x11-dev libxcursor-dev libxfixes-dev libegl-dev libgles-dev libvulkan-dev
-      - run: ./build-linux.sh
+      - run: ./build-linux.sh && ./build-linux.sh beta
+      - run: tar -tzf dist/Neoplex-Server-Beta-Linux.tar.gz | grep -q "neoplex-server-beta"
       - run: go vet ./core ./server/... && go test ./core
       - uses: actions/upload-artifact@v7
         with:
@@ -400,3 +425,31 @@ jobs:
           cd dist && gh release create "$tag" $files SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --latest --title "Neoplex Launcher ${tag#launcher-v}" \
             --notes "Players: Neoplex-Launcher.exe on Windows, Neoplex-Launcher-Mac.zip on a Mac. The Neoplex-Server files are only for the host. How to install, and what to do about the security warnings: https://spikemendan.github.io/neoplex"
+
+  release-beta:
+    name: Release beta if the version is new
+    if: github.ref == 'refs/heads/beta'
+    needs: [build, mac, install, server, linux, linux-run]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Neoplex-Launcher*
+          merge-multiple: true
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="launcher-beta-v$(cat launcher/VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released. Raise launcher/VERSION to release again."
+            exit 0
+          fi
+          files="Neoplex-Launcher-Beta.exe Neoplex-Launcher-Beta-Mac.zip Neoplex-Server-Beta.exe Neoplex-Server-Beta-Mac.zip Neoplex-Server-Beta-Linux.tar.gz"
+          (cd dist && sha256sum $files > SHA256SUMS.txt)
+          cd dist && gh release create "$tag" $files SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "Neoplex Launcher Beta ${tag#launcher-beta-v}" \
+            --notes "Beta testers only: Neoplex-Launcher-Beta.exe on Windows, Neoplex-Launcher-Beta-Mac.zip on a Mac. Installs side by side with the regular launcher as the Neoplex Beta profile and pulls from the beta branch. Host test builds: Neoplex-Server-Beta.*"

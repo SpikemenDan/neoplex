@@ -85,6 +85,36 @@ public final class Government {
         return r.pretty + " was removed.";
     }
 
+    /**
+     * The Treasurer took over the built-in Economist's work: an old world's Economist gets a free Treasurer seat, or else the role
+     * ends. Changes a justice already approved stay with the person they name. A custom role with that id is left alone.
+     */
+    public static boolean retireEconomist(MinecraftServer server) {
+        final String old = "ECONOMIST", now = Role.TREASURER.name();
+        boolean changed = false;
+        for (var list : List.of(Config.ROLE_SEATS, Config.HIRING_ROLES, Config.ROLE_WAGES)) {
+            List<String> kept = new ArrayList<>(list.get());
+            if (kept.removeIf(e -> e.split("=", 2)[0].trim().equalsIgnoreCase(old))) { list.set(kept); changed = true; }
+        }
+        PPData d = PPData.get(server);
+        if (Role.parse(old) != null) return changed;
+        List<UUID> economists = d.roles.remove(old);
+        if (economists != null) {
+            changed = true;
+            List<UUID> seats = d.roles.computeIfAbsent(now, k -> new ArrayList<>());
+            for (UUID id : economists) {
+                boolean moves = seats.size() < seats(Role.TREASURER);
+                if (moves) seats.add(id);
+                else d.extra.getCompound("roleSince").remove(id.toString());
+                String line = "[gov] Economist and Treasurer are one role now: " + d.player(id).lastName + (moves ? " is the Treasurer" : " is no longer Economist, the Treasurer keeps the seat");
+                Warehouse.log(server, line);
+                dev.neoplex.core.NeoplexCore.LOGGER.info(line);
+            }
+        }
+        for (var e : d.employees.entrySet()) if (e.getValue().equals(old)) { e.setValue(now); changed = true; }
+        return changed;
+    }
+
     /** Admin assigns an election winner. Returns an error message or null. */
     public static String assign(MinecraftServer server, Role role, UUID id, String name) {
         PPData d = PPData.get(server);
@@ -222,15 +252,15 @@ public final class Government {
                     r.owedHours++;
                     Role boss = Role.parse(d.employees.get(id));
                     dev.neoplex.core.Notify.bar(p, "An hour of government work (" + r.owedHours + " unpaid, "
-                            + (boss != null ? "the " + boss.pretty : "your boss") + " pays with /gov payroll)");
+                            + (boss != null ? "the " + boss.pretty : "your boss") + " pays)");
                 }
             }
         }
         d.setDirty();
     }
 
-    /** A hirer pays an employee's unpaid hours from the treasury. */
-    public static String payroll(MinecraftServer server, ServerPlayer payer, UUID id) {
+    /** A hirer pays an employee's unpaid hours from the treasury, if that comes to no more than {@code most}. */
+    public static String payroll(MinecraftServer server, ServerPlayer payer, UUID id, long most) {
         PPData d = PPData.get(server);
         String hiredBy = d.employees.get(id);
         if (hiredBy == null) return "That player isn't a government employee.";
@@ -240,6 +270,7 @@ public final class Government {
         PlayerRecord r = d.player(id);
         if (r.owedHours <= 0) return r.lastName + " has no unpaid hours.";
         long amount = wageNow(server) * r.owedHours;
+        if (amount > most) return r.lastName + " is owed " + Economies.fmt(amount) + " now. Nothing was paid.";
         long paid = Treasury.payOut(server, Treasury.WAGES, id, amount);
         int hours = r.owedHours;
         if (paid >= amount) r.owedHours = 0;

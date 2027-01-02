@@ -403,7 +403,7 @@ func TestPlayerFilesAreNeverOverwritten(t *testing.T) {
 	own := filepath.Join(dir, "mods", "a.jar")
 	os.MkdirAll(filepath.Dir(own), 0o755)
 	os.WriteFile(own, []byte("player's"), 0o644)
-	if _, err := Sync(context.Background(), p, nil, dir, filepath.Join(dir, stateName), filepath.Join(mc, "tmp"), false, quiet); err != nil {
+	if _, err := Sync(context.Background(), p, nil, dir, filepath.Join(dir, stateFileName()), filepath.Join(mc, "tmp"), false, quiet); err != nil {
 		t.Fatal(err)
 	}
 	for path, want := range map[string]string{own: "ours", own + ".old1": "player's", mine: "mine"} {
@@ -439,5 +439,92 @@ func TestNewerThan(t *testing.T) {
 		if got := newerThan(c.a, c.b); got != c.want {
 			t.Errorf("newerThan(%s, %s) = %v", c.a, c.b, got)
 		}
+	}
+}
+
+func TestHexHashAndRedirectGuard(t *testing.T) {
+	good := strings.Repeat("a1", 20)
+	if !isHexHash(good) {
+		t.Fatalf("expected valid hex hash")
+	}
+	for _, bad := range []string{"", "../evil", "a1/b2", "not-hex!", "abc123"} {
+		if isHexHash(bad) {
+			t.Errorf("expected invalid hash %q", bad)
+		}
+	}
+	allowHTTP = false
+	req, _ := http.NewRequest("GET", "http://example.com/file.jar", nil)
+	if err := client.CheckRedirect(req, make([]*http.Request, 1)); err == nil {
+		t.Fatal("CheckRedirect must refuse non-HTTPS redirect when !allowHTTP")
+	}
+	reqHTTPS, _ := http.NewRequest("GET", "https://example.com/file.jar", nil)
+	if err := client.CheckRedirect(reqHTTPS, make([]*http.Request, 10)); err == nil {
+		t.Fatal("CheckRedirect must cap redirects at 10")
+	}
+	if err := client.CheckRedirect(reqHTTPS, make([]*http.Request, 1)); err != nil {
+		t.Fatalf("CheckRedirect rejected valid HTTPS redirect: %v", err)
+	}
+}
+
+func TestHasPackUpdateAndIndexHash(t *testing.T) {
+	if HasPackUpdate("", "", "0.1.59", "abc") {
+		t.Fatal("uninstalled pack should not report update")
+	}
+	if HasPackUpdate("0.1.59", "abc", "0.1.59", "ABC") {
+		t.Fatal("matching version and hash (case-insensitive) should not report update")
+	}
+	if !HasPackUpdate("0.1.59", "abc", "0.1.59", "def") {
+		t.Fatal("different index hash under same version should report update")
+	}
+	if !HasPackUpdate("0.1.59", "", "0.1.59", "def") {
+		t.Fatal("missing installed index hash should report update once")
+	}
+	if !HasPackUpdate("0.1.58", "abc", "0.1.59", "abc") {
+		t.Fatal("different version should report update")
+	}
+
+	f := newFakePack(t)
+	dir := t.TempDir()
+	game := filepath.Join(dir, "game")
+	stPath := filepath.Join(dir, "installed.json")
+	cache := filepath.Join(dir, "cache")
+
+	f.publish("0.1.59", entry{"core.jar", "build1", ""})
+	p1, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", cache)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p1.IndexHash == "" {
+		t.Fatal("FetchPack did not populate IndexHash")
+	}
+	if _, err := Sync(context.Background(), p1, nil, game, stPath, filepath.Join(dir, "tmp"), false, quiet); err != nil {
+		t.Fatal(err)
+	}
+	st := loadState(stPath)
+	if st.IndexHash != p1.IndexHash {
+		t.Fatalf("saved IndexHash = %q, want %q", st.IndexHash, p1.IndexHash)
+	}
+	if HasPackUpdate(st.Version, st.IndexHash, p1.Version, p1.IndexHash) {
+		t.Fatal("freshly synced pack should not report update")
+	}
+
+	// Publish a rebuilt JAR under the same pack version (beta workflow).
+	f.publish("0.1.59", entry{"core.jar", "build2", ""})
+	p2, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", cache)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p2.IndexHash == p1.IndexHash {
+		t.Fatal("expected IndexHash to change after rebuilding mod jar")
+	}
+	if !HasPackUpdate(st.Version, st.IndexHash, p2.Version, p2.IndexHash) {
+		t.Fatal("expected update detection when index.toml hash changes under same version")
+	}
+	if _, err := Sync(context.Background(), p2, nil, game, stPath, filepath.Join(dir, "tmp"), false, quiet); err != nil {
+		t.Fatal(err)
+	}
+	st = loadState(stPath)
+	if HasPackUpdate(st.Version, st.IndexHash, p2.Version, p2.IndexHash) {
+		t.Fatal("re-synced pack should no longer report update")
 	}
 }

@@ -93,9 +93,9 @@ func SetUp() error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	conf := fmt.Sprintf("# Written by Neoplex Server, so that the server can save when the PC shuts down.\n[Service]\nTimeoutStopSec=%d\n", int(shutdownWait.Seconds()))
+	conf := fmt.Sprintf("# Written by %s, so that the server can save when the PC shuts down.\n[Service]\nTimeoutStopSec=%d\n", ServerTitle(), int(shutdownWait.Seconds()))
 	// The last name in the alphabet wins, and Ubuntu's is timeout.conf.
-	if err := os.WriteFile(filepath.Join(dir, "zz-neoplex-server.conf"), []byte(conf), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "zz-"+ServerBinName()+".conf"), []byte(conf), 0o644); err != nil {
 		return err
 	}
 	for _, c := range [][]string{{"systemctl", "daemon-reload"}, {"loginctl", "enable-linger", u.Username}} {

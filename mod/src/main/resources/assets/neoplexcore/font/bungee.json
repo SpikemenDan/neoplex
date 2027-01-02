@@ -1,5 +1,6 @@
 {
   "providers": [
-    {"type": "ttf", "file": "neoplexcore:bungee.ttf", "shift": [0, 0], "size": 9, "oversample": 6.0}
+    {"type": "ttf", "file": "neoplexcore:bungee.ttf", "shift": [0, 0], "size": 9, "oversample": 6.0},
+    {"type": "bitmap", "file": "neoplexcore:font/plex.png", "ascent": 7, "height": 7, "chars": ["\uE9B1"]}
   ]
 }

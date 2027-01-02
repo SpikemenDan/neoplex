@@ -42,6 +42,21 @@ final class LandMap {
     /** A command the map wants run (a colour picked), taken by the screen after a click. */
     static String takeCommand() { String c = pending; pending = null; return c; }
 
+    static void reset() {
+        PICKED.clear();
+        LANDS.clear();
+        OUTSKIRTS.clear();
+        outskirts = "";
+        lastValue = "";
+        rows = new String[0];
+        gw = 0;
+        gh = 0;
+        BUTTONS.clear();
+        hoverLand = 0;
+        picker = 0;
+        pending = null;
+    }
+
     private static int hex(String s, int dflt) {
         try { return s.isEmpty() ? dflt : Integer.parseInt(s, 16); } catch (NumberFormatException e) { return dflt; }
     }

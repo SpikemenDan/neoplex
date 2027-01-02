@@ -31,7 +31,7 @@ public final class Treasury {
     public static final String LAND = "land";                   // in: land and warrants
     public static final String TAX = "tax";                     // in: farm tax
     public static final String PENALTY = "penalty";             // in: death penalties and court fines
-    public static final String DEBT_REPAID = "debt_repaid";     // in
+    public static final String DEBT_REPAID = "debt_repaid";     // in: money in a bank below zero
     public static final String PRINTED = "printed";             // new money
     public static final String TRADE = "trade";                 // player to player (not a treasury flow)
     public static final String HAULING = "hauling";             // new money: pay for delivering shipments to a trade port
@@ -42,10 +42,11 @@ public final class Treasury {
     public static final String PROTECTION = "protection";       // removed: insurance (joining and daily fees)
     public static final String DEATH = "death";                 // removed: the recovery fee on a Settler's death
     public static final String IMPORTS = "imports";             // removed: seeds, saplings and fertilizer bought from the Mainland
+    public static final String RECRUITS = "recruits";           // removed: hiring and paying recruits
 
     /** Categories whose money leaves the economy instead of reaching the treasury. */
     public static boolean disappears(String category) {
-        return LAND.equals(category) || PROTECTION.equals(category) || DEATH.equals(category) || IMPORTS.equals(category);
+        return LAND.equals(category) || PROTECTION.equals(category) || DEATH.equals(category) || IMPORTS.equals(category) || RECRUITS.equals(category);
     }
 
     public static long removed(MinecraftServer server) { return PPData.get(server).extra.getLong("removed"); }
@@ -81,43 +82,52 @@ public final class Treasury {
         d.setDirty();
     }
 
-    /**
-     * The government pays a player, from the treasury only. Debt is settled first (that part never leaves the
-     * treasury). Returns how much the player was credited in total (debt settled + bank), which is less than asked
-     * if the treasury ran short.
-     */
-    /** Same as payOut, but the player gets coins in their purse instead of bank money (market sales). */
-    public static long payOutCash(MinecraftServer server, String category, net.minecraft.server.level.ServerPlayer player, long amount) {
-        return payOut(server, category, player.getUUID(), amount, Purse.enabled() ? player : null);
+    /** The government buys from a player and pays in coins, into their purse, also while their bank is below zero. Returns what it paid, which is less if the treasury ran short. */
+    public static long payOutCash(MinecraftServer server, String category, net.minecraft.server.level.ServerPlayer player, long amount, int count, String note) {
+        long paid = spare(server, category, amount);
+        if (!Purse.enabled()) {
+            long put = Statement.credit(server, player.getUUID(), Statement.income(category), paid, count, note);
+            if (put < paid) {
+                long back = paid - put;
+                PPData d = PPData.get(server);
+                d.treasury += back;
+                flow(server, category, -back);
+                d.setDirty();
+            }
+            return put;
+        } else if (paid > 0) {
+            Purse.addValue(player, paid);
+            Purse.sync(player);
+            Statement.add(server, player.getUUID(), Statement.income(category), paid, count, note);
+        }
+        return paid;
     }
 
+    /** The government pays into a player's bank, from the treasury only. Returns what it paid, which is less if the treasury ran short or the bank was full. */
     public static long payOut(MinecraftServer server, String category, UUID player, long amount) {
-        return payOut(server, category, player, amount, null);
+        long paid = spare(server, category, amount);
+        long put = Statement.credit(server, player, Statement.income(category), paid);
+        if (put < paid) {
+            long back = paid - put;
+            PPData d = PPData.get(server);
+            d.treasury += back;
+            flow(server, category, -back);
+            d.setDirty();
+        }
+        return put;
     }
 
-    private static long payOut(MinecraftServer server, String category, UUID player, long amount, net.minecraft.server.level.ServerPlayer cash) {
-        if (amount <= 0) return 0;
+    /** Takes up to this much out of the treasury to pay someone. */
+    private static long spare(MinecraftServer server, String category, long amount) {
         PPData d = PPData.get(server);
         long paid = Math.min(amount, Math.max(0, d.treasury));
         if (paid <= 0) return 0;
-        long rest = paid;
-        PlayerRecord r = d.player(player);
-        if (Config.PAY_DEBT_FIRST.get() && r.debt > 0) {
-            long toDebt = Math.min(r.debt, rest);
-            r.debt -= toDebt;
-            rest -= toDebt;
-            flow(server, DEBT_REPAID, toDebt);
-            vanishRepaid(server, r, toDebt);
-        }
-        d.treasury -= rest;
-        if (rest > 0 && cash != null) { Purse.addValue(cash, rest); Purse.sync(cash); }
-        else if (rest > 0) Economies.get().depositBank(player, rest);
+        d.treasury -= paid;
         flow(server, category, paid);
         d.setDirty();
         return paid;
     }
 
-    
     /** The most the government may hold before Mainland shipping stops paying it: per active player, counting at least a minimum. */
     public static long savingsLimit(MinecraftServer server) {
         int active = Math.max(Config.SAVINGS_MIN_PLAYERS.get(), dev.neoplex.core.market.EconomyDaily.activePlayers(server));
@@ -159,12 +169,15 @@ public final class Treasury {
     }
 
     /** New money for a player (hauling commission, the daily bounty, land refunds). Never from the treasury. */
-    public static void create(MinecraftServer server, String category, UUID player, long amount) {
+    public static void create(MinecraftServer server, String category, UUID player, long amount) { create(server, category, player, amount, Statement.income(category), ""); }
+
+    public static void create(MinecraftServer server, String category, UUID player, long amount, Statement.Kind kind, String note) {
         if (amount <= 0) return;
+        long put = Statement.credit(server, player, kind, amount, 0, note);
+        if (put <= 0) return;
         PPData d = PPData.get(server);
-        d.issued += amount;
-        Economies.get().depositBank(player, amount);
-        flow(server, category, amount);
+        d.issued += put;
+        flow(server, category, put);
         d.setDirty();
     }
 
@@ -181,17 +194,6 @@ public final class Treasury {
         remove(d, n);
         flow(server, DEATH, n);
         d.setDirty();
-    }
-
-    /** Debt settled from money that is already the government's (no money moves). */
-    public static long settleDebt(MinecraftServer server, UUID player, long amount) {
-        PPData d = PPData.get(server);
-        PlayerRecord r = d.player(player);
-        long n = Math.min(r.debt, Math.max(0, amount));
-        r.debt -= n;
-        r.vanishDebt = Math.min(r.vanishDebt, r.debt);
-        d.setDirty();
-        return n;
     }
 
     /** Card credit: the treasury lends the shortfall. False if the treasury can't cover it. */
@@ -219,7 +221,7 @@ public final class Treasury {
 
     /** Adds to today's total for a ledger category. */
     public static void flow(MinecraftServer server, String category, long amount) {
-        if (amount <= 0) return;
+        if (amount == 0) return;
         PPData d = PPData.get(server);
         d.flows.computeIfAbsent(category, k -> new Series()).add(System.currentTimeMillis() / 86_400_000L, amount);
         d.setDirty();

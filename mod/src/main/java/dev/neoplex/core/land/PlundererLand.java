@@ -23,8 +23,8 @@ import java.util.UUID;
 
 /**
  * Land owned by Plunderers stays a safe zone but pays a daily fee per chunk. A Protected player who becomes a
- * Plunderer keeps their land and starts paying. Unpaid fees become debt; while a Plunderer's debt is over the credit
- * limit, the government takes back one chunk per day with no refund.
+ * Plunderer keeps their land and starts paying. Unpaid fees take the bank below zero; while it is further down than
+ * landRepossessDebt, the government takes back one chunk per day with no refund.
  */
 public final class PlundererLand {
     /** Once a minute: bills when the day changes. */
@@ -49,13 +49,13 @@ public final class PlundererLand {
             if (chunks <= 0) continue;
             ServerPlayer p = server.getPlayerList().getPlayer(id);
             long owed = fee * chunks;
-            var ch = Payments.chargeWithDebt(server, id, p, owed, Treasury.LAND);
+            var ch = Payments.chargeWithDebt(server, id, p, owed, Treasury.LAND, dev.neoplex.core.economy.Statement.Kind.LAND_FEE, 0, "");
             total += owed;
             String msg = "Drifter land fee for " + chunks + " chunk(s): " + Economies.fmt(owed)
-                    + (ch.toDebt() > 0 ? ". " + Economies.fmt(ch.toDebt()) + " of it became debt." : ".");
+                    + (ch.toDebt() > 0 ? ". Your bank is at " + Economies.fmt(dev.neoplex.core.bank.BankService.balance(server, id)) + " now." : ".");
             if (Config.PLUNDERER_LAND_REPOSSESS.get() && d.player(id).debt > Config.LAND_REPOSSESS_DEBT.get()) {
                 String taken = repossessOne(server, id);
-                if (taken != null) msg += " Your debt is over the limit, so the government took back chunk " + taken + ".";
+                if (taken != null) msg += " That's over the limit of " + Economies.fmt(Config.LAND_REPOSSESS_DEBT.get()) + " below zero, so the government took back chunk " + taken + ".";
             }
             if (p != null) p.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
         }

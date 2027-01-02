@@ -36,8 +36,8 @@ type ui struct {
 	force, stopClose, stay                            widget.Clickable
 	action, update, repair, folder, log               widget.Clickable
 	toggle                                            widget.Clickable // the console
-	dir, less, more                                   widget.Clickable
-	auto                                              look.Check
+	dir, less, more widget.Clickable
+	auto            look.Check
 
 	console bool
 	list    widget.List
@@ -55,23 +55,24 @@ func newUI(h *host) *ui {
 
 // view is a copy of the model, so drawing never waits for the workers.
 type view struct {
-	phase                                            phase
-	progress                                         core.Progress
-	err                                              *core.UserError
-	note, installed, latest, minecraft, newer, setup string
-	accepted, autoStart, picking, closing            bool
-	server                                           core.ServerStatus
+	phase                                                                      phase
+	progress                                                                   core.Progress
+	err                                                                        *core.UserError
+	note, installed, installedHash, latest, latestHash, minecraft, newer, setup string
+	accepted, autoStart, picking, closing                                      bool
+	server                                                                     core.ServerStatus
 }
 
-func (v view) on() bool   { return v.server.Phase != core.Stopped }
-func (v view) busy() bool { return v.phase == working || v.picking || v.on() }
+func (v view) on() bool        { return v.server.Phase != core.Stopped }
+func (v view) busy() bool      { return v.phase == working || v.picking || v.on() }
+func (v view) hasUpdate() bool { return core.HasPackUpdate(v.installed, v.installedHash, v.latest, v.latestHash) }
 
 func (u *ui) snapshot() view {
 	st := u.h.core.Status()
 	m := &u.h.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.minecraft, m.newer, m.setup,
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.installedHash, m.latest, m.latestHash, m.minecraft, m.newer, m.setup,
 		m.accepted, m.autoStart, m.picking, m.closing, st}
 }
 
@@ -93,12 +94,16 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 	case "linux":
 		help = "Runs without this window, even before you sign in."
 	}
+	subtitle := "NeoForge " + v.minecraft + " Server Host"
+	if core.IsBeta() {
+		subtitle = "NeoForge " + v.minecraft + " Beta Server Host"
+	}
 	return look.Window{
 		Picture: func(gtx layout.Context) layout.Dimensions {
 			if u.console {
 				return u.showConsole(gtx, v)
 			}
-			return u.Picture(gtx, "NeoForge "+v.minecraft+" Server Host", nil)
+			return u.Picture(gtx, subtitle, nil)
 		},
 		Status:  func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) },
 		Main:    u.MainButton(s.click, s.label, s.quiet),
@@ -160,7 +165,7 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		h.open(v.err.URL)
 	}
 	if u.update.Clicked(gtx) {
-		h.open(core.ReleasesURL)
+		h.open(core.ReleasesPageURL())
 	}
 	if u.folder.Clicked(gtx) {
 		_ = os.MkdirAll(h.core.Dir(), 0o755)
@@ -243,6 +248,8 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		}
 		if v.latest != "" && v.latest != v.installed {
 			s.body += " Version " + v.latest + " is out. Stop and start to update."
+		} else if v.hasUpdate() {
+			s.body += " A pack update is out. Stop and start to update."
 		}
 		if v.setup != "" {
 			s.body += " Press Stop before you turn this PC off. It can wait for the server to save if you run a command once in a terminal."
@@ -285,7 +292,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		console()
 	case v.note != "":
 		s.title = v.note
-	case v.latest != "" && v.latest != v.installed:
+	case v.hasUpdate():
 		s.click, s.label = &u.renew, "Update"
 	}
 	if v.on() || v.phase == working {
@@ -415,7 +422,7 @@ func (u *ui) footer(gtx layout.Context, v view, s screen) layout.Dimensions {
 		add(&u.update, "New app "+v.newer, look.CoralText)
 	}
 	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-		return u.Version(gtx, v.installed, v.latest)
+		return u.Version(gtx, v.installed, v.latest, v.hasUpdate())
 	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }

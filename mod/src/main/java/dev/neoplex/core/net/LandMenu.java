@@ -34,11 +34,11 @@ final class LandMenu {
         var level = p.serverLevel();
         var eco = Economies.get();
         UUID me = p.getUUID();
-        if (page.equals("build")) return build(p);
         List<Row> land = new ArrayList<>();
         if (page.equals("outskirts")) return outskirts(p);
         if (AccessMenu.owns(page)) return AccessMenu.rows(p, page);
         if (LandsMenu.owns(page)) return LandsMenu.rows(p, page);
+        if (page.equals(OfficeMenu.LAND)) { List<Row> gov = OfficeMenu.land(p, "Land", picks(p)); if (gov != null) return gov; }
         int owned = Opac.ownedChunks(server, me);
         land.add(Row.heading("Land", "You Own " + owned + (owned == 1 ? " Chunk" : " Chunks"), WHITE));
 
@@ -103,7 +103,7 @@ final class LandMenu {
                 + (myParty == null ? "" : Integer.toHexString(dev.neoplex.core.land.MapColors.teamRgb(server, myParty.getId()))) + "|"
                 + "Team|" + (dev.neoplex.core.land.MapColors.canEditTeam(p) ? "1" : "0") + "|" + (myParty == null ? "" : dev.neoplex.core.land.Teams.name(myParty));
         land.add(Row.map(cells.toString(), legend));
-        long bank = eco.bank(me);
+        long bank = dev.neoplex.core.bank.BankService.balance(server, me);
         int mine = 0;
 
         if (!picked.isEmpty()) {
@@ -125,7 +125,7 @@ final class LandMenu {
                     String body = "You pay " + Economies.fmt(q.total()) + " from your bank (" + Economies.fmt(bank) + " → " + Economies.fmt(bank - q.total()) + ")."
                             + " It turns into a Safe Zone that only you can build in. Giving it up later returns half.";
                     if (r.status == Status.PLUNDERER) body += " As a Drifter you also pay " + Economies.fmt(LandRules.plundererFee(server) * toBuy.size()) + " a day for it.";
-                    if (bank < q.total()) land.add(Row.note(n + (toBuy.size() == 1 ? " Costs " : " Cost ") + Economies.fmt(q.total()) + ". Your bank has " + Economies.fmt(bank) + ", so you can't afford this yet."));
+                    if (bank < 0 || bank < q.total()) land.add(Row.note(n + (toBuy.size() == 1 ? " Costs " : " Cost ") + Economies.fmt(q.total()) + ". Your bank has " + Economies.fmt(bank) + ", so you can't afford this yet."));
                     else land.add(Row.button("Buy " + n + " · " + Economies.fmt(q.total()), Row.confirm("Buy " + n + "?", body, "Buy for " + Economies.fmt(q.total()), "land buy menu")));
                 } else land.add(Row.note(q.total() > 0 ? n + " Would Cost " + Economies.fmt(q.total()) + ". " + q.error() : q.error()));
             }
@@ -143,12 +143,12 @@ final class LandMenu {
                 var cl = claims.get(dim, (int) c[0], (int) c[1]);
                 if (cl != null && xaero.pac.common.server.player.config.PlayerConfig.SERVER_CLAIM_UUID.equals(cl.getPlayerId())) toGov.add(c);
             }
-            boolean builds = false;
-            for (String k : dev.neoplex.core.building.Buildings.KINDS) builds |= dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.building.Buildings.perm(k));
-            if (!toGov.isEmpty() && toGov.size() == picked.size() && builds) {
-                land.add(Row.button("Make a Building", MenuPayload.PAGE + "build"));
+            if (!toGov.isEmpty() && toGov.size() == picked.size()) {
+                land.add(Row.note("That's government land. To place a building, use Government → New Building."));
             } else if (toBuy.isEmpty() && toGive.isEmpty())
-                land.add(Row.note(!toGov.isEmpty() && toGov.size() == picked.size() ? "That's government land." : "Those chunks belong to someone else."));
+                land.add(Row.note("Those chunks belong to someone else."));
+            if ((toBuy.size() == picked.size() || toGov.size() == picked.size()) && dev.neoplex.core.gov.Government.can(server, me, dev.neoplex.core.gov.Role.Perm.LAND_WARRANTS))
+                land.add(Row.link(toGov.isEmpty() ? "minecraft:golden_helmet" : "minecraft:filled_map", toGov.isEmpty() ? "For the Government" : "Give Up", "", GREY, MenuPayload.PAGE + OfficeMenu.LAND));
         } else {
             Plots.PICKED.remove(me);
         }
@@ -222,23 +222,11 @@ final class LandMenu {
         }
     }
 
-    /** What the picked government chunks can become: a new building, or part of one that's there. */
-    private static List<Row> build(ServerPlayer p) {
-        var server = p.getServer();
+    /** The map with the same chunks still picked. */
+    static String picks(ServerPlayer p) {
         StringBuilder back = new StringBuilder();
         for (long[] c : Plots.PICKED.getOrDefault(p.getUUID(), List.of())) back.append(back.isEmpty() ? "s=" : ",").append(c[0]).append(',').append(c[1]);
-        List<Row> rows = GovMenu.newBuilding(p);
-        rows.set(0, Row.back("Land", back.toString()));
-        boolean first = true;
-        for (String id : dev.neoplex.core.building.Buildings.ids(server)) {
-            var b = dev.neoplex.core.building.Buildings.get(server, id);
-            String kind = dev.neoplex.core.building.Buildings.kind(b);
-            if (!b.getString("dim").equals(p.serverLevel().dimension().location().toString()) || !dev.neoplex.core.gov.Government.can(server, p.getUUID(), dev.neoplex.core.building.Buildings.perm(kind))) continue;
-            if (first) rows.add(Row.section("Or Add to One"));
-            first = false;
-            rows.add(Row.link(GovMenu.icon(kind), dev.neoplex.core.building.Buildings.name(b), "", GREY, "gov building " + id + " extend"));
-        }
-        return rows;
+        return back.toString();
     }
 
     private static String clean(String s) { return s.replace('\t', ' ').replace('\n', ' '); }

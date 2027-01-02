@@ -1,6 +1,7 @@
 package core
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -57,7 +58,7 @@ func packURL() string {
 	if v := os.Getenv("NEOPLEX_PACK_URL"); v != "" {
 		return v
 	}
-	return DefaultPackURL
+	return DefaultPackURLForChannel()
 }
 
 func New(icon string) (*App, error) {
@@ -65,7 +66,7 @@ func New(icon string) (*App, error) {
 	if err != nil {
 		return nil, err
 	}
-	a := &App{DataDir: filepath.Join(cfg, "Neoplex"), MinecraftDir: minecraftDir(cfg), PackURL: packURL(),
+	a := &App{DataDir: filepath.Join(cfg, FolderName()), MinecraftDir: minecraftDir(cfg), PackURL: packURL(),
 		Icon: icon, launcherRunning: launcherRunning}
 	if err := os.MkdirAll(a.DataDir, 0o755); err != nil {
 		return nil, err
@@ -81,7 +82,9 @@ func New(icon string) (*App, error) {
 	if a.Settings.MemoryMB < 2048 || a.Settings.MemoryMB > 32768 {
 		a.Settings.MemoryMB = SuggestMemory(totalMemoryMB())
 	}
-	a.adoptOldInstall()
+	if !IsBeta() {
+		a.adoptOldInstall()
+	}
 	return a, nil
 }
 
@@ -100,7 +103,7 @@ func (a *App) adoptOldInstall() {
 
 func (a *App) LogPath() string      { return filepath.Join(a.DataDir, "launcher.log") }
 func (a *App) settingsPath() string { return filepath.Join(a.DataDir, "settings.json") }
-func (a *App) statePath() string    { return filepath.Join(a.GameDir(), stateName) }
+func (a *App) statePath() string    { return filepath.Join(a.GameDir(), stateFileName()) }
 func (a *App) markerPath() string   { return filepath.Join(a.DataDir, "neoforge.json") }
 func (a *App) cacheDir() string     { return filepath.Join(a.DataDir, "cache") }
 
@@ -124,6 +127,9 @@ func (a *App) Log(format string, v ...any) {
 
 // InstalledVersion is the pack version on disk, "" before the first install.
 func (a *App) InstalledVersion() string { return loadState(a.statePath()).Version }
+
+// InstalledIndexHash is the index.toml hash last synced to disk, "" if unknown.
+func (a *App) InstalledIndexHash() string { return loadState(a.statePath()).IndexHash }
 
 // FetchPack reads the current pack.
 func (a *App) FetchPack(ctx context.Context) (*Pack, error) {
@@ -209,7 +215,7 @@ func (a *App) Prepare(ctx context.Context, verify bool, report func(Progress)) (
 }
 
 func (a *App) spec(neo string) profileSpec {
-	return profileSpec{Name: profileName, VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
+	return profileSpec{Name: ProfileName(), VersionID: "neoforge-" + neo, GameDir: a.GameDir(), Icon: a.Icon, MemoryMB: a.Settings.MemoryMB}
 }
 
 // installedNeoForge is the version our last install left in .minecraft, "" if
@@ -236,21 +242,83 @@ func errNoLauncher() error {
 		Label: "Get Minecraft Launcher", URL: DownloadURL}
 }
 
-// newerThan compares versions such as 1.10.0 and 1.9.2.
+// newerThan compares semantic versions such as 1.10.0 and 1.9.2, and treats
+// pre-release suffixes (for example 1.5.2-rc1) as older than the final release.
 func newerThan(a, b string) bool {
-	parts := func(v string) []int {
-		var n []int
-		for _, p := range strings.Split(v, ".") {
-			i, _ := strconv.Atoi(p)
-			n = append(n, i)
+	parse := func(v string) (nums []int, pre string, ok bool) {
+		core, suffix, _ := strings.Cut(v, "-")
+		if core == "" {
+			return nil, "", false
 		}
-		return n
+		for _, p := range strings.Split(core, ".") {
+			i, err := strconv.Atoi(p)
+			if err != nil || i < 0 {
+				return nil, "", false
+			}
+			nums = append(nums, i)
+		}
+		return nums, suffix, true
 	}
-	return slices.Compare(parts(a), parts(b)) > 0
+	an, ap, aok := parse(a)
+	bn, bp, bok := parse(b)
+	if !aok || !bok {
+		return false
+	}
+	if c := slices.Compare(an, bn); c != 0 {
+		return c > 0
+	}
+	if ap == "" && bp != "" {
+		return true
+	}
+	if ap != "" && bp == "" {
+		return false
+	}
+	return comparePre(ap, bp) > 0
+}
+
+// comparePre compares pre-release identifiers segment by segment, comparing
+// numeric suffixes numerically (so rc10 > rc2 and beta.10 > beta.2).
+func comparePre(a, b string) int {
+	ap, bp := strings.Split(a, "."), strings.Split(b, ".")
+	for i := 0; i < len(ap) && i < len(bp); i++ {
+		if ap[i] == bp[i] {
+			continue
+		}
+		if ai, aerr := strconv.Atoi(ap[i]); aerr == nil {
+			if bi, berr := strconv.Atoi(bp[i]); berr == nil {
+				return cmp.Compare(ai, bi)
+			}
+		}
+		aprefix, anum, aok := splitTrailingNum(ap[i])
+		bprefix, bnum, bok := splitTrailingNum(bp[i])
+		if aok && bok && aprefix == bprefix {
+			return cmp.Compare(anum, bnum)
+		}
+		return strings.Compare(ap[i], bp[i])
+	}
+	return len(ap) - len(bp)
+}
+
+func splitTrailingNum(s string) (prefix string, num int, ok bool) {
+	i := len(s)
+	for i > 0 && s[i-1] >= '0' && s[i-1] <= '9' {
+		i--
+	}
+	if i == 0 || i == len(s) {
+		return s, 0, false
+	}
+	n, err := strconv.Atoi(s[i:])
+	if err != nil {
+		return s, 0, false
+	}
+	return s[:i], n, true
 }
 
 // NewerLauncher returns the latest released version if it isn't this one.
 func NewerLauncher(ctx context.Context, current string) string {
+	if IsBeta() {
+		return latestBetaVersion(ctx, releasesAPIURL, TagPrefix(), current)
+	}
 	c := *client
 	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	req, err := http.NewRequestWithContext(ctx, "HEAD", ReleasesURL, nil)
@@ -263,7 +331,7 @@ func NewerLauncher(ctx context.Context, current string) string {
 		return ""
 	}
 	res.Body.Close()
-	_, v, ok := strings.Cut(res.Header.Get("Location"), "/tag/"+tagPrefix)
+	_, v, ok := strings.Cut(res.Header.Get("Location"), "/tag/"+TagPrefix())
 	if !ok || !versionRE.MatchString(v) || !newerThan(v, current) {
 		return ""
 	}

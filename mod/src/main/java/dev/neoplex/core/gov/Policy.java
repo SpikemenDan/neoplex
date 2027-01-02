@@ -149,7 +149,8 @@ public final class Policy {
         }
         if (isTarget(setting)) {
             String[] p = value.trim().split("\\s+");
-            Config.ITEM_TARGETS.set(ItemTargets.with(Config.ITEM_TARGETS.get(), ResourceLocation.parse(p[0]).toString(),
+            String pool = Warehouse.pool(ResourceLocation.parse(p[0]).toString());
+            Config.ITEM_TARGETS.set(ItemTargets.with(Config.ITEM_TARGETS.get(), pool,
                     setting.equalsIgnoreCase(TARGET_PRICE), ItemTargets.number(p[1])));
             Config.ITEM_TARGETS.save();
             Warehouse.log(server, "[handle] " + setting + " " + value + " (" + who + ")");
@@ -162,18 +163,20 @@ public final class Policy {
     }
 
     public static void setBuying(MinecraftServer server, String id, boolean stop, String who) {
+        String pool = Warehouse.pool(id);
         List<String> list = new ArrayList<>(Config.NOT_BOUGHT.get());
         list.remove(id);
-        if (stop) list.add(id);
+        list.removeAll(Warehouse.groupMembers(pool));
+        if (stop) list.add(pool);
         Config.NOT_BOUGHT.set(list);
         Config.NOT_BOUGHT.save();
-        Warehouse.log(server, "[market] " + who + (stop ? " stopped buying " : " resumed buying ") + id);
+        Warehouse.log(server, "[market] " + who + (stop ? " stopped buying " : " resumed buying ") + pool);
     }
 
     // ---- Proposals ----
 
     // ---- Economy warrants (user 2026-12-23): voting happens outside the game; a justice's document lets the
-    // Economist change one setting once. Everything is logged for the court. ----
+    // Treasurer change one setting once. Everything is logged for the court. ----
 
     private static ListTag warrants(MinecraftServer server) {
         PPData d = PPData.get(server);
@@ -237,6 +240,18 @@ public final class Policy {
             return "Revoked economy warrant #" + id + ".";
         }
         return "No unused economy warrant #" + id + ".";
+    }
+
+    /** An economy warrant nobody has used yet. */
+    public record Open(int id, UUID to, String toName, String setting, String value, String by) {}
+
+    public static List<Open> open(MinecraftServer server) {
+        List<Open> out = new ArrayList<>();
+        for (Tag x : warrants(server)) {
+            CompoundTag t = (CompoundTag) x;
+            if (!t.getBoolean("used")) out.add(new Open(t.getInt("id"), t.getUUID("to"), t.getString("toName"), t.getString("setting"), t.getString("value"), t.getString("by")));
+        }
+        return out;
     }
 
     /** Unused warrants, or all of them. */

@@ -64,6 +64,8 @@ public final class ClaimListener implements IClaimActionListenerAPI {
         }
         String outskirts = Outskirts.mayBuy(player, level, cx, cz);
         if (outskirts != null) return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID, Component.literal(outskirts));
+        String below = dev.neoplex.core.bank.BankService.refuse(server, playerId, "buy land");
+        if (below != null) return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID, Component.literal(below));
         long price = LandRules.price(server, playerId, level, cx, cz);
         if (!Payments.canAfford(server, player, price, dev.neoplex.core.economy.Treasury.LAND)) {
             return new ClaimActionPermissionOverride(ClaimActionPermissionOverrideType.FORBID,
@@ -85,8 +87,8 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             Long price = quoted.remove(key);
             if (price == null) return;
             ServerPlayer player = server.getPlayerList().getPlayer(playerId);
-            // Area claims can quote several chunks before charging any; anything not covered becomes debt.
-            Payments.Charge c = Payments.chargeWithDebt(server, playerId, player, price, dev.neoplex.core.economy.Treasury.LAND);
+            // Area claims can quote several chunks before charging any; anything not covered takes the bank below zero.
+            Payments.Charge c = Payments.chargeWithDebt(server, playerId, player, price, dev.neoplex.core.economy.Treasury.LAND, dev.neoplex.core.economy.Statement.Kind.LAND, 1, "Chunk");
             data.landPaid.put(key, price);
             if (LandRules.needsWarrant(dim.toString())) {
                 data.warrants.computeIfAbsent(playerId, k -> new HashMap<>()).merge(dim.toString(), -1, Integer::sum);
@@ -97,7 +99,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             data.setDirty();
             if (player != null) {
                 String msg = "Bought chunk " + cx + ", " + cz + " for " + Economies.fmt(price) + ".";
-                if (c.toDebt() > 0) msg += " " + Economies.fmt(c.toDebt()) + " was added to your debt.";
+                if (c.toDebt() > 0) msg += " Your bank is at " + Economies.fmt(dev.neoplex.core.bank.BankService.balance(server, playerId)) + " now.";
                 if (c.toDebt() > 0) player.sendSystemMessage(dev.neoplex.core.Theme.msg(msg));
                 else dev.neoplex.core.Notify.bar(player, msg);
             }
@@ -105,7 +107,7 @@ public final class ClaimListener implements IClaimActionListenerAPI {
             Long paid = data.landPaid.remove(key);
             if (paid == null) return;
             long refund = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
-            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.REFUND, playerId, refund); // the ward returns half the offering: new money, never more than was paid
+            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.REFUND, playerId, refund, dev.neoplex.core.economy.Statement.Kind.REFUND, "Land"); // the ward returns half the offering: new money, never more than was paid
             data.setDirty();
             ServerPlayer player = server.getPlayerList().getPlayer(playerId);
             if (player != null && refund > 0) {

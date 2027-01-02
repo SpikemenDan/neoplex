@@ -30,7 +30,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -58,7 +57,10 @@ public final class GovCommands {
                 .then(literal("index").executes(c -> say(c, PriceIndex.describe(c.getSource().getServer()))))
                 .then(literal("payroll").requires(hirer()).executes(c -> say(c, Government.payrollList(c.getSource().getServer(), c.getSource().getPlayer())))
                         .then(argument("player", GameProfileArgument.gameProfile()).executes(c ->
-                                say(c, Government.payroll(c.getSource().getServer(), c.getSource().getPlayer(), one(c).getId())))))
+                                say(c, Government.payroll(c.getSource().getServer(), c.getSource().getPlayer(), one(c).getId(), Long.MAX_VALUE)))
+                                // the menu says how much it asked about, so hours worked since aren't paid unseen
+                                .then(argument("amount", LongArgumentType.longArg(1)).executes(c ->
+                                        say(c, Government.payroll(c.getSource().getServer(), c.getSource().getPlayer(), one(c).getId(), LongArgumentType.getLong(c, "amount")))))))
                 .then(literal("hire").requires(hirer())
                         .then(argument("player", GameProfileArgument.gameProfile()).executes(GovCommands::hire)))
                 .then(literal("fire").requires(hirer())
@@ -68,8 +70,13 @@ public final class GovCommands {
                 .then(literal("donate").then(argument("amount", LongArgumentType.longArg(1)).executes(GovCommands::donate)))
                 .then(literal("land").requires(perm(Role.Perm.LAND_WARRANTS))
                         .then(literal("price").executes(c -> say(c, dev.neoplex.core.land.GovLand.quote(c.getSource().getPlayerOrException()).getString())))
-                        .then(literal("buy").executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(c.getSource().getPlayerOrException()).getString())))
-                        .then(literal("sell").executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(c.getSource().getPlayerOrException()).getString()))))
+                        // alone: the chunk you stand in. From the menu: the most it may cost, then "x,z ..." or "menu" for what's picked on the Land map
+                        .then(literal("buy").executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(c.getSource().getPlayerOrException(), "", Long.MAX_VALUE).getString()))
+                                .then(argument("total", LongArgumentType.longArg(0)).then(argument("chunks", StringArgumentType.greedyString()).executes(c -> say(c, dev.neoplex.core.land.GovLand.buy(
+                                        c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chunks"), LongArgumentType.getLong(c, "total")).getString())))))
+                        .then(literal("sell").executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(c.getSource().getPlayerOrException(), "").getString()))
+                                .then(argument("chunks", StringArgumentType.greedyString()).executes(c -> say(c, dev.neoplex.core.land.GovLand.sell(
+                                        c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "chunks")).getString())))))
                 .then(literal("roles").executes(c -> say(c, rolesInfo(c.getSource().getServer()))))
                 .then(literal("fine").requires(perm(Role.Perm.COURT))
                         .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", LongArgumentType.longArg(1))
@@ -155,21 +162,28 @@ public final class GovCommands {
     /** /gov building: government buildings, mostly used from the Neoplex menu. Each action checks its own power. */
     static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> buildingNode() {
         return literal("building")
-                .then(literal("new").then(argument("kind", StringArgumentType.word())
+                .then(literal("newbox").then(argument("kind", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.KINDS, b))
-                        .executes(c -> say(c, dev.neoplex.core.building.Buildings.create(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "kind"))))))
+                        .executes(c -> {
+                            String err = dev.neoplex.core.building.StorageMarker.startNewPlot(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "kind"));
+                            return err == null ? 1 : say(c, err);
+                        })))
                 .then(argument("id", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.Buildings.ids(c.getSource().getServer()), b))
-                        .then(literal("name").then(argument("name", StringArgumentType.greedyString())
-                                .executes(c -> say(c, dev.neoplex.core.building.Buildings.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "name"))))))
-                        .then(literal("link").executes(c -> {
+                        .then(literal("resize").executes(c -> {
+                            String err = dev.neoplex.core.building.StorageMarker.startResizePlot(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
+                            return err == null ? 1 : say(c, err);
+                        }))
+                        .then(literal("showplot").executes(c -> {
                             var p = c.getSource().getPlayerOrException();
                             String id = StringArgumentType.getString(c, "id");
-                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can link storage.");
-                            var hit = p.pick(6, 0, false);
-                            if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return say(c, "Look at a chest, barrel or vault inside the plot.");
-                            return say(c, dev.neoplex.core.building.Buildings.link(p.getServer(), p.getGameProfile().getName(), p.getUUID(), id, p.serverLevel(), bh.getBlockPos()));
+                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can view the plot.");
+                            dev.neoplex.core.building.StorageMarker.showPlot(p, id);
+                            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the building plot for 30 seconds"), true);
+                            return 1;
                         }))
+                        .then(literal("name").then(argument("name", StringArgumentType.greedyString())
+                                .executes(c -> say(c, dev.neoplex.core.building.Buildings.rename(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "name"))))))
                         .then(literal("mark").then(argument("job", StringArgumentType.word())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(dev.neoplex.core.building.StorageMarker.JOBS, b))
                                 .executes(c -> {
@@ -178,8 +192,11 @@ public final class GovCommands {
                                 })))
                         .then(literal("stopmark").executes(c -> { dev.neoplex.core.building.StorageMarker.cancel(c.getSource().getPlayerOrException()); return 1; }))
                         .then(literal("areas").executes(c -> {
-                            dev.neoplex.core.building.StorageMarker.show(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
-                            c.getSource().getPlayerOrException().displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the storage areas for 30 seconds"), true);
+                            var p = c.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(c, "id");
+                            if (!dev.neoplex.core.building.Buildings.canRun(p.getServer(), p.getUUID(), id)) return say(c, "Only its manager or an official can view storage areas.");
+                            dev.neoplex.core.building.StorageMarker.show(p, id);
+                            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Showing the storage areas for 30 seconds"), true);
                             return 1;
                         }))
                         .then(literal("unmark").then(argument("area", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
@@ -199,7 +216,6 @@ public final class GovCommands {
                         }))
                         .then(literal("manager").then(argument("player", StringArgumentType.word())
                                 .executes(c -> say(c, dev.neoplex.core.building.Buildings.setManager(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "player"))))))
-                        .then(literal("extend").executes(c -> say(c, dev.neoplex.core.building.Buildings.extend(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id")))))
                         .then(literal("remove").executes(c -> say(c, dev.neoplex.core.building.Buildings.remove(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"))))));
     }
 
@@ -209,8 +225,7 @@ public final class GovCommands {
     }
 
     private static GameProfile one(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        Collection<GameProfile> g = GameProfileArgument.getGameProfiles(c, "player");
-        return g.iterator().next();
+        return dev.neoplex.core.gov.PlayerArg.one(c);
     }
 
     private static int roster(CommandContext<CommandSourceStack> c) {
@@ -339,9 +354,12 @@ public final class GovCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         long n = LongArgumentType.getLong(c, "amount");
         MinecraftServer server = c.getSource().getServer();
+        String below = dev.neoplex.core.bank.BankService.refuse(server, p.getUUID(), "donate");
+        if (below != null) return say(c, below);
         if (Economies.get().bank(p.getUUID()) < n) return say(c, "You don't have " + Economies.fmt(n) + " in your bank.");
         long got = Economies.get().withdrawBank(p.getUUID(), n);
         Treasury.receive(server, Treasury.DONATION, got);
+        dev.neoplex.core.economy.Statement.add(server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.DONATION, got);
         Government.announce(server, p.getGameProfile().getName() + " donated " + Economies.fmt(got) + " to the government.");
         Warehouse.log(server, "[gov] " + p.getGameProfile().getName() + " donated " + got);
         return say(c, "Donated " + Economies.fmt(got) + " to the government. Thank you. Donations can't be taken back.");
@@ -354,11 +372,11 @@ public final class GovCommands {
     private static int fineWith(CommandContext<CommandSourceStack> c, GameProfile g, long n, String why) {
         MinecraftServer server = c.getSource().getServer();
         ServerPlayer target = server.getPlayerList().getPlayer(g.getId());
-        var ch = Payments.chargeWithDebt(server, g.getId(), target, n, Treasury.PENALTY);
+        var ch = Payments.chargeWithDebt(server, g.getId(), target, n, Treasury.PENALTY, dev.neoplex.core.economy.Statement.Kind.FINE, 0, why);
         if (ch.toDebt() > 0) dev.neoplex.core.rules.StatusService.startDebtCountdown(server, g.getId(), "a court fine");
         Warehouse.log(server, "[court] " + c.getSource().getTextName() + " fined " + g.getName() + " " + n + ": " + why);
         if (target != null) target.sendSystemMessage(dev.neoplex.core.Theme.msg("You were fined " + Economies.fmt(n) + ": " + why + "."));
-        return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? " (" + Economies.fmt(ch.toDebt()) + " became debt)." : "."));
+        return say(c, "Fined " + g.getName() + " " + Economies.fmt(n) + (ch.toDebt() > 0 ? ". Their bank is at " + Economies.fmt(dev.neoplex.core.bank.BankService.balance(server, g.getId())) + " now." : "."));
     }
 
 

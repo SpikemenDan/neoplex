@@ -148,6 +148,7 @@ public final class CounterMenu extends ChestMenu {
         t.putInt("full", pct);
         t.putLong("treasury", Treasury.balance(player.getServer()));
         t.putLong("cash", cash);
+        if (Warehouse.closedTo(player, c)) t.putString("below", "Your bank is below zero");
         t.putInt("page", page);
         t.putInt("pages", pages);
         t.putInt("take", take ? TAKE : -1);
@@ -195,6 +196,7 @@ public final class CounterMenu extends ChestMenu {
                     if (pays[0] < 1) { o.putString("why", Warehouse.targetPrice(PriceBook.id(st)) * ns[0] < 1 ? "Worth less than 1 Plex" : "The market has too much"); offers.add(o); continue; }
                     o.putIntArray("n", ns);
                     o.putLongArray("pay", pays);
+                    if (farm) o.putInt("vintage", Vintage.of(st, level));
                 }
             }
             offers.add(o);
@@ -223,14 +225,23 @@ public final class CounterMenu extends ChestMenu {
         return new int[] {bundle, Math.min(all, Math.max(bundle, st.getCount() / bundle * bundle)), all};
     }
 
-    /** How many of exactly this item the player carries. */
+    /** Whether two stacks sell together: exact match normally, or matching item + same Vintage on a farmer's market counter. */
+    private boolean sameGood(ItemStack a, ItemStack b) {
+        if (ItemStack.isSameItemSameComponents(a, b)) return true;
+        PPData.Counter c = counter();
+        if (c == null || !"farm".equals(c.kind) || !ItemStack.isSameItem(a, b)) return false;
+        return Vintage.aging(a) && Vintage.aging(b) && Warehouse.tradable(a) && Warehouse.tradable(b)
+                && Vintage.of(a, level) == Vintage.of(b, level);
+    }
+
+    /** How many of this item (and same Vintage on a farmer's market) the player carries. */
     private int carried(ItemStack st) {
         int n = 0;
-        for (int s = 54; s < slots.size(); s++) if (ItemStack.isSameItemSameComponents(st, slots.get(s).getItem())) n += slots.get(s).getItem().getCount();
+        for (int s = 54; s < slots.size(); s++) if (sameGood(st, slots.get(s).getItem())) n += slots.get(s).getItem().getCount();
         return n;
     }
 
-    /** Sells n of a stack, taking from the clicked slot first and then from the same item in other slots. */
+    /** Sells n of a stack, taking from the clicked slot first and then from the same item (or same Vintage) in other slots. */
     private void sell(PPData.Counter c, int slot, int n) {
         ItemStack kind = slots.get(slot).getItem().copy();
         n = Math.min(n, carried(kind));
@@ -240,7 +251,7 @@ public final class CounterMenu extends ChestMenu {
         int sold = n - part.getCount();
         for (int k = -1; k < slots.size() - 54 && sold > 0; k++) {
             Slot s = slots.get(k < 0 ? slot : 54 + k);
-            if (!ItemStack.isSameItemSameComponents(kind, s.getItem())) continue;
+            if (!sameGood(kind, s.getItem())) continue;
             int take = Math.min(sold, s.getItem().getCount());
             s.getItem().shrink(take);
             s.setChanged();
@@ -249,10 +260,10 @@ public final class CounterMenu extends ChestMenu {
         refresh();
     }
 
-    /** Changes when the player's items or cash do, so the prices beside them stay right. */
+    /** Changes when the player's items (their Vintage too) or cash do, so the prices beside them stay right. */
     private int mine() {
         int h = Long.hashCode(dev.neoplex.core.economy.Purse.cash(player));
-        for (int s = 54; s < slots.size(); s++) { ItemStack st = slots.get(s).getItem(); h = h * 31 + (st.isEmpty() ? 0 : ItemStack.hashItemAndComponents(st) * 31 + st.getCount()); }
+        for (int s = 54; s < slots.size(); s++) { ItemStack st = slots.get(s).getItem(); h = h * 31 + (st.isEmpty() ? 0 : (ItemStack.hashItemAndComponents(st) * 31 + st.getCount()) * 31 + Vintage.of(st, level)); }
         return h;
     }
 
@@ -336,7 +347,8 @@ public final class CounterMenu extends ChestMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return p.isAlive() && counter() != null && counterName.equals(CounterBook.at(level, lectern)); // closes when the book is taken
+        return p.isAlive() && p.level() == level && p.blockPosition().distSqr(lectern) <= 64.0
+                && counter() != null && counterName.equals(CounterBook.at(level, lectern)); // closes when the book is taken or player walks away
     }
 
     @Override

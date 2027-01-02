@@ -3,7 +3,6 @@ package dev.neoplex.core;
 import dev.neoplex.core.bank.AtmService;
 import dev.neoplex.core.bank.BankMenu;
 
-import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.rules.BountyService;
 import dev.neoplex.core.rules.CombatTracker;
@@ -30,6 +29,18 @@ import java.util.UUID;
 public final class Events {
 
     // ---- PvP: safe zones, grace period, combat tag ----
+
+    /** Asked at the very start of a hit, so one that's blocked here does nothing at all: a teammate's (no knockback, fire, fight timer or lost grace) or a cannon's in a Safe Zone. */
+    @SubscribeEvent
+    public static void onInvulnerabilityCheck(net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent e) {
+        if (!e.isInvulnerable() && (dev.neoplex.core.rules.FriendlyFire.blocks(e.getEntity(), e.getSource()) || ZoneService.blocksCannonShot(e.getEntity(), e.getSource()))) e.setInvulnerable(true);
+    }
+
+    /** Recruits and pets don't go after their owner's teammates, whose hits and theirs would do nothing. */
+    @SubscribeEvent
+    public static void onChangeTarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (dev.neoplex.core.rules.FriendlyFire.teammates(e.getEntity(), e.getNewAboutToBeSetTarget())) e.setCanceled(true);
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onIncomingDamage(LivingIncomingDamageEvent e) {
@@ -81,7 +92,11 @@ public final class Events {
         if (AtmService.isAtm(state)) {
             e.setCanceled(true);
             e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-            var a = AtmService.atm(p.getServer(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()));
+            var a = AtmService.atm(level, e.getPos());
+            if (a == null) {
+                p.displayClientMessage(Component.literal("This ATM isn't set up. Place it again to claim it, or ask an admin to register it on government land."), true);
+                return;
+            }
             if (p.isShiftKeyDown() && a.owner != null && a.owner.equals(p.getUUID())) AtmService.cycleFee(p, a, level, e.getPos());
             else BankMenu.open(p, AtmService.context(level, e.getPos()));
             return;
@@ -93,13 +108,16 @@ public final class Events {
             return;
         }
         if (AtmService.atmAbove(level, e.getPos()) != null) { // a cash drawer
-            var a = AtmService.atm(p.getServer(), AtmService.atmAbove(level, e.getPos()));
+            var a = AtmService.atm(level, e.getPos().above());
+            if (a == null) return;
             if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()) {
                 if (a.owner == null || dev.neoplex.core.opac.Opac.isSafeZone(level, e.getPos())) {
                     e.setCanceled(true);
                     p.displayClientMessage(Component.literal("That's the ATM's cash drawer."), true);
                 } else if (ROBBED.getOrDefault(p.getUUID() + "|" + e.getPos(), 0L) < System.currentTimeMillis()) {
-                    ROBBED.put(p.getUUID() + "|" + e.getPos(), System.currentTimeMillis() + 60_000L);
+                    long now = System.currentTimeMillis();
+                    ROBBED.values().removeIf(until -> until < now);
+                    ROBBED.put(p.getUUID() + "|" + e.getPos(), now + 60_000L);
                     AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), true);
                 } else {
                     AtmService.robberyOpened(p, level, e.getPos().above(), dev.neoplex.core.market.Warehouse.key(level, e.getPos()), false); // re-open within a minute: no second alarm
@@ -167,6 +185,7 @@ public final class Events {
         if (e.isCanceled()) return;
         dev.neoplex.core.market.Vintage.broken(e.getLevel(), e.getPos(), e.getDrops());
         dev.neoplex.core.gov.FarmTax.crops(e.getLevel(), e.getPos(), e.getState(), e.getDrops());
+        dev.neoplex.core.quest.QuestHarvest.broken(e.getLevel(), e.getPos(), e.getState(), e.getBreaker(), e.getDrops());
     }
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
@@ -179,6 +198,18 @@ public final class Events {
         if (e.isCanceled() || e.getEntity() instanceof net.minecraft.world.entity.player.Player) return;
         if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel lvl)) return;
         dev.neoplex.core.gov.FarmTax.mobDrops(lvl, e.getEntity().blockPosition(), e.getDrops());
+    }
+
+    /** After the farm tax. A Create deployer takes the drops of what it kills for itself, which cancels them here. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onMobDropsCounted(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        if (e.isCanceled() && !(e.getSource().getEntity() instanceof net.neoforged.neoforge.common.util.FakePlayer)) return;
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.player.Player)) dev.neoplex.core.quest.QuestHarvest.killed(e.getEntity(), e.getSource().getEntity(), e.getDrops(), e.isCanceled());
+    }
+
+    @SubscribeEvent
+    public static void onFished(net.neoforged.neoforge.event.entity.player.ItemFishedEvent e) {
+        dev.neoplex.core.quest.QuestHarvest.caught(e.getEntity(), e.getDrops());
     }
 
     // ---- Login / logout ----
@@ -213,6 +244,7 @@ public final class Events {
         if (!dev.neoplex.core.economy.Purse.isCoin(st) || item.hasPickUpDelay()) return;
         if (item.getTarget() != null && !item.getTarget().equals(p.getUUID())) return;
         int n = st.getCount();
+        if (item.getOwner() != p) dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.FOUND, (long) n * dev.neoplex.core.economy.Economies.coins().get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString()));
         dev.neoplex.core.economy.Purse.add(p, st);
         p.take(item, n);
         item.discard();
@@ -223,6 +255,8 @@ public final class Events {
     /** A Drifter's purse drops where they died, so others can loot it. */
     static void dropPurse(ServerPlayer p) {
         if (PPData.get(p.getServer()).player(p.getUUID()).status == dev.neoplex.core.data.Status.PROTECTED) return; // a Settler keeps what the death cost left
+        if (!p.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY))
+            dev.neoplex.core.economy.Statement.add(p.server, p.getUUID(), dev.neoplex.core.economy.Statement.Kind.DROPPED, dev.neoplex.core.economy.Economies.get().carried(p));
         for (var st : dev.neoplex.core.economy.Purse.empty(p))
             if (!p.getInventory().add(st)) p.drop(st, true, false);
         dev.neoplex.core.economy.Purse.sync(p);
@@ -240,7 +274,9 @@ public final class Events {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         dev.neoplex.core.trade.TradeManager.cancelFor(p.getUUID(), p.getGameProfile().getName() + " left");
-        PPData.get(p.getServer()).player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        PPData d = PPData.get(p.getServer());
+        d.player(p.getUUID()).lastSeen = System.currentTimeMillis();
+        d.setDirty();
         dev.neoplex.core.gov.Government.forget(p.getUUID());
         if (CombatTracker.isTagged(p.getUUID()) && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
             p.getServer().getPlayerList().broadcastSystemMessage(
@@ -256,6 +292,7 @@ public final class Events {
         dev.neoplex.core.net.OutskirtsNamePayload.forget(p.getUUID());
         dev.neoplex.core.building.StorageMarker.forget(p.getUUID());
         dev.neoplex.core.rules.HoeArea.forget(p.getUUID());
+        dev.neoplex.core.rules.QuietLines.forget(p.getUUID());
     }
 
     // ---- Ticks ----
@@ -290,7 +327,7 @@ public final class Events {
     public static void onCrafted(net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent e) {
         if (e.getEntity().level().isClientSide()) return;
         net.minecraft.world.item.ItemStack out = e.getCrafting();
-        if (!dev.neoplex.core.market.Vintage.cheese(dev.neoplex.core.market.PriceBook.id(out))) return;
+        if (!dev.neoplex.core.market.Vintage.cheese(out)) return;
         long made = dev.neoplex.core.market.Vintage.NONE;
         for (int i = 0; i < e.getInventory().getContainerSize() && made == dev.neoplex.core.market.Vintage.NONE; i++) made = dev.neoplex.core.market.Vintage.made(e.getInventory().getItem(i));
         if (made != dev.neoplex.core.market.Vintage.NONE) {
@@ -313,24 +350,25 @@ public final class Events {
         Perf.run("StatusService", () -> StatusService.applyDue(server));
         Perf.run("BountyService", () -> BountyService.tick(server));
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
+        Perf.run("QuestHarvest", () -> dev.neoplex.core.quest.QuestHarvest.tick(server));
         Perf.run("Warehouse", () -> dev.neoplex.core.market.Warehouse.tick(server));
         Perf.run("Warrants", () -> dev.neoplex.core.gov.Law.tick(server));
         if (server.getTickCount() % 100 == 0) Perf.run("AtmDrawers", () -> AtmService.watchDrawers(server));
         if (server.getTickCount() % 100 == 20) dev.neoplex.core.quest.QuestMoney.applyPerPlayer(server);
-        if (server.getTickCount() % 1200 == 0) {
-            Perf.run("BankService", () -> BankService.tick(server));
-            Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
-            Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
-            Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
-            Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
-            Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
-            Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
-            Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
-            Perf.run("Buildings", () -> dev.neoplex.core.building.Buildings.tick(server));
-            Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
-            Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
-            Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
-            Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
+        switch (server.getTickCount() % 1200) {
+            case 0 -> Perf.run("PriceHistory", () -> dev.neoplex.core.market.PriceHistory.tick(server));
+            case 100 -> Perf.run("Government", () -> dev.neoplex.core.gov.Government.minute(server));
+            case 200 -> Perf.run("ProtectionFee", () -> dev.neoplex.core.rules.ProtectionFee.tick(server));
+            case 300 -> Perf.run("PriceIndex", () -> dev.neoplex.core.gov.PriceIndex.tick(server));
+            case 400 -> Perf.run("FarmTax", () -> dev.neoplex.core.gov.FarmTax.tick(server));
+            case 500 -> Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
+            case 600 -> Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
+            case 700 -> Perf.run("Buildings", () -> dev.neoplex.core.building.Buildings.tick(server));
+            case 800 -> Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
+            case 900 -> Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
+            case 1000 -> Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
+            case 1100 -> Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));
+            default -> {}
         }
     }
 
@@ -375,8 +413,10 @@ public final class Events {
         boolean atm = AtmService.isAtm(e.getState());
         String atmKey = atm ? dev.neoplex.core.market.Warehouse.key(level, pos) : AtmService.atmAbove(level, pos);
         if (atmKey == null) return;
-        var a = AtmService.atm(p.getServer(), atmKey);
         var atmPos = atm ? pos : pos.above();
+        var a = AtmService.savedAtm(p.getServer(), atmKey);
+        if (a == null) a = AtmService.onGovernmentLand(level, atmPos) ? new PPData.Atm(null, 0) : null;
+        if (a == null) return; // unconfigured non-government terminal/drawer: no robbery or government lock
         if (!AtmService.isOwnerOrGov(p.getServer(), a, p) && !p.isCreative()
                 && (a.owner == null || dev.neoplex.core.opac.Opac.isSafeZone(level, pos))) {
             e.setCanceled(true); // government ATMs and anything on claimed land can't be robbed

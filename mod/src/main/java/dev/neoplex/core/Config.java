@@ -19,7 +19,6 @@ public final class Config {
 
     // Bank and credit
     public static final ModConfigSpec.LongValue LAND_REPOSSESS_DEBT;
-    public static final ModConfigSpec.BooleanValue AUTO_REPAY_FROM_BANK;
     public static final ModConfigSpec.IntValue TERMINAL_RANGE;
     public static final ModConfigSpec.BooleanValue TERMINALS_GOVERNMENT_ONLY;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> REMOVED_RECIPES;
@@ -97,7 +96,7 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MIN;
     public static final ModConfigSpec.DoubleValue TARGET_STOCK_MAX;
     public static final ModConfigSpec.DoubleValue FOOD_SURCHARGE;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_IMPORTS, CROP_VALUES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RAW_GOODS, FARM_GOODS, FARM_CUTS, FARM_SLICED, FARM_IMPORTS, CROP_VALUES, MARKET_GROUPS;
     public static final ModConfigSpec.DoubleValue IMPORT_PRICE_MULTIPLIER, COOKING_MARKUP, DISH_STOCK_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RECIPE_TYPE_COSTS, PLAIN_COMPONENTS, PLAIN_DATA_KEYS;
     public static final ModConfigSpec.IntValue VINTAGE_DAYS, VINTAGE_EFFECT_MINUTES, VINTAGE_EFFECT_MAX_MINUTES;
@@ -111,7 +110,7 @@ public final class Config {
     // Trading
     public static final ModConfigSpec.IntValue TRADE_MAX_DISTANCE;
     public static final ModConfigSpec.IntValue TRADE_REQUEST_SECONDS;
-    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER;
+    public static final ModConfigSpec.BooleanValue QUEST_MONEY, QUESTS_PER_PLAYER, QUEST_HARVESTS;
     public static final ModConfigSpec.LongValue QUEST_MAX_REWARD;
     public static final ModConfigSpec.BooleanValue SHIP_BOUNTY_PLEX;
     public static final ModConfigSpec.IntValue SHIP_BOUNTY_NOTICE_PRICE, SHIP_BOUNTIES_PER_DAY;
@@ -119,7 +118,6 @@ public final class Config {
 
     // Display
     public static final ModConfigSpec.BooleanValue BALANCE_SIDEBAR;
-    public static final ModConfigSpec.BooleanValue PAY_DEBT_FIRST;
 
     // Government, wages and votes
     public static final ModConfigSpec.LongValue WAGE_BASE;
@@ -144,7 +142,7 @@ public final class Config {
     public static final ModConfigSpec.LongValue PROTECTION_DAILY_FEE;
     public static final ModConfigSpec.IntValue PROTECTION_JOIN_DAYS;
     public static final ModConfigSpec.BooleanValue PROTECTION_CHARGE_LOGIN_DAYS_ONLY;
-    public static final ModConfigSpec.LongValue PROTECTION_RESERVE_DAYS;
+    public static final ModConfigSpec.IntValue PROTECTION_CHANCE_MINUTES;
     public static final ModConfigSpec.DoubleValue DEATH_CARRIED_PERCENT, DEATH_CASH_PERCENT;
     public static final ModConfigSpec.BooleanValue DEATH_COUNTS_CONTAINERS;
     public static final ModConfigSpec.BooleanValue FINES_REVOKE_PROTECTION;
@@ -180,8 +178,7 @@ public final class Config {
         b.pop();
 
         b.push("bank");
-        LAND_REPOSSESS_DEBT = b.comment("A Drifter whose debt is over this when land fees are billed loses one chunk a day (no refund)").defineInRange("landRepossessDebt", 1024L, 0L, Long.MAX_VALUE);
-        AUTO_REPAY_FROM_BANK = b.comment("Money in a player's bank pays off their debt automatically (checked every minute)").define("autoRepayFromBank", true);
+        LAND_REPOSSESS_DEBT = b.comment("A Drifter whose bank is further below zero than this when land fees are billed loses one chunk a day (no refund)").defineInRange("landRepossessDebt", 1024L, 0L, Long.MAX_VALUE);
         TERMINAL_RANGE = b.comment("/bank can deposit or withdraw coins only within this many blocks of a Numismatics bank terminal. 0 = anywhere.")
                 .defineInRange("terminalRange", 8, 0, 64);
         TERMINALS_GOVERNMENT_ONLY = b.comment("Only ops can place bank terminals. Off: anyone can place one they bought, and it becomes their ATM")
@@ -208,11 +205,11 @@ public final class Config {
 
         b.push("deathPenalty");
         PROTECTED_KEEP_XP = b.comment("Settlers also keep their XP").define("protectedKeepXp", true);
-        DEBT_REVOKES_PROTECTION = b.comment("A Settler whose death penalty leaves them in debt loses protection (they keep that death's items)")
+        DEBT_REVOKES_PROTECTION = b.comment("A Settler whose death penalty takes their bank below zero loses protection (they keep that death's items)")
                 .define("debtRevokesProtection", false);
-        DEBT_GRACE_HOURS = b.comment("Hours to pay the debt off before protection is lost. Paying in time keeps protection. 0 = instantly.")
+        DEBT_GRACE_HOURS = b.comment("Hours to bring the bank back up before protection is lost. Doing it in time keeps protection. 0 = instantly.")
                 .defineInRange("debtGraceHours", 24, 0, 24 * 14);
-        DEBT_REVOKE_THRESHOLD = b.comment("Only revoke when total debt after the death is above this. 0 = any debt.")
+        DEBT_REVOKE_THRESHOLD = b.comment("Only revoke when the bank is further below zero than this. 0 = anything below zero.")
                 .defineInRange("debtRevokeThreshold", 0L, 0L, Long.MAX_VALUE);
         b.pop();
 
@@ -273,8 +270,8 @@ public final class Config {
         LAND_COMPOUND = b.comment("true: each chunk costs percentPerOwnedChunk more than the last (exponential). false: the rise is linear").define("compoundPrice", true);
         PLUNDERER_LAND_NEEDS_WARRANT = b.comment("Drifters need a land warrant (one chunk each) to buy any chunk").define("plundererNeedsWarrant", true);
         PLUNDERER_WARRANT_PRICE_PER_CHUNK = b.comment("Extra one-time price per chunk a Drifter buys under a land warrant").defineInRange("plundererWarrantPricePerChunk", 64L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees become debt.").defineInRange("plundererDailyFeePerChunk", 8L, 0L, Long.MAX_VALUE);
-        PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's debt is over the credit limit at billing, the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
+        PLUNDERER_LAND_FEE_PER_CHUNK = b.comment("Daily fee per chunk owned by a Drifter (scaled by the price index's pay factor). Unpaid fees take the bank below zero.").defineInRange("plundererDailyFeePerChunk", 8L, 0L, Long.MAX_VALUE);
+        PLUNDERER_LAND_REPOSSESS = b.comment("When a Drifter's bank is too far below zero at billing (landRepossessDebt), the government takes back one of their chunks per day (no refund)").define("plundererRepossess", true);
         NEVER_CLAIMABLE_STRUCTURES = b.comment("Structures whose chunks can never be claimed. Stronghold location stays hidden: refusals use the same message as decoys and warrant dimensions.")
                 .defineListAllowEmpty("neverClaimableStructures", List.of("minecraft:stronghold", "betterstrongholds:stronghold"), () -> "", o -> o instanceof String);
         STRUCTURE_BUFFER_CHUNKS = b.comment("Also refuse this many chunks around those structures, so the edge cannot be mapped").defineInRange("structureBufferChunks", 2, 0, 16);
@@ -296,7 +293,6 @@ public final class Config {
         b.push("market");
         STARTING_TREASURY = b.comment("Money the treasury starts with on a new world. After that, new money only comes from shipping to the Mainland,",
                         "so the market can buy from the first players.").defineInRange("startingTreasury", 8_000L, 0L, Long.MAX_VALUE);
-        PAY_DEBT_FIRST = b.comment("Government payments settle the player's debt before reaching their bank").define("paysDebtFirst", true);
         EMPTY_PRICE_MULTIPLIER = b.comment("Price of an item when the warehouse holds none, as a multiple of its base value.",
                         "At the target stock the price is the base value; above it the price keeps falling toward zero (no floor).")
                 .defineInRange("emptyPriceMultiplier", 2.0, 1.01, 100.0);
@@ -310,11 +306,30 @@ public final class Config {
                         "(item tag c:crops), plus anything listed here (cakes and cheese wheels are blocks with no food component; wood, water plants and farm animals' hides are farmed too).",
                         "'*' matches anything and a leading '-' takes items back out.")
                 .defineListAllowEmpty("farmGoods", List.of("minecraft:cake", "*:*cake", "*:*_pie", "*:*cheese_wheel*", "minecraft:sugar_cane",
-                        "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "minecraft:honeycomb",
-                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo",
+                        "minecraft:pumpkin", "minecraft:melon", "minecraft:wheat", "minecraft:egg", "naturalist:duck_egg", "minecraft:honeycomb", "minecraft:white_wool",
+                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo", "mynethersdelight:powdery_block", "minecraft:mangrove_roots",
                         "farmersdelight:rice_panicle", "minecraft:kelp", "minecraft:seagrass", "minecraft:poppy", "minecraft:leather", "minecraft:feather", "minecraft:rabbit_hide",
+                        "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus",
+                        "farmersdelight:straw", "supplementaries:flax", "minecraft:vine", "minecraft:glow_lichen", "minecraft:sea_pickle", "aquaculture:worm", "aquaculture:jellyfish", "aquaculture:goldfish",
+                        "bakery:chocolate_gateau", "bakery:chocolate_tart", "bakery:linzer_tart", "bakery:glowberry_tart", "bakery:pudding", "meadow:cheese_tart", "mynethersdelight:bread_loaf",
                         "-minecraft:rotten_flesh", "-minecraft:spider_eye", "-minecraft:poisonous_potato", "-solonion:*", "-supplementaries:lumisene_bottle",
                         "-*:*knife*", "-*:*_block_entity", "-displaydelight:*", "-*:*creative*"), () -> "", o -> o instanceof String);
+        FARM_CUTS = b.comment("Each food trades in one form, the one that stacks. These are slices and cuts, raw or cooked, of foods that trade whole:",
+                        "neither market trades them. They keep their value, so dishes made with them cost the same.",
+                        "'*' matches anything and a leading '-' takes items back out.")
+                .defineListAllowEmpty("farmCuts", List.of("farmersdelight:*_slice", "bakery:*_slice", "meadow:*_slice",
+                        "minecraft:melon_slice", "aquaculture:fish_fillet_raw", "aquaculture:fish_fillet_cooked",
+                        "ubesdelight:ube_cake_slice", "ends_delight:chorus_fruit_pie_slice", "ends_delight:raw_dragon_meat_cuts", "ends_delight:roasted_dragon_meat_cuts", "mynethersdelight:magma_cake_slice",
+                        "moredelight:bread_slice", "mynethersdelight:slices_of_bread",
+                        "farmersdelight:bacon", "farmersdelight:cooked_bacon", "farm_and_charm:bacon", "farmersdelight:minced_beef", "farmersdelight:beef_patty",
+                        "farm_and_charm:minced_beef", "farmersdelight:chicken_cuts", "farmersdelight:cooked_chicken_cuts", "farm_and_charm:chicken_parts", "brewery:half_chicken",
+                        "farmersdelight:mutton_chops", "farmersdelight:cooked_mutton_chops", "farm_and_charm:lamb_ham", "farm_and_charm:cooked_lamb_ham",
+                        "mynethersdelight:hoglin_sausage", "mynethersdelight:roasted_sausage", "mynethersdelight:minced_strider",
+                        "ends_delight:shulker_meat_slice", "ends_delight:roasted_shulker_meat_slice", "oceansdelight:fugu_slice", "oceansdelight:cut_tentacles",
+                        "farmersdelight:cabbage_leaf", "moredelight:diced_potatoes", "ubesdelight:garlic_chop", "ubesdelight:ginger_chop",
+                        "minersdelight:vegan_patty", "ends_delight:chorus_fruit_grain"), () -> "", o -> o instanceof String);
+        FARM_SLICED = b.comment("Whole foods that don't stack, so their slices trade instead of them")
+                .defineListAllowEmpty("farmSliced", List.of(), () -> "", o -> o instanceof String);
         RECIPE_TYPE_COSTS = b.comment("Extra cost added to every recipe of a type, as recipe_type=value, for ingredients the recipe doesn't list",
                         "(Vinery pours grape juice into the barrel, so its wines would otherwise look almost free).")
                 .defineListAllowEmpty("recipeTypeCosts", List.of("vinery:wine_fermentation=2.0"), () -> "", o -> o instanceof String);
@@ -324,8 +339,8 @@ public final class Config {
                 .defineListAllowEmpty("plainDataKeys", List.of("brewery.beer_quality"), () -> "", o -> o instanceof String);
         DISH_STOCK_SHARE = b.comment("A dish or drink's normal stock, as a share of a raw good's (crops keep the full amount). Small, so a few huge",
                         "kitchens can't drain the treasury.").defineInRange("dishStockShare", 0.05, 0.001, 1.0);
-        VINTAGE_DAYS = b.comment("Minecraft days per Vintage, for wine and cheese (keep it the same as Vinery's daysPerYear)")
-                .defineInRange("vintageDays", 12, 1, 100000);
+        VINTAGE_DAYS = b.comment("Minecraft days per Vintage, for wine and cheese (6 = 2 hours of the server running). Vinery's wine follows this too")
+                .defineInRange("vintageDays", 6, 1, 100000);
         VINTAGE_BONUS = b.comment("The farmer's market pays this much more per Vintage, as a share of the current price (that sale only)")
                 .defineInRange("vintageBonus", 0.10, 0.0, 10.0);
         VINTAGE_MAX_BONUS = b.comment("The most the age bonus can add").defineInRange("vintageMaxBonus", 0.50, 0.0, 1.0);
@@ -348,43 +363,63 @@ public final class Config {
                         () -> "", o -> o instanceof String);
         FARM_IMPORTS = b.comment("What the farmer's market sells from the Mainland, never runs out of, and never buys back. The money",
                         "leaves the server (it pays the Mainland), so nothing is created.")
-                .defineListAllowEmpty("farmImports", List.of("*:*_seeds", "*:*_seed", "-*:*_seeds_block", "*:*_sapling", "minecraft:bone_meal",
-                        "*:*fertilizer*", "*:*fertiliser*"),
+                .defineListAllowEmpty("farmImports", List.of("*:*_seeds", "*:*_seed", "*:*_seeds_red", "*:*_seeds_white", "-*:*_seeds_block",
+                        "farm_and_charm:kernels", "*:*_sapling", "minecraft:mangrove_propagule", "minecraft:bone_meal",
+                        "*:*fertilizer*", "*:*fertiliser*", "-minecraft:torchflower_seeds", "-*:*_bucket"),
                         () -> "", o -> o instanceof String);
         IMPORT_PRICE_MULTIPLIER = b.comment("Mainland imports cost this many times their base value (always above the highest market price, so nobody",
                         "can buy an import and sell it to the market for a profit)").defineInRange("importPriceMultiplier", 3.0, 0.0, 1000.0);
+        MARKET_GROUPS = b.comment("Interchangeable goods pooled into one shared stock, price and JEI-style cycling slot in price lists (shop buy still lists each in-stock variant).",
+                        "Format: \"Group Name=item1,item2,...\" (first active item anchors stock and history).")
+                .defineListAllowEmpty("marketGroups", List.of(
+                        "Eggs=minecraft:egg,naturalist:duck_egg",
+                        "Mushrooms=minecraft:brown_mushroom,minecraft:red_mushroom",
+                        "Red Grapes=vinery:red_grape,vinery:taiga_grapes_red,vinery:savanna_grapes_red,vinery:jungle_grapes_red",
+                        "White Grapes=vinery:white_grape,vinery:taiga_grapes_white,vinery:savanna_grapes_white,vinery:jungle_grapes_white",
+                        "Common Fish=aquaculture:bluegill,aquaculture:atlantic_herring,aquaculture:blackfish,aquaculture:pink_salmon,aquaculture:pollock,aquaculture:rainbow_trout,aquaculture:smallmouth_bass,aquaculture:brown_trout,aquaculture:carp,aquaculture:minnow,aquaculture:perch,aquaculture:piranha,aquaculture:boulti,aquaculture:synodontis",
+                        "Medium Fish=aquaculture:atlantic_cod,aquaculture:catfish,aquaculture:gar,aquaculture:bayad,aquaculture:tambaqui,aquaculture:red_grouper",
+                        "Shrooma Fish=aquaculture:brown_shrooma,aquaculture:red_shrooma",
+                        "Trophy Fish=aquaculture:tuna,aquaculture:pacific_halibut,aquaculture:atlantic_halibut,aquaculture:arapaima,aquaculture:capitaine,aquaculture:muskellunge"),
+                        () -> "", o -> o instanceof String s && dev.neoplex.core.rules.MarketGroups.valid(s));
         RAW_GOODS = b.comment("The only items the government market buys and sells: raw materials, not things players craft.",
                         "'*' matches anything and a leading '-' takes items back out. Metals trade as ingots only, so nobody can",
                         "profit by turning one form into another. Bank terminals are here because the government is their only source.")
                 .defineListAllowEmpty("rawGoods", List.of(
-                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo", "*:*_sapling",
+                        "*:*_log", "-*:stripped_*", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bamboo", "mynethersdelight:powdery_block", "minecraft:mangrove_roots", "*:*_sapling",
                         "minecraft:dirt", "minecraft:cobblestone", "minecraft:cobbled_deepslate", "minecraft:sand", "minecraft:red_sand",
                         "minecraft:gravel", "minecraft:clay_ball", "minecraft:flint", "minecraft:netherrack", "minecraft:end_stone",
-                        "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff", "minecraft:calcite", "minecraft:soul_sand",
+                        "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff", "minecraft:calcite", "minecraft:granite", "minecraft:diorite", "minecraft:andesite", "minecraft:soul_sand",
+                        "minecraft:mud", "minecraft:moss_block", "minecraft:grass_block", "minecraft:deepslate", "minecraft:stone", "minecraft:terracotta", "minecraft:dripstone_block", "minecraft:rooted_dirt", "minecraft:podzol", "minecraft:mycelium",
+                        "minecraft:sponge", "minecraft:shroomlight", "minecraft:cobweb", "minecraft:sculk", "minecraft:crimson_nylium", "minecraft:warped_nylium",
+                        "create:limestone", "create:scoria", "create:scorchia", "meadow:limestone", "meadow:cobbled_limestone",
+                        "yungscavebiomes:ancient_sand", "yungscavebiomes:ancient_sandstone", "yungscavebiomes:rare_ice", "supplementaries:ash",
                         "minecraft:soul_soil", "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:ice",
                         "minecraft:coal", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:copper_ingot", "create:zinc_ingot",
                         "minecraft:diamond", "minecraft:lapis_lazuli", "minecraft:redstone", "minecraft:quartz",
-                        "minecraft:amethyst_shard", "minecraft:ancient_debris", "minecraft:glowstone_dust",
+                        "minecraft:amethyst_shard", "minecraft:ancient_debris", "minecraft:glowstone_dust", "meadow:alpine_salt", "minecraft:echo_shard",
                         "minecraft:string", "minecraft:bone", "minecraft:gunpowder", "minecraft:rotten_flesh", "minecraft:spider_eye",
                         "minecraft:ender_pearl", "minecraft:blaze_rod", "minecraft:slime_ball", "minecraft:leather", "minecraft:feather",
                         "minecraft:ink_sac", "minecraft:glow_ink_sac", "minecraft:ghast_tear", "minecraft:phantom_membrane",
                         "minecraft:shulker_shell", "minecraft:nether_star", "minecraft:heart_of_the_sea", "minecraft:nautilus_shell",
-                        "minecraft:prismarine_shard", "minecraft:prismarine_crystals", "minecraft:egg", "minecraft:honeycomb",
+                        "minecraft:prismarine_shard", "minecraft:prismarine_crystals", "minecraft:egg", "naturalist:duck_egg", "minecraft:honeycomb", "minecraft:white_wool",
                         "minecraft:wheat", "minecraft:wheat_seeds", "minecraft:carrot", "minecraft:potato", "minecraft:beetroot",
-                        "minecraft:sugar_cane", "minecraft:pumpkin", "minecraft:melon_slice", "minecraft:apple", "minecraft:cocoa_beans",
+                        "minecraft:sugar_cane", "minecraft:pumpkin", "minecraft:melon", "minecraft:apple", "minecraft:cocoa_beans",
                         "minecraft:sweet_berries", "minecraft:cactus", "minecraft:kelp", "minecraft:nether_wart", "minecraft:chorus_fruit",
+                        "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus",
+                        "farmersdelight:straw", "supplementaries:flax", "minecraft:vine", "minecraft:glow_lichen", "minecraft:sea_pickle", "aquaculture:worm", "aquaculture:jellyfish", "aquaculture:goldfish",
                         "minecraft:beef", "minecraft:porkchop", "minecraft:chicken", "minecraft:mutton", "minecraft:rabbit",
                         "minecraft:cod", "minecraft:salmon", "farmersdelight:tomato", "farmersdelight:onion", "farmersdelight:cabbage",
                         "farmersdelight:rice_panicle", "ubesdelight:garlic", "ubesdelight:ginger", "ubesdelight:lemongrass", "ubesdelight:ube",
                         "numismatics:bank_terminal",
-                        "create:andesite_alloy", "create:brass_ingot", "create:rose_quartz", "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:niter", "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide",
-                        "minecraft:rabbit_hide", "minecraft:rabbit_foot", "minecraft:magma_cream", "minecraft:breeze_rod", "minecraft:turtle_scute", "minecraft:armadillo_scute", "minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight", "minecraft:snowball", "minecraft:seagrass", "minecraft:poppy", "naturalist:antler", "naturalist:fur", "naturalist:hide", "naturalist:tooth", "naturalist:snail_shell", "naturalist:scorpion_poison_gland", "naturalist:fat", "naturalist:glow_goop", "naturalist:azure_froglass", "naturalist:crimson_froglass", "naturalist:verdant_froglass", "mynethersdelight:strider_rock", "aquaculture:arrau_turtle", "aquaculture:box_turtle", "aquaculture:starshell_turtle"), () -> "", o -> o instanceof String);
+                        "create:ochrum", "create:crimsite", "create:asurine", "create:veridium", "cgs:lead_ingot", "cgs:sulfur", "cgs:guano", "createpropulsion:platinum_ingot", "createpropulsion:pine_resin", "aquaculture:neptunium_ingot", "mynethersdelight:hoglin_hide",
+                        "minecraft:dragon_breath", "ends_delight:dragon_tooth", "minecraft:wither_rose", "minecraft:heavy_core",
+                        "minecraft:rabbit_hide", "minecraft:rabbit_foot", "minecraft:magma_cream", "minecraft:breeze_rod", "minecraft:turtle_scute", "minecraft:armadillo_scute", "minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight", "minecraft:snowball", "minecraft:seagrass", "minecraft:poppy", "naturalist:antler", "naturalist:fur", "naturalist:hide", "naturalist:tooth", "naturalist:snail_shell", "naturalist:scorpion_poison_gland", "naturalist:fat", "naturalist:glow_goop", "naturalist:azure_froglass", "naturalist:crimson_froglass", "naturalist:verdant_froglass", "mynethersdelight:strider_rock", "aquaculture:arrau_turtle", "aquaculture:box_turtle"), () -> "", o -> o instanceof String);
         ITEM_TARGETS = b.comment("Per-item targets, as item_id=price/supply. The target price is what the item costs at normal stock; the target",
                         "supply is how much stock is normal (bigger = the price moves more slowly). 'auto' keeps the worked-out value.",
-                        "The economist changes these by vote (targetPrice and targetSupply).")
+                        "The treasurer changes these by vote (targetPrice and targetSupply).")
                 .defineListAllowEmpty("itemTargets", List.of("minecraft:gunpowder=auto/20000"), () -> "",
                         o -> o instanceof String s && dev.neoplex.core.rules.ItemTargets.valid(s));
-        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The economist changes this by vote.")
+        NOT_BOUGHT = b.comment("Items the government won't buy (e.g. floods from automated farms). The treasurer changes this by vote.")
                 .defineListAllowEmpty("notBought", List.of(), () -> "", o -> o instanceof String);
         STOCK_REFRESH_SECONDS = b.comment("How often the warehouse vaults are counted").defineInRange("stockRefreshSeconds", 5, 1, 600);
         STOCK_HOLD_MINUTES = b.comment("What players sell to a market can't be bought until this many real minutes have passed, so staff can move it to Storage first. 0 = on sale at once")
@@ -394,36 +429,46 @@ public final class Config {
         BASE_VALUES = b.comment("Starting value of raw materials, as item_id=value; '*' matches anything (e.g. *:*_log=0.5).",
                         "Every other item's base value is worked out from its recipes. Base values set each item's target stock and price scale.")
                 .defineListAllowEmpty("baseValues", List.of(
-                        "*:*_log=0.5", "*:*_stem=0.5", "create:andesite_alloy=0.37", "create:brass_ingot=1.9", "create:rose_quartz=9", "createbigcannons:cast_iron_ingot=4.4", "createbigcannons:steel_ingot=4.1", "createbigcannons:nethersteel_ingot=34", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "minecraft:rabbit_hide=0.75", "minecraft:rabbit_foot=4", "minecraft:magma_cream=0.8", "minecraft:breeze_rod=8", "minecraft:turtle_scute=4", "minecraft:armadillo_scute=4", "minecraft:ochre_froglight=2", "minecraft:pearlescent_froglight=2", "minecraft:verdant_froglight=2", "minecraft:seagrass=0.05", "minecraft:poppy=0.05", "minecraft:pufferfish=1", "meadow:raw_buffalo_meat=1", "naturalist:antler=2", "naturalist:fur=1.5", "naturalist:hide=3", "naturalist:tooth=1", "naturalist:snail_shell=1", "naturalist:scorpion_poison_gland=2", "naturalist:fat=1", "naturalist:glow_goop=0.12", "naturalist:azure_froglass=0.5", "naturalist:crimson_froglass=0.5", "naturalist:verdant_froglass=0.5", "mynethersdelight:strider_rock=1", "aquaculture:arrau_turtle=1", "aquaculture:box_turtle=1", "aquaculture:starshell_turtle=1", "farmersdelight:ham=5", "minersdelight:squid=3", "minersdelight:glow_squid=8", "minersdelight:tentacles=0.25", "oceansdelight:tentacles=0.5", "minersdelight:silverfish_eggs=0.25", "ends_delight:shulker_meat=1", "ends_delight:raw_ender_mite_meat=0.5", "ends_delight:enderman_gristle=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "*:*_sapling=0.1", "*:*_leaves=0.05",
+                        "*:*_log=0.5", "*:*_stem=0.5", "create:ochrum=1.8", "create:crimsite=1.8", "create:asurine=0.8", "create:veridium=1.3", "cgs:lead_ingot=3", "cgs:sulfur=1", "cgs:guano=0.5", "createbigcannons:bronze_ingot=2", "createpropulsion:platinum_ingot=10", "createpropulsion:pine_resin=0.5", "aquaculture:neptunium_ingot=40", "mynethersdelight:hoglin_hide=3", "minecraft:rabbit_hide=0.75", "minecraft:rabbit_foot=4", "minecraft:magma_cream=0.8", "minecraft:breeze_rod=8", "minecraft:turtle_scute=4", "minecraft:armadillo_scute=4", "minecraft:ochre_froglight=2", "minecraft:pearlescent_froglight=2", "minecraft:verdant_froglight=2", "minecraft:seagrass=0.05", "minecraft:poppy=0.05", "minecraft:pufferfish=1", "meadow:raw_buffalo_meat=1", "naturalist:antler=2", "naturalist:fur=1.5", "naturalist:hide=3", "naturalist:tooth=1", "naturalist:snail_shell=1", "naturalist:scorpion_poison_gland=2", "naturalist:fat=1", "naturalist:glow_goop=0.12", "naturalist:azure_froglass=0.5", "naturalist:crimson_froglass=0.5", "naturalist:verdant_froglass=0.5", "mynethersdelight:strider_rock=1", "aquaculture:arrau_turtle=2", "aquaculture:box_turtle=1", "aquaculture:worm=0.25", "aquaculture:jellyfish=3", "aquaculture:goldfish=4",
+                        "aquaculture:bluegill=1", "aquaculture:atlantic_cod=2.5", "aquaculture:catfish=2.5", "aquaculture:gar=2.5", "aquaculture:bayad=2.5", "aquaculture:tambaqui=2.5", "aquaculture:red_grouper=2.5", "aquaculture:brown_shrooma=3", "aquaculture:red_shrooma=3", "aquaculture:tuna=6", "aquaculture:pacific_halibut=6", "aquaculture:atlantic_halibut=6", "aquaculture:arapaima=6", "aquaculture:capitaine=6", "aquaculture:muskellunge=6",
+                        "farmersdelight:ham=5", "minersdelight:squid=3", "minersdelight:glow_squid=8", "minersdelight:tentacles=0.25", "minersdelight:silverfish_eggs=0.25", "ends_delight:shulker_meat=1", "ends_delight:raw_ender_mite_meat=0.5", "ends_delight:enderman_gristle=0.5", "*:stripped_*=0.5", "minecraft:bamboo=0.1", "mynethersdelight:powdery_block=0.5", "minecraft:mangrove_roots=0.2", "*:*_sapling=0.1", "minecraft:mangrove_propagule=0.1", "*:*_seeds=0.05", "*:*_seed=0.05", "*:*_seeds_*=0.05", "farm_and_charm:kernels=0.05", "*:*_leaves=0.05",
                         "minecraft:dirt=0.05", "minecraft:grass_block=0.1", "minecraft:cobblestone=0.1", "minecraft:cobbled_deepslate=0.1",
                         "minecraft:sand=0.1", "minecraft:red_sand=0.1", "minecraft:gravel=0.1", "minecraft:clay_ball=0.25", "minecraft:flint=0.2",
                         "minecraft:netherrack=0.05", "minecraft:end_stone=0.2", "minecraft:blackstone=0.1", "minecraft:basalt=0.1",
                         "minecraft:tuff=0.1", "minecraft:calcite=0.2", "minecraft:granite=0.1", "minecraft:diorite=0.1", "minecraft:andesite=0.1",
                         "minecraft:soul_sand=0.2", "minecraft:soul_soil=0.2", "minecraft:obsidian=4", "minecraft:crying_obsidian=6",
                         "minecraft:ice=0.2", "minecraft:snowball=0.05", "minecraft:mud=0.1", "minecraft:moss_block=0.3",
+                        "minecraft:deepslate=0.1", "minecraft:dripstone_block=0.15", "minecraft:rooted_dirt=0.1", "minecraft:podzol=0.2", "minecraft:mycelium=0.3",
+                        "minecraft:sponge=4", "minecraft:shroomlight=1", "minecraft:cobweb=0.5", "minecraft:sculk=0.25", "minecraft:crimson_nylium=0.2", "minecraft:warped_nylium=0.2",
+                        "create:limestone=0.15", "create:scoria=0.15", "create:scorchia=0.15", "meadow:limestone=0.15", "meadow:cobbled_limestone=0.15",
+                        "yungscavebiomes:ancient_sand=0.15", "yungscavebiomes:ancient_sandstone=0.2", "yungscavebiomes:rare_ice=0.4", "supplementaries:ash=0.1",
                         "minecraft:coal=1", "minecraft:iron_ingot=4", "minecraft:iron_nugget=0.45", "minecraft:gold_ingot=8",
                         "minecraft:gold_nugget=0.9", "minecraft:copper_ingot=1.5", "create:zinc_ingot=2.5", "minecraft:raw_iron=3", "minecraft:raw_copper=1", "minecraft:raw_gold=6", "create:raw_zinc=2",
                         "minecraft:diamond=64", "numismatics:bank_terminal=2048", "minecraft:emerald=32", "minecraft:lapis_lazuli=1.5", "minecraft:redstone=1",
-                        "minecraft:quartz=1.5", "minecraft:amethyst_shard=1", "minecraft:ancient_debris=256", "minecraft:glowstone_dust=1",
+                        "minecraft:quartz=1.5", "minecraft:amethyst_shard=1", "minecraft:ancient_debris=256", "minecraft:glowstone_dust=1", "meadow:alpine_salt=0.5", "minecraft:echo_shard=16",
                         "minecraft:string=0.5", "minecraft:bone=0.5", "minecraft:gunpowder=2", "minecraft:rotten_flesh=0.1",
                         "minecraft:spider_eye=1", "minecraft:ender_pearl=8", "minecraft:blaze_rod=8", "minecraft:slime_ball=2",
                         "minecraft:leather=1.5", "minecraft:feather=0.25", "minecraft:ink_sac=0.5", "minecraft:glow_ink_sac=2",
                         "minecraft:ghast_tear=16", "minecraft:phantom_membrane=6", "minecraft:shulker_shell=64", "minecraft:nether_star=2048",
+                        "minecraft:dragon_breath=4", "ends_delight:dragon_tooth=4", "minecraft:wither_rose=4", "minecraft:heavy_core=256",
                         "minecraft:dragon_egg=8192", "minecraft:elytra=1024", "minecraft:trident=256", "minecraft:totem_of_undying=256",
                         "minecraft:heart_of_the_sea=128", "minecraft:nautilus_shell=16", "minecraft:prismarine_shard=1",
-                        "minecraft:prismarine_crystals=1.5", "minecraft:egg=0.25", "minecraft:honeycomb=1", "minecraft:white_wool=1",
+                        "minecraft:prismarine_crystals=1.5", "minecraft:egg=0.25", "naturalist:duck_egg=0.25", "minecraft:honeycomb=1", "minecraft:white_wool=1",
                         "minecraft:wheat=0.5", "minecraft:wheat_seeds=0.05", "minecraft:carrot=0.5", "minecraft:potato=0.5",
-                        "minecraft:beetroot=0.5", "minecraft:sugar_cane=0.25", "minecraft:pumpkin=1", "minecraft:melon_slice=0.15",
+                        "minecraft:beetroot=0.5", "minecraft:sugar_cane=0.25", "minecraft:pumpkin=1", "minecraft:melon=1", "minecraft:melon_slice=0.15",
+                        "minecraft:brown_mushroom=0.5", "minecraft:red_mushroom=0.5", "minecraft:crimson_fungus=0.5", "minecraft:warped_fungus=0.5",
+                        "farmersdelight:rice_panicle=0.5", "farmersdelight:straw=0.15", "supplementaries:flax=0.5", "minecraft:vine=0.1", "minecraft:glow_lichen=0.15", "minecraft:sea_pickle=0.25",
                         "minecraft:apple=0.5", "minecraft:cocoa_beans=0.5", "minecraft:sweet_berries=0.25", "minecraft:cactus=0.25",
                         "minecraft:kelp=0.1", "minecraft:nether_wart=0.5", "minecraft:chorus_fruit=0.5", "minecraft:beef=1",
                         "minecraft:porkchop=1", "minecraft:chicken=1", "minecraft:mutton=1", "minecraft:rabbit=1", "minecraft:cod=1",
                         "minecraft:salmon=1", "minecraft:milk_bucket=12", "minecraft:water_bucket=11", "minecraft:lava_bucket=12",
-                        "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32", "minecraft:name_tag=16", "minecraft:saddle=24",
+                        "*:*_smithing_template=32", "minecraft:netherite_upgrade_smithing_template=256", "minecraft:experience_bottle=4", "minecraft:enchanted_book=32",
                         "numismatics:spur=1", "numismatics:bevel=8", "numismatics:sprocket=16", "numismatics:cog=64",
                         "numismatics:crown=512", "numismatics:sun=4096",
                         // Food made in ways recipes can't show (Meadow's wooden buckets, Bakery's cakes decorated on a blank cake)
                         "meadow:wooden_*milk_bucket=0.75", "meadow:wooden_water_bucket=0.25",
                         "bakery:chocolate_cake=3", "bakery:chocolate_gateau=3.5", "bakery:strawberry_cake=3", "bakery:sweetberry_cake=3",
+                        "bakery:chocolate_tart=3", "bakery:linzer_tart=3", "bakery:glowberry_tart=3", "bakery:pudding=3",
                         "bakery:*_cake_slice=0.75", "bakery:chocolate_gateau_slice=0.9", "bakery:apple_pie_slice=0.75", "bakery:bundt_cake_slice=0.75",
                         "bakery:chocolate_tart_slice=0.75", "bakery:glowberry_pie_slice=0.75", "bakery:linzer_tart_slice=0.75", "bakery:pudding_slice=0.5",
                         "bakery:*_cupcake=0.8", "bakery:*_glazed_cookie=0.4", "bakery:jam_roll=1.5", "bakery:cornet=0.3"), () -> "", o -> o instanceof String s && s.contains("="));
@@ -470,6 +515,7 @@ public final class Config {
         b.push("quests");
         QUEST_MONEY = b.comment("Finished quests pay their neoplex_plex_<amount> reward as new Mainland money into the claimer's bank, once per player per quest").define("questMoney", true);
         QUESTS_PER_PLAYER = b.comment("Each player keeps their own quest book: no FTB quest teams (parties) can be made, and any that exist are closed, with their quest progress copied to every member. Land teams are separate and unaffected").define("questsPerPlayer", true);
+        QUEST_HARVESTS = b.comment("Quest steps tagged neoplex_gather count what a player harvests, catches or kills, and what machines gather on their land. If false, holding the items finishes them").define("questsCountHarvests", true);
         QUEST_MAX_REWARD = b.comment("The most one quest reward can pay").defineInRange("questMaxReward", 200L, 1L, 100000L);
         b.pop();
 
@@ -486,14 +532,14 @@ public final class Config {
         b.pop();
 
         b.push("display");
-        BALANCE_SIDEBAR = b.comment("Show each player without Neoplex Core their own bank balance and debt in the scoreboard sidebar. Players with Core get the status display instead, whatever this says (they hide it with J)").define("balanceSidebar", true);
+        BALANCE_SIDEBAR = b.comment("Show each player without Neoplex Core their own bank balance in the scoreboard sidebar. Players with Core get the status display instead, whatever this says (they hide it with J)").define("balanceSidebar", true);
         b.pop();
 
         b.push("protection_fee");
-        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Settler. If a Settler can't pay it from bank plus coins, they become a Drifter.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
+        PROTECTION_DAILY_FEE = b.comment("Daily fee for being Settler. It comes from the bank only. A Settler whose bank can't cover it becomes a Drifter.").defineInRange("protectionDailyFee", 36L, 0L, 1_000_000L);
         PROTECTION_JOIN_DAYS = b.comment("The one-time fee to become Settler is this many days of the daily fee").defineInRange("protectionJoinDays", 7, 0, 365);
         PROTECTION_CHARGE_LOGIN_DAYS_ONLY = b.comment("Charge the daily fee only for days the player logs in (false = every day, offline too, from the bank)").define("protectionChargeLoginDaysOnly", true);
-        PROTECTION_RESERVE_DAYS = b.comment("Automatic debt repayment leaves this many days of the insurance in a Settler's bank").defineInRange("protectionReserveDays", 1L, 0L, 30L);
+        PROTECTION_CHANCE_MINUTES = b.comment("Minutes of play a Settler whose bank can't cover a due fee has to put it in before they become a Drifter. 0 = at once.").defineInRange("protectionChanceMinutes", 30, 0, 24 * 60);
         b.pop();
 
         b.push("death_cost");
@@ -503,7 +549,7 @@ public final class Config {
         b.pop();
 
         b.push("court");
-        FINES_REVOKE_PROTECTION = b.comment("Unpaid court fines and taxes that become debt start a countdown to becoming a Drifter (paying the debt stops it)").define("finesRevokeProtection", true);
+        FINES_REVOKE_PROTECTION = b.comment("A court fine that takes a bank below zero starts a countdown to becoming a Drifter (bringing it back to 0 stops it)").define("finesRevokeProtection", true);
         FINES_GRACE_HOURS = b.comment("Hours to pay an unpaid fine or tax before becoming a Drifter").defineInRange("finesGraceHours", 24, 0, 24 * 14);
         b.pop();
 
@@ -511,7 +557,7 @@ public final class Config {
         ROLE_SEATS = b.comment("Seats per role: \"ROLE=n\" (roles not listed have 1)").defineListAllowEmpty("roleSeats", List.of("JUSTICE=3"), () -> "", o -> o instanceof String);
         HIRING_ROLES = b.comment("Roles that can hire government employees").defineListAllowEmpty("hiringRoles", List.of("PRESIDENT", "MINISTER", "TREASURER", "SHERIFF"), () -> "", o -> o instanceof String);
         ROLE_WAGES = b.comment("Automatic treasury pay per active hour for each elected role: \"ROLE=amount\" (scaled by the price index). Employees are paid by whoever hired them, with /gov payroll.").defineListAllowEmpty("roleWages",
-                List.of("PRESIDENT=96", "ECONOMIST=72", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
+                List.of("PRESIDENT=96", "TREASURER=72", "MINISTER=72", "SHERIFF=72", "JUSTICE=64"), () -> "", o -> o instanceof String);
         b.pop();
 
         b.push("economy_v2");

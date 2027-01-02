@@ -4,6 +4,7 @@ import dev.neoplex.core.Config;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.economy.Economies;
 import dev.neoplex.core.economy.Economy;
+import dev.neoplex.core.economy.Statement;
 import dev.neoplex.core.economy.Treasury;
 import dev.neoplex.core.gov.Government;
 import dev.neoplex.core.gov.Role;
@@ -66,15 +67,37 @@ public final class AtmService {
         return Config.ATM_BLOCKS.get().contains(id.toString());
     }
 
-    /** The record for an ATM, creating a government one for terminals placed before ATMs existed. */
-    public static PPData.Atm atm(MinecraftServer server, String key) {
+    /** Returns the saved record for an ATM, or null if it has no saved owner yet. */
+    public static PPData.Atm savedAtm(MinecraftServer server, String key) {
+        return PPData.get(server).atms.get(key);
+    }
+
+    /** True only when this block is inside a government-owned claim. */
+    public static boolean onGovernmentLand(ServerLevel level, BlockPos pos) {
+        return dev.neoplex.core.land.Outskirts.GOVERNMENT.equals(Opac.owner(level, pos));
+    }
+
+    /**
+     * The record for an ATM. Missing records only auto-register as government ATMs when standing on
+     * government-claimed land; otherwise returns null so a moved or unconfigured terminal can never mint money.
+     */
+    public static PPData.Atm atm(ServerLevel level, BlockPos pos) {
+        MinecraftServer server = level.getServer();
+        String key = Warehouse.key(level, pos);
         PPData d = PPData.get(server);
-        return d.atms.computeIfAbsent(key, k -> { d.setDirty(); return new PPData.Atm(null, 0); });
+        PPData.Atm existing = d.atms.get(key);
+        if (existing != null) return existing;
+        if (!onGovernmentLand(level, pos)) return null;
+        PPData.Atm gov = new PPData.Atm(null, 0);
+        d.atms.put(key, gov);
+        d.setDirty();
+        return gov;
     }
 
     public static Context context(ServerLevel level, BlockPos pos) {
         MinecraftServer server = level.getServer();
-        PPData.Atm a = atm(server, Warehouse.key(level, pos));
+        PPData.Atm a = atm(level, pos);
+        if (a == null) return null;
         String owner = a.owner == null ? "Government" : PPData.get(server).player(a.owner).lastName;
         boolean safe = Opac.isSafeZone(level, pos);
         double fee = Math.min(a.fee, feeCap(level, pos));
@@ -105,7 +128,7 @@ public final class AtmService {
 
     public static long feeOn(Context c, long amount) {
         if (c.fee() <= 0 || amount <= 0) return 0;
-        return Math.max(Config.ATM_FEE_MIN.get(), Math.round(amount * c.fee()));
+        return Math.min(amount, Math.max(Config.ATM_FEE_MIN.get(), Math.round(amount * c.fee())));
     }
 
     static IItemHandler drawer(MinecraftServer server, String key) {
@@ -131,22 +154,30 @@ public final class AtmService {
         return c.government() ? Long.MAX_VALUE : Economies.get().bank(c.owner());
     }
 
-    /** Owner's account pays the player (deposit). */
-    private static void ownerPays(MinecraftServer server, Context c, UUID player, long amount) {
-        if (amount <= 0) return;
-        if (c.government()) Economies.get().depositBank(player, amount); // coins became bank money
-        else { Economies.get().withdrawBank(c.owner(), amount); Economies.get().depositBank(player, amount); }
+    /** Owner's account pays the player (deposit). Returns any excess that didn't fit in the player's bank. */
+    private static long ownerPays(MinecraftServer server, Context c, UUID player, long amount) {
+        if (amount <= 0) return 0;
+        long put = Statement.credit(server, player, Statement.Kind.DEPOSIT, amount);
+        if (!c.government() && put > 0) Economies.get().withdrawBank(c.owner(), put); // at the government's, coins became bank money
+        return amount - put;
     }
 
     /** Player's account pays the owner (withdrawal). */
     private static void playerPays(MinecraftServer server, Context c, UUID player, long amount, long fee) {
         Economy eco = Economies.get();
-        eco.withdrawBank(player, amount + fee);
+        long taken = eco.withdrawBank(player, amount + fee);
+        long actualAmount = Math.min(amount, taken);
+        long actualFee = Math.max(0, taken - actualAmount);
+        Statement.add(server, player, Statement.Kind.WITHDRAWAL, actualAmount);
+        Statement.add(server, player, Statement.Kind.BANK_FEE, actualFee);
         if (c.government()) {
-            if (fee > 0) Treasury.receive(server, Treasury.FEES, fee); // the government bank charges no fee today
+            if (actualFee > 0) Treasury.receive(server, Treasury.FEES, actualFee); // the government bank charges no fee today
         } else {
-            long tax = Math.round(fee * c.taxShare());
-            eco.depositBank(c.owner(), amount + fee - tax);
+            long tax = Math.round(actualFee * c.taxShare());
+            long put1 = Statement.credit(server, c.owner(), Statement.Kind.ATM_IN, actualAmount);
+            long put2 = Statement.credit(server, c.owner(), Statement.Kind.ATM_FEES, actualFee - tax);
+            long overflow = (actualAmount - put1) + (actualFee - tax - put2);
+            if (overflow > 0) Treasury.receive(server, Treasury.FEES, overflow);
             if (tax > 0) Treasury.receive(server, Treasury.FEES, tax);
         }
     }
@@ -183,8 +214,12 @@ public final class AtmService {
         if (planned == 0) return Economies.get().carried(p) > 0 || hasCoins(p) ? "The cash drawer is full." : "You have no coins to deposit.";
         long fee = feeOn(c, planned);
         long tax = c.government() ? 0 : Math.round(fee * c.taxShare());
+        long room = Economies.get().bankRoom(p.getUUID());
+        if (room <= 0) return "Your bank account is full.";
+        if (planned - fee > room) return "Your bank account doesn't have room for that much.";
         if (ownerBank(server, c) < planned - fee + tax) return c.government() ? "The treasury can't take deposits right now." : "This ATM can't take that much right now.";
         long moved = 0;
+        boolean invChanged = false;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
             Integer v = coins.get(BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
@@ -192,9 +227,13 @@ public final class AtmService {
             int before = s.getCount();
             ItemStack left = ItemHandlerHelper.insertItemStacked(h, s.copy(), false);
             int put = c.government() ? before : before - left.getCount(); // the mint takes coins even when the vault is full
-            s.shrink(put);
+            if (put > 0) {
+                s.shrink(put);
+                invChanged = true;
+            }
             moved += (long) v * put;
         }
+        if (invChanged) inv.setChanged();
         for (var e : purse.entrySet()) {
             Integer v = coins.get(e.getKey());
             if (v == null || e.getValue() <= 0) continue;
@@ -206,11 +245,29 @@ public final class AtmService {
         PPData.get(server).setDirty();
         fee = feeOn(c, moved);
         tax = c.government() ? 0 : Math.round(fee * c.taxShare());
-        ownerPays(server, c, p.getUUID(), moved - fee);
-        if (tax > 0) { Economies.get().withdrawBank(c.owner(), tax); Treasury.receive(server, Treasury.FEES, tax); }
+        long excess = ownerPays(server, c, p.getUUID(), moved - fee);
+        if (excess > 0) {
+            if (c.government()) dev.neoplex.core.economy.Purse.addValue(p, excess);
+            else {
+                long paidExcess = Economies.get().withdrawBank(c.owner(), excess);
+                if (paidExcess > 0) Treasury.receive(server, Treasury.FEES, paidExcess); // never mint free money
+            }
+        }
+        if (tax > 0) {
+            long paidTax = Economies.get().withdrawBank(c.owner(), tax);
+            if (paidTax > 0) Treasury.receive(server, Treasury.FEES, paidTax);
+        }
+        Statement.add(server, p.getUUID(), Statement.Kind.BANK_FEE, fee);
+        if (!c.government()) { // the coins are in the owner's drawer now
+            Statement.add(server, c.owner(), Statement.Kind.ATM_OUT, Math.max(0, moved - excess));
+            Statement.add(server, c.owner(), Statement.Kind.ATM_FEES, fee - tax);
+        }
         Warehouse.log(server, "[bank] " + p.getGameProfile().getName() + " deposited " + moved + " at " + c.drawer() + " fee " + fee);
         noteDrawer(server, c.drawer());
-        return "Deposited " + Economies.fmt(moved) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")." : ".");
+        String excessNote = excess <= 0 ? "." : c.government()
+                ? " (" + Economies.fmt(excess) + " returned: bank is full)."
+                : " (" + Economies.fmt(excess) + " sent to treasury: bank is full).";
+        return "Deposited " + Economies.fmt(moved - excess) + (fee > 0 ? " (fee " + Economies.fmt(fee) + ")" : "") + excessNote;
     }
 
     /** How many of a coin fit in the drawer (simulate) or went in, in stacks. */
@@ -229,8 +286,10 @@ public final class AtmService {
 
     private static long coinValue(ServerPlayer p) {
         Map<String, Integer> coins = Economies.coins();
+        Inventory inv = p.getInventory();
         long v = 0;
-        for (ItemStack s : p.getInventory().items) {
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
             Integer c = coins.get(BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
             if (c != null) v += (long) c * s.getCount();
         }
@@ -239,7 +298,10 @@ public final class AtmService {
 
     private static boolean hasCoins(ServerPlayer p) {
         Map<String, Integer> coins = Economies.coins();
-        for (ItemStack s : p.getInventory().items) if (coins.containsKey(BuiltInRegistries.ITEM.getKey(s.getItem()).toString())) return true;
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (coins.containsKey(BuiltInRegistries.ITEM.getKey(inv.getItem(i).getItem()).toString())) return true;
+        }
         return false;
     }
 
@@ -259,6 +321,8 @@ public final class AtmService {
         }
         long amount = (long) value * n;
         long fee = feeOn(c, amount);
+        String below = BankService.refuse(server, p.getUUID(), "take money out");
+        if (below != null) return below;
         if (Economies.get().bank(p.getUUID()) < amount + fee) return "Not enough money in your account (" + Economies.fmt(amount + fee) + " with the fees).";
         int left = n;
         for (int i = 0; i < h.getSlots() && left > 0; i++) {
@@ -326,7 +390,8 @@ public final class AtmService {
     public static void robbery(ServerPlayer robber, ServerLevel level, BlockPos atmPos, long value, long taken) {
         MinecraftServer server = robber.getServer();
         PPData d = PPData.get(server);
-        PPData.Atm a = atm(server, Warehouse.key(level, atmPos));
+        PPData.Atm a = atm(level, atmPos);
+        if (a == null) return;
         String where = atmPos.getX() + " " + atmPos.getY() + " " + atmPos.getZ();
         String name = robber.getGameProfile().getName();
         if (value >= 0) {

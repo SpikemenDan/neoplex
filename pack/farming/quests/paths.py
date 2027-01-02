@@ -124,7 +124,7 @@ PATHS = [
         ("Find Grapes", "vinery:red_grape", 4, 1, "Seasons and Crops/Find Wild Crops", "Grape bushes grow in many biomes, each with its own kind.", "vinery:red_grape_seeds", 4),
         ("Press the Grapes", "vinery:apple_press", 1, 1, "Find Grapes", "It turns apples into mash. Stomp grapes in a grapevine pot or press them for juice.", "minecraft:glass_bottle", 8),
         ("Ferment", "vinery:fermentation_barrel", 1, 1, "Press the Grapes", "Juice turns into wine here.", "minecraft:sugar", 8),
-        ("First Wine", "vinery:red_wine", 1, 2, "Ferment", "Cheers. Keep a few bottles: each Vintage takes 12 Minecraft days, and old wine works for longer.", "minecraft:glass_bottle", 8),
+        ("First Wine", "vinery:red_wine", 1, 2, "Ferment", "Cheers. Keep a few bottles: each Vintage takes 2 hours, and old wine works for longer.", "minecraft:glass_bottle", 8),
         ("Wine Cellar", "vinery:oak_wine_rack_big", 2, 2, "First Wine", "Wine ages faster where no daylight reaches it.", "minecraft:torch", 16),
         ("Jellie Wine", "vinery:jellie_wine", 1, 3, "First Wine", "Made from three other wines.", "vinery:straw_hat", 1),
         ("Grow Hops", "brewery:hops", 4, 1, "Seasons and Crops/Find Wild Crops", "Hops climb ropes. Dry your barley for beer.", "farm_and_charm:rope", 8),

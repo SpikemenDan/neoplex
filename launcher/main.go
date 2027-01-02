@@ -25,6 +25,9 @@ var version = "dev"
 //go:embed assets/icon128.png
 var profileIcon []byte
 
+//go:embed assets/icon128-beta.png
+var betaProfileIcon []byte
+
 type phase int
 
 const (
@@ -40,14 +43,16 @@ type model struct {
 	phase     phase
 	progress  core.Progress
 	err       *core.UserError
-	note      string
-	installed string
-	latest    string // pack version online, "" while unknown
-	options   []core.Option
-	minecraft string // the game version
-	newer     string // newer launcher version, if any
-	pick      *picked
-	picking   bool // the folder window is open
+	note          string
+	installed     string
+	installedHash string
+	latest        string // pack version online, "" while unknown
+	latestHash    string // pack index.toml hash online, "" while unknown
+	options       []core.Option
+	minecraft     string // the game version
+	newer         string // newer launcher version, if any
+	pick          *picked
+	picking       bool // the folder window is open
 }
 
 // picked is a folder chosen in the folder window. The screen loop applies it,
@@ -77,16 +82,23 @@ func main() {
 	if !core.SingleInstance() {
 		return
 	}
-	c, err := core.New("data:image/png;base64," + base64.StdEncoding.EncodeToString(profileIcon))
+	iconData := profileIcon
+	winIcon := look.PlayerIcon
+	if core.IsBeta() {
+		look.UseBetaTheme()
+		iconData = betaProfileIcon
+		winIcon = look.BetaPlayerIcon
+	}
+	c, err := core.New("data:image/png;base64," + base64.StdEncoding.EncodeToString(iconData))
 	if err != nil {
 		panic(err)
 	}
-	c.Log("Neoplex Launcher %s", version)
+	c.Log("%s %s", core.PlayerTitle(), version)
 	go core.CleanUpUpdate()
 	c.TidyProfiles()
 	l := &launcher{core: c, win: new(app.Window)}
-	l.m.installed, l.m.minecraft = c.InstalledVersion(), "1.21.1"
-	fixed := look.NewFixed(l.win, "Neoplex Launcher", look.PlayerIcon)
+	l.m.installed, l.m.installedHash, l.m.minecraft = c.InstalledVersion(), c.InstalledIndexHash(), "1.21.1"
+	fixed := look.NewFixed(l.win, core.PlayerTitle(), winIcon)
 	go l.checkOnline()
 	go func() {
 		if err := l.run(fixed); err != nil {
@@ -129,7 +141,9 @@ func (l *launcher) checkOnline() {
 		}
 	}
 	if p, err := l.core.FetchPack(ctx); err == nil {
-		l.update(func(m *model) { m.latest, m.options, m.minecraft = p.Version, p.Options, p.Minecraft })
+		l.update(func(m *model) {
+			m.latest, m.latestHash, m.options, m.minecraft = p.Version, p.IndexHash, p.Options, p.Minecraft
+		})
 	} else {
 		l.core.Log("startup check: %v", err)
 	}
@@ -196,21 +210,24 @@ func (l *launcher) start(j job) {
 			err = core.OpenLauncher(l.core.Settings.MinecraftDir)
 		}
 		l.update(func(m *model) {
-			m.installed = l.core.InstalledVersion()
+			m.installed, m.installedHash = l.core.InstalledVersion(), l.core.InstalledIndexHash()
 			switch {
 			case errors.Is(err, context.Canceled):
 				m.phase, m.note = idle, "Stopped. Finished downloads are kept."
 			case err != nil:
 				m.phase, m.err = failed, asUserError(err)
 			case j == repair:
-				m.phase, m.note, m.latest = idle, "Everything checked. Neoplex is ready.", m.installed
+				m.phase, m.note, m.latest, m.latestHash = idle, "Everything checked. Neoplex is ready.", m.installed, m.installedHash
 			case j == renew:
 				m.phase, m.note = idle, note
 				if note == "" { // it was checked just now
-					m.latest = m.installed
+					m.latest, m.latestHash = m.installed, m.installedHash
 				}
 			default:
 				m.phase, m.note = ready, note
+				if note == "" {
+					m.latest, m.latestHash = m.installed, m.installedHash
+				}
 			}
 		})
 	}()
@@ -278,7 +295,7 @@ func (l *launcher) apply(p *picked) bool {
 			m.phase, m.err = failed, asUserError(err)
 			return
 		}
-		m.phase, m.installed = idle, l.core.InstalledVersion()
+		m.phase, m.installed, m.installedHash = idle, l.core.InstalledVersion(), l.core.InstalledIndexHash()
 	})
 	return err == nil
 }

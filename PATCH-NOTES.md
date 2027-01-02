@@ -2,6 +2,31 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.59 (January 1, 2027)
+
+- **One bank balance:** debt is now your bank below zero, like -47. Anything you put in brings it back up, so there's no Pay Debt button.
+- **Below zero:** you can't buy land, place bounties, take money out or buy from the government market until it's back to 0. The farmer's market stays open, and what you sell is paid in coins.
+- **Insurance:** if your bank can't cover the day, you have 30 minutes of play to put it in before you become a Drifter.
+- **Money Log:** Status (J) shows what you earned, spent and lost, and how much went to debt.
+- **Corner display:** the big one is back, tidied up with a minted gold Plex coin medallion beside your balance. Pick Compact or Big, and which corner it sits in, at the top of the Status page (J). It moves out of the way of the map, chat, hotbar and boss bars. Your balance no longer shows .00.
+- **Menu pages:** team chat and allied teams on Status, chunks that stay loaded on Land, shipping and the economy on Prices.
+- **Officials:** the Government tab has pages for your role, like hiring and pay, the treasury, fines, warrants, government land and docks.
+- **Farmer's market:** each food sells in one form, the one that stacks. Most sell whole, not as slices or cuts (including melons, fish fillets, ube cake, magma cake, chorus fruit pie, and dragon meat), and tarts, pudding and bread loaves join them. Cake, ube cake and leche flan feast now stack to 64 and sell whole too, and chocolate, linzer and glowberry tarts and pudding are worth 3 Plex each. Wool, mushrooms, Nether fungi, straw, flax, vines, glow lichen, sea pickles, worms, powdery blocks, mangrove roots, duck eggs, jellyfish and goldfish now trade, and Mainland import seeds (including mangrove propagules, corn kernels, and Vinery biome grape seeds) are priced fairly at 0.05 base value while torchflower seeds stay sniffer-only.
+- **Government market:** strictly raw goods only — crafted blocks and alloys (andesite alloy, brass, rose quartz, cast iron, bronze, steel, nethersteel, niter, bricks, packed mud, mud bricks, nether brick, dark prismarine, sea lanterns) and unobtainable Starshell Turtles left; raw blocks, minerals and drops (sponge, shroomlight, cobweb, sculk, nylium, Meadow cobbled limestone & alpine salt, YUNG's ancient sand/sandstone & rare ice, Supplementaries ash, guano, echo shard, dragon breath, dragon tooth, wither rose, heavy core) joined.
+- **Pooled market groups & OEI filtering:** interchangeable items (Eggs, Mushrooms, Red Grapes, White Grapes, and rarity-tiered Aquaculture fish: Common, Medium, Shrooma, and Trophy Fish) now share one stock, one price, and a JEI-style cycling slot in Prices (J) and All Items, while Shop Buy still lists every in-stock variation individually so buyers can pick the exact item. Items replaced by OneEnoughItem or hidden from recipe viewers are automatically excluded from both markets and Mainland Imports.
+- **Anvils:** prices no longer ramp up with prior uses and "Too Expensive" is gone on both vanilla and backpack anvils. Repairs cost 2 levels per material, merging two worn items costs 2, renaming costs 2, and enchanting scales with enchantment rarity and level.
+- **Plex symbol:** balances show the custom barred-P Plex glyph (`U+E9B1`) tight after the number (corner display, Status, bank balance, purse, price lists and compact rows), while the bank lectern book and coin tooltips pair it with "Plex" so players learn the symbol. Logs, unmodded clients and Discord stay plain "Plex".
+- **Counter books:** re-making or replacing a counter book on an existing building is now hardened against crashes (32-character title cap, null/stale guards, minimal fallback if page filling fails).
+- **Government buildings:** buildings are now marked by two 3D corners (`Government → New Building`, right-click two opposite corners, left-click to cancel) with a glowing Government Blue selection overlay instead of reserving whole chunks, so multiple buildings can share a chunk or floor.
+- **Purse & J-menu:** click/drag coins onto the purse pouch/card or shift-click inventory coins in; remaining admin tools and unlinked counters are now in the J menu (`Admin → Tools`, `Government`).
+- **Treasurer:** the Economist and Treasurer are one role now. The Treasurer also makes the price and setting changes a justice approves.
+- **New recipes:** craft saddles, name tags, quivers and bells. Look them up in the recipe list.
+- **Gathering quests:** crops, flowers, saplings, fish and mob drops count what you harvest, catch and kill, and what farms on your land make, instead of what you're holding. Finished quests stay finished.
+- **Nether portals:** the frame can be obsidian, crying obsidian or any mix of both, in any closed shape, like a heart or a circle.
+- **Vintages:** wine and cheese gain one every 2 hours the server runs, instead of 4. Hover over one for its Vintage and the time to the next, and open its page on Prices for clearly labeled `Vintage 1, 2, 3...` prices. The Vintage of what you already have about doubles.
+- **Teams:** you can't hurt your own team with swords, sweeps, arrows or guns anymore, and neither can your recruits or pets. Explosions, cannons, fire and splash potions still hurt.
+- **Safe Zones:** cannons can't hurt players, recruits or pets in Safe Zones, and lava shells can't light fires there or in the Outskirts.
+
 ## 0.1.58 (December 31, 2026)
 
 - **Selling:** every item in the market book has two buttons, one bundle and Sell All. Part stacks count together.

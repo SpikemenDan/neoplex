@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: [mod/**, .github/workflows/mod.yml]
   push:
-    branches: [main]
+    branches: [main, beta]
     paths: [mod/**, .github/workflows/mod.yml]
   workflow_dispatch:
 

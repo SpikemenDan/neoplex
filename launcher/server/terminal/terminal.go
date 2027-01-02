@@ -35,10 +35,10 @@ While the server is on, type commands such as: auth whitelist add ONLINE Steve
 func Main(version string, args []string) int {
 	switch {
 	case slices.Contains(args, "--version"):
-		fmt.Println("Neoplex Server", version)
+		fmt.Println(core.ServerTitle(), version)
 		return 0
 	case slices.Contains(args, "--help"), slices.Contains(args, "-h"):
-		fmt.Print(help)
+		fmt.Print(strings.ReplaceAll(strings.ReplaceAll(help, "Neoplex Server", core.ServerTitle()), "neoplex-server", core.ServerBinName()))
 		return 0
 	}
 	if slices.Contains(args, core.SetupArg) { // before anything makes files as root
@@ -55,10 +55,10 @@ func Main(version string, args []string) int {
 		return 1
 	}
 	if slices.Contains(args, core.ServiceArg) {
-		s.Log("Neoplex Server %s, in the background", version)
+		s.Log("%s %s, in the background", core.ServerTitle(), version)
 		err = service(s, version, args)
 	} else {
-		s.Log("Neoplex Server %s, in a terminal", version)
+		s.Log("%s %s, in a terminal", core.ServerTitle(), version)
 		t := &term{Server: s, in: bufio.NewReader(os.Stdin)}
 		err = t.run(version, args)
 	}
@@ -111,14 +111,14 @@ func service(s *core.Server, version string, args []string) error {
 	ctx, cancel := signals()
 	defer cancel()
 	if !s.Own(func() { cancel(); s.Stop() }) {
-		return errors.New("another copy of Neoplex Server is open, so this one can't run the server")
+		return errors.New("another copy of " + core.ServerTitle() + " is open, so this one can't run the server")
 	}
 	s.Hold(true)
 	defer time.Sleep(time.Second) // so that followers hear how it ended
 	updateSelf(ctx, s, version, args)
 	if s.InstalledVersion() == "" || !s.EULAAccepted() {
 		s.Hold(false)
-		s.Log("nothing to run: open Neoplex Server and finish the setup first")
+		s.Log("nothing to run: open %s and finish the setup first", core.ServerTitle())
 		return nil
 	}
 	step := ""
@@ -178,7 +178,7 @@ func (t *term) run(version string, args []string) error {
 			fmt.Println("The server is already running.")
 			return t.console(true)
 		}
-		return &core.UserError{Msg: "Neoplex Server is already open in another window or terminal."}
+		return &core.UserError{Msg: core.ServerTitle() + " is already open in another window or terminal."}
 	}
 	first := t.InstalledVersion() == ""
 	if first && os.Geteuid() == 0 {
@@ -238,7 +238,7 @@ func (t *term) prepare(version string, args []string, first bool) (ready bool, e
 	ctx, cancel := signals()
 	defer cancel()
 	if v := updateSelf(ctx, t.Server, version, args); v != "" {
-		fmt.Printf("Neoplex Server %s is out, but this copy couldn't update itself: %s\n", v, core.ReleasesURL)
+		fmt.Printf("%s %s is out, but this copy couldn't update itself: %s\n", core.ServerTitle(), v, core.ReleasesPageURL())
 	}
 	note, err := t.Prepare(ctx, false, progress())
 	fmt.Println()
@@ -318,7 +318,7 @@ func (t *term) console(background bool) error {
 		select {
 		case <-asked:
 			if background {
-				fmt.Println("\nThe server is still running. Open neoplex-server again to see it.")
+				fmt.Printf("\nThe server is still running. Open %s again to see it.\n", core.ServerBinName())
 				return nil
 			}
 			asked = nil

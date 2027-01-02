@@ -23,13 +23,13 @@ import java.util.UUID;
 @Mixin(targets = "xaero.pac.common.server.claims.protection.ChunkProtection", remap = false)
 public abstract class OpacBlockedMixin {
     @Inject(method = "checkPlayerGroupExceptionOption(Ljava/lang/String;Lxaero/pac/common/server/player/config/api/v2/IPlayerConfigOptionSpecAPI;Lxaero/pac/common/server/player/config/IPlayerConfig;Lnet/minecraft/world/entity/Entity;Ljava/util/UUID;)Z",
-            at = @At("HEAD"), cancellable = true, require = 0)
+            at = @At("HEAD"), cancellable = true)
     private void neoplex$blocked(String group, IPlayerConfigOptionSpecAPI<String> option, IPlayerConfig claim, Entity accessor, UUID accessorId, CallbackInfoReturnable<Boolean> cir) {
         if (dev.neoplex.core.Gate.on && LandAccess.isBlocked(claim, accessor, accessorId)) cir.setReturnValue(false);
     }
 
     /** Some government land is for its staff alone, whatever its land access says. */
-    @WrapOperation(method = "blockAccessCheck", require = 0, at = @At(value = "INVOKE",
+    @WrapOperation(method = "blockAccessCheck", at = @At(value = "INVOKE",
             target = "Lxaero/pac/common/server/claims/protection/ChunkProtection;checkPlayerGroupExceptionOption(Lxaero/pac/common/server/player/config/api/v2/IPlayerConfigOptionSpecAPI;Lxaero/pac/common/server/player/config/IPlayerConfig;Lnet/minecraft/world/entity/Entity;Ljava/util/UUID;)Z"))
     private boolean neoplex$staffOnly(@Coerce Object self, IPlayerConfigOptionSpecAPI<String> option, IPlayerConfig claim, Entity accessor, UUID accessorId, Operation<Boolean> original,
                                       @Local(argsOnly = true) ResourceLocation dim, @Local(argsOnly = true) BlockPos pos) {

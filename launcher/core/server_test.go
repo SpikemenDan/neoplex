@@ -141,6 +141,42 @@ func TestEULAAndProperties(t *testing.T) {
 	}
 }
 
+func TestMixAuthSafetyAndServerSideMods(t *testing.T) {
+	s := &Server{Settings: ServerSettings{Dir: t.TempDir()}, app: &App{}}
+	os.MkdirAll(filepath.Join(s.Dir(), "mods"), 0o755)
+	os.WriteFile(s.propertiesPath(), []byte("online-mode=false\n"), 0o644)
+	if err := s.checkAuthSafety(); err == nil {
+		t.Fatal("offline-mode server without MixAuth must fail checkAuthSafety")
+	}
+	os.WriteFile(filepath.Join(s.Dir(), "mods", "mixauth-1.21.1-1.4.0.jar"), []byte("jar"), 0o644)
+	if err := s.checkAuthSafety(); err != nil {
+		t.Fatalf("offline-mode server with MixAuth should pass: %v", err)
+	}
+	os.Remove(filepath.Join(s.Dir(), "mods", "mixauth-1.21.1-1.4.0.jar"))
+	os.WriteFile(s.propertiesPath(), []byte("online-mode=true\n"), 0o644)
+	if err := s.checkAuthSafety(); err != nil {
+		t.Fatalf("online-mode server without MixAuth should pass: %v", err)
+	}
+
+	// Server pack fetch must keep side="server" mods (player fetch skips them).
+	f := newFakePack(t)
+	body := "server-mod"
+	meta := fmt.Sprintf("name = \"mixauth\"\nfilename = \"mixauth.jar\"\nside = \"server\"\n[download]\nurl = %q\nhash-format = \"sha256\"\nhash = %q\n",
+		f.URL+"/jars/mixauth.jar", sum(body))
+	idx := fmt.Sprintf("hash-format = \"sha256\"\n[[files]]\nfile = \"mods/mixauth.pw.toml\"\nhash = %q\nmetafile = true\n", sum(meta))
+	f.files["/jars/mixauth.jar"] = body
+	f.files["/pack/mods/mixauth.pw.toml"] = meta
+	f.files["/pack/index.toml"] = idx
+	f.files["/pack/pack.toml"] = fmt.Sprintf("name = \"T\"\nversion = \"1\"\n[index]\nfile = \"index.toml\"\nhash-format = \"sha256\"\nhash = %q\n[versions]\nminecraft = \"1.21.1\"\nneoforge = \"21.1.268\"\n", sum(idx))
+	cache := filepath.Join(t.TempDir(), "cache")
+	if p, err := FetchPack(context.Background(), f.URL+"/pack/pack.toml", cache); err != nil || len(p.Files) != 0 {
+		t.Fatalf("player FetchPack should skip side=server: %v, files=%d", err, len(p.Files))
+	}
+	if p, err := FetchServerPack(context.Background(), f.URL+"/pack/pack.toml", cache); err != nil || len(p.Files) != 1 || p.Files[0].Path != "mods/mixauth.jar" {
+		t.Fatalf("FetchServerPack should keep side=server: %v, files=%+v", err, p.Files)
+	}
+}
+
 // A shell script stands in for the server.
 func TestProcess(t *testing.T) {
 	if runtime.GOOS == "windows" {

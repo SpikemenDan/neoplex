@@ -27,6 +27,7 @@ public final class NeoplexCore {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, dev.neoplex.core.client.ClientConfig.SPEC);
         modBus.addListener(dev.neoplex.core.net.Network::register);
+        modBus.addListener(NeoplexCore::onModifyComponents);
         NeoForge.EVENT_BUS.register(Commands.class);
         NeoForge.EVENT_BUS.register(dev.neoplex.core.land.OutskirtsEvents.class);
         NeoForge.EVENT_BUS.register(dev.neoplex.core.building.StorageMarker.class);
@@ -38,8 +39,17 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, FoodTrades::onInteract);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> migrate(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> { if (Gate.on) migrate(e.getServer()); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent e) -> {
+            if (Gate.on && e.getPlayer() == null) {
+                var srv = e.getPlayerList().getServer();
+                dev.neoplex.core.market.ReplacedItems.reload(srv);
+                dev.neoplex.core.market.BaseValues.compute(srv);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> { if (Gate.on) dev.neoplex.core.quest.QuestHarvest.tick(e.getServer()); }); // before the last save
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.land.TeamChat::onCommand);
         // With the rules turned off, a purse can't be used: its coins go back into the inventory (or at the player's feet)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
             if (Gate.on || !(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
@@ -54,6 +64,8 @@ public final class NeoplexCore {
     /** One-time setup for a world where the rules are on (see {@link Gate}). */
     static void setUp(net.minecraft.server.MinecraftServer server) {
         Economies.init(server);
+        dev.neoplex.core.bank.BankService.start(server);
+        dev.neoplex.core.market.ReplacedItems.reload(server);
         dev.neoplex.core.market.BaseValues.compute(server);
         dev.neoplex.core.economy.Treasury.init(server);
         dev.neoplex.core.bank.AtmService.removeRecipes(server);
@@ -66,6 +78,14 @@ public final class NeoplexCore {
         LOGGER.info("Neoplex Core loaded");
     }
 
+    /** Whole cakes and leche flan stack to 64 so every food trades whole on the farmer's market. */
+    private static void onModifyComponents(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent e) {
+        for (String id : new String[] {"minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"}) {
+            var opt = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(id));
+            opt.ifPresent(item -> e.modify(item, b -> b.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 64)));
+        }
+    }
+
     private static void onServerStopped(ServerStoppedEvent e) {
         LandRules.clearCache();
         claimListenerAdded = false;
@@ -73,24 +93,40 @@ public final class NeoplexCore {
         // One game run can open several worlds: forget everything this one held in memory.
         dev.neoplex.core.land.LandNames.resetForNewWorld();
         dev.neoplex.core.land.Lands.resetForNewWorld();
+        dev.neoplex.core.land.TeamChat.resetForNewWorld();
         dev.neoplex.core.rules.ZoneService.resetForNewWorld();
         Events.resetForNewWorld();
+        Economies.resetForNewWorld();
+        dev.neoplex.core.bank.BankService.resetForNewWorld();
         dev.neoplex.core.hud.BalanceSidebar.resetForNewWorld();
         dev.neoplex.core.gov.Government.resetForNewWorld();
         dev.neoplex.core.bank.AtmService.resetForNewWorld();
         dev.neoplex.core.rules.CombatTracker.resetForNewWorld();
         dev.neoplex.core.rules.HoeArea.resetForNewWorld();
+        dev.neoplex.core.quest.QuestHarvest.resetForNewWorld();
         dev.neoplex.core.market.Warehouse.resetForNewWorld();
+        dev.neoplex.core.market.ReplacedItems.resetForNewWorld();
         dev.neoplex.core.market.MarketList.resetForNewWorld();
         dev.neoplex.core.gov.Law.resetForNewWorld();
         dev.neoplex.core.trade.TradeManager.resetForNewWorld();
         dev.neoplex.core.market.Vintage.resetForNewWorld();
         dev.neoplex.core.gov.Role.resetForNewWorld();
+        dev.neoplex.core.building.BuildingEvents.resetForNewWorld();
+        dev.neoplex.core.building.Buildings.resetForNewWorld();
+        dev.neoplex.core.building.StorageMarker.resetForNewWorld();
+        dev.neoplex.core.land.Outskirts.forget();
+        dev.neoplex.core.land.OutskirtsEvents.resetForNewWorld();
+        dev.neoplex.core.net.OutskirtsNamePayload.resetForNewWorld();
+        dev.neoplex.core.net.Network.resetForNewWorld();
+        dev.neoplex.core.land.Plots.PICKED.clear();
+        dev.neoplex.core.rules.QuietLines.resetForNewWorld();
+        dev.neoplex.core.market.BaseValues.resetForNewWorld();
         Perf.reset();
     }
 
     /** One-time changes to a world's existing settings, each run once and remembered in the world's data. */
     static void migrate(net.minecraft.server.MinecraftServer server) {
+        if (!Gate.on) return;
         var d = dev.neoplex.core.data.PPData.get(server);
         boolean changed = false;
         // Emeralds leave the government market (villagers and loot hand them out freely)
@@ -193,6 +229,183 @@ public final class NeoplexCore {
             Config.BASE_VALUES.set(vals);
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
+        // Saddles and name tags have recipes now, so they're worth what goes into them
+        if (!d.extra.getBoolean("craftedSaddles")) {
+            d.extra.putBoolean("craftedSaddles", true);
+            changed = true;
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            if (vals.removeAll(java.util.List.of("minecraft:name_tag=16", "minecraft:saddle=24"))) {
+                Config.BASE_VALUES.set(vals);
+                try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+            }
+        }
+        // A Vintage takes 2 hours instead of 4, unless an admin picked another length
+        if (!d.extra.getBoolean("vintage2Hours")) {
+            d.extra.putBoolean("vintage2Hours", true);
+            changed = true;
+            if (Config.VINTAGE_DAYS.get() == 12) Config.VINTAGE_DAYS.set(6);
+        }
+        // Each food trades in one form, the one that stacks: these whole ones join, in place of their slices
+        if (!d.extra.getBoolean("wholeTarts")) {
+            d.extra.putBoolean("wholeTarts", true);
+            changed = true;
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String g : new String[] {"bakery:chocolate_gateau", "bakery:chocolate_tart", "bakery:linzer_tart", "bakery:glowberry_tart", "bakery:pudding", "meadow:cheese_tart", "mynethersdelight:bread_loaf"}) if (!farm.contains(g)) farm.add(g);
+            Config.FARM_GOODS.set(farm);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Common building stones, clay blocks and bricks trade at the government market
+        if (!d.extra.getBoolean("buildingBlocks")) {
+            d.extra.putBoolean("buildingBlocks", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            for (String id : new String[] {"minecraft:granite", "minecraft:diorite", "minecraft:andesite", "minecraft:clay", "minecraft:brick", "minecraft:bricks"}) if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Raw terrain/mod stones and approved processed blocks join; whole clay block leaves (clay_ball stays)
+        if (!d.extra.getBoolean("buildingBlocks2")) {
+            d.extra.putBoolean("buildingBlocks2", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            goods.remove("minecraft:clay");
+            for (String id : new String[] {"minecraft:mud", "minecraft:moss_block", "minecraft:grass_block", "minecraft:deepslate", "minecraft:stone", "minecraft:terracotta", "minecraft:dripstone_block", "minecraft:rooted_dirt", "minecraft:podzol", "minecraft:mycelium", "minecraft:packed_mud", "minecraft:mud_bricks", "minecraft:nether_brick", "minecraft:dark_prismarine", "minecraft:sea_lantern", "create:limestone", "create:scoria", "create:scorchia", "meadow:limestone"}) if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"minecraft:deepslate=0.1", "minecraft:dripstone_block=0.15", "minecraft:rooted_dirt=0.1", "minecraft:podzol=0.2", "minecraft:mycelium=0.3", "create:limestone=0.15", "create:scoria=0.15", "create:scorchia=0.15", "meadow:limestone=0.15"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Whole cakes and leche flan stack to 64 now so every food sells whole; tarts and pudding sell for 3 Plex each
+        if (!d.extra.getBoolean("wholeFoods64")) {
+            d.extra.putBoolean("wholeFoods64", true);
+            changed = true;
+            var sliced = new java.util.ArrayList<String>(Config.FARM_SLICED.get());
+            sliced.removeAll(java.util.List.of("minecraft:cake", "ubesdelight:ube_cake", "ubesdelight:leche_flan_feast"));
+            Config.FARM_SLICED.set(sliced);
+            var cuts = new java.util.ArrayList<String>(Config.FARM_CUTS.get());
+            cuts.remove("-farmersdelight:cake_slice");
+            Config.FARM_CUTS.set(cuts);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {"bakery:chocolate_tart=3", "bakery:linzer_tart=3", "bakery:glowberry_tart=3", "bakery:pudding=3"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                vals.removeIf(v -> v.startsWith(key));
+                vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Market audit: remove crafted blocks/alloys & unobtainable items, add raw goods, rarity-tiered fish/turtles, seed prices, cuts, and merge pooled stock
+        if (!d.extra.getBoolean("marketAuditGroups1")) {
+            d.extra.putBoolean("marketAuditGroups1", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            goods.removeAll(java.util.List.of(
+                    "create:andesite_alloy", "create:brass_ingot", "create:rose_quartz",
+                    "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "cgs:niter",
+                    "minecraft:brick", "minecraft:bricks", "minecraft:packed_mud", "minecraft:mud_bricks", "minecraft:nether_brick", "minecraft:dark_prismarine", "minecraft:sea_lantern",
+                    "aquaculture:starshell_turtle", "minecraft:melon_slice"));
+            for (String id : new String[] {
+                    "minecraft:sponge", "minecraft:shroomlight", "minecraft:cobweb", "minecraft:sculk", "minecraft:crimson_nylium", "minecraft:warped_nylium",
+                    "meadow:cobbled_limestone", "yungscavebiomes:ancient_sand", "yungscavebiomes:ancient_sandstone", "yungscavebiomes:rare_ice", "supplementaries:ash",
+                    "meadow:alpine_salt", "minecraft:echo_shard", "cgs:guano", "minecraft:dragon_breath", "ends_delight:dragon_tooth", "minecraft:wither_rose", "minecraft:heavy_core",
+                    "minecraft:melon", "mynethersdelight:powdery_block", "minecraft:mangrove_roots", "naturalist:duck_egg", "minecraft:white_wool",
+                    "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus",
+                    "farmersdelight:straw", "supplementaries:flax", "minecraft:vine", "minecraft:glow_lichen", "minecraft:sea_pickle", "aquaculture:worm", "aquaculture:jellyfish", "aquaculture:goldfish"})
+                if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String id : new String[] {
+                    "mynethersdelight:powdery_block", "minecraft:mangrove_roots", "naturalist:duck_egg", "minecraft:white_wool",
+                    "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus",
+                    "farmersdelight:straw", "supplementaries:flax", "minecraft:vine", "minecraft:glow_lichen", "minecraft:sea_pickle", "aquaculture:worm", "aquaculture:jellyfish", "aquaculture:goldfish"})
+                if (!farm.contains(id)) farm.add(id);
+            Config.FARM_GOODS.set(farm);
+
+            var cuts = new java.util.ArrayList<String>(Config.FARM_CUTS.get());
+            for (String id : new String[] {
+                    "minecraft:melon_slice", "aquaculture:fish_fillet_raw", "aquaculture:fish_fillet_cooked",
+                    "ubesdelight:ube_cake_slice", "ends_delight:chorus_fruit_pie_slice", "ends_delight:raw_dragon_meat_cuts", "ends_delight:roasted_dragon_meat_cuts", "mynethersdelight:magma_cake_slice"})
+                if (!cuts.contains(id)) cuts.add(id);
+            Config.FARM_CUTS.set(cuts);
+
+            var imports = new java.util.ArrayList<String>(Config.FARM_IMPORTS.get());
+            for (String id : new String[] {"*:*_seeds_red", "*:*_seeds_white", "farm_and_charm:kernels", "minecraft:mangrove_propagule", "-minecraft:torchflower_seeds", "-*:*_bucket"})
+                if (!imports.contains(id)) imports.add(id);
+            Config.FARM_IMPORTS.set(imports);
+
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String drop : new String[] {"create:andesite_alloy=", "create:brass_ingot=", "create:rose_quartz=", "createbigcannons:cast_iron_ingot=", "createbigcannons:steel_ingot=", "createbigcannons:nethersteel_ingot=", "aquaculture:starshell_turtle=", "oceansdelight:tentacles="})
+                vals.removeIf(v -> v.startsWith(drop));
+            vals.removeIf(v -> v.startsWith("aquaculture:arrau_turtle="));
+            vals.add("aquaculture:arrau_turtle=2");
+            for (String kv : new String[] {
+                    "*:*_seeds=0.05", "*:*_seed=0.05", "*:*_seeds_*=0.05", "farm_and_charm:kernels=0.05", "minecraft:mangrove_propagule=0.1",
+                    "farmersdelight:rice_panicle=0.5", "minecraft:melon=1", "cgs:guano=0.5",
+                    "minecraft:sponge=4", "minecraft:shroomlight=1", "minecraft:cobweb=0.5", "minecraft:sculk=0.25", "minecraft:crimson_nylium=0.2", "minecraft:warped_nylium=0.2",
+                    "meadow:cobbled_limestone=0.15", "yungscavebiomes:ancient_sand=0.15", "yungscavebiomes:ancient_sandstone=0.2", "yungscavebiomes:rare_ice=0.4", "supplementaries:ash=0.1",
+                    "meadow:alpine_salt=0.5", "minecraft:echo_shard=16", "minecraft:dragon_breath=4", "ends_delight:dragon_tooth=4", "minecraft:wither_rose=4", "minecraft:heavy_core=256",
+                    "mynethersdelight:powdery_block=0.5", "minecraft:mangrove_roots=0.2", "naturalist:duck_egg=0.25",
+                    "minecraft:brown_mushroom=0.5", "minecraft:red_mushroom=0.5", "minecraft:crimson_fungus=0.5", "minecraft:warped_fungus=0.5",
+                    "farmersdelight:straw=0.15", "supplementaries:flax=0.5", "minecraft:vine=0.1", "minecraft:glow_lichen=0.15", "minecraft:sea_pickle=0.25",
+                    "aquaculture:worm=0.25", "aquaculture:jellyfish=3", "aquaculture:goldfish=4", "aquaculture:bluegill=1",
+                    "aquaculture:atlantic_cod=2.5", "aquaculture:catfish=2.5", "aquaculture:gar=2.5", "aquaculture:bayad=2.5", "aquaculture:tambaqui=2.5", "aquaculture:red_grouper=2.5",
+                    "aquaculture:brown_shrooma=3", "aquaculture:red_shrooma=3",
+                    "aquaculture:tuna=6", "aquaculture:pacific_halibut=6", "aquaculture:atlantic_halibut=6", "aquaculture:arapaima=6", "aquaculture:capitaine=6", "aquaculture:muskellunge=6"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            dev.neoplex.core.market.Warehouse.clearFilterCaches();
+            dev.neoplex.core.market.MarketList.resetForNewWorld();
+            // Consolidate any pre-existing expectedStock of pooled group members under their canonical pool key
+            for (String k : new java.util.ArrayList<>(d.expectedStock.keySet())) {
+                String pool = dev.neoplex.core.market.Warehouse.pool(k);
+                if (!pool.equals(k)) {
+                    long amt = d.expectedStock.remove(k);
+                    d.expectedStock.merge(pool, amt, Long::sum);
+                }
+            }
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Canonicalize any pre-existing itemTargets and notBought entries for pooled group members
+        if (!d.extra.getBoolean("marketAuditGroups2")) {
+            d.extra.putBoolean("marketAuditGroups2", true);
+            changed = true;
+            var targets = new java.util.ArrayList<String>(Config.ITEM_TARGETS.get());
+            boolean targetsChanged = false;
+            for (String entry : new java.util.ArrayList<>(targets)) {
+                int eq = entry.indexOf('=');
+                if (eq <= 0) continue;
+                String id = entry.substring(0, eq).trim();
+                String pool = dev.neoplex.core.market.Warehouse.pool(id);
+                if (!pool.equals(id)) {
+                    targets.remove(entry);
+                    String prefix = pool + "=";
+                    if (targets.stream().noneMatch(t -> t.startsWith(prefix))) targets.add(pool + entry.substring(eq));
+                    targetsChanged = true;
+                }
+            }
+            if (targetsChanged) Config.ITEM_TARGETS.set(targets);
+
+            var stopped = new java.util.ArrayList<String>(Config.NOT_BOUGHT.get());
+            boolean stoppedChanged = false;
+            for (String id : new java.util.ArrayList<>(stopped)) {
+                String pool = dev.neoplex.core.market.Warehouse.pool(id);
+                if (!pool.equals(id)) {
+                    stopped.remove(id);
+                    if (!stopped.contains(pool)) stopped.add(pool);
+                    stoppedChanged = true;
+                }
+            }
+            if (stoppedChanged) Config.NOT_BOUGHT.set(stopped);
+        }
+        // The Treasurer does the Economist's work now
+        if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {
             d.setDirty();
             Config.SPEC.save();

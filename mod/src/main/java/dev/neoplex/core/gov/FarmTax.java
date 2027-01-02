@@ -67,7 +67,7 @@ public final class FarmTax {
         int want = (int) Math.min(st.getCount(), Math.floor(total + 1e-9));
         if (want <= 0) { frac.putDouble(key, total); d.extra.put("taxFrac", frac); d.setDirty(); return st; }
         int in = Warehouse.depositToVaults(server, st.copyWithCount(want));
-        frac.putDouble(key, in < want ? frac.getDouble(key) : total - want); // full vaults: nothing taken, nothing owed
+        frac.putDouble(key, in <= 0 ? frac.getDouble(key) : Math.max(0, total - in)); // full vaults leave tax owed unchanged; partial fills carry the remainder
         d.extra.put("taxFrac", frac);
         d.setDirty();
         if (in <= 0) return st;

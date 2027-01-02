@@ -125,19 +125,23 @@ public final class NeoplexScreen extends Screen {
                     boolean amount = r.color() == MenuPayload.AMOUNT;
                     b.setFilter(amount ? s -> s.matches("\\d{0,12}") : s -> true);
                     if (amount) amounts.add(b); else amounts.remove(b);
-                    if (r.command().startsWith(MenuPayload.PAGE)) searched = r.value();
+                    if (isSearch(r.command())) searched = r.value();
                     if (!b.isFocused()) b.setValue(r.value());
                 }
         }
+        if (page.equals("teamchat") && refreshIn == 0 && asking == null) refreshIn = 40; // others write too
         if (refreshIn > 0 && --refreshIn == 0) request(tab, page);
         search();
         if (onLand() && mapShown && LandMap.due()) { page = LandMap.page(); request(tab, page); }
         if (ClientStatus.current == null) onClose(); // left the server, or the rules went off
     }
 
+    /** A box that filters the list under it as you type; other boxes that open a page wait for their button. */
+    private static boolean isSearch(String command) { return command.startsWith(MenuPayload.PAGE) && command.endsWith("?{}"); }
+
     private void search() {
         var b = typing();
-        if (b == null || !boxCommands.get(boxes.indexOf(b)).startsWith(MenuPayload.PAGE)) return;
+        if (b == null || !isSearch(boxCommands.get(boxes.indexOf(b)))) return;
         String now = b.getValue().trim();
         if (!now.equals(lastTyped)) { lastTyped = now; still = 0; }
         else if (++still == 8 && !now.equals(searched)) { searched = now; run(boxCommands.get(boxes.indexOf(b)).replace("{}", now)); }
@@ -250,7 +254,7 @@ public final class NeoplexScreen extends Screen {
             shownRows = data.tabs().get(tab).rows();
             titledRows.clear();
             for (MenuPayload.Row r0 : shownRows)
-                titledRows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART ? r0 : r0.titled());
+                titledRows.add(r0.kind() == MenuPayload.NOTE || r0.kind() == MenuPayload.MAP || r0.kind() == MenuPayload.INPUT || r0.kind() == MenuPayload.SWATCH || r0.kind() == MenuPayload.BAR || r0.kind() == MenuPayload.CHART || r0.kind() == MenuPayload.VINTAGES ? r0 : r0.titled());
         }
         List<MenuPayload.Row> rows = new ArrayList<>(titledRows);
         if (data.tabs().get(tab).title().equals("Bounties") && page.isEmpty()) {
@@ -265,6 +269,7 @@ public final class NeoplexScreen extends Screen {
         int y = areaTop - (int) scroll, contentStart = y, mapEnd = Integer.MIN_VALUE;
         view = new View(left, w, mx, my, areaTop, areaBottom);
         List<Box> all2 = boxes(rows);
+        int beside = besideLog(all2), sideH = beside < 0 ? 0 : fitLog(all2, beside, w, areaBottom - areaTop);
         boxesShown = 0;
         for (var b : boxes) b.visible = false;
         for (int i = 0; i < all2.size(); i++) {
@@ -274,6 +279,15 @@ public final class NeoplexScreen extends Screen {
                 y += LandMap.render(g, font, left, y, w, mx, my, b.map.value(), b.map.label(), areaTop, areaBottom);
                 mapEnd = y;
                 y = tiles(g, b.rows, y);
+            } else if (i == beside) { // the small boxes on the left, the money log on the right
+                int hw = (w - GAP) / 2, sy = y;
+                draw(g, all2.get(all2.size() - 1), left + w - hw, hw, y, sideH);
+                for (; i < all2.size() - 1; i++) {
+                    int h = i == all2.size() - 2 ? y + sideH - sy : height(all2.get(i), hw);
+                    draw(g, all2.get(i), left, hw, sy, h);
+                    sy += h + GAP;
+                }
+                y += sideH + GAP;
             } else if (b.half && i + 1 < all2.size() && all2.get(i + 1).half) { // two small boxes share a line
                 Box b2 = all2.get(++i);
                 int hw = (w - GAP) / 2, h = Math.max(height(b, hw), height(b2, hw));
@@ -322,6 +336,7 @@ public final class NeoplexScreen extends Screen {
             hits.add(new Hit(bx, top - 12, cx, top + 4, () -> run(a.command())));
             cx = bx - 4;
         }
+        if (data.tabs().get(tab).title().equals("Status") && backRow == null) cx = cornerPicker(g, cx, top - 12, mx, my);
         if (!tight) title(g, left, top - 13, cx - left - 8);
         // the folder's bottom edge: Back on the left, the page's main button on the right
         int ey = fy + fh - 10, edgeEnd = fx + 18;
@@ -342,9 +357,48 @@ public final class NeoplexScreen extends Screen {
         if (asking != null) drawConfirm(g, mx0, my0);
     }
 
+    /** The corner display's size and place: two sizes, and a small screen with four corners to click. Only on your own game. Where the title line's free part ends now. */
+    private int cornerPicker(GuiGraphics g, int right, int y, int mx, int my) {
+        int w = 30, h = 16, x = right - w;
+        rounded(g, x, y, w, h, TAN_DARK);
+        rounded(g, x + 1, y + 1, w - 2, h - 2, WHITE);
+        ClientConfig.Corner now = ClientConfig.CORNER.get();
+        for (ClientConfig.Corner c : ClientConfig.Corner.values()) {
+            boolean l = c.name().endsWith("LEFT"), t = c.name().startsWith("TOP");
+            int hx = l ? x : x + w / 2, hy = t ? y : y + h / 2, cx = l ? x + 2 : x + w - 12, cy = t ? y + 2 : y + h - 7;
+            boolean over = mx >= hx && mx < hx + w / 2 && my >= hy && my < hy + h / 2;
+            g.fill(cx, cy, cx + 10, cy + 5, c == now && StatusDisplay.shown() ? CORAL : over ? TAN_DARK : TAN);
+            if (over) tip = List.of(MenuPayload.tc(c.name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ')));
+            hits.add(new Hit(hx, hy, hx + w / 2 - 1, hy + h / 2 - 1, () -> showDisplay(ClientConfig.CORNER, c)));
+        }
+        x -= 2;
+        for (ClientConfig.Size size : new ClientConfig.Size[] {ClientConfig.Size.BIG, ClientConfig.Size.COMPACT}) {
+            String label = MenuPayload.tc(size.name().toLowerCase(java.util.Locale.ROOT));
+            int bw = font.width(label) + 14, bx = x - 4 - bw;
+            pill(g, bx, y, bw, h, label, size == ClientConfig.SIZE.get() && StatusDisplay.shown(), mx >= bx && mx < bx + bw && my >= y && my < y + h);
+            hits.add(new Hit(bx, y, bx + bw - 1, y + h - 1, () -> showDisplay(ClientConfig.SIZE, size)));
+            x = bx;
+        }
+        int tw = Math.round(font.width("Corner Display") * 0.75f);
+        smallText(g, "Corner Display", x - 6 - tw, y + 5, GREY);
+        return x - 6 - tw;
+    }
+
+    private static <T extends Enum<T>> void showDisplay(net.neoforged.neoforge.common.ModConfigSpec.EnumValue<T> setting, T value) {
+        setting.set(value);
+        ClientConfig.MODE.set(ClientConfig.Mode.COMPACT); // also brings it back if it was hidden
+        ClientConfig.SPEC.save();
+    }
+
     /** What the title line says: the page's name, and a few small words after it. */
     private String pageTitle = "", pageInfo = "";
     static NeoplexScreen current;
+
+    @Override
+    public void removed() {
+        if (current == this) current = null;
+        super.removed();
+    }
     /** Every page has the same spots: Back at the folder's bottom left, the main button at its bottom right, choices on the title's line. */
     private MenuPayload.Row edgeAction, backRow;
     private final List<MenuPayload.Row> choices = new ArrayList<>();
@@ -433,6 +487,26 @@ public final class NeoplexScreen extends Screen {
         return out;
     }
 
+    /** Where the small boxes beside the Status page's money log start; -1 on every other page. */
+    private int besideLog(List<Box> all) {
+        int i = all.size() - 1;
+        if (tab != 0 || backRow != null || i < 1 || !all.get(i).half || !all.get(i).title.equals(MenuPayload.LOG)) return -1;
+        while (i > 0 && all.get(i - 1).half) i--;
+        return i < all.size() - 1 ? i : -1;
+    }
+
+    /** Keeps as many of the log's newest lines as fit without scrolling, 3 at least under the debt total and the link to all of them. The height both sides get. */
+    private int fitLog(List<Box> all, int from, int w, int room) {
+        int hw = (w - GAP) / 2, stack = -GAP;
+        Box log = all.get(all.size() - 1);
+        for (int i = 0; i < all.size() - 1; i++) {
+            if (i < from) room -= GAP + height(all.get(i), w);
+            else stack += GAP + height(all.get(i), hw);
+        }
+        while (log.rows.size() > 5 && height(log, hw) > Math.max(room, stack)) log.rows.remove(log.rows.size() - 1);
+        return Math.max(stack, height(log, hw));
+    }
+
     private static final int SLOT = 18, STOCK_W = 62;
     private final Map<String, List<String[]>> slotCache = new java.util.HashMap<>();
     /** "5/320" on a slot: what's in stock and what's normal. Null for a price. */
@@ -465,6 +539,7 @@ public final class NeoplexScreen extends Screen {
             switch (r.kind()) {
                 case MenuPayload.NOTE -> y += noteLines(r.label(), iw).size() * NOTE_H + 5;
                 case MenuPayload.CHART -> y += 84;
+                case MenuPayload.VINTAGES -> y += 28;
                 case MenuPayload.BUTTON, MenuPayload.ACTION -> {
                     int x = 0;
                     for (; i < b.rows.size() && isButton(b.rows.get(i)); i++) {
@@ -504,7 +579,10 @@ public final class NeoplexScreen extends Screen {
                 String label = verb(b.action.label(), b.title);
                 int bw = font.width(label) + 16;
                 drawButton(g, label, b.action.command(), x + w - 3 - bw, y0 + 2, bw, 14, v.mx, v.my, v.top, v.bottom);
-            } else if (!b.info.isEmpty()) g.drawString(font, b.info, right - font.width(b.info), y0 + 5, value(b.infoColor), false);
+            } else if (!b.info.isEmpty()) {
+                String info = dev.neoplex.core.rules.PlexSign.in(b.info);
+                g.drawString(font, info, right - font.width(info), y0 + 5, value(b.infoColor), false);
+            }
             y = y0 + HEAD + 5;
         }
         if (b.slots != null) for (int i = 0, n = perLine(w, b.cell); i < (b.cell == SLOT ? (b.slots.size() + n - 1) / n * n : b.slots.size()); i++) { // full lines, like a chest's, empty slots at the end
@@ -515,20 +593,31 @@ public final class NeoplexScreen extends Screen {
             g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, SLOT_FILL);
             if (i >= b.slots.size()) continue;
             String[] s = b.slots.get(i);
-            ItemStack it = icon(s[0]);
+            var sk = dev.neoplex.core.rules.MarketGroups.decodeSlotKey(s[0]);
+            int idx = dev.neoplex.core.rules.MarketGroups.cycleIndex(net.minecraft.Util.getMillis(), sk.members().size());
+            String shownId = sk.members().isEmpty() ? s[0] : sk.members().get(idx);
+            ItemStack it = icon(shownId);
             long[] low = stockOf(s[1]);
             g.renderItem(it, sx + 1, sy + 1);
             if (v.over(sx, sy, b.cell, SLOT)) {
                 g.pose().pushPose(); g.pose().translate(0, 0, 200);
                 g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0x80FFFFFF);
                 g.pose().popPose();
-                tip = low == null ? List.of(it.getHoverName().getString(), s[1])
-                        : List.of(it.getHoverName().getString(), "In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()), "Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
+                String title = sk.isGroup() ? sk.groupName() : it.getHoverName().getString();
+                List<String> lines = new ArrayList<>();
+                lines.add(title);
+                if (low == null) lines.add(dev.neoplex.core.rules.PlexSign.in(s[1]));
+                else {
+                    lines.add("In Stock: " + StockMath.amount(low[0], it.getMaxStackSize()));
+                    lines.add("Normal: " + StockMath.amount(low[1], it.getMaxStackSize()));
+                }
+                if (sk.isGroup()) lines.add("Variant (" + (idx + 1) + "/" + sk.members().size() + "): " + it.getHoverName().getString());
+                tip = lines;
             }
             int of = s[1].indexOf(" for "); // "64 for 16 Plex": 64 trade at once, shown like a stack's count
             if (of > 0) LecternScreen.count(g, s[1].substring(0, of), sx + 1, sy + 1);
             else if (low != null) smallText(g, brief(low[0]) + "/" + brief(low[1]), sx + SLOT + 2, sy + 6, value(low[0] == 0 ? 0xFF6B5E : 0xFF8559));
-            hit(sx, sy, b.cell, SLOT, b.open + s[0]);
+            hit(sx, sy, b.cell, SLOT, b.open + sk.canonical());
         }
         for (int i = 0; i < b.rows.size(); i++) {
             MenuPayload.Row r = b.rows.get(i);
@@ -553,7 +642,8 @@ public final class NeoplexScreen extends Screen {
                         end -= 6;
                     }
                     g.drawString(font, r.label(), lx, y + 6, GREY, false);
-                    String t = fit(r.value(), end - lx - font.width(r.label()) - 10);
+                    String rv = r.label().equals("Bank") || r.label().equals("Purse") ? dev.neoplex.core.rules.PlexSign.balance(r.value()) : dev.neoplex.core.rules.PlexSign.in(r.value());
+                    String t = fit(rv, end - lx - font.width(r.label()) - 10);
                     g.drawString(font, t, end - font.width(t), y + 6, value(r.color()), false);
                     y += ROW_H;
                 }
@@ -566,7 +656,7 @@ public final class NeoplexScreen extends Screen {
                     if (!ic.isEmpty()) { g.renderItem(ic, left, y + 1); lx += 22; }
                     g.drawString(font, r.label(), lx, y + 6, hover ? CORAL_TEXT : INK, false);
                     g.drawString(font, "\u203a", right - font.width("\u203a"), y + 6, hover ? CORAL_TEXT : DIM, false);
-                    String t = fit(r.value(), right - 10 - lx - font.width(r.label()) - 10);
+                    String t = fit(dev.neoplex.core.rules.PlexSign.in(r.value()), right - 10 - lx - font.width(r.label()) - 10);
                     g.drawString(font, t, right - 10 - font.width(t), y + 6, value(r.color()), false);
                     hit(x + 3, y, w - 6, ROW_H, r.command());
                     y += ROW_H;
@@ -587,7 +677,7 @@ public final class NeoplexScreen extends Screen {
                     y += 24;
                 }
                 case MenuPayload.NOTE -> { // explanations: smaller and grey
-                    for (FormattedCharSequence line : noteLines(r.label(), iw)) { smallText(g, line, left, y + 3, GREY); y += NOTE_H; }
+                    for (FormattedCharSequence line : noteLines(r.label(), iw)) { smallText(g, line, left, y + 3, r.color() == 0 ? GREY : INK); y += NOTE_H; }
                     y += 5;
                 }
                 case MenuPayload.INPUT -> {
@@ -611,6 +701,15 @@ public final class NeoplexScreen extends Screen {
                 case MenuPayload.SWATCH -> { swatches(g, r, left, y + 2); y += 24; }
                 case MenuPayload.BAR -> { bar(g, r, left, iw, y); y += 24; }
                 case MenuPayload.CHART -> { chart(g, r, left, iw, y); y += 84; }
+                case MenuPayload.VINTAGES -> {
+                    if (what(g, right - 12, y0 + 2, v.mx, v.over(right - 12, y0 + 2, 12, 12) ? v.my : -1)) tip = List.of(r.label().split("\n"));
+                    String[] f = r.value().split(",");
+                    int[] vintages = new int[f.length];
+                    long[] pays = new long[f.length];
+                    for (int k = 0; k < f.length; k++) { String[] p = f[k].split("="); vintages[k] = Integer.parseInt(p[0]); pays[k] = Long.parseLong(p[1]); }
+                    vintages(g, vintages, pays, left, y + 1, iw);
+                    y += 28;
+                }
                 default -> y += 24;
             }
         }
@@ -679,7 +778,7 @@ public final class NeoplexScreen extends Screen {
         g.drawString(MenuFont.at(1.5f), nm, 0, 0, INK, false);
         g.pose().popPose();
         if (!b.you.value().isEmpty()) stamp(g, b.you.value(), value(b.you.color()) == INK ? GREY : value(b.you.color()), x + w, cy, v.mx, v.my);
-        int ex = nx; // anything but the main button (Pay Debt) under the name
+        int ex = nx; // anything but the main button under the name
         for (MenuPayload.Row a : acts) {
             int bw = font.width(a.label()) + 20;
             drawButton(g, a.label(), a.command(), ex, cy + 5, bw, 16, v.mx, v.my, v.top, v.bottom);
@@ -732,6 +831,40 @@ public final class NeoplexScreen extends Screen {
         smallText(g, "Normal", bx + bw / 2 - 12, by + 12, DIM);
     }
 
+    /** What each Vintage sells for: a line of small boxes, the Vintage over its price. From the last one on, the price stays. */
+    static void vintages(GuiGraphics g, int[] v, long[] pays, int left, int y, int w) {
+        int n = Math.min(v.length, pays.length);
+        if (n <= 0) return;
+        int minBw = (w + 2) / n - 2;
+        String widest = "Vintage " + v[n - 1] + (n > 1 ? "+" : "");
+        boolean fullWord = Math.round(MenuFont.at(1).width(widest) * 0.75f) <= minBw - 2;
+        for (int k = 0; k < n; k++) {
+            int x = left + k * (w + 2) / n, bw = left + (k + 1) * (w + 2) / n - 2 - x;
+            g.fill(x, y, x + bw, y + 23, TAN);
+            g.fill(x + 1, y + 1, x + bw - 1, y + 22, 0xFFF3EADB);
+            String label = v[k] == 0 ? "Fresh" : (fullWord ? "Vintage " : "") + v[k] + (k == n - 1 ? "+" : "");
+            middle(g, label, x, y + 3, bw, GREY);
+            middle(g, String.format(java.util.Locale.ROOT, "%,d", pays[k]), x, y + 12, bw, INK);
+        }
+    }
+
+    /** Words in the middle of a small box, smaller when they don't fit. */
+    private static void middle(GuiGraphics g, String s, int x, int y, int w, int color) {
+        var f = MenuFont.at(1);
+        if (f.width(s) <= w - 4) g.drawString(f, s, x + (w - f.width(s) + 1) / 2, y, color, false);
+        else smallText(g, s, x + (w - Math.round(f.width(s) * 0.75f) + 1) / 2, y + 1, color);
+    }
+
+    /** A little ? to hover for an explanation. */
+    static boolean what(GuiGraphics g, int x, int y, int mx, int my) {
+        boolean hover = mx >= x && mx < x + 12 && my >= y && my < y + 12;
+        rounded(g, x, y, 12, 12, TAN_DARK);
+        rounded(g, x + 1, y + 1, 10, 10, hover ? 0xFFFFECE2 : WHITE);
+        var f = MenuFont.at(1);
+        g.drawString(f, "?", x + (12 - f.width("?") + 1) / 2, y + 2, CORAL_TEXT, false);
+        return hover;
+    }
+
     /** The last week's price, drawn like the market's own graph: a coral line, shaded underneath, and the price at any point on hover. */
     private void chart(GuiGraphics g, MenuPayload.Row r, int left, int w, int y) {
         String[] f = r.value().split(",", -1);
@@ -767,7 +900,7 @@ public final class NeoplexScreen extends Screen {
                 if (!Double.isNaN(v[k])) {
                     g.fill(view.mx, y, view.mx + 1, y + ch, GREY);
                     int hours = (v.length - 1 - k) * 168 / v.length;
-                    tip = List.of((times > 1 ? times + " for " : "") + unit(v[k], times) + " Plex", hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
+                    tip = List.of(dev.neoplex.core.rules.PlexSign.in((times > 1 ? times + " for " : "") + unit(v[k], times) + (r.color() < 0 ? "" : " Plex")), hours < 1 ? "Now" : hours < 24 ? hours + (hours == 1 ? " Hour Ago" : " Hours Ago") : hours / 24 + (hours / 24 == 1 ? " Day Ago" : " Days Ago"));
                 }
             }
         }
@@ -876,8 +1009,8 @@ public final class NeoplexScreen extends Screen {
     }
 
     /** Smaller grey text for the less important bits. */
-    void smallText(GuiGraphics g, String s, int x, int y, int color) { smallText(g, Component.literal(s).getVisualOrderText(), x, y, color); }
-    void smallText(GuiGraphics g, FormattedCharSequence s, int x, int y, int color) {
+    static void smallText(GuiGraphics g, String s, int x, int y, int color) { smallText(g, Component.literal(s).getVisualOrderText(), x, y, color); }
+    static void smallText(GuiGraphics g, FormattedCharSequence s, int x, int y, int color) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(0.75f, 0.75f, 1f);
@@ -993,7 +1126,7 @@ public final class NeoplexScreen extends Screen {
         g.pose().translate(0, 0, 400);
         g.fill(0, 0, width, height, 0x99000000);
         int bw = Math.min(300, width - 40);
-        var body = new ArrayList<>(font.split(Component.literal(asking[1]), bw - 24));
+        var body = new ArrayList<>(font.split(Component.literal(dev.neoplex.core.rules.PlexSign.in(asking[1])), bw - 24));
         int maxLines = Math.max(1, (height - 20 - 34 - 44) / 11); // always fits on screen
         while (body.size() > maxLines) body.remove(body.size() - 1);
         int bh = 34 + body.size() * 11 + 14 + 18 + 12;
@@ -1022,10 +1155,12 @@ public final class NeoplexScreen extends Screen {
 
     private void submitInput(int n) {
         String text = boxes.get(n).getValue().trim();
-        if (boxCommands.get(n).startsWith(MenuPayload.PAGE)) searched = text;
-        else if (text.isEmpty() || amounts.contains(boxes.get(n)) && text.matches("0+")) return; // no Plex at all; a setting can be 0
+        if (isSearch(boxCommands.get(n))) searched = text;
+        else if (text.isEmpty() || amounts.contains(boxes.get(n)) && boxCommands.get(n).startsWith(MenuPayload.CONFIRM) && text.matches("0+")) return; // no Plex at all; a setting can be 0
         boxes.get(n).setFocused(false);
+        if (boxCommands.get(n).startsWith(MenuPayload.CONFIRM)) text = text.replace('|', '/'); // it splits the question from the command
         run(boxCommands.get(n).replace("{}", text));
+        if (boxCommands.get(n).startsWith("opm ")) { boxes.get(n).setValue(""); boxes.get(n).setFocused(true); } // ready for the next message
     }
 
     private final Map<String, Long> hoverSince = new HashMap<>();
@@ -1116,15 +1251,16 @@ public final class NeoplexScreen extends Screen {
 
     /** A small paper note by the mouse: first line in ink, the rest grey. */
     void tooltip(GuiGraphics g, List<String> lines, int mx, int my) {
+        List<String> shown = lines.stream().map(dev.neoplex.core.rules.PlexSign::in).toList();
         int tw = 0;
-        for (String l : lines) tw = Math.max(tw, font.width(l));
-        int th = lines.size() * 10 + 6, tx = mx + 12, ty = my - 4;
+        for (String l : shown) tw = Math.max(tw, font.width(l));
+        int th = shown.size() * 10 + 6, tx = mx + 12, ty = my - 4;
         if (tx + tw + 10 > width) tx = mx - tw - 18;
         if (ty + th + 4 > height) ty = height - th - 4;
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         note(g, tx - 2, ty - 3, tw + 14, th + 6, tipColor == 0 ? CORAL : tipColor);
-        for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), tx + 7, ty + 3 + i * 10, i == 0 ? INK : GREY, false);
+        for (int i = 0; i < shown.size(); i++) g.drawString(font, shown.get(i), tx + 7, ty + 3 + i * 10, i == 0 ? INK : GREY, false);
         g.pose().popPose();
     }
 
@@ -1157,6 +1293,7 @@ public final class NeoplexScreen extends Screen {
     void reply(Component message) {
         String text = message.getString();
         if (text.startsWith("\u258D")) text = text.substring(1).stripLeading(); // the chat marker has no glyph here
+        if (page.equals("teamchat") && text.startsWith("[")) return; // a team message, already in the list
         reply = Component.literal(text);
         replyAt = net.minecraft.Util.getMillis();
     }
@@ -1184,9 +1321,9 @@ public final class NeoplexScreen extends Screen {
     private void send(String command) {
         if (minecraft == null || minecraft.player == null || command.isEmpty()) return;
         minecraft.player.connection.sendCommand(command);
-        if (command.startsWith("gov building ") && (command.contains(" mark ") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
-        if (command.startsWith("land buy") || command.startsWith("land split picked") || command.startsWith("land join picked") || command.startsWith("land sell") || (command.startsWith("gov building ") && (command.startsWith("gov building new ") || command.endsWith(" extend")))) { LandMap.clearPicked(); page = LandMap.page(); }
-        if (command.startsWith("gov building new ")) page = ""; // back to the list, where the new building shows
+        if (command.startsWith("gov building ") && (command.startsWith("gov building newbox ") || command.contains(" mark ") || command.endsWith(" resize") || command.endsWith(" showplot") || command.endsWith(" areas"))) { onClose(); return; } // the rest happens in the world
+        if (command.startsWith("land buy") || command.startsWith("land split picked") || command.startsWith("land join picked") || command.startsWith("land sell")) { LandMap.clearPicked(); page = LandMap.page(); }
+        if (command.startsWith("gov land ")) { LandMap.clearPicked(); if (tab == 1) page = LandMap.page(); }
         refreshIn = 6; // ask for fresh numbers once the command has run
     }
 

@@ -15,7 +15,7 @@ public final class PlayerRecord {
     public final java.util.List<String> notices = new java.util.ArrayList<>(); // "millis|text", newest last, for the menu's Notices
     public boolean cashFirst;         // pay with carried coins before the bank (player preference, set at a bank)
     public boolean debtRevocation;    // the queued switch to Plunderer is because of death debt (cancelled once it's paid)
-    public long debt;                 // spurs owed to the government
+    public long debt;                 // how far the bank is below zero, owed to the government (never above 0 while the bank holds money)
     public long vanishDebt;           // part of debt from death costs or insurance: it disappears when repaid
     public long ledgerBalance;        // bank balance when the built-in ledger backend is used
     public ListTag keptInventory;     // Protected death: items held until respawn (null = none)
@@ -33,6 +33,10 @@ public final class PlayerRecord {
     public long feeDay = -1;          // epoch day the protection fee was last charged
     public int freeDays;              // new Settlers: insured days still free
     public final java.util.TreeMap<Long, Integer> activeMinutes = new java.util.TreeMap<>(); // epoch day -> active (not AFK) minutes, last 8 days
+    public int insuranceWait;         // minutes played since an insurance the bank couldn't cover came due
+    public long insuranceDue;         // insurance not paid yet (0 = none); its day is already in feeDay
+    public boolean passUsed;          // the one insurance a death puts on the debt was used; paying one from the bank gives it back
+    public final MoneyLog log = new MoneyLog();
     public long lastCarried;          // coins carried when last seen (for the price level's average balance)
 
     public int activeToday(long today) { return activeMinutes.getOrDefault(today, 0); }
@@ -74,6 +78,9 @@ public final class PlayerRecord {
         t.putFloat("keptProgress", keptProgress);
         t.putLong("feeDay", feeDay);
         if (freeDays > 0) t.putInt("freeDays", freeDays);
+        if (insuranceDue > 0) { t.putLong("insuranceDue", insuranceDue); t.putInt("insuranceWait", insuranceWait); }
+        if (passUsed) t.putBoolean("passUsed", true);
+        t.put("moneyLog", saveLog());
         t.putLong("debt", debt);
         t.putLong("vanishDebt", vanishDebt);
         t.putLong("ledger", ledgerBalance);
@@ -112,6 +119,10 @@ public final class PlayerRecord {
         r.keptProgress = t.getFloat("keptProgress");
         r.feeDay = t.contains("feeDay") ? t.getLong("feeDay") : -1;
         r.freeDays = t.getInt("freeDays");
+        r.insuranceDue = t.getLong("insuranceDue");
+        r.insuranceWait = t.getInt("insuranceWait");
+        r.passUsed = t.getBoolean("passUsed");
+        r.loadLog(t.getCompound("moneyLog"));
         r.debt = t.getLong("debt");
         r.vanishDebt = Math.min(r.debt, t.getLong("vanishDebt"));
         r.ledgerBalance = t.getLong("ledger");
@@ -127,5 +138,30 @@ public final class PlayerRecord {
         for (String k : act.getAllKeys()) { try { r.activeMinutes.put(Long.parseLong(k), act.getInt(k)); } catch (NumberFormatException ignored) {} }
         r.lastCarried = t.getLong("lastCarried");
         return r;
+    }
+
+    private CompoundTag saveLog() {
+        CompoundTag t = new CompoundTag();
+        ListTag l = new ListTag();
+        for (MoneyLog.Entry e : log.entries) l.add(net.minecraft.nbt.StringTag.valueOf(e.write()));
+        t.put("entries", l);
+        CompoundTag days = new CompoundTag();
+        log.days.forEach((day, kinds) -> { CompoundTag d = new CompoundTag(); kinds.forEach(d::putLong); days.put(Long.toString(day), d); });
+        t.put("days", days);
+        t.putLong("debtPaid", log.debtPaid);
+        return t;
+    }
+
+    private void loadLog(CompoundTag t) {
+        ListTag l = t.getList("entries", Tag.TAG_STRING);
+        for (int i = 0; i < l.size(); i++) { MoneyLog.Entry e = MoneyLog.Entry.read(l.getString(i)); if (e != null) log.entries.add(e); }
+        CompoundTag days = t.getCompound("days");
+        for (String k : days.getAllKeys()) {
+            CompoundTag d = days.getCompound(k);
+            java.util.TreeMap<String, Long> kinds = new java.util.TreeMap<>();
+            for (String kind : d.getAllKeys()) kinds.put(kind, d.getLong(kind));
+            try { log.days.put(Long.parseLong(k), kinds); } catch (NumberFormatException ignored) {}
+        }
+        log.debtPaid = t.getLong("debtPaid");
     }
 }

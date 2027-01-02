@@ -77,8 +77,8 @@ public final class StockMath {
         return f.format(v);
     }
 
-    /** "1,234 Plex" as "1,234.00 Plex", for the corner display. Only looks: money is whole. Anything else stays as it is. */
-    public static String cents(String amount) { return amount.replaceFirst("^([\\d,]*\\d)(?= ?$| \\D)", "$1.00"); }
+    /** "1,047" as a number. */
+    public static long whole(String digits) { try { return Long.parseLong(digits.replace(",", "")); } catch (NumberFormatException e) { return 0; } }
 
     /** What a list shows beside an item: the price of one, or of a whole bundle, which is whole like all money and never looks free. */
     public static double shown(double price, int bundle) { return bundle <= 1 || price <= 0 ? price : Math.max(1, Math.round(price * bundle)); }
@@ -93,6 +93,31 @@ public final class StockMath {
 
     /** An age bonus on a sale, rounded down, so selling one at a time never earns more than selling a stack. */
     public static long agedBonus(long payout, double bonus) { return (long) Math.floor(payout * bonus + 1e-9); }
+
+    /** The first Vintage with the biggest age bonus, or 0 when age pays nothing. */
+    public static int topVintage(double perVintage, double mostBonus) {
+        return perVintage <= 0 || mostBonus <= 0 ? 0 : (int) Math.max(1, Math.ceil(mostBonus / perVintage - 1e-9));
+    }
+
+    /** "50 Minutes", "1 Hour", "1 Hour 40 Minutes". */
+    public static String span(long minutes) {
+        long h = minutes / 60, m = minutes % 60;
+        String a = h == 0 ? "" : h + (h == 1 ? " Hour" : " Hours"), b = m == 0 && h > 0 ? "" : m + (m == 1 ? " Minute" : " Minutes");
+        return a.isEmpty() ? b : b.isEmpty() ? a : a + " " + b;
+    }
+
+    /**
+     * The Vintages a price list shows: 0 (fresh) up to the one where the age bonus stops growing. When that's more than fit
+     * in {@code columns}, evenly spread ones, both ends included. Empty when age pays nothing.
+     */
+    public static int[] vintages(double perVintage, double mostBonus, int columns) {
+        double top = topVintage(perVintage, mostBonus);
+        if (top == 0) return new int[0];
+        int n = (int) Math.min(top, columns - 1);
+        int[] v = new int[n + 1];
+        for (int k = 0; k <= n; k++) v[k] = (int) Math.round(top * k / n);
+        return v;
+    }
 
     private StockMath() {}
 }

@@ -48,12 +48,16 @@ func newUI(l *launcher) *ui {
 }
 
 type view struct {
-	phase                          phase
-	progress                       core.Progress
-	err                            *core.UserError
-	note, installed, latest, newer string
-	options                        []core.Option
-	picking                        bool
+	phase                                                    phase
+	progress                                                 core.Progress
+	err                                                      *core.UserError
+	note, installed, installedHash, latest, latestHash, newer string
+	options                                                  []core.Option
+	picking                                                  bool
+}
+
+func (v view) hasUpdate() bool {
+	return core.HasPackUpdate(v.installed, v.installedHash, v.latest, v.latestHash)
 }
 
 // minecraft is the game version, which the pack names once it's been read.
@@ -67,7 +71,7 @@ func (u *ui) snapshot() view {
 	m := &u.l.m
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return view{m.phase, m.progress, m.err, m.note, m.installed, m.latest, m.newer, m.options, m.picking}
+	return view{m.phase, m.progress, m.err, m.note, m.installed, m.installedHash, m.latest, m.latestHash, m.newer, m.options, m.picking}
 }
 
 // layout reads the clicks, then draws the window.
@@ -83,9 +87,13 @@ func (u *ui) layout(gtx layout.Context) layout.Dimensions {
 	v := u.snapshot()
 	u.whimsy.tick(gtx, v.phase)
 	s := u.screen(gtx, v)
+	subtitle := "NeoForge " + u.minecraft() + " Server"
+	if core.IsBeta() {
+		subtitle = "NeoForge " + u.minecraft() + " Beta"
+	}
 	w := look.Window{
 		Picture: func(gtx layout.Context) layout.Dimensions {
-			return u.Picture(gtx, "NeoForge "+u.minecraft()+" Server", u.whimsy.overlay)
+			return u.Picture(gtx, subtitle, u.whimsy.overlay)
 		},
 		Status: func(gtx layout.Context) layout.Dimensions { return u.status(gtx, v, s) },
 		Main:   u.MainButton(s.click, s.label, s.quiet),
@@ -133,7 +141,7 @@ func (u *ui) handle(gtx layout.Context, v view) {
 		u.l.open(v.err.URL)
 	}
 	if u.update.Clicked(gtx) {
-		u.l.open(core.ReleasesURL)
+		u.l.open(core.ReleasesPageURL())
 	}
 	for _, k := range u.links {
 		if k.click.Clicked(gtx) {
@@ -189,7 +197,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		switch {
 		case v.installed == "":
 			s.label, s.click = "Install", &u.renew
-		case v.latest != "" && v.latest != v.installed:
+		case v.hasUpdate():
 			s.label = "Update"
 			s.click = &u.renew
 		}
@@ -206,7 +214,7 @@ func (u *ui) screen(gtx layout.Context, v view) screen {
 		s.title, s.wide = v.err.Msg, true
 		if v.err.Err != nil {
 			s.tone, s.label = look.Red, "Retry"
-			if v.installed == "" || v.latest != "" && v.latest != v.installed {
+			if v.installed == "" || v.hasUpdate() {
 				s.click = &u.renew
 			}
 			s.body = look.Short(v.err.Err.Error())
@@ -316,7 +324,7 @@ func (u *ui) footer(gtx layout.Context, v view) layout.Dimensions {
 		add(&u.update, "New launcher "+v.newer, look.CoralText)
 	}
 	kids = append(kids, layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
-		return u.Version(gtx, v.installed, v.latest)
+		return u.Version(gtx, v.installed, v.latest, v.hasUpdate())
 	}))
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
 }

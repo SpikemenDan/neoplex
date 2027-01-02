@@ -177,7 +177,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         }
         int dw = edgeWidth("Done", false);
         edge(g, x + W - 16 - dw, ey, "Done", false, px, py, this::onClose);
-        if (!say.isEmpty() && net.minecraft.Util.getMillis() - saidAt < 6000) said(g, x, ey);
+        if (!say.isEmpty() && net.minecraft.Util.getMillis() - saidAt < 6000) said(g, x + 16 + (data.getInt("take") >= 0 ? edgeWidth("Take Book", true) + 6 : 0), x + W - 22 - dw, ey);
         if (asking) ask(g, mx, my);
         else if (tip != null) note(g, mx, my);
     }
@@ -228,8 +228,9 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         long[] cost = picked.getLongArray("cost");
         int slot = picked.getInt("slot");
         boolean some = picked.getInt("left") < 0 || picked.getInt("left") >= picked.getInt("bundle"), afford = data.getLong("cash") >= cost[0];
-        String note = !some ? "Only " + stock(picked.getInt("left"), item(good)) + " left" : !afford ? "Not enough cash" : picked.getString("extra");
-        amounts(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, some && afford, mx, my,
+        String below = data.getString("below"); // why this counter won't sell to the player, or nothing
+        String note = !below.isEmpty() ? below : !some ? "Only " + stock(picked.getInt("left"), item(good)) + " left" : !afford ? "Not enough cash" : picked.getString("extra");
+        amounts(g, x, foot + 20, w, "Buy ", n, cost, "Costs ", note, below.isEmpty() && some && afford, mx, my,
                 k -> press(slot, k == 1 && n.length > 2 ? 1 : 0, k > 0 && k == n.length - 1 ? ClickType.QUICK_MOVE : ClickType.PICKUP));
     }
 
@@ -281,15 +282,17 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
             g.renderItemDecorations(font, st, gx + 1, gy + 1, ""); // its wear
             if (st.getCount() > 1) count(g, String.valueOf(st.getCount()), gx + 1, gy + 1);
             if (!sells) { g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(gx + 1, gy + 1, gx + 17, gy + 17, 0xB8EFE5D6); g.pose().popPose(); }
-            if (hover) tip = List.of(st.getHoverName(), Component.literal(sells ? units(o, 1) : o.getString("why")));
+            if (hover) tip = List.of(o.getInt("vintage") > 0 ? Component.literal(st.getHoverName().getString() + ", Vintage " + o.getInt("vintage")) : st.getHoverName(), Component.literal(sells ? units(o, 1) : o.getString("why")));
             int k = i;
             hits.add(new Hit(gx, gy, 18, 18, () -> { pick(first, k); if (sells && hasShiftDown()) press(first + k, 0, ClickType.QUICK_MOVE); }));
         }
         int foot = y + PAGE_H - FOOT;
         g.fill(x, foot + 2, x + w, foot + 3, NeoplexScreen.TAN);
         if (stack < 0) { if (!picked) wrap(g, "Nothing to sell here.", x, foot + 9, w, GREY); return; }
-        text(g, cut(menu.slots.get(first + stack).getItem().getHoverName().getString(), w), x, foot + 8, INK);
         CompoundTag offer = offers.getCompound(stack);
+        String aged = offer.getInt("vintage") > 0 ? "Vintage " + offer.getInt("vintage") : "";
+        text(g, cut(menu.slots.get(first + stack).getItem().getHoverName().getString(), w - (aged.isEmpty() ? 0 : font.width(aged) + 6)), x, foot + 8, INK);
+        text(g, aged, x + w - font.width(aged), foot + 8, GREY);
         if (!offer.contains("pay")) { text(g, cut(offer.getString("why"), w), x, foot + 24, GREY); return; }
         int slot = first + stack;
         String why = !data.getBoolean("open") ? "The market is closed" : !data.getBoolean("buys") ? "This counter isn't buying" : "";
@@ -309,36 +312,28 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         return num(n) + (n == 1 ? " Unit for " : " Units for ") + plex(offer.getLongArray("pay")[k]);
     }
 
-    /** Left page of a bank: what you have, putting coins in, debt, and which money pays first. */
+    /** Left page of a bank: what you have (or how far below zero it is), putting coins in, and which money pays first. */
     private void account(GuiGraphics g, int x, int y, int w, int mx, int my) {
         heading(g, "Your Account", x, y);
-        String money = num(data.getLong("bank"));
+        long balance = data.getLong("bank") - data.getLong("debt");
+        String money = (balance < 0 ? "-" : "") + num(Math.abs(balance)) + dev.neoplex.core.rules.PlexSign.SIGN;
         g.pose().pushPose();
         g.pose().translate(x, y + 18, 0);
         g.pose().scale(2, 2, 1);
-        g.drawString(MenuFont.at(2), money, 0, 0, INK, false);
+        g.drawString(MenuFont.at(2), money, 0, 0, balance < 0 ? RED : INK, false);
         g.pose().popPose();
         text(g, "Plex", x + font.width(money) * 2 + 4, y + 25, GREY);
-        long cash = data.getLong("cash"), debt = data.getLong("debt");
+        long cash = data.getLong("cash");
         int dep = data.getInt("deposit");
         if (dep >= 0) wide(g, x, y + 40, w, cash > 0 ? "Put In All Cash: " + num(cash) : "No Cash to Put In", cash > 0, mx, my, () -> press(dep, 0, ClickType.PICKUP));
         g.fill(x, y + 65, x + w, y + 66, NeoplexScreen.TAN);
-        text(g, "Debt", x, y + 73, GREY);
-        String d = debt == 0 ? "None" : plex(debt);
-        text(g, d, x + w - font.width(d), y + 73, debt == 0 ? GREEN : RED);
-        if (debt > 0) {
-            int half = (w - 4) / 2;
-            pill(g, x, y + 85, half, "Pay " + Math.min(64, debt), false, data.getLong("bank") > 0, mx, my, () -> press(data.getInt("pay64"), 0, ClickType.PICKUP));
-            pill(g, x + half + 4, y + 85, half, "Pay All", false, data.getLong("bank") > 0, mx, my, () -> press(data.getInt("payAll"), 0, ClickType.PICKUP));
-        }
-        g.fill(x, y + 107, x + w, y + 108, NeoplexScreen.TAN);
-        text(g, "Pay Bills With", x, y + 115, GREY);
+        text(g, "Pay Bills With", x, y + 73, GREY);
         int half = (w - 4) / 2;
         boolean cashFirst = data.getBoolean("cashFirst");
         Runnable flip = () -> press(data.getInt("order"), 0, ClickType.PICKUP);
-        pill(g, x, y + 127, half, "Bank First", !cashFirst, true, mx, my, cashFirst ? flip : () -> {});
-        pill(g, x + half + 4, y + 127, half, "Cash First", cashFirst, true, mx, my, cashFirst ? () -> {} : flip);
-        if (in(mx, my, x, y + 112, w, 32)) tip = List.of(Component.literal("Fees, land, tax, fines and death costs"));
+        pill(g, x, y + 85, half, "Bank First", !cashFirst, true, mx, my, cashFirst ? flip : () -> {});
+        pill(g, x + half + 4, y + 85, half, "Cash First", cashFirst, true, mx, my, cashFirst ? () -> {} : flip);
+        if (in(mx, my, x, y + 70, w, 32)) tip = List.of(Component.literal("Fines and death costs"));
     }
 
     /** Right page of a bank: every coin with its worth, one or eight at a time. */
@@ -495,17 +490,19 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         return w;
     }
 
-    /** What the last press did, on a paper note between the two tabs. */
-    private void said(GuiGraphics g, int x, int y) {
-        String s = cut(say, W - 190);
-        int w = font.width(s) + 16, nx = x + (W - w) / 2;
+    /** What the last press did, on a paper note between the two buttons, on two lines when it's long. */
+    private void said(GuiGraphics g, int from, int to, int y) {
+        List<FormattedCharSequence> lines = font.split(Component.literal(say), to - from - 16);
+        int tw = 0, n = Math.min(2, lines.size()), h = 6 + 11 * n;
+        for (int i = 0; i < n; i++) tw = Math.max(tw, font.width(lines.get(i)));
+        int w = tw + 16, nx = from + (to - from - w) / 2, ny = Math.min(y, height - h - 2);
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
-        NeoplexScreen.note(g, nx, y, w, 17, CORAL);
-        text(g, s, nx + 9, y + 4, INK);
+        NeoplexScreen.note(g, nx, ny, w, h, CORAL);
+        for (int i = 0; i < n; i++) g.drawString(font, lines.get(i), nx + 9, ny + 4 + i * 11, INK, false);
         g.pose().popPose();
-        if (!s.equals(say) && minecraft != null) { double mx = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth(), my = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
-            if (in((int) mx, (int) my, nx, y, w, 17)) tip = List.of(Component.literal(say)); }
+        if (lines.size() > n && minecraft != null) { double mx = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth(), my = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
+            if (in((int) mx, (int) my, nx, ny, w, h)) tip = List.of(Component.literal(say)); }
     }
 
     /** What the mouse is over, on a small paper note like the Neoplex menu's. */
@@ -533,7 +530,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         g.pose().popPose();
     }
     static String unit(double v) { return dev.neoplex.core.rules.StockMath.each(v); }
-    private static String plex(long n) { return num(n) + " Plex"; }
+    private static String plex(long n) { return dev.neoplex.core.rules.PlexSign.of(n); }
     static boolean in(int mx, int my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
 
     private final java.util.Map<String, ItemStack> icons = new java.util.HashMap<>();

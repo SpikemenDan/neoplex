@@ -87,6 +87,21 @@ public final class Shipping {
         return b.toString();
     }
 
+    /** A trade port: {@code retireAt} is when it closes for good, 0 for never. */
+    public record Port(String name, String key, double pay, long retireAt) {
+        public boolean closed() { return retireAt != 0 && retireAt <= System.currentTimeMillis(); }
+    }
+
+    public static List<Port> ports(MinecraftServer server) {
+        CompoundTag ports = sub(server, "ports");
+        List<Port> out = new ArrayList<>();
+        for (String n : new java.util.TreeSet<>(ports.getAllKeys())) {
+            CompoundTag p = ports.getCompound(n);
+            out.add(new Port(n, p.getString("pos"), payRate(Warehouse.pos(p.getString("pos"))), p.getLong("retireAt")));
+        }
+        return out;
+    }
+
     /** The working port that covers this position, or null. */
     public static String portAt(MinecraftServer server, net.minecraft.world.level.Level level, BlockPos at) {
         CompoundTag ports = sub(server, "ports");
@@ -227,14 +242,16 @@ public final class Shipping {
 
     public static CompoundTag docks(MinecraftServer server) { return sub(server, "docks"); }
 
-    public static String removeDock(MinecraftServer server, ServerLevel level, BlockPos pos, String by) {
+    public static String removeDock(MinecraftServer server, ServerLevel level, BlockPos pos, String by) { return removeDock(server, Warehouse.key(level, pos), by); }
+
+    /** The same by its key, for a dock that's far away. */
+    public static String removeDock(MinecraftServer server, String key, String by) {
         CompoundTag docks = sub(server, "docks");
-        String key = Warehouse.key(level, pos);
         if (!docks.contains(key)) return "There's no dock there.";
         String name = docks.getCompound(key).getString("name");
         docks.remove(key);
         PPData.get(server).setDirty();
-        Warehouse.log(server, "[shipping] " + by + " removed " + name + "'s dock at " + pos.toShortString());
+        Warehouse.log(server, "[shipping] " + by + " removed " + name + "'s dock at " + Warehouse.pos(key).toShortString());
         return "Removed " + name + "'s dock.";
     }
 
@@ -270,7 +287,7 @@ public final class Shipping {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (st.isEmpty() || !Warehouse.tradable(st)) continue;
-                String id = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+                String id = Warehouse.pool(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
                 long want = manifest.getLong(id);
                 if (want <= 0) continue;
                 String name = st.getHoverName().getString();

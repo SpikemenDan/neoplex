@@ -34,10 +34,20 @@ public final class SafeShimmer {
     interface Claims { int kind(Minecraft mc, int cx, int cz); }
     private static Claims claims;
 
-    /** The lines around you, worked out again only when the game ticks. */
+    /** The lines around you, worked out again when you move to a new spot or once a second for claim changes. */
     private static java.util.List<BorderPath.Line> lines = java.util.List.of();
     private static long linesAt = Long.MIN_VALUE;
+    private static int lastPcx = Integer.MIN_VALUE, lastPcz = Integer.MIN_VALUE, lastBy = Integer.MIN_VALUE;
     private static Object linesIn;
+
+    static void reset() {
+        lines = java.util.List.of();
+        linesAt = Long.MIN_VALUE;
+        lastPcx = Integer.MIN_VALUE;
+        lastPcz = Integer.MIN_VALUE;
+        lastBy = Integer.MIN_VALUE;
+        linesIn = null;
+    }
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent e) {
@@ -56,9 +66,13 @@ public final class SafeShimmer {
         float time = (mc.level.getGameTime() % 2400 + e.getPartialTick().getGameTimeDeltaPartialTick(false)) / 20f;
 
         long tick = mc.level.getGameTime();
-        if (tick != linesAt || linesIn != mc.level) {
+        int pby = (int) Math.floor(me.y);
+        if (linesIn != mc.level || pcx != lastPcx || pcz != lastPcz || Math.abs(pby - lastBy) >= 2 || tick - linesAt >= 20 || tick < linesAt) {
             linesAt = tick;
             linesIn = mc.level;
+            lastPcx = pcx;
+            lastPcz = pcz;
+            lastBy = pby;
             int[][] kinds = new int[9][9]; // 0 open land, 1 Safe Zone, 2 government land
             boolean any = false;
             for (int dx = -4; dx <= 4; dx++)

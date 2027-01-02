@@ -3,6 +3,7 @@ package dev.neoplex.core.bank;
 import dev.neoplex.core.Config;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.economy.Economies;
+import dev.neoplex.core.economy.Statement;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,6 +31,27 @@ public final class CreditHooks {
             p.sendSystemMessage(dev.neoplex.core.Theme.msg("Paid " + Economies.fmt(amount) + " on credit. Debt is now "
                     + Economies.fmt(d.player(player).debt) + ", credit left " + Economies.fmt(creditLeft(player)) + "."));
         }
+    }
+
+    private static MinecraftServer live() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server != null && Economies.ready() && server.isSameThread() ? server : null;
+    }
+
+    /** A balance changed. Quiet while the world loads. */
+    public static void changed(UUID player) {
+        MinecraftServer server = live();
+        if (server != null) BankService.settle(server, player);
+    }
+
+    public static void paidIn(UUID player, long amount) {
+        MinecraftServer server = live();
+        if (server != null && !dev.neoplex.core.economy.NumismaticsEconomy.OURS) Statement.add(server, player, Statement.Kind.SHOP_SALE, amount);
+    }
+
+    public static void paidByCard(UUID player, long amount) {
+        MinecraftServer server = live();
+        if (server != null) Statement.add(server, player, Statement.Kind.SHOP, amount);
     }
 
     private CreditHooks() {}

@@ -18,6 +18,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -47,7 +48,20 @@ type Progress struct {
 	Done, Total int64
 }
 
+var hexHashRE = regexp.MustCompile(`^[0-9a-fA-F]{32,128}$`)
+
+func isHexHash(s string) bool { return hexHashRE.MatchString(s) }
+
 var client = &http.Client{
+	CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		if len(via) >= 10 {
+			return errors.New("too many redirects")
+		}
+		if req.URL.Scheme != "https" && !allowHTTP {
+			return fmt.Errorf("refusing redirect that isn't https: %s", req.URL.Redacted())
+		}
+		return nil
+	},
 	Transport: &http.Transport{
 		Proxy:                 http.ProxyFromEnvironment,
 		ResponseHeaderTimeout: 30 * time.Second,

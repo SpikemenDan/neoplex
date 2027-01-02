@@ -199,7 +199,7 @@ public final class LandAccess {
     static boolean staffOnly(MinecraftServer server, ResourceLocation dim, int cx, int cz) {
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));
         if (level == null) return true;
-        if (Buildings.at(server, level, new BlockPos(cx << 4, 0, cz << 4)) != null || GovLand.holdsGovernmentStorage(server, level, cx, cz)) return true;
+        if (Buildings.overlapsChunk(server, dim.toString(), cx, cz) || GovLand.holdsGovernmentStorage(server, level, cx, cz)) return true;
         for (String k : PPData.get(server).atms.keySet()) {
             BlockPos at = k.startsWith(dim + "|") ? Warehouse.pos(k) : null;
             if (at != null && at.getX() >> 4 == cx && at.getZ() >> 4 == cz) return true;
@@ -215,13 +215,22 @@ public final class LandAccess {
         return !actsAsServer(accessor) && staffOnly(server, dim, cx, cz);
     }
 
-    /** Containers are open to others on this government land, but not in this chunk. */
+    /** Containers are open to others on this government land, but not inside this building/vault/ATM chunk. */
     public static boolean noOpening(IPlayerConfigAPI claim, IPlayerConfigOptionSpecAPI<String> option, ResourceLocation dim, BlockPos pos) {
         if (claim == null || !isGov(claim.getPlayerId())) return false;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) return false;
         String who = claim.getEffective(option);
-        return !who.equals("N") && !who.equals("P") && options(server, What.CHESTS).contains(option)
-                && staffOnly(server, dim, pos.getX() >> 4, pos.getZ() >> 4);
+        if (who.equals("N") || who.equals("P") || !options(server, What.CHESTS).contains(option)) return false;
+        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));
+        if (level == null || Buildings.at(server, level, pos) != null) return true;
+        int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
+        if (GovLand.holdsGovernmentStorage(server, level, cx, cz)) return true;
+        for (String k : PPData.get(server).atms.keySet()) {
+            BlockPos at = k.startsWith(dim + "|") ? Warehouse.pos(k) : null;
+            if (at != null && at.getX() >> 4 == cx && at.getZ() >> 4 == cz) return true;
+        }
+        return false;
     }
 
     /** An admin in one of the Open Parties and Claims admin modes. */

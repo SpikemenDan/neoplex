@@ -175,6 +175,8 @@ public final class Plots {
         var server = p.getServer();
         Quote q = quote(p, wanted);
         if (!q.ok()) return q.error();
+        String below = dev.neoplex.core.bank.BankService.refuse(server, p.getUUID(), "buy land");
+        if (below != null) return below;
         if (!Payments.canAfford(server, p, q.total(), Treasury.LAND))
             return "That costs " + Economies.fmt(q.total()) + ", and you can't afford it.";
         UUID me = p.getUUID();
@@ -209,7 +211,7 @@ public final class Plots {
             BUSY.set(false);
             Outskirts.forget(); // claims made straight through the API skip the claim listener
         }
-        if (paid > 0) Payments.chargeWithDebt(server, me, p, paid, Treasury.LAND);
+        if (paid > 0) Payments.chargeWithDebt(server, me, p, paid, Treasury.LAND, dev.neoplex.core.economy.Statement.Kind.LAND, bought, bought == 1 ? "Chunk" : "Chunks");
         d.setDirty();
         if (bought == 0) return "Couldn't claim that land.";
         return "Bought " + bought + (bought == 1 ? " chunk" : " chunks") + " for " + Economies.fmt(paid) + ". It's a Safe Zone now.";
@@ -260,7 +262,7 @@ public final class Plots {
         d.setDirty();
         if (!refund) return 0;
         long back = LandMath.refund(paid, Config.LAND_DONATION_REFUND.get());
-        if (back > 0) Treasury.create(server, Treasury.REFUND, owner, back);
+        if (back > 0) Treasury.create(server, Treasury.REFUND, owner, back, dev.neoplex.core.economy.Statement.Kind.REFUND, "Land");
         return back;
     }
 

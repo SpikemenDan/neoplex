@@ -115,7 +115,7 @@ func totalMemoryMB() int {
 // SingleInstance reports whether this is the only running copy.
 func SingleInstance() bool {
 	var err error
-	instance, err = windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("Neoplex"+Product))
+	instance, err = windows.CreateMutex(nil, false, windows.StringToUTF16Ptr("Neoplex"+Product+strings.ReplaceAll(AppSuffix(), " ", "")))
 	return err != windows.ERROR_ALREADY_EXISTS
 }
 

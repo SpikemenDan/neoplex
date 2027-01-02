@@ -1,6 +1,7 @@
 package dev.neoplex.core.rules;
 
 import dev.neoplex.core.Config;
+import dev.neoplex.core.bank.BankService;
 import dev.neoplex.core.data.PPData;
 import dev.neoplex.core.data.PlayerRecord;
 import dev.neoplex.core.data.Status;
@@ -13,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Same rules for every cause of death.
- * Protected: pays a penalty from net worth (bank first, then carried coins, the rest becomes debt) and keeps
+ * Protected: pays a penalty from net worth (bank first, then carried coins, the rest takes the bank below zero) and keeps
  *   items and XP. The inventory is cleared before Ragdoll Corpse sees it, so no corpse spawns, and it is given
  *   back on respawn. The money goes to the treasury.
  * Plunderer: nothing here. Items and carried coins drop into a lootable corpse; the bank is untouched.
@@ -34,13 +35,13 @@ public final class DeathService {
                 && data.player(killer).status == Status.PLUNDERER && !dev.neoplex.core.opac.Opac.sameParty(server, killer, player.getUUID());
         long[] parts = carriedParts(player);
         long penalty = Math.round(parts[0] * Config.DEATH_CASH_PERCENT.get() / 100.0 + parts[1] * Config.DEATH_CARRIED_PERCENT.get() / 100.0);
-        // Leave the next protection fee in the bank (the rest becomes debt), so a death never makes someone a Rogue.
-        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.DEATH, ProtectionFee.reserve());
+        // What the bank and coins can't cover takes the bank below zero. The next protection fee gets one pass for it (ProtectionFee).
+        Payments.Charge c = Payments.chargeWithDebt(server, player.getUUID(), player, penalty, dev.neoplex.core.economy.Treasury.DEATH);
         r.diedSinceFee = true;
         if (rogueKill) {
             long paid = Math.round((c.fromBank() + c.fromCarried()) * Config.ROGUE_KILL_KILLER_SHARE.get());
             long got = Math.max(0, paid); // the killer grabs part of the recovery fee before the couriers take it (the rest leaves the economy)
-            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, got);
+            dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.BOUNTY, killer, got, dev.neoplex.core.economy.Statement.Kind.ROBBED, player.getGameProfile().getName());
             rogue.sendSystemMessage(dev.neoplex.core.Theme.msg("You robbed " + player.getGameProfile().getName() + " of " + Economies.fmt(got) + "."));
         }
 
@@ -56,11 +57,12 @@ public final class DeathService {
         String pct = df.format(Config.DEATH_CASH_PERCENT.get()) + "% of your cash and " + df.format(Config.DEATH_CARRIED_PERCENT.get()) + "% of your items";
         String msg = (rogueKill ? "A Drifter killed you and grabbed part of the fee. " : "") + "Your insurance kicked in: the government recovered your items and shipped them back to you. Recovery fee: "
                 + Economies.fmt(penalty) + " (" + pct + ").";
-        if (c.toDebt() > 0) msg += " You couldn't cover " + Economies.fmt(c.toDebt()) + ", so it was added to your debt.";
+        if (c.toDebt() > 0) msg += " You couldn't cover all of it, so your bank is at " + Economies.fmt(BankService.balance(server, player.getUUID())) + " now.";
         if (c.toDebt() > 0 && Config.DEBT_REVOKES_PROTECTION.get() && r.debt > Config.DEBT_REVOKE_THRESHOLD.get()) {
             int hours = Config.DEBT_GRACE_HOURS.get();
             if (hours == 0) {
                 r.status = Status.PLUNDERER;
+                ProtectionFee.onStatusChanged(r);
                 r.freeDays = 0; // free insurance days end when someone stops being a Settler
                 r.pendingStatus = null;
                 r.debtRevocation = false;
@@ -69,7 +71,7 @@ public final class DeathService {
                 r.pendingStatus = Status.PLUNDERER;
                 r.switchAtMillis = System.currentTimeMillis() + hours * 3_600_000L;
                 r.debtRevocation = true;
-                msg += " Pay off your debt within " + hours + " hours or you become a Drifter.";
+                msg += " Bring your bank back to 0 within " + hours + " hours or you become a Drifter.";
             }
         }
         data.setDirty();

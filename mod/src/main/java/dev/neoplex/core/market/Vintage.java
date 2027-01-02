@@ -35,6 +35,31 @@ public final class Vintage {
 
     // ---- Which items age ----
 
+    private static List<? extends String> cheeseFrom;
+    private static List<? extends String> cheeseEffectsKey;
+    private static java.util.Set<net.minecraft.world.item.Item> cheeseItems = java.util.Set.of();
+
+    private static java.util.Set<net.minecraft.world.item.Item> cheeseItems() {
+        List<? extends String> c = Config.VINTAGE_CHEESE.get();
+        List<? extends String> ef = Config.VINTAGE_CHEESE_EFFECTS.get();
+        if (c != cheeseFrom || ef != cheeseEffectsKey) {
+            java.util.Set<net.minecraft.world.item.Item> s = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+            for (String id : c) addItem(s, id);
+            for (String id : cheeseEffects().keySet()) addItem(s, id);
+            cheeseItems = s;
+            cheeseFrom = c;
+            cheeseEffectsKey = ef;
+        }
+        return cheeseItems;
+    }
+
+    private static void addItem(java.util.Set<net.minecraft.world.item.Item> out, String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        if (rl != null && BuiltInRegistries.ITEM.containsKey(rl)) out.add(BuiltInRegistries.ITEM.get(rl));
+    }
+
+    public static boolean cheese(ItemStack s) { return !s.isEmpty() && cheeseItems().contains(s.getItem()); }
+
     public static boolean cheese(String id) { return Config.VINTAGE_CHEESE.get().contains(id) || cheeseEffects().containsKey(id); }
 
     /** A wine whose age counts (it carries Vinery's year and isn't on the no-bonus list). */
@@ -62,6 +87,9 @@ public final class Vintage {
 
     private static int days() { return Math.max(1, Config.VINTAGE_DAYS.get()); }
 
+    /** The length of Vinery's year: the same as a Vintage in worlds with Neoplex rules on, otherwise the bottle's own. */
+    public static int wineDays(int own) { return dev.neoplex.core.Gate.on && Config.SPEC.isLoaded() ? days() : own; }
+
     /** The day a cheese made now is stamped with: the first day of this Vintage, so cheese from the same Vintage stacks. */
     private static long stampDay(Level level) { return Math.floorDiv(today(level), days()) * days(); }
 
@@ -81,9 +109,48 @@ public final class Vintage {
         return days == null ? 0 : Math.max(0, days / Math.max(1, Config.VINTAGE_DAYS.get()));
     }
 
+    /** Whether this very stack is getting older: cheese with its stamp, or a wine whose age counts. */
+    public static boolean aging(ItemStack s) { return !s.isEmpty() && (cheese(PriceBook.id(s)) ? made(s) != NONE : wine(s)); }
+
+    /** Minutes until this stack's next Vintage, at the game's full speed. */
+    public static long minutesLeft(ItemStack s, Level level) {
+        Level l = level.getServer() != null ? level.getServer().overworld() : level;
+        long old = today(level) - made(s);
+        if (!cheese(PriceBook.id(s))) {
+            Integer days = (Integer) call("getWineAgeDays", new Class<?>[]{ItemStack.class, Level.class}, s, level);
+            old = days == null ? 0 : days;
+        }
+        long ticks = (days() - Math.max(0, old) % days()) * 24000L - Math.floorMod(l.getGameTime(), 24000L);
+        return Math.max(1, (ticks + 1199) / 1200);
+    }
+
+    /** The Vintage where the age bonus stops growing, or 0 when age pays nothing. */
+    public static int top() { return dev.neoplex.core.rules.StockMath.topVintage(Config.VINTAGE_BONUS.get(), Config.VINTAGE_MAX_BONUS.get()); }
+
+    /** What a Vintage is, from this server's settings, for the ? beside the prices. */
+    public static String about() {
+        String each = dev.neoplex.core.rules.StockMath.span(days() * 20L).toLowerCase(java.util.Locale.ROOT);
+        return "Vintage\nWine and cheese gain a Vintage\nevery " + (each.equals("1 hour") ? "hour" : each) + " the server runs.\nEach one sells for " + percent(Config.VINTAGE_BONUS.get())
+                + " more,\nup to " + percent(Config.VINTAGE_MAX_BONUS.get()) + ".";
+    }
+
+    private static String percent(double share) { return dev.neoplex.core.rules.StockMath.each(share * 100) + "%"; }
+
     /** Extra share of the sale price for this Vintage. */
     public static double bonus(int vintage) {
         return Math.min(Config.VINTAGE_MAX_BONUS.get(), vintage * Config.VINTAGE_BONUS.get());
+    }
+
+    /** The Vintages an item's prices are listed for, or none when its age pays nothing or the farmer's market isn't buying it. */
+    public static int[] listed(String id) {
+        if (!ages(id) || !MarketList.FARM.equals(MarketList.market(id)) || !Warehouse.bought(id) || Warehouse.sellQuote(id, MarketList.bundle(id)) < 1) return new int[0];
+        return dev.neoplex.core.rules.StockMath.vintages(Config.VINTAGE_BONUS.get(), Config.VINTAGE_MAX_BONUS.get(), 8);
+    }
+
+    /** What a farmer's market pays now for one bundle at each of these Vintages, the same sums as a sale. */
+    public static long[] pays(String id, int[] vintages) {
+        long full = Warehouse.sellQuote(id, MarketList.bundle(id));
+        return java.util.Arrays.stream(vintages).mapToLong(v -> full + bonusPay(full, bonus(v))).toArray();
     }
 
     /** What the market adds when it sells aged goods: always above the biggest age bonus, so aging bought goods never pays. */
@@ -109,7 +176,7 @@ public final class Vintage {
 
     /** Stamps unstamped cheese with this Vintage period and brings its "Vintage N" line up to date. */
     public static void touch(ItemStack s, Level level) {
-        if (s.isEmpty() || !cheese(PriceBook.id(s))) return;
+        if (s.isEmpty() || !cheese(s)) return;
         CompoundTag t = tag(s);
         if (t != null && !t.contains(KEY)) return; // someone else's data: leave it alone
         long made = t == null ? stampDay(level) : t.getLong(KEY);
@@ -254,17 +321,18 @@ public final class Vintage {
 
     // ---- Eating aged cheese ----
 
-    private static List<? extends String> effectsFrom;
-    private static final Map<String, String> EFFECTS = new HashMap<>();
+    private static volatile List<? extends String> effectsFrom;
+    private static volatile Map<String, String> effects = Map.of(); // replaced whole: tooltips read it while the server runs
 
     private static Map<String, String> cheeseEffects() {
         List<? extends String> list = Config.VINTAGE_CHEESE_EFFECTS.get();
         if (list != effectsFrom) {
-            EFFECTS.clear();
-            for (String e : list) { int i = e.indexOf('='); if (i > 0) EFFECTS.put(e.substring(0, i).trim(), e.substring(i + 1).trim()); }
+            Map<String, String> m = new HashMap<>();
+            for (String e : list) { int i = e.indexOf('='); if (i > 0) m.put(e.substring(0, i).trim(), e.substring(i + 1).trim()); }
+            effects = m;
             effectsFrom = list;
         }
-        return EFFECTS;
+        return effects;
     }
 
     public static void eaten(LivingEntity who, ItemStack food) {
@@ -282,16 +350,16 @@ public final class Vintage {
     // ---- Vinery, by reflection ----
 
     private static DataComponentType<?> wineYear;
-    private static boolean wineLooked;
+    private static volatile boolean wineLooked;
     private static Class<?> wineYears;
-    private static final Map<String, Boolean> DRINK = new HashMap<>();
+    private static final Map<String, Boolean> DRINK = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static DataComponentType<?> wineYear() {
         if (!wineLooked) {
-            wineLooked = true;
             ResourceLocation rl = ResourceLocation.fromNamespaceAndPath("vinery", "wine_year");
             wineYear = BuiltInRegistries.DATA_COMPONENT_TYPE.containsKey(rl) ? BuiltInRegistries.DATA_COMPONENT_TYPE.get(rl) : null;
             try { wineYears = Class.forName("net.satisfy.vinery.core.wine.WineYears"); } catch (Throwable ignored) {}
+            wineLooked = true;
         }
         return wineYear;
     }
@@ -329,7 +397,11 @@ public final class Vintage {
     /** Forgets this world's state when the server stops (one game run can open several worlds). */
     public static void resetForNewWorld() {
         PENDING.clear();
-        EFFECTS.clear();
+        effectsFrom = null;
+        effects = Map.of();
+        cheeseFrom = null;
+        cheeseEffectsKey = null;
+        cheeseItems = java.util.Set.of();
         DRINK.clear();
     }
 }

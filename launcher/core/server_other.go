@@ -13,11 +13,9 @@ import (
 	"syscall"
 )
 
-const agentName = "dev.neoplex.server"
-
 func agentPath() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, "Library", "LaunchAgents", agentName+".plist")
+	return filepath.Join(home, "Library", "LaunchAgents", ServerAgentName()+".plist")
 }
 
 // AutoStart reports whether the app opens and starts the server when the
@@ -48,14 +46,14 @@ func SetAutoStart(on bool) error {
 	}
 	app := appBundle(self)
 	if runtime.GOOS != "darwin" || app == "" {
-		return &UserError{Msg: "Move Neoplex Server to your Applications folder first, then open it from there."}
+		return &UserError{Msg: "Move " + ServerTitle() + " to your Applications folder first, then open it from there."}
 	}
 	var esc strings.Builder
 	_ = xml.EscapeText(&esc, []byte(app))
 	return writeFileAtomic(agentPath(), []byte(`<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>Label</key><string>`+agentName+`</string>
+<key>Label</key><string>`+ServerAgentName()+`</string>
 <key>ProgramArguments</key><array>
 <string>/usr/bin/open</string><string>`+esc.String()+`</string><string>--args</string><string>`+StartArg+`</string>
 </array>
@@ -71,7 +69,7 @@ func keepAwake(pid int, _ <-chan struct{}) {
 		_ = exec.Command("caffeinate", "-i", "-w", id).Run()
 		return
 	}
-	_ = exec.Command("systemd-inhibit", "--what=sleep:idle", "--who=Neoplex Server", "--why=The server is on",
+	_ = exec.Command("systemd-inhibit", "--what=sleep:idle", "--who="+ServerTitle(), "--why=The server is on",
 		"tail", "--pid="+id, "-f", "/dev/null").Run()
 }
 

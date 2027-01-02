@@ -109,7 +109,7 @@ func applyProfile(raw []byte, s profileSpec, now time.Time) ([]byte, bool, error
 	if err != nil {
 		return nil, false, err
 	}
-	key := profileKey
+	key := ProfileKey()
 	if own := ownProfiles(profiles, s.Name, s.GameDir); len(own) > 0 {
 		key = own[0]
 	}
@@ -181,7 +181,7 @@ func (a *App) updateProfiles(s profileSpec) error {
 			}
 			continue
 		}
-		backup := p + ".before-neoplex"
+		backup := p + ".before-" + ProfileKey()
 		if _, err := os.Stat(backup); os.IsNotExist(err) {
 			if err := os.WriteFile(backup, raw, 0o644); err != nil {
 				return err
@@ -213,7 +213,7 @@ func (a *App) tidyProfiles(p string) error {
 	if err != nil {
 		return err
 	}
-	own := ownProfiles(profiles, profileName, a.GameDir())
+	own := ownProfiles(profiles, ProfileName(), a.GameDir())
 	if len(own) < 2 || a.launcherRunning() {
 		return nil
 	}
