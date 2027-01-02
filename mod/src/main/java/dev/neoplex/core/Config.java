@@ -598,7 +598,7 @@ public final class Config {
         PORT_RETIRE_DAYS = b.comment("Days a retired trade port keeps working").defineInRange("portRetireDays", 7, 0, 365);
         PORT_RADIUS = b.comment("Default radius of a trade port").defineInRange("portRadius", 16, 1, 512);
         SHIPPING_ACCEPT_PACKAGES = b.comment("Trade Port Docks unpack Create Cardboard Packages for daily shipment and Industrial Contract items").define("shippingAcceptPackages", true);
-        MARKET_CREATE_LOGISTICS = b.comment("Auto-link market lecterns to an adjacent Create Stock Ticker or Stock Link (within 2 blocks) to fulfill buys as Cardboard Packages addressed to the buyer").define("marketCreateLogistics", true);
+        MARKET_CREATE_LOGISTICS = b.comment("Strict Create logistics mode: any market/building linked to a Create Stock Ticker or Stock Link (within 2 blocks of the lectern or its Stock containers) fulfills buys ONLY from Storage via Cardboard Packages and never pulls from the Stock chest").define("marketCreateLogistics", true);
         CONTRACTS_ENABLED = b.comment("Enable rotating Mainland Industrial Contracts for Create-manufactured goods delivered to Trade Port Docks").define("contractsEnabled", true);
         CONTRACTS_ACTIVE_COUNT = b.comment("How many Industrial Contracts are active at once").defineInRange("contractsActiveCount", 4, 1, 14);
         CONTRACTS_REFRESH_DAYS = b.comment("Real days between Industrial Contract rotations").defineInRange("contractsRefreshDays", 3, 1, 30);

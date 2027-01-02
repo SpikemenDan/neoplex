@@ -630,29 +630,30 @@ public final class Warehouse {
         while (n > 0 && cost > worth) { n -= bundle; cost = buyQuote(id, n, food); }
         if (n <= 0) return Component.literal("You don't have enough cash for that. Take coins out of the bank first.");
 
-        // If a Create Stock Ticker or Stock Link is within 2 blocks of the lectern, try dispatching a Cardboard Package first.
-        if (Config.MARKET_CREATE_LOGISTICS.get() && counter.pos != null && !counter.pos.isEmpty()) {
-            ServerLevel lvl = level(server, counter.pos);
-            BlockPos lecternPos = pos(counter.pos);
-            java.util.UUID netId = lvl == null ? null : dev.neoplex.core.compat.CreateMarketBridge.findNearbyStockNetwork(lvl, lecternPos);
+        // Strict Create logistics mode for any building/counter linked to a Stock Ticker or Stock Link:
+        // buys ALWAYS request a package from Storage on that frequency and NEVER pull from the Stock chest.
+        if (Config.MARKET_CREATE_LOGISTICS.get()) {
+            java.util.UUID netId = findCreateNetwork(server, counter);
             if (netId != null) {
                 int netStock = dev.neoplex.core.compat.CreateMarketBridge.networkStockCount(netId, sample);
-                if (netStock >= bundle) {
-                    int orderQty = Math.min(n, netStock) / bundle * bundle;
-                    if (orderQty > 0 && dev.neoplex.core.compat.CreateMarketBridge.requestPackage(netId, sample, orderQty, player.getGameProfile().getName())) {
-                        long orderCost = buyQuote(id, orderQty, food);
-                        Payments.chargeWithDebt(server, player.getUUID(), player, orderCost, Treasury.GOV_SALE,
-                                dev.neoplex.core.economy.Statement.Kind.BUY, orderQty, sample.getHoverName().getString());
-                        for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -orderQty);
-                        afterTrade(server, pool(id), -orderQty, orderCost);
-                        PriceHistory.bought(server, pool(id), orderQty);
-                        log(server, player.getGameProfile().getName() + " ordered " + orderQty + " " + id + " via Create logistics for " + orderCost);
-                        dev.neoplex.core.building.Buildings.counterLog(server, counter,
-                                player.getGameProfile().getName() + " ordered " + orderQty + " " + sample.getHoverName().getString() + " (Create package) for " + Economies.fmt(orderCost));
-                        return Component.literal("Ordered " + orderQty + " " + sample.getHoverName().getString()
-                                + " for " + Economies.fmt(orderCost) + " via Create logistics (addressed to " + player.getGameProfile().getName() + ").");
-                    }
+                if (netStock < bundle) {
+                    return Component.literal("Storage doesn't have enough " + sample.getHoverName().getString() + " right now. Nothing was charged.");
                 }
+                int orderQty = Math.min(n, netStock) / bundle * bundle;
+                if (orderQty <= 0 || !dev.neoplex.core.compat.CreateMarketBridge.requestPackage(netId, sample, orderQty, player.getGameProfile().getName())) {
+                    return Component.literal("Storage couldn't send that package right now. Nothing was charged.");
+                }
+                long orderCost = buyQuote(id, orderQty, food);
+                Payments.chargeWithDebt(server, player.getUUID(), player, orderCost, Treasury.GOV_SALE,
+                        dev.neoplex.core.economy.Statement.Kind.BUY, orderQty, sample.getHoverName().getString());
+                for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, -orderQty);
+                afterTrade(server, pool(id), -orderQty, orderCost);
+                PriceHistory.bought(server, pool(id), orderQty);
+                log(server, player.getGameProfile().getName() + " ordered " + orderQty + " " + id + " from Storage (Create package) for " + orderCost);
+                dev.neoplex.core.building.Buildings.counterLog(server, counter,
+                        player.getGameProfile().getName() + " ordered " + orderQty + " " + sample.getHoverName().getString() + " (Create package) for " + Economies.fmt(orderCost));
+                return Component.literal("Ordered " + orderQty + " " + sample.getHoverName().getString()
+                        + " for " + Economies.fmt(orderCost) + " from Storage (addressed to " + player.getGameProfile().getName() + ").");
             }
         }
 
@@ -684,6 +685,29 @@ public final class Warehouse {
         return Component.literal("Bought " + taken + " " + sample.getHoverName().getString() + " for " + Economies.fmt(cost)
                 + (Vintage.ages(id) ? " (includes the aged-goods surcharge; it comes out fresh)" : food ? " (includes the food surcharge)" : "")
                 + (queued > 0 ? " (" + queued + " sent to Ready for Pickup)." : "."));
+    }
+
+    /**
+     * Finds the Create logistics network UUID linked to this counter/building:
+     * checks within 2 blocks of the lectern, then within 2 blocks of any marked Stock container.
+     */
+    public static java.util.UUID findCreateNetwork(MinecraftServer server, PPData.Counter counter) {
+        if (counter == null) return null;
+        if (counter.pos != null && !counter.pos.isEmpty()) {
+            ServerLevel lvl = level(server, counter.pos);
+            if (lvl != null) {
+                java.util.UUID id = dev.neoplex.core.compat.CreateMarketBridge.findNearbyStockNetwork(lvl, pos(counter.pos));
+                if (id != null) return id;
+            }
+        }
+        for (String key : stockKeys(counter)) {
+            ServerLevel lvl = level(server, key);
+            if (lvl != null) {
+                java.util.UUID id = dev.neoplex.core.compat.CreateMarketBridge.findNearbyStockNetwork(lvl, pos(key));
+                if (id != null) return id;
+            }
+        }
+        return null;
     }
 
     /** Takes up to n of an item out of the vaults, then the counters' Stock. Returns what was taken (not merged). */
