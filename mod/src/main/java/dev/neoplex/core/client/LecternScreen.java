@@ -298,7 +298,7 @@ public final class LecternScreen extends Screen implements MenuAccess<ChestMenu>
         String why = !data.getBoolean("open") ? "The market is closed" : !data.getBoolean("buys") ? "This counter isn't buying" : "";
         int one = offer.getIntArray("n")[0], bw = (w - 4) / 2;
         for (int k = 0; k < 2; k++) {
-            int bx = x + k * (bw + 4), send = k == 0 ? one : CounterMenu.SELL_ALL;
+            int bx = x + k * (bw + 4), send = k == 0 ? CounterMenu.SELL_ONE : CounterMenu.SELL_ALL;
             wide(g, bx, foot + 20, bw, k == 0 ? "Sell " + one : "Sell All", why.isEmpty(), mx, my, () -> press(slot, send, ClickType.CLONE));
             if (!in(mx, my, bx, foot + 20, bw, 18)) continue;
             Component line = Component.literal(units(offer, k * 2));

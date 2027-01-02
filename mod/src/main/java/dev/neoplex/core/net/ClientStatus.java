@@ -11,6 +11,8 @@ public final class ClientStatus {
     public static volatile int menuVersion;
     /** What a counter or bank is about to show, or an update for the open one, until its screen takes it (see LecternPayload). */
     public static volatile LecternPayload lectern;
+    /** What a player trade is about to show, or an update for the open one, until TradeScreen takes it (see TradePayload). */
+    public static volatile TradePayload trade;
     /** Answers for the All Items tab, picked up by the open screen. */
     public static final java.util.Queue<net.minecraft.nbt.CompoundTag> marketInfo = new java.util.concurrent.ConcurrentLinkedQueue<>();
     /** Active building-plot / storage-area selections rendered in Government Blue (see SelectionRenderer). */

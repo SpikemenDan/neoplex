@@ -33,8 +33,8 @@ import java.util.Map;
  */
 public final class CounterMenu extends ChestMenu {
     private static final int HELP = 0, TAKE = 2, STATUS = 4, PICKUP_CLOUD = 6, CLOSE = 8;
-    /** The drawn screen's Sell All: sent in place of an amount, which a click can only carry up to 127. */
-    public static final int SELL_ALL = -1;
+    /** The drawn screen's Sell buttons: sent in place of an amount, avoiding button 2 (real middle-click). */
+    public static final int SELL_ALL = -1, SELL_ONE = -2;
     private static final int FIRST = 9, PER_PAGE = 36, PREV = 45, SELL_INFO = 49, NEXT = 53;
 
     private final ServerPlayer player;
@@ -315,8 +315,11 @@ public final class CounterMenu extends ChestMenu {
             } else if (type == ClickType.CLONE && button == SELL_ALL && !stack.isEmpty()) {
                 int[] ns = sales(stack);
                 if (ns.length > 0) sell(c, slot, ns[2]);
-            } else if (type == ClickType.CLONE && java.util.Arrays.stream(sales(stack)).anyMatch(n -> n == button)) {
-                sell(c, slot, button); // the drawn screen's Sell buttons send the amount; a real middle click is button 2, never one of them
+            } else if (type == ClickType.CLONE && button == SELL_ONE && !stack.isEmpty()) {
+                int[] ns = sales(stack);
+                if (ns.length > 0) sell(c, slot, ns[0]);
+            } else if (type == ClickType.CLONE && button != 2 && java.util.Arrays.stream(sales(stack)).anyMatch(n -> n == button)) {
+                sell(c, slot, button); // older clients send the amount; a real middle click is button 2, never accepted
             } else if (type != ClickType.PICKUP_ALL && type != ClickType.QUICK_CRAFT) {
                 super.clicked(slot, button, type, p); // normal moves inside your own inventory
             }
