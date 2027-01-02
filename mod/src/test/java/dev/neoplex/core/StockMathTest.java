@@ -97,7 +97,7 @@ class StockMathTest {
     void agingBoughtGoodsAndSellingOneByOneNeverPays() {
         for (double[] pair : new double[][]{{1.6, 0.5}, {3.1, 2.0}}) {
             for (double base : new double[]{0.4, 1.0, 1.1, 2.625, 7.3, 40}) {
-                double t = StockMath.target(base, 4096 * 0.05, 1, 16384);
+                double t = StockMath.target(base, 4096 * 0.10, 1, 16384);
                 for (long stock : new long[]{0, (long) t, (long) (3 * t), (long) (20 * t), 5000}) {
                     long cost = StockMath.charge(StockMath.buyValue(base, t, 2, stock, 64) * pair[0]);
                     long s = stock - Math.min(stock, 64), got = 0;
@@ -132,5 +132,22 @@ class StockMathTest {
         assertEquals("1 Hour", StockMath.span(60));
         assertEquals("1 Hour 40 Minutes", StockMath.span(100));
         assertEquals("2 Hours", StockMath.span(120));
+    }
+
+    @Test
+    void cookingMarkupRaisesDishValueAndEveryBundlePaysAtOversupply() {
+        var seeds = java.util.Map.of("m:beef", 2.0, "m:wheat", 1.0);
+        var steak = new ValueSolver.Recipe("steak", "m:steak", 1, java.util.List.of(java.util.List.of("m:beef")), 0.125, 0.20);
+        var v = ValueSolver.solve(seeds, java.util.List.of(steak), 0.05, 10, 1e9, null, java.util.Map.of());
+        assertEquals(2.125 * 1.25, v.get("m:steak"), 1e-9);
+        assertEquals(1, StockMath.bundle(v.get("m:steak"), 64));
+        // Every non-zero base value down to 0.05 still pays at least 1 Plex per bundle past 2.5x normal stock (and spot >= 1 at 3x)
+        for (double base : new double[]{0.05, 0.1, 0.15, 0.25, 0.5, 1.0, 2.0, 6.0}) {
+            int b = StockMath.bundle(base, 64);
+            double t = StockMath.target(base, 4096, 1, 16384);
+            assertTrue(b * StockMath.price(base, t, 2, 3 * t) >= 1.0 - 1e-9, "spot at 3x for base " + base);
+            long pay = StockMath.payout(StockMath.sellValue(base, t, 2, Math.round(2.5 * t), b));
+            assertTrue(pay >= 1, "base " + base + " bundle " + b + " paid " + pay);
+        }
     }
 }
