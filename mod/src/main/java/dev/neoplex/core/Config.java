@@ -86,8 +86,12 @@ public final class Config {
     public static final ModConfigSpec.IntValue BOUNTY_MIN_ONLINE;
     public static final ModConfigSpec.IntValue BOUNTY_SURVIVE_MINUTES;
     public static final ModConfigSpec.LongValue BOUNTY_KILL_REWARD, PLACED_BOUNTY_MIN, GOV_BOUNTY_DAILY_MAX;
-    public static final ModConfigSpec.IntValue PLACED_BOUNTY_HOURS;
+    public static final ModConfigSpec.IntValue PLACED_BOUNTY_HOURS, BOUNTY_ACTIVE_DAYS, BOUNTY_REROLL_HOURS;
     public static final ModConfigSpec.LongValue BOUNTY_SURVIVAL_REWARD;
+    public static final ModConfigSpec.BooleanValue SAFE_ZONE_HOSTILE_MOBS, MOB_SURFACE_BALANCE;
+    public static final ModConfigSpec.IntValue MOB_DEEP_Y, MOB_DEEP_SHARE_PERCENT;
+    public static final ModConfigSpec.BooleanValue CONTRACTS_ENABLED, SHIPPING_ACCEPT_PACKAGES;
+    public static final ModConfigSpec.IntValue CONTRACTS_ACTIVE_COUNT, CONTRACTS_REFRESH_DAYS;
 
     // Market
     public static final ModConfigSpec.LongValue STARTING_TREASURY;
@@ -288,6 +292,15 @@ public final class Config {
         PLACED_BOUNTY_HOURS = b.comment("Hours a placed bounty stays up; unclaimed, its money goes back to whoever paid").defineInRange("placedHours", 72, 1, 24 * 30);
         GOV_BOUNTY_DAILY_MAX = b.comment("Most the treasury can put into bounties each day").defineInRange("govDailyMax", 512L, 0L, Long.MAX_VALUE);
         BOUNTY_SURVIVAL_REWARD = b.comment("Paid to a target who survives (placeholder, undecided)").defineInRange("survivalReward", 256L, 0L, Long.MAX_VALUE);
+        BOUNTY_ACTIVE_DAYS = b.comment("Daily bounty picks from whitelisted players who logged in within this many days (0 = online only)").defineInRange("activeDays", 7, 0, 90);
+        BOUNTY_REROLL_HOURS = b.comment("Reroll the daily bounty if the picked player stays offline for this many real hours (0 = never)").defineInRange("rerollHours", 24, 0, 168);
+        b.pop();
+
+        b.push("mobs");
+        SAFE_ZONE_HOSTILE_MOBS = b.comment("Allow hostile mobs to spawn naturally and from spawners inside Safe Zones (admin-only override; creeper/enderman griefing stays blocked by claims)").define("safeZoneHostileMobs", true);
+        MOB_SURFACE_BALANCE = b.comment("Reserve part of the Overworld hostile mob cap for surface and upper caves (Y >= deepCaveY) so deep Tectonic/YUNG caverns cannot steal 100% of spawns").define("surfaceBalance", true);
+        MOB_DEEP_Y = b.comment("Y level below which caves count as deep caverns for hostile mob balancing").defineInRange("deepCaveY", 0, -64, 64);
+        MOB_DEEP_SHARE_PERCENT = b.comment("Max percent of each player's Overworld hostile mob cap (70) that deep caverns may use while a player is above deepCaveY").defineInRange("deepSharePercent", 50, 10, 100);
         b.pop();
 
         b.push("market");
@@ -576,6 +589,10 @@ public final class Config {
         LAUNCH_BORDER = b.comment("World border radius at launch; ports at this distance pay haulPayMin, further out pays more").defineInRange("launchBorder", 8000, 1, 30_000_000);
         PORT_RETIRE_DAYS = b.comment("Days a retired trade port keeps working").defineInRange("portRetireDays", 7, 0, 365);
         PORT_RADIUS = b.comment("Default radius of a trade port").defineInRange("portRadius", 16, 1, 512);
+        SHIPPING_ACCEPT_PACKAGES = b.comment("Trade Port Docks unpack Create Cardboard Packages for daily shipment and Industrial Contract items").define("shippingAcceptPackages", true);
+        CONTRACTS_ENABLED = b.comment("Enable rotating Mainland Industrial Contracts for Create-manufactured goods delivered to Trade Port Docks").define("contractsEnabled", true);
+        CONTRACTS_ACTIVE_COUNT = b.comment("How many Industrial Contracts are active at once").defineInRange("contractsActiveCount", 4, 1, 14);
+        CONTRACTS_REFRESH_DAYS = b.comment("Real days between Industrial Contract rotations").defineInRange("contractsRefreshDays", 3, 1, 30);
         b.pop();
 
         b.push("misc_rules");

@@ -32,7 +32,7 @@ import java.util.Map;
  * buy. Selling: shift-click a stack in your own inventory. One price both ways, from warehouse stock.
  */
 public final class CounterMenu extends ChestMenu {
-    private static final int HELP = 0, TAKE = 2, STATUS = 4, CLOSE = 8;
+    private static final int HELP = 0, TAKE = 2, STATUS = 4, PICKUP_CLOUD = 6, CLOSE = 8;
     /** The drawn screen's Sell buttons: sent in place of an amount, avoiding button 2 (real middle-click). */
     public static final int SELL_ALL = -1, SELL_ONE = -2;
     private static final int FIRST = 9, PER_PAGE = 36, PREV = 45, SELL_INFO = 49, NEXT = 53;
@@ -90,6 +90,11 @@ public final class CounterMenu extends ChestMenu {
         boolean take = CounterBook.mayTake(player, counterName);
         if (take) display.setItem(TAKE, icon(new ItemStack(Items.WRITTEN_BOOK), "Take the book", ChatFormatting.YELLOW,
                 "The counter closes until you put", "it back on a lectern."));
+        int pending = CloudPickup.pendingCount(server, player.getUUID());
+        if (pending > 0) display.setItem(PICKUP_CLOUD, icon(new ItemStack(Items.CHEST_MINECART),
+                "Ready for Pickup (" + pending + ")", ChatFormatting.GREEN,
+                "Your waiting Create delivery orders.",
+                "Click to move them into your inventory."));
         display.setItem(CLOSE, icon(new ItemStack(Items.BARRIER), "Close", ChatFormatting.GRAY));
 
         boolean farm = "farm".equals(c.kind);
@@ -152,6 +157,7 @@ public final class CounterMenu extends ChestMenu {
         t.putInt("page", page);
         t.putInt("pages", pages);
         t.putInt("take", take ? TAKE : -1);
+        t.putInt("pickups", CloudPickup.pendingCount(player.getServer(), player.getUUID()));
         t.putString("say", say);
         t.putInt("said", saidCount);
         ListTag goods = new ListTag();
@@ -322,6 +328,16 @@ public final class CounterMenu extends ChestMenu {
         }
         if (slot >= 0 && slot < 54 && (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE)) {
             if (slot == CLOSE) { player.closeContainer(); return; }
+            if (slot == PICKUP_CLOUD && CloudPickup.pendingCount(player.getServer(), player.getUUID()) > 0) {
+                int got = CloudPickup.claim(player);
+                int left = CloudPickup.pendingCount(player.getServer(), player.getUUID());
+                tell(Component.literal(got > 0
+                        ? "Picked up " + got + " waiting order(s)." + (left > 0 ? " (" + left + " left: inventory full.)" : "")
+                        : "Make room in your inventory to pick up your waiting order(s)."));
+                refresh();
+                sendAllDataToRemote();
+                return;
+            }
             if (slot == TAKE && CounterBook.mayTake(player, counterName)) {
                 player.closeContainer();
                 player.sendSystemMessage(dev.neoplex.core.Theme.msg(CounterBook.take(player, level, lectern, counterName)));

@@ -120,6 +120,8 @@ public final class NeoplexCore {
         dev.neoplex.core.net.Network.resetForNewWorld();
         dev.neoplex.core.land.Plots.PICKED.clear();
         dev.neoplex.core.rules.QuietLines.resetForNewWorld();
+        dev.neoplex.core.rules.MobSpawnBalance.resetForNewWorld();
+        dev.neoplex.core.compat.CreateMarketBridge.reset();
         dev.neoplex.core.market.BaseValues.resetForNewWorld();
         dev.neoplex.core.server.ServerUpdate.resetForNewWorld();
         Perf.reset();
@@ -411,6 +413,48 @@ public final class NeoplexCore {
             changed = true;
             if (Math.abs(Config.VINTAGE_MAX_BONUS.get() - 0.50) < 1e-9) Config.VINTAGE_MAX_BONUS.set(2.00);
             if (Math.abs(Config.VINTAGE_BUY_SURCHARGE.get() - 0.60) < 1e-9) Config.VINTAGE_BUY_SURCHARGE.set(2.10);
+        }
+        // One-time switch: Use Portals defaults to My Team on default config and all existing player claims
+        if (!d.extra.getBoolean("portalsTeam16")) {
+            try {
+                dev.neoplex.core.land.LandAccess.migratePortalsToTeam(server);
+                d.extra.putBoolean("portalsTeam16", true);
+                changed = true;
+            } catch (Throwable t) {
+                LOGGER.warn("Couldn't migrate portal access to Team: {}", t.toString());
+            }
+        }
+        // Keep Safe Zone hostile mob spawning matched to the admin-only setting (always on by default)
+        try {
+            dev.neoplex.core.land.LandAccess.applySafeZoneHostileMobs(server, Config.SAFE_ZONE_HOSTILE_MOBS.get());
+        } catch (Throwable t) {
+            LOGGER.warn("Couldn't apply Safe Zone hostile mob rule: {}", t.toString());
+        }
+        // Patch 1.6 Create pricing rebalance: fix 1-Plex Create intermediates & soften infinite farmable targets
+        if (!d.extra.getBoolean("createPricing16")) {
+            d.extra.putBoolean("createPricing16", true);
+            changed = true;
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {
+                    "create:brass_ingot=6", "create:rose_quartz=4", "create:electron_tube=8",
+                    "create:precision_mechanism=24", "create:sturdy_sheet=12", "create:blaze_burner=16",
+                    "create:blaze_cake=18", "createbigcannons:steel_ingot=10", "createbigcannons:cast_iron_ingot=4",
+                    "createdieselgenerators:diesel_bucket=16", "createdieselgenerators:biodiesel_bucket=14",
+                    "createdieselgenerators:gasoline_bucket=18", "aeronautics:levitite=16"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                vals.removeIf(v -> v.startsWith(key));
+                vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            var targets = new java.util.ArrayList<String>(Config.ITEM_TARGETS.get());
+            for (String kv : new String[] {
+                    "minecraft:cobblestone=auto/16384", "minecraft:gravel=auto/16384",
+                    "minecraft:sand=auto/16384", "minecraft:iron_ingot=auto/12000", "minecraft:gold_ingot=auto/8192"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (targets.stream().noneMatch(t -> t.startsWith(key))) targets.add(kv);
+            }
+            Config.ITEM_TARGETS.set(targets);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't recompute base values: {}", e.toString()); }
         }
         // Farmer's market price overhaul: higher base values, cooking markup, deeper dish stock, lower food surcharge
         if (!d.extra.getBoolean("farmMarketOverhaul1")) {

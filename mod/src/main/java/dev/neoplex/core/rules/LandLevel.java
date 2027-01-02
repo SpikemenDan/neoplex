@@ -4,7 +4,7 @@ import java.util.List;
 
 /** Who may do something on someone's land. Each level includes the ones before it. */
 public enum LandLevel {
-    ONLY_ME("me", "Only Me"), TEAM("team", "Team"), FRIENDS("friends", "Friends"), EVERYONE("everyone", "Everyone");
+    ONLY_ME("me", "Only Me"), TEAM("team", "Team"), FRIENDS("friends", "Friends & Allies"), EVERYONE("everyone", "Everyone");
 
     /** The word in /land access, and the label in the menu. */
     public final String word, label;

@@ -628,7 +628,7 @@ metafile = true
 
 [[files]]
 file = "mods/neoplex-core-0.29.0.jar"
-hash = "84881d269e4ffdca02e81c3b437fa332c449537e6ea4d618d754606637047487"
+hash = "d6a2e9c5a22a12af0cb82f2e670ff67e853f31dba156eefa61ecf88e40e3b4d6"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
@@ -981,3 +981,8 @@ hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
 [[files]]
 file = "server-icon.png"
 hash = "3ca15895251a34b098263f711dfe7423ae9ba94353693c4549cb7328c550bd74"
+
+[[files]]
+file = "mods/create-power-loader-2-0-5-mc1-21-1.pw.toml"
+hash = "e44f342f3de884cbf33fe5203bac830b9348ff8bbddc6f95cfb3b8e797545287"
+metafile = true
