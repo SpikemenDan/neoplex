@@ -286,8 +286,64 @@ public final class Shipping {
             List<String> lines = new ArrayList<>();
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
-                if (st.isEmpty() || !Warehouse.tradable(st)) continue;
-                String id = Warehouse.pool(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
+                if (st.isEmpty()) continue;
+                // Unpack Create Cardboard Packages when shippingAcceptPackages is enabled
+                if (Config.SHIPPING_ACCEPT_PACKAGES.get() && dev.neoplex.core.compat.CreateMarketBridge.isPackage(st)) {
+                    IItemHandler inner = dev.neoplex.core.compat.CreateMarketBridge.packageContents(st);
+                    if (inner != null) {
+                        boolean anyLeft = false;
+                        for (int j = 0; j < inner.getSlots(); j++) {
+                            ItemStack in = inner.getStackInSlot(j);
+                            if (in.isEmpty()) continue;
+                            String inId = BuiltInRegistries.ITEM.getKey(in.getItem()).toString();
+                            // Try Industrial Contracts first for crafted Create goods
+                            long[] contractHit = Contracts.consume(server, inId, in.getCount());
+                            if (contractHit[0] > 0) {
+                                int taken = (int) contractHit[0];
+                                inner.extractItem(j, taken, false);
+                                value += contractHit[1];
+                                items += taken;
+                                lines.add(taken + " " + in.getHoverName().getString() + " (Contract)");
+                                in = inner.getStackInSlot(j);
+                            }
+                            if (!in.isEmpty() && Warehouse.tradable(in)) {
+                                String poolId = Warehouse.pool(inId);
+                                long want = manifest.getLong(poolId);
+                                if (want > 0) {
+                                    String name = in.getHoverName().getString();
+                                    int n = inner.extractItem(j, (int) Math.min(want, in.getCount()), false).getCount();
+                                    if (n > 0) {
+                                        manifest.putLong(poolId, want - n);
+                                        value += mainlandValue(poolId, n, Math.max(Warehouse.stock(poolId), PPData.get(server).expectedStock.getOrDefault(poolId, 0L)));
+                                        items += n;
+                                        Warehouse.stockMoved(server, poolId, -n);
+                                        lines.add(n + " " + name);
+                                    }
+                                }
+                            }
+                            if (!inner.getStackInSlot(j).isEmpty()) anyLeft = true;
+                        }
+                        if (!anyLeft) h.extractItem(i, st.getCount(), false); // package emptied by shipping
+                    }
+                    continue;
+                }
+                String rawId = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+                // Loose Industrial Contract items (crafted Create goods)
+                if (Config.CONTRACTS_ENABLED.get()) {
+                    long[] contractHit = Contracts.consume(server, rawId, st.getCount());
+                    if (contractHit[0] > 0) {
+                        int taken = (int) contractHit[0];
+                        String name = st.getHoverName().getString();
+                        h.extractItem(i, taken, false);
+                        value += contractHit[1];
+                        items += taken;
+                        lines.add(taken + " " + name + " (Contract)");
+                        st = h.getStackInSlot(i);
+                        if (st.isEmpty()) continue;
+                    }
+                }
+                if (!Warehouse.tradable(st)) continue;
+                String id = Warehouse.pool(rawId);
                 long want = manifest.getLong(id);
                 if (want <= 0) continue;
                 String name = st.getHoverName().getString();

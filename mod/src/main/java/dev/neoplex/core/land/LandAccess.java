@@ -51,6 +51,7 @@ public final class LandAccess {
         BUILD("build", "Build and Break", "minecraft:grass_block", "claims.protection.exceptions.fullAccess"),
         CHESTS("chests", "Open Chests", "minecraft:chest", use("Chests"), use("Barrels"), use("Shulker_Boxes"), use("Mod_Storage"), use("Hoppers"), use("Dispenser-like"), use("Furnaces")),
         DOORS("doors", "Doors and Buttons", "minecraft:oak_door", use("Doors"), use("Controls"), "claims.protection.exceptions.platesByPlayers"),
+        PORTALS("portals", "Use Portals", "minecraft:obsidian", "claims.protection.exceptions.netherPortalsPlayers"),
         CROPS("crops", "Harvest Crops", "minecraft:wheat", use("Crops"), "claims.protection.exceptions.groups.block.break.Crops"),
         ANIMALS("animals", "Animals and Villagers", "minecraft:egg", "claims.protection.exceptions.groups.entity.anyItemInteract.Livestock", "claims.protection.exceptions.groups.entity.interact.Traders");
 
@@ -152,8 +153,42 @@ public final class LandAccess {
         var groups = c.getPlayerGroups();
         var g = groups.getCustom(id);
         if (g == null) g = groups.addCustomLimited(id).left().orElse(null);
-        if (g != null && id.equals(FRIENDS) && !isGov(c.getPlayerId()) && !g.groupIdIsIncluded("P")) g.includeGroup("P"); // friends always include the team
+        if (g != null && id.equals(FRIENDS) && !isGov(c.getPlayerId())) {
+            if (!g.groupIdIsIncluded("P")) g.includeGroup("P"); // friends always include the team
+            if (!g.groupIdIsIncluded("A")) g.includeGroup("A"); // and the team's allies
+        }
         return g;
+    }
+
+    /** Ensures all claims (default config, existing players, and government land) allow or block hostile mob spawns. */
+    public static void applySafeZoneHostileMobs(MinecraftServer server, boolean allow) {
+        String val = allow ? "E" : "N";
+        var mgr = Opac.api(server).getPlayerConfigManager();
+        var nat = option(server, "claims.protection.exceptions.naturalSpawnHostile");
+        var spw = option(server, "claims.protection.exceptions.spawnersHostile");
+        if (nat == null && spw == null) return;
+        var def = mgr.getDefaultConfig();
+        if (nat != null) def.tryToSet(nat, val);
+        if (spw != null) def.tryToSet(spw, val);
+        var srv = mgr.getLoadedConfig(Outskirts.GOVERNMENT);
+        if (nat != null) srv.tryToSet(nat, val);
+        if (spw != null) srv.tryToSet(spw, val);
+        for (UUID id : PPData.get(server).players.keySet()) {
+            var cfg = mgr.getLoadedConfig(id);
+            if (nat != null) cfg.tryToSet(nat, val);
+            if (spw != null) cfg.tryToSet(spw, val);
+        }
+    }
+
+    /** One-time switch: sets Use Portals to My Team ("P") for the default config and all existing player claims. */
+    public static void migratePortalsToTeam(MinecraftServer server) {
+        var opt = option(server, "claims.protection.exceptions.netherPortalsPlayers");
+        if (opt == null) return;
+        var mgr = Opac.api(server).getPlayerConfigManager();
+        mgr.getDefaultConfig().tryToSet(opt, "P");
+        for (UUID id : PPData.get(server).players.keySet()) {
+            mgr.getLoadedConfig(id).tryToSet(opt, "P");
+        }
     }
 
     public record Listed(UUID id, String name) {}
@@ -171,9 +206,11 @@ public final class LandAccess {
 
     static String add(ServerPlayer p, UUID owner, String name, boolean block) {
         UUID who = Teams.known(p.server, name);
+        if (who == null) who = whitelistId(p.server, name);
         if (who == null) return "Nobody called " + name + " has played here.";
         if (who.equals(p.getUUID())) return "That's you.";
         String real = Teams.nameOf(p.server, who);
+        if (real == null || real.isEmpty()) real = name;
         if (isGov(owner) && Government.works(p.server, who)) return real + " already works for the government.";
         IPlayerConfigAPI c = config(p.server, owner);
         var to = group(c, block ? BLOCKED : FRIENDS);
@@ -298,6 +335,17 @@ public final class LandAccess {
     private static int reply(CommandContext<CommandSourceStack> c, String text) throws CommandSyntaxException {
         c.getSource().sendSystemMessage(Theme.msg(text));
         return 1;
+    }
+
+    private static UUID whitelistId(MinecraftServer server, String name) {
+        var wl = server.getPlayerList().getWhiteList();
+        for (String entry : wl.getUserList()) {
+            if (entry.equalsIgnoreCase(name)) {
+                var opt = server.getProfileCache() == null ? java.util.Optional.<com.mojang.authlib.GameProfile>empty() : server.getProfileCache().get(entry);
+                if (opt.isPresent()) return opt.get().getId();
+            }
+        }
+        return null;
     }
 
     private LandAccess() {}

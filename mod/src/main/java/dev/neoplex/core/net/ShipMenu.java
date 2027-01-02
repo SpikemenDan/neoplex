@@ -57,6 +57,14 @@ final class ShipMenu {
         if (left.isEmpty()) rows.add(Row.note("Nothing."));
         for (var e : left.subList(0, Math.min(MOST, left.size()))) rows.add(Row.row(e.getKey(), name(e.getKey()), String.format(Locale.ROOT, "%,d", e.getValue()), WHITE));
         if (left.size() > MOST) rows.add(Row.note("And " + (left.size() - MOST) + " more."));
+        var contracts = dev.neoplex.core.market.Contracts.active(server);
+        if (!contracts.isEmpty()) {
+            rows.add(Row.section("Industrial Contracts"));
+            for (var c : contracts) {
+                String tag = c.complete() ? "Done" : c.delivered() + "/" + c.needed() + " · " + Economies.fmt(c.payPerUnit()) + " ea";
+                rows.add(Row.row(c.itemId(), name(c.itemId()), tag, c.complete() ? GREEN : WHITE));
+            }
+        }
         if (!all.isEmpty()) rows.add(Row.section("Other Docks"));
         rows.addAll(all.subList(0, Math.min(MOST, all.size())));
         return rows;

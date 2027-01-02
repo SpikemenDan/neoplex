@@ -341,16 +341,16 @@ final class OfficeMenu {
 
     private static List<Row> bounty(ServerPlayer p, String page) {
         var who = page.startsWith(BOUNTY + ":") ? PlayerPicker.get(p.server, page.substring(BOUNTY.length() + 1)) : null;
-        if (who == null || !who.online()) {
+        if (who == null) {
             List<Row> rows = page("Government Bounties", BOUNTIES, "Place a Bounty");
-            rows.addAll(PlayerPicker.rows(p, page.startsWith(BOUNTY + ":") ? BOUNTY : page, false, k -> new PlayerPicker.Choice("", WHITE, MenuPayload.PAGE + BOUNTY + ":" + k.id())));
+            rows.addAll(PlayerPicker.whitelistRows(p, page.startsWith(BOUNTY + ":") ? BOUNTY : page, k -> new PlayerPicker.Choice(k.online() ? "Online" : "Offline", k.online() ? GREEN : GREY, MenuPayload.PAGE + BOUNTY + ":" + k.id())));
             return rows;
         }
         List<Row> rows = page("Players", BOUNTY, "Bounty on " + who.name());
         rows.add(Row.row(COIN, "Left for Today", Economies.fmt(PlacedBounties.governmentLeft(p.server)), WHITE));
         rows.add(Row.row("minecraft:gold_ingot", "Treasury", Economies.fmt(Treasury.balance(p.server)), WHITE));
         rows.add(Row.amount("Amount", Config.PLACED_BOUNTY_MIN.get(), "Place", Row.confirm("Put {} Plex on " + who.name() + "?", "The treasury pays it now, and everyone is told. If nobody claims it in " + Config.PLACED_BOUNTY_HOURS.get() + " hours, it comes back.",
-                "Pay {} Plex", "gov bounty " + who.name() + " {}")));
+                "Pay {} Plex", "gov bounty " + who.id() + " {}")));
         return rows;
     }
 

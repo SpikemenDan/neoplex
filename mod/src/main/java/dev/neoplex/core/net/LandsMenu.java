@@ -29,7 +29,6 @@ final class LandsMenu {
         String asks = offers.isEmpty() ? null : name(p, offers.get(0));
         if (picked > 0) {
             rows.add(Row.link("minecraft:shears", "Split Off", "", GREY, MenuPayload.PAGE + SPLIT));
-            rows.add(loadedLink(p));
         }
         else if (owned > 0 || asks != null) rows.add(Row.link("minecraft:name_tag", "Your Land", asks != null ? "From " + asks : "", CORAL, MenuPayload.PAGE + LANDS));
     }
@@ -68,7 +67,6 @@ final class LandsMenu {
         if (lands.size() == 1) name(rows, lands.get(0));
         else for (Land l : lands) rows.add(Row.link("minecraft:filled_map", l.name(), count(l.chunks()), GREY, MenuPayload.PAGE + LANDS + ":" + l.id()));
         rows.add(Row.section(""));
-        rows.add(loadedLink(p));
         rows.add(Row.row("minecraft:wheat", "Farm Tax Today", items(dev.neoplex.core.gov.FarmTax.takenToday(p.server, p.getUUID())), WHITE));
         away(rows, p, lands.size() == 1 ? "Give Away" : "Give Away All", lands.size() == 1 ? "Give Up" : "Give Up All", "All Your Land", Lands.ALL, lands.stream().mapToInt(Land::chunks).sum());
         return rows;

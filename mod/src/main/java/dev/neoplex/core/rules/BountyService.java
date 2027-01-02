@@ -36,7 +36,20 @@ public final class BountyService {
             return;
         }
         ServerPlayer target = server.getPlayerList().getPlayer(d.bountyTarget);
-        if (target == null || target.isSpectator()) return; // paused while offline or waiting to log in (offline-mode login screen)
+        if (target == null) {
+            long started = d.extra.getLong("bountyStartedAt");
+            int rerollHours = Config.BOUNTY_REROLL_HOURS.get();
+            if (rerollHours > 0 && started > 0 && System.currentTimeMillis() - started >= rerollHours * 3_600_000L) {
+                UUID skipped = d.bountyTarget;
+                d.bountyTarget = null;
+                d.extra.remove("bountyStartedAt");
+                d.setDirty();
+                broadcast(server, d.player(skipped).lastName + " didn't log in within " + rerollHours + " hours — rerolling the daily bounty.");
+                start(server, null);
+            }
+            return;
+        }
+        if (target.isSpectator()) return; // paused while waiting to log in (offline-mode login screen)
         if (ZoneService.inSafeZone(target)) return; // only time spent in a Rogue Zone counts
         d.bountyTicksLeft -= 20;
         d.setDirty();
@@ -45,6 +58,7 @@ public final class BountyService {
             dev.neoplex.core.economy.Treasury.create(server, dev.neoplex.core.economy.Treasury.BOUNTY, target.getUUID(), reward); // the Mainland nobles pay: new money
             broadcast(server, target.getGameProfile().getName() + " survived the bounty and earns " + Economies.fmt(reward) + ".");
             d.bountyTarget = null;
+            d.extra.remove("bountyStartedAt");
         }
     }
 
@@ -66,35 +80,50 @@ public final class BountyService {
         return "Bounty paused for " + hours + " hour(s). It starts again by itself.";
     }
 
-    /** Starts a bounty now. A null target means pick at random. Returns the target, or null if nobody qualifies. */
+    /** Starts a bounty now. A null target picks from recently active whitelisted players (falling back to online players). */
     public static ServerPlayer start(MinecraftServer server, ServerPlayer forced) {
         PPData d = PPData.get(server);
-        ServerPlayer target = forced;
-        if (target == null) {
-            List<ServerPlayer> pool = new ArrayList<>();
-            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-                if (!p.isSpectator() && !p.isCreative() && !d.bountyPastTargets.contains(p.getUUID())) pool.add(p);
+        UUID targetId;
+        String targetName;
+        if (forced != null) {
+            targetId = forced.getUUID();
+            targetName = forced.getGameProfile().getName();
+        } else {
+            long cutoff = System.currentTimeMillis() - Config.BOUNTY_ACTIVE_DAYS.get() * 86_400_000L;
+            List<dev.neoplex.core.net.PlayerPicker.Known> pool = new ArrayList<>();
+            for (var k : dev.neoplex.core.net.PlayerPicker.whitelisted(server)) {
+                var online = server.getPlayerList().getPlayer(k.id());
+                if (online != null && (online.isSpectator() || online.isCreative())) continue;
+                var rec = d.players.get(k.id());
+                boolean active = online != null || (rec != null && rec.lastSeen >= cutoff);
+                if (active && !d.bountyPastTargets.contains(k.id())) pool.add(k);
             }
-            if (pool.isEmpty()) { // everyone online has had a turn: start a new round
+            if (pool.isEmpty()) { // everyone active has had a turn: start a new round
                 d.bountyPastTargets.clear();
-                for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-                    if (!p.isSpectator() && !p.isCreative()) pool.add(p);
+                for (var k : dev.neoplex.core.net.PlayerPicker.whitelisted(server)) {
+                    var online = server.getPlayerList().getPlayer(k.id());
+                    if (online != null && (online.isSpectator() || online.isCreative())) continue;
+                    var rec = d.players.get(k.id());
+                    if (online != null || (rec != null && rec.lastSeen >= cutoff)) pool.add(k);
                 }
             }
             if (pool.isEmpty()) return null;
-            target = pool.get(server.overworld().getRandom().nextInt(pool.size()));
+            var chosen = pool.get(server.overworld().getRandom().nextInt(pool.size()));
+            targetId = chosen.id();
+            targetName = chosen.name();
         }
-        d.bountyTarget = target.getUUID();
+        d.bountyTarget = targetId;
         d.bountyTicksLeft = Config.BOUNTY_SURVIVE_MINUTES.get() * 1200;
+        d.extra.putLong("bountyStartedAt", System.currentTimeMillis());
         long day = LocalDate.now().toEpochDay();
         if (d.extra.getLong("bountyDay") != day) { d.extra.putLong("bountyDay", day); d.extra.putInt("bountiesToday", 0); }
         d.extra.putInt("bountiesToday", d.extra.getInt("bountiesToday") + 1);
         d.bountyLastStartDay = day;
-        d.bountyPastTargets.add(target.getUUID());
+        d.bountyPastTargets.add(targetId);
         d.setDirty();
-        broadcast(server, "Daily bounty: " + target.getGameProfile().getName() + ". Kill them within "
+        broadcast(server, "Daily bounty: " + targetName + ". Kill them within "
                 + Config.BOUNTY_SURVIVE_MINUTES.get() + " minutes of their playtime for " + Economies.fmt(Config.BOUNTY_KILL_REWARD.get()) + ".");
-        return target;
+        return server.getPlayerList().getPlayer(targetId);
     }
 
     /** Called on every player death. killer may be null. */

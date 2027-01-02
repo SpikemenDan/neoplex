@@ -4,6 +4,15 @@ The newest update is at the top. The launcher installs each one by itself the ne
 
 ## 0.1.60 (Beta)
 
+- **Patch 1.6 foundations (Create Economy, Land Access, Bounties & Mobs):**
+  - **Use Portals (Land Access):** Added **Use Portals** to `Land → Land Access` and `Government Land`, with a one-time switch to **Team** on existing and new player claims. Blocked players stay blocked even if set to Everyone.
+  - **Friends & Allies:** **Friends** now automatically includes your **Team + your Team's Allies + your personal Friends**, labeled **Friends & Allies**. Adding Friends or blocking players now uses a clickable, searchable whitelist picker.
+  - **Whitelist Bounties:** Player and Sheriff placed bounties can now target **any whitelisted player** (online or offline). The automatic Daily Bounty picks from **active whitelisted players** (logged in within 7 days) and auto-rerolls after 24 hours if they stay offline.
+  - **Safe Zone Hostile Mobs & Surface Balance:** Hostile mobs now spawn normally in Safe Zones for all claims (admin-only override via `/ppadmin mobs safezone <on|off>`; creeper/enderman block griefing stays blocked). Added `/ppadmin mobs` and an Overworld deep-cave spawn cap share so deep Tectonic/YUNG caverns cannot steal 100% of spawns from the surface and upper caves.
+  - **Free `Keep Loaded` turned off:** `maxPlayerClaimForceloads` is now `0` and the free Land-menu shortcut is hidden in preparation for **Create: Power Loader**.
+  - **Packaged Shipping & Mainland Industrial Contracts:** Trade Port Docks now unpack **Create Cardboard Packages** for daily shipments and fulfill rotating **Mainland Industrial Contracts** (bulk Create-manufactured goods shown on `Prices → Shipping`).
+  - **Create Pricing Rebalance:** Set proper base values for Create intermediates previously falling back to 1 Plex (`brass_ingot`, `rose_quartz`, `electron_tube`, `precision_mechanism`, `sturdy_sheet`, `blaze_burner`, `blaze_cake`, `steel_ingot`, `cast_iron_ingot`, Diesel fuels, `levitite`) and raised normal supply targets on infinitely washable/farmable raw goods.
+
 - **Instant market stock:** Goods players sell to the Government Market or Farmer's Market now go on sale immediately by default (`stockHoldMinutes` defaults to `0`, server-side; servers can still configure a hold window if desired).
 - **In-game `/update` command:** Server admins can run `/update` (default 60s countdown, or `/update <seconds>`, `/update now`, `/update cancel`, `/update status`) to warn online players, cleanly save and stop the server, and have `Neoplex Server` automatically download the latest pack update and restart.
 - **Higher max Vintage values:** Wine and cheese market age bonuses now keep growing up to **Vintage 20 (+200% / 3× base price)** at 10% per Vintage (40 hours of server uptime; market buy surcharge is 210% so buy-and-hold arbitrage stays impossible), while potion effect caps remain at Vintage 5 (20 minutes).

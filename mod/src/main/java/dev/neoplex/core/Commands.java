@@ -207,9 +207,10 @@ public final class Commands {
                     return 1;
                 })
                 // Players place bounties paid up front from their bank (user 2026-12-23); the money is held until a kill claims it
-                .then(literal("place").then(argument("player", EntityArgument.player()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
+                .then(literal("place").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
+                    var g = dev.neoplex.core.gov.PlayerArg.one(c);
                     c.getSource().sendSystemMessage(dev.neoplex.core.Theme.msg(dev.neoplex.core.rules.PlacedBounties.placeByPlayer(c.getSource().getServer(),
-                            c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player"), com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount"))));
+                            c.getSource().getPlayerOrException(), g.getId(), g.getName(), com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount"))));
                     return 1;
                 }))))
                 .then(literal("cancel").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> {
@@ -219,6 +220,21 @@ public final class Commands {
                 }))));
 
         d.register(literal("ppadmin").requires(s -> s.hasPermission(2))
+                .then(literal("mobs")
+                        .executes(c -> say(c, dev.neoplex.core.rules.MobSpawnBalance.report(c.getSource().getServer())))
+                        .then(literal("safezone")
+                                .then(literal("on").executes(c -> {
+                                    Config.SAFE_ZONE_HOSTILE_MOBS.set(true);
+                                    Config.SPEC.save();
+                                    dev.neoplex.core.land.LandAccess.applySafeZoneHostileMobs(c.getSource().getServer(), true);
+                                    return say(c, "Hostile mobs in Safe Zones are now ON for all claims.");
+                                }))
+                                .then(literal("off").executes(c -> {
+                                    Config.SAFE_ZONE_HOSTILE_MOBS.set(false);
+                                    Config.SPEC.save();
+                                    dev.neoplex.core.land.LandAccess.applySafeZoneHostileMobs(c.getSource().getServer(), false);
+                                    return say(c, "Hostile mobs in Safe Zones are now OFF for all claims.");
+                                }))))
                 .then(literal("owner").executes(c -> {
                     // Who owns the nearest mob? Checks that hired NPCs (e.g. recruits) are recognised as a player's.
                     var src = c.getSource();
