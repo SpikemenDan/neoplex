@@ -23,16 +23,18 @@ public final class PriceHistory {
 
     /** Records an item's current value (call after anything that changes it). */
     public static void note(MinecraftServer server, String itemId) {
+        String key = special(itemId) ? itemId : Warehouse.pool(itemId);
         PPData d = PPData.get(server);
-        put(d, itemId, PriceBook.unitValue(server, itemId));
-        hour(d, SUPPLY + itemId).set(hourNow(), Warehouse.stock(itemId));
+        put(d, key, PriceBook.unitValue(server, key));
+        hour(d, SUPPLY + key).set(hourNow(), Warehouse.stock(key));
         put(d, ECONOMY, index(server));
     }
 
     /** Players bought n of an item at a market. */
     public static void bought(MinecraftServer server, String itemId, long n) {
+        String key = special(itemId) ? itemId : Warehouse.pool(itemId);
         PPData d = PPData.get(server);
-        hour(d, DEMAND + itemId).add(hourNow(), n);
+        hour(d, DEMAND + key).add(hourNow(), n);
         d.setDirty();
     }
 
@@ -105,10 +107,11 @@ public final class PriceHistory {
 
     /** Percentage change over the last 24 hours, or NaN if there's no history. */
     public static double change24h(MinecraftServer server, String id) {
-        Series s = PPData.get(server).hourly.get(id);
+        String key = special(id) ? id : Warehouse.pool(id);
+        Series s = PPData.get(server).hourly.get(key);
         if (s == null || s.size() == 0) return Double.NaN;
         double then = s.at(hourNow() - 24);
-        double now = id.equals(ECONOMY) ? index(server) : id.startsWith(MONEY) ? moneyNow(server, id) : PriceBook.unitValue(server, id);
+        double now = key.equals(ECONOMY) ? index(server) : key.startsWith(MONEY) ? moneyNow(server, key) : PriceBook.unitValue(server, key);
         return then > 0 ? 100 * (now - then) / then : Double.NaN;
     }
 

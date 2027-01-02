@@ -26,6 +26,12 @@ final class MarketInfo {
                 i.putByte("t", (byte) e.type().ordinal());
                 i.putFloat("p", (float) e.price());
                 i.putByte("n", (byte) e.bundle());
+                if (e.isGroup()) {
+                    i.putString("g", e.group());
+                    ListTag ms = new ListTag();
+                    for (String mid : e.members()) ms.add(StringTag.valueOf(mid));
+                    i.put("m", ms);
+                }
                 l.add(i);
             }
             t.put(m, l);
@@ -34,23 +40,31 @@ final class MarketInfo {
     }
 
     static CompoundTag item(MinecraftServer server, String id) {
-        String m = MarketList.market(id);
+        String pool = Warehouse.pool(id);
+        String m = MarketList.market(pool);
         if (m == null) return null;
         CompoundTag t = new CompoundTag();
         t.putString("item", id);
-        t.putInt("bundle", MarketList.bundle(id));
-        boolean imported = Warehouse.importGood(id);
-        t.putFloat("price", (float) (imported ? Warehouse.importPrice(id, 64) / 64.0 : Warehouse.price(id)));
+        var grp = Warehouse.groupOf(pool);
+        if (grp != null) {
+            t.putString("g", grp.name());
+            ListTag ms = new ListTag();
+            for (String mid : grp.members()) ms.add(StringTag.valueOf(mid));
+            t.put("m", ms);
+        }
+        t.putInt("bundle", MarketList.bundle(pool));
+        boolean imported = Warehouse.importGood(pool);
+        t.putFloat("price", (float) (imported ? Warehouse.importPrice(pool, 64) / 64.0 : Warehouse.price(pool)));
         t.putBoolean("imported", imported);
         if (imported) return t; // it never runs out and its price doesn't move
-        int[] vintages = Vintage.listed(id);
-        if (vintages.length > 0) { t.putIntArray("vintages", vintages); t.putLongArray("pays", Vintage.pays(id, vintages)); t.putString("about", Vintage.about()); }
-        t.putLong("stock", Warehouse.stock(id));
-        t.putLong("normal", Math.max(1, Math.round(Warehouse.target(id))));
+        int[] vintages = Vintage.listed(pool);
+        if (vintages.length > 0) { t.putIntArray("vintages", vintages); t.putLongArray("pays", Vintage.pays(pool, vintages)); t.putString("about", Vintage.about()); }
+        t.putLong("stock", Warehouse.stock(pool));
+        t.putLong("normal", Math.max(1, Math.round(Warehouse.target(pool))));
         var hourly = PPData.get(server).hourly;
-        t.put("prices", line(hourly.get(id)));
-        t.put("supply", line(hourly.get(PriceHistory.SUPPLY + id)));
-        Series d = hourly.get(PriceHistory.DEMAND + id);
+        t.put("prices", line(hourly.get(pool)));
+        t.put("supply", line(hourly.get(PriceHistory.SUPPLY + pool)));
+        Series d = hourly.get(PriceHistory.DEMAND + pool);
         long now = PriceHistory.hourNow(), week = 0;
         float[] bars = new float[BARS];
         int each = PriceHistory.HOURS_KEPT / BARS;

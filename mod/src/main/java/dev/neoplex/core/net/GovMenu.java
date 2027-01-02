@@ -247,7 +247,7 @@ final class GovMenu {
         for (var t : order) {
             var ls = types.get(t);
             StringBuilder b = new StringBuilder(MenuPayload.SLOTS);
-            for (var l : ls) b.append(l.item().id()).append('=').append(l.stock()).append('/').append(l.normal()).append(';');
+            for (var l : ls) b.append(dev.neoplex.core.rules.MarketGroups.encodeSlotKey(l.item().id(), l.item().group(), l.item().members())).append('=').append(l.stock()).append('/').append(l.normal()).append(';');
             rows.add(Row.link(b.toString(), t.title, String.valueOf(ls.size()), CORAL, MenuPayload.PAGE + here + m + "/"));
         }
         return rows;

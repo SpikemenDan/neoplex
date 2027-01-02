@@ -40,6 +40,13 @@ public final class NeoplexCore {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> Gate.aboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Gate.started(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> { if (Gate.on) migrate(e.getServer()); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent e) -> {
+            if (Gate.on && e.getPlayer() == null) {
+                var srv = e.getPlayerList().getServer();
+                dev.neoplex.core.market.ReplacedItems.reload(srv);
+                dev.neoplex.core.market.BaseValues.compute(srv);
+            }
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> { if (Gate.on) dev.neoplex.core.quest.QuestHarvest.tick(e.getServer()); }); // before the last save
         NeoForge.EVENT_BUS.addListener(NeoplexCore::onServerStopped);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, dev.neoplex.core.land.TeamChat::onCommand);
@@ -58,6 +65,7 @@ public final class NeoplexCore {
     static void setUp(net.minecraft.server.MinecraftServer server) {
         Economies.init(server);
         dev.neoplex.core.bank.BankService.start(server);
+        dev.neoplex.core.market.ReplacedItems.reload(server);
         dev.neoplex.core.market.BaseValues.compute(server);
         dev.neoplex.core.economy.Treasury.init(server);
         dev.neoplex.core.bank.AtmService.removeRecipes(server);
@@ -97,6 +105,7 @@ public final class NeoplexCore {
         dev.neoplex.core.rules.HoeArea.resetForNewWorld();
         dev.neoplex.core.quest.QuestHarvest.resetForNewWorld();
         dev.neoplex.core.market.Warehouse.resetForNewWorld();
+        dev.neoplex.core.market.ReplacedItems.resetForNewWorld();
         dev.neoplex.core.market.MarketList.resetForNewWorld();
         dev.neoplex.core.gov.Law.resetForNewWorld();
         dev.neoplex.core.trade.TradeManager.resetForNewWorld();
@@ -287,6 +296,80 @@ public final class NeoplexCore {
                 vals.add(kv);
             }
             Config.BASE_VALUES.set(vals);
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
+        // Market audit: remove crafted blocks/alloys & unobtainable items, add raw goods, rarity-tiered fish/turtles, seed prices, cuts, and merge pooled stock
+        if (!d.extra.getBoolean("marketAuditGroups1")) {
+            d.extra.putBoolean("marketAuditGroups1", true);
+            changed = true;
+            var goods = new java.util.ArrayList<String>(Config.RAW_GOODS.get());
+            goods.removeAll(java.util.List.of(
+                    "create:andesite_alloy", "create:brass_ingot", "create:rose_quartz",
+                    "createbigcannons:cast_iron_ingot", "createbigcannons:bronze_ingot", "createbigcannons:steel_ingot", "createbigcannons:nethersteel_ingot", "cgs:niter",
+                    "minecraft:brick", "minecraft:bricks", "minecraft:packed_mud", "minecraft:mud_bricks", "minecraft:nether_brick", "minecraft:dark_prismarine", "minecraft:sea_lantern",
+                    "aquaculture:starshell_turtle", "minecraft:melon_slice"));
+            for (String id : new String[] {
+                    "minecraft:sponge", "minecraft:shroomlight", "minecraft:cobweb", "minecraft:sculk", "minecraft:crimson_nylium", "minecraft:warped_nylium",
+                    "meadow:cobbled_limestone", "yungscavebiomes:ancient_sand", "yungscavebiomes:ancient_sandstone", "yungscavebiomes:rare_ice", "supplementaries:ash",
+                    "meadow:alpine_salt", "minecraft:echo_shard", "cgs:guano", "minecraft:dragon_breath", "ends_delight:dragon_tooth", "minecraft:wither_rose", "minecraft:heavy_core",
+                    "minecraft:melon", "mynethersdelight:powdery_block", "minecraft:mangrove_roots", "naturalist:duck_egg", "minecraft:white_wool",
+                    "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus",
+                    "farmersdelight:straw", "supplementaries:flax", "minecraft:vine", "minecraft:glow_lichen", "minecraft:sea_pickle", "aquaculture:worm", "aquaculture:jellyfish", "aquaculture:goldfish"})
+                if (!goods.contains(id)) goods.add(id);
+            Config.RAW_GOODS.set(goods);
+
+            var farm = new java.util.ArrayList<String>(Config.FARM_GOODS.get());
+            for (String id : new String[] {
+                    "mynethersdelight:powdery_block", "minecraft:mangrove_roots", "naturalist:duck_egg", "minecraft:white_wool",
+                    "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus",
+                    "farmersdelight:straw", "supplementaries:flax", "minecraft:vine", "minecraft:glow_lichen", "minecraft:sea_pickle", "aquaculture:worm", "aquaculture:jellyfish", "aquaculture:goldfish"})
+                if (!farm.contains(id)) farm.add(id);
+            Config.FARM_GOODS.set(farm);
+
+            var cuts = new java.util.ArrayList<String>(Config.FARM_CUTS.get());
+            for (String id : new String[] {
+                    "minecraft:melon_slice", "aquaculture:fish_fillet_raw", "aquaculture:fish_fillet_cooked",
+                    "ubesdelight:ube_cake_slice", "ends_delight:chorus_fruit_pie_slice", "ends_delight:raw_dragon_meat_cuts", "ends_delight:roasted_dragon_meat_cuts", "mynethersdelight:magma_cake_slice"})
+                if (!cuts.contains(id)) cuts.add(id);
+            Config.FARM_CUTS.set(cuts);
+
+            var imports = new java.util.ArrayList<String>(Config.FARM_IMPORTS.get());
+            for (String id : new String[] {"*:*_seeds_red", "*:*_seeds_white", "farm_and_charm:kernels", "minecraft:mangrove_propagule", "-minecraft:torchflower_seeds", "-*:*_bucket"})
+                if (!imports.contains(id)) imports.add(id);
+            Config.FARM_IMPORTS.set(imports);
+
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String drop : new String[] {"create:andesite_alloy=", "create:brass_ingot=", "create:rose_quartz=", "createbigcannons:cast_iron_ingot=", "createbigcannons:steel_ingot=", "createbigcannons:nethersteel_ingot=", "aquaculture:starshell_turtle=", "oceansdelight:tentacles="})
+                vals.removeIf(v -> v.startsWith(drop));
+            vals.removeIf(v -> v.startsWith("aquaculture:arrau_turtle="));
+            vals.add("aquaculture:arrau_turtle=2");
+            for (String kv : new String[] {
+                    "*:*_seeds=0.05", "*:*_seed=0.05", "*:*_seeds_*=0.05", "farm_and_charm:kernels=0.05", "minecraft:mangrove_propagule=0.1",
+                    "farmersdelight:rice_panicle=0.5", "minecraft:melon=1", "cgs:guano=0.5",
+                    "minecraft:sponge=4", "minecraft:shroomlight=1", "minecraft:cobweb=0.5", "minecraft:sculk=0.25", "minecraft:crimson_nylium=0.2", "minecraft:warped_nylium=0.2",
+                    "meadow:cobbled_limestone=0.15", "yungscavebiomes:ancient_sand=0.15", "yungscavebiomes:ancient_sandstone=0.2", "yungscavebiomes:rare_ice=0.4", "supplementaries:ash=0.1",
+                    "meadow:alpine_salt=0.5", "minecraft:echo_shard=16", "minecraft:dragon_breath=4", "ends_delight:dragon_tooth=4", "minecraft:wither_rose=4", "minecraft:heavy_core=256",
+                    "mynethersdelight:powdery_block=0.5", "minecraft:mangrove_roots=0.2", "naturalist:duck_egg=0.25",
+                    "minecraft:brown_mushroom=0.5", "minecraft:red_mushroom=0.5", "minecraft:crimson_fungus=0.5", "minecraft:warped_fungus=0.5",
+                    "farmersdelight:straw=0.15", "supplementaries:flax=0.5", "minecraft:vine=0.1", "minecraft:glow_lichen=0.15", "minecraft:sea_pickle=0.25",
+                    "aquaculture:worm=0.25", "aquaculture:jellyfish=3", "aquaculture:goldfish=4", "aquaculture:bluegill=1",
+                    "aquaculture:atlantic_cod=2.5", "aquaculture:catfish=2.5", "aquaculture:gar=2.5", "aquaculture:bayad=2.5", "aquaculture:tambaqui=2.5", "aquaculture:red_grouper=2.5",
+                    "aquaculture:brown_shrooma=3", "aquaculture:red_shrooma=3",
+                    "aquaculture:tuna=6", "aquaculture:pacific_halibut=6", "aquaculture:atlantic_halibut=6", "aquaculture:arapaima=6", "aquaculture:capitaine=6", "aquaculture:muskellunge=6"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            dev.neoplex.core.market.Warehouse.clearFilterCaches();
+            dev.neoplex.core.market.MarketList.resetForNewWorld();
+            // Consolidate any pre-existing expectedStock of pooled group members under their canonical pool key
+            for (String k : new java.util.ArrayList<>(d.expectedStock.keySet())) {
+                String pool = dev.neoplex.core.market.Warehouse.pool(k);
+                if (!pool.equals(k)) {
+                    long amt = d.expectedStock.remove(k);
+                    d.expectedStock.merge(pool, amt, Long::sum);
+                }
+            }
             try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
         }
         // The Treasurer does the Economist's work now
