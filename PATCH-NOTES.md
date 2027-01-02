@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.64 (January 2, 2027)
+
+- **60-minute hold restored on market shelves (including Create Storage):** Restored the default `stockHoldMinutes` to **60 real minutes** (automatically migrated from `0` on existing worlds) and applied the hold filter to Create-linked **Buy** shelves and orders too, so newly sold items cannot be shown or purchased until they have been in the market for 60 minutes.
+
 ## 0.1.63 (January 2, 2027)
 
 - **Buy page reads directly from Create Storage:** Market and Farmer's Market buildings linked to a Create **Stock Ticker** or **Stock Link** now list items on the **Buy** page directly from `LogisticsManager.getSummaryOfNetwork(...)`, so everything in **Storage** shows up for sale immediately even when the **Stock** intake chest is completely empty. Selling continues to go into **Stock**, and buying strictly orders packages from **Storage**.
