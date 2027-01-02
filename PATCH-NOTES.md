@@ -2,6 +2,10 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.65 (January 2, 2027)
+
+- **Government staff can break, open, and move boxes/packages on government land:** Fixed `LandAccess.noBuilding` / `noOpening` overriding government employees & officials inside government buildings, and added entity attack/interact bypasses in `OpacBreakMixin` so staff can pick up, break, and move Create Cardboard Package boxes.
+
 ## 0.1.64 (January 2, 2027)
 
 - **60-minute hold restored on market shelves (including Create Storage):** Restored the default `stockHoldMinutes` to **60 real minutes** (automatically migrated from `0` on existing worlds) and applied the hold filter to Create-linked **Buy** shelves and orders too, so newly sold items cannot be shown or purchased until they have been in the market for 60 minutes.

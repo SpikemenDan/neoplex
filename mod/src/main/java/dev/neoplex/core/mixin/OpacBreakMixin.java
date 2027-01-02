@@ -67,4 +67,25 @@ public abstract class OpacBreakMixin {
         if (!dev.neoplex.core.Gate.on) return;
         if (entity instanceof ServerPlayer p && Government.worksOnGovLand(p, pos)) cir.setReturnValue(false);
     }
+
+    @Inject(method = "onEntityAttack", at = @At("HEAD"), cancellable = true)
+    private void neoplex$govAttackEntity(Player player, Entity target, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
+        if (player instanceof ServerPlayer p && target != null && Government.worksOnGovLand(p, target.blockPosition()))
+            cir.setReturnValue(false);
+    }
+
+    @Inject(method = "onEntityInteract", at = @At("HEAD"), cancellable = true)
+    private void neoplex$govInteractEntity(Entity entity, Entity target, InteractionHand hand, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
+        if (entity instanceof ServerPlayer p && target != null && Government.worksOnGovLand(p, target.blockPosition()))
+            cir.setReturnValue(false);
+    }
+
+    @Inject(method = "onInteractEntitySpecific", at = @At("HEAD"), cancellable = true)
+    private void neoplex$govInteractEntitySpecific(Entity entity, Entity target, InteractionHand hand, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
+        if (entity instanceof ServerPlayer p && target != null && Government.worksOnGovLand(p, target.blockPosition()))
+            cir.setReturnValue(false);
+    }
 }
