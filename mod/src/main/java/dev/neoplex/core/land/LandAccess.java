@@ -244,21 +244,29 @@ public final class LandAccess {
         return false;
     }
 
-    /** Building is open to others on this government land, but not in this chunk. */
+    /** Building is open to others on this government land, but not in this chunk (staff and officials are always allowed). */
     public static boolean noBuilding(MinecraftServer server, IPlayerConfigAPI claim, ResourceLocation dim, int cx, int cz, Entity accessor, UUID accessorId) {
         if (claim == null || !isGov(claim.getPlayerId()) || isGov(accessorId)) return false;
+        UUID who = accessor != null ? accessor.getUUID() : accessorId;
+        if (who != null && Government.works(server, who)) return false;
         var full = option(server, What.BUILD.options[0]);
         if (full == null || claim.getEffective(full).equals("N") || claim.getEffective(full).equals("P")) return false; // nobody new gets in
         return !actsAsServer(accessor) && staffOnly(server, dim, cx, cz);
     }
 
-    /** Containers are open to others on this government land, but not inside this building/vault/ATM chunk. */
+    /** Containers are open to others on this government land, but not inside this building/vault/ATM chunk (staff and officials are always allowed). */
     public static boolean noOpening(IPlayerConfigAPI claim, IPlayerConfigOptionSpecAPI<String> option, ResourceLocation dim, BlockPos pos) {
+        return noOpening(claim, option, dim, pos, null, null);
+    }
+
+    public static boolean noOpening(IPlayerConfigAPI claim, IPlayerConfigOptionSpecAPI<String> option, ResourceLocation dim, BlockPos pos, Entity accessor, UUID accessorId) {
         if (claim == null || !isGov(claim.getPlayerId())) return false;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return false;
-        String who = claim.getEffective(option);
-        if (who.equals("N") || who.equals("P") || !options(server, What.CHESTS).contains(option)) return false;
+        UUID who = accessor != null ? accessor.getUUID() : accessorId;
+        if (who != null && Government.works(server, who)) return false;
+        String whoSetting = claim.getEffective(option);
+        if (whoSetting.equals("N") || whoSetting.equals("P") || !options(server, What.CHESTS).contains(option)) return false;
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dim));
         if (level == null || Buildings.at(server, level, pos) != null) return true;
         int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
