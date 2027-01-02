@@ -1,12 +1,12 @@
 name = "Neoplex"
 author = "SpikemenDan"
-version = "0.1.63"
+version = "0.1.64"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "4d3311e5399a0d1ca7afd8b6e3660819dd4c9f0671c929e7f4013e0522ea0c54"
+hash = "03af625e16e8395aac867cc267f78e16740f064d899ad970de4a86abf4a444f8"
 
 [versions]
 minecraft = "1.21.1"

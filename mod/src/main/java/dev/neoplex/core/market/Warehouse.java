@@ -580,6 +580,11 @@ public final class Warehouse {
                         if (acc == null) out.put(id, st.copy());
                         else acc.grow(st.getCount());
                     }
+                    held(server, counter).forEach((id, n) -> { // sold to the market less than stockHoldMinutes ago
+                        ItemStack all = out.get(id);
+                        if (all == null) return;
+                        if (all.getCount() <= n) out.remove(id); else all.shrink(n);
+                    });
                     return out;
                 }
             }
@@ -654,10 +659,12 @@ public final class Warehouse {
         // buys ALWAYS request a package from Storage on that frequency and NEVER pull from the Stock chest.
         if (createNet != null) {
             int netStock = dev.neoplex.core.compat.CreateMarketBridge.networkStockCount(createNet, sample);
-            if (netStock < bundle) {
-                return Component.literal("Storage doesn't have enough " + sample.getHoverName().getString() + " right now. Nothing was charged.");
+            int heldCount = held(server, counter).getOrDefault(id, 0);
+            int availNet = Math.max(0, netStock - heldCount);
+            if (availNet < bundle) {
+                return Component.literal("Storage doesn't have enough " + sample.getHoverName().getString() + " available yet (newly sold items are held for " + Config.STOCK_HOLD_MINUTES.get() + " minutes). Nothing was charged.");
             }
-            int orderQty = Math.min(n, netStock) / bundle * bundle;
+            int orderQty = Math.min(n, availNet) / bundle * bundle;
             if (orderQty <= 0 || !dev.neoplex.core.compat.CreateMarketBridge.requestPackage(createNet, sample, orderQty, player.getGameProfile().getName())) {
                 return Component.literal("Storage couldn't send that package right now. Nothing was charged.");
             }
