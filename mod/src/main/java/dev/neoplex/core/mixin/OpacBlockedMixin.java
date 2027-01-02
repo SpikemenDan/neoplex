@@ -33,7 +33,7 @@ public abstract class OpacBlockedMixin {
             target = "Lxaero/pac/common/server/claims/protection/ChunkProtection;checkPlayerGroupExceptionOption(Lxaero/pac/common/server/player/config/api/v2/IPlayerConfigOptionSpecAPI;Lxaero/pac/common/server/player/config/IPlayerConfig;Lnet/minecraft/world/entity/Entity;Ljava/util/UUID;)Z"))
     private boolean neoplex$staffOnly(@Coerce Object self, IPlayerConfigOptionSpecAPI<String> option, IPlayerConfig claim, Entity accessor, UUID accessorId, Operation<Boolean> original,
                                       @Local(argsOnly = true) ResourceLocation dim, @Local(argsOnly = true) BlockPos pos) {
-        return original.call(self, option, claim, accessor, accessorId) && !(dev.neoplex.core.Gate.on && LandAccess.noOpening(claim, option, dim, pos));
+        return original.call(self, option, claim, accessor, accessorId) && !(dev.neoplex.core.Gate.on && LandAccess.noOpening(claim, option, dim, pos, accessor, accessorId));
     }
 
     /** Government staff can place single and multi-block structures (beds, doors, vaults, silos) on government land. */
