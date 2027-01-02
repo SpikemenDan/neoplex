@@ -18,9 +18,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Matrix4f;
 
 /**
@@ -36,6 +39,23 @@ public final class SelectionRenderer {
 
     private static final float PAD = 0.004f;
     private static final float BEAM_HALF = 0.018f;
+
+    /** Prevents Creative block-break flicker on the client while left-clicking a block to cancel active selection. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock e) {
+        if (!e.getLevel().isClientSide() || !ClientStatus.selectionMarking) return;
+        e.setCanceled(true);
+        ClientStatus.selectionMarking = false;
+        PacketDistributor.sendToServer(SelectionPayload.Cancel.INSTANCE);
+    }
+
+    /** Lets left-clicking air also cancel active building-plot or storage-area corner selection. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onLeftClickEmpty(PlayerInteractEvent.LeftClickEmpty e) {
+        if (!e.getLevel().isClientSide() || !ClientStatus.selectionMarking) return;
+        ClientStatus.selectionMarking = false;
+        PacketDistributor.sendToServer(SelectionPayload.Cancel.INSTANCE);
+    }
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent e) {

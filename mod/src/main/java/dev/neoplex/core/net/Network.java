@@ -26,6 +26,11 @@ public final class Network {
         reg.playToClient(PursePayload.TYPE, PursePayload.CODEC, (payload, ctx) -> ClientStatus.purse = payload.counts());
         reg.playToClient(OutskirtsNamePayload.TYPE, OutskirtsNamePayload.CODEC, (payload, ctx) -> ClientStatus.outskirts = payload.name());
         reg.playToClient(SelectionPayload.TYPE, SelectionPayload.CODEC, (payload, ctx) -> ClientStatus.selection = payload);
+        reg.playToClient(SelectionPayload.State.TYPE, SelectionPayload.State.CODEC, (payload, ctx) -> ClientStatus.selectionMarking = payload.marking());
+        reg.playToServer(SelectionPayload.Cancel.TYPE, SelectionPayload.Cancel.CODEC, (payload, ctx) -> {
+            if (ctx.player() instanceof ServerPlayer p && dev.neoplex.core.building.StorageMarker.marking(p.getUUID()))
+                dev.neoplex.core.building.StorageMarker.cancel(p);
+        });
         reg.playToClient(LecternPayload.TYPE, LecternPayload.CODEC, (payload, ctx) -> ClientStatus.lectern = payload);
         reg.playToClient(LecternPayload.Info.TYPE, LecternPayload.Info.CODEC, (payload, ctx) -> dev.neoplex.core.net.ClientStatus.marketInfo.add(payload.data()));
         reg.playToServer(LecternPayload.Ask.TYPE, LecternPayload.Ask.CODEC, (payload, ctx) -> {

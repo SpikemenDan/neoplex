@@ -127,6 +127,7 @@ public final class Gate {
             on = true;
             registerEvents();
             NeoplexCore.setUp(server);
+            NeoplexCore.migrate(server);
             for (var p : server.getPlayerList().getPlayers()) Events.joined(p);
         }
         for (var p : server.getPlayerList().getPlayers()) server.getCommands().sendCommands(p);

@@ -104,6 +104,7 @@ public final class StatusDisplay {
             ClientStatus.lectern = null;
             ClientStatus.marketInfo.clear();
             ClientStatus.selection = dev.neoplex.core.net.SelectionPayload.EMPTY;
+            ClientStatus.selectionMarking = false;
             SafeShimmer.reset();
             TerrainMap.reset();
             LandMap.reset();
@@ -210,7 +211,7 @@ public final class StatusDisplay {
         Font font = mc.font;
         String clock = overworld ? time(mc.level) : "", line1 = overworld ? seasonDay(mc.level) : dimensionName(mc.level);
         String zone = s == null ? "" : (s.safe() ? "Safe Zone" : outskirts(s) ? "Outskirts" : "Rogue Lands") + (gl > 0 ? " (" + gl + ")" : "");
-        int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock)), w2 = 9 + font.width(zone), w3 = 9 + font.width(money);
+        int w1 = (overworld ? 14 : 0) + font.width(line1) + (clock.isEmpty() ? 0 : 6 + font.width(clock)), w2 = 9 + font.width(zone), w3 = 13 + font.width(money);
         int[][] rows = s == null ? new int[][] {{w1, 11}} : new int[][] {{w1, 11}, {w2, 11}, {w3, 11}};
         int[] at = spot(g, mc, left, top, rows, new ArrayList<>());
         int sw = g.guiWidth(), ox = at[0], y = top ? at[1] : g.guiHeight() - rows.length * 11 - at[1];
@@ -225,8 +226,8 @@ public final class StatusDisplay {
         dot(g, x + 1, y + 13, s);
         g.drawString(font, zone, x + 9, y + 12, ink(s), true);
         x = left ? ox : sw - ox - w3;
-        coinMark(g, x + 1, y + 24);
-        g.drawString(font, money, x + 9, y + 23, money.startsWith("-") ? ROGUE_INK : INK, true);
+        coinMark(g, x, y + 21, 10);
+        g.drawString(font, money, x + 13, y + 23, money.startsWith("-") ? ROGUE_INK : INK, true);
     }
 
     /** The season in big letters with its day, a big clock, the land's own name (and for a moment whose it is), then the bank with what came in or went out. */
@@ -238,7 +239,7 @@ public final class StatusDisplay {
         int seasonDay = overworld ? seasonDayNumber(mc.level) : 0;
         String day = !overworld ? "" : "Day " + (seasonDay > 0 ? seasonDay : mc.level.getDayTime() / 24000L + 1), clock = overworld ? time(mc.level) : "";
         String place = s == null ? "" : s.place() + (gl > 0 ? " (" + gl + ")" : "");
-        int titleW = font.width(title), w1 = 22 + titleW + (day.isEmpty() ? 0 : 7 + font.width(day)), w2 = Math.round(clockFont.width(clock) * 1.5f), w3 = 9 + font.width(place), w4 = 9 + font.width(money);
+        int titleW = font.width(title), w1 = 22 + titleW + (day.isEmpty() ? 0 : 7 + font.width(day)), w2 = Math.round(clockFont.width(clock) * 1.5f), w3 = 9 + font.width(place), w4 = 14 + font.width(money);
         List<int[]> r = new ArrayList<>();
         r.add(new int[] {w1, 20});
         if (overworld) r.add(new int[] {w2, 18});
@@ -287,8 +288,8 @@ public final class StatusDisplay {
             y += noteH;
         }
         x = left ? ox : sw - ox - w4;
-        coinMark(g, x + 1, y + 2);
-        g.drawString(font, money, x + 9, y + 1, money.startsWith("-") ? ROGUE_INK : INK, true);
+        coinMark(g, x, y - 1, 11);
+        g.drawString(font, money, x + 14, y + 1, money.startsWith("-") ? ROGUE_INK : INK, true);
         if (bankDelta != 0 && now - bankChangedAt < 2500) {
             float a = (now - bankChangedAt) / 2500f;
             String d = (bankDelta > 0 ? "+" : "-") + String.format(java.util.Locale.ROOT, "%,d", Math.abs(bankDelta));
@@ -343,12 +344,10 @@ public final class StatusDisplay {
         g.fill(x + 1, y + 1, x + 2, y + 2, 0x80FFFFFF);
     }
 
-    /** A small gold coin mark beside the bank. */
-    static void coinMark(GuiGraphics g, int x, int y) {
-        g.fill(x + 1, y, x + 4, y + 5, 0xFFD9A21C);
-        g.fill(x, y + 1, x + 5, y + 4, 0xFFD9A21C);
-        g.fill(x + 1, y + 1, x + 4, y + 4, 0xFFF3C94B);
-        g.fill(x + 1, y + 1, x + 2, y + 2, 0xFFFFF0A6);
+    /** Stylish minted gold Plex coin medallion beside the bank balance. */
+    static void coinMark(GuiGraphics g, int x, int y, int size) {
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(hud("plex_coin"), x, y, size, size, 0, 0, 64, 64, 64, 64);
     }
 
     private static Boolean wasSafe = null;
