@@ -32,6 +32,7 @@ public final class Network {
                 dev.neoplex.core.building.StorageMarker.cancel(p);
         });
         reg.playToClient(LecternPayload.TYPE, LecternPayload.CODEC, (payload, ctx) -> ClientStatus.lectern = payload);
+        reg.playToClient(TradePayload.TYPE, TradePayload.CODEC, (payload, ctx) -> ClientStatus.trade = payload);
         reg.playToClient(LecternPayload.Info.TYPE, LecternPayload.Info.CODEC, (payload, ctx) -> dev.neoplex.core.net.ClientStatus.marketInfo.add(payload.data()));
         reg.playToServer(LecternPayload.Ask.TYPE, LecternPayload.Ask.CODEC, (payload, ctx) -> {
             if (ctx.player() instanceof ServerPlayer p && allowed(p, LAST_LECTERN, 50) && p.containerMenu instanceof dev.neoplex.core.market.CounterMenu m) m.ask(payload.what()); // only from an open counter

@@ -2,6 +2,23 @@
 
 The newest update is at the top. The launcher installs each one by itself the next time you open it.
 
+## 0.1.60 (January 2, 2027)
+
+- **Patch 1.6 foundations (Create Economy, Land Access, Bounties & Mobs):**
+  - **Use Portals (Land Access):** Added **Use Portals** to `J → Land → Land Access` and `Government Land`, with a one-time switch to **Team** on existing and new player claims. Blocked players stay blocked even if set to Everyone.
+  - **Friends & Allies:** **Friends** now automatically includes your **Team + your Team's Allies + your personal Friends**, labeled **Friends & Allies**. Adding Friends or blocking players now uses a clickable, searchable whitelist picker.
+  - **Whitelist Bounties:** Player and Sheriff placed bounties can now target **any whitelisted player** (online or offline, including players who have never joined yet). The automatic Daily Bounty picks from **active whitelisted players** (logged in within 7 days) and auto-rerolls after 24 continuous hours offline.
+  - **Safe Zone Hostile Mobs & Surface Balance:** Hostile mobs now spawn normally in Safe Zones for all claims (admin-only override in `J → Admin → Tools → Mobs & Safe Zones`; creeper/enderman block griefing stays blocked). Added an Overworld deep-cave spawn cap balance that ignores persistent mobs and keeps underground players' own caps intact so deep Tectonic/YUNG caverns cannot steal 100% of spawns from the surface.
+  - **Free `Keep Loaded` turned off:** `maxPlayerClaimForceloads` is now `0` (synced across `server-config`, `packwiz`, and `packwiz-server`) and the free Land-menu shortcut is hidden in preparation for **Create: Power Loader**.
+  - **Packaged Shipping & Mainland Industrial Contracts:** Trade Port Docks now safely unpack **Create Cardboard Packages** (both full and partial packages) for daily shipments and fulfill rotating **Mainland Industrial Contracts** (bulk Create-manufactured goods shown on `J → Prices → Shipping` and `/ship`). Contracts keep processing even after today's daily manifest finishes.
+  - **Create Pricing Rebalance:** Set proper base values for Create intermediates previously falling back to 1 Plex (`brass_ingot`, `rose_quartz`, `electron_tube`, `precision_mechanism`, `sturdy_sheet`, `blaze_burner`, `blaze_cake`, `steel_ingot`, `cast_iron_ingot`, Diesel fuels, `levitite`) and raised normal supply targets on infinitely washable/farmable raw goods (preserving existing admin overrides).
+- **Government land placement fix:** Government staff can now place and scoop water/lava buckets and place multi-block structures (beds, doors, multiple Create Item Vaults / Item Silos) on government land.
+- **Smaller market bundles & Farmer's Market overhaul:** Both markets now trade in power-of-2 bundles (`1, 2, 4, 8, 16, 32, or 64`, targeting 2 Plex instead of 4) — meats, fish, meals, cakes, tarts, wines, and cheeses trade `1` at a time, crops and logs trade in `2`s, berries/eggs/sugar cane trade in `4`s, plants/forage/saplings trade in `8`s, and Mainland seeds trade `16` at a time (3 Plex). Farmer's Market raw farm values are roughly doubled, cooked dishes and drinks gain a `+25%` cooking bonus (`cookingMarkup` 0.20 + `craftMarkup` 0.05) with 2× deeper normal dish stock (`dishStockShare` 0.10), and the food buy surcharge drops from `20%` to `10%`. Existing worlds migrate automatically on restart.
+- **Instant market stock:** Goods players sell to the Government Market or Farmer's Market now go on sale immediately by default (`stockHoldMinutes` defaults to `0`, server-side; servers can still configure a hold window if desired).
+- **Server update restarts:** Operators on dedicated servers can schedule, run, or cancel a clean update restart from `J → Admin → Tools → Server Update` (or `/update`), letting `Neoplex Server` automatically download the latest pack update and restart.
+- **Trade menu theme:** Player-to-player trading now uses the Neoplex coral-folder and cream-paper theme (matching the J Menu and market lectern).
+- **Higher max Vintage values:** Wine and cheese market age bonuses now keep growing up to **Vintage 20 (+200% / 3× base price)** at 10% per Vintage (40 hours of server uptime; market buy surcharge is 210% so buy-and-hold arbitrage stays impossible), while potion effect caps remain at Vintage 5 (20 minutes).
+
 ## 0.1.59 (January 1, 2027)
 
 - **One bank balance:** debt is now your bank below zero, like -47. Anything you put in brings it back up, so there's no Pay Debt button.

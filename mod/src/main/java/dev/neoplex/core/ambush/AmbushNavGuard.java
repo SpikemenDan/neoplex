@@ -1,5 +1,7 @@
 package dev.neoplex.core.ambush;
 
+import java.lang.ref.WeakReference;
+
 /**
  * Prevents Create Aeronautics: AMBUSH's {@code AirshipCrewNavigationMixin} from
  * recursively converting the same point in {@code PathNavigation.moveTo(DDDD)Z}
@@ -8,7 +10,7 @@ package dev.neoplex.core.ambush;
  */
 public final class AmbushNavGuard {
     private static final class Slot {
-        Object mob;
+        WeakReference<Object> mob;
         long xBits;
         long yBits;
         long zBits;
@@ -23,7 +25,7 @@ public final class AmbushNavGuard {
     public static void markCrewFrame(Object mob, double x, double y, double z) {
         if (mob == null) return;
         Slot s = LAST_CONVERTED.get();
-        s.mob = mob;
+        s.mob = new WeakReference<>(mob);
         s.xBits = Double.doubleToLongBits(x);
         s.yBits = Double.doubleToLongBits(y);
         s.zBits = Double.doubleToLongBits(z);
@@ -39,7 +41,7 @@ public final class AmbushNavGuard {
         if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)) return true;
         if (mob == null) return false;
         Slot s = LAST_CONVERTED.get();
-        if (s.active && s.mob == mob
+        if (s.active && s.mob != null && s.mob.get() == mob
                 && s.xBits == Double.doubleToLongBits(x)
                 && s.yBits == Double.doubleToLongBits(y)
                 && s.zBits == Double.doubleToLongBits(z)) {

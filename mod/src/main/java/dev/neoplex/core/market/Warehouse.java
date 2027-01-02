@@ -522,8 +522,13 @@ public final class Warehouse {
         ItemStack moved = stack.copyWithCount(k);
         ItemStack left = ItemHandlerHelper.insertItemStacked(into, moved, false);
         int stored = k - left.getCount();
-        for (PPData.Counter o : sharing(server, counter)) if (o != counter) o.hold.traded(id, stored);
-        counter.hold.sold(id, stored, count(into, id), System.currentTimeMillis() + Config.STOCK_HOLD_MINUTES.get() * 60_000L);
+        int holdMinutes = Config.STOCK_HOLD_MINUTES.get();
+        if (holdMinutes > 0) {
+            for (PPData.Counter o : sharing(server, counter)) if (o != counter) o.hold.traded(id, stored);
+            counter.hold.sold(id, stored, count(into, id), System.currentTimeMillis() + holdMinutes * 60_000L);
+        } else {
+            for (PPData.Counter o : sharing(server, counter)) o.hold.traded(id, stored);
+        }
         if (stored < k) { full = sellQuote(id, stored); k = stored; }
         stack.shrink(k);
         long pay = full + Vintage.bonusPay(full, bonus); // the age bonus is paid on this sale only: price and stock ignore it

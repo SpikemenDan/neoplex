@@ -120,7 +120,10 @@ public final class NeoplexCore {
         dev.neoplex.core.net.Network.resetForNewWorld();
         dev.neoplex.core.land.Plots.PICKED.clear();
         dev.neoplex.core.rules.QuietLines.resetForNewWorld();
+        dev.neoplex.core.rules.MobSpawnBalance.resetForNewWorld();
+        dev.neoplex.core.compat.CreateMarketBridge.reset();
         dev.neoplex.core.market.BaseValues.resetForNewWorld();
+        dev.neoplex.core.server.ServerUpdate.resetForNewWorld();
         Perf.reset();
     }
 
@@ -404,6 +407,121 @@ public final class NeoplexCore {
             }
             if (stoppedChanged) Config.NOT_BOUGHT.set(stopped);
         }
+        // Higher max Vintage market bonus: 200% (3x base price at Vintage 20), with 210% buy surcharge
+        if (!d.extra.getBoolean("vintageMaxMarket20")) {
+            d.extra.putBoolean("vintageMaxMarket20", true);
+            changed = true;
+            if (Math.abs(Config.VINTAGE_MAX_BONUS.get() - 0.50) < 1e-9) Config.VINTAGE_MAX_BONUS.set(2.00);
+            if (Math.abs(Config.VINTAGE_BUY_SURCHARGE.get() - 0.60) < 1e-9) Config.VINTAGE_BUY_SURCHARGE.set(2.10);
+        }
+        // One-time switch: Use Portals defaults to My Team on default config and all existing player claims
+        if (!d.extra.getBoolean("portalsTeam16")) {
+            try {
+                dev.neoplex.core.land.LandAccess.migratePortalsToTeam(server);
+                d.extra.putBoolean("portalsTeam16", true);
+                changed = true;
+            } catch (Throwable t) {
+                LOGGER.warn("Couldn't migrate portal access to Team: {}", t.toString());
+            }
+        }
+        // Keep Safe Zone hostile mob spawning matched to the admin-only setting (always on by default)
+        try {
+            dev.neoplex.core.land.LandAccess.applySafeZoneHostileMobs(server, Config.SAFE_ZONE_HOSTILE_MOBS.get());
+        } catch (Throwable t) {
+            LOGGER.warn("Couldn't apply Safe Zone hostile mob rule: {}", t.toString());
+        }
+        // Patch 1.6 Create pricing rebalance: fill missing Create intermediates (preserve admin overrides) & soften infinite farmable targets
+        boolean recomputeValues = false;
+        if (!d.extra.getBoolean("createPricing16")) {
+            d.extra.putBoolean("createPricing16", true);
+            changed = true;
+            recomputeValues = true;
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String kv : new String[] {
+                    "create:brass_ingot=6", "create:rose_quartz=4", "create:electron_tube=8",
+                    "create:precision_mechanism=24", "create:sturdy_sheet=12", "create:blaze_burner=16",
+                    "create:blaze_cake=18", "createbigcannons:steel_ingot=10", "createbigcannons:cast_iron_ingot=4",
+                    "createdieselgenerators:diesel_bucket=16", "createdieselgenerators:biodiesel_bucket=14",
+                    "createdieselgenerators:gasoline_bucket=18", "aeronautics:levitite=16"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (vals.stream().noneMatch(v -> v.startsWith(key))) vals.add(kv);
+            }
+            Config.BASE_VALUES.set(vals);
+            var targets = new java.util.ArrayList<String>(Config.ITEM_TARGETS.get());
+            for (String kv : new String[] {
+                    "minecraft:cobblestone=auto/16384", "minecraft:gravel=auto/16384",
+                    "minecraft:sand=auto/16384", "minecraft:iron_ingot=auto/12000", "minecraft:gold_ingot=auto/8192"}) {
+                String key = kv.substring(0, kv.indexOf('=') + 1);
+                if (targets.stream().noneMatch(t -> t.startsWith(key))) targets.add(kv);
+            }
+            Config.ITEM_TARGETS.set(targets);
+        }
+        // Farmer's market price overhaul: higher base values, cooking markup, deeper dish stock, lower food surcharge
+        if (!d.extra.getBoolean("farmMarketOverhaul1")) {
+            d.extra.putBoolean("farmMarketOverhaul1", true);
+            changed = true;
+            recomputeValues = true;
+            if (Math.abs(Config.COOKING_MARKUP.get() - 0.0) < 1e-9) Config.COOKING_MARKUP.set(0.2);
+            if (Math.abs(Config.DISH_STOCK_SHARE.get() - 0.05) < 1e-9) Config.DISH_STOCK_SHARE.set(0.10);
+            if (Math.abs(Config.FOOD_SURCHARGE.get() - 0.2) < 1e-9) Config.FOOD_SURCHARGE.set(0.1);
+            var typeCosts = new java.util.ArrayList<String>(Config.RECIPE_TYPE_COSTS.get());
+            migratePair(typeCosts, "vinery:wine_fermentation", 2.0, "4.0");
+            Config.RECIPE_TYPE_COSTS.set(typeCosts);
+            var tags = new java.util.ArrayList<String>(Config.CROP_VALUES.get());
+            for (String[] p : new String[][] {
+                    {"c:crops", "0.5", "1"}, {"c:mushrooms", "0.5", "1"}, {"c:foods/vegetable", "0.5", "1"},
+                    {"c:foods/fruit", "0.5", "1"}, {"c:foods/berry", "0.25", "0.5"},
+                    {"c:foods/raw_meat", "1", "2"}, {"c:foods/raw_fish", "1", "2"},
+                    {"c:foods/raw_meats", "1", "2"}, {"c:foods/raw_fishes", "1", "2"}})
+                migratePair(tags, p[0], Double.parseDouble(p[1]), p[2]);
+            Config.CROP_VALUES.set(tags);
+            var vals = new java.util.ArrayList<String>(Config.BASE_VALUES.get());
+            for (String[] p : new String[][] {
+                    {"*:*_log", "0.5", "1"}, {"*:*_stem", "0.5", "1"}, {"*:stripped_*", "0.5", "1"}, {"mynethersdelight:powdery_block", "0.5", "1"},
+                    {"minecraft:mangrove_roots", "0.2", "0.4"}, {"minecraft:bamboo", "0.1", "0.25"},
+                    {"minecraft:seagrass", "0.05", "0.25"}, {"minecraft:poppy", "0.05", "0.25"},
+                    {"minecraft:kelp", "0.1", "0.25"}, {"minecraft:vine", "0.1", "0.25"},
+                    {"farmersdelight:straw", "0.15", "0.3"}, {"minecraft:glow_lichen", "0.15", "0.3"}, {"minecraft:sea_pickle", "0.25", "0.5"},
+                    {"minecraft:rabbit_hide", "0.75", "1.5"}, {"minecraft:leather", "1.5", "3"}, {"minecraft:feather", "0.25", "0.5"},
+                    {"minecraft:egg", "0.25", "0.5"}, {"naturalist:duck_egg", "0.25", "0.5"},
+                    {"minecraft:honeycomb", "1", "2"}, {"minecraft:white_wool", "1", "2"},
+                    {"minecraft:wheat", "0.5", "1"}, {"minecraft:carrot", "0.5", "1"}, {"minecraft:potato", "0.5", "1"}, {"minecraft:beetroot", "0.5", "1"},
+                    {"minecraft:sugar_cane", "0.25", "0.5"}, {"minecraft:pumpkin", "1", "2"}, {"minecraft:melon", "1", "2"}, {"minecraft:melon_slice", "0.15", "0.3"},
+                    {"minecraft:brown_mushroom", "0.5", "1"}, {"minecraft:red_mushroom", "0.5", "1"}, {"minecraft:crimson_fungus", "0.5", "1"}, {"minecraft:warped_fungus", "0.5", "1"},
+                    {"farmersdelight:rice_panicle", "0.5", "1"}, {"supplementaries:flax", "0.5", "1"},
+                    {"minecraft:apple", "0.5", "1"}, {"minecraft:cocoa_beans", "0.5", "1"}, {"minecraft:sweet_berries", "0.25", "0.5"},
+                    {"minecraft:nether_wart", "0.5", "1"}, {"minecraft:chorus_fruit", "0.5", "1"},
+                    {"minecraft:beef", "1", "2"}, {"minecraft:porkchop", "1", "2"}, {"minecraft:chicken", "1", "2"},
+                    {"minecraft:mutton", "1", "2"}, {"minecraft:rabbit", "1", "2"}, {"minecraft:cod", "1", "2"}, {"minecraft:salmon", "1", "2"},
+                    {"minecraft:pufferfish", "1", "2"}, {"meadow:raw_buffalo_meat", "1", "2"},
+                    {"aquaculture:worm", "0.25", "0.5"}, {"aquaculture:jellyfish", "3", "5"}, {"aquaculture:goldfish", "4", "6"},
+                    {"aquaculture:bluegill", "1", "2"},
+                    {"aquaculture:atlantic_cod", "2.5", "4"}, {"aquaculture:catfish", "2.5", "4"}, {"aquaculture:gar", "2.5", "4"},
+                    {"aquaculture:bayad", "2.5", "4"}, {"aquaculture:tambaqui", "2.5", "4"}, {"aquaculture:red_grouper", "2.5", "4"},
+                    {"aquaculture:brown_shrooma", "3", "5"}, {"aquaculture:red_shrooma", "3", "5"},
+                    {"aquaculture:tuna", "6", "10"}, {"aquaculture:pacific_halibut", "6", "10"}, {"aquaculture:atlantic_halibut", "6", "10"},
+                    {"aquaculture:arapaima", "6", "10"}, {"aquaculture:capitaine", "6", "10"}, {"aquaculture:muskellunge", "6", "10"},
+                    {"farmersdelight:ham", "5", "8"}, {"minersdelight:squid", "3", "5"}, {"minersdelight:glow_squid", "8", "12"},
+                    {"minersdelight:tentacles", "0.25", "0.5"}, {"minersdelight:silverfish_eggs", "0.25", "0.5"},
+                    {"ends_delight:shulker_meat", "1", "2"}, {"ends_delight:raw_ender_mite_meat", "0.5", "1"}, {"ends_delight:enderman_gristle", "0.5", "1"},
+                    {"meadow:wooden_*milk_bucket", "0.75", "1.5"}, {"meadow:wooden_water_bucket", "0.25", "0.5"},
+                    {"bakery:chocolate_cake", "3", "6"}, {"bakery:chocolate_gateau", "3.5", "7"},
+                    {"bakery:strawberry_cake", "3", "6"}, {"bakery:sweetberry_cake", "3", "6"},
+                    {"bakery:chocolate_tart", "3", "6"}, {"bakery:linzer_tart", "3", "6"}, {"bakery:glowberry_tart", "3", "6"}, {"bakery:pudding", "3", "6"},
+                    {"bakery:*_cake_slice", "0.75", "1.5"}, {"bakery:chocolate_gateau_slice", "0.9", "1.8"},
+                    {"bakery:apple_pie_slice", "0.75", "1.5"}, {"bakery:bundt_cake_slice", "0.75", "1.5"},
+                    {"bakery:chocolate_tart_slice", "0.75", "1.5"}, {"bakery:glowberry_pie_slice", "0.75", "1.5"},
+                    {"bakery:linzer_tart_slice", "0.75", "1.5"}, {"bakery:pudding_slice", "0.5", "1"},
+                    {"bakery:*_cupcake", "0.8", "1.6"}, {"bakery:*_glazed_cookie", "0.4", "0.8"},
+                    {"bakery:jam_roll", "1.5", "3"}, {"bakery:cornet", "0.3", "0.6"}})
+                migratePair(vals, p[0], Double.parseDouble(p[1]), p[2]);
+            Config.BASE_VALUES.set(vals);
+            dev.neoplex.core.market.Warehouse.clearFilterCaches();
+            dev.neoplex.core.market.MarketList.resetForNewWorld();
+        }
+        if (recomputeValues) {
+            try { dev.neoplex.core.market.BaseValues.compute(server); } catch (RuntimeException e) { LOGGER.warn("Couldn't work out the new base values yet: {}", e.toString()); }
+        }
         // The Treasurer does the Economist's work now
         if (dev.neoplex.core.gov.Government.retireEconomist(server)) changed = true;
         if (changed) {
@@ -411,6 +529,20 @@ public final class NeoplexCore {
             Config.SPEC.save();
             LOGGER.info("Updated this world's Neoplex settings to the current defaults where they were unchanged");
         }
+    }
+
+    /** Updates one "key=value" config entry when still at its old default (leaving admin overrides intact), or adds it if absent. */
+    private static void migratePair(java.util.List<String> list, String key, double oldVal, String newVal) {
+        String prefix = key + "=";
+        for (int i = 0; i < list.size(); i++) {
+            String e = list.get(i);
+            if (!e.startsWith(prefix)) continue;
+            try {
+                if (Math.abs(Double.parseDouble(e.substring(prefix.length()).trim()) - oldVal) < 1e-9) list.set(i, prefix + newVal);
+            } catch (NumberFormatException ignored) {}
+            return;
+        }
+        list.add(prefix + newVal);
     }
 
 }

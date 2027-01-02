@@ -158,20 +158,27 @@ func (h *host) watchSetup() {
 
 // serverChanged runs when the server says something, starts or stops.
 func (h *host) serverChanged() {
-	ph := h.core.Status().Phase
+	st := h.core.Status()
+	ph := st.Phase
 	off := ph == core.Stopped
 	h.m.mu.Lock()
 	if ph == core.Running && h.m.seen != ph && h.core.Following() {
 		h.refresh(&h.m) // the copy that runs it may have updated it
 	}
+	wasRunning := h.m.seen != core.Stopped
 	h.m.seen = ph
 	if off {
 		h.m.closing = false
 	}
 	quit := off && h.m.quit
+	restart := off && wasRunning && !quit && !h.core.Following() && !st.Crashed && !st.StopAsked
 	h.m.mu.Unlock()
 	if quit {
 		os.Exit(0)
+	}
+	if restart && h.core.ConsumeUpdateRestart() {
+		h.core.Log("update restart requested by in-game /update")
+		go h.start(run)
 	}
 	h.win.Invalidate()
 }

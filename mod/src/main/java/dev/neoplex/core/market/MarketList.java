@@ -67,7 +67,7 @@ public final class MarketList {
         return FARM.equals(market) ? farm : gov;
     }
 
-    /** How many of an item both markets buy and sell at once (1, 8, 16 or 64). It follows the normal price, so it doesn't move with stock. */
+    /** How many of an item both markets buy and sell at once (1, 2, 4, 8, 16, 32 or 64). It follows the normal price, so it doesn't move with stock. */
     public static int bundle(String id) {
         int max = 64;
         for (String m : Warehouse.groupMembers(id)) {

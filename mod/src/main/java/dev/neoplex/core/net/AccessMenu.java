@@ -42,8 +42,14 @@ final class AccessMenu {
             return rows;
         }
         String open = page.equals(base) ? "" : page.substring(base.length() + 1);
-        if (open.equals("friends")) return list(LandAccess.friends(p.server, owner), gov, base, "Friends", command + "friend", "Add Friend", "Remove");
-        if (open.equals("blocked")) return list(LandAccess.blocked(p.server, owner), gov, base, "Blocked", command + "block", "Block", "Unblock");
+        if (open.equals("friends") || open.startsWith("friends:add")) {
+            if (open.startsWith("friends:add")) return pick(p, open.substring("friends:".length()), LandAccess.friends(p.server, owner), gov, base, "Add Friend", base + ":friends", command + "friend add ");
+            return list(LandAccess.friends(p.server, owner), gov, base, "Friends & Allies", base + ":friends:add", command + "friend", "Add Friend", "Remove");
+        }
+        if (open.equals("blocked") || open.startsWith("blocked:add")) {
+            if (open.startsWith("blocked:add")) return pick(p, open.substring("blocked:".length()), LandAccess.blocked(p.server, owner), gov, base, "Block Player", base + ":blocked", command + "block add ");
+            return list(LandAccess.blocked(p.server, owner), gov, base, "Blocked", base + ":blocked:add", command + "block", "Block Player", "Unblock");
+        }
 
         rows.add(Row.back("Land", ""));
         rows.add(Row.section(gov ? "Who Can Use Government Land" : "Who Can Use Your Land"));
@@ -66,17 +72,30 @@ final class AccessMenu {
         }
         rows.add(Row.section("Players"));
         int friends = LandAccess.friends(p.server, owner).size(), blocked = LandAccess.blocked(p.server, owner).size();
-        rows.add(Row.link("minecraft:poppy", "Friends", friends == 0 ? "None" : "" + friends, GREY, MenuPayload.PAGE + base + ":friends"));
+        rows.add(Row.link("minecraft:poppy", "Friends & Allies", friends == 0 ? "Team & Allies" : friends + " + Team & Allies", GREY, MenuPayload.PAGE + base + ":friends"));
         rows.add(Row.link("minecraft:barrier", "Blocked", blocked == 0 ? "None" : "" + blocked, blocked == 0 ? GREY : CORAL, MenuPayload.PAGE + base + ":blocked"));
         return rows;
     }
 
-    private static List<Row> list(List<Listed> players, boolean gov, String base, String title, String command, String add, String remove) {
+    private static List<Row> list(List<Listed> players, boolean gov, String base, String title, String addPage, String command, String add, String remove) {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back(gov ? "Government Land" : "Land Access", base));
         rows.add(Row.section(title));
+        if (!gov && title.startsWith("Friends")) rows.add(Row.note("Your team and its allies are always included here automatically."));
         for (Listed l : players) rows.add(Row.link("minecraft:player_head", l.name(), remove, GREY, command + " remove " + l.name()));
-        rows.add(Row.input("Player Name", "", add, command + " add {}"));
+        rows.add(Row.action(add, MenuPayload.PAGE + addPage));
+        return rows;
+    }
+
+    private static List<Row> pick(ServerPlayer p, String sub, List<Listed> existing, boolean gov, String base, String title, String backPage, String commandPrefix) {
+        java.util.Set<UUID> have = new java.util.HashSet<>();
+        for (Listed l : existing) have.add(l.id());
+        List<Row> rows = new ArrayList<>();
+        rows.add(Row.back("Back", backPage));
+        rows.add(Row.section(title));
+        String fullPage = base + ":" + (backPage.endsWith(":friends") ? "friends:" : "blocked:") + sub;
+        rows.addAll(PlayerPicker.whitelistRows(p, fullPage, k -> have.contains(k.id()) ? null
+                : new PlayerPicker.Choice(k.online() ? "Online" : "Offline", k.online() ? GREEN : GREY, commandPrefix + k.name())));
         return rows;
     }
 

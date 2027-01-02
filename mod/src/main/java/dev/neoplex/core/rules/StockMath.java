@@ -45,11 +45,11 @@ public final class StockMath {
     /** Spurs charged to a buyer: rounded up. */
     public static long charge(double exact) { return (long) Math.ceil(exact - 1e-9); }
 
-    /** The sizes goods trade in. */
-    private static final int[] BUNDLES = {1, 8, 16, 64};
-    public static final double BUNDLE_WORTH = 4;
+    /** The sizes goods trade in: powers of 2 up to 64. */
+    private static final int[] BUNDLES = {1, 2, 4, 8, 16, 32, 64};
+    public static final double BUNDLE_WORTH = 2;
 
-    /** How many of an item trade at once: the smallest bundle worth 4 or more at its normal price, so no sale rounds to nothing. */
+    /** How many of an item trade at once: the smallest bundle worth 2 or more at its normal price, so no sale rounds to nothing. */
     public static int bundle(double normalPrice, int maxStack) {
         int n = 1;
         for (int b : BUNDLES) {
@@ -60,9 +60,10 @@ public final class StockMath {
         return n;
     }
 
-    /** The amounts on a shop's buttons: one bundle, a few, and a full stack. */
+    /** The amounts on a shop's buttons: one bundle, a few, and a full stack (all powers of 2). */
     public static int[] amounts(int bundle, int maxStack) {
-        int mid = bundle == 1 ? 8 : 32, most = Math.max(bundle, maxStack / bundle * bundle);
+        int mid = bundle == 1 ? 8 : bundle <= 4 ? (maxStack <= 16 ? 8 : 16) : 32;
+        int most = Math.max(bundle, maxStack / bundle * bundle);
         return mid > bundle && mid < most ? new int[] {bundle, mid, most} : most > bundle ? new int[] {bundle, most} : new int[] {bundle};
     }
 

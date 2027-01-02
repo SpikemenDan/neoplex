@@ -51,8 +51,10 @@ public final class KeepLoaded {
         List<Spot> add = spots.stream().filter(s -> !marked(p, s)).toList();
         if (add.isEmpty()) return spots.isEmpty() ? "You don't own any of those chunks." : "Those already stay loaded.";
         if (!Opac.api(p.server).getPlayerConfigManager().getLoadedConfig(p.getUUID()).getEffective(PlayerConfigOptions.ALLOWED_TO_ADD_FORCELOADS)) return "You can't keep chunks loaded on this server.";
-        int room = limit(p) - of(p.server, p.getUUID()).size();
-        if (add.size() > room) return room <= 0 ? "You already keep " + count(limit(p)) + " loaded, the most you can." : "You can keep only " + count(room) + " more loaded.";
+        int max = limit(p);
+        if (max <= 0) return "Free chunk loading is disabled on this server. Use a Create: Power Loader instead.";
+        int room = max - of(p.server, p.getUUID()).size();
+        if (add.size() > room) return room <= 0 ? "You already keep " + count(max) + " loaded, the most you can." : "You can keep only " + count(room) + " more loaded.";
         int done = 0;
         ClaimResult.Type why = null;
         for (Spot s : add) {

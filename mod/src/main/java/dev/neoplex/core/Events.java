@@ -347,6 +347,7 @@ public final class Events {
         Perf.run("HoeArea", () -> dev.neoplex.core.rules.HoeArea.tick(server));
         if (server.getTickCount() % 10 == 0) Perf.run("StorageMarker", () -> dev.neoplex.core.building.StorageMarker.tick(server));
         if (server.getTickCount() % 20 != 0) return;
+        Perf.run("ServerUpdate", () -> dev.neoplex.core.server.ServerUpdate.tick(server));
         Perf.run("StatusService", () -> StatusService.applyDue(server));
         Perf.run("BountyService", () -> BountyService.tick(server));
         Perf.run("BalanceSidebar", () -> dev.neoplex.core.hud.BalanceSidebar.tick(server));
@@ -364,7 +365,10 @@ public final class Events {
             case 500 -> Perf.run("RogueLand", () -> dev.neoplex.core.land.PlundererLand.tick(server));
             case 600 -> Perf.run("CounterBook", () -> dev.neoplex.core.market.CounterBook.tick(server));
             case 700 -> Perf.run("Buildings", () -> dev.neoplex.core.building.Buildings.tick(server));
-            case 800 -> Perf.run("Shipping", () -> dev.neoplex.core.market.Shipping.tick(server));
+            case 800 -> Perf.run("Shipping", () -> {
+                dev.neoplex.core.market.Shipping.tick(server);
+                dev.neoplex.core.market.Contracts.tick(server);
+            });
             case 900 -> Perf.run("Docks", () -> dev.neoplex.core.market.Shipping.processDocks(server));
             case 1000 -> Perf.run("EconomyDaily", () -> dev.neoplex.core.market.EconomyDaily.tick(server));
             case 1100 -> Perf.run("NetWorthBoard", () -> dev.neoplex.core.hud.NetWorthBoard.tick(server));

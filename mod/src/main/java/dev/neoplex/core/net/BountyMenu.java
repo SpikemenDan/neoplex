@@ -49,7 +49,7 @@ final class BountyMenu {
         List<Row> rows = new ArrayList<>();
         rows.add(Row.back("Bounties", ""));
         rows.add(Row.section("Place a Bounty"));
-        rows.addAll(PlayerPicker.rows(p, page, false, k -> new PlayerPicker.Choice("", WHITE, MenuPayload.PAGE + PLACE + ":" + k.id())));
+        rows.addAll(PlayerPicker.whitelistRows(p, page, k -> new PlayerPicker.Choice(k.online() ? "Online" : "Offline", k.online() ? GREEN : GREY, MenuPayload.PAGE + PLACE + ":" + k.id())));
         return rows;
     }
 
@@ -61,7 +61,7 @@ final class BountyMenu {
         rows.add(Row.row(COIN, "Bank", Economies.fmt(bank), bank < 0 ? RED : WHITE));
         if (bank < 0) rows.add(Row.note(dev.neoplex.core.bank.BankService.refuse(p.server, p.getUUID(), "place bounties")));
         else rows.add(Row.amount("Amount", Config.PLACED_BOUNTY_MIN.get(), "Place", Row.confirm("Put {} Plex on " + who.name() + "?",
-                "You pay it from your bank now, and everyone is told. If nobody claims it in " + Config.PLACED_BOUNTY_HOURS.get() + " hours, it comes back.", "Pay {} Plex", "bounty place " + who.name() + " {}")));
+                "You pay it from your bank now, and everyone is told. If nobody claims it in " + Config.PLACED_BOUNTY_HOURS.get() + " hours, it comes back.", "Pay {} Plex", "bounty place " + who.id() + " {}")));
         return rows;
     }
 

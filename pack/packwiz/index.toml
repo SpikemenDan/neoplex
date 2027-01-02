@@ -154,7 +154,7 @@ hash = "97964f6f88577ecb6498750ad0dc7e8edd9b5ecc6abe18f45606a726406ed84b"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "4413ecf8f32175ce48825277fc4f7971148b609abab6857f6968d06f2015585f"
+hash = "b08856fb2d71859ab16cd3b6d9888c6a8d046de373de340c85c3fbe56ac3f8e8"
 
 [[files]]
 file = "config/ragdoll_corpse-common.toml"
@@ -628,8 +628,8 @@ hash = "b12f519b244f8ca12e51e3aa5a7fa62574129bc6b83ef0310c8c03cc7ab9ff32"
 metafile = true
 
 [[files]]
-file = "mods/neoplex-core-0.29.0.jar"
-hash = "6f51784d2ee866e3031fc8b8c556cc90ebeec2df2bd99959b62480e6d73bb667"
+file = "mods/neoplex-core-0.30.0.jar"
+hash = "d6695e6fe85965af5bbdeb5d0b6e05f43ae337fbc96b1e79bd168d58b91fcebf"
 
 [[files]]
 file = "mods/neoplex-farming-1.2.0.jar"
@@ -1017,3 +1017,8 @@ hash = "635ddfd4b90687d7b6d6333f103153e6492cd4fdcc9d7688d094d8980232fe4e"
 file = "options.txt"
 hash = "97ca3bbe4cff41465372c86e674bd10c00f97f48089e771acbe05251fbdc022b"
 preserve = true
+
+[[files]]
+file = "mods/create-power-loader-2-0-5-mc1-21-1.pw.toml"
+hash = "e44f342f3de884cbf33fe5203bac830b9348ff8bbddc6f95cfb3b8e797545287"
+metafile = true

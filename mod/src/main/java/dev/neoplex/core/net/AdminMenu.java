@@ -44,7 +44,8 @@ final class AdminMenu {
     static final String[][] GROUPS = {
             {"Death and Insurance", "minecraft:totem_of_undying", "deathCashPercent", "deathCarriedPercent", "deathCountsContainers", "protectionDailyFee", "protectionJoinDays"},
             {"Land", "minecraft:grass_block", "basePrice", "percentPerOwnedChunk", "donationRefund", "plundererDailyFeePerChunk", "govLandPrice", "outskirtsSettler", "outskirtsGovernment"},
-            {"Trade and Bounties", "minecraft:oak_boat", "mainlandPriceShare", "haulPayMin", "haulPayMax", "killReward"},
+            {"Trade and Bounties", "minecraft:oak_boat", "mainlandPriceShare", "haulPayMin", "haulPayMax", "killReward", "contractsEnabled", "shippingAcceptPackages"},
+            {"Mobs and Safe Zones", "minecraft:zombie_head", "safeZoneHostileMobs", "surfaceBalance", "deepCaveY", "deepSharePercent"},
             {"Quests", "minecraft:writable_book", "questMoney", "questsPerPlayer"}};
 
     static List<Row> rows(ServerPlayer p, String page) {
@@ -78,8 +79,29 @@ final class AdminMenu {
         a.add(Row.button("Run Economy Day", Row.confirm("Run Economy Day?", "Processes a daily economy tick right now.", "Run", "ppadmin econday")));
         a.add(Row.button("Recompute Price Index", "ppadmin index"));
         a.add(Row.section("Bounties"));
-        a.add(Row.button("Start Random Bounty", Row.confirm("Start a Random Daily Bounty?", "Picks an online player at random and announces it.", "Start", "ppadmin bounty start")));
+        a.add(Row.button("Start Random Bounty", Row.confirm("Start a Random Daily Bounty?", "Picks a recently active whitelisted player at random and announces it.", "Start", "ppadmin bounty start")));
         a.add(Row.button("Clear Daily Bounty", Row.confirm("Clear the Daily Bounty?", "Ends the active daily bounty without paying a reward.", "Clear", "ppadmin bounty clear")));
+        a.add(Row.section("Mobs & Safe Zones"));
+        a.add(Row.note(dev.neoplex.core.rules.MobSpawnBalance.report(p.server)));
+        boolean szMobs = Config.SAFE_ZONE_HOSTILE_MOBS.get();
+        a.add(Row.button(szMobs ? "Turn Off Safe Zone Hostile Mobs" : "Turn On Safe Zone Hostile Mobs",
+                Row.confirm((szMobs ? "Turn Off" : "Turn On") + " Hostile Mobs in Safe Zones?",
+                        "Updates every claim on the server right away. Creeper and enderman block griefing stays blocked.",
+                        szMobs ? "Turn Off" : "Turn On", "ppadmin mobs safezone " + (szMobs ? "off" : "on"))));
+        if (p.server.isDedicatedServer()) {
+            a.add(Row.section("Server Update"));
+            if (dev.neoplex.core.server.ServerUpdate.isActive()) {
+                String span = dev.neoplex.core.rules.UpdateCountdown.formatSeconds(dev.neoplex.core.server.ServerUpdate.remaining());
+                String by = dev.neoplex.core.server.ServerUpdate.scheduledBy();
+                a.add(Row.note("Update restart scheduled in " + span + (by.isEmpty() ? "" : " (by " + by + ")") + "."));
+                a.add(Row.button("Cancel Scheduled Update", "update cancel"));
+            } else {
+                a.add(Row.button("Restart & Update (60s)", Row.confirm("Restart & Update in 60s?",
+                        "Warns online players, cleanly stops the server, and lets Neoplex Server pull the latest update.", "Schedule 60s", "update 60")));
+                a.add(Row.button("Restart & Update Now", Row.confirm("Restart & Update Now?",
+                        "Stops the server immediately to install the latest Neoplex update.", "Restart Now", "update now")));
+            }
+        }
         a.add(Row.section("Diagnostics"));
         a.add(Row.button("Nearest Mob Owner", "ppadmin owner"));
         a.add(Row.button("Show Performance Stats", "ppadmin perf"));
@@ -192,10 +214,10 @@ final class AdminMenu {
             a.add(Row.section(list.size() + (list.size() == 1 ? " Entry" : " Entries")));
             int shown = 0;
             for (Object o : list) { if (shown++ == 40) { a.add(Row.note("… and " + (list.size() - 40) + " more.")); break; } a.add(Row.note(String.valueOf(o))); }
-            a.add(Row.note("Lists are changed in the server's settings file, or with /ppadmin config set " + key + " followed by the entries separated by ;"));
+            a.add(Row.note("Lists are edited in the server's settings file (or by an operator in console)."));
         } else if (ConfigCommands.show(cur).length() > 120) {
             a.add(Row.note(ConfigCommands.show(cur)));
-            a.add(Row.note("This one is too long to edit here. Change it in the server's settings file, or with /ppadmin config set " + key + "."));
+            a.add(Row.note("This value is too long to edit here. Change it in the server's settings file."));
         } else {
             a.add(Row.input("New Value", cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur), Row.confirm("Change " + name + "?",
                     "From " + (cur instanceof Double dd ? trim(dd) : ConfigCommands.show(cur)) + " to {}. This changes it for everyone, right away.", "Change It", "ppadmin config set " + key + " {}")));

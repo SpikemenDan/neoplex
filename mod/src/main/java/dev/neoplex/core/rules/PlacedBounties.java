@@ -39,20 +39,30 @@ public final class PlacedBounties {
 
     /** A player places a bounty, paid from their bank first, then carried coins. */
     public static String placeByPlayer(MinecraftServer server, ServerPlayer placer, ServerPlayer target, long amount) {
-        String bad = check(server, placer.getUUID(), target, amount);
+        return placeByPlayer(server, placer, target.getUUID(), target.getGameProfile().getName(), amount);
+    }
+
+    /** A player places a bounty on any whitelisted player (online or offline), paid from their bank. */
+    public static String placeByPlayer(MinecraftServer server, ServerPlayer placer, UUID targetId, String targetName, long amount) {
+        String bad = check(server, placer.getUUID(), targetId, amount);
         if (bad == null) bad = dev.neoplex.core.bank.BankService.refuse(server, placer.getUUID(), "place bounties");
         if (bad != null) return bad;
-        if (!Payments.tryCharge(server, placer, amount, Treasury.BOUNTY_HELD, target.getGameProfile().getName())) return "Your bank doesn't have " + Economies.fmt(amount) + ". Bounties are paid from the bank.";
+        if (!Payments.tryCharge(server, placer, amount, Treasury.BOUNTY_HELD, targetName)) return "Your bank doesn't have " + Economies.fmt(amount) + ". Bounties are paid from the bank.";
         PPData d = PPData.get(server);
         d.treasury -= amount; // tryCharge handed it to the treasury; it is held instead
-        add(server, d, placer.getUUID(), target, amount);
-        announce(server, placer.getGameProfile().getName() + " put a " + Economies.fmt(amount) + " bounty on " + target.getGameProfile().getName() + ".");
+        add(server, d, placer.getUUID(), targetId, targetName, amount);
+        announce(server, placer.getGameProfile().getName() + " put a " + Economies.fmt(amount) + " bounty on " + targetName + ".");
         return "Bounty placed. Unclaimed after " + Config.PLACED_BOUNTY_HOURS.get() + " hours, it comes back to you.";
     }
 
     /** The government places a bounty, paid from the treasury, within a daily limit. */
     public static String placeByGovernment(MinecraftServer server, String official, UUID officialId, ServerPlayer target, long amount) {
-        String bad = check(server, officialId, target, amount);
+        return placeByGovernment(server, official, officialId, target.getUUID(), target.getGameProfile().getName(), amount);
+    }
+
+    /** The government places a bounty on any whitelisted player (online or offline), paid from the treasury. */
+    public static String placeByGovernment(MinecraftServer server, String official, UUID officialId, UUID targetId, String targetName, long amount) {
+        String bad = check(server, officialId, targetId, amount);
         if (bad != null) return bad;
         PPData d = PPData.get(server);
         long day = System.currentTimeMillis() / 86_400_000L;
@@ -62,10 +72,10 @@ public final class PlacedBounties {
         if (d.treasury < amount) return "The treasury doesn't have " + Economies.fmt(amount) + ".";
         d.treasury -= amount;
         d.extra.putLong("govBountyToday", d.extra.getLong("govBountyToday") + amount);
-        CompoundTag b = add(server, d, GOV, target, amount);
+        CompoundTag b = add(server, d, GOV, targetId, targetName, amount);
         b.putUUID("official", officialId);
-        dev.neoplex.core.market.Warehouse.log(server, "[bounty] " + official + " placed a government bounty of " + amount + " on " + target.getGameProfile().getName());
-        announce(server, "The government put a " + Economies.fmt(amount) + " bounty on " + target.getGameProfile().getName() + " (placed by " + official + ").");
+        dev.neoplex.core.market.Warehouse.log(server, "[bounty] " + official + " placed a government bounty of " + amount + " on " + targetName);
+        announce(server, "The government put a " + Economies.fmt(amount) + " bounty on " + targetName + " (placed by " + official + ").");
         return "Government bounty placed.";
     }
 
@@ -76,17 +86,17 @@ public final class PlacedBounties {
         return Math.max(0, Config.GOV_BOUNTY_DAILY_MAX.get() - (today ? d.extra.getLong("govBountyToday") : 0));
     }
 
-    private static String check(MinecraftServer server, UUID placer, ServerPlayer target, long amount) {
-        if (target.getUUID().equals(placer)) return "You can't put a bounty on yourself.";
+    private static String check(MinecraftServer server, UUID placer, UUID targetId, long amount) {
+        if (targetId.equals(placer)) return "You can't put a bounty on yourself.";
         if (amount < Config.PLACED_BOUNTY_MIN.get()) return "A bounty is at least " + Economies.fmt(Config.PLACED_BOUNTY_MIN.get()) + ".";
         return null;
     }
 
-    private static CompoundTag add(MinecraftServer server, PPData d, UUID placer, ServerPlayer target, long amount) {
+    private static CompoundTag add(MinecraftServer server, PPData d, UUID placer, UUID targetId, String targetName, long amount) {
         CompoundTag b = new CompoundTag();
         b.putUUID("placer", placer);
-        b.putUUID("target", target.getUUID());
-        b.putString("targetName", target.getGameProfile().getName());
+        b.putUUID("target", targetId);
+        b.putString("targetName", targetName);
         b.putLong("amount", amount);
         b.putLong("expires", System.currentTimeMillis() + Config.PLACED_BOUNTY_HOURS.get() * 3_600_000L);
         list(d).add(b);

@@ -87,10 +87,12 @@ public final class GovCommands {
                         .then(literal("resume").executes(c -> say(c, BountyService.pause(c.getSource().getServer(), 0, c.getSource().getTextName()))))
                         .then(literal("cancel").then(argument("player", net.minecraft.commands.arguments.GameProfileArgument.gameProfile()).executes(c -> say(c,
                                 dev.neoplex.core.rules.PlacedBounties.cancel(c.getSource().getServer(), null, true, net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles(c, "player").iterator().next().getId())))))
-                        .then(argument("player", EntityArgument.player()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> say(c,
-                                dev.neoplex.core.rules.PlacedBounties.placeByGovernment(c.getSource().getServer(), c.getSource().getTextName(),
-                                        c.getSource().getPlayerOrException().getUUID(), EntityArgument.getPlayer(c, "player"),
-                                        com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount"))))))
+                        .then(argument("player", GameProfileArgument.gameProfile()).then(argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
+                                var g = dev.neoplex.core.gov.PlayerArg.one(c);
+                                return say(c, dev.neoplex.core.rules.PlacedBounties.placeByGovernment(c.getSource().getServer(), c.getSource().getTextName(),
+                                        c.getSource().getPlayerOrException().getUUID(), g.getId(), g.getName(),
+                                        com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "amount")));
+                        })))
                         )
                 .then(literal("warrant").requires(perm(Role.Perm.LAND_WARRANTS))
                         .then(argument("player", EntityArgument.player()).then(literal("land")
