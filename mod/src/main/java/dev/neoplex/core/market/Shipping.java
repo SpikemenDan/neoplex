@@ -373,16 +373,30 @@ public final class Shipping {
                 String rawId = BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
                 // Loose Industrial Contract items (crafted Create goods)
                 if (hasContracts) {
-                    long[] contractHit = Contracts.consume(server, rawId, st.getCount());
-                    if (contractHit[0] > 0) {
-                        int taken = (int) contractHit[0];
-                        String name = st.getHoverName().getString();
-                        h.extractItem(i, taken, false);
-                        value += contractHit[1];
-                        items += taken;
-                        lines.add(taken + " " + name + " (Contract)");
-                        st = h.getStackInSlot(i);
-                        if (st.isEmpty()) continue;
+                    int canTake = 0;
+                    for (Contracts.Order o : Contracts.active(server)) {
+                        if (o.itemId().equals(rawId) && o.remaining() > 0) {
+                            canTake += (int) Math.min(o.remaining(), st.getCount() - canTake);
+                            if (canTake >= st.getCount()) break;
+                        }
+                    }
+                    if (canTake > 0) {
+                        int extracted = h.extractItem(i, canTake, false).getCount();
+                        if (extracted > 0) {
+                            long[] contractHit = Contracts.consume(server, rawId, extracted);
+                            if (contractHit[0] > 0) {
+                                value += contractHit[1];
+                                items += contractHit[0];
+                                lines.add(contractHit[0] + " " + st.getHoverName().getString() + " (Contract)");
+                            }
+                            // If another dock or race reduced remaining below extracted, return the unconsumed remainder safely.
+                            int leftover = extracted - (int) contractHit[0];
+                            if (leftover > 0) {
+                                net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, st.copyWithCount(leftover), false);
+                            }
+                            st = h.getStackInSlot(i);
+                            if (st.isEmpty()) continue;
+                        }
                     }
                 }
                 if (manifest.isEmpty() || !Warehouse.tradable(st)) continue;
@@ -495,6 +509,10 @@ public final class Shipping {
         for (Map.Entry<String, Long> e : m.entrySet()) {
             if (shown++ >= 10) { b.append(" ..."); break; }
             b.append(shown > 1 ? ", " : "").append(e.getValue()).append(" ").append(e.getKey());
+        }
+        List<Contracts.Order> contracts = Contracts.active(server);
+        if (!contracts.isEmpty()) {
+            b.append("\nIndustrial Contracts: ").append(Contracts.summary(server));
         }
         CompoundTag docks = sub(server, "docks");
         for (String k : docks.getAllKeys()) {

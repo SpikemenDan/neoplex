@@ -21,6 +21,10 @@ public final class ServerUpdate {
 
     private static final UpdateCountdown COUNTDOWN = new UpdateCountdown();
 
+    public static boolean isActive() { return COUNTDOWN.active(); }
+    public static int remaining() { return COUNTDOWN.remaining(); }
+    public static String scheduledBy() { return COUNTDOWN.scheduledBy(); }
+
     public static int start(CommandSourceStack src, int seconds) {
         MinecraftServer server = src.getServer();
         if (!server.isDedicatedServer()) {

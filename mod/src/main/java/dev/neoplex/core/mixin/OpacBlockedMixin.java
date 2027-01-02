@@ -35,4 +35,20 @@ public abstract class OpacBlockedMixin {
                                       @Local(argsOnly = true) ResourceLocation dim, @Local(argsOnly = true) BlockPos pos) {
         return original.call(self, option, claim, accessor, accessorId) && !(dev.neoplex.core.Gate.on && LandAccess.noOpening(claim, option, dim, pos));
     }
+
+    /** Government staff can place single and multi-block structures (beds, doors, vaults, silos) on government land. */
+    @Inject(method = "onEntityPlaceBlock(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z",
+            at = @At("HEAD"), cancellable = true)
+    private void neoplex$govMultiPlace(Entity entity, net.minecraft.server.level.ServerLevel level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+        if (dev.neoplex.core.Gate.on && entity instanceof net.minecraft.server.level.ServerPlayer p
+                && dev.neoplex.core.gov.Government.worksOnGovLand(p, pos)) cir.setReturnValue(false);
+    }
+
+    @Inject(method = "onEntityPlaceBlock(Lxaero/pac/common/server/IServerData;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lxaero/pac/common/server/player/config/api/v2/IPlayerConfigOptionSpecAPI;)Z",
+            at = @At("HEAD"), cancellable = true)
+    private void neoplex$govPlaceCheck(@Coerce Object serverData, net.minecraft.world.level.block.state.BlockState blockState, Entity entity,
+                                       net.minecraft.server.level.ServerLevel level, BlockPos pos, IPlayerConfigOptionSpecAPI<String> option, CallbackInfoReturnable<Boolean> cir) {
+        if (dev.neoplex.core.Gate.on && entity instanceof net.minecraft.server.level.ServerPlayer p
+                && dev.neoplex.core.gov.Government.worksOnGovLand(p, pos)) cir.setReturnValue(false);
+    }
 }

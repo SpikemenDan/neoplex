@@ -52,3 +52,9 @@ If your task must touch a second lane (for example, rebuilding `neoplex-core-*.j
 - **Launcher:** Bump `launcher/VERSION`. Push to `beta` for a beta pre-release (`launcher-beta-v*`, `--prerelease --latest=false`), or merge to `main` for a live release (`launcher-v*`, `--latest`). Keep all non-launcher releases marked `--latest=false` so download links never break.
 - **Neoplex Core:** Bump `mod_version` in `mod/gradle.properties`, merge to `main`. GitHub Actions builds and publishes `core-v*` with `--latest=false`.
 - **Whole-foods / Vintage / Quests:** Check `pack/server-config` matches both `pack/packwiz/config` and `pack/packwiz-server/config` after regenerating quests or editing shared mod configs.
+
+## UI-First Rule (J Menu Over Commands)
+
+- **Neoplex is moving away from slash commands.** Put player-facing and operator-facing features, toggles, and status views in the **J Menu** (`mod/src/main/java/dev/neoplex/core/net/*Menu.java` / `NeoplexScreen`) whenever possible instead of adding new commands.
+- Keep existing chat commands only as thin backing actions for J Menu buttons, console/automation hooks (e.g. dedicated-server `/update`), or admin utilities.
+- Player-facing docs (`site/`, `PATCH-NOTES.md`, J Menu notes) should point players to the **J Menu** path (e.g. `J → Prices → Shipping`, `J → Bounties`, `J → Admin → Tools`) rather than telling them to type chat commands.

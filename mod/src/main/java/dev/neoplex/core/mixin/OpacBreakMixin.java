@@ -39,14 +39,27 @@ public abstract class OpacBreakMixin {
     @Inject(method = "onRightClickBlock", at = @At("HEAD"), cancellable = true)
     private void neoplex$govUse(Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<Boolean> cir) {
         if (!dev.neoplex.core.Gate.on) return;
-        if (player instanceof ServerPlayer p && (Government.worksOnGovLand(p, pos) || Government.worksOnGovLand(p, pos.relative(hit.getDirection()))))
+        if (player instanceof ServerPlayer p && (Government.worksOnGovLand(p, pos)
+                || (hit != null && Government.worksOnGovLand(p, pos.relative(hit.getDirection())))))
             cir.setReturnValue(false);
     }
 
     @Inject(method = "onItemRightClick", at = @At("HEAD"), cancellable = true)
     private void neoplex$govItem(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (!dev.neoplex.core.Gate.on) return;
-        if (player instanceof ServerPlayer p && pos != null && Government.worksOnGovLand(p, pos)) cir.setReturnValue(false);
+        if (!(player instanceof ServerPlayer p) || !Government.works(p.getServer(), p.getUUID())) return;
+        if (pos != null ? Government.worksOnGovLand(p, pos) : Government.worksOnGovLand(p, p.blockPosition()))
+            cir.setReturnValue(false);
+    }
+
+    @Inject(method = "onBucketUse", at = @At("HEAD"), cancellable = true)
+    private void neoplex$govBucket(Entity entity, Level level, net.minecraft.world.phys.HitResult hit, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (!dev.neoplex.core.Gate.on) return;
+        if (!(entity instanceof ServerPlayer p) || !Government.works(p.getServer(), p.getUUID())) return;
+        boolean ok = hit instanceof BlockHitResult bhr
+                ? (Government.worksOnGovLand(p, bhr.getBlockPos()) || Government.worksOnGovLand(p, bhr.getBlockPos().relative(bhr.getDirection())))
+                : Government.worksOnGovLand(p, p.blockPosition());
+        if (ok) cir.setReturnValue(false);
     }
 
     @Inject(method = "onEntityPlaceBlock", at = @At("HEAD"), cancellable = true)
