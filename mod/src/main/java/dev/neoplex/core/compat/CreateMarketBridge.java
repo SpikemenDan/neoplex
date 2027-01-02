@@ -206,6 +206,33 @@ public final class CreateMarketBridge {
     }
 
     /**
+     * Returns all item stacks currently available in the Create logistics network summary (with full counts),
+     * or {@code null} if Create isn't installed or the summary cannot be read.
+     */
+    public static List<ItemStack> networkSummaryStacks(UUID networkId) {
+        if (!loaded() || networkId == null || getSummaryOfNetworkMethod == null) return null;
+        try {
+            Object summary = getSummaryOfNetworkMethod.invoke(null, networkId, true);
+            if (summary == null) return null;
+            Object raw = summary.getClass().getMethod("getStacks").invoke(summary);
+            if (!(raw instanceof List<?> list)) return null;
+            List<ItemStack> out = new ArrayList<>(list.size());
+            for (Object entry : list) {
+                if (entry == null) continue;
+                Object stObj = entry.getClass().getField("stack").get(entry);
+                int count = entry.getClass().getField("count").getInt(entry);
+                if (stObj instanceof ItemStack st && !st.isEmpty() && count > 0) {
+                    out.add(st.copyWithCount(count));
+                }
+            }
+            return out;
+        } catch (Throwable t) {
+            NeoplexCore.LOGGER.warn("Failed to read Create network summary for {}: {}", networkId, t.toString());
+            return null;
+        }
+    }
+
+    /**
      * Broadcasts a Create 6.0 package request on {@code networkId} addressed to {@code address}.
      * Returns true if Create accepted and dispatched the request.
      */
