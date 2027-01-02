@@ -38,8 +38,13 @@ public final class ReplacedItems {
     public static void reload(MinecraftServer server) {
         Set<String> found = new HashSet<>();
         try {
-            Map<ResourceLocation, Resource> files = server.getResourceManager().listResources(
-                    "oei/replacements", rl -> rl.getPath().endsWith(".json"));
+            Map<ResourceLocation, Resource> files = new java.util.LinkedHashMap<>();
+            // Standard OneEnoughItem datapack path: data/oei/replacements/*.json
+            files.putAll(server.getResourceManager().listResources(
+                    "replacements", rl -> "oei".equals(rl.getNamespace()) && rl.getPath().endsWith(".json")));
+            // Fallback custom namespace path: data/<ns>/oei/replacements/*.json
+            files.putAll(server.getResourceManager().listResources(
+                    "oei/replacements", rl -> rl.getPath().endsWith(".json")));
             for (var entry : files.entrySet()) {
                 try (Reader r = entry.getValue().openAsReader()) {
                     OeiReplacements.collect(r, found);

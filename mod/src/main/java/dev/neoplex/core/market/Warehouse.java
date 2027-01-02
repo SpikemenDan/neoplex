@@ -264,14 +264,23 @@ public final class Warehouse {
         groupsTable = dev.neoplex.core.rules.MarketGroups.Table.EMPTY;
     }
 
-    /** Active pooled market groups (filtered to installed, non-replaced, traded items with 2+ members). */
+    /** Active pooled market groups (filtered to installed, non-replaced, non-import items listed in the same market with 2+ members). */
     public static dev.neoplex.core.rules.MarketGroups.Table groups() {
         List<? extends String> list = Config.MARKET_GROUPS.get();
         if (list != groupsFrom) {
-            groupsTable = dev.neoplex.core.rules.MarketGroups.parse(list).filter(id -> {
+            var base = dev.neoplex.core.rules.MarketGroups.parse(list).filter(id -> {
                 ResourceLocation rl = ResourceLocation.tryParse(id);
-                return rl != null && BuiltInRegistries.ITEM.containsKey(rl) && !ReplacedItems.excluded(id) && traded(id);
+                return rl != null && BuiltInRegistries.ITEM.containsKey(rl) && !ReplacedItems.excluded(id)
+                        && !importGood(id) && MarketList.market(id) != null;
             });
+            List<dev.neoplex.core.rules.MarketGroups.Group> sameMarket = new ArrayList<>();
+            for (var g : base.groups()) {
+                String mkt = MarketList.market(g.canonical());
+                List<String> kept = new ArrayList<>();
+                for (String id : g.members()) if (mkt != null && mkt.equals(MarketList.market(id))) kept.add(id);
+                if (kept.size() >= 2) sameMarket.add(new dev.neoplex.core.rules.MarketGroups.Group(g.name(), kept.get(0), List.copyOf(kept)));
+            }
+            groupsTable = sameMarket.isEmpty() ? dev.neoplex.core.rules.MarketGroups.Table.EMPTY : new dev.neoplex.core.rules.MarketGroups.Table(sameMarket);
             groupsFrom = list;
         }
         return groupsTable;
@@ -353,11 +362,12 @@ public final class Warehouse {
         return item != null && !new ItemStack(item).is(CROPS);
     }
 
-    /** Traded by either market. */
-    public static boolean traded(String id) { return rawGood(id) || farmGood(id); }
+    /** Traded by either market (never Mainland imports, which are sold only and never bought back). */
+    public static boolean traded(String id) { return !importGood(id) && (rawGood(id) || farmGood(id)); }
 
-    /** Whether a counter of this kind deals in the item: market = raw goods, farm = food and crops. */
+    /** Whether a counter of this kind deals in the item: market = raw goods, farm = food and crops (never Mainland imports). */
     public static boolean dealsIn(PPData.Counter c, String id) {
+        if (importGood(id)) return false;
         return "farm".equals(c.kind) ? farmGood(id) : rawGood(id) && !farmGood(id); // food and wood belong to the farmer's market
     }
 
@@ -475,7 +485,7 @@ public final class Warehouse {
         String id = PriceBook.id(stack);
         String name = stack.getHoverName().getString();
         boolean farm = "farm".equals(counter.kind);
-        if (farm && importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
+        if (importGood(id)) return Component.literal(name + " comes from " + Config.MAINLAND_NAME.get() + ". The farmer's market sells it but doesn't buy it.");
         if (farm && !otherForm(id).isEmpty()) return Component.literal(name + " sells " + otherForm(id).toLowerCase(java.util.Locale.ROOT) + ".");
         if (!dealsIn(counter, id)) return Component.literal(farm ? "The farmer's market only buys farm goods, wood, food and drinks, so it doesn't buy " + name + "."
                 : "The government market only trades raw materials, so it doesn't buy " + name + "." + (farmGood(id) ? " Try the farmer's market." : " Sell it to players."));
@@ -530,7 +540,7 @@ public final class Warehouse {
     public static String refuses(PPData.Counter counter, ItemStack stack) {
         String id = PriceBook.id(stack);
         boolean farm = "farm".equals(counter.kind);
-        if (farm && importGood(id)) return "Sold here, not bought";
+        if (importGood(id)) return farm ? "Sold here, not bought" : "Sold in Farmer's Market";
         if (farm && !otherForm(id).isEmpty()) return "Sold " + otherForm(id);
         if (!dealsIn(counter, id)) return MarketList.market(id) == null ? "Not Sold" : farm ? "Sold in Government Market" : "Sold in Farmer's Market";
         if (!tradable(stack)) return "Plain, undamaged items only";
@@ -706,6 +716,15 @@ public final class Warehouse {
     public static Map<String, Long> audit(MinecraftServer server, boolean report) {
         PPData d = PPData.get(server);
         refresh(server);
+        // Consolidate any non-canonical pooled member keys in expectedStock (e.g. after marketGroups config edits)
+        for (String k : new ArrayList<>(d.expectedStock.keySet())) {
+            String p = pool(k);
+            if (!p.equals(k)) {
+                long amt = d.expectedStock.remove(k);
+                d.expectedStock.merge(p, amt, Long::sum);
+                d.auditStrikes.remove(k);
+            }
+        }
         Map<String, Long> gaps = new HashMap<>();
         java.util.Set<String> ids = new java.util.HashSet<>(d.expectedStock.keySet());
         ids.addAll(stock.keySet());

@@ -149,7 +149,8 @@ public final class Policy {
         }
         if (isTarget(setting)) {
             String[] p = value.trim().split("\\s+");
-            Config.ITEM_TARGETS.set(ItemTargets.with(Config.ITEM_TARGETS.get(), ResourceLocation.parse(p[0]).toString(),
+            String pool = Warehouse.pool(ResourceLocation.parse(p[0]).toString());
+            Config.ITEM_TARGETS.set(ItemTargets.with(Config.ITEM_TARGETS.get(), pool,
                     setting.equalsIgnoreCase(TARGET_PRICE), ItemTargets.number(p[1])));
             Config.ITEM_TARGETS.save();
             Warehouse.log(server, "[handle] " + setting + " " + value + " (" + who + ")");
@@ -162,12 +163,14 @@ public final class Policy {
     }
 
     public static void setBuying(MinecraftServer server, String id, boolean stop, String who) {
+        String pool = Warehouse.pool(id);
         List<String> list = new ArrayList<>(Config.NOT_BOUGHT.get());
         list.remove(id);
-        if (stop) list.add(id);
+        list.removeAll(Warehouse.groupMembers(pool));
+        if (stop) list.add(pool);
         Config.NOT_BOUGHT.set(list);
         Config.NOT_BOUGHT.save();
-        Warehouse.log(server, "[market] " + who + (stop ? " stopped buying " : " resumed buying ") + id);
+        Warehouse.log(server, "[market] " + who + (stop ? " stopped buying " : " resumed buying ") + pool);
     }
 
     // ---- Proposals ----

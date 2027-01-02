@@ -225,6 +225,9 @@ func (l *launcher) start(j job) {
 				}
 			default:
 				m.phase, m.note = ready, note
+				if note == "" {
+					m.latest, m.latestHash = m.installed, m.installedHash
+				}
 			}
 		})
 	}()
